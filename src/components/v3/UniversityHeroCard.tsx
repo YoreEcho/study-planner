@@ -179,7 +179,10 @@ const UniversityHeroCard: React.FC<UniversityHeroCardProps> = ({
                   onError={() => setEmblemFailed(true)}
                   onLoad={(e) =>
                     setEmblemMetrics({
-                      src: today.emblem!.url,
+                      // 口径：优先取元素真实解析后的地址（currentSrc 覆盖 srcset 场景，
+                      // src 覆盖相对路径被解析成绝对地址的场景），都不成立再回落渲染用的 url，
+                      // 保证「存进去的 src」与「派生时比对用的 emblemSrc」同一口径。
+                      src: e.currentTarget.currentSrc || e.currentTarget.src || emblemSrc,
                       ratio: resolveEmblemRatio(e.currentTarget.naturalWidth, e.currentTarget.naturalHeight)
                     })
                   }
