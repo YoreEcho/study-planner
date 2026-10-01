@@ -501,5 +501,104 @@
         "license": "校方官网"
       }
     ]
+  },
+  {
+    "universityId": "sjtu",
+    "kind": "photo",
+    "sources": [
+      {
+        "url": "https://plan.sjtu.edu.cn/images/19/06/17/1a2u87m101/banner-2.jpg",
+        "attribution": "上海交通大学（plan.sjtu.edu.cn）校门",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://houqin.sjtu.edu.cn/web/static/images/user/1024802/20251217/141481200228372480.jpg",
+        "attribution": "上海交通大学（houqin.sjtu.edu.cn）钟楼秋色",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://smse.sjtu.edu.cn/storage/global/web/en/file/2026/03/cfdc6489d951c2c5514911107bdb2c6d.jpg",
+        "attribution": "上海交通大学（smse.sjtu.edu.cn）思源湖",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "tju",
+    "kind": "photo",
+    "sources": [
+      {
+        "url": "https://www.tju.edu.cn/newfiles/images/fengmian.jpg",
+        "attribution": "天津大学官网（www.tju.edu.cn）校园风光",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://www.tju.edu.cn/2025new/img/ny-tiandagaikuang.png",
+        "attribution": "天津大学官网（www.tju.edu.cn）校园概览",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "xidian",
+    "kind": "photo",
+    "sources": [
+      {
+        "url": "https://www.xidian.edu.cn/images/13/08/08/1rhrgmdqj3/x54.jpg",
+        "attribution": "西安电子科技大学官网（www.xidian.edu.cn）校园导游·湖畔楼群",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://www.xidian.edu.cn/images/13/08/08/1rhrgmdqj3/x55.jpg",
+        "attribution": "西安电子科技大学官网（www.xidian.edu.cn）校园导游·教学楼群航拍",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://www.xidian.edu.cn/images/13/08/08/1rhrgmdqj3/x57.jpg",
+        "attribution": "西安电子科技大学官网（www.xidian.edu.cn）校园导游·教学楼与花田",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://www.xidian.edu.cn/images/13/08/08/1rhrgmdqj3/x18.jpg",
+        "attribution": "西安电子科技大学官网（www.xidian.edu.cn）校园导游·南校区东门",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "njupt",
+    "kind": "photo",
+    "sources": [
+      {
+        "url": "https://www.njupt.edu.cn/_upload/article/images/be/48/c6277d5c43548218935d03b183d6/541b416a-cb14-4387-b70c-63339644a227.png",
+        "attribution": "南京邮电大学官网（www.njupt.edu.cn）荷塘与古亭",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://www.njupt.edu.cn/_upload/article/images/cc/d2/94ca0a934b179365e9acb5ece9b5/c4688327-c533-48b0-87ef-76bfe9b56038.png",
+        "attribution": "南京邮电大学官网（www.njupt.edu.cn）校园秋色",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://www.njupt.edu.cn/_upload/article/images/bf/f2/41b4c524483d9130400714a61bcb/b41e5dba-84fa-4313-8e92-37a03000f51c.png",
+        "attribution": "南京邮电大学官网（www.njupt.edu.cn）校园风光",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://gonghui.njupt.edu.cn/_upload/article/images/c7/6d/7816a2b94b6d84dd5368648c3b33/48d00d6e-65a5-456c-b12e-5b1c3e0ec02b.jpg",
+        "attribution": "南京邮电大学工会·教职工摄影作品（山水南邮）",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://gonghui.njupt.edu.cn/_upload/article/images/c7/6d/7816a2b94b6d84dd5368648c3b33/42344104-ed5c-4124-b7b8-c4c3c84c2673.jpg",
+        "attribution": "南京邮电大学工会·教职工摄影作品（校园风光）",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://gonghui.njupt.edu.cn/_upload/article/images/c7/6d/7816a2b94b6d84dd5368648c3b33/f8f42505-685a-45aa-b4b0-94a5e77cdc49.jpg",
+        "attribution": "南京邮电大学工会·教职工摄影作品（仙林校区）",
+        "license": "校方官网"
+      }
+    ]
   }
 ]
