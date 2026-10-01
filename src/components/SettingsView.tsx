@@ -1114,8 +1114,9 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
                           alt="校徽"
                           onLoad={(e) =>
                             setEmblemMetrics({
-                              // 与 hero 同口径：优先元素真实解析地址，回落渲染用的 emblemSrc
-                              src: e.currentTarget.currentSrc || e.currentTarget.src || emblemSrc,
+                              // 与 hero 同口径：存入渲染绑定值本身（= 比对用的 emblemSrc），
+                              // 不用 DOM 解析地址，避免自定义 scheme 序列化差异导致配对恒失配
+                              src: emblemSrc,
                               ratio: resolveEmblemRatio(e.currentTarget.naturalWidth, e.currentTarget.naturalHeight)
                             })
                           }

@@ -3,7 +3,8 @@
  * - 图片三级回退：image 非空 → <img> + .hero-mask + .credit；为 null（或 onError）→ 纯色渐变 + 校训
  * - 校徽：emblem 非空用图（外包白色圆形底盘 + 品牌色细环，外径 82px，避免压在渐变/校园图上对比度不足）；
  *   否则内联 SVG 品牌色实心徽章盘 + 白色外环 + 校名前两字（正经徽章，非一眼占位）
- * - V3.2 校徽自适应裁切：14/17 的入库校徽是「左圆徽 + 右校名」的横版组合标识，
+ * - V3.2 校徽自适应裁切：18 张入库校徽里 13 张是「左圆徽 + 右校名」的横版组合标识
+ *   （QA 逐字节实测口径；近正方形 5 张走 contain），
  *   contain 塞进 62px 圆形底盘会被压成小横条 —— 故在 <img onLoad> 里读 naturalWidth/naturalHeight
  *   算出真实宽高比，渲染层派生成 .emblem-fit-left / .emblem-fit-top / contain 三档
  *   （纯派生，绝不写回数据文件；阈值逻辑见 src/lib/emblemFit.ts）
@@ -179,10 +180,12 @@ const UniversityHeroCard: React.FC<UniversityHeroCardProps> = ({
                   onError={() => setEmblemFailed(true)}
                   onLoad={(e) =>
                     setEmblemMetrics({
-                      // 口径：优先取元素真实解析后的地址（currentSrc 覆盖 srcset 场景，
-                      // src 覆盖相对路径被解析成绝对地址的场景），都不成立再回落渲染用的 url，
-                      // 保证「存进去的 src」与「派生时比对用的 emblemSrc」同一口径。
-                      src: e.currentTarget.currentSrc || e.currentTarget.src || emblemSrc,
+                      // 存入的必须是**渲染绑定值本身**（= 派生比对用的 emblemSrc），
+                      // 不能换成 e.currentTarget.currentSrc / .src —— 那是 URL 序列化结果，
+                      // 对 Electron 自定义的 themeimg:// scheme 无引擎级字节一致保证；
+                      // 一旦两侧不等，配对恒失配 → 恒 null → 永久 contain（QA DEFECT-4）。
+                      // 若将来真要用 srcset，须两侧同时做 URL 归一化，不能只归一存储侧。
+                      src: today.emblem!.url,
                       ratio: resolveEmblemRatio(e.currentTarget.naturalWidth, e.currentTarget.naturalHeight)
                     })
                   }
