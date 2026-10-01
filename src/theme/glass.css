@@ -1,0 +1,80 @@
+/**
+ * 毛玻璃统一参数（V2 F21 / 架构 v2 §2.3，主理人裁决②：仅浅/深两套，不逐主题调色）
+ * - glass-light / glass-dark：定义 CSS 变量（由 App 根容器按背景择一下发，组件内不自行判断）
+ * - glass-card：卡片类（MUI Card 挂 className="glass-card"）
+ * 颜色只读 CSS 变量（--glass-bg/--glass-text），禁止硬编码白底黑字（共享知识 §8.1）
+ */
+.glass-light {
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-blur: 14px;
+  --glass-border: rgba(255, 255, 255, 0.65);
+  --glass-text: #1f2937;
+}
+
+.glass-dark {
+  --glass-bg: rgba(17, 24, 39, 0.55);
+  --glass-blur: 14px;
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-text: #f3f4f6;
+}
+
+/* =============================================================
+ * V3 T04 · 卡片不透明度可覆写（UiPrefs.cardAlpha）
+ *
+ * 上面两套 .glass-light / .glass-dark 的 `--glass-bg` 是**基准值**（alpha 0.55），
+ * 保持原样不动（qa-v2-theme.test.ts 对这两块做逐字断言）。
+ * 下面追加一条**更晚出现、同特异性**的规则，用 `--glass-bg-rgb`（有色分量，不含 alpha）
+ * ＋ `--glass-bg-alpha`（alpha 分量）重新拼出 `--glass-bg`：
+ *   - `--glass-bg-rgb` 按 light / dark 场景分别给出（保持原深/浅色值）；
+ *   - `--glass-bg-alpha` 默认为 0.55（= 原基准 alpha），运行时由 src/theme/uiPrefs.ts
+ *     写入 :root（60%→0.30 … 100%→1.00）。
+ * 因两条规则特异性相同、本规则靠后，故本规则胜出 → 滑块调整即时生效。
+ * ============================================================= */
+.glass-light {
+  --glass-bg: rgba(var(--glass-bg-rgb), var(--glass-bg-alpha, 0.55));
+}
+
+.glass-dark {
+  --glass-bg: rgba(var(--glass-bg-rgb), var(--glass-bg-alpha, 0.55));
+}
+
+.glass-light { --glass-bg-rgb: 255, 255, 255; }
+.glass-dark  { --glass-bg-rgb: 17, 24, 39; }
+
+/* =============================================================
+ * V3 T04 · 毛玻璃模糊强度可覆写（UiPrefs.blurPx）
+ *
+ * ⚠️ 为什么必须用「派生」而不是让 JS 直接覆写 `--glass-blur`：
+ *   主界面根节点本身就是 `.glass-light`（src/App.tsx:305-306）。CSS 规则规定
+ *   **元素上「直接声明的值」永远胜过「从祖先继承来的值」**。JS 把 `--glass-blur`
+ *   写在 `<html>`（documentElement）上，对 `.glass-light` 这个元素而言只是**继承值**，
+ *   会被它上面第 9 / 16 行**直接声明**的 `--glass-blur: 14px` 击败 → 滑杆永远无效。
+ *   （同理 `--glass-bg-alpha` 之所以此前能生效，正是因为 `.glass-light` 没有直接声明它。）
+ *
+ * 修法与 `--glass-bg` 完全一致：作用域内不写死成品值，改为「继承值优先、基准值兜底」：
+ *   `--glass-blur: var(--glass-blur-user, 14px)`
+ *   - `--glass-blur-user` ：继承自 :root（由 uiPrefs.ts 写入），未设置时回落到基准 14px；
+ *   - 本规则靠后且与基准规则同特异性 → 胜出，且不再「直接声明成品值」→ 继承值畅通。
+ * ============================================================= */
+.glass-light {
+  --glass-blur: var(--glass-blur-user, 14px);
+}
+
+.glass-dark {
+  --glass-blur: var(--glass-blur-user, 14px);
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  color: var(--glass-text);
+  border-radius: 12px;
+}
+
+/* 深色玻璃下的次级文字提亮，保证可读性 */
+.glass-dark .glass-card .MuiTypography-colorTextSecondary,
+.glass-dark .glass-card [class*='textSecondary'] {
+  color: rgba(243, 244, 246, 0.72) !important;
+}

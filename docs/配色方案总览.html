@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>院校品牌配色总览 · 信息与通信工程</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-soft: #f8f9fb;
+    --text: #1f2328;
+    --text-soft: #57606a;
+    --text-muted: #8b949e;
+    --line: #e4e7eb;
+    --line-strong: #d0d7de;
+    --accent: #003690;
+    --ok-bg: #eaf6ec;
+    --ok-line: #c2e2c7;
+    --ok-text: #1a7f37;
+    --warn-bg: #fdf6e3;
+    --warn-line: #f0e0b6;
+    --warn-text: #9a6700;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+      "Liberation Mono", monospace;
+    font-size: 0.92em;
+    letter-spacing: 0.01em;
+  }
+  .muted { color: var(--text-muted); }
+  .page { max-width: 1080px; margin: 0 auto; padding: 40px 28px 72px; }
+
+  /* ---- Header ---- */
+  .page-head { border-bottom: 1px solid var(--line); padding-bottom: 24px; margin-bottom: 28px; }
+  .page-title { font-size: 28px; line-height: 1.25; margin: 0 0 8px; letter-spacing: -0.01em; }
+  .page-sub { margin: 0 0 18px; color: var(--text-soft); max-width: 720px; }
+  .meta-grid { display: flex; flex-wrap: wrap; gap: 10px 20px; font-size: 13px; color: var(--text-soft); }
+  .meta-item { display: inline-flex; align-items: baseline; gap: 6px; }
+  .meta-k { color: var(--text-muted); }
+  .stat-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+  .stat {
+    background: var(--bg-soft); border: 1px solid var(--line);
+    border-radius: 10px; padding: 10px 16px; min-width: 132px;
+  }
+  .stat-num { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+  .stat-lbl { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .stat-num.accent { color: var(--accent); }
+  .stat-num.ok { color: var(--ok-text); }
+  .stat-num.warn { color: var(--warn-text); }
+  .caliber-note {
+    margin: 18px 0 0; padding: 12px 16px;
+    background: var(--bg-soft); border: 1px solid var(--line);
+    border-left: 3px solid var(--accent); border-radius: 8px;
+    font-size: 12.8px; color: var(--text-soft); line-height: 1.65;
+  }
+  .caliber-note b { color: var(--text); }
+
+  /* ---- Legend ---- */
+  .legend { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; margin-bottom: 34px; }
+  .legend h2 { font-size: 14px; margin: 0 0 12px; letter-spacing: 0.02em; text-transform: uppercase; color: var(--text-soft); }
+  .legend ol { margin: 0; padding-left: 20px; }
+  .legend li { margin-bottom: 8px; color: var(--text); }
+  .legend li:last-child { margin-bottom: 0; }
+  .legend code { background: #eef1f4; border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; font-size: 12px; }
+  .pill { display: inline-block; border-radius: 999px; padding: 1px 9px; font-size: 12px; border: 1px solid transparent; }
+  .pill-ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-text); }
+  .pill-warn { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-text); }
+
+  /* ---- Groups ---- */
+  .group { margin-bottom: 38px; }
+  .group-title { display: flex; align-items: baseline; gap: 10px; font-size: 17px; margin: 0 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .group-level { font-weight: 600; letter-spacing: -0.01em; }
+  .group-count { font-size: 13px; color: var(--text-muted); font-weight: 400; }
+  .group-note { margin: -8px 0 14px; font-size: 12.3px; color: var(--text-muted); }
+  .card-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+  @media (min-width: 900px) { .card-grid { grid-template-columns: 1fr 1fr; } }
+
+  /* ---- Card ---- */
+  .card { border: 1px solid var(--line); border-radius: 14px; background: #fff; padding: 20px 22px 18px; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03); }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 16px; }
+  .card-name { font-size: 19px; margin: 0; letter-spacing: -0.01em; }
+  .card-en { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .card-badges { flex: none; }
+  .badge-level { display: inline-block; border-radius: 7px; padding: 3px 11px; font-size: 13px; font-weight: 600; border: 1px solid transparent; }
+  .badge-level.small { padding: 1px 8px; font-size: 12px; }
+  .tier-a { background: #eef3fb; border-color: #ccdcf3; color: #17457f; }
+  .tier-b { background: #f3f1fb; border-color: #ddd8f2; color: #4a3d8f; }
+  .tier-c { background: #f4f5f7; border-color: #e0e3e8; color: #57606a; }
+  .badge-level.muted { background: #f4f5f7; border-color: var(--line-strong); color: var(--text-muted); font-weight: 500; }
+
+  /* ---- Swatches ---- */
+  .swatch-grid { display: flex; gap: 34px; margin-bottom: 16px; }
+  .swatch-unit { text-align: left; }
+  .swatch { border-radius: 12px; display: block; }
+  .swatch.boxed { box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06); }
+  .swatch.empty { background: repeating-linear-gradient(45deg, #f1f3f5, #f1f3f5 6px, #e9ecef 6px, #e9ecef 12px); color: var(--text-muted); display: flex; align-items: center; justify-content: center; border: 1px dashed var(--line-strong); }
+  .swatch-label { font-size: 12px; color: var(--text-muted); margin-top: 8px; }
+  .swatch-hex { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; color: var(--text); margin-top: 1px; }
+
+  /* ---- 4-colour strip ---- */
+  .strip { display: grid; grid-template-columns: repeat(4, 1fr); border-radius: 10px; overflow: hidden; border: 1px solid var(--line); margin-bottom: 16px; }
+  .strip-cell { min-height: 62px; padding: 8px 10px; display: flex; flex-direction: column; justify-content: space-between; }
+  .strip-top { font-size: 11px; color: rgba(255,255,255,0.92); text-shadow: 0 1px 2px rgba(0,0,0,0.25); }
+  .strip-bottom { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; color: rgba(255,255,255,0.98); text-shadow: 0 1px 2px rgba(0,0,0,0.28); }
+  .strip-empty { color: var(--text-muted); }
+
+  /* ---- Live preview ---- */
+  .preview-block { border: 1px dashed var(--line-strong); border-radius: 10px; padding: 14px 16px; background: var(--bg-soft); margin-bottom: 16px; }
+  .preview-title { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; letter-spacing: 0.02em; }
+  .hero-bar { height: 34px; border-radius: 8px; display: flex; align-items: center; padding: 0 14px; margin-bottom: 12px; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05); }
+  .hero-bar-text { font-size: 12px; font-weight: 500; letter-spacing: 0.01em; }
+  .preview-row { display: flex; flex-wrap: wrap; gap: 26px; }
+  .preview-item { display: flex; flex-direction: column; gap: 6px; }
+  .task-chip { display: inline-flex; align-items: center; gap: 7px; border-radius: 7px; padding: 6px 13px; }
+  .task-chip-dot { width: 7px; height: 7px; border-radius: 50%; }
+  .task-chip-text { font-size: 12.5px; font-weight: 500; }
+  .cell-chip { border-radius: 7px; padding: 9px 18px; display: inline-flex; align-items: center; justify-content: center; }
+  .cell-chip-text { font-size: 12.5px; font-weight: 600; }
+  .preview-caption { font-size: 11px; color: var(--text-muted); }
+  .preview-empty-note { font-size: 12.5px; color: var(--text-muted); }
+
+  /* ---- Source ---- */
+  .source-block { border-top: 1px solid var(--line); padding-top: 13px; margin-bottom: 14px; }
+  .source-label { font-size: 11.5px; color: var(--text-muted); letter-spacing: 0.03em; text-transform: uppercase; margin-bottom: 5px; }
+  .source-text { font-size: 12.8px; color: var(--text-soft); line-height: 1.65; }
+
+  /* ---- Empty brand ---- */
+  .empty-brand { display: flex; gap: 14px; align-items: flex-start; border: 1px dashed var(--line-strong); background: var(--bg-soft); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  .empty-brand-icon { font-size: 26px; color: var(--text-muted); line-height: 1; }
+  .empty-brand-text { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--text-soft); }
+  .empty-brand-text strong { color: var(--text); font-size: 13.5px; }
+
+  /* ---- Card footer ---- */
+  .card-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); padding-top: 13px; }
+  .cal { font-size: 12.5px; border-radius: 7px; padding: 4px 10px; border: 1px solid transparent; }
+  .cal-ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-text); }
+  .cal-approx { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-text); }
+  .cal-empty { background: #f4f5f7; border-color: var(--line-strong); color: var(--text-muted); }
+  .tick, .dot { font-weight: 700; margin-right: 2px; }
+  .rot { font-size: 12px; color: var(--text-soft); }
+  .rot-in { color: var(--accent); }
+  .rot-out { color: var(--text-muted); }
+
+  /* ---- Bottom sections ---- */
+  .section { margin-top: 46px; }
+  .section-title { font-size: 18px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .section-sub { color: var(--text-soft); font-size: 13px; margin: 0 0 18px; }
+  .pending-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .pending-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 13px 18px; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .pending-list li:last-child { border-bottom: none; }
+  .pending-name { font-weight: 600; }
+  .pending-id { color: var(--text-muted); }
+  .pending-todo { color: var(--text-soft); }
+
+  .table-wrap { border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; }
+  .summary-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .summary-table th, .summary-table td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .summary-table th { background: var(--bg-soft); font-weight: 600; color: var(--text-soft); font-size: 12px; letter-spacing: 0.02em; position: sticky; top: 0; }
+  .summary-table tbody tr:last-child td { border-bottom: none; }
+  .summary-table td.center, .summary-table th:nth-child(3),
+  .summary-table th:nth-child(6), .summary-table th:nth-child(7) { text-align: center; }
+  .cell-ok { color: var(--ok-text); font-weight: 700; }
+  .cell-no { color: var(--text-muted); }
+
+  .page-foot { margin-top: 42px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12px; color: var(--text-muted); }
+  .page-foot a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="page-head">
+    <h1 class="page-title">院校品牌配色总览</h1>
+    <p class="page-sub">
+      本页汇总「信息与通信工程」（教育部第四轮学科评估 0810）相关院校的<b>官方品牌配色</b>，
+      供人工复核每所院校的主色 / 辅色 / 浅色 / 深色与实际应用效果。所有色值直接取自数据集，未作任何改动。
+    </p>
+    <div class="meta-grid">
+      <span class="meta-item"><span class="meta-k">数据版本</span><span class="mono">2026.09</span></span>
+      <span class="meta-item"><span class="meta-k">更新日期</span><span class="mono">2026-09-30</span></span>
+      <span class="meta-item"><span class="meta-k">页面生成</span><span class="mono">2026-09-30</span></span>
+    </div>
+    <div class="meta-grid" style="margin-top:8px;">
+      <span class="meta-item" style="max-width:900px; color: var(--text-soft);">
+        <span class="meta-k">修订说明</span>2026.09 rev.4 — 2026-09-30：按「信息与通信工程」第四轮评估 A- 及以上范围补齐 7 所院校官方品牌色（西电/哈工大/北航/国科大/电科/北理工/国防科大），并顺带补齐北大/天大/南邮 3 所 B+ 院校；每所均写入 colorSource 官方出处与 colorCalibrated 校准标记。规则：单色为默认，仅官方存在两种标准色时给辅助色（西电）。
+      </span>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><div class="stat-num">20</div><div class="stat-lbl">院校总数</div></div>
+      <div class="stat"><div class="stat-num ok">16</div><div class="stat-lbl">已配色</div></div>
+      <div class="stat"><div class="stat-num warn">4</div><div class="stat-lbl">待补配色</div></div>
+      <div class="stat"><div class="stat-num accent">12 / 12</div><div class="stat-lbl">A- 及以上已全覆盖</div></div>
+      <div class="stat"><div class="stat-num">8</div><div class="stat-lbl">已校准（官方 RGB/HEX）</div></div>
+    </div>
+    <p class="caliber-note">
+      <b>A- 及以上本库收录 12 所（12/12 已配色）</b>。教育部第四轮评估该档实际为 <b>13 所</b> ——
+      另有<b>解放军理工大学、解放军信息工程大学</b>两所军队院校，因其官方 VI 配色不可公开考证，未纳入本库。
+    </p>
+  </header>
+
+  <section class="legend">
+    <h2>配色规则说明</h2>
+    <ol>
+      <li><b>单色为默认。</b>仅当该校官方确实存在两种标准色（如双主色 VI）时才给出辅色；否则辅色由主色按<b>同色相加深</b>自动派生。</li>
+      <li><b>辅色的三个功能角色。</b>辅色在应用中同时承担：① 学习任务色 <code>--type-task</code>；② Hero 渐变条的第二色；③ 课表格子 C 档底色。无官方辅色时，三者统一使用同一「同色相加深」派生色，保证视觉一致。</li>
+      <li><b>「校准」标记含义。</b><span class="pill pill-ok">已校准</span> = 色值来自官方公布的 RGB/HEX；
+        <span class="pill pill-warn">近似色</span> = 官方仅公布 CMYK 或未公布任何数值，当前 hex 为按公式近似推导，需人工复核。</li>
+      <li><b>缺色回退。</b>未考证到官方色的院校，应用界面回退到默认色 <code>#003690</code>（北京交通大学蓝）。</li>
+    </ol>
+  </section>
+
+  
+      <section class="group">
+        <h2 class="group-title">
+          <span class="group-level">A+</span>
+          <span class="group-count">2 所</span>
+        </h2>
+        <p class="group-note">官方 A+ 共 2 所，本库全部收录。</p>
+        <div class="card-grid">
+    <article class="card" id="card-bupt">
+      <header class="card-head">
+        <div class="card-names">
+          <h3 class="card-name">北京邮电大学</h3>
+          <div class="card-en">Beijing University of Posts and Telecommunications</div>
+        </div>
+        <div class="card-badges">
+          <span class="badge-level tier-a">A+</span>
+        </div>
+      </header>
+      
+      <div class="swatch-grid">
+        
+      <div class="swatch-unit">
+        <div class="swatch boxed" style="width:56px;height:56px;background:#003399;"></div>
+        <div class="swatch-label">主色 primary</div><div class="swatch-hex">#003399</div>
+      </div>
+        
+      <div class="swatch-unit">
+        <div class="swatch boxed" style="width:56px;height:56px;background:#C82910;"></div>
+        <div class="swatch-label">辅色 secondary</div><div class="swatch-hex">#C82910</div>
+      </div>
+      </div>
+      <div class="strip">
+        <div class="strip-cell" style="background:#003399;">
+          <div class="strip-top">主色 primary</div>
+          <div class="strip-bottom">#003399</div>
+        </div>
+        <div class="strip-cell" style="background:#C82910;">
+          <div class="strip-top">辅色 secondary</div>
+          <div class="strip-bottom">#C82910</div>
+        </div>
+        <div class="strip-cell" style="background:#E0E7F3;">
+          <div class="strip-top">浅色 tint</div>
+          <div class="strip-bottom">#E0E7F3</div>
+        </div>
+        <div class="strip-cell" style="background:#001E59;">
+          <div class="strip-top">深色 deep</div>
+          <div class="strip-bottom">#001E59</div>
+        </div></div>
+      
+      <div class="preview-block">
+        <div class="preview-title">实机效果预览</div>
+        <div class="hero-bar" style="background:linear-gradient(90deg, #003399 0%, #C82910 100%);">
+          <span class="hero-bar-text" style="color:#ffffff;">Hero 渐变（primary → secondary）</span>
+        </div>
+        <div class="preview-row">
+          <div class="preview-item">
+            <div class="task-chip" style="background:#C82910;">
+              <span class="task-chip-dot" style="background:#ffffff;"></span>
+              <span class="task-chip-text" style="color:#ffffff;">学习任务色</span>
+            </div>
+            <div class="preview-caption">学习任务色 · <span class="mono">#C82910</span></div>
+          </div>
+          <div class="preview-item">
+            <div class="cell-chip" style="background:#C82910;">
+              <span class="cell-chip-text" style="color:#ffffff;">C 档</span>
+            </div>
+            <div class="preview-caption">课表格子 C 档底色 · <span class="mono">#C82910</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="source-block">
+        <div class="source-label">官方出处</div>
+        <div class="source-text">北京邮电大学视觉形象识别系统官网 vi.bupt.edu.cn：标准色「北邮蓝」PANTONE 661C / CMYK C100 M60 Y0 K0 / RGB(0,51,153)；辅助色「中国红」#C82910</div>
+      </div>
+      <footer class="card-foot">
+        <div class="cal cal-ok"><span class="tick">✓</span> 已校准 · 官方 RGB/HEX</div>
+        <span class="rot rot-in">参与每日轮播</span>
+      </footer>
+    </article>
+    <article class="card" id="card-uestc">
+      <header class="card-head">
+        <div class="card-names">
+          <h3 class="card-name">电子科技大学</h3>
+          <div class="card-en">University of Electronic Science and Technology of China</div>
+        </div>
+        <div class="card-badges">
+          <span class="badge-level tier-a">A+</span>
+        </div>
+      </header>
+      
+      <div class="swatch-grid">
+        
+      <div class="swatch-unit">
+        <div class="swatch boxed" style="width:56px;height:56px;background:#0060ED;"></div>
+        <div class="swatch-label">主色 primary</div><div class="swatch-hex">#0060ED</div>
+      </div>
+        
+      <div class="swatch-unit">
+        <div class="swatch boxed" style="width:56px;height:56px;background:#043C8E;"></div>
+        <div class="swatch-label">辅色 secondary</div><div class="swatch-hex">#043C8E</div>
+      </div>
+      </div>
+      <div class="strip">
+        <div class="strip-cell" style="background:#0060ED;">
+          <div class="strip-top">主色 primary</div>
+          <div class="strip-bottom">#0060ED</div>
+        </div>
+        <div class="strip-cell" style="background:#043C8E;">
+          <div class="strip-top">辅色 secondary</div>
+          <div class="strip-bottom">#043C8E</div>
+        </div>
+        <div class="strip-cell" style="background:#E0ECFD;">
+          <div class="strip-top">浅色 tint</div>
+          <div class="strip-bottom">#E0ECFD</div>
+        </div>
+        <div class="strip-cell" style="background:#003889;">
+          <div class="strip-top">深色 deep</div>
+          <div class="strip-bottom">#003889</div>
+        </div></div>
+      
+      <div class="preview-block">
+        <div class="preview-title">实机效果预览</div>
+        <div class="hero-bar" style="background:linear-gradient(90deg, #0060ED 0%, #043C8E 100%);">
+          <span class="hero-bar-text" style="color:#ffffff;">Hero 渐变（primary → secondary）</span>
+        </div>
+        <div class="preview-row">
+          <div class="preview-item">
+            <div class="task-chip" style="background:#043C8E;">
+              <span class="task-chip-dot" style="background:#ffffff;"></span>
+              <span class="task-chip-text" style="color:#ffffff;">学习任务色</span>
+            </div>
+            <div class="preview-caption">学习任务色 · <span class="mono">#043C8E</span></div>
+          </div>
+          <div class="preview-item">
+            <div class="cell-chip" style="background:#043C8E;">
+              <span class="cell-chip-text" style="color:#ffffff;">C 档</span>
+            </div>
+            <div class="preview-caption">课表格子 C 档底色 · <span class="mono">#043C8E</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="source-block">
+        <div class="source-label">官方出处</div>
+        <div class="source-text">电子科技大学视觉形象识别系统（vi.uestc.edu.cn，需校园网访问）。成电蓝 PANTONE 2945C / CMYK C100 M70 Y0 K0，对应 rgb(0,96,237) = #0060ED。官方 VI 站校外 403，CMYK/PANTONE 取自公开转载，RGB 为 ICC 换算推算值。</div>
+      </div>
+      <footer class="card-foot">
+        <div class="cal cal-approx"><span class="dot">▲</span> 近似色 · 官方仅给 CMYK 或未公布数值，当前 hex 为公式近似推导</div>
+        <span class="rot rot-in">参与每日轮播</span>
+      </footer>
+    </article></div>
+      </section>
+      <section class="group">
+        <h2 class="group-title">
+          <span class="group-level">A</span>
+          <span class="group-count">5 所</span>
+        </h2>
+        <p class="group-note">官方 A 共 4 所（清华、上海交大、西电、国防科大），本库全部收录；另将中国科学院大学（科研机构参评，评级 A）一并列入。</p>
+        <div class="card-grid">
+    <article class="card" id="card-tsinghua">
+      <header class="card-head">
+        <div class="card-names">
+          <h3 class="card-name">清华大学</h3>
+          <div class="card-en">Tsinghua University</div>
+        </div>
+        <div class="card-badges">
+          <span class="badge-level tier-a">A</span>
+        </div>
+      </header>
+      
+      <div class="swatch-grid">
+        
+      <div class="swatch-unit">
+        <div class="swatch boxed" style="width:56px;height:56px;background:#660874;"></div>
+        <div class="swatch-label">主色 primary</div><div class="swatch-hex">#660874</div>
+      </div>
+        
+      <div class="swatch-unit">
+        <div class="swatch boxed" style="width:56px;height:56px;background:#D93379;"></div>
+        <div class="swatch-label">辅色 secondary</div><div class="swatch-hex">#D93379</div>
+      </div>
+      </div>
+      <div class="strip">
+        <div class="strip-cell" style="background:#660874;">
+          <div class="strip-top">主色 primary</div>
+          <div class="strip-bottom">#660874</div>
+        </div>
+        <div class="strip-cell" style="background:#D93379;">
+          <div class="strip-top">辅色 secondary</div>
+          <div class="strip-bottom">#D93379</div>
+        </div>
+        <div class="strip-cell" style="background:#EDE1EE;">
+          <div class="strip-top">浅色 tint</div>
+          <div class="strip-bottom">#EDE1EE</div>
+        </div>
+        <div class="strip-cell" style="background:#3B0543;">
+          <div class="strip-top">深色 deep</div>
+          <div class="strip-bottom">#3B0543</div>
+        </div></div>
+      
+      <div class="preview-block">
+        <div class="preview-title">实机效果预览</div>
+        <div class="hero-bar" style="background:linear-gradient(90deg, #660874 0%, #D93379 100%);">
+          <span class="hero-bar-text" style="color:#ffffff;">Hero 渐变（primary → secondary）</span>
+        </div>
+        <div class="preview-row">
+          <div class="preview-item">
+            <div class="task-chip" style="background:#D93379;">
+              <span class="task-chip-dot" style="background:#ffffff;"></span>
+              <span class="task-chip-text" style="color:#ffffff;">学习任务色</span>
+            </div>
+            <div class="preview-caption">学习任务色 · <span class="mono">#D93379</span></div>
+          </div>
+          <div class="preview-item">
+            <div class="cell-chip" style="background:#D93379;">
+              <span class="cell-chip-text" style="color:#ffffff;">C 档</span>
+            </div>
+            <div class="preview-caption">课表格子 C 档底色 · <span class="mono">#D93379</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="source-block">
+        <div class="source-label">官方出处</div>
+        <div class="source-text">学校视觉识别系统（清华紫），由需求方预先确认</div>
+      </div>
+      <footer class="card-foot">
+        <div class="cal cal-ok"><span class="tick">✓</span> 已校准 · 官方 RGB/HEX</div>
+        <span class="rot rot-in">参与每日轮播</span>
+      </footer>
+    </article>
+    <article class="card" id="card-sjtu">
+      <header class="card-head">
+        <div class="card-names">
+          <h3 class="card-name">上海交通大学</h3>
+          <div class="card-en">Shanghai Jiao Tong University</div>
+        </div>
+        <div class="card-badges">
+          <span class="badge-level tier-a">A</span>
+        </div>
+      </header>
+      
+      <div class="swatch-grid">
+        
+      <div class="swatch-unit">
+        <div class="swatch boxed" style="width:56px;height:56px;background:#C8161E;"></div>
+        <div class="swatch-label">主色 primary</div><div class="swatch-hex">#C8161E</div>
+      </div>
+        
+      <div class="swatch-unit">
+        <div class="swatch boxed" style="width:56px;height:56px;background:#003B71;"></div>
+        <div class="swatch-label">辅色 secondary</div><div class="swatch-hex">#003B71</div>
+      </div>
+      </div>
+      <div class="strip">
+        <div class="strip-cell" style="background:#C8161E;">
+          <div class="strip-top">主色 primary</div>
+          <div class="strip-bottom">#C8161E</div>
+        </div>
+        <div class="strip-cell" style="background:#003B71;">
+          <div class="strip-top">辅色 secondary</div>
+          <div class="strip-bottom">#003B71</div>
+        </div>
+        <div class="strip-cell" style="background:#F8E3E4;">
+          <div class="strip-top">浅色 tint</div>
+          <div class="strip-bottom">#F8E3E4</div>
+        </div>
+        <div class="strip-cell" style="background:#740D11;">
+          <div class="strip-top">深色 deep</div>
+          <div class="strip-bottom">#740D11</div>
+        </div></div>
+      
+      <div class="preview-block">
+        <div class="preview-title">实机效果预览</div>
+        <div class="hero-bar" style="background:linear-gradient(90deg, #C8161E 0%, #003B71 100%);">
+          <span class="hero-bar-text" style="color:#ffffff;">Hero 渐变（primary → secondary）</span>
+        </div>
+        <div class="preview-row">
+          <div class="preview-item">
+            <div class="task-chip" style="background:#003B71;">
+              <span class="task-chip-dot" style="background:#ffffff;"></span>
+              <span class="task-chip-text" style="color:#ffffff;">学习任务色</span>
+            </div>
+            <div class="preview-caption">学习任务色 · <span class="mono">#003B71</span></div>
+          </div>
+          <div class="preview-item">
+            <div class="cell-chip" style="background:#003B71;">
+              <span class="cell-chip-text" style="color:#ffffff;">C 档</span>
+            </div>
+            <div class="preview-caption">课表格子 C 档底色 · <span class="mono">#003B71</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="source-block">
+        <div class="source-label">官方出处</div>
+        <div class="source-text">学校视觉识别系统（交大红），由需求方预先确认</div>
+      </div>
+      <footer class="card-foot">
+        <div class="cal cal-ok"><span class="tick">✓</span> 已校准 · 官方 RGB/HEX</div>
+        <span class="rot rot-in">参与每日轮播</span>
+      </footer>
+    </article>
+    <article class="card" id="card-xidian">
+      <header class="card-head">
+        <div class="card-names">
+          <h3 class="card-name">西安电子科技大学</h3>
+          <div class="card-en">Xidian University</div>
+        </div>
+        <div class="card-badges">
+          <span class="badge-level tier-a">A</span>
+        </div>
+      </header>
+      
+      <div class="swatch-grid">
+        
+      <div class="swatch-unit">
+        <div class="swatch boxed" style="width:56px;height:56px;background:#AF2125;"></div>
+        <div class="swatch-label">主色 primary</div><div class="swatch-hex">#AF2125</div>
+      </div>
+        
+      <div class="swatch-unit">
+        <div class="swatch boxed" style="width:56px;height:56px;background:#004182;"></div>
+        <div class="swatch-label">辅色 secondary</div><div class="swatch-hex">#004182</div>
+      </div>
+      </div>
+      <div class="strip">
+        <div class="strip-cell" style="background:#AF2125;">
+          <div class="strip-top">主色 primary</div>
+          <div class="strip-bottom">#AF2125</div>
+        </div>
+        <div class="strip-cell" style="background:#004182;">
+          <div class="strip-top">辅色 secondary</div>
+          <div class="strip-bottom">#004182</div>
+        </div>
+        <div class="strip-cell" style="background:#F5E4E5;">
+          <div class="strip-top">浅色 tint</div>
+          <div class="strip-bottom">#F5E4E5</div>
+        </div>
+        <div class="strip-cell" style="background:#661315;">
+          <div class="strip-top">深色 deep</div>
+          <div class="strip-bottom">#661315</div>
+        </div></div>
+      
+      <div class="preview-block">
+        <div class="preview-title">实机效果预览</div>
+        <div class="hero-bar" style="background:linear-gradient(90deg, #AF2125 0%, #004182 100%);">
+          <span class="hero-bar-text" style="color:#ffffff;">Hero 渐变（primary → secondary）</span>
+        </div>
+        <div class="preview-row">
+          <div class="preview-item">
+            <div class="task-chip" style="background:#004182;">
+              <span class="task-chip-dot" style="background:#ffffff;"></span>
+              <span class="task-chip-text" style="color:#ffffff;">学习任务色</span>
+            </div>
+            <div class="preview-caption">学习任务色 · <span class="mono">#004182</span></div>
+          </div>
+          <div class="preview-item">
+            <div class="cell-chip" style="background:#004182;">
+              <span class="cell-chip-text" style="color:#ffffff;">C 档</span>
+            </div>
+            <div class="preview-caption">课表格子 C 档底色 · <span class="mono">#004182</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="source-block">
+        <div class="source-label">官方出处</div>
+        <div class="source-text">《西安电子科技大学章程》第一百零九条：学校标准色有西电红、西电蓝两种。西电红（CMYK C0 M100 Y100 K20，RGB R175 G33 B37，Pantone S88-1CVS）= #AF2125；西电蓝（CMYK C100 M70 Y0 K10，RGB R0 G65 B130，Pantone S197-1CVS）= #004182。章程两种并列无主次，此处以校徽主体色（红）为主色。</div>
+      </div>
+      <footer class="card-foot">
+        <div class="cal cal-ok"><span class="tick">✓</span> 已校准 · 官方 RGB/HEX</div>
+        <span class="rot rot-in">参与每日轮播</span>
+      </footer>
+    </article>
+    <article class="card" id="card-nudt">
+      <header class="card-head">
+        <div class="card-names">
+          <h3 class="card-name">国防科技大学</h3>
+          <div class="card-en">National University of Defense Technology</div>
+        </div>
+        <div class="card-badges">
+          <span class="badge-level tier-a">A</span>
+        </div>
+      </header>
+      
+      <div class="swatch-grid">
+        
+      <div class="swatch-unit">
+        <div class="swatch boxed" style="width:56px;height:56px;background:#C8102E;"></div>
+        <div class="swatch-label">主色 primary</div><div class="swatch-hex">#C8102E</div>
+      </div>
+        
+      <div class="swatch-unit">
+        <div class="swatch boxed" style="width:56px;height:56px;background:#700C1C;"></div>
+        <div class="swatch-label">辅色 secondary</div><div class="swatch-hex">#700C1C</div>
+      </div>
+      </div>
+      <div class="strip">
+        <div class="strip-cell" style="background:#C8102E;">
+          <div class="strip-top">主色 primary</div>
+          <div class="strip-bottom">#C8102E</div>
+        </div>
+        <div class="strip-cell" style="background:#700C1C;">
+          <div class="strip-top">辅色 secondary</div>
+          <div class="strip-bottom">#700C1C</div>
+        </div>
+        <div class="strip-cell" style="background:#F8E2E6;">
+          <div class="strip-top">浅色 tint</div>
+          <div class="strip-bottom">#F8E2E6</div>
+        </div>
+        <div class="strip-cell" style="background:#74091B;">
+          <div class="strip-top">深色 deep</div>
+          <div class="strip-bottom">#74091B</div>
+        </div></div>
+      
+      <div class="preview-block">
+        <div class="preview-title">实机效果预览</div>
+        <div class="hero-bar" style="background:linear-gradient(90deg, #C8102E 0%, #700C1C 100%);">
+          <span class="hero-bar-text" style="color:#ffffff;">Hero 渐变（primary → secondary）</span>
+        </div>
+        <div class="preview-row">
+          <div class="preview-item">
+            <div class="task-chip" style="background:#700C1C;">
+              <span class="task-chip-dot" style="background:#ffffff;"></span>
+              <span class="task-chip-text" style="color:#ffffff;">学习任务色</span>
+            </div>
+            <div class="preview-caption">学习任务色 · <span class="mono">#700C1C</span></div>
+          </div>
+          <div class="preview-item">
+            <div class="cell-chip" style="background:#700C1C;">
+              <span class="cell-chip-text" style="color:#ffffff;">C 档</span>
+            </div>
+            <div class="preview-caption">课表格子 C 档底色 · <span class="mono">#700C1C</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="source-block">
+        <div class="source-label">官方出处</div>
+        <div class="source-text">国防科技大学官网「五色文化」体系（政治红、军事绿、科技蓝、文化紫、幸福橙）。官方仅公布色名、未公布任何色值，此处取值为按色彩语义近似方案，非官方色值。</div>
+      </div>
+      <footer class="card-foot">
+        <div class="cal cal-approx"><span class="dot">▲</span> 近似色 · 官方仅给 CMYK 或未公布数值，当前 hex 为公式近似推导</div>
+        <span class="rot rot-in">参与每日轮播</span>
+      </footer>
+    </article>
+    <article class="card" id="card-ucas">
+      <header class="card-head">
+        <div class="card-names">
+          <h3 class="card-name">中国科学院大学</h3>
+          <div class="card-en">University of Chinese Academy of Sciences</div>
+        </div>
+        <div class="card-badges">
+          <span class="badge-level tier-a">A</span>
+        </div>
+      </header>
+      
+      <div class="swatch-grid">
+        
+      <div class="swatch-unit">
+        <div class="swatch boxed" style="width:56px;height:56px;background:#5E4B8B;"></div>
+        <div class="swatch-label">主色 primary</div><div class="swatch-hex">#5E4B8B</div>
+      </div>
+        
+      <div class="swatch-unit">
+        <div class="swatch boxed" style="width:56px;height:56px;background:#362C4E;"></div>
+        <div class="swatch-label">辅色 secondary</div><div class="swatch-hex">#362C4E</div>
+      </div>
+      </div>
+      <div class="strip">
+        <div class="strip-cell" style="background:#5E4B8B;">
+          <div class="strip-top">主色 primary</div>
+          <div class="strip-bottom">#5E4B8B</div>
+        </div>
+        <div class="strip-cell" style="background:#362C4E;">
+          <div class="strip-top">辅色 secondary</div>
+          <div class="strip-bottom">#362C4E</div>
+        </div>
+        <div class="strip-cell" style="background:#ECE9F1;">
+          <div class="strip-top">浅色 tint</div>
+          <div class="strip-bottom">#ECE9F1</div>
+        </div>
+        <div class="strip-cell" style="background:#372C51;">
+          <div class="strip-top">深色 deep</div>
+          <div class="strip-bottom">#372C51</div>
+        </div></div>
+      
+      <div class="preview-block">
+        <div class="preview-title">实机效果预览</div>
+        <div class="hero-bar" style="background:linear-gradient(90deg, #5E4B8B 0%, #362C4E 100%);">
+          <span class="hero-bar-text" style="color:#ffffff;">Hero 渐变（primary → secondary）</span>
+        </div>
+        <div class="preview-row">
+          <div class="preview-item">
+            <div class="task-chip" style="background:#362C4E;">
+              <span class="task-chip-dot" style="background:#ffffff;"></span>
+              <span class="task-chip-text" style="color:#ffffff;">学习任务色</span>
+            </div>
+            <div class="preview-caption">学习任务色 · <span class="mono">#362C4E</span></div>
+          </div>
+          <div class="preview-item">
+            <div class="cell-chip" style="background:#362C4E;">
+              <span class="cell-chip-text" style="color:#ffffff;">C 档</span>
+            </div>
+            <div class="preview-caption">课表格子 C 档底色 · <span class="mono">#362C4E</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="source-block">
+        <div class="source-label">官方出处</div>
+        <div class="source-text">中国科学院大学沿用中国科学院院徽主体色「孔雀蓝」，官方色值 CMYK C94 M75 Y10 K0。RGB/HEX #5E4B8B 为 ICC 换算推算值（2026-09-30 经用户确认以官方 CMYK 为准）。</div>
+      </div>
+      <footer class="card-foot">
+        <div class="cal cal-approx"><span class="dot">▲</span> 近似色 · 官方仅给 CMYK 或未公布数值，当前 hex 为公式近似推导</div>
+        <span class="rot rot-in">参与每日轮播</span>
+      </footer>
+    </article></div>
+      </section>
+      <section class="group">
+        <h2 class="group-title">
+          <span class="group-level">A-</span>
+          <span class="group-count">5 所</span>
+        </h2>
+        <p class="group-note">官方 A- 共 7 所，本库收录 5 所 —— 解放军理工大学、解放军信息工程大学两所军队院校因官方 VI 配色不可公开考证，未纳入。</p>
+        <div class="card-grid">
+    <article class="card" id="card-bjtu">
+      <header class="card-head">
+        <div class="card-names">
+          <h3 class="card-name">北京交通大学</h3>
+          <div class="card-en">Beijing Jiaotong University</div>
+        </div>
+        <div class="card-badges">
+          <span class="badge-level tier-a">A-</span>
+        </div>
+      </header>
+      
+      <div class="swatch-grid">
+        
+      <div class="swatch-unit">
+        <div class="swatch boxed" style="width:56px;height:56px;background:#003690;"></div>
+        <div class="swatch-label">主色 primary</div><div class="swatch-hex">#003690</div>
+      </div>
+        
+      <div class="swatch-unit">
+        <div class="swatch boxed" style="width:56px;height:56px;background:#E03B22;"></div>
+        <div class="swatch-label">辅色 secondary</div><div class="swatch-hex">#E03B22</div>
+      </div>
+      </div>
+      <div class="strip">
+        <div class="strip-cell" style="background:#003690;">
+          <div class="strip-top">主色 primary</div>
+          <div class="strip-bottom">#003690</div>
+        </div>
+        <div class="strip-cell" style="background:#E03B22;">
+          <div class="strip-top">辅色 secondary</div>
+          <div class="strip-bottom">#E03B22</div>
+        </div>
+        <div class="strip-cell" style="background:#E0E7F2;">
+          <div class="strip-top">浅色 tint</div>
+          <div class="strip-bottom">#E0E7F2</div>
+        </div>
+        <div class="strip-cell" style="background:#001F54;">
+          <div class="strip-top">深色 deep</div>
+          <div class="strip-bottom">#001F54</div>
+        </div></div>
+      
+      <div class="preview-block">
+        <div class="preview-title">实机效果预览</div>
+        <div class="hero-bar" style="background:linear-gradient(90deg, #003690 0%, #E03B22 100%);">
+          <span class="hero-bar-text" style="color:#ffffff;">Hero 渐变（primary → secondary）</span>
+        </div>
+        <div class="preview-row">
+          <div class="preview-item">
+            <div class="task-chip" style="background:#E03B22;">
+              <span class="task-chip-dot" style="background:#ffffff;"></span>
+              <span class="task-chip-text" style="color:#ffffff;">学习任务色</span>
+            </div>
+            <div class="preview-caption">学习任务色 · <span class="mono">#E03B22</span></div>
+          </div>
+          <div class="preview-item">
+            <div class="cell-chip" style="background:#E03B22;">
+              <span class="cell-chip-text" style="color:#ffffff;">C 档</span>
+            </div>
+            <div class="preview-caption">课表格子 C 档底色 · <span class="mono">#E03B22</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="source-block">
+        <div class="source-label">官方出处</div>
+        <div class="source-text">北京交通大学官网标准色 C100 M85 Y0 K5 / R0 G54 B144 = #003690（bjtu.edu.cn/xxgk/xxbz/index.htm），由需求方预先确认</div>
+      </div>
+      <footer class="card-foot">
+        <div class="cal cal-ok"><span class="tick">✓</span> 已校准 · 官方 RGB/HEX</div>
+        <span class="rot rot-in">参与每日轮播</span>
+      </footer>
+    </article>
+    <article class="card" id="card-seu">
+      <header class="card-head">
+        <div class="card-names">
+          <h3 class="card-name">东南大学</h3>
+          <div class="card-en">Southeast University</div>
+        </div>
+        <div class="card-badges">
+          <span class="badge-level tier-a">A-</span>
+        </div>
+      </header>
+      
+      <div class="swatch-grid">
+        
+      <div class="swatch-unit">
+        <div class="swatch boxed" style="width:56px;height:56px;background:#4D7C2C;"></div>
+        <div class="swatch-label">主色 primary</div><div class="swatch-hex">#4D7C2C</div>
+      </div>
+        
+      <div class="swatch-unit">
+        <div class="swatch boxed" style="width:56px;height:56px;background:#8A6D1F;"></div>
+        <div class="swatch-label">辅色 secondary</div><div class="swatch-hex">#8A6D1F</div>
+      </div>
+      </div>
+      <div class="strip">
+        <div class="strip-cell" style="background:#4D7C2C;">
+          <div class="strip-top">主色 primary</div>
+          <div class="strip-bottom">#4D7C2C</div>
+        </div>
+        <div class="strip-cell" style="background:#8A6D1F;">
+          <div class="strip-top">辅色 secondary</div>
+          <div class="strip-bottom">#8A6D1F</div>
+        </div>
+        <div class="strip-cell" style="background:#EAEFE6;">
+          <div class="strip-top">浅色 tint</div>
+          <div class="strip-bottom">#EAEFE6</div>
+        </div>
+        <div class="strip-cell" style="background:#2D481A;">
+          <div class="strip-top">深色 deep</div>
+          <div class="strip-bottom">#2D481A</div>
+        </div></div>
+      
+      <div class="preview-block">
+        <div class="preview-title">实机效果预览</div>
+        <div class="hero-bar" style="background:linear-gradient(90deg, #4D7C2C 0%, #8A6D1F 100%);">
+          <span class="hero-bar-text" style="color:#ffffff;">Hero 渐变（primary → secondary）</span>
+        </div>
+        <div class="preview-row">
+          <div class="preview-item">
+            <div class="task-chip" style="background:#8A6D1F;">
+              <span class="task-chip-dot" style="background:#ffffff;"></span>
+              <span class="task-chip-text" style="color:#ffffff;">学习任务色</span>
+            </div>
+            <div class="preview-caption">学习任务色 · <span class="mono">#8A6D1F</span></div>
+          </div>
+          <div class="preview-item">
+            <div class="cell-chip" style="background:#8A6D1F;">
+              <span class="cell-chip-text" style="color:#ffffff;">C 档</span>
+            </div>
+            <div class="preview-caption">课表格子 C 档底色 · <span class="mono">#8A6D1F</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="source-block">
+        <div class="source-label">官方出处</div>
+        <div class="source-text">学校视觉识别系统（东南绿），由需求方预先确认</div>
+      </div>
+      <footer class="card-foot">
+        <div class="cal cal-ok"><span class="tick">✓</span> 已校准 · 官方 RGB/HEX</div>
+        <span class="rot rot-in">参与每日轮播</span>
+      </footer>
+    </article>
+    <article class="card" id="card-bit">
+      <header class="card-head">
+        <div class="card-names">
+          <h3 class="card-name">北京理工大学</h3>
+          <div class="card-en">Beijing Institute of Technology</div>
+        </div>
+        <div class="card-badges">
+          <span class="badge-level tier-a">A-</span>
+        </div>
+      </header>
+      
+      <div class="swatch-grid">
+        
+      <div class="swatch-unit">
+        <div class="swatch boxed" style="width:56px;height:56px;background:#00713C;"></div>
+        <div class="swatch-label">主色 primary</div><div class="swatch-hex">#00713C</div>
+      </div>
+        
+      <div class="swatch-unit">
+        <div class="swatch boxed" style="width:56px;height:56px;background:#023C20;"></div>
+        <div class="swatch-label">辅色 secondary</div><div class="swatch-hex">#023C20</div>
+      </div>
+      </div>
+      <div class="strip">
+        <div class="strip-cell" style="background:#00713C;">
+          <div class="strip-top">主色 primary</div>
+          <div class="strip-bottom">#00713C</div>
+        </div>
+        <div class="strip-cell" style="background:#023C20;">
+          <div class="strip-top">辅色 secondary</div>
+          <div class="strip-bottom">#023C20</div>
+        </div>
+        <div class="strip-cell" style="background:#E0EEE8;">
+          <div class="strip-top">浅色 tint</div>
+          <div class="strip-bottom">#E0EEE8</div>
+        </div>
+        <div class="strip-cell" style="background:#004223;">
+          <div class="strip-top">深色 deep</div>
+          <div class="strip-bottom">#004223</div>
+        </div></div>
+      
+      <div class="preview-block">
+        <div class="preview-title">实机效果预览</div>
+        <div class="hero-bar" style="background:linear-gradient(90deg, #00713C 0%, #023C20 100%);">
+          <span class="hero-bar-text" style="color:#ffffff;">Hero 渐变（primary → secondary）</span>
+        </div>
+        <div class="preview-row">
+          <div class="preview-item">
+            <div class="task-chip" style="background:#023C20;">
+              <span class="task-chip-dot" style="background:#ffffff;"></span>
+              <span class="task-chip-text" style="color:#ffffff;">学习任务色</span>
+            </div>
+            <div class="preview-caption">学习任务色 · <span class="mono">#023C20</span></div>
+          </div>
+          <div class="preview-item">
+            <div class="cell-chip" style="background:#023C20;">
+              <span class="cell-chip-text" style="color:#ffffff;">C 档</span>
+            </div>
+            <div class="preview-caption">课表格子 C 档底色 · <span class="mono">#023C20</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="source-block">
+        <div class="source-label">官方出处</div>
+        <div class="source-text">《北京理工大学章程》第四十六条：校徽主色调为绿色，辅助色为墨绿色和褐色。官方仅公布色名、未公布色值，此处取值为按章程描述近似方案，非官方色值。</div>
+      </div>
+      <footer class="card-foot">
+        <div class="cal cal-approx"><span class="dot">▲</span> 近似色 · 官方仅给 CMYK 或未公布数值，当前 hex 为公式近似推导</div>
+        <span class="rot rot-in">参与每日轮播</span>
+      </footer>
+    </article>
+    <article class="card" id="card-hit">
+      <header class="card-head">
+        <div class="card-names">
+          <h3 class="card-name">哈尔滨工业大学</h3>
+          <div class="card-en">Harbin Institute of Technology</div>
+        </div>
+        <div class="card-badges">
+          <span class="badge-level tier-a">A-</span>
+        </div>
+      </header>
+      
+      <div class="swatch-grid">
+        
+      <div class="swatch-unit">
+        <div class="swatch boxed" style="width:56px;height:56px;background:#005375;"></div>
+        <div class="swatch-label">主色 primary</div><div class="swatch-hex">#005375</div>
+      </div>
+        
+      <div class="swatch-unit">
+        <div class="swatch boxed" style="width:56px;height:56px;background:#022B3C;"></div>
+        <div class="swatch-label">辅色 secondary</div><div class="swatch-hex">#022B3C</div>
+      </div>
+      </div>
+      <div class="strip">
+        <div class="strip-cell" style="background:#005375;">
+          <div class="strip-top">主色 primary</div>
+          <div class="strip-bottom">#005375</div>
+        </div>
+        <div class="strip-cell" style="background:#022B3C;">
+          <div class="strip-top">辅色 secondary</div>
+          <div class="strip-bottom">#022B3C</div>
+        </div>
+        <div class="strip-cell" style="background:#E0EAEE;">
+          <div class="strip-top">浅色 tint</div>
+          <div class="strip-bottom">#E0EAEE</div>
+        </div>
+        <div class="strip-cell" style="background:#003044;">
+          <div class="strip-top">深色 deep</div>
+          <div class="strip-bottom">#003044</div>
+        </div></div>
+      
+      <div class="preview-block">
+        <div class="preview-title">实机效果预览</div>
+        <div class="hero-bar" style="background:linear-gradient(90deg, #005375 0%, #022B3C 100%);">
+          <span class="hero-bar-text" style="color:#ffffff;">Hero 渐变（primary → secondary）</span>
+        </div>
+        <div class="preview-row">
+          <div class="preview-item">
+            <div class="task-chip" style="background:#022B3C;">
+              <span class="task-chip-dot" style="background:#ffffff;"></span>
+              <span class="task-chip-text" style="color:#ffffff;">学习任务色</span>
+            </div>
+            <div class="preview-caption">学习任务色 · <span class="mono">#022B3C</span></div>
+          </div>
+          <div class="preview-item">
+            <div class="cell-chip" style="background:#022B3C;">
+              <span class="cell-chip-text" style="color:#ffffff;">C 档</span>
+            </div>
+            <div class="preview-caption">课表格子 C 档底色 · <span class="mono">#022B3C</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="source-block">
+        <div class="source-label">官方出处</div>
+        <div class="source-text">哈尔滨工业大学 VIS 视觉识别系统 A-4-01 色彩规范：哈工大蓝 CMYK C90 M73 Y14 K0 / HEX 005375 / PANTONE 2392C / RAL 5009。红色（庆典红）仅在特殊情况下使用，正常使用以哈工大蓝为主，故不作辅助色。</div>
+      </div>
+      <footer class="card-foot">
+        <div class="cal cal-ok"><span class="tick">✓</span> 已校准 · 官方 RGB/HEX</div>
+        <span class="rot rot-in">参与每日轮播</span>
+      </footer>
+    </article>
+    <article class="card" id="card-beihang">
+      <header class="card-head">
+        <div class="card-names">
+          <h3 class="card-name">北京航空航天大学</h3>
+          <div class="card-en">Beihang University</div>
+        </div>
+        <div class="card-badges">
+          <span class="badge-level tier-a">A-</span>
+        </div>
+      </header>
+      
+      <div class="swatch-grid">
+        
+      <div class="swatch-unit">
+        <div class="swatch boxed" style="width:56px;height:56px;background:#0060A8;"></div>
+        <div class="swatch-label">主色 primary</div><div class="swatch-hex">#0060A8</div>
+      </div>
+        
+      <div class="swatch-unit">
+        <div class="swatch boxed" style="width:56px;height:56px;background:#022B4A;"></div>
+        <div class="swatch-label">辅色 secondary</div><div class="swatch-hex">#022B4A</div>
+      </div>
+      </div>
+      <div class="strip">
+        <div class="strip-cell" style="background:#0060A8;">
+          <div class="strip-top">主色 primary</div>
+          <div class="strip-bottom">#0060A8</div>
+        </div>
+        <div class="strip-cell" style="background:#022B4A;">
+          <div class="strip-top">辅色 secondary</div>
+          <div class="strip-bottom">#022B4A</div>
+        </div>
+        <div class="strip-cell" style="background:#E0ECF5;">
+          <div class="strip-top">浅色 tint</div>
+          <div class="strip-bottom">#E0ECF5</div>
+        </div>
+        <div class="strip-cell" style="background:#003861;">
+          <div class="strip-top">深色 deep</div>
+          <div class="strip-bottom">#003861</div>
+        </div></div>
+      
+      <div class="preview-block">
+        <div class="preview-title">实机效果预览</div>
+        <div class="hero-bar" style="background:linear-gradient(90deg, #0060A8 0%, #022B4A 100%);">
+          <span class="hero-bar-text" style="color:#ffffff;">Hero 渐变（primary → secondary）</span>
+        </div>
+        <div class="preview-row">
+          <div class="preview-item">
+            <div class="task-chip" style="background:#022B4A;">
+              <span class="task-chip-dot" style="background:#ffffff;"></span>
+              <span class="task-chip-text" style="color:#ffffff;">学习任务色</span>
+            </div>
+            <div class="preview-caption">学习任务色 · <span class="mono">#022B4A</span></div>
+          </div>
+          <div class="preview-item">
+            <div class="cell-chip" style="background:#022B4A;">
+              <span class="cell-chip-text" style="color:#ffffff;">C 档</span>
+            </div>
+            <div class="preview-caption">课表格子 C 档底色 · <span class="mono">#022B4A</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="source-block">
+        <div class="source-label">官方出处</div>
+        <div class="source-text">《北京航空航天大学章程》第七十八条：校徽基础色调为「北航蓝」CMYK C100 M60 Y0 K0。官方未公布 RGB，HEX #0060A8 为 ICC 换算推算值。</div>
+      </div>
+      <footer class="card-foot">
+        <div class="cal cal-approx"><span class="dot">▲</span> 近似色 · 官方仅给 CMYK 或未公布数值，当前 hex 为公式近似推导</div>
+        <span class="rot rot-in">参与每日轮播</span>
+      </footer>
+    </article></div>
+      </section>
+      <section class="group">
+        <h2 class="group-title">
+          <span class="group-level">B+</span>
+          <span class="group-count">6 所</span>
+        </h2>
+        <p class="group-note">官方 B+ 共 14 所（含 4 所军队院校），本库收录 6 所。</p>
+        <div class="card-grid">
+    <article class="card" id="card-zju">
+      <header class="card-head">
+        <div class="card-names">
+          <h3 class="card-name">浙江大学</h3>
+          <div class="card-en">Zhejiang University</div>
+        </div>
+        <div class="card-badges">
+          <span class="badge-level tier-b">B+</span>
+        </div>
+      </header>
+      
+      <div class="swatch-grid">
+        
+      <div class="swatch-unit">
+        <div class="swatch boxed" style="width:56px;height:56px;background:#003F88;"></div>
+        <div class="swatch-label">主色 primary</div><div class="swatch-hex">#003F88</div>
+      </div>
+        
+      <div class="swatch-unit">
+        <div class="swatch boxed" style="width:56px;height:56px;background:#B01F24;"></div>
+        <div class="swatch-label">辅色 secondary</div><div class="swatch-hex">#B01F24</div>
+      </div>
+      </div>
+      <div class="strip">
+        <div class="strip-cell" style="background:#003F88;">
+          <div class="strip-top">主色 primary</div>
+          <div class="strip-bottom">#003F88</div>
+        </div>
+        <div class="strip-cell" style="background:#B01F24;">
+          <div class="strip-top">辅色 secondary</div>
+          <div class="strip-bottom">#B01F24</div>
+        </div>
+        <div class="strip-cell" style="background:#E0E8F1;">
+          <div class="strip-top">浅色 tint</div>
+          <div class="strip-bottom">#E0E8F1</div>
+        </div>
+        <div class="strip-cell" style="background:#00254F;">
+          <div class="strip-top">深色 deep</div>
+          <div class="strip-bottom">#00254F</div>
+        </div></div>
+      
+      <div class="preview-block">
+        <div class="preview-title">实机效果预览</div>
+        <div class="hero-bar" style="background:linear-gradient(90deg, #003F88 0%, #B01F24 100%);">
+          <span class="hero-bar-text" style="color:#ffffff;">Hero 渐变（primary → secondary）</span>
+        </div>
+        <div class="preview-row">
+          <div class="preview-item">
+            <div class="task-chip" style="background:#B01F24;">
+              <span class="task-chip-dot" style="background:#ffffff;"></span>
+              <span class="task-chip-text" style="color:#ffffff;">学习任务色</span>
+            </div>
+            <div class="preview-caption">学习任务色 · <span class="mono">#B01F24</span></div>
+          </div>
+          <div class="preview-item">
+            <div class="cell-chip" style="background:#B01F24;">
+              <span class="cell-chip-text" style="color:#ffffff;">C 档</span>
+            </div>
+            <div class="preview-caption">课表格子 C 档底色 · <span class="mono">#B01F24</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="source-block">
+        <div class="source-label">官方出处</div>
+        <div class="source-text">浙江大学视觉形象识别系统：标准色「求是蓝」RGB(0,63,136)=#003F88；主辅助色「创新红」RGB(176,31,36)=#B01F24（2015 年 9 月校务会审议通过）</div>
+      </div>
+      <footer class="card-foot">
+        <div class="cal cal-ok"><span class="tick">✓</span> 已校准 · 官方 RGB/HEX</div>
+        <span class="rot rot-in">参与每日轮播</span>
+      </footer>
+    </article>
+    <article class="card" id="card-pku">
+      <header class="card-head">
+        <div class="card-names">
+          <h3 class="card-name">北京大学</h3>
+          <div class="card-en">Peking University</div>
+        </div>
+        <div class="card-badges">
+          <span class="badge-level tier-b">B+</span>
+        </div>
+      </header>
+      
+      <div class="swatch-grid">
+        
+      <div class="swatch-unit">
+        <div class="swatch boxed" style="width:56px;height:56px;background:#94070A;"></div>
+        <div class="swatch-label">主色 primary</div><div class="swatch-hex">#94070A</div>
+      </div>
+        
+      <div class="swatch-unit">
+        <div class="swatch boxed" style="width:56px;height:56px;background:#3B0405;"></div>
+        <div class="swatch-label">辅色 secondary</div><div class="swatch-hex">#3B0405</div>
+      </div>
+      </div>
+      <div class="strip">
+        <div class="strip-cell" style="background:#94070A;">
+          <div class="strip-top">主色 primary</div>
+          <div class="strip-bottom">#94070A</div>
+        </div>
+        <div class="strip-cell" style="background:#3B0405;">
+          <div class="strip-top">辅色 secondary</div>
+          <div class="strip-bottom">#3B0405</div>
+        </div>
+        <div class="strip-cell" style="background:#F2E1E2;">
+          <div class="strip-top">浅色 tint</div>
+          <div class="strip-bottom">#F2E1E2</div>
+        </div>
+        <div class="strip-cell" style="background:#560406;">
+          <div class="strip-top">深色 deep</div>
+          <div class="strip-bottom">#560406</div>
+        </div></div>
+      
+      <div class="preview-block">
+        <div class="preview-title">实机效果预览</div>
+        <div class="hero-bar" style="background:linear-gradient(90deg, #94070A 0%, #3B0405 100%);">
+          <span class="hero-bar-text" style="color:#ffffff;">Hero 渐变（primary → secondary）</span>
+        </div>
+        <div class="preview-row">
+          <div class="preview-item">
+            <div class="task-chip" style="background:#3B0405;">
+              <span class="task-chip-dot" style="background:#ffffff;"></span>
+              <span class="task-chip-text" style="color:#ffffff;">学习任务色</span>
+            </div>
+            <div class="preview-caption">学习任务色 · <span class="mono">#3B0405</span></div>
+          </div>
+          <div class="preview-item">
+            <div class="cell-chip" style="background:#3B0405;">
+              <span class="cell-chip-text" style="color:#ffffff;">C 档</span>
+            </div>
+            <div class="preview-caption">课表格子 C 档底色 · <span class="mono">#3B0405</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="source-block">
+        <div class="source-label">官方出处</div>
+        <div class="source-text">北京大学校徽主色调「北大红」，官方未公布标准色值，此处为通行的近似取值。</div>
+      </div>
+      <footer class="card-foot">
+        <div class="cal cal-approx"><span class="dot">▲</span> 近似色 · 官方仅给 CMYK 或未公布数值，当前 hex 为公式近似推导</div>
+        <span class="rot rot-in">参与每日轮播</span>
+      </footer>
+    </article>
+    <article class="card" id="card-ustc">
+      <header class="card-head">
+        <div class="card-names">
+          <h3 class="card-name">中国科学技术大学</h3>
+          <div class="card-en">University of Science and Technology of China</div>
+        </div>
+        <div class="card-badges">
+          <span class="badge-level tier-b">B+</span>
+        </div>
+      </header>
+      
+      <div class="empty-brand">
+        <div class="empty-brand-icon">◌</div>
+        <div class="empty-brand-text">
+          <strong>配色待补</strong>
+          <span>该校尚未考证到官方品牌色。应用在补齐前将回退到默认色 <span class="mono">#003690</span>（北京交通大学蓝）；你可在设置页手工填写。</span>
+        </div>
+      </div>
+      <div class="strip">
+        <div class="strip-cell" style="background:#f1f3f5;">
+          <div class="strip-top">主色 primary</div>
+          <div class="strip-bottom"><span class="strip-empty">—</span></div>
+        </div>
+        <div class="strip-cell" style="background:#f1f3f5;">
+          <div class="strip-top">辅色 secondary</div>
+          <div class="strip-bottom"><span class="strip-empty">—</span></div>
+        </div>
+        <div class="strip-cell" style="background:#f1f3f5;">
+          <div class="strip-top">浅色 tint</div>
+          <div class="strip-bottom"><span class="strip-empty">—</span></div>
+        </div>
+        <div class="strip-cell" style="background:#f1f3f5;">
+          <div class="strip-top">深色 deep</div>
+          <div class="strip-bottom"><span class="strip-empty">—</span></div>
+        </div></div>
+      
+      <div class="preview-block preview-empty">
+        <div class="preview-title">实机效果预览</div>
+        <div class="preview-empty-note">配色待补，暂无法生成预览；应用将回退到默认色 #003690。</div>
+      </div>
+      <div class="source-block">
+        <div class="source-label">官方出处</div>
+        <div class="source-text muted">暂无（未考证到官方色值）</div>
+      </div>
+      <footer class="card-foot">
+        <div class="cal cal-empty">配色待补 · 请在设置页手工填写</div>
+        <span class="rot rot-in">参与每日轮播</span>
+      </footer>
+    </article>
+    <article class="card" id="card-hust">
+      <header class="card-head">
+        <div class="card-names">
+          <h3 class="card-name">华中科技大学</h3>
+          <div class="card-en">Huazhong University of Science and Technology</div>
+        </div>
+        <div class="card-badges">
+          <span class="badge-level tier-b">B+</span>
+        </div>
+      </header>
+      
+      <div class="empty-brand">
+        <div class="empty-brand-icon">◌</div>
+        <div class="empty-brand-text">
+          <strong>配色待补</strong>
+          <span>该校尚未考证到官方品牌色。应用在补齐前将回退到默认色 <span class="mono">#003690</span>（北京交通大学蓝）；你可在设置页手工填写。</span>
+        </div>
+      </div>
+      <div class="strip">
+        <div class="strip-cell" style="background:#f1f3f5;">
+          <div class="strip-top">主色 primary</div>
+          <div class="strip-bottom"><span class="strip-empty">—</span></div>
+        </div>
+        <div class="strip-cell" style="background:#f1f3f5;">
+          <div class="strip-top">辅色 secondary</div>
+          <div class="strip-bottom"><span class="strip-empty">—</span></div>
+        </div>
+        <div class="strip-cell" style="background:#f1f3f5;">
+          <div class="strip-top">浅色 tint</div>
+          <div class="strip-bottom"><span class="strip-empty">—</span></div>
+        </div>
+        <div class="strip-cell" style="background:#f1f3f5;">
+          <div class="strip-top">深色 deep</div>
+          <div class="strip-bottom"><span class="strip-empty">—</span></div>
+        </div></div>
+      
+      <div class="preview-block preview-empty">
+        <div class="preview-title">实机效果预览</div>
+        <div class="preview-empty-note">配色待补，暂无法生成预览；应用将回退到默认色 #003690。</div>
+      </div>
+      <div class="source-block">
+        <div class="source-label">官方出处</div>
+        <div class="source-text muted">暂无（未考证到官方色值）</div>
+      </div>
+      <footer class="card-foot">
+        <div class="cal cal-empty">配色待补 · 请在设置页手工填写</div>
+        <span class="rot rot-in">参与每日轮播</span>
+      </footer>
+    </article>
+    <article class="card" id="card-njupt">
+      <header class="card-head">
+        <div class="card-names">
+          <h3 class="card-name">南京邮电大学</h3>
+          <div class="card-en">Nanjing University of Posts and Telecommunications</div>
+        </div>
+        <div class="card-badges">
+          <span class="badge-level tier-b">B+</span>
+        </div>
+      </header>
+      
+      <div class="swatch-grid">
+        
+      <div class="swatch-unit">
+        <div class="swatch boxed" style="width:56px;height:56px;background:#00713C;"></div>
+        <div class="swatch-label">主色 primary</div><div class="swatch-hex">#00713C</div>
+      </div>
+        
+      <div class="swatch-unit">
+        <div class="swatch boxed" style="width:56px;height:56px;background:#023C20;"></div>
+        <div class="swatch-label">辅色 secondary</div><div class="swatch-hex">#023C20</div>
+      </div>
+      </div>
+      <div class="strip">
+        <div class="strip-cell" style="background:#00713C;">
+          <div class="strip-top">主色 primary</div>
+          <div class="strip-bottom">#00713C</div>
+        </div>
+        <div class="strip-cell" style="background:#023C20;">
+          <div class="strip-top">辅色 secondary</div>
+          <div class="strip-bottom">#023C20</div>
+        </div>
+        <div class="strip-cell" style="background:#E0EEE8;">
+          <div class="strip-top">浅色 tint</div>
+          <div class="strip-bottom">#E0EEE8</div>
+        </div>
+        <div class="strip-cell" style="background:#004223;">
+          <div class="strip-top">深色 deep</div>
+          <div class="strip-bottom">#004223</div>
+        </div></div>
+      
+      <div class="preview-block">
+        <div class="preview-title">实机效果预览</div>
+        <div class="hero-bar" style="background:linear-gradient(90deg, #00713C 0%, #023C20 100%);">
+          <span class="hero-bar-text" style="color:#ffffff;">Hero 渐变（primary → secondary）</span>
+        </div>
+        <div class="preview-row">
+          <div class="preview-item">
+            <div class="task-chip" style="background:#023C20;">
+              <span class="task-chip-dot" style="background:#ffffff;"></span>
+              <span class="task-chip-text" style="color:#ffffff;">学习任务色</span>
+            </div>
+            <div class="preview-caption">学习任务色 · <span class="mono">#023C20</span></div>
+          </div>
+          <div class="preview-item">
+            <div class="cell-chip" style="background:#023C20;">
+              <span class="cell-chip-text" style="color:#ffffff;">C 档</span>
+            </div>
+            <div class="preview-caption">课表格子 C 档底色 · <span class="mono">#023C20</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="source-block">
+        <div class="source-label">官方出处</div>
+        <div class="source-text">南京邮电大学视觉识别系统（南邮绿），官方未公布标准色值，此处为近似取值。</div>
+      </div>
+      <footer class="card-foot">
+        <div class="cal cal-approx"><span class="dot">▲</span> 近似色 · 官方仅给 CMYK 或未公布数值，当前 hex 为公式近似推导</div>
+        <span class="rot rot-in">参与每日轮播</span>
+      </footer>
+    </article>
+    <article class="card" id="card-tju">
+      <header class="card-head">
+        <div class="card-names">
+          <h3 class="card-name">天津大学</h3>
+          <div class="card-en">Tianjin University</div>
+        </div>
+        <div class="card-badges">
+          <span class="badge-level tier-b">B+</span>
+        </div>
+      </header>
+      
+      <div class="swatch-grid">
+        
+      <div class="swatch-unit">
+        <div class="swatch boxed" style="width:56px;height:56px;background:#1B3A6B;"></div>
+        <div class="swatch-label">主色 primary</div><div class="swatch-hex">#1B3A6B</div>
+      </div>
+        
+      <div class="swatch-unit">
+        <div class="swatch boxed" style="width:56px;height:56px;background:#0D1B30;"></div>
+        <div class="swatch-label">辅色 secondary</div><div class="swatch-hex">#0D1B30</div>
+      </div>
+      </div>
+      <div class="strip">
+        <div class="strip-cell" style="background:#1B3A6B;">
+          <div class="strip-top">主色 primary</div>
+          <div class="strip-bottom">#1B3A6B</div>
+        </div>
+        <div class="strip-cell" style="background:#0D1B30;">
+          <div class="strip-top">辅色 secondary</div>
+          <div class="strip-bottom">#0D1B30</div>
+        </div>
+        <div class="strip-cell" style="background:#E4E7ED;">
+          <div class="strip-top">浅色 tint</div>
+          <div class="strip-bottom">#E4E7ED</div>
+        </div>
+        <div class="strip-cell" style="background:#10223E;">
+          <div class="strip-top">深色 deep</div>
+          <div class="strip-bottom">#10223E</div>
+        </div></div>
+      
+      <div class="preview-block">
+        <div class="preview-title">实机效果预览</div>
+        <div class="hero-bar" style="background:linear-gradient(90deg, #1B3A6B 0%, #0D1B30 100%);">
+          <span class="hero-bar-text" style="color:#ffffff;">Hero 渐变（primary → secondary）</span>
+        </div>
+        <div class="preview-row">
+          <div class="preview-item">
+            <div class="task-chip" style="background:#0D1B30;">
+              <span class="task-chip-dot" style="background:#ffffff;"></span>
+              <span class="task-chip-text" style="color:#ffffff;">学习任务色</span>
+            </div>
+            <div class="preview-caption">学习任务色 · <span class="mono">#0D1B30</span></div>
+          </div>
+          <div class="preview-item">
+            <div class="cell-chip" style="background:#0D1B30;">
+              <span class="cell-chip-text" style="color:#ffffff;">C 档</span>
+            </div>
+            <div class="preview-caption">课表格子 C 档底色 · <span class="mono">#0D1B30</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="source-block">
+        <div class="source-label">官方出处</div>
+        <div class="source-text">天津大学视觉识别系统（北洋蓝），官方未公布标准色值，此处为近似取值。</div>
+      </div>
+      <footer class="card-foot">
+        <div class="cal cal-approx"><span class="dot">▲</span> 近似色 · 官方仅给 CMYK 或未公布数值，当前 hex 为公式近似推导</div>
+        <span class="rot rot-in">参与每日轮播</span>
+      </footer>
+    </article></div>
+      </section>
+      <section class="group">
+        <h2 class="group-title">
+          <span class="group-level">B</span>
+          <span class="group-count">1 所</span>
+        </h2>
+        
+        <div class="card-grid">
+    <article class="card" id="card-whu">
+      <header class="card-head">
+        <div class="card-names">
+          <h3 class="card-name">武汉大学</h3>
+          <div class="card-en">Wuhan University</div>
+        </div>
+        <div class="card-badges">
+          <span class="badge-level tier-b">B</span>
+        </div>
+      </header>
+      
+      <div class="empty-brand">
+        <div class="empty-brand-icon">◌</div>
+        <div class="empty-brand-text">
+          <strong>配色待补</strong>
+          <span>该校尚未考证到官方品牌色。应用在补齐前将回退到默认色 <span class="mono">#003690</span>（北京交通大学蓝）；你可在设置页手工填写。</span>
+        </div>
+      </div>
+      <div class="strip">
+        <div class="strip-cell" style="background:#f1f3f5;">
+          <div class="strip-top">主色 primary</div>
+          <div class="strip-bottom"><span class="strip-empty">—</span></div>
+        </div>
+        <div class="strip-cell" style="background:#f1f3f5;">
+          <div class="strip-top">辅色 secondary</div>
+          <div class="strip-bottom"><span class="strip-empty">—</span></div>
+        </div>
+        <div class="strip-cell" style="background:#f1f3f5;">
+          <div class="strip-top">浅色 tint</div>
+          <div class="strip-bottom"><span class="strip-empty">—</span></div>
+        </div>
+        <div class="strip-cell" style="background:#f1f3f5;">
+          <div class="strip-top">深色 deep</div>
+          <div class="strip-bottom"><span class="strip-empty">—</span></div>
+        </div></div>
+      
+      <div class="preview-block preview-empty">
+        <div class="preview-title">实机效果预览</div>
+        <div class="preview-empty-note">配色待补，暂无法生成预览；应用将回退到默认色 #003690。</div>
+      </div>
+      <div class="source-block">
+        <div class="source-label">官方出处</div>
+        <div class="source-text muted">暂无（未考证到官方色值）</div>
+      </div>
+      <footer class="card-foot">
+        <div class="cal cal-empty">配色待补 · 请在设置页手工填写</div>
+        <span class="rot rot-out">仅库内（设置页可手动设为当前）</span>
+      </footer>
+    </article></div>
+      </section>
+      <section class="group">
+        <h2 class="group-title">
+          <span class="group-level">B-</span>
+          <span class="group-count">1 所</span>
+        </h2>
+        
+        <div class="card-grid">
+    <article class="card" id="card-sysu">
+      <header class="card-head">
+        <div class="card-names">
+          <h3 class="card-name">中山大学</h3>
+          <div class="card-en">Sun Yat-sen University</div>
+        </div>
+        <div class="card-badges">
+          <span class="badge-level tier-b">B-</span>
+        </div>
+      </header>
+      
+      <div class="empty-brand">
+        <div class="empty-brand-icon">◌</div>
+        <div class="empty-brand-text">
+          <strong>配色待补</strong>
+          <span>该校尚未考证到官方品牌色。应用在补齐前将回退到默认色 <span class="mono">#003690</span>（北京交通大学蓝）；你可在设置页手工填写。</span>
+        </div>
+      </div>
+      <div class="strip">
+        <div class="strip-cell" style="background:#f1f3f5;">
+          <div class="strip-top">主色 primary</div>
+          <div class="strip-bottom"><span class="strip-empty">—</span></div>
+        </div>
+        <div class="strip-cell" style="background:#f1f3f5;">
+          <div class="strip-top">辅色 secondary</div>
+          <div class="strip-bottom"><span class="strip-empty">—</span></div>
+        </div>
+        <div class="strip-cell" style="background:#f1f3f5;">
+          <div class="strip-top">浅色 tint</div>
+          <div class="strip-bottom"><span class="strip-empty">—</span></div>
+        </div>
+        <div class="strip-cell" style="background:#f1f3f5;">
+          <div class="strip-top">深色 deep</div>
+          <div class="strip-bottom"><span class="strip-empty">—</span></div>
+        </div></div>
+      
+      <div class="preview-block preview-empty">
+        <div class="preview-title">实机效果预览</div>
+        <div class="preview-empty-note">配色待补，暂无法生成预览；应用将回退到默认色 #003690。</div>
+      </div>
+      <div class="source-block">
+        <div class="source-label">官方出处</div>
+        <div class="source-text muted">暂无（未考证到官方色值）</div>
+      </div>
+      <footer class="card-foot">
+        <div class="cal cal-empty">配色待补 · 请在设置页手工填写</div>
+        <span class="rot rot-out">仅库内（设置页可手动设为当前）</span>
+      </footer>
+    </article></div>
+      </section>
+
+  <section class="section">
+    <h2 class="section-title">配色待补（4 所 · 均为 B+ 及以下，A- 及以上无缺口）</h2>
+    <p class="section-sub">以下 4 所院校尚未考证到官方品牌色，需要补充 primary / secondary / tint / deep 与官方出处。<b>A- 及以上档位的配色已全部完成，没有缺口。</b></p>
+    <ul class="pending-list">
+      <li>
+        <span class="pending-name">中国科学技术大学</span>
+        <span class="mono pending-id">ustc</span>
+        <span class="badge-level muted small">B+</span>
+        <span class="pending-todo">待办：考证官方品牌色（VI 手册 / 章程 / 校徽规范），补齐 primary / secondary / tint / deep 与 colorSource。</span>
+      </li>
+      <li>
+        <span class="pending-name">华中科技大学</span>
+        <span class="mono pending-id">hust</span>
+        <span class="badge-level muted small">B+</span>
+        <span class="pending-todo">待办：考证官方品牌色（VI 手册 / 章程 / 校徽规范），补齐 primary / secondary / tint / deep 与 colorSource。</span>
+      </li>
+      <li>
+        <span class="pending-name">武汉大学</span>
+        <span class="mono pending-id">whu</span>
+        <span class="badge-level muted small">B</span>
+        <span class="pending-todo">待办：考证官方品牌色（VI 手册 / 章程 / 校徽规范），补齐 primary / secondary / tint / deep 与 colorSource。</span>
+      </li>
+      <li>
+        <span class="pending-name">中山大学</span>
+        <span class="mono pending-id">sysu</span>
+        <span class="badge-level muted small">B-</span>
+        <span class="pending-todo">待办：考证官方品牌色（VI 手册 / 章程 / 校徽规范），补齐 primary / secondary / tint / deep 与 colorSource。</span>
+      </li></ul>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">色值总表</h2>
+    <p class="section-sub">全部 20 所院校的配色关键字段，便于快速比对与复制色号；缺失值以「—」表示。</p>
+    <div class="table-wrap">
+      
+    <table class="summary-table">
+      <thead>
+        <tr>
+          <th>id</th><th>中文名</th><th>评估</th><th>primary</th><th>secondary</th><th>calibrated</th><th>inRotation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="mono">tsinghua</td>
+          <td>清华大学</td>
+          <td class="center">A</td>
+          <td class="mono">#660874</td>
+          <td class="mono">#D93379</td>
+          <td class="center"><span class="cell-ok">✓</span></td>
+          <td class="center">是</td>
+        </tr>
+        <tr>
+          <td class="mono">bupt</td>
+          <td>北京邮电大学</td>
+          <td class="center">A+</td>
+          <td class="mono">#003399</td>
+          <td class="mono">#C82910</td>
+          <td class="center"><span class="cell-ok">✓</span></td>
+          <td class="center">是</td>
+        </tr>
+        <tr>
+          <td class="mono">sjtu</td>
+          <td>上海交通大学</td>
+          <td class="center">A</td>
+          <td class="mono">#C8161E</td>
+          <td class="mono">#003B71</td>
+          <td class="center"><span class="cell-ok">✓</span></td>
+          <td class="center">是</td>
+        </tr>
+        <tr>
+          <td class="mono">uestc</td>
+          <td>电子科技大学</td>
+          <td class="center">A+</td>
+          <td class="mono">#0060ED</td>
+          <td class="mono">#043C8E</td>
+          <td class="center"><span class="cell-no">—</span></td>
+          <td class="center">是</td>
+        </tr>
+        <tr>
+          <td class="mono">xidian</td>
+          <td>西安电子科技大学</td>
+          <td class="center">A</td>
+          <td class="mono">#AF2125</td>
+          <td class="mono">#004182</td>
+          <td class="center"><span class="cell-ok">✓</span></td>
+          <td class="center">是</td>
+        </tr>
+        <tr>
+          <td class="mono">nudt</td>
+          <td>国防科技大学</td>
+          <td class="center">A</td>
+          <td class="mono">#C8102E</td>
+          <td class="mono">#700C1C</td>
+          <td class="center"><span class="cell-no">—</span></td>
+          <td class="center">是</td>
+        </tr>
+        <tr>
+          <td class="mono">bjtu</td>
+          <td>北京交通大学</td>
+          <td class="center">A-</td>
+          <td class="mono">#003690</td>
+          <td class="mono">#E03B22</td>
+          <td class="center"><span class="cell-ok">✓</span></td>
+          <td class="center">是</td>
+        </tr>
+        <tr>
+          <td class="mono">seu</td>
+          <td>东南大学</td>
+          <td class="center">A-</td>
+          <td class="mono">#4D7C2C</td>
+          <td class="mono">#8A6D1F</td>
+          <td class="center"><span class="cell-ok">✓</span></td>
+          <td class="center">是</td>
+        </tr>
+        <tr>
+          <td class="mono">bit</td>
+          <td>北京理工大学</td>
+          <td class="center">A-</td>
+          <td class="mono">#00713C</td>
+          <td class="mono">#023C20</td>
+          <td class="center"><span class="cell-no">—</span></td>
+          <td class="center">是</td>
+        </tr>
+        <tr>
+          <td class="mono">hit</td>
+          <td>哈尔滨工业大学</td>
+          <td class="center">A-</td>
+          <td class="mono">#005375</td>
+          <td class="mono">#022B3C</td>
+          <td class="center"><span class="cell-ok">✓</span></td>
+          <td class="center">是</td>
+        </tr>
+        <tr>
+          <td class="mono">beihang</td>
+          <td>北京航空航天大学</td>
+          <td class="center">A-</td>
+          <td class="mono">#0060A8</td>
+          <td class="mono">#022B4A</td>
+          <td class="center"><span class="cell-no">—</span></td>
+          <td class="center">是</td>
+        </tr>
+        <tr>
+          <td class="mono">ucas</td>
+          <td>中国科学院大学</td>
+          <td class="center">A</td>
+          <td class="mono">#5E4B8B</td>
+          <td class="mono">#362C4E</td>
+          <td class="center"><span class="cell-no">—</span></td>
+          <td class="center">是</td>
+        </tr>
+        <tr>
+          <td class="mono">zju</td>
+          <td>浙江大学</td>
+          <td class="center">B+</td>
+          <td class="mono">#003F88</td>
+          <td class="mono">#B01F24</td>
+          <td class="center"><span class="cell-ok">✓</span></td>
+          <td class="center">是</td>
+        </tr>
+        <tr>
+          <td class="mono">pku</td>
+          <td>北京大学</td>
+          <td class="center">B+</td>
+          <td class="mono">#94070A</td>
+          <td class="mono">#3B0405</td>
+          <td class="center"><span class="cell-no">—</span></td>
+          <td class="center">是</td>
+        </tr>
+        <tr>
+          <td class="mono">ustc</td>
+          <td>中国科学技术大学</td>
+          <td class="center">B+</td>
+          <td class="mono">—</td>
+          <td class="mono">—</td>
+          <td class="center"><span class="cell-no">—</span></td>
+          <td class="center">是</td>
+        </tr>
+        <tr>
+          <td class="mono">hust</td>
+          <td>华中科技大学</td>
+          <td class="center">B+</td>
+          <td class="mono">—</td>
+          <td class="mono">—</td>
+          <td class="center"><span class="cell-no">—</span></td>
+          <td class="center">是</td>
+        </tr>
+        <tr>
+          <td class="mono">njupt</td>
+          <td>南京邮电大学</td>
+          <td class="center">B+</td>
+          <td class="mono">#00713C</td>
+          <td class="mono">#023C20</td>
+          <td class="center"><span class="cell-no">—</span></td>
+          <td class="center">是</td>
+        </tr>
+        <tr>
+          <td class="mono">whu</td>
+          <td>武汉大学</td>
+          <td class="center">B</td>
+          <td class="mono">—</td>
+          <td class="mono">—</td>
+          <td class="center"><span class="cell-no">—</span></td>
+          <td class="center">否</td>
+        </tr>
+        <tr>
+          <td class="mono">tju</td>
+          <td>天津大学</td>
+          <td class="center">B+</td>
+          <td class="mono">#1B3A6B</td>
+          <td class="mono">#0D1B30</td>
+          <td class="center"><span class="cell-no">—</span></td>
+          <td class="center">是</td>
+        </tr>
+        <tr>
+          <td class="mono">sysu</td>
+          <td>中山大学</td>
+          <td class="center">B-</td>
+          <td class="mono">—</td>
+          <td class="mono">—</td>
+          <td class="center"><span class="cell-no">—</span></td>
+          <td class="center">否</td>
+        </tr></tbody>
+    </table>
+    </div>
+  </section>
+
+  <footer class="page-foot">
+    数据来源：<span class="mono">universities.json</span> · 学科评估口径：教育部第四轮学科评估 · 0810 信息与通信工程
+    （教育部学位与研究生教育发展中心，2017-12-28 发布；第五轮结果未公开，第四轮为目前唯一可核查官方口径）。
+    <br>
+    官方原始页面：<span class="mono">https://www.cdgdc.edu.cn/cde/Latest_Results_of_CDE/Engineering/a0810__Information_and_Communication_Engineering.htm</span>
+    <br>
+    本页为离线静态审阅稿，双击即可打开，不依赖任何外部资源。
+  </footer>
+
+</div>
+</body>
+</html>

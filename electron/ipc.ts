@@ -1,0 +1,787 @@
+/**
+ * IPC 注册（架构 §1.4：22 通道 + V2 增量 6 通道 = 28）
+ * 全部 R→M invoke 通道统一 try-catch，失败 throw new Error(中文消息)
+ * 依赖注入：store / scheduler / OCR 路径由 main.ts 传入
+ * V2 增量：ocr:progress(M→R 事件) / ocr:cancel / app:importImage / fav:list / fav:add / fav:remove
+ */
+import fs from 'node:fs'
+import path from 'node:path'
+import { app, dialog, ipcMain, shell } from 'electron'
+import type { BrowserWindow, IpcMainInvokeEvent, OpenDialogOptions } from 'electron'
+import type {
+  CourseEntry,
+  ImageImportResult,
+  ImportantDay,
+  OcrProgressEvent,
+  PinDuration,
+  PinState,
+  PlanEntry,
+  PlanInput,
+  ReminderPayload,
+  SelectFileResult,
+  Settings,
+  TermSettings,
+  TodayUniversity,
+  UiPrefs,
+  University,
+  UniversityBrandOverrides,
+  UniversityImage
+} from '../src/types'
+import type { StoreService } from './store'
+import { MAX_TERM_WEEKS, MIN_TERM_WEEKS, normalizeTheme } from './store'
+import { isValidDateStr, todayStr } from '../src/lib/dateUtils'
+import { parseByExt, type OcrRouteOptions } from './parser'
+import type { TesseractRuntimePaths } from './main'
+import { getAutoLaunch, setAutoLaunch } from './autoLaunch'
+import { cancelOcr } from './parser/imageParser'
+import { extract } from './ruleEngine'
+import { parseCourseTable } from './courseTableParser'
+import {
+  buildTodayUniversity,
+  isPinDuration,
+  loadLibrary,
+  pinUniversity,
+  switchToNextUniversity,
+  unpinUniversity
+} from './universityService'
+import { ensureImage } from './universityImage'
+import { readUiPrefs, writeUiPrefs } from './uiPrefs'
+
+/** uni:updated 事件的触发原因 */
+export type UniUpdatedReason = 'pin' | 'unpin' | 'library' | 'image'
+
+/** 校验非空字符串参数 */
+function requireString(v: unknown, name: string): string {
+  if (typeof v !== 'string' || v.trim() === '') throw new Error(`参数 ${name} 不能为空`)
+  return v
+}
+
+/** 校验对象参数 */
+function requireObject<T>(v: unknown, name: string): T {
+  if (v === null || v === undefined || typeof v !== 'object' || Array.isArray(v)) {
+    throw new Error(`参数 ${name} 必须为对象`)
+  }
+  return v as T
+}
+
+/** 校验 PlanInput 必填字段 */
+function validatePlanInput(input: PlanInput): void {
+  requireString(input.title, '标题')
+  if (input.repeat !== 'weekly' && input.repeat !== 'once') throw new Error('repeat 必须为 weekly 或 once')
+  if (!/^\d{2}:\d{2}$/.test(input.startTime ?? '')) throw new Error('startTime 必须为 HH:mm 格式')
+  if (!/^\d{2}:\d{2}$/.test(input.endTime ?? '')) throw new Error('endTime 必须为 HH:mm 格式')
+  if (input.repeat === 'weekly' && (input.weekday == null || input.weekday < 1 || input.weekday > 7)) {
+    throw new Error('每周重复条目必须指定星期（1-7）')
+  }
+  if (input.repeat === 'once' && !/^\d{4}-\d{2}-\d{2}$/.test(input.specificDate ?? '')) {
+    throw new Error('单次条目必须指定日期（YYYY-MM-DD）')
+  }
+}
+
+export interface IpcDeps {
+  store: StoreService
+  getMainWindow: () => BrowserWindow | null
+  getReminderWindow: () => BrowserWindow | null
+  /** V2：tessdata 目录（dev=assets/tessdata；prod=resources/tessdata） */
+  getTessdataPath: () => string
+  /** V2：tesseract worker/core 打包态真实路径（asar.unpacked） */
+  getTesseractRuntimePaths: () => TesseractRuntimePaths
+}
+
+export function registerIpcHandlers(deps: IpcDeps): void {
+  const { store, getMainWindow, getReminderWindow } = deps
+
+  // ===== V2 OCR 进度事件（M→R：ocr:progress，主进程节流 ≤10 次/秒）=====
+  const OCR_THROTTLE_MS = 100
+  let lastOcrSentAt = 0
+
+  /** V3：院校数据变更 → 通知渲染层重新 uni:today() 并换肤 */
+  function sendUniUpdated(reason: UniUpdatedReason): void {
+    const win = getMainWindow()
+    if (win && !win.isDestroyed()) {
+      win.webContents.send('uni:updated', { reason })
+    }
+  }
+
+  function sendOcrProgress(event: OcrProgressEvent): void {
+    const now = Date.now()
+    if (event.stage === 'recognize' && now - lastOcrSentAt < OCR_THROTTLE_MS) return
+    lastOcrSentAt = now
+    const win = getMainWindow()
+    if (win && !win.isDestroyed()) {
+      win.webContents.send('ocr:progress', event)
+    }
+  }
+
+  /** 图片文件 → OCR 路由参数（taskId + 节流进度事件） */
+  function makeOcrRouteOptions(taskId: string): OcrRouteOptions {
+    const runtimePaths = deps.getTesseractRuntimePaths()
+    return {
+      langPath: deps.getTessdataPath(),
+      workerPath: runtimePaths.workerPath,
+      corePath: runtimePaths.corePath,
+      taskId,
+      onOcrProgress: (event) => sendOcrProgress(event)
+    }
+  }
+
+  /** 统一注册（自动 try-catch → throw new Error(中文消息)） */
+  function handle<TArgs extends unknown[], TResult>(
+    channel: string,
+    handler: (...args: TArgs) => TResult
+  ): void {
+    ipcMain.handle(channel, async (_event: IpcMainInvokeEvent, ...args: unknown[]) => {
+      try {
+        return await handler(...(args as TArgs))
+      } catch (err) {
+        const message = err instanceof Error ? err.message : String(err)
+        console.error(`[ipc] ${channel} failed:`, message)
+        throw new Error(message)
+      }
+    })
+  }
+
+  // ===== plan（5 个）=====
+  handle('plan:list', (): PlanEntry[] => store.readPlans())
+
+  handle('plan:create', (raw: unknown): PlanEntry => {
+    const input = requireObject<PlanInput>(raw, 'PlanInput')
+    validatePlanInput(input)
+    const now = new Date().toISOString()
+    const entry: PlanEntry = {
+      ...input,
+      source: input.source ?? 'manual',
+      id: crypto.randomUUID(),
+      createdAt: now,
+      updatedAt: now
+    }
+    const plans = store.readPlans()
+    plans.push(entry)
+    store.writePlans(plans)
+    return entry
+  })
+
+  handle('plan:update', (raw: unknown): PlanEntry => {
+    const entry = requireObject<PlanEntry>(raw, 'PlanEntry')
+    requireString(entry.id, 'id')
+    validatePlanInput(entry)
+    const plans = store.readPlans()
+    const idx = plans.findIndex((p) => p.id === entry.id)
+    if (idx < 0) throw new Error(`条目不存在（id=${entry.id}）`)
+    const updated: PlanEntry = { ...entry, updatedAt: new Date().toISOString() }
+    plans[idx] = updated
+    store.writePlans(plans)
+    return updated
+  })
+
+  handle('plan:delete', (raw: unknown): { ok: true } => {
+    const { id } = requireObject<{ id: string }>(raw, 'id')
+    const plans = store.readPlans()
+    const idx = plans.findIndex((p) => p.id === id)
+    if (idx < 0) throw new Error(`条目不存在（id=${id}）`)
+    plans.splice(idx, 1)
+    store.writePlans(plans)
+    return { ok: true }
+  })
+
+  handle('plan:bulkCreate', (raw: unknown): PlanEntry[] => {
+    const inputs = raw as PlanInput[]
+    if (!Array.isArray(inputs)) throw new Error('参数必须为 PlanInput 数组')
+    const now = new Date().toISOString()
+    const created: PlanEntry[] = []
+    const plans = store.readPlans()
+    for (const input of inputs) {
+      validatePlanInput(input)
+      const entry: PlanEntry = {
+        ...input,
+        source: input.source ?? 'doc-import',
+        id: crypto.randomUUID(),
+        createdAt: now,
+        updatedAt: now
+      }
+      plans.push(entry)
+      created.push(entry)
+    }
+    store.writePlans(plans)
+    return created
+  })
+
+  // ===== course（3 个）=====
+  handle('course:list', (): CourseEntry[] => store.readCourses())
+
+  handle('course:replaceAll', (raw: unknown): CourseEntry[] => {
+    const entries = raw as CourseEntry[]
+    if (!Array.isArray(entries)) throw new Error('参数必须为 CourseEntry 数组')
+    const now = new Date().toISOString()
+    const normalized = entries.map((e) => ({
+      ...e,
+      id: e.id || crypto.randomUUID(),
+      createdAt: e.createdAt || now,
+      updatedAt: now
+    }))
+    store.writeCourses(normalized)
+    return normalized
+  })
+
+  handle('course:delete', (raw: unknown): { ok: true } => {
+    const { id } = requireObject<{ id: string }>(raw, 'id')
+    const courses = store.readCourses()
+    const idx = courses.findIndex((c) => c.id === id)
+    if (idx < 0) throw new Error(`课表条目不存在（id=${id}）`)
+    courses.splice(idx, 1)
+    store.writeCourses(courses)
+    return { ok: true }
+  })
+
+  // ===== days（4 个）=====
+  handle('days:list', (): ImportantDay[] => store.readDays())
+
+  handle('days:create', (raw: unknown): ImportantDay => {
+    const input = requireObject<Omit<ImportantDay, 'id' | 'createdAt'>>(raw, 'ImportantDay')
+    requireString(input.name, '名称')
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(input.date ?? '')) throw new Error('日期必须为 YYYY-MM-DD 格式')
+    const day: ImportantDay = {
+      id: crypto.randomUUID(),
+      name: input.name.trim(),
+      date: input.date,
+      repeatYearly: Boolean(input.repeatYearly),
+      createdAt: new Date().toISOString()
+    }
+    const days = store.readDays()
+    days.push(day)
+    store.writeDays(days)
+    return day
+  })
+
+  handle('days:update', (raw: unknown): ImportantDay => {
+    const day = requireObject<ImportantDay>(raw, 'ImportantDay')
+    requireString(day.id, 'id')
+    requireString(day.name, '名称')
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day.date ?? '')) throw new Error('日期必须为 YYYY-MM-DD 格式')
+    const days = store.readDays()
+    const idx = days.findIndex((d) => d.id === day.id)
+    if (idx < 0) throw new Error(`重要日子不存在（id=${day.id}）`)
+    days[idx] = { ...day }
+    store.writeDays(days)
+    return day
+  })
+
+  handle('days:delete', (raw: unknown): { ok: true } => {
+    const { id } = requireObject<{ id: string }>(raw, 'id')
+    const days = store.readDays()
+    const idx = days.findIndex((d) => d.id === id)
+    if (idx < 0) throw new Error(`重要日子不存在（id=${id}）`)
+    days.splice(idx, 1)
+    store.writeDays(days)
+    return { ok: true }
+  })
+
+  // ===== settings（2 个）=====
+  handle('settings:get', (): Settings => store.readSettings())
+
+  handle('settings:set', (raw: unknown): Settings => {
+    const partial = requireObject<Partial<Settings>>(raw, 'Settings')
+    const current = store.readSettings()
+    // 浅合并；periodTimes 整体替换；theme 整体替换（V2：前端合并后整传，避免嵌套 Partial 合并歧义）
+    const merged: Settings = {
+      remindAdvanceMinutes:
+        typeof partial.remindAdvanceMinutes === 'number' && Number.isFinite(partial.remindAdvanceMinutes)
+          ? Math.max(0, Math.round(partial.remindAdvanceMinutes))
+          : current.remindAdvanceMinutes,
+      soundEnabled: typeof partial.soundEnabled === 'boolean' ? partial.soundEnabled : current.soundEnabled,
+      soundId:
+        partial.soundId === 'ding' || partial.soundId === 'bell' || partial.soundId === 'chime'
+          ? partial.soundId
+          : current.soundId,
+      trayEnabled: typeof partial.trayEnabled === 'boolean' ? partial.trayEnabled : current.trayEnabled,
+      periodTimes: Array.isArray(partial.periodTimes) ? partial.periodTimes : current.periodTimes,
+      theme: partial.theme !== undefined ? normalizeTheme(partial.theme) : current.theme
+    }
+    store.writeSettings(merged)
+    return merged
+  })
+
+  // ===== import（2 个；V2 起支持 jpg/jpeg/png → OCR）=====
+  handle('import:extractDoc', async (raw: unknown) => {
+    const { filePath } = requireObject<{ filePath: string }>(raw, 'filePath')
+    requireString(filePath, 'filePath')
+    const sourceFile = filePath.split(/[\\/]/).pop() ?? filePath
+    const isImage = /\.(jpe?g|png)$/i.test(filePath)
+    const taskId = crypto.randomUUID()
+    const content = await parseByExt(filePath, isImage ? makeOcrRouteOptions(taskId) : undefined)
+    if (isImage) sendOcrProgress({ taskId, stage: 'done', progress: 1, message: 'OCR 完成' })
+    // pdf 无文本层（扫描件）→ 明确提示
+    if (content.kind === 'pdf' && content.textLines.length === 0) {
+      throw new Error('该 PDF 无文本层（可能为扫描件），请对页面截图后使用图片导入')
+    }
+    // 图片 OCR 无文字 → 明确提示
+    if (content.kind === 'image' && content.textLines.length === 0) {
+      throw new Error('未能从图片中识别出文字（可能为空白图片或清晰度不足），请更换更清晰的截图')
+    }
+    // docx：段落行 + 表格行（拼接）都参与规则引擎
+    const lines: string[] = [...content.textLines]
+    for (const table of content.tables) {
+      for (const row of table) {
+        const line = row.join(' ').replace(/\s+/g, ' ').trim()
+        if (line) lines.push(line)
+      }
+    }
+    const settings = store.readSettings()
+    return extract(lines, settings.periodTimes, sourceFile)
+  })
+
+  handle('import:parseCourseTable', async (raw: unknown) => {
+    const { filePath } = requireObject<{ filePath: string }>(raw, 'filePath')
+    requireString(filePath, 'filePath')
+    const sourceFile = filePath.split(/[\\/]/).pop() ?? filePath
+    const isImage = /\.(jpe?g|png)$/i.test(filePath)
+    const taskId = crypto.randomUUID()
+    const content = await parseByExt(filePath, isImage ? makeOcrRouteOptions(taskId) : undefined)
+    if (isImage) sendOcrProgress({ taskId, stage: 'done', progress: 1, message: 'OCR 完成' })
+    const settings = store.readSettings()
+
+    if (content.kind === 'pdf') {
+      if (content.textLines.length === 0) {
+        throw new Error('该 PDF 无文本层（可能为扫描件），请对页面截图后使用图片导入')
+      }
+      // pdf 降级为逐行规则匹配（置信度上限 0.7）
+      const result = extract(content.textLines, settings.periodTimes, sourceFile)
+      const entries: CourseEntry[] = []
+      const now = new Date().toISOString()
+      const warnings = ['PDF 文本已降级为逐行规则匹配（置信度上限 0.7），请仔细校对', ...result.unrecognized.map((u) => `未识别：${u.sourceLine.slice(0, 30)}（${u.reason}）`)]
+      for (const item of result.items) {
+        if (item.kind !== 'weekly' || item.weekday == null || !item.startTime || !item.endTime) continue
+        entries.push({
+          id: crypto.randomUUID(),
+          weekday: item.weekday,
+          periodRaw: item.weeksRaw,
+          startTime: item.startTime,
+          endTime: item.endTime,
+          courseName: item.title,
+          location: item.location,
+          teacher: undefined,
+          weeksRaw: item.weeksRaw,
+          createdAt: now,
+          updatedAt: now
+        })
+      }
+      return { entries, warnings, sourceFile }
+    }
+
+    // V2：图片 OCR 文本无网格结构 → 自动降级规则引擎行匹配（P1/P3）并附固定 warning
+    const isImageContent = content.kind === 'image'
+
+    // docx：全部表格逐一尝试；xlsx：全部 sheet 逐一尝试；image：无表格
+    const tables: string[][][] = content.kind === 'docx' ? content.tables : content.tables
+    const warnings: string[] = []
+    const entries: CourseEntry[] = []
+    if (isImageContent) {
+      warnings.push('图片课表按文本行解析，无表格结构')
+    }
+
+    if (tables.length === 0) {
+      // docx 无表格 / 图片 OCR → 文本行降级规则引擎
+      const result = extract(content.textLines, settings.periodTimes, sourceFile)
+      const now = new Date().toISOString()
+      for (const item of result.items) {
+        if (item.kind !== 'weekly' || item.weekday == null || !item.startTime || !item.endTime) continue
+        entries.push({
+          id: crypto.randomUUID(),
+          weekday: item.weekday,
+          periodRaw: undefined,
+          startTime: item.startTime,
+          endTime: item.endTime,
+          courseName: item.title,
+          location: item.location,
+          teacher: undefined,
+          weeksRaw: item.weeksRaw,
+          createdAt: now,
+          updatedAt: now
+        })
+      }
+      warnings.push('未识别到表格，已按文本行规则匹配（低置信），请仔细校对')
+      return { entries, warnings, sourceFile }
+    }
+
+    // 取识别出条目最多的表格结果（教务导出可能含说明表）
+    let bestEntries: CourseEntry[] = []
+    for (const table of tables) {
+      const result = parseCourseTable(table, settings.periodTimes, sourceFile)
+      if (result.layout !== 'unknown' && result.entries.length > bestEntries.length) {
+        bestEntries = result.entries
+        warnings.length = 0
+        warnings.push(...result.warnings)
+      }
+    }
+    if (bestEntries.length === 0) {
+      // 全部表格无法结构化解析 → 文本行降级
+      const result = extract(content.textLines, settings.periodTimes, sourceFile)
+      const now = new Date().toISOString()
+      for (const item of result.items) {
+        if (item.kind !== 'weekly' || item.weekday == null || !item.startTime || !item.endTime) continue
+        entries.push({
+          id: crypto.randomUUID(),
+          weekday: item.weekday,
+          periodRaw: undefined,
+          startTime: item.startTime,
+          endTime: item.endTime,
+          courseName: item.title,
+          location: item.location,
+          teacher: undefined,
+          weeksRaw: item.weeksRaw,
+          createdAt: now,
+          updatedAt: now
+        })
+      }
+      warnings.push('表格无法结构化解析，已降级为逐行规则匹配（低置信），请仔细校对')
+      return { entries, warnings, sourceFile }
+    }
+
+    return { entries: bestEntries, warnings, sourceFile }
+  })
+
+  // ===== app（2 个）=====
+  handle('app:selectFile', async (raw: unknown): Promise<SelectFileResult> => {
+    const params = requireObject<{ filters?: { name: string; extensions: string[] }[] }>(raw ?? {}, 'filters')
+    const filters = Array.isArray(params.filters)
+      ? params.filters
+      : [{ name: '支持的文档', extensions: ['docx', 'xlsx', 'pdf'] }]
+    const win = getMainWindow()
+    const options: OpenDialogOptions = {
+      title: '选择文件',
+      properties: ['openFile'],
+      filters
+    }
+    const result = win ? await dialog.showOpenDialog(win, options) : await dialog.showOpenDialog(options)
+    if (result.canceled || result.filePaths.length === 0) return { canceled: true }
+    return { canceled: false, filePath: result.filePaths[0] }
+  })
+
+  handle('app:openUserDataFolder', async (): Promise<void> => {
+    const dir = store.getDataDir()
+    const err = await shell.openPath(dir)
+    if (err) throw new Error(`无法打开存储目录：${err}`)
+  })
+
+  // ===== V3 第二批：开机自启（2 个；系统级状态，不入 settings.json）=====
+
+  /** 读取开机自启状态（以操作系统实际设置为准） */
+  handle('app:getAutoLaunch', (): boolean => getAutoLaunch())
+
+  /** 设置开机自启；返回设置后的实际状态 */
+  handle('app:setAutoLaunch', (raw: unknown): boolean => {
+    const { enabled } = requireObject<{ enabled: boolean }>(raw, 'enabled')
+    if (typeof enabled !== 'boolean') throw new Error('enabled 必须为布尔值')
+    return setAutoLaunch(enabled)
+  })
+
+  // ===== V2：ocr:cancel（1 个；taskId 语义校验，取消当前 OCR worker）=====
+  handle('ocr:cancel', (raw: unknown): { ok: true } => {
+    const { taskId } = requireObject<{ taskId: string }>(raw, 'taskId')
+    requireString(taskId, 'taskId')
+    cancelOcr()
+    return { ok: true }
+  })
+
+  // ===== V2：app:importImage（1 个；选择图片复制进 userData/theme/，零静默覆盖）=====
+  handle('app:importImage', async (raw: unknown): Promise<ImageImportResult> => {
+    const { kind } = requireObject<{ kind: 'bg' | 'logo' }>(raw, 'kind')
+    if (kind !== 'bg' && kind !== 'logo') throw new Error('kind 必须为 bg 或 logo')
+    const win = getMainWindow()
+    const options: OpenDialogOptions = {
+      title: kind === 'bg' ? '选择背景图片' : '选择校徽图片',
+      properties: ['openFile'],
+      filters: [{ name: '图片', extensions: ['jpg', 'jpeg', 'png'] }]
+    }
+    const result = win ? await dialog.showOpenDialog(win, options) : await dialog.showOpenDialog(options)
+    if (result.canceled || result.filePaths.length === 0) return { canceled: true }
+    const src = result.filePaths[0]
+    const ext = path.extname(src).toLowerCase()
+    if (!/\.(jpe?g|png)$/.test(ext)) return { canceled: false, error: '仅支持 jpg / jpeg / png 图片' }
+    const themeDir = path.join(store.getDataDir(), 'theme')
+    fs.mkdirSync(themeDir, { recursive: true })
+    // 零静默覆盖：目标名冲突（同毫秒）→ 追加随机后缀重试
+    let fileName = `${kind}-${Date.now()}${ext}`
+    let dest = path.join(themeDir, fileName)
+    while (fs.existsSync(dest)) {
+      fileName = `${kind}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}${ext}`
+      dest = path.join(themeDir, fileName)
+    }
+    fs.copyFileSync(src, dest)
+    return { canceled: false, savedPath: dest }
+  })
+
+  // ===== V2：favorites（3 个；返回全量 quoteId 列表）=====
+  handle('fav:list', (): number[] => store.readFavorites().map((f) => f.quoteId))
+
+  handle('fav:add', (raw: unknown): number[] => {
+    const { quoteId } = requireObject<{ quoteId: number }>(raw, 'quoteId')
+    if (typeof quoteId !== 'number' || !Number.isInteger(quoteId) || quoteId <= 0) {
+      throw new Error('quoteId 必须为正整数')
+    }
+    return store.addFavorite(quoteId).map((f) => f.quoteId)
+  })
+
+  handle('fav:remove', (raw: unknown): number[] => {
+    const { quoteId } = requireObject<{ quoteId: number }>(raw, 'quoteId')
+    if (typeof quoteId !== 'number' || !Number.isInteger(quoteId) || quoteId <= 0) {
+      throw new Error('quoteId 必须为正整数')
+    }
+    return store.removeFavorite(quoteId).map((f) => f.quoteId)
+  })
+
+  // ===== reminder（2 个 R→M）=====
+  handle('reminder:close', (raw: unknown): void => {
+    // 校验 payloadId 存在（语义校验，实际只需关闭小窗）
+    requireObject<{ payloadId: string }>(raw, 'payloadId')
+    const win = getReminderWindow()
+    if (win && !win.isDestroyed()) win.hide()
+  })
+
+  handle('reminder:focusEntry', (raw: unknown): void => {
+    const { entryId } = requireObject<{ entryId: string }>(raw, 'entryId')
+    requireString(entryId, 'entryId')
+    const main = getMainWindow()
+    if (main && !main.isDestroyed()) {
+      main.show()
+      main.focus()
+      // 转发给主窗口渲染层：切换今日视图并高亮定位条目
+      main.webContents.send('app:activateEntry', { entryId })
+    }
+    // 小窗随后关闭
+    const reminder = getReminderWindow()
+    if (reminder && !reminder.isDestroyed()) reminder.hide()
+  })
+
+  // ===== V3 · uni:*（8 个）=====
+
+  /** 主界面唯一入口：轮换 / pin / 到期 / 徽章 / 图片 / 明日院校一次算完 */
+  handle('uni:today', async (raw: unknown): Promise<TodayUniversity> => {
+    const params = (raw && typeof raw === 'object' ? raw : {}) as { dateStr?: string }
+    const dateStr = typeof params.dateStr === 'string' && isValidDateStr(params.dateStr) ? params.dateStr : todayStr()
+    return await buildTodayUniversity(store, dateStr)
+  })
+
+  /** 设置页院校库数据源（全 20 所，含 inRotation=false） */
+  handle('uni:list', (): University[] => loadLibrary(store).universities)
+
+  /** 导入 JSON 后整体替换（校验：非空数组、id 唯一、name 非空） */
+  handle('uni:replaceAll', (raw: unknown): University[] => {
+    const list = raw as University[]
+    if (!Array.isArray(list)) throw new Error('参数必须为 University 数组')
+    if (list.length === 0) throw new Error('院校库不能为空')
+    const seen = new Set<string>()
+    for (const u of list) {
+      if (!u || typeof u !== 'object') throw new Error('院校数据存在非法条目')
+      if (typeof u.id !== 'string' || u.id.trim() === '') throw new Error('院校 id 不能为空')
+      if (seen.has(u.id)) throw new Error(`院校 id 重复：${u.id}`)
+      seen.add(u.id)
+      if (typeof u.name !== 'string' || u.name.trim() === '') throw new Error('院校名称不能为空')
+    }
+    store.writeUniversities(list)
+    sendUniUpdated('library')
+    return list
+  })
+
+  /** 选择本地 JSON 文件导入院校库 */
+  handle('uni:importFile', async (): Promise<{ canceled: true } | { canceled: false; count: number }> => {
+    const win = getMainWindow()
+    const options: OpenDialogOptions = {
+      title: '导入院校库 JSON',
+      properties: ['openFile'],
+      filters: [{ name: 'JSON', extensions: ['json'] }]
+    }
+    const result = win ? await dialog.showOpenDialog(win, options) : await dialog.showOpenDialog(options)
+    if (result.canceled || result.filePaths.length === 0) return { canceled: true }
+    const filePath = result.filePaths[0]!
+    let parsed: unknown
+    try {
+      parsed = JSON.parse(fs.readFileSync(filePath, 'utf-8')) as unknown
+    } catch {
+      throw new Error('院校库文件解析失败，请确认是合法 JSON')
+    }
+    const obj = parsed && typeof parsed === 'object' ? (parsed as { universities?: unknown }) : {}
+    const list = Array.isArray(parsed) ? (parsed as University[]) : (obj.universities as University[])
+    if (!Array.isArray(list) || list.length === 0) throw new Error('院校库文件未包含 universities 数组')
+    const seen = new Set<string>()
+    for (const u of list) {
+      if (!u || typeof u !== 'object') throw new Error('院校数据存在非法条目')
+      if (typeof u.id !== 'string' || u.id.trim() === '') throw new Error('院校 id 不能为空')
+      if (seen.has(u.id)) throw new Error(`院校 id 重复：${u.id}`)
+      seen.add(u.id)
+      if (typeof u.name !== 'string' || u.name.trim() === '') throw new Error('院校名称不能为空')
+    }
+    store.writeUniversities(list)
+    sendUniUpdated('library')
+    return { canceled: false, count: list.length }
+  })
+
+  /** 手动设为当前（pin）；expiresOn 由本地日期 + 档位算出 */
+  handle('uni:pin', (raw: unknown): PinState => {
+    const params = requireObject<{ universityId: string; duration: PinDuration }>(raw, 'uni:pin 参数')
+    requireString(params.universityId, 'universityId')
+    if (!isPinDuration(params.duration)) throw new Error('锁定期档位必须为 1日 / 3日 / 一周 / 一月 / 永久')
+    const pin = pinUniversity(store, params.universityId, params.duration)
+    sendUniUpdated('pin')
+    return pin
+  })
+
+  /** 取消锁定，立即恢复每日轮换 */
+  handle('uni:unpin', (): PinState => {
+    const pin = unpinUniversity(store)
+    sendUniUpdated('unpin')
+    return pin
+  })
+
+  /**
+   * 切换到轮换池中的下一所院校（V3.2 终审 C）
+   * - 立即生效（顺序取下一所），当日保持（同日重启不回退）
+   * - **不写 pin 锁定**：仅记录日作用域 dayPick，次日由 pickForDate 日期哈希自然恢复轮换
+   * - 返回最新 TodayUniversity，渲染层直接换肤；snackbar 文案由渲染层给（「已切换到 X 大学」）
+   */
+  handle('uni:next', async (raw: unknown): Promise<TodayUniversity> => {
+    const params = (raw && typeof raw === 'object' ? raw : {}) as { dateStr?: string }
+    const dateStr =
+      typeof params.dateStr === 'string' && isValidDateStr(params.dateStr) ? params.dateStr : undefined
+    // 不广播 uni:updated —— 返回值已是最新 TodayUniversity，渲染层直接换肤，避免重复取图
+    return await switchToNextUniversity(store, dateStr)
+  })
+
+  /** 跳过 24h 节流强制重下图片；失败返回 null */
+  handle('uni:refreshImage', async (raw: unknown): Promise<UniversityImage | null> => {
+    const { universityId } = requireObject<{ universityId: string }>(raw, 'universityId')
+    requireString(universityId, 'universityId')
+    const uni = loadLibrary(store).universities.find((u) => u.id === universityId)
+    if (!uni) throw new Error(`院校不存在（id=${universityId}）`)
+    const image = await ensureImage(store, uni, 'photo', { force: true })
+    sendUniUpdated('image')
+    return image
+  })
+
+  /** 系统浏览器打开外链；只放行 http / https */
+  handle('uni:openLink', async (raw: unknown): Promise<void> => {
+    const { url } = requireObject<{ url: string }>(raw, 'url')
+    requireString(url, 'url')
+    if (!/^https?:\/\//i.test(url.trim())) throw new Error('仅支持打开 http / https 链接')
+    await shell.openExternal(url.trim())
+  })
+
+  /** 读取全部院校的手填配色覆盖（设置页回显手填值） */
+  handle('uni:getBrandOverrides', (): UniversityBrandOverrides => store.readBrandOverrides())
+
+  /**
+   * 手填院校配色：primary / secondary 必须为 #RRGGBB 或 null。
+   * 落盘于独立覆盖层 university-brand-overrides.json，绝不写入 universities.json。
+   * 写后广播换肤，渲染层重新 uni:today() 取用新配色。
+   */
+  handle('uni:setBrandOverride', (raw: unknown): UniversityBrandOverrides => {
+    const params = requireObject<{ universityId: string; primary?: string | null; secondary?: string | null }>(
+      raw,
+      'uni:setBrandOverride 参数'
+    )
+    requireString(params.universityId, 'universityId')
+    const HEX = /^#[0-9a-fA-F]{6}$/
+    for (const key of ['primary', 'secondary'] as const) {
+      const v = params[key]
+      if (v !== undefined && v !== null && (typeof v !== 'string' || !HEX.test(v))) {
+        throw new Error(`${key} 必须为 #RRGGBB 格式或 null`)
+      }
+    }
+    const next = store.writeBrandOverride(params.universityId, {
+      primary: params.primary,
+      secondary: params.secondary
+    })
+    sendUniUpdated('library')
+    return next
+  })
+
+  /** 清除某校手填配色（回落到库内官方色）；写后广播换肤 */
+  handle('uni:clearBrandOverride', (raw: unknown): UniversityBrandOverrides => {
+    const { universityId } = requireObject<{ universityId: string }>(raw, 'uni:clearBrandOverride 参数')
+    requireString(universityId, 'universityId')
+    const next = store.clearBrandOverride(universityId)
+    sendUniUpdated('library')
+    return next
+  })
+
+  // ===== V3 · term:*（2 个）=====
+
+  /** 学期设置（默认 2026-09-07 开学 / 18 周） */
+  handle('term:get', (): TermSettings => store.readTerm())
+
+  /** 保存学期设置：校验日期合法且 1 <= weeks <= 30 */
+  handle('term:set', (raw: unknown): TermSettings => {
+    const params = requireObject<{ startDate?: string; weeks?: number }>(raw, '学期设置')
+    const startDate = typeof params.startDate === 'string' ? params.startDate.trim() : ''
+    if (!isValidDateStr(startDate)) throw new Error('开学日期必须为合法的 YYYY-MM-DD')
+    const weeks = typeof params.weeks === 'number' && Number.isFinite(params.weeks) ? Math.round(params.weeks) : NaN
+    if (!Number.isFinite(weeks) || weeks < MIN_TERM_WEEKS || weeks > MAX_TERM_WEEKS) {
+      throw new Error(`学期周数必须为 ${MIN_TERM_WEEKS}-${MAX_TERM_WEEKS} 的整数`)
+    }
+    const term: TermSettings = { startDate, weeks, updatedAt: new Date().toISOString() }
+    store.writeTerm(term)
+    return term
+  })
+
+  // ===== V3 · win:*（4 个；自绘标题栏窗口控制）=====
+  // 取窗口引用：沿用 deps.getMainWindow()（main.ts 以模块级变量持有 mainWindow 并通过注册参数注入）。
+  // 选择理由：ipc.ts 无模块级窗口引用，getMainWindow() 已是既有依赖注入通道，语义最清晰且无循环依赖。
+
+  /** 最小化主窗口 */
+  handle('win:minimize', (): void => {
+    getMainWindow()?.minimize()
+  })
+
+  /** 最大化 / 还原切换；返回切换后的 isMaximized */
+  handle('win:toggleMaximize', (): boolean => {
+    const win = getMainWindow()
+    if (!win) return false
+    if (win.isMaximized()) win.unmaximize()
+    else win.maximize()
+    return win.isMaximized()
+  })
+
+  /**
+   * 关闭主窗口。
+   * ⛔ 必须用 close()：走 win.on('close') 的 trayEnabled 分支（e.preventDefault + hide 进托盘）。
+   * 禁止 destroy() / app.quit()，否则绕过托盘常驻逻辑导致进程残留。
+   */
+  handle('win:close', (): void => {
+    getMainWindow()?.close()
+  })
+
+  /** 查询当前最大化状态（自绘标题栏初始同步用） */
+  handle('win:isMaximized', (): boolean => getMainWindow()?.isMaximized() ?? false)
+
+  // ===== V3 · ui:*（2 个；独立 ui-prefs.json，硬约束 C1 绝不进 settings.json）=====
+
+  /** 读取 UI 偏好（外观/滑块/背景图）；文件缺失或脏数据 → 归一化默认值 */
+  handle('ui:getPrefs', (): UiPrefs => readUiPrefs())
+
+  /** 保存 UI 偏好（写前归一化：逐字段类型/范围校验，落盘干净）；返回实际写入值 */
+  handle('ui:setPrefs', (raw: unknown): UiPrefs => {
+    const partial = requireObject<Partial<UiPrefs>>(raw, 'UiPrefs')
+    const current = readUiPrefs()
+    // 浅合并：仅覆盖传入字段，未传字段沿用当前值（与 settings:set 一致的「部分更新」语义）
+    const merged: UiPrefs = { ...current, ...partial, version: 1 }
+    return writeUiPrefs(merged)
+  })
+
+  // ===== M→R 事件（V2：3 个 + V3：1 个）：reminder:show 由 scheduler 调用 webContents.send，不在此注册 =====
+  // app:activateEntry 亦为 M→R 事件（见 reminder:focusEntry）
+  // ocr:progress 亦为 M→R 事件（见 sendOcrProgress，识别进度节流 ≤10 次/秒）
+  // uni:updated 亦为 M→R 事件（见 sendUniUpdated）
+  // win:maximizedChanged 亦为 M→R 事件（见 main.ts createMainWindow 的 maximize/unmaximize 绑定）
+}
+
+/** 主进程 → 提醒小窗发送 payload（scheduler 依赖注入用；窗口展示位置由调用方控制，此处不抢焦点） */
+export function sendReminderShow(win: BrowserWindow | null, payload: ReminderPayload): void {
+  if (win && !win.isDestroyed()) {
+    win.webContents.send('reminder:show', payload)
+  }
+}
+
+/** 应用名（通知标题兜底） */
+export function getAppName(): string {
+  return app.getName() || '学习计划助手'
+}

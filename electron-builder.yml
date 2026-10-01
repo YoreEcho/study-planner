@@ -1,0 +1,33 @@
+appId: com.foreecho.studyplanner
+productName: 学习计划助手
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**
+  - dist-electron/**
+  - package.json
+asarUnpack:
+  - node_modules/tesseract.js/**
+  - node_modules/tesseract.js-core/**
+extraResources:
+  - from: assets/tessdata
+    to: tessdata
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch: [x64]
+nsis:
+  oneClick: false                  # assisted 安装向导
+  perMachine: false                # 仅当前用户，免 UAC
+  allowElevation: false
+  allowToChangeInstallationDirectory: true
+  language: 2052                   # 简体中文（LCID）
+  installerLanguages: [zh_CN]      # electron-builder 25 内部映射 zh_CN → NSIS SimpChinese
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 学习计划助手
+  deleteAppDataOnUninstall: false  # 卸载保留 userData JSON 数据
+  runAfterFinish: true
+  artifactName: study-planner-setup-${version}.${ext}

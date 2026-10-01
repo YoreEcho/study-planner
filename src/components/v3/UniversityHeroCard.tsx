@@ -1,0 +1,256 @@
+/**
+ * 今日院校 hero 卡片（V3 T04 / T06 · V3.2 F1 修正）
+ * - 图片三级回退：image 非空 → <img> + .hero-mask + .credit；为 null（或 onError）→ 纯色渐变 + 校训
+ * - 校徽：emblem 非空用图（外包白色圆形底盘 + 品牌色细环，外径 82px，避免压在渐变/校园图上对比度不足）；
+ *   否则内联 SVG 品牌色实心徽章盘 + 白色外环 + 校名前两字（正经徽章，非一眼占位）
+ * - V3.2 校徽自适应裁切：14/17 的入库校徽是「左圆徽 + 右校名」的横版组合标识，
+ *   contain 塞进 62px 圆形底盘会被压成小横条 —— 故在 <img onLoad> 里读 naturalWidth/naturalHeight
+ *   算出真实宽高比，渲染层派生成 .emblem-fit-left / .emblem-fit-top / contain 三档
+ *   （纯派生，绝不写回数据文件；阈值逻辑见 src/lib/emblemFit.ts）
+ * - 徽章：today.badges 直出，渲染层零判断（阈值/排序全在主进程算好）
+ * - 简介 / 优势学科 chips / 官网·研招入口（uniOpenLink）；右上角刷新图片按钮 → onRefreshImage
+ * - V3.2 F1：hero-inner 改两列 grid —— 左列院校信息，右列**.hero-quote-col 格言独立列**
+ *   （垂直居中 + 左侧渐变竖分隔线）。旧实现把格言 absolute 压在 hero 底部，
+ *   与 .credit（右下 absolute）和 .hero-foot（margin-top:auto）三者撞车；现彻底分离，
+ *   .credit 仍保持右下角 absolute 不动。
+ *   格言列自带「☆ 收藏」「↻ 换一条」两个半透明胶囊按钮（F5 删除左栏格言卡后，
+ *   格言的操作入口只剩标题栏胶囊与此处）。
+ *
+ * 铁律：组件层不硬编码院校品牌色，一律消费 CSS 变量（--brand*）。
+ */
+import React, { useEffect, useState } from 'react'
+import Box from '@mui/material/Box'
+import type { TodayUniversity } from '../../types'
+import { uniOpenLink } from '../../ipc'
+import { emblemFitClass, resolveEmblemRatio } from '../../lib/emblemFit'
+
+interface UniversityHeroCardProps {
+  today: TodayUniversity | null
+  onRefreshImage: () => void
+  /** 格言正文（复用 App 的 displayQuote） */
+  quoteText?: string
+  /** 格言出处 */
+  quoteAuthor?: string
+  /** 格言是否已收藏（驱动「☆/★ 收藏」按钮态） */
+  isFavorite?: boolean
+  /** 收藏 / 取消收藏回调（App 内走 favAdd / favRemove） */
+  onToggleFavorite?: () => void
+  /** 换一条格言回调（App 内走 pickRandomExcept） */
+  onNextQuote?: () => void
+}
+
+/** 取校名前两字作为校徽 / 缩略图初始（中文取前两字；拉丁名取前两字符） */
+function initialOf(name: string): string {
+  const trimmed = name.trim()
+  if (!trimmed) return '院'
+  return trimmed.slice(0, 2)
+}
+
+/** 内联 SVG：纯白线性环 + 单箭头（刷新图片） */
+const RefreshImageIcon: React.FC = () => (
+  <svg
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+    <path d="M21 3v5h-5" />
+  </svg>
+)
+
+const UniversityHeroCard: React.FC<UniversityHeroCardProps> = ({
+  today,
+  onRefreshImage,
+  quoteText,
+  quoteAuthor,
+  isFavorite = false,
+  onToggleFavorite,
+  onNextQuote
+}) => {
+  const [imgFailed, setImgFailed] = useState(false)
+  const [emblemFailed, setEmblemFailed] = useState(false)
+  /** 校徽原始宽高比（未测得为 null → 按 contain 安全渲染）；纯渲染层派生，不落盘 */
+  const [emblemRatio, setEmblemRatio] = useState<number | null>(null)
+
+  // 院校切换 / 图片地址变化时重置失败态与宽高比（避免旧裂图态 / 旧裁切档带入新院校）
+  useEffect(() => {
+    setImgFailed(false)
+    setEmblemFailed(false)
+    setEmblemRatio(null)
+  }, [today?.university.id, today?.image?.url, today?.emblem?.url])
+
+  // V3.2 F1：格言独立右列（数据缺失或空串时不渲染，避免空引号）
+  const hasQuote = typeof quoteText === 'string' && quoteText.trim() !== ''
+  const quoteCol = hasQuote ? (
+    <Box className="hero-quote-col">
+      <Box className="hq-mark">❝</Box>
+      <Box className="hq-text">{quoteText}</Box>
+      {quoteAuthor && quoteAuthor.trim() ? <Box className="hq-author">—— {quoteAuthor}</Box> : null}
+      <Box className="hq-ops">
+        <button
+          type="button"
+          className={`hq-btn${isFavorite ? ' on' : ''}`}
+          title={isFavorite ? '取消收藏这条格言' : '收藏这条格言'}
+          onClick={() => onToggleFavorite?.()}
+        >
+          {isFavorite ? '★ 已收藏' : '☆ 收藏'}
+        </button>
+        <button type="button" className="hq-btn" title="换一条格言" onClick={() => onNextQuote?.()}>
+          ↻ 换一条
+        </button>
+      </Box>
+    </Box>
+  ) : null
+
+  // 数据未就绪：渲染纯色渐变占位（无 img、无裂图）
+  if (!today) {
+    return (
+      <Box className="hero">
+        <Box className="hero-inner">
+          <Box className="hero-left">
+            <Box className="hero-head">
+              <Box className="uni-name">
+                <Box className="cn">今日院校</Box>
+              </Box>
+            </Box>
+          </Box>
+          {quoteCol}
+        </Box>
+      </Box>
+    )
+  }
+
+  const uni = today.university
+  const showImage = today.image != null && !imgFailed
+  const showEmblemImg = today.emblem != null && !emblemFailed
+  const initials = initialOf(uni.name)
+  // 横版组合校徽 → .emblem-fit-left（cover + 左对齐，裁出左侧圆形徽章区块）；
+  // 竖版 → .emblem-fit-top；近正方形 / 未知 → 空串，保持 contain 全图可见。
+  const emblemFitCls = emblemFitClass(emblemRatio)
+
+  return (
+    <Box
+      className="hero"
+      style={showImage ? undefined : { background: 'linear-gradient(135deg, var(--brand-deep), var(--brand))' }}
+    >
+      {showImage && (
+        <img
+          className="hero-img"
+          src={today.image!.url}
+          alt={uni.name}
+          onError={() => setImgFailed(true)}
+        />
+      )}
+      {showImage && <Box className="hero-mask" />}
+
+      <Box className="hero-inner">
+        {/* ---------- 左列：院校信息 ---------- */}
+        <Box className="hero-left">
+          <Box className="hero-head">
+            {/* 校徽：白底盘 + 真实图；无图（或裂图）→ 品牌色实心 SVG 徽章 */}
+            {showEmblemImg ? (
+              <Box className="emblem-plate" title={`${uni.name} 校徽`}>
+                <img
+                  className={emblemFitCls ? `hero-emblem ${emblemFitCls}` : 'hero-emblem'}
+                  src={today.emblem!.url}
+                  alt={`${uni.name} 校徽`}
+                  onError={() => setEmblemFailed(true)}
+                  onLoad={(e) =>
+                    setEmblemRatio(resolveEmblemRatio(e.currentTarget.naturalWidth, e.currentTarget.naturalHeight))
+                  }
+                />
+              </Box>
+            ) : (
+              <svg
+                className="emblem-badge"
+                width="82"
+                height="82"
+                viewBox="0 0 82 82"
+                aria-hidden="true"
+              >
+                {/* 品牌色实心盘 + 白色外环（两级描边环，与真实校徽的白底盘成对） */}
+                <circle className="emblem-disc" cx="41" cy="41" r="38" />
+                <circle className="emblem-ring-outer" cx="41" cy="41" r="38" />
+                <circle className="emblem-ring-inner" cx="41" cy="41" r="31.5" />
+                <text x="41" y="41" textAnchor="middle" dominantBaseline="central" className="emblem-text">
+                  {initials}
+                </text>
+              </svg>
+            )}
+
+            <Box className="uni-name">
+              <Box className="cn">{uni.name}</Box>
+              {uni.enName && <Box className="en">{uni.enName}</Box>}
+              {uni.motto && (
+                <Box className="motto">
+                  <Box className="bar" />
+                  <Box className="txt">{uni.motto}</Box>
+                </Box>
+              )}
+            </Box>
+
+            <button
+              type="button"
+              className="hero-refresh"
+              title="刷新院校图片"
+              aria-label="刷新院校图片"
+              onClick={onRefreshImage}
+            >
+              <RefreshImageIcon />
+            </button>
+          </Box>
+
+          {/* 徽章区：直出，零判断 */}
+          {today.badges.length > 0 && (
+            <Box className="hero-badges">
+              {today.badges.map((b, i) => (
+                <span key={`${b.kind}-${i}`} className="badge" data-tone={b.tone} title={b.title}>
+                  {b.text}
+                </span>
+              ))}
+            </Box>
+          )}
+
+          {/* 底部：简介 / 优势学科 / 官网·研招 */}
+          <Box className="hero-foot">
+            {uni.intro && <Box className="hero-intro">{uni.intro}</Box>}
+            {uni.strengths.length > 0 && (
+              <Box className="hero-strengths">
+                {uni.strengths.map((s, i) => (
+                  <span key={i} className="chip">
+                    {s}
+                  </span>
+                ))}
+              </Box>
+            )}
+            {uni.links.length > 0 && (
+              <Box className="hero-links">
+                {uni.links.map((l, i) => (
+                  <button key={i} type="button" className="hero-link" onClick={() => void uniOpenLink(l.url)}>
+                    {l.label}
+                  </button>
+                ))}
+              </Box>
+            )}
+          </Box>
+        </Box>
+
+        {/* ---------- 右列：格言独立列（F1 核心） ---------- */}
+        {quoteCol}
+      </Box>
+
+      {/* 图片署名（仅图片态显示；保持右下 absolute 不动） */}
+      {showImage && today.image && (
+        <Box className="credit">图源：{today.image.attribution}</Box>
+      )}
+    </Box>
+  )
+}
+
+export default UniversityHeroCard

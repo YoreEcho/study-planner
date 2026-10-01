@@ -1,0 +1,332 @@
+/**
+ * 条目新增/编辑弹窗（PRD 界面 2）
+ * - weekly/once 二选一联动校验（weekly 必填星期；once 必填日期）
+ * - 分钟粒度时间（HH:mm）
+ * - 提醒开关 + 单条提前分钟数（缺省用全局值）
+ */
+import React, { useEffect, useState } from 'react'
+import Dialog from '@mui/material/Dialog'
+import DialogTitle from '@mui/material/DialogTitle'
+import DialogContent from '@mui/material/DialogContent'
+import DialogActions from '@mui/material/DialogActions'
+import Button from '@mui/material/Button'
+import TextField from '@mui/material/TextField'
+import MenuItem from '@mui/material/MenuItem'
+import FormControlLabel from '@mui/material/FormControlLabel'
+import Switch from '@mui/material/Switch'
+import FormControl from '@mui/material/FormControl'
+import InputLabel from '@mui/material/InputLabel'
+import Select from '@mui/material/Select'
+import Radio from '@mui/material/Radio'
+import RadioGroup from '@mui/material/RadioGroup'
+import FormLabel from '@mui/material/FormLabel'
+import Box from '@mui/material/Box'
+import Typography from '@mui/material/Typography'
+import type { EntryType, PlanEntry, PlanInput, Settings, Weekday } from '../types'
+import { isValidDateStr, isValidHM, todayStr } from '../lib/dateUtils'
+import { planCreate, planUpdate, ipcErrorMessage } from '../ipc'
+
+interface EntryDialogProps {
+  open: boolean
+  initial: PlanEntry | null // null = 新建
+  settings: Settings | null
+  prefill?: { weekday?: Weekday; startTime?: string; endTime?: string } // 新建时的预填（网格空白格点击）
+  onClose: () => void
+  onSaved: () => Promise<void>
+  onSnackbar: (msg: string, severity?: 'success' | 'error' | 'info') => void
+}
+
+interface FormState {
+  title: string
+  repeat: 'weekly' | 'once'
+  weekday: Weekday | ''
+  specificDate: string
+  startTime: string
+  endTime: string
+  location: string
+  teacher: string
+  weeksRaw: string
+  type: EntryType
+  remindEnabled: boolean
+  useCustomAdvance: boolean
+  advanceMinutes: string
+}
+
+function toForm(initial: PlanEntry | null, settings: Settings | null, prefill?: { weekday?: Weekday; startTime?: string; endTime?: string }): FormState {
+  const defaultAdvance = settings?.remindAdvanceMinutes ?? 10
+  if (initial) {
+    const custom = initial.remind.advanceMinutes != null && initial.remind.advanceMinutes !== defaultAdvance
+    return {
+      title: initial.title,
+      repeat: initial.repeat,
+      weekday: initial.weekday ?? '',
+      specificDate: initial.specificDate ?? '',
+      startTime: initial.startTime,
+      endTime: initial.endTime,
+      location: initial.location ?? '',
+      teacher: initial.teacher ?? '',
+      weeksRaw: initial.weeksRaw ?? '',
+      type: initial.type,
+      remindEnabled: initial.remind.enabled,
+      useCustomAdvance: custom,
+      advanceMinutes: String(initial.remind.advanceMinutes ?? defaultAdvance)
+    }
+  }
+  return {
+    title: '',
+    repeat: 'weekly',
+    weekday: prefill?.weekday ?? 1,
+    specificDate: '',
+    startTime: prefill?.startTime ?? '',
+    endTime: prefill?.endTime ?? '',
+    location: '',
+    teacher: '',
+    weeksRaw: '',
+    type: 'study',
+    remindEnabled: true,
+    useCustomAdvance: false,
+    advanceMinutes: String(defaultAdvance)
+  }
+}
+
+const WEEKDAY_OPTIONS: { value: Weekday; label: string }[] = [
+  { value: 1, label: '周一' },
+  { value: 2, label: '周二' },
+  { value: 3, label: '周三' },
+  { value: 4, label: '周四' },
+  { value: 5, label: '周五' },
+  { value: 6, label: '周六' },
+  { value: 7, label: '周日' }
+]
+
+const TYPE_OPTIONS: { value: EntryType; label: string }[] = [
+  { value: 'course', label: '课程' },
+  { value: 'exam', label: '考试' },
+  { value: 'study', label: '计划' },
+  { value: 'custom', label: '自定义' }
+]
+
+const EntryDialog: React.FC<EntryDialogProps> = ({ open, initial, settings, prefill, onClose, onSaved, onSnackbar }) => {
+  const [form, setForm] = useState<FormState>(() => toForm(initial, settings, prefill))
+  const [errors, setErrors] = useState<Record<string, string>>({})
+
+  useEffect(() => {
+    if (open) {
+      setForm(toForm(initial, settings, prefill))
+      setErrors({})
+    }
+  }, [open, initial, settings, prefill])
+
+  const setField = <K extends keyof FormState>(key: K, value: FormState[K]): void => {
+    setForm((f) => ({ ...f, [key]: value }))
+  }
+
+  /** 联动校验：weekly↔weekday 必填；once↔specificDate 必填 */
+  const validate = (): boolean => {
+    const e: Record<string, string> = {}
+    if (!form.title.trim()) e.title = '请填写标题'
+    if (!isValidHM(form.startTime)) e.startTime = '开始时间须为 HH:mm'
+    if (!isValidHM(form.endTime)) e.endTime = '结束时间须为 HH:mm'
+    else if (form.endTime === form.startTime) e.endTime = '结束时间不能等于开始时间'
+    if (form.repeat === 'weekly' && form.weekday === '') e.weekday = '每周重复必须选择星期'
+    if (form.repeat === 'once' && !isValidDateStr(form.specificDate)) e.specificDate = '请填写合法日期（YYYY-MM-DD）'
+    if (form.useCustomAdvance) {
+      const n = Number(form.advanceMinutes)
+      if (!Number.isFinite(n) || n < 0 || n > 720) e.advanceMinutes = '提前分钟数须为 0-720'
+    }
+    setErrors(e)
+    return Object.keys(e).length === 0
+  }
+
+  const handleSave = async (): Promise<void> => {
+    if (!validate()) return
+    const input: PlanInput = {
+      title: form.title.trim(),
+      type: form.type,
+      repeat: form.repeat,
+      weekday: form.repeat === 'weekly' ? (form.weekday as Weekday) : undefined,
+      specificDate: form.repeat === 'once' ? form.specificDate : undefined,
+      startTime: form.startTime,
+      endTime: form.endTime,
+      location: form.location.trim() || undefined,
+      teacher: form.teacher.trim() || undefined,
+      weeksRaw: form.weeksRaw.trim() || undefined,
+      source: initial?.source ?? 'manual',
+      remind: {
+        enabled: form.remindEnabled,
+        advanceMinutes: form.useCustomAdvance ? Number(form.advanceMinutes) : undefined
+      }
+    }
+    try {
+      if (initial) {
+        await planUpdate({ ...initial, ...input })
+        onSnackbar('已保存修改', 'success')
+      } else {
+        await planCreate(input)
+        onSnackbar('已创建条目', 'success')
+      }
+      onClose()
+      await onSaved()
+    } catch (err) {
+      onSnackbar(ipcErrorMessage(err), 'error')
+    }
+  }
+
+  const defaultAdvance = settings?.remindAdvanceMinutes ?? 10
+
+  return (
+    <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
+      <DialogTitle>{initial ? '编辑条目' : '新建条目'}</DialogTitle>
+      <DialogContent dividers>
+        <Box sx={{ display: 'grid', gap: 2, pt: 0.5 }}>
+          <TextField
+            label="标题"
+            value={form.title}
+            onChange={(e) => setField('title', e.target.value)}
+            fullWidth
+            autoFocus
+            error={Boolean(errors.title)}
+            helperText={errors.title}
+            placeholder="如：高等数学复习"
+          />
+
+          {/* 重复方式：weekly / once 二选一 */}
+          <FormControl>
+            <FormLabel>重复方式</FormLabel>
+            <RadioGroup
+              row
+              value={form.repeat}
+              onChange={(e) => setField('repeat', e.target.value as 'weekly' | 'once')}
+            >
+              <FormControlLabel value="weekly" control={<Radio />} label="每周重复" />
+              <FormControlLabel value="once" control={<Radio />} label="仅一次" />
+            </RadioGroup>
+          </FormControl>
+
+          {/* weekly → 星期；once → 日期（联动切换） */}
+          {form.repeat === 'weekly' ? (
+            <FormControl error={Boolean(errors.weekday)}>
+              <InputLabel>星期</InputLabel>
+              <Select value={form.weekday} label="星期" onChange={(e) => setField('weekday', e.target.value as Weekday)}>
+                {WEEKDAY_OPTIONS.map((o) => (
+                  <MenuItem key={o.value} value={o.value}>
+                    {o.label}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+          ) : (
+            <TextField
+              label="日期（YYYY-MM-DD）"
+              value={form.specificDate}
+              onChange={(e) => setField('specificDate', e.target.value)}
+              placeholder={todayStr()}
+              fullWidth
+              error={Boolean(errors.specificDate)}
+              helperText={errors.specificDate}
+            />
+          )}
+
+          <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 2 }}>
+            <TextField
+              label="开始时间（HH:mm）"
+              value={form.startTime}
+              onChange={(e) => setField('startTime', e.target.value)}
+              placeholder="14:00"
+              error={Boolean(errors.startTime)}
+              helperText={errors.startTime}
+            />
+            <TextField
+              label="结束时间（HH:mm）"
+              value={form.endTime}
+              onChange={(e) => setField('endTime', e.target.value)}
+              placeholder="16:00"
+              error={Boolean(errors.endTime)}
+              helperText={errors.endTime || '结束时间早于开始时间视为跨零点条目（归属开始日）'}
+            />
+          </Box>
+
+          <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 2 }}>
+            <TextField
+              label="地点（可选）"
+              value={form.location}
+              onChange={(e) => setField('location', e.target.value)}
+              placeholder="思源302 / 自习"
+            />
+            <TextField
+              label="类型"
+              select
+              value={form.type}
+              onChange={(e) => setField('type', e.target.value as EntryType)}
+            >
+              {TYPE_OPTIONS.map((o) => (
+                <MenuItem key={o.value} value={o.value}>
+                  {o.label}
+                </MenuItem>
+              ))}
+            </TextField>
+          </Box>
+
+          <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 2 }}>
+            <TextField
+              label="教师（可选，课表导入时解析）"
+              value={form.teacher}
+              onChange={(e) => setField('teacher', e.target.value)}
+            />
+            <TextField
+              label="周次原文（可选，存档不生效）"
+              value={form.weeksRaw}
+              onChange={(e) => setField('weeksRaw', e.target.value)}
+              placeholder="1-16周 单周"
+            />
+          </Box>
+
+          {/* 提醒开关 + 单条提前分钟 */}
+          <Box sx={{ border: 1, borderColor: 'divider', borderRadius: 1, p: 1.5 }}>
+            <FormControlLabel
+              control={<Switch checked={form.remindEnabled} onChange={(e) => setField('remindEnabled', e.target.checked)} />}
+              label="启用提醒"
+            />
+            {form.remindEnabled && (
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mt: 1 }}>
+                <FormControlLabel
+                  control={
+                    <Switch
+                      size="small"
+                      checked={form.useCustomAdvance}
+                      onChange={(e) => setField('useCustomAdvance', e.target.checked)}
+                    />
+                  }
+                  label="单条覆盖提前量"
+                />
+                {form.useCustomAdvance ? (
+                  <TextField
+                    size="small"
+                    label="提前分钟"
+                    value={form.advanceMinutes}
+                    onChange={(e) => setField('advanceMinutes', e.target.value)}
+                    sx={{ width: 130 }}
+                    error={Boolean(errors.advanceMinutes)}
+                    helperText={errors.advanceMinutes}
+                  />
+                ) : (
+                  <Typography variant="body2" color="text.secondary">
+                    提前 {defaultAdvance} 分钟（全局默认，可在设置中修改）
+                  </Typography>
+                )}
+              </Box>
+            )}
+          </Box>
+        </Box>
+      </DialogContent>
+      <DialogActions>
+        <Button onClick={onClose}>取消</Button>
+        <Button variant="contained" onClick={() => void handleSave()}>
+          保存
+        </Button>
+      </DialogActions>
+    </Dialog>
+  )
+}
+
+export default EntryDialog

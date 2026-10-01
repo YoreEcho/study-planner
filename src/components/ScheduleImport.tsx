@@ -1,0 +1,502 @@
+/**
+ * 课表导入向导 + 课表条目列表管理（PRD 界面 4 / F05+F06）
+ * - ScheduleImportWizard（命名导出）：选文件 → 解析预览（条目列表 + warnings）→ 确认后 course:replaceAll
+ * - ScheduleImport（默认导出）：已导入课表条目列表管理（全选 / 一键转提醒 / 删除）
+ *
+ * 说明（V3 T05）：原「周课表网格视图」已由 App 主界面的 TimetableGrid 承接，此处仅保留
+ * 导入向导与条目列表管理，移除旧的 7 列周课表网格渲染。
+ */
+import React, { useMemo, useState } from 'react'
+import Box from '@mui/material/Box'
+import Typography from '@mui/material/Typography'
+import Button from '@mui/material/Button'
+import Table from '@mui/material/Table'
+import TableBody from '@mui/material/TableBody'
+import TableCell from '@mui/material/TableCell'
+import TableContainer from '@mui/material/TableContainer'
+import TableHead from '@mui/material/TableHead'
+import TableRow from '@mui/material/TableRow'
+import Paper from '@mui/material/Paper'
+import Checkbox from '@mui/material/Checkbox'
+import Chip from '@mui/material/Chip'
+import Dialog from '@mui/material/Dialog'
+import DialogTitle from '@mui/material/DialogTitle'
+import DialogContent from '@mui/material/DialogContent'
+import DialogActions from '@mui/material/DialogActions'
+import Stepper from '@mui/material/Stepper'
+import Step from '@mui/material/Step'
+import StepLabel from '@mui/material/StepLabel'
+import Alert from '@mui/material/Alert'
+import UploadFileIcon from '@mui/icons-material/UploadFile'
+import NotificationsActiveIcon from '@mui/icons-material/NotificationsActive'
+import RefreshIcon from '@mui/icons-material/Refresh'
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline'
+import IconButton from '@mui/material/IconButton'
+import Tooltip from '@mui/material/Tooltip'
+import type { CourseEntry, PlanEntry, PlanInput, Settings } from '../types'
+import { weekdayName } from '../lib/dateUtils'
+import { isSameIdentity } from '../lib/conflict'
+import {
+  appSelectFile,
+  courseDelete,
+  courseReplaceAll,
+  importParseCourseTable,
+  planBulkCreate,
+  ipcErrorMessage
+} from '../ipc'
+
+const STEPS = ['选择文件', '预览', '确认导入']
+
+// =====================================================================
+// 课表导入向导（独立组件，由 App 挂载）
+// =====================================================================
+export interface ScheduleImportWizardProps {
+  open: boolean
+  existingPlans: PlanEntry[]
+  settings: Settings
+  onClose: () => void
+  onImported: () => void
+  onSnackbar: (msg: string, severity?: 'success' | 'error' | 'info') => void
+}
+
+export const ScheduleImportWizard: React.FC<ScheduleImportWizardProps> = ({
+  open,
+  onClose,
+  onImported,
+  onSnackbar
+}) => {
+  const [step, setStep] = useState(0)
+  const [filePath, setFilePath] = useState('')
+  const [parsing, setParsing] = useState(false)
+  const [entries, setEntries] = useState<CourseEntry[]>([])
+  const [warnings, setWarnings] = useState<string[]>([])
+  const [sourceFile, setSourceFile] = useState('')
+  const [confirming, setConfirming] = useState(false)
+
+  const reset = (): void => {
+    setStep(0)
+    setFilePath('')
+    setParsing(false)
+    setEntries([])
+    setWarnings([])
+    setSourceFile('')
+    setConfirming(false)
+  }
+
+  const handleClose = (): void => {
+    reset()
+    onClose()
+  }
+
+  const handleSelectFile = async (): Promise<void> => {
+    try {
+      const result = await appSelectFile([
+        { name: '课表文件（xlsx / docx / pdf）', extensions: ['xlsx', 'xls', 'docx', 'pdf'] }
+      ])
+      if (result.canceled || !result.filePath) return
+      setFilePath(result.filePath)
+    } catch (err) {
+      onSnackbar(ipcErrorMessage(err), 'error')
+    }
+  }
+
+  const handleParse = async (): Promise<void> => {
+    if (!filePath) {
+      onSnackbar('请先选择文件', 'info')
+      return
+    }
+    setParsing(true)
+    try {
+      const result = await importParseCourseTable(filePath)
+      setEntries(result.entries)
+      setWarnings(result.warnings)
+      setSourceFile(result.sourceFile)
+      setStep(1)
+    } catch (err) {
+      onSnackbar(ipcErrorMessage(err), 'error')
+    } finally {
+      setParsing(false)
+    }
+  }
+
+  /** 用户已确认才整表替换（course:replaceAll 仅此触发） */
+  const handleConfirm = async (): Promise<void> => {
+    setConfirming(true)
+    try {
+      await courseReplaceAll(entries)
+      onSnackbar(`课表已导入（整表替换，共 ${entries.length} 条）`, 'success')
+      reset()
+      onImported()
+    } catch (err) {
+      onSnackbar(ipcErrorMessage(err), 'error')
+    } finally {
+      setConfirming(false)
+    }
+  }
+
+  const fileName = filePath.split(/[\\/]/).pop() ?? ''
+
+  return (
+    <Dialog open={open} onClose={handleClose} maxWidth="lg" fullWidth>
+      <DialogTitle>导入课表 · 结构化解析</DialogTitle>
+      <DialogContent dividers>
+        <Stepper activeStep={step} sx={{ mb: 3 }}>
+          {STEPS.map((label) => (
+            <Step key={label}>
+              <StepLabel>{label}</StepLabel>
+            </Step>
+          ))}
+        </Stepper>
+
+        {/* ① 选文件 */}
+        {step === 0 && (
+          <Box
+            onClick={() => void handleSelectFile()}
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={(e) => {
+              e.preventDefault()
+              const file = e.dataTransfer.files?.[0]
+              if (file) setFilePath((file as { path?: string }).path ?? file.name)
+            }}
+            sx={{
+              border: '2px dashed',
+              borderColor: filePath ? 'success.main' : 'divider',
+              borderRadius: 2,
+              py: 6,
+              textAlign: 'center',
+              cursor: 'pointer',
+              '&:hover': { bgcolor: 'action.hover' }
+            }}
+          >
+            {filePath ? (
+              <Box>
+                <UploadFileIcon color="success" sx={{ fontSize: 40, mb: 1 }} />
+                <Typography>{fileName}</Typography>
+              </Box>
+            ) : (
+              <Box>
+                <UploadFileIcon color="action" sx={{ fontSize: 40, mb: 1 }} />
+                <Typography>将课表文件拖到此处，或点击浏览</Typography>
+                <Typography variant="body2" color="text.secondary">
+                  兼容教务系统 Excel / 普通课表模板 / docx 表格 / pdf 文本（仅支持含文本层的文件）
+                </Typography>
+              </Box>
+            )}
+          </Box>
+        )}
+
+        {/* ② 预览 */}
+        {step === 1 && (
+          <Box>
+            <Typography sx={{ mb: 1 }}>
+              已解析「{sourceFile}」· 识别出 {entries.length} 条课表条目
+            </Typography>
+            {warnings.length > 0 && (
+              <Alert severity="warning" sx={{ mb: 1.5 }}>
+                <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                  {warnings.length} 条提示（请校对后导入）：
+                </Typography>
+                {warnings.slice(0, 8).map((w, i) => (
+                  <Typography key={i} variant="caption" sx={{ display: 'block' }}>
+                    · {w}
+                  </Typography>
+                ))}
+                {warnings.length > 8 && (
+                  <Typography variant="caption">… 等共 {warnings.length} 条</Typography>
+                )}
+              </Alert>
+            )}
+            <CoursePreviewList courses={entries} />
+          </Box>
+        )}
+
+        {/* ③ 确认导入 */}
+        {step === 2 && (
+          <Box sx={{ display: 'grid', gap: 2 }}>
+            <Typography variant="h6">将以整表替换方式导入 {entries.length} 条课表条目</Typography>
+            <Alert severity="warning">
+              「确认导入」将<b>替换现有课表数据</b>（courses.json 整表覆盖）。此操作不影响已有学习计划条目；仅由本确认按钮触发。
+            </Alert>
+            <CoursePreviewList courses={entries} />
+          </Box>
+        )}
+      </DialogContent>
+      <DialogActions>
+        <Button onClick={handleClose}>取消</Button>
+        {step === 0 && (
+          <Button variant="contained" disabled={!filePath || parsing} onClick={() => void handleParse()}>
+            {parsing ? '解析中…' : '开始解析 →'}
+          </Button>
+        )}
+        {step === 1 && (
+          <>
+            <Button onClick={() => setStep(0)}>← 重新选择</Button>
+            <Button variant="contained" disabled={entries.length === 0} onClick={() => setStep(2)}>
+              下一步 →
+            </Button>
+          </>
+        )}
+        {step === 2 && (
+          <>
+            <Button onClick={() => setStep(1)}>← 上一步</Button>
+            <Button variant="contained" color="warning" disabled={confirming} onClick={() => void handleConfirm()}>
+              {confirming ? '导入中…' : '确认导入 ✓'}
+            </Button>
+          </>
+        )}
+      </DialogActions>
+    </Dialog>
+  )
+}
+
+// =====================================================================
+// 课表条目列表管理（默认导出）
+// =====================================================================
+interface ScheduleImportProps {
+  courses: CourseEntry[]
+  plans: PlanEntry[]
+  onRefresh: () => Promise<void>
+  onSnackbar: (msg: string, severity?: 'success' | 'error' | 'info') => void
+  onOpenWizard: () => void
+}
+
+const ScheduleImport: React.FC<ScheduleImportProps> = ({ courses, plans, onRefresh, onSnackbar, onOpenWizard }) => {
+  const [selected, setSelected] = useState<Set<string>>(new Set())
+  const [converting, setConverting] = useState(false)
+  const [deleteTarget, setDeleteTarget] = useState<CourseEntry | null>(null)
+
+  const allIds = useMemo(() => courses.map((c) => c.id), [courses])
+  const allSelected = courses.length > 0 && selected.size === courses.length
+
+  const toggleAll = (): void => {
+    setSelected(allSelected ? new Set() : new Set(allIds))
+  }
+
+  const toggleOne = (id: string): void => {
+    setSelected((s) => {
+      const next = new Set(s)
+      if (next.has(id)) next.delete(id)
+      else next.add(id)
+      return next
+    })
+  }
+
+  /** 一键转为定时提醒：CourseEntry → PlanEntry（weekly/schedule-import/remind.enabled=true） */
+  const handleConvert = async (): Promise<void> => {
+    const selectedCourses = courses.filter((c) => selected.has(c.id))
+    if (selectedCourses.length === 0) {
+      onSnackbar('请先勾选要转换的课表条目', 'info')
+      return
+    }
+    setConverting(true)
+    try {
+      // 全等条目跳过并计数（标题+星期+起止时间全等）
+      const inputs: PlanInput[] = []
+      let skipped = 0
+      for (const c of selectedCourses) {
+        const input: PlanInput = {
+          title: c.courseName,
+          type: 'course',
+          repeat: 'weekly',
+          weekday: c.weekday,
+          startTime: c.startTime,
+          endTime: c.endTime,
+          location: c.location,
+          teacher: c.teacher,
+          weeksRaw: c.weeksRaw,
+          source: 'schedule-import',
+          remind: { enabled: true }
+        }
+        const duplicated = plans.some((p) => isSameIdentity(input, p))
+        if (duplicated) {
+          skipped += 1
+        } else {
+          inputs.push(input)
+        }
+      }
+      if (inputs.length > 0) {
+        const created = await planBulkCreate(inputs)
+        onSnackbar(
+          `已转换 ${created.length} 条为定时提醒${skipped > 0 ? `；${skipped} 条已存在已跳过` : ''}`,
+          'success'
+        )
+      } else {
+        onSnackbar(`${skipped} 条已存在已跳过（全部为重复条目）`, 'info')
+      }
+      setSelected(new Set())
+      await onRefresh()
+    } catch (err) {
+      onSnackbar(ipcErrorMessage(err), 'error')
+    } finally {
+      setConverting(false)
+    }
+  }
+
+  const handleDeleteCourse = async (): Promise<void> => {
+    if (!deleteTarget) return
+    try {
+      await courseDelete(deleteTarget.id)
+      setSelected((s) => {
+        const next = new Set(s)
+        next.delete(deleteTarget.id)
+        return next
+      })
+      onSnackbar('已删除课表条目', 'success')
+      setDeleteTarget(null)
+      await onRefresh()
+    } catch (err) {
+      onSnackbar(ipcErrorMessage(err), 'error')
+    }
+  }
+
+  if (courses.length === 0) {
+    return (
+      <Box sx={{ p: 2.5, maxWidth: 1180, mx: 'auto' }}>
+        <Box
+          sx={{
+            border: '2px dashed',
+            borderColor: 'divider',
+            borderRadius: 2,
+            py: 8,
+            textAlign: 'center'
+          }}
+        >
+          <UploadFileIcon color="action" sx={{ fontSize: 48, mb: 1 }} />
+          <Typography variant="h6">尚未导入课表</Typography>
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+            导入教务系统 Excel / 普通课表模板 / docx 表格，自动生成课表条目
+          </Typography>
+          <Button variant="contained" startIcon={<UploadFileIcon />} onClick={onOpenWizard}>
+            导入课表
+          </Button>
+        </Box>
+      </Box>
+    )
+  }
+
+  return (
+    <Box sx={{ p: 2.5, maxWidth: 1180, mx: 'auto' }}>
+      <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
+        <Typography variant="h6" sx={{ flex: 1 }}>
+          已导入课表（{courses.length} 条）
+        </Typography>
+        <Button startIcon={<RefreshIcon />} sx={{ mr: 1 }} onClick={onOpenWizard}>
+          重新导入
+        </Button>
+      </Box>
+
+      <CoursePreviewList courses={courses} selected={selected} onToggle={toggleOne} onDelete={setDeleteTarget} />
+
+      {/* 底部操作条：全选 + 一键转为定时提醒 */}
+      <Box sx={{ display: 'flex', alignItems: 'center', mt: 2, gap: 1 }}>
+        <Checkbox checked={allSelected} onChange={toggleAll} />
+        <Typography variant="body2">全选 · 已选 {selected.size} 项</Typography>
+        <Box sx={{ flex: 1 }} />
+        <Button
+          variant="contained"
+          color="primary"
+          startIcon={<NotificationsActiveIcon />}
+          disabled={converting || selected.size === 0}
+          onClick={() => void handleConvert()}
+        >
+          {converting ? '转换中…' : '一键转为定时提醒 →'}
+        </Button>
+      </Box>
+      <Typography variant="caption" color="text.secondary" sx={{ mt: 0.75, display: 'block' }}>
+        转换后条目以「课表转入」来源出现在时间表与今日视图，提醒引擎按其触发；重复条目（标题+星期+起止全等）自动跳过。
+      </Typography>
+
+      {/* 删除确认 */}
+      <Dialog open={deleteTarget !== null} onClose={() => setDeleteTarget(null)} maxWidth="xs" fullWidth>
+        <DialogTitle>删除课表条目</DialogTitle>
+        <DialogContent>
+          <Typography>
+            将删除「{deleteTarget?.courseName}」（{weekdayName(deleteTarget?.weekday ?? 1)}{' '}
+            {deleteTarget?.startTime}-{deleteTarget?.endTime}）。此操作不可撤销。
+          </Typography>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setDeleteTarget(null)}>取消</Button>
+          <Button color="error" variant="contained" onClick={() => void handleDeleteCourse()}>
+            删除
+          </Button>
+        </DialogActions>
+      </Dialog>
+    </Box>
+  )
+}
+
+// =====================================================================
+// 共享：课表条目列表预览（导入预览与条目管理共用，非周课表网格）
+// =====================================================================
+interface CoursePreviewListProps {
+  courses: CourseEntry[]
+  selected?: Set<string>
+  onToggle?: (id: string) => void
+  onDelete?: (c: CourseEntry) => void
+}
+
+const CoursePreviewList: React.FC<CoursePreviewListProps> = ({ courses, selected, onToggle, onDelete }) => {
+  if (courses.length === 0) {
+    return (
+      <Alert severity="info" sx={{ py: 3, justifyContent: 'center' }}>
+        未解析出课表条目，请检查文件格式或改用其他来源
+      </Alert>
+    )
+  }
+
+  return (
+    <TableContainer component={Paper} variant="outlined">
+      <Table size="small">
+        <TableHead>
+          <TableRow>
+            {onToggle && (
+              <TableCell sx={{ width: 40, fontWeight: 700 }} />
+            )}
+            <TableCell sx={{ fontWeight: 700 }}>课程</TableCell>
+            <TableCell sx={{ fontWeight: 700 }}>星期</TableCell>
+            <TableCell sx={{ fontWeight: 700 }}>时间</TableCell>
+            <TableCell sx={{ fontWeight: 700 }}>地点</TableCell>
+            <TableCell sx={{ fontWeight: 700 }}>教师</TableCell>
+            <TableCell sx={{ fontWeight: 700 }}>周次</TableCell>
+            {onDelete && (
+              <TableCell align="right" sx={{ fontWeight: 700 }}>
+                操作
+              </TableCell>
+            )}
+          </TableRow>
+        </TableHead>
+        <TableBody>
+          {courses.map((c) => (
+            <TableRow key={c.id} hover>
+              {onToggle && (
+                <TableCell sx={{ p: 0.5 }}>
+                  <Checkbox size="small" checked={selected?.has(c.id) ?? false} onChange={() => onToggle(c.id)} />
+                </TableCell>
+              )}
+              <TableCell sx={{ fontWeight: 600 }}>{c.courseName}</TableCell>
+              <TableCell>{weekdayName(c.weekday)}</TableCell>
+              <TableCell>
+                {c.startTime}-{c.endTime}
+              </TableCell>
+              <TableCell>{c.location ?? '—'}</TableCell>
+              <TableCell>{c.teacher ?? '—'}</TableCell>
+              <TableCell>{c.weeksRaw ? <Chip size="small" label={c.weeksRaw} /> : '—'}</TableCell>
+              {onDelete && (
+                <TableCell align="right">
+                  <Tooltip title="删除该条目">
+                    <IconButton size="small" onClick={() => onDelete(c)}>
+                      <DeleteOutlineIcon fontSize="small" />
+                    </IconButton>
+                  </Tooltip>
+                </TableCell>
+              )}
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </TableContainer>
+  )
+}
+
+export default ScheduleImport

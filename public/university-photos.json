@@ -1,0 +1,641 @@
+[
+  {
+    "universityId": "bjtu",
+    "kind": "photo",
+    "sources": [
+      {
+        "url": "https://www.bjtu.edu.cn/images/2025-04/8ef135478a1f4bd9989aa579f51de72c.jpg",
+        "attribution": "北京交通大学官网",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://www.bjtu.edu.cn/images/2026-09/5a1d10c816be4b16b2faf4b0839fe712.jpg",
+        "attribution": "北京交通大学官网",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "bjtu",
+    "kind": "emblem",
+    "sources": [
+      {
+        "url": "https://www.bjtu.edu.cn/images/2024-11/0d4cb3bdd27a4088ae62c36f75d98738.png",
+        "attribution": "北京交通大学官网·学校标识（标准彩色校徽）",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "tsinghua",
+    "kind": "emblem",
+    "sources": [
+      {
+        "url": "https://vi.tsinghua.edu.cn/__local/8/1C/21/2F02A66E31BF084FE340463BB47_B9A95F73_185BC.jpg",
+        "attribution": "清华大学视觉形象识别系统（校徽规范图）",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "sjtu",
+    "kind": "photo",
+    "sources": [
+      {
+        "url": "https://www.sjtu.edu.cn/resource/assets/img/building/oldLibrary.png",
+        "attribution": "上海交通大学官网（徐汇校区老图书馆）",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://www.sjtu.edu.cn/resource/assets/img/building/lzdLibrary.png",
+        "attribution": "上海交通大学官网（闵行校区李政道图书馆）",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "sjtu",
+    "kind": "emblem",
+    "sources": [
+      {
+        "url": "https://vi.sjtu.edu.cn/img/base/Logo.png",
+        "attribution": "上海交通大学视觉形象识别系统（校徽）",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "bupt",
+    "kind": "photo",
+    "sources": [
+      {
+        "url": "https://vi.bupt.edu.cn/images/ban1.jpg",
+        "attribution": "北京邮电大学视觉形象识别系统（vi.bupt.edu.cn）首页横幅图",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://vi.bupt.edu.cn/images/bg2.jpg",
+        "attribution": "北京邮电大学视觉形象识别系统（vi.bupt.edu.cn）首页背景图",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://vi.bupt.edu.cn/images/ban2.jpg",
+        "attribution": "北京邮电大学视觉形象识别系统（vi.bupt.edu.cn）首页横幅图2",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "bupt",
+    "kind": "emblem",
+    "sources": [
+      {
+        "url": "https://vi.bupt.edu.cn/images/logo1.png",
+        "attribution": "北京邮电大学视觉形象识别系统（vi.bupt.edu.cn）页头校徽",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "uestc",
+    "kind": "photo",
+    "sources": [
+      {
+        "url": "https://www.uestc.edu.cn/img/5725137dc8ed970e1bce6c495fe2285d.jpg",
+        "attribution": "电子科技大学官网（www.uestc.edu.cn）首页大图",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://www.uestc.edu.cn/__local/F/6F/2E/64E1427D65C51172BA497CD7656_1877E860_4F86A.jpg",
+        "attribution": "电子科技大学官网（www.uestc.edu.cn）校园风光配图",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "uestc",
+    "kind": "emblem",
+    "sources": [
+      {
+        "url": "https://www.uestc.edu.cn/dfiles/12894/logo.png",
+        "attribution": "电子科技大学官网（www.uestc.edu.cn）页头校徽",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "xidian",
+    "kind": "photo",
+    "sources": [
+      {
+        "url": "https://news.xidian.edu.cn/images/16/06/12/1ryul90pba/B2A026D4ADD2C2057732A45FF3B8EAF0.jpg",
+        "attribution": "西安电子科技大学新闻网·校园风貌（news.xidian.edu.cn/xyfm.htm）",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://news.xidian.edu.cn/images/16/06/12/12uk7b4pb8/8D51EC1EA805767BBC0A1E53F3BBCA63.jpg",
+        "attribution": "西安电子科技大学新闻网·校园风貌（news.xidian.edu.cn/xyfm.htm）",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://news.xidian.edu.cn/images/16/06/12/17lnz1tpb6/5F9D102B3A562AA819EA38909A634D14.jpg",
+        "attribution": "西安电子科技大学新闻网·校园风貌（news.xidian.edu.cn/xyfm.htm）",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "xidian",
+    "kind": "emblem",
+    "sources": [
+      {
+        "url": "https://www.xidian.edu.cn/2020images/logo.png",
+        "attribution": "西安电子科技大学官网（www.xidian.edu.cn）2020版页头校徽",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://www.xidian.edu.cn/2020images/Xfooter-04.png",
+        "attribution": "西安电子科技大学官网页脚校徽",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "nudt",
+    "kind": "photo",
+    "sources": [
+      {
+        "url": "https://www.nudt.edu.cn/images/2024-09/e7e131ae2f1b4ce68208f12471d34e9d.jpg",
+        "attribution": "国防科技大学官网新闻配图（2024-09）",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://www.nudt.edu.cn/images/banner1.jpg",
+        "attribution": "国防科技大学官网（www.nudt.edu.cn）首页横幅图",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "nudt",
+    "kind": "emblem",
+    "sources": [
+      {
+        "url": "https://www.nudt.edu.cn/images/logo.png",
+        "attribution": "国防科技大学官网（www.nudt.edu.cn）页头校徽",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://www.nudt.edu.cn/images/ft_logo.png",
+        "attribution": "国防科技大学官网页脚校徽",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "seu",
+    "kind": "photo",
+    "sources": [
+      {
+        "url": "https://news.seu.edu.cn/_upload/article/images/79/d3/c1121f094f88b7e99501501f8ba3/979a539c-bc2a-45d5-b0be-ea5055bc61a5.jpg",
+        "attribution": "东南大学官网·梦里校园栏目（www.seu.edu.cn/_s2/_t2905/mlxy/list.psp）",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://news.seu.edu.cn/_upload/article/images/5e/ef/c60fc58d48cdb73300029ef6ef84/e98824c9-d2ca-40d5-b4df-0a259349f148.png",
+        "attribution": "东南大学官网·梦里校园栏目（www.seu.edu.cn/_s2/_t2905/mlxy/list.psp）",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://news.seu.edu.cn/_upload/article/images/10/b3/1deee0de4acbad42e880245ac19b/4b8450c2-5687-4dc3-8ba3-62df3ff19de1.jpg",
+        "attribution": "东南大学官网·梦里校园栏目（www.seu.edu.cn/_s2/_t2905/mlxy/list.psp）",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "seu",
+    "kind": "emblem",
+    "sources": [
+      {
+        "url": "https://www.seu.edu.cn/_upload/tpl/0b/59/2905/template2905/images/mlogo.png",
+        "attribution": "东南大学官网（www.seu.edu.cn）页头校徽",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "bit",
+    "kind": "photo",
+    "sources": [
+      {
+        "url": "https://www.bit.edu.cn/images/gb20190805/link03.jpg",
+        "attribution": "北京理工大学官网·校园导览实景版（www.bit.edu.cn/gbxxgk/xydy_sjb/index.htm）",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "bit",
+    "kind": "emblem",
+    "sources": [
+      {
+        "url": "https://www.bit.edu.cn/images/gb20190805/logo_01.svg",
+        "attribution": "北京理工大学官网（www.bit.edu.cn）页头校徽（标准彩色版 SVG）",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://www.bit.edu.cn/images/gb20190805/asideLogo1.svg",
+        "attribution": "北京理工大学官网侧栏校徽（SVG）",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://www.bit.edu.cn/images/gb20190805/footer_logo.png",
+        "attribution": "北京理工大学官网页脚校徽",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "hit",
+    "kind": "photo",
+    "sources": [
+      {
+        "url": "https://www.hit.edu.cn/_upload/article/images/c0/a1/9c9ff030437fb94ebe87471e7ba9/c4fc6500-52a6-4560-8ed1-1872042e1c56.jpg",
+        "attribution": "哈尔滨工业大学官网（www.hit.edu.cn）新闻/专题配图",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://www.hit.edu.cn/_upload/article/images/7c/69/ddd478594439bc9bdc1a642cda6e/871efa8a-65a3-4713-b22f-086ad04e653d.jpg",
+        "attribution": "哈尔滨工业大学官网（www.hit.edu.cn）新闻/专题配图",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://www.hit.edu.cn/_upload/article/images/18/85/5c9bd1c44c7fba16c3e74e749959/bfe05444-b7cd-4201-b63a-4bd677022141.jpg",
+        "attribution": "哈尔滨工业大学官网（www.hit.edu.cn）新闻/专题配图",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "hit",
+    "kind": "emblem",
+    "sources": [
+      {
+        "url": "https://www.hit.edu.cn/_upload/site/00/ee/238/logo.png",
+        "attribution": "哈尔滨工业大学官网（www.hit.edu.cn）页头校徽",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "beihang",
+    "kind": "photo",
+    "sources": [
+      {
+        "url": "https://news.buaa.edu.cn/__local/1/99/4C/48D07A748B6425772B823E3CBA8_9B5D5428_6DF8D9.jpg",
+        "attribution": "北京航空航天大学新闻网·校园风采（news.buaa.edu.cn/xyfc_new.htm）",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://news.buaa.edu.cn/__local/8/4E/A5/B8DFFBA075F616C3A56583900DA_8081B907_473745.jpg",
+        "attribution": "北京航空航天大学新闻网·校园风采（news.buaa.edu.cn/xyfc_new.htm）",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://news.buaa.edu.cn/__local/7/8E/DF/723BA374E76B5C94E9FDBDCA906_7E012334_23238.jpg",
+        "attribution": "北京航空航天大学新闻网·校园风采（news.buaa.edu.cn/xyfc_new.htm）",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "beihang",
+    "kind": "emblem",
+    "sources": [
+      {
+        "url": "https://www.buaa.edu.cn/images/logo.png",
+        "attribution": "北京航空航天大学官网（www.buaa.edu.cn）页头校徽",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "ucas",
+    "kind": "photo",
+    "sources": [
+      {
+        "url": "https://www.ucas.ac.cn/images/2023-06/7b71a04329504943aac1cdf588e2ca31.jpg",
+        "attribution": "中国科学院大学官网·校园导览（www.ucas.ac.cn/xxgk/xydy/index.htm）",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://www.ucas.ac.cn/images/2023-10/370b625590a5456bb2ce53391796c8ff.jpg",
+        "attribution": "中国科学院大学官网·校园导览（www.ucas.ac.cn/xxgk/xydy/index.htm）",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://www.ucas.ac.cn/images/2023-02/b0ee40285583407cb45febbc60e07fc8.jpg",
+        "attribution": "中国科学院大学官网·校园导览（www.ucas.ac.cn/xxgk/xydy/index.htm）",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "ucas",
+    "kind": "emblem",
+    "sources": [
+      {
+        "url": "https://www.ucas.ac.cn/images/logo.png",
+        "attribution": "中国科学院大学官网（www.ucas.ac.cn）页头校徽",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://www.ucas.ac.cn/images/logo_02.png",
+        "attribution": "中国科学院大学官网页头校徽（深色版）",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://www.ucas.ac.cn/images/logo_01.png",
+        "attribution": "中国科学院大学官网页头校徽（简版）",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "zju",
+    "kind": "photo",
+    "sources": [
+      {
+        "url": "https://www.zju.edu.cn/_upload/tpl/0b/bf/3007/template3007/static/media/zju.edbb6eb802e082f4a896.jpg",
+        "attribution": "浙江大学官网（www.zju.edu.cn）首页校园全景素材图",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://www.zju.edu.cn/_upload/tpl/0b/bf/3007/template3007/static/media/column_banner.99e12e0277da8eda92ba.jpg",
+        "attribution": "浙江大学官网栏目横幅图（校园）",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://www.zju.edu.cn/_upload/article/images/50/90/5ec882e8477c84a67c68c81ef170/4bd0f44a-7fdd-411a-a0c8-408a9309dcec.jpg",
+        "attribution": "浙江大学官网文章配图（校园）",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "pku",
+    "kind": "photo",
+    "sources": [
+      {
+        "url": "https://www.pku.edu.cn/Uploads/Picture/2024/11/06/s672b1bb079f3f.jpg",
+        "attribution": "北京大学官网·参观北大（www.pku.edu.cn/visit.html）",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://www.pku.edu.cn/Uploads/Picture/2026/07/06/s6a4b6a7379fad.jpg",
+        "attribution": "北京大学官网·北大校园（www.pku.edu.cn/campus.html）",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "pku",
+    "kind": "emblem",
+    "sources": [
+      {
+        "url": "https://www.pku.edu.cn/pku_logo_red.png",
+        "attribution": "北京大学官网（www.pku.edu.cn）校徽（红色标准版）",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "ustc",
+    "kind": "photo",
+    "sources": [
+      {
+        "url": "https://news.ustc.edu.cn/__local/8/08/67/CF1776337F807446E0488D26859_42E6F581_4EB6C.jpg",
+        "attribution": "中国科学技术大学新闻网（news.ustc.edu.cn）校园配图",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://news.ustc.edu.cn/__local/3/C9/CC/FF70450D67E111A7F28FFB275A7_4C346AB5_298C8.jpg",
+        "attribution": "中国科学技术大学新闻网（news.ustc.edu.cn）校园配图",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "ustc",
+    "kind": "emblem",
+    "sources": [
+      {
+        "url": "https://www.ustc.edu.cn/news/images/logo.svg",
+        "attribution": "中国科学技术大学官网（www.ustc.edu.cn）页头校徽（SVG）",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "hust",
+    "kind": "photo",
+    "sources": [
+      {
+        "url": "https://www.hust.edu.cn/images/22/09/30/1uy8itc7mm/tupian08.jpg",
+        "attribution": "华中科技大学官网·校园风光（www.hust.edu.cn/zjhkd/xyfg/qb.htm）",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://www.hust.edu.cn/images/22/09/30/1uy8itc7mm/tupian11.jpg",
+        "attribution": "华中科技大学官网·校园风光（www.hust.edu.cn/zjhkd/xyfg/qb.htm）",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://www.hust.edu.cn/images/22/09/30/1uy8itc7mm/tupian13.jpg",
+        "attribution": "华中科技大学官网·校园风光（www.hust.edu.cn/zjhkd/xyfg/qb.htm）",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "hust",
+    "kind": "emblem",
+    "sources": [
+      {
+        "url": "https://www.hust.edu.cn/images/logo20240628.png",
+        "attribution": "华中科技大学官网（www.hust.edu.cn）页头校徽",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "njupt",
+    "kind": "photo",
+    "sources": [
+      {
+        "url": "https://news.njupt.edu.cn/_upload/article/images/80/b3/8e13dfb042938665d6cecbd0244b/526de2fe-dd05-425e-a94f-3112a87e97f6.jpg",
+        "attribution": "南京邮电大学新闻网（news.njupt.edu.cn）校园配图",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://news.njupt.edu.cn/_upload/article/images/75/52/4ae458ee4eb1a0e542b51e8d3fc4/311080c6-6f3e-47f4-a364-8b441e7ce719.jpg",
+        "attribution": "南京邮电大学新闻网（news.njupt.edu.cn）校园配图",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://news.njupt.edu.cn/_upload/article/images/fb/1f/8515f5c54e50b1f8792a091ead61/c2222c22-9eb8-49c2-a3cb-b176e1fd20df.jpg",
+        "attribution": "南京邮电大学新闻网（news.njupt.edu.cn）校园配图",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "njupt",
+    "kind": "emblem",
+    "sources": [
+      {
+        "url": "https://www.njupt.edu.cn/_upload/site/00/05/5/logo.png",
+        "attribution": "南京邮电大学官网（www.njupt.edu.cn）页头校徽",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://www.njupt.edu.cn/_upload/tpl/0d/78/3448/template3448/image/logos.png",
+        "attribution": "南京邮电大学官网模板页头校徽",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "whu",
+    "kind": "photo",
+    "sources": [
+      {
+        "url": "https://www.whu.edu.cn/__local/8/56/10/0B6FB997FD6DAFEEECF9C2D6939_7536E9F8_91832.jpg",
+        "attribution": "武汉大学官网（www.whu.edu.cn）校园风光配图",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://www.whu.edu.cn/__local/B/2B/9B/8D11F1C80CD348C34B2EBEEAEC0_822C1954_4D37E.jpg",
+        "attribution": "武汉大学官网（www.whu.edu.cn）校园风光配图",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://www.whu.edu.cn/__local/9/F0/99/DCD6202828AF68F72E0F11E09B7_12C3F4B7_3E6DD.jpg",
+        "attribution": "武汉大学官网（www.whu.edu.cn）校园风光配图",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "whu",
+    "kind": "emblem",
+    "sources": [
+      {
+        "url": "https://www.whu.edu.cn/new2024/js/logo.png",
+        "attribution": "武汉大学官网（www.whu.edu.cn）2024版页头校徽",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://www.whu.edu.cn/new2024/js/f_logo.png",
+        "attribution": "武汉大学官网页脚校徽",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "tju",
+    "kind": "photo",
+    "sources": [
+      {
+        "url": "https://www.tju.edu.cn/newfiles/images/xywh-pic1.jpg",
+        "attribution": "天津大学官网·校园文化/校园风光（www.tju.edu.cn/xywh/xyfg.htm）",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://www.tju.edu.cn/newfiles/images/xywh-pic4.jpg",
+        "attribution": "天津大学官网·校园文化/校园风光（www.tju.edu.cn/xywh/xyfg.htm）",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://www.tju.edu.cn/newfiles/images/xywh-pic5.jpg",
+        "attribution": "天津大学官网·校园文化/校园风光（www.tju.edu.cn/xywh/xyfg.htm）",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "tju",
+    "kind": "emblem",
+    "sources": [
+      {
+        "url": "https://www.tju.edu.cn/images/tjulogo.png",
+        "attribution": "天津大学官网（www.tju.edu.cn）页头校徽",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "sysu",
+    "kind": "photo",
+    "sources": [
+      {
+        "url": "https://www.sysu.edu.cn/images/22/03/17/1keuipwr0m/zstx.jpg",
+        "attribution": "中山大学官网·校园风光（www.sysu.edu.cn/zdkd1/xyfg1.htm）",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://www.sysu.edu.cn/images/22/03/17/1ylx961qyh/tsg.jpg",
+        "attribution": "中山大学官网·校园风光（www.sysu.edu.cn/zdkd1/xyfg1.htm）",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://www.sysu.edu.cn/images/22/03/17/1keuipwr0m/zsl.jpg",
+        "attribution": "中山大学官网·校园风光（www.sysu.edu.cn/zdkd1/xyfg1.htm）",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "sysu",
+    "kind": "emblem",
+    "sources": [
+      {
+        "url": "https://www.sysu.edu.cn/images/zhuzhanLOGO.png",
+        "attribution": "中山大学官网（www.sysu.edu.cn）主页校徽",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://www.sysu.edu.cn/images/logo1.png",
+        "attribution": "中山大学官网页头校徽",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://www.sysu.edu.cn/images/logo.png",
+        "attribution": "中山大学官网校徽",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "tsinghua",
+    "kind": "photo",
+    "sources": [
+      {
+        "url": "https://www.tsinghua.edu.cn/__local/8/17/A4/2492FB474A7906383B460BAEFB5_0C124750_107365.jpg",
+        "attribution": "清华大学官网·校园风光（www.tsinghua.edu.cn/zjqh/xyfg.htm）",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://www.tsinghua.edu.cn/__local/1/95/79/BE6722693B3BC46415290CC514C_60689166_C4100.jpg",
+        "attribution": "清华大学官网·校园风光（www.tsinghua.edu.cn/zjqh/xyfg.htm）",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://www.tsinghua.edu.cn/__local/8/3A/BB/92131D488776E063D599A283A37_BF51C7B0_2001B6.jpg",
+        "attribution": "清华大学官网·校园风光（www.tsinghua.edu.cn/zjqh/xyfg.htm）",
+        "license": "校方官网"
+      }
+    ]
+  }
+]

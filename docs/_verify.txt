@@ -1,0 +1,37 @@
+tag html: 1/1 OK
+tag head: 1/1 OK
+tag body: 1/1 OK
+tag style: 1/1 OK
+div: 754/754
+article: 20/20
+tr: 21
+cards: 20
+external refs: 0
+bytes: 87833
+--- disciplineLevel reconciliation ---
+tsinghua 清华大学: lib=A expect=A OK
+bupt 北京邮电大学: lib=A+ expect=A+ OK
+sjtu 上海交通大学: lib=A expect=A OK
+uestc 电子科技大学: lib=A+ expect=A+ OK
+xidian 西安电子科技大学: lib=A expect=A OK
+nudt 国防科技大学: lib=A expect=A OK
+bjtu 北京交通大学: lib=A- expect=A- OK
+seu 东南大学: lib=A- expect=A- OK
+bit 北京理工大学: lib=A- expect=A- OK
+hit 哈尔滨工业大学: lib=A- expect=A- OK
+beihang 北京航空航天大学: lib=A- expect=A- OK
+ucas 中国科学院大学: lib=A expect=A OK
+zju 浙江大学: lib=B+ expect=B+ OK
+pku 北京大学: lib=B+ expect=B+ OK
+ustc 中国科学技术大学: lib=B+ expect=B+ OK
+hust 华中科技大学: lib=B+ expect=B+ OK
+njupt 南京邮电大学: lib=B+ expect=B+ OK
+whu 武汉大学: lib=B expect=B OK
+tju 天津大学: lib=B+ expect=B+ OK
+sysu 中山大学: lib=B- expect=B- OK
+--- pending list ---
+ustc 中国科学技术大学 B+
+hust 华中科技大学 B+
+whu 武汉大学 B
+sysu 中山大学 B-
+pending are all <= B+? true

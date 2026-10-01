@@ -1,0 +1,262 @@
+/**
+ * 倒计日卡片列表（增量 v1.1 / F19 · V3.2 F4 重写）
+ * - 按剩余天数升序展示最近 5 条；当天显示"今天"并置顶
+ * - repeatYearly=true 取未来最近周年日（今年已过取明年，2/29 退化取 3/1）
+ * - 管理弹窗增删改（+ 添加日子入口）
+ *
+ * V3.2 F4 终审决策：
+ * - **删除进度条**（原 remain/365 装饰性进度条）与一切进度类文案
+ *   （「还有 N 天」「已度过 X 天 / 全程 Y 天」），改为极简左右分栏数字卡
+ * - 紧急度用**颜色三重编码**：左侧 4px 色条 + 数字色 + 名称旁小徽章
+ *   ≤7 天红 / 8~30 天橙 / >30 天品牌色 / 今天品牌实底 / 已过灰显
+ * - 「每年」徽章保留；行高收紧到 ~60px
+ * - 分档逻辑抽到 lib/countdownUrgency.ts（纯函数，可单测）
+ */
+import React, { useMemo, useState } from 'react'
+import Box from '@mui/material/Box'
+import IconButton from '@mui/material/IconButton'
+import Tooltip from '@mui/material/Tooltip'
+import Button from '@mui/material/Button'
+import Dialog from '@mui/material/Dialog'
+import DialogTitle from '@mui/material/DialogTitle'
+import DialogContent from '@mui/material/DialogContent'
+import DialogActions from '@mui/material/DialogActions'
+import TextField from '@mui/material/TextField'
+import FormControlLabel from '@mui/material/FormControlLabel'
+import Switch from '@mui/material/Switch'
+import List from '@mui/material/List'
+import ListItem from '@mui/material/ListItem'
+import ListItemText from '@mui/material/ListItemText'
+import ListItemSecondaryAction from '@mui/material/ListItemSecondaryAction'
+import EditIcon from '@mui/icons-material/Edit'
+import DeleteIcon from '@mui/icons-material/DeleteOutline'
+import AddIcon from '@mui/icons-material/Add'
+import type { ImportantDay } from '../types'
+import { formatChineseDate, isValidDateStr, todayStr } from '../lib/dateUtils'
+import { buildCountdownItems, countdownTierLabel, resolveCountdownTier } from '../lib/countdownUrgency'
+import { daysCreate, daysDelete, daysUpdate, ipcErrorMessage } from '../ipc'
+
+interface CountdownSectionProps {
+  days: ImportantDay[]
+  onRefresh: () => Promise<void>
+  onSnackbar: (msg: string, severity?: 'success' | 'error' | 'info') => void
+}
+
+interface DayForm {
+  name: string
+  date: string
+  repeatYearly: boolean
+}
+
+const emptyForm: DayForm = { name: '', date: '', repeatYearly: false }
+
+const CountdownSection: React.FC<CountdownSectionProps> = ({ days, onRefresh, onSnackbar }) => {
+  const today = todayStr()
+  const [manageOpen, setManageOpen] = useState(false)
+  const [editing, setEditing] = useState<ImportantDay | null>(null)
+  const [form, setForm] = useState<DayForm>(emptyForm)
+  const [formError, setFormError] = useState<string>('')
+
+  /** 排序 + 分档：今天置顶 → 剩余天数升序（已过期排最后）→ 取前 5 */
+  const upcoming = useMemo(() => buildCountdownItems(days, today, 5), [days, today])
+
+  const openAdd = (): void => {
+    setEditing(null)
+    setForm(emptyForm)
+    setFormError('')
+    setManageOpen(true)
+  }
+
+  const openEdit = (day: ImportantDay): void => {
+    setEditing(day)
+    setForm({ name: day.name, date: day.date, repeatYearly: day.repeatYearly })
+    setFormError('')
+    setManageOpen(true)
+  }
+
+  const validateForm = (): boolean => {
+    if (!form.name.trim()) {
+      setFormError('请填写名称')
+      return false
+    }
+    if (!isValidDateStr(form.date)) {
+      setFormError('请填写合法日期（YYYY-MM-DD）')
+      return false
+    }
+    setFormError('')
+    return true
+  }
+
+  const handleSave = async (): Promise<void> => {
+    if (!validateForm()) return
+    try {
+      if (editing) {
+        await daysUpdate({ ...editing, name: form.name.trim(), date: form.date, repeatYearly: form.repeatYearly })
+        onSnackbar('已更新重要日子', 'success')
+      } else {
+        await daysCreate({ name: form.name.trim(), date: form.date, repeatYearly: form.repeatYearly })
+        onSnackbar('已添加重要日子', 'success')
+      }
+      setManageOpen(false)
+      await onRefresh()
+    } catch (err) {
+      onSnackbar(ipcErrorMessage(err), 'error')
+    }
+  }
+
+  const handleDelete = async (day: ImportantDay): Promise<void> => {
+    try {
+      await daysDelete(day.id)
+      onSnackbar('已删除', 'success')
+      await onRefresh()
+    } catch (err) {
+      onSnackbar(ipcErrorMessage(err), 'error')
+    }
+  }
+
+  return (
+    <Box>
+      <Box className="cd-wrap">
+        {upcoming.map(({ day, target, remain, tier }) => {
+          // 今天：整块品牌渐变实底，不渲染徽章（卡片本身已足够表意）
+          const showBadge = tier !== 'today'
+          return (
+            <Box
+              key={day.id}
+              className={`cd-card ${tier}`}
+              role="button"
+              tabIndex={0}
+              title={tier === 'past' ? '已过期，点击可编辑或删除' : '点击编辑'}
+              onClick={() => openEdit(day)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault()
+                  openEdit(day)
+                }
+              }}
+            >
+              <Box className="cd-num">
+                <Box className="n">
+                  {remain === 0 ? '今天' : remain > 0 ? remain : Math.abs(remain)}
+                </Box>
+                <Box className="u">{remain === 0 ? '就是今天' : remain > 0 ? '天后' : '天前'}</Box>
+              </Box>
+              <Box className="cd-info">
+                <Box className="nm">
+                  <span className="nm-text">{day.name}</span>
+                  {day.repeatYearly && <span className="yr">每年</span>}
+                  {showBadge && <span className={`cd-badge ${tier}`}>{countdownTierLabel(tier)}</span>}
+                </Box>
+                <Box className="dt">{formatChineseDate(target)}</Box>
+              </Box>
+            </Box>
+          )
+        })}
+
+        {/* 全部条目管理入口 */}
+        <Box
+          className="cd-add"
+          role="button"
+          tabIndex={0}
+          onClick={openAdd}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault()
+              openAdd()
+            }
+          }}
+        >
+          <AddIcon fontSize="small" />
+          ＋ 添加日子
+        </Box>
+      </Box>
+
+      {/* 管理弹窗（全部条目 + 增删改表单） */}
+      <Dialog open={manageOpen} onClose={() => setManageOpen(false)} maxWidth="sm" fullWidth>
+        <DialogTitle>{editing ? '编辑重要日子' : '添加重要日子'}</DialogTitle>
+        <DialogContent dividers>
+          <Box sx={{ display: 'grid', gap: 2, pt: 0.5 }}>
+            <TextField
+              label="名称（如：高等数学期末考试）"
+              value={form.name}
+              onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+              fullWidth
+              autoFocus
+            />
+            <TextField
+              label="日期（YYYY-MM-DD）"
+              value={form.date}
+              onChange={(e) => setForm((f) => ({ ...f, date: e.target.value }))}
+              placeholder="2027-01-12"
+              fullWidth
+              error={formError !== '' && !isValidDateStr(form.date)}
+              helperText={formError || '如：2027-01-12（寒假开始）'}
+            />
+            <FormControlLabel
+              control={
+                <Switch
+                  checked={form.repeatYearly}
+                  onChange={(e) => setForm((f) => ({ ...f, repeatYearly: e.target.checked }))}
+                />
+              }
+              label="每年重复（生日、纪念日类，过期后自动滚动到下一年）"
+            />
+            {days.length > 0 && (
+              <Box>
+                <Box className="cd-manage-title">全部重要日子（{days.length}）</Box>
+                <List dense disablePadding sx={{ maxHeight: 240, overflow: 'auto' }}>
+                  {days.map((d) => {
+                    const remain = (() => {
+                      const t = d.repeatYearly ? null : d.date
+                      if (!t || !isValidDateStr(t)) return Number.NaN
+                      const diff = Math.round(
+                        (new Date(`${t}T00:00:00`).getTime() - new Date(`${today}T00:00:00`).getTime()) / 86400000
+                      )
+                      return diff
+                    })()
+                    const tier = resolveCountdownTier(remain)
+                    return (
+                      <ListItem key={d.id} divider sx={{ pr: 10 }}>
+                        <ListItemText
+                          primary={
+                            <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5 }}>
+                              {d.name}
+                              {Number.isFinite(remain) && (
+                                <span className={`cd-badge ${tier}`}>{countdownTierLabel(tier)}</span>
+                              )}
+                            </Box>
+                          }
+                          secondary={`${d.date}${d.repeatYearly ? ' · 每年重复' : ''}`}
+                        />
+                        <ListItemSecondaryAction>
+                          <Tooltip title="编辑">
+                            <IconButton size="small" onClick={() => openEdit(d)}>
+                              <EditIcon fontSize="small" />
+                            </IconButton>
+                          </Tooltip>
+                          <Tooltip title="删除">
+                            <IconButton size="small" onClick={() => void handleDelete(d)}>
+                              <DeleteIcon fontSize="small" />
+                            </IconButton>
+                          </Tooltip>
+                        </ListItemSecondaryAction>
+                      </ListItem>
+                    )
+                  })}
+                </List>
+              </Box>
+            )}
+          </Box>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setManageOpen(false)}>取消</Button>
+          <Button variant="contained" onClick={() => void handleSave()}>
+            保存
+          </Button>
+        </DialogActions>
+      </Dialog>
+    </Box>
+  )
+}
+
+export default CountdownSection

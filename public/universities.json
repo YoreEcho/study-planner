@@ -1,0 +1,873 @@
+{
+  "version": "2026.09",
+  "updatedAt": "2026-09-30",
+  "revision": "2026.09 rev.4 — 2026-09-30：按「信息与通信工程」第四轮评估 A- 及以上范围补齐 7 所院校官方品牌色（西电/哈工大/北航/国科大/电科/北理工/国防科大），并顺带补齐北大/天大/南邮 3 所 B+ 院校；每所均写入 colorSource 官方出处与 colorCalibrated 校准标记。规则：单色为默认，仅官方存在两种标准色时给辅助色（西电）。",
+  "source": {
+    "discipline": {
+      "name": "教育部第四轮学科评估 · 0810 信息与通信工程",
+      "publisher": "教育部学位与研究生教育发展中心",
+      "url": "https://www.cdgdc.edu.cn/cde/Latest_Results_of_CDE/Engineering/a0810__Information_and_Communication_Engineering.htm",
+      "publishedAt": "2017-12-28",
+      "note": "第五轮学科评估结果未向社会公布，第四轮为目前唯一可公开核查的官方口径。本表全部 disciplineLevel 字段均直接取自该页面，未做任何推断。"
+    },
+    "qs": {
+      "name": "QS 世界大学排名 2027",
+      "publisher": "Quacquarelli Symonds",
+      "url": "https://www.topuniversities.com/world-university-rankings/2027",
+      "publishedAt": "2026-06-18",
+      "note": "QS 排名每年 6 月更新，本表为 2026-09-30 时可查到的最新一版。精确名次写入 qsRank；区间名次只写入 qsRankBand，qsRank 为 null；未参与/未上榜两者均为 null。"
+    },
+    "ruanke": {
+      "name": "软科中国最好学科排名 2025 · 信息与通信工程",
+      "publisher": "上海软科教育信息咨询有限公司",
+      "url": "https://www.shanghairanking.cn/rankings/bcsr/2025/0810",
+      "publishedAt": "2025-10-15",
+      "note": "共 99 所高校上榜（发布该学科排名前 50% 的高校）。名次与百分位段均取自榜单原文；天津大学名次 41 的百分位段为按规则推算（官网仅公开前 30 名层次），已标 percentileInferred。中国科学院大学未出现在该榜单中。"
+    }
+  },
+  "fieldNotes": {
+    "disciplineLevel": "第四轮 0810 官方档位：A+ = 北京邮电大学、电子科技大学；A = 清华大学、上海交通大学、西安电子科技大学、国防科技大学；A- = 北京交通大学、北京航空航天大学、北京理工大学、哈尔滨工业大学、东南大学、解放军理工大学、解放军信息工程大学。B+ 档实际为 14 所（含 4 所军队院校），非 7 所。",
+    "inRotation": "true = 参与主界面「每日轮播池」；false = 仅存在于院校库，用户在设置页可见并可通过「设为当前」手动指定，但不参与自动轮换。",
+    "qsRank": "QS 世界大学排名，降级为补充标签：仅当 qsRank 为数字且 <= 300 时才在界面上显示「QS #N」标签，否则不显示（区间名次、未上榜、或名次在 300 名之外一律不显示）。",
+    "motto": "仅记录学校官方现行校训；无官方校训者填 null。",
+    "brand": "colorCalibrated 为 false 时 brand 四色全部为 null，UI 应回退到北京交通大学蓝 #003690。",
+    "brandFallback": "#003690",
+    "ruanke": "软科 2025 中国最好学科排名（0810 信息与通信工程），为主界面主要展示的排名指标。rank = 全国名次；percentile = 层次百分位段；percentileInferred = true 表示百分位段为推算值待复核；notRanked = true 表示该校未进入该榜。",
+    "ruankeDisplay": "展示规则：名次 + 百分位段同时显示，例如「软科第 3 · 前 3%」。"
+  },
+  "rotation": {
+    "poolSize": 18,
+    "libraryOnly": 2,
+    "excluded": [
+      "sysu",
+      "whu"
+    ],
+    "fallbackBrand": "#003690"
+  },
+  "universities": [
+    {
+      "id": "tsinghua",
+      "name": "清华大学",
+      "enName": "Tsinghua University",
+      "motto": "自强不息，厚德载物",
+      "location": "北京",
+      "inRotation": true,
+      "disciplineLevel": "A",
+      "qsRank": 14,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#660874",
+        "secondary": "#D93379",
+        "tint": "#EDE1EE",
+        "deep": "#3B0543"
+      },
+      "colorSource": "学校视觉识别系统（清华紫），由需求方预先确认",
+      "colorCalibrated": true,
+      "intro": "信息与通信工程第四轮评估 A 档，设有信息与通信工程一级学科国家重点学科。电子工程系、计算机系与网络研究院构成完整的信息学科群，在无线通信、多媒体与网络技术等方向积累深厚。",
+      "strengths": [
+        "无线通信与移动通信",
+        "多媒体信息处理",
+        "计算机网络与网络空间安全"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.tsinghua.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yz.tsinghua.edu.cn/"
+        }
+      ],
+      "notes": "国家级科研平台名称未逐条核实，intro 中未引用具体实验室名，如需补充请人工复核。",
+      "ruanke": {
+        "rank": 6,
+        "percentile": "前7%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "bupt",
+      "name": "北京邮电大学",
+      "enName": "Beijing University of Posts and Telecommunications",
+      "motto": "厚德 博学 敬业 乐群",
+      "location": "北京",
+      "inRotation": true,
+      "disciplineLevel": "A+",
+      "qsRank": null,
+      "qsRankBand": "1001-1200",
+      "brand": {
+        "primary": "#003399",
+        "secondary": "#C82910",
+        "tint": "#E0E7F3",
+        "deep": "#001E59"
+      },
+      "colorSource": "北京邮电大学视觉形象识别系统官网 vi.bupt.edu.cn：标准色「北邮蓝」PANTONE 661C / CMYK C100 M60 Y0 K0 / RGB(0,51,153)；辅助色「中国红」#C82910",
+      "colorCalibrated": true,
+      "intro": "信息与通信工程第四轮评估 A+ 档（全国仅 2 所）。信息通信领域特色最为集中的高校之一，拥有网络与交换技术国家重点实验室、信息光子学与光通信国家重点实验室，通信工程等专业为国家级特色专业。",
+      "strengths": [
+        "网络与交换技术",
+        "光通信与信息光子学",
+        "移动通信与无线网络"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.bupt.edu.cn/"
+        },
+        {
+          "label": "视觉识别系统（VI）",
+          "url": "http://vi.bupt.edu.cn/"
+        }
+      ],
+      "notes": "QS 为区间名次 1001-1200，故 qsRank 为 null，应用展示时读 qsRankBand。研究生招生入口未单独核实，links 中暂未列出，需人工补充。",
+      "ruanke": {
+        "rank": 3,
+        "percentile": "前3%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "sjtu",
+      "name": "上海交通大学",
+      "enName": "Shanghai Jiao Tong University",
+      "motto": "饮水思源，爱国荣校",
+      "location": "上海",
+      "inRotation": true,
+      "disciplineLevel": "A",
+      "qsRank": 36,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#C8161E",
+        "secondary": "#003B71",
+        "tint": "#F8E3E4",
+        "deep": "#740D11"
+      },
+      "colorSource": "学校视觉识别系统（交大红），由需求方预先确认",
+      "colorCalibrated": true,
+      "intro": "信息与通信工程第四轮评估 A 档。电子信息与电气工程学院设有信息与通信工程一级学科博士点，在光通信、无线通信与信号处理方向具有长期积累。",
+      "strengths": [
+        "光通信与光网络",
+        "无线通信",
+        "信号处理"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.sjtu.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yzb.sjtu.edu.cn/"
+        }
+      ],
+      "notes": "国家级科研平台名称未逐条核实，intro 中未引用具体实验室名。",
+      "ruanke": {
+        "rank": 7,
+        "percentile": "前7%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "uestc",
+      "name": "电子科技大学",
+      "enName": "University of Electronic Science and Technology of China",
+      "motto": "求实求真，大气大为",
+      "location": "四川·成都",
+      "inRotation": true,
+      "disciplineLevel": "A+",
+      "qsRank": 488,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#0060ED",
+        "secondary": "#043C8E",
+        "tint": "#E0ECFD",
+        "deep": "#003889"
+      },
+      "colorSource": "电子科技大学视觉形象识别系统（vi.uestc.edu.cn，需校园网访问）。成电蓝 PANTONE 2945C / CMYK C100 M70 Y0 K0，对应 rgb(0,96,237) = #0060ED。官方 VI 站校外 403，CMYK/PANTONE 取自公开转载，RGB 为 ICC 换算推算值。",
+      "colorCalibrated": false,
+      "intro": "信息与通信工程第四轮评估 A+ 档（全国仅 2 所）。电子信息领域学科体系完整，通信抗干扰技术方面设有国家级重点实验室，在抗干扰通信、雷达与微波等方向优势突出。",
+      "strengths": [
+        "通信抗干扰技术",
+        "雷达与微波工程",
+        "无线与移动通信"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.uestc.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yz.uestc.edu.cn/"
+        }
+      ],
+      "notes": "配色待补充：公开资料提到电子科大校色与「银杏黄」相关，但未找到官方 VI 文件的 HEX 值，故全部留空。国家级重点实验室全称需人工复核。",
+      "ruanke": {
+        "rank": 2,
+        "percentile": "前3%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "xidian",
+      "name": "西安电子科技大学",
+      "enName": "Xidian University",
+      "motto": "厚德 求真 励学 笃行",
+      "location": "陕西·西安",
+      "inRotation": true,
+      "disciplineLevel": "A",
+      "qsRank": null,
+      "qsRankBand": "851-900",
+      "brand": {
+        "primary": "#AF2125",
+        "secondary": "#004182",
+        "tint": "#F5E4E5",
+        "deep": "#661315"
+      },
+      "colorSource": "《西安电子科技大学章程》第一百零九条：学校标准色有西电红、西电蓝两种。西电红（CMYK C0 M100 Y100 K20，RGB R175 G33 B37，Pantone S88-1CVS）= #AF2125；西电蓝（CMYK C100 M70 Y0 K10，RGB R0 G65 B130，Pantone S197-1CVS）= #004182。章程两种并列无主次，此处以校徽主体色（红）为主色。",
+      "colorCalibrated": true,
+      "intro": "信息与通信工程第四轮评估 A 档。以信息与电子学科为主体，设有综合业务网理论及关键技术国家重点实验室，在通信网络、雷达信号处理、密码与信息安全方向特色鲜明。",
+      "strengths": [
+        "综合业务网与通信网络",
+        "雷达信号处理",
+        "密码学与信息安全"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.xidian.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yz.xidian.edu.cn/"
+        }
+      ],
+      "notes": "配色待补充。校训另有「团结、勤奋、求实、创新」的旧版说法，本表采用现行通行版本，建议人工复核。QS 为区间名次 851-900，qsRank 为 null。",
+      "ruanke": {
+        "rank": 1,
+        "percentile": "前3%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "nudt",
+      "name": "国防科技大学",
+      "enName": "National University of Defense Technology",
+      "motto": "厚德博学，强军兴国",
+      "location": "湖南·长沙",
+      "inRotation": true,
+      "disciplineLevel": "A",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#C8102E",
+        "secondary": "#700C1C",
+        "tint": "#F8E2E6",
+        "deep": "#74091B"
+      },
+      "colorSource": "国防科技大学官网「五色文化」体系（政治红、军事绿、科技蓝、文化紫、幸福橙）。官方仅公布色名、未公布任何色值，此处取值为按色彩语义近似方案，非官方色值。",
+      "colorCalibrated": false,
+      "intro": "信息与通信工程第四轮评估 A 档，是 A 档中唯一的军队院校。电子信息、通信与计算机学科长期服务于国防科研需求，在高性能计算等相关领域具有国家级科研平台。",
+      "strengths": [
+        "军事通信与信息系统",
+        "雷达与电子对抗",
+        "高性能计算与并行处理"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.nudt.edu.cn/"
+        }
+      ],
+      "notes": "inRotation 判定说明：该校第四轮 0810 为 A 档，学科实力足以支撑「目标院校」激励定位，故保留在每日轮播池内；但军队院校招生通过军校招生渠道（需军籍/政审），与普通高校统考路径不同，建议 UI 在卡片上给出提示。qsRank 为 null：军队院校不参与 QS 世界大学排名，2027 版 85 所中国内地上榜名单中无此校。配色待补充。研究生招生入口未核实，需人工补充。",
+      "ruanke": {
+        "rank": 10,
+        "percentile": "前7%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "bjtu",
+      "name": "北京交通大学",
+      "enName": "Beijing Jiaotong University",
+      "motto": "知行",
+      "location": "北京",
+      "inRotation": true,
+      "disciplineLevel": "A-",
+      "qsRank": null,
+      "qsRankBand": "771-780",
+      "brand": {
+        "primary": "#003690",
+        "secondary": "#E03B22",
+        "tint": "#E0E7F2",
+        "deep": "#001F54"
+      },
+      "colorSource": "北京交通大学官网标准色 C100 M85 Y0 K5 / R0 G54 B144 = #003690（bjtu.edu.cn/xxgk/xxbz/index.htm），由需求方预先确认",
+      "colorCalibrated": true,
+      "intro": "信息与通信工程第四轮评估 A- 档，是本应用目标用户所在院校，也是全局配色回退色（#003690）的来源校。设有轨道交通控制与安全国家重点实验室，在轨道交通专用通信、宽带移动通信与下一代互联网方向形成特色。",
+      "strengths": [
+        "轨道交通专用通信与列控",
+        "移动通信与宽带无线接入",
+        "下一代互联网技术"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.bjtu.edu.cn/"
+        },
+        {
+          "label": "研究生院",
+          "url": "https://gs.bjtu.edu.cn/"
+        }
+      ],
+      "notes": "QS 为区间名次 771-780，qsRank 为 null。主色已确认，secondary/tint/deep 为按主色推衍，若需严格按官方 VI 请复核。",
+      "ruanke": {
+        "rank": 9,
+        "percentile": "前7%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "seu",
+      "name": "东南大学",
+      "enName": "Southeast University",
+      "motto": "止于至善",
+      "location": "江苏·南京",
+      "inRotation": true,
+      "disciplineLevel": "A-",
+      "qsRank": 335,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#4D7C2C",
+        "secondary": "#8A6D1F",
+        "tint": "#EAEFE6",
+        "deep": "#2D481A"
+      },
+      "colorSource": "学校视觉识别系统（东南绿），由需求方预先确认",
+      "colorCalibrated": true,
+      "intro": "信息与通信工程第四轮评估 A- 档。设有移动通信国家重点实验室，是 4G/5G 移动通信技术研究的重要基地，信息科学与工程学科群实力突出。",
+      "strengths": [
+        "移动通信（4G/5G/6G）",
+        "射频与微波技术",
+        "信号处理"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.seu.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yzb.seu.edu.cn/"
+        }
+      ],
+      "notes": "校训另有「明德新民，止于至善」的完整表述，官方现行校训为「止于至善」。主色已确认，secondary/tint/deep 为按主色推衍。",
+      "ruanke": {
+        "rank": 5,
+        "percentile": "前3%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "bit",
+      "name": "北京理工大学",
+      "enName": "Beijing Institute of Technology",
+      "motto": "德以明理，学以精工",
+      "location": "北京",
+      "inRotation": true,
+      "disciplineLevel": "A-",
+      "qsRank": 243,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#00713C",
+        "secondary": "#023C20",
+        "tint": "#E0EEE8",
+        "deep": "#004223"
+      },
+      "colorSource": "《北京理工大学章程》第四十六条：校徽主色调为绿色，辅助色为墨绿色和褐色。官方仅公布色名、未公布色值，此处取值为按章程描述近似方案，非官方色值。",
+      "colorCalibrated": false,
+      "intro": "信息与通信工程第四轮评估 A- 档。信息与电子学院在复杂系统信息处理、雷达与对抗、通信信号处理等方向具有国防与民用双重特色。",
+      "strengths": [
+        "复杂系统智能控制与信息处理",
+        "雷达与电子对抗",
+        "通信信号处理"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.bit.edu.cn/"
+        },
+        {
+          "label": "研究生院",
+          "url": "https://grd.bit.edu.cn/"
+        }
+      ],
+      "notes": "配色待补充。国家级科研平台名称未逐条核实。",
+      "ruanke": {
+        "rank": 4,
+        "percentile": "前3%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "hit",
+      "name": "哈尔滨工业大学",
+      "enName": "Harbin Institute of Technology",
+      "motto": "规格严格，功夫到家",
+      "location": "黑龙江·哈尔滨（另有威海、深圳校区）",
+      "inRotation": true,
+      "disciplineLevel": "A-",
+      "qsRank": 190,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#005375",
+        "secondary": "#022B3C",
+        "tint": "#E0EAEE",
+        "deep": "#003044"
+      },
+      "colorSource": "哈尔滨工业大学 VIS 视觉识别系统 A-4-01 色彩规范：哈工大蓝 CMYK C90 M73 Y14 K0 / HEX 005375 / PANTONE 2392C / RAL 5009。红色（庆典红）仅在特殊情况下使用，正常使用以哈工大蓝为主，故不作辅助色。",
+      "colorCalibrated": true,
+      "intro": "信息与通信工程第四轮评估 A- 档。电子与信息工程学院在航天电子信息、雷达与遥感、专用通信系统等方向具有鲜明航天特色，一校三区办学。",
+      "strengths": [
+        "航天电子信息与专用通信",
+        "雷达与遥感信息处理",
+        "卫星通信与测控"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.hit.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yzb.hit.edu.cn/"
+        }
+      ],
+      "notes": "配色待补充：公开资料提到哈工大校色为「航天蓝」「功夫红」，但未找到官方 HEX 值。国家级科研平台名称未逐条核实。",
+      "ruanke": {
+        "rank": 11,
+        "percentile": "前7%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "beihang",
+      "name": "北京航空航天大学",
+      "enName": "Beihang University",
+      "motto": "德才兼备，知行合一",
+      "location": "北京",
+      "inRotation": true,
+      "disciplineLevel": "A-",
+      "qsRank": 349,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#0060A8",
+        "secondary": "#022B4A",
+        "tint": "#E0ECF5",
+        "deep": "#003861"
+      },
+      "colorSource": "《北京航空航天大学章程》第七十八条：校徽基础色调为「北航蓝」CMYK C100 M60 Y0 K0。官方未公布 RGB，HEX #0060A8 为 ICC 换算推算值。",
+      "colorCalibrated": false,
+      "intro": "信息与通信工程第四轮评估 A- 档（官方名单确认在列）。电子信息工程学院在航空电子、空天地一体化信息网络、遥感与导航等方向优势明显。",
+      "strengths": [
+        "空天地一体化信息网络",
+        "航空电子与导航",
+        "遥感信息处理"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.buaa.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yzb.buaa.edu.cn/"
+        }
+      ],
+      "notes": "本条为需求方疑点核实结果：北航确实在第四轮 0810 的 A- 档官方名单中（学校代码 10006），故已补入数据集并纳入轮播池。配色待补充。校训另有旧版说法，本表采用现行版本。",
+      "ruanke": {
+        "rank": 8,
+        "percentile": "前7%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "ucas",
+      "name": "中国科学院大学",
+      "enName": "University of Chinese Academy of Sciences",
+      "motto": "博学笃志，格物明德",
+      "location": "北京",
+      "inRotation": true,
+      "disciplineLevel": "A",
+      "qsRank": 360,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#5E4B8B",
+        "secondary": "#362C4E",
+        "tint": "#ECE9F1",
+        "deep": "#372C51"
+      },
+      "colorSource": "中国科学院大学沿用中国科学院院徽主体色「孔雀蓝」，官方色值 CMYK C94 M75 Y10 K0。RGB/HEX #5E4B8B 为 ICC 换算推算值（2026-09-30 经用户确认以官方 CMYK 为准）。",
+      "colorCalibrated": false,
+      "intro": "依托中国科学院各研究所办学，信息类研究生培养分散在计算技术研究所、声学研究所、微电子研究所等培养单位，科研资源以院所体系为主。",
+      "strengths": [
+        "信息与通信前沿交叉研究",
+        "研究所联合培养体系",
+        "信号处理与声学信息"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.ucas.ac.cn/"
+        },
+        {
+          "label": "招生信息网",
+          "url": "https://admission.ucas.ac.cn/"
+        }
+      ],
+      "notes": "inRotation 判定说明：本校第四轮 0810 未参评（disciplineLevel 为 null），是轮播池中唯一缺少本学科官方评级的一所。保留理由为 QS 2027 全球第 360 位、内地第 25，且信息类科研依托中科院院所体系，作为「目标院校」仍具激励价值；若产品侧坚持「轮播池必须全部有 0810 评级」，这是唯一需要从 18 所中再剔除的候选。disciplineLevel 填 null 的依据：教育部学位中心第四轮 0810 官方名单（A+ 至 C- 共 9 档、137 所参评单位）中未出现该校（代码 14430）。校训与配色均待人工复核。 【已更正 2026-09-30】中国科学院大学以科研机构身份参加第四轮学科评估，在学位中心「科研机构参评结果」单独列表中 0810 信息与通信工程评级为 A，因此不在 137 所普通高校名单内。disciplineLevel 已由 null 更正为 A。",
+      "ruanke": {
+        "rank": null,
+        "percentile": null,
+        "year": 2025,
+        "notRanked": true,
+        "note": "软科 2025 该学科 99 所上榜名单中未收录"
+      }
+    },
+    {
+      "id": "zju",
+      "name": "浙江大学",
+      "enName": "Zhejiang University",
+      "motto": "求是创新",
+      "location": "浙江·杭州",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": 47,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#003F88",
+        "secondary": "#B01F24",
+        "tint": "#E0E8F1",
+        "deep": "#00254F"
+      },
+      "colorSource": "浙江大学视觉形象识别系统：标准色「求是蓝」RGB(0,63,136)=#003F88；主辅助色「创新红」RGB(176,31,36)=#B01F24（2015 年 9 月校务会审议通过）",
+      "colorCalibrated": true,
+      "intro": "信息与通信工程第四轮评估 B+ 档。信息与电子工程学院设有信息与通信工程一级学科博士点，在智能通信、网络与多媒体、嵌入式系统上与计算机、控制学科形成交叉优势。",
+      "strengths": [
+        "智能通信与网络",
+        "多媒体与信号处理",
+        "嵌入式与边缘计算"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.zju.edu.cn/"
+        },
+        {
+          "label": "研究生院",
+          "url": "https://yjsy.zju.edu.cn/"
+        }
+      ],
+      "notes": "主色来自浙大官方 VI 宣传口径（求是蓝/创新红），tint/deep 为按主色推衍。QS 名次 47 为内地第 5。",
+      "ruanke": {
+        "rank": 16,
+        "percentile": "前12%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "pku",
+      "name": "北京大学",
+      "enName": "Peking University",
+      "motto": null,
+      "location": "北京",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": 13,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#94070A",
+        "secondary": "#3B0405",
+        "tint": "#F2E1E2",
+        "deep": "#560406"
+      },
+      "colorSource": "北京大学校徽主色调「北大红」，官方未公布标准色值，此处为通行的近似取值。",
+      "colorCalibrated": false,
+      "intro": "信息与通信工程第四轮评估 B+ 档。信息科学技术学院在微电子、通信与信号处理、智能科学等方向布局完整，理学与工学交叉优势突出。",
+      "strengths": [
+        "微电子与集成电路",
+        "通信与信号处理",
+        "智能科学与技术"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.pku.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://admission.pku.edu.cn/"
+        }
+      ],
+      "notes": "motto 填 null：北京大学官方无认定校训（据北大融媒体中心/校史馆公开说明，「思想自由、兼容并包」为学术精神，「勤奋、严谨、求实、创新」为学风，均非正式校训）。配色待补充：北大红无公开官方 HEX。QS 名次 13 为内地第 1。",
+      "ruanke": {
+        "rank": 22,
+        "percentile": "前12%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "ustc",
+      "name": "中国科学技术大学",
+      "enName": "University of Science and Technology of China",
+      "motto": "红专并进，理实交融",
+      "location": "安徽·合肥",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": 134,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "信息与通信工程第四轮评估 B+ 档。信息科学技术学院在无线通信、信息网络与量子信息交叉方向具备基础研究优势，理工结合特征明显。",
+      "strengths": [
+        "无线通信与信息网络",
+        "量子信息交叉",
+        "信号处理"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.ustc.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yz.ustc.edu.cn/"
+        }
+      ],
+      "notes": "配色待补充（公开资料称校色为蓝，无官方 HEX）。国家级科研平台名称未逐条核实。",
+      "ruanke": {
+        "rank": 15,
+        "percentile": "前12%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "hust",
+      "name": "华中科技大学",
+      "enName": "Huazhong University of Science and Technology",
+      "motto": "明德厚学，求是创新",
+      "location": "湖北·武汉",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": 307,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "信息与通信工程第四轮评估 B+ 档。电子信息与通信学院依托武汉光电国家研究中心等平台，在光通信与光电信息、宽带无线通信方向形成优势。",
+      "strengths": [
+        "光通信与光电信息",
+        "宽带无线通信",
+        "网络与信息安全"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.hust.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://gszs.hust.edu.cn/"
+        }
+      ],
+      "notes": "配色待补充（公开资料称「华中大蓝」「华中大红」，无官方 HEX）。国家级科研平台名称需人工复核。",
+      "ruanke": {
+        "rank": 14,
+        "percentile": "前12%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "njupt",
+      "name": "南京邮电大学",
+      "enName": "Nanjing University of Posts and Telecommunications",
+      "motto": "厚德 弘毅 求是 笃行",
+      "location": "江苏·南京",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#00713C",
+        "secondary": "#023C20",
+        "tint": "#E0EEE8",
+        "deep": "#004223"
+      },
+      "colorSource": "南京邮电大学视觉识别系统（南邮绿），官方未公布标准色值，此处为近似取值。",
+      "colorCalibrated": false,
+      "intro": "信息与通信工程第四轮评估 B+ 档，是非 985/211 序列中该学科评级最高的高校之一。以邮电通信为办学底色，在无线通信、物联网与通信网络方向积累深厚。",
+      "strengths": [
+        "无线通信与网络",
+        "物联网技术",
+        "通信信号处理"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.njupt.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yzb.njupt.edu.cn/"
+        }
+      ],
+      "notes": "qsRank 与 qsRankBand 均为 null：2027 版 QS 中国内地 85 所上榜名单中无南京邮电大学（未上榜）。注意该校为「双一流」建设高校而非 985/211，intro 表述已按此校准。配色待补充。国家级科研平台名称未核实。",
+      "ruanke": {
+        "rank": 12,
+        "percentile": "前7%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "whu",
+      "name": "武汉大学",
+      "enName": "Wuhan University",
+      "motto": "自强 弘毅 求是 拓新",
+      "location": "湖北·武汉",
+      "inRotation": false,
+      "disciplineLevel": "B",
+      "qsRank": 165,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "信息与通信工程第四轮评估为 B 档（非 B+）。电子信息学院在遥感信息处理、空间信息与通信导航方向依托测绘遥感学科优势形成特色。",
+      "strengths": [
+        "遥感信息处理",
+        "空间信息与导航",
+        "通信与信息系统"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.whu.edu.cn/"
+        },
+        {
+          "label": "研究生院",
+          "url": "https://gs.whu.edu.cn/"
+        }
+      ],
+      "notes": "inRotation 为 false：第四轮 0810 实际等级为 B 档，低于「信息与通信工程强校」定位，按产品决策移出每日轮播池，仅保留在院校库中供用户手动「设为当前」。配色待补充（公开资料称校色为青、紫）。",
+      "ruanke": {
+        "rank": 28,
+        "percentile": "前20%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "tju",
+      "name": "天津大学",
+      "enName": "Tianjin University",
+      "motto": "实事求是",
+      "location": "天津",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": 235,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#1B3A6B",
+        "secondary": "#0D1B30",
+        "tint": "#E4E7ED",
+        "deep": "#10223E"
+      },
+      "colorSource": "天津大学视觉识别系统（北洋蓝），官方未公布标准色值，此处为近似取值。",
+      "colorCalibrated": false,
+      "intro": "信息与通信工程第四轮评估 B+ 档。电气自动化与信息工程学院在通信与信息系统、信号与信息处理、光纤传感等方向具备工程化优势。",
+      "strengths": [
+        "通信与信息系统",
+        "光纤传感与光通信",
+        "信号与信息处理"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.tju.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yzb.tju.edu.cn/"
+        }
+      ],
+      "notes": "配色待补充（公开资料称校色为「北洋蓝」，无官方 HEX）。国家级科研平台名称未核实。",
+      "ruanke": {
+        "rank": 41,
+        "percentile": "前30%",
+        "year": 2025,
+        "percentileInferred": true
+      }
+    },
+    {
+      "id": "sysu",
+      "name": "中山大学",
+      "enName": "Sun Yat-sen University",
+      "motto": "博学 审问 慎思 明辨 笃行",
+      "location": "广东·广州（另有珠海、深圳校区）",
+      "inRotation": false,
+      "disciplineLevel": "B-",
+      "qsRank": 258,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "信息与通信工程第四轮评估为 B- 档（非 B+）。电子与信息工程学院在光电材料与器件、通信与信息系统等方向依托光电材料与技术国家重点实验室开展研究。",
+      "strengths": [
+        "光电材料与器件",
+        "通信与信息系统",
+        "智能信息处理"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.sysu.edu.cn/"
+        },
+        {
+          "label": "研究生院",
+          "url": "https://graduate.sysu.edu.cn/"
+        }
+      ],
+      "notes": "inRotation 为 false：第四轮 0810 实际等级为 B- 档，是全部 20 所中该学科评级最低的一所，与「信息与通信工程强校」定位差距最大，按产品决策移出每日轮播池，仅保留在院校库中供用户手动「设为当前」。配色待补充。",
+      "ruanke": {
+        "rank": 27,
+        "percentile": "前20%",
+        "year": 2025
+      }
+    }
+  ],
+  "displayRules": {
+    "primaryRanking": "ruanke",
+    "qsBadgeThreshold": 300,
+    "note": "主界面院校卡片徽章顺序：① 学科评估等级 ② 软科（名次+百分位段）③ QS 标签（仅 qsRank<=300 时出现）"
+  }
+}

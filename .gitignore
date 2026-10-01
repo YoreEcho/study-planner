@@ -1,0 +1,9 @@
+node_modules/
+.npm-cache/
+dist/
+dist-electron/
+release/
+build/icon.ico
+assets/tessdata/*.traineddata.gz
+*.log
+qa-*.txt
