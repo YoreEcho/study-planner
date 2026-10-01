@@ -1,9 +1,11 @@
 /**
  * V3.2 · 横版校徽自适应裁切（src/lib/emblemFit.ts）纯函数契约
  *
- * 背景：17 张入库校徽里 14 张是「左圆徽 + 右校名」的横版组合标识，contain 塞进
+ * 背景：18 张入库校徽里 13 张是「左圆徽 + 右校名」的横版组合标识，contain 塞进
  * 82px（内容盒 62px）圆形底盘后圆徽被压成小横条；本测试固化「按真实宽高比
  * 分流 cover-left / cover-top / contain」三档的阈值与脏数据兜底行为。
+ * 素材的真实像素快照由 QA 独立测量并固化在 tests/qa/qa-v32-emblem-dims.test.ts，
+ * 本文件只锁定阈值语义、脏数据兜底与「src 配对派生」契约。
  *
  * 硬约束 C3：宽高比属渲染层派生值，本文件同时确认这些函数**不写回任何数据**
  * （无 IPC / 无 fs 副作用，纯输入输出）。
@@ -16,7 +18,8 @@ import {
   emblemFitClass,
   emblemFitClassOf,
   resolveEmblemFitMode,
-  resolveEmblemRatio
+  resolveEmblemRatio,
+  resolveMeasuredRatio
 } from '../src/lib/emblemFit'
 
 /** 实测收录：横版组合标识（左圆徽 + 右校名） */
@@ -130,8 +133,37 @@ describe('真实入库校徽回归（团队实测尺寸）', () => {
     })
   }
 
-  it('极端超宽 panorama 图仍走 left 档，不越界', () => {
+  it('极端超宽图仍走 left 档（纯阈值语义，不代表裁切几何假设仍成立）', () => {
+    // 注：20000×100 这类合成比例只用来验证「> 1.6 → left」的分流不越界；
+    // 它可见宽度仅 1/ratio = 0.5%，「左起 h×h 即圆徽区块」的假设在此已不成立。
+    // 真实素材的适用边界（可见宽度占比 ≥ 15%）由 tests/qa/qa-v32-emblem-dims.test.ts 护栏。
     expect(emblemFitClass(resolveEmblemRatio(2914, 678))).toBe('emblem-fit-left')
     expect(emblemFitClass(resolveEmblemRatio(20000, 100))).toBe('emblem-fit-left')
+  })
+})
+
+describe('resolveMeasuredRatio · src 配对派生（消除 reset 与 onLoad 竞态）', () => {
+  const metrics = { src: 'file:///a/ustc-emblem.png', ratio: 5.2222 }
+
+  it('src 一致 → 采用已测得比值（缓存命中、onLoad 早于 effect 也不会丢）', () => {
+    expect(resolveMeasuredRatio(metrics, 'file:///a/ustc-emblem.png')).toBeCloseTo(5.2222, 4)
+    expect(emblemFitClass(resolveMeasuredRatio(metrics, 'file:///a/ustc-emblem.png'))).toBe('emblem-fit-left')
+  })
+
+  it('src 不一致（换院校 / 换图）→ null → contain，等新图 onLoad', () => {
+    expect(resolveMeasuredRatio(metrics, 'file:///a/seu-emblem.png')).toBeNull()
+    expect(emblemFitClass(resolveMeasuredRatio(metrics, 'file:///a/seu-emblem.png'))).toBe('')
+  })
+
+  it('从未测得（null）或当前无 src → null', () => {
+    expect(resolveMeasuredRatio(null, 'file:///a/ustc-emblem.png')).toBeNull()
+    expect(resolveMeasuredRatio(metrics, '')).toBeNull()
+  })
+
+  it('配对里的脏比值（0 / NaN / 负数）回落到 1（contain），不产出 NaN 档位', () => {
+    expect(resolveMeasuredRatio({ src: 'x', ratio: 0 }, 'x')).toBe(1)
+    expect(resolveMeasuredRatio({ src: 'x', ratio: Number.NaN }, 'x')).toBe(1)
+    expect(resolveMeasuredRatio({ src: 'x', ratio: -2 }, 'x')).toBe(1)
+    expect(emblemFitClass(resolveMeasuredRatio({ src: 'x', ratio: Number.NaN }, 'x'))).toBe('')
   })
 })

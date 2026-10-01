@@ -1,11 +1,19 @@
 /**
  * 校徽图片自适应裁切（V3.2 · 渲染层派生）
  *
- * 背景（实测数据）：17 张已入库校徽里 **14 张是横版组合标识**（左圆徽 + 右校名文字），
- * 典型真实像素：ustc 470×90 ≈ 5.22、hit 2914×678 ≈ 4.30、njupt 362×93 ≈ 3.89、
- * sysu 500×144 ≈ 3.47、seu 273×88 ≈ 3.10。这类图用 object-fit: contain 塞进圆形底盘后，
- * 圆形徽章被压成十几像素高的小横条、右侧校名细到不可辨；
- * 而近正方形图（bit 288×288、pku 360×360、ucas 256×270 ≈ 0.95）contain 恰好完整可见。
+ * 背景（实测数据，QA 独立复测口径）：已入库 **18 张**校徽 = **13 张横版组合标识**
+ * （左圆徽 + 右校名文字）+ **5 张近正方形**。横版真实像素：ustc 470×90 ≈ 5.22、
+ * beihang 316×68 ≈ 4.65、hit 2914×678 ≈ 4.30、hust 400×94 ≈ 4.26、uestc 280×66 ≈ 4.24、
+ * njupt 362×93 ≈ 3.89、bupt 341×91 ≈ 3.75、xidian 345×93 ≈ 3.71、sysu 500×144 ≈ 3.47、
+ * tju 924×288 ≈ 3.21、nudt 954×300 ≈ 3.18、whu 2334×734 ≈ 3.18、seu 273×88 ≈ 3.10。
+ * 这类图用 object-fit: contain 塞进圆形底盘后，圆形徽章被压成十几像素高的小横条、
+ * 右侧校名细到不可辨；而近正方形图（bit 288×288.2 ≈ 1.00、bjtu 500×500、pku 360×360、
+ * sjtu 240×240、ucas 256×270 ≈ 0.95）contain 恰好完整可见。
+ *
+ * 稳定裕度：18 张的比值距 1.6 / 0.7 两个阈值都 > 0.24（最险的是 ucas 0.9481 距 0.7），
+ * 取整抖动翻不了档。裁切几何的适用边界：横版图在容器内可见宽度占比 = 1/ratio，
+ * 实测最小 19.2%（ustc）—— 低于约 15% 时「左起 h×h 即圆徽区块」的假设不再成立，
+ * 届时不应再套 left 裁切（该护栏由 tests/qa/qa-v32-emblem-dims.test.ts 固化）。
  *
  * 因此按**真实宽高比**分流三档：
  *   | ratio        | 模式      | CSS 类             | 效果                       |
@@ -28,6 +36,10 @@
  *
  * 硬约束 C3：ratio 属**派生值**，只在渲染层现算（`<img onLoad>` → useState），
  * **绝不写回任何数据文件**（不新增 Settings 字段、不新增 IPC 通道）。
+ *
+ * 宿主组件约定：ratio 必须与**它所属的 src 配对存储**（`{ src, ratio }`），
+ * 不要在 effect 里单独 reset —— 缓存命中的图片 onLoad 可能早于 React 的 passive effect，
+ * 单存 ratio 会被后手清空而永久退化成 contain。详见 UniversityHeroCard / SettingsView 注释。
  */
 /** 横版阈值：宽高比严格大于此值判定为横版组合标识 */
 export const EMBLEM_WIDE_RATIO = 1.6
@@ -36,6 +48,16 @@ export const EMBLEM_TALL_RATIO = 0.7
 
 /** 校徽适配模式 */
 export type EmblemFitMode = 'wide' | 'tall' | 'contain'
+
+/**
+ * 已测得的「src → 宽高比」配对。
+ * 必须与 src 一起存：换图时靠 src 比对自动失效，从而**不需要**在 useEffect 里 reset
+ * （reset effect 与缓存命中的 onLoad 存在先后手竞态，会把真实比值清成 null）。
+ */
+export interface EmblemMetrics {
+  src: string
+  ratio: number
+}
 
 /**
  * 模式 → 附加 CSS 类名（contain 不需要附加类，落空串以便直接拼 className）
@@ -89,4 +111,21 @@ export function emblemFitClass(ratio: number | null): string {
 export function emblemFitClassOf(el: { naturalWidth?: number; naturalHeight?: number } | null): string {
   if (!el) return ''
   return emblemFitClass(resolveEmblemRatio(el.naturalWidth, el.naturalHeight))
+}
+
+/**
+ * 由「已测得配对 + 当前 src」派生**当前生效**的宽高比。
+ *
+ * 这是消除「reset effect 与 onLoad 抢先后手」竞态的关键：宿主组件不 reset，只比对 src。
+ * - src 一致（含缓存命中后 onLoad 提前写入的情况）→ 直接采用已测得比值；
+ * - src 不一致（换图 / 换院校）→ 返回 null，按 contain 安全渲染，等新图 onLoad；
+ * - 当前无 src（emblem 为 null）→ 返回 null。
+ *
+ * @param metrics 上一次 onLoad 写入的 { src, ratio }；null 表示从未测得
+ * @param currentSrc 当前真实渲染的校徽地址
+ */
+export function resolveMeasuredRatio(metrics: EmblemMetrics | null, currentSrc: string): number | null {
+  if (!metrics || !currentSrc) return null
+  if (metrics.src !== currentSrc) return null
+  return Number.isFinite(metrics.ratio) && metrics.ratio > 0 ? metrics.ratio : 1
 }

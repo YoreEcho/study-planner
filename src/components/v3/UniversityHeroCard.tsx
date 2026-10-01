@@ -21,8 +21,9 @@
 import React, { useEffect, useState } from 'react'
 import Box from '@mui/material/Box'
 import type { TodayUniversity } from '../../types'
+import type { EmblemMetrics } from '../../lib/emblemFit'
 import { uniOpenLink } from '../../ipc'
-import { emblemFitClass, resolveEmblemRatio } from '../../lib/emblemFit'
+import { emblemFitClass, resolveEmblemRatio, resolveMeasuredRatio } from '../../lib/emblemFit'
 
 interface UniversityHeroCardProps {
   today: TodayUniversity | null
@@ -75,14 +76,29 @@ const UniversityHeroCard: React.FC<UniversityHeroCardProps> = ({
 }) => {
   const [imgFailed, setImgFailed] = useState(false)
   const [emblemFailed, setEmblemFailed] = useState(false)
-  /** 校徽原始宽高比（未测得为 null → 按 contain 安全渲染）；纯渲染层派生，不落盘 */
-  const [emblemRatio, setEmblemRatio] = useState<number | null>(null)
+  /**
+   * 校徽「src → 真实宽高比」配对（纯渲染层派生，绝不落盘）。
+   *
+   * 为什么配对存 src，而不是「单存 ratio + 在 effect 里 reset」：React 的 passive effect
+   * 在 commit + paint 之后才 flush（Scheduler 宏任务），而**内存缓存命中**的图片
+   * onLoad 常常在微任务阶段就先派发 —— 一旦 load 早于 reset effect，真实 ratio 会被
+   * 紧随其后的 reset 清空，此后 src 不变则 load 不再来，裁切档**永久退化成 contain**。
+   * 偏偏缓存命中路径（校徽第二次出现）才是最高频的，冷启动（网络慢 → load 晚于 effect）
+   * 反而正常 —— 即「越常用越坏」。此缺陷由 QA 复测指出（时序分析，非浏览器复现）。
+   * 配对存储后 src 一变派生值即失效（等价 reset），且不存在被后手清空的可能。
+   */
+  const [emblemMetrics, setEmblemMetrics] = useState<EmblemMetrics | null>(null)
+  /** 当前校徽地址；与 emblemMetrics.src 不一致时视为「尚未测得」 */
+  const emblemSrc = today?.emblem?.url ?? ''
+  /** 派生宽高比：未测得 / 已换图 → null → 按 contain 安全渲染 */
+  const emblemRatio = resolveMeasuredRatio(emblemMetrics, emblemSrc)
 
-  // 院校切换 / 图片地址变化时重置失败态与宽高比（避免旧裂图态 / 旧裁切档带入新院校）
+  // 院校切换 / 图片地址变化时重置失败态（避免旧裂图态带入新院校）
+  // 注意：这里**不再**复位宽高比 —— 它由上面的 src 配对派生，换图时天然失效，
+  // 若在此再加一次 reset，就会和 onLoad 抢先后手（缓存命中时 load 可能更早）。
   useEffect(() => {
     setImgFailed(false)
     setEmblemFailed(false)
-    setEmblemRatio(null)
   }, [today?.university.id, today?.image?.url, today?.emblem?.url])
 
   // V3.2 F1：格言独立右列（数据缺失或空串时不渲染，避免空引号）
@@ -162,7 +178,10 @@ const UniversityHeroCard: React.FC<UniversityHeroCardProps> = ({
                   alt={`${uni.name} 校徽`}
                   onError={() => setEmblemFailed(true)}
                   onLoad={(e) =>
-                    setEmblemRatio(resolveEmblemRatio(e.currentTarget.naturalWidth, e.currentTarget.naturalHeight))
+                    setEmblemMetrics({
+                      src: today.emblem!.url,
+                      ratio: resolveEmblemRatio(e.currentTarget.naturalWidth, e.currentTarget.naturalHeight)
+                    })
                   }
                 />
               </Box>

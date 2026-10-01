@@ -47,7 +47,8 @@ import type {
   UniversityBrandOverrides
 } from '../types'
 import { isValidHM, todayStr } from '../lib/dateUtils'
-import { emblemFitClass, resolveEmblemRatio } from '../lib/emblemFit'
+import type { EmblemMetrics } from '../lib/emblemFit'
+import { emblemFitClass, resolveEmblemRatio, resolveMeasuredRatio } from '../lib/emblemFit'
 import { quotes } from '../data/quotes'
 import { resolveBrand } from '../lib/brand'
 import {
@@ -217,8 +218,12 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
   // ===== V2 外观 / 收藏 =====
   const [mottoDraft, setMottoDraft] = useState<string>('知行')
   const [favorites, setFavorites] = useState<Quote[]>([])
-  /** 校徽原始宽高比（设置页 34px 预览用；未测得为 null → contain）· 纯渲染层派生，不落盘 */
-  const [emblemRatio, setEmblemRatio] = useState<number | null>(null)
+  /**
+   * 校徽「src → 真实宽高比」配对（设置页 34px 预览用；纯渲染层派生，不落盘）。
+   * 与 hero 卡片同构：配对存 src 而非「单存 ratio + effect 里 reset」，
+   * 避免缓存命中时 onLoad 早于 passive effect、真实比值被后手清空而永久退化成 contain。
+   */
+  const [emblemMetrics, setEmblemMetrics] = useState<EmblemMetrics | null>(null)
 
   // ===== V3 院校库 + 学期 =====
   const [universities, setUniversities] = useState<University[]>([])
@@ -584,11 +589,10 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
 
   const theme = settings?.theme ?? null
 
-  // V3.2：校徽图片地址变化时重置宽高比（避免上一张图的裁切档带到这里；未测得时按 contain 安全渲染）
-  useEffect(() => {
-    setEmblemRatio(null)
-  }, [theme?.logoPath])
-
+  /** 当前预览校徽地址；与 emblemMetrics.src 不一致即视为「尚未测得」（换图后自动失效回 contain） */
+  const emblemSrc = theme?.logoPath ? themeImageUrl(theme.logoPath) : ''
+  /** 派生宽高比：未测得 / 已换图 → null → 按 contain 安全渲染 */
+  const emblemRatio = resolveMeasuredRatio(emblemMetrics, emblemSrc)
   /** 34px 预览盘的附加裁切类：横版 → .emblem-fit-left / 竖版 → .emblem-fit-top / 近正方形 → 空串 */
   const emblemFitCls = emblemFitClass(emblemRatio)
 
@@ -1106,12 +1110,13 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
                         <Box
                           component="img"
                           className={emblemFitCls ? `emblem-plate-img ${emblemFitCls}` : 'emblem-plate-img'}
-                          src={themeImageUrl(theme.logoPath)}
+                          src={emblemSrc}
                           alt="校徽"
                           onLoad={(e) =>
-                            setEmblemRatio(
-                              resolveEmblemRatio(e.currentTarget.naturalWidth, e.currentTarget.naturalHeight)
-                            )
+                            setEmblemMetrics({
+                              src: emblemSrc,
+                              ratio: resolveEmblemRatio(e.currentTarget.naturalWidth, e.currentTarget.naturalHeight)
+                            })
                           }
                         />
                       </span>
