@@ -409,6 +409,19 @@ html, body {
 .motto .txt { font-family: var(--font-serif); font-size: var(--fs-md); letter-spacing: 3px; color: #fff; }
 
 /* ============================ 主体两栏 ============================ */
+/* 方案 B：统一操作条（2026-10-03）—— 集合所有创建/导入入口，置于 hero 与主体之间。
+   左栏头仅保留「今日/课程表」分段切换，原散落在两栏卡片头的按钮统一收拢到此。 */
+.action-bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+}
+.action-bar .btn { font-size: var(--fs-md); }
+
 .main-body { flex: 1; display: flex; min-height: 0; background: var(--bg); }
 .col-left {
   flex: 1 1 0; min-width: 0;

@@ -72,6 +72,7 @@ import { applyUiPrefs } from './theme/uiPrefs'
 import { todayStr, formatChineseDate } from './lib/dateUtils'
 import { selectTodayPlans } from './lib/today'
 import { currentTermWeek, termWeekText } from './lib/termWeek'
+import { buildSchoolOptions } from './lib/schoolOptions'
 import { quoteOfDay, pickRandomExcept } from './data/quotes'
 import CountdownSection from './components/CountdownSection'
 import EntryDialog from './components/EntryDialog'
@@ -142,6 +143,8 @@ const App: React.FC = () => {
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [importDocOpen, setImportDocOpen] = useState(false)
   const [importScheduleOpen, setImportScheduleOpen] = useState(false)
+  // 方案 B：操作条「＋ 添加日子」通过自增信号让 CountdownSection 直接打开单条添加弹窗
+  const [addDayNonce, setAddDayNonce] = useState(0)
 
   // ===== V3 T05：课表放大浮层（周次状态与主课表共享，点开即定位到当前查看周） =====
   const [timetableZoomOpen, setTimetableZoomOpen] = useState(false)
@@ -208,19 +211,26 @@ const App: React.FC = () => {
     void refreshUiPrefs()
   }, [refreshUiPrefs])
 
-  // ===== P1-⑦：首次启动院校引导 —— 仅当尚未选择院校且未处理过引导时弹一次 =====
+  // ===== P1-⑦：首次启动院校引导 — 仅当尚未选择院校且未处理过引导时弹一次 =====
+  // 选项来源与专业解耦：当前专业院校库 ∪ 校级假日已知院校（见 lib/schoolOptions）。
+  // ★ 引导同样必须能选到「不在当前专业库、但有校级假日差异」的院校，
+  //   否则该专业的用户在这里也选不到自己学校，校历差异就永久失效了。
   useEffect(() => {
     if (schoolGuideShownRef.current) return
     if (uiPrefs && !uiPrefs.school && !uiPrefs.schoolGuideDone) {
       schoolGuideShownRef.current = true
-      void uniList()
-        .then((list) => {
+      void Promise.all([uniList(), holidayGet()])
+        .then(([list, snap]) => {
           setSchoolGuideOptions(
-            list.map((u) => u.name).filter((n): n is string => typeof n === 'string' && n.trim() !== '')
+            buildSchoolOptions(
+              list.map((u) => u?.name),
+              undefined,
+              snap.schoolLayerSchool
+            )
           )
         })
         .catch(() => {
-          /* 院校库读取失败不打断启动，引导仍可手动在设置页完成 */
+          /* 院校库 / 节假日读取失败不打断启动，引导仍可手动在设置页完成 */
         })
       setSchoolGuideOpen(true)
     }
@@ -521,6 +531,22 @@ const App: React.FC = () => {
           onNextQuote={handleNextQuote}
         />
 
+        {/* ===== 方案 B：统一操作条（集中所有创建/导入入口；左栏头只留分段切换） ===== */}
+        <Box className="action-bar">
+          <button className="btn primary" onClick={openNewEntry}>
+            ＋ 新建计划
+          </button>
+          <button className="btn" onClick={() => setImportScheduleOpen(true)}>
+            导入课表
+          </button>
+          <button className="btn primary" onClick={() => setAddDayNonce((n) => n + 1)}>
+            ＋ 添加日子
+          </button>
+          <button className="btn" onClick={() => setImportDocOpen(true)}>
+            导入文档…
+          </button>
+        </Box>
+
         {/* ===== 主体两栏 ===== */}
         <Box className="main-body">
           {/* ---------- 左栏 ---------- */}
@@ -539,14 +565,6 @@ const App: React.FC = () => {
                   onChange={setLeftPane}
                 />
                 <Box className="hd-sub">{leftSubtitle}</Box>
-                <Box className="hd-right">
-                  <button className="btn sm" onClick={openNewEntry}>
-                    ＋ 新建计划
-                  </button>
-                  <button className="btn sm" onClick={() => setImportScheduleOpen(true)}>
-                    导入课表
-                  </button>
-                </Box>
               </Box>
               <Box className="card-bd scroll" sx={{ flex: 1, overflow: 'auto' }}>
                 {leftPane === 'today' ? (
@@ -586,14 +604,9 @@ const App: React.FC = () => {
                 <Box component="h3" sx={{ mr: 1 }}>
                   ⏳ 倒计日
                 </Box>
-                <Box className="hd-right">
-                  <button className="btn sm" onClick={() => setImportDocOpen(true)}>
-                    ＋ 添加日子
-                  </button>
-                </Box>
               </Box>
               <Box className="card-bd">
-                <CountdownSection days={days} onRefresh={refreshAll} onSnackbar={showSnackbar} />
+                <CountdownSection days={days} onRefresh={refreshAll} onSnackbar={showSnackbar} addDaySignal={addDayNonce} />
               </Box>
             </Box>
 

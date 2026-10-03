@@ -12,7 +12,7 @@
  * - 「每年」徽章保留；行高收紧到 ~60px
  * - 分档逻辑抽到 lib/countdownUrgency.ts（纯函数，可单测）
  */
-import React, { useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import Box from '@mui/material/Box'
 import IconButton from '@mui/material/IconButton'
 import Tooltip from '@mui/material/Tooltip'
@@ -40,6 +40,8 @@ interface CountdownSectionProps {
   days: ImportantDay[]
   onRefresh: () => Promise<void>
   onSnackbar: (msg: string, severity?: 'success' | 'error' | 'info') => void
+  /** 外部触发：自增即打开「添加重要日子」单条表单（方案 B 操作条用） */
+  addDaySignal?: number
 }
 
 interface DayForm {
@@ -50,7 +52,7 @@ interface DayForm {
 
 const emptyForm: DayForm = { name: '', date: '', repeatYearly: false }
 
-const CountdownSection: React.FC<CountdownSectionProps> = ({ days, onRefresh, onSnackbar }) => {
+const CountdownSection: React.FC<CountdownSectionProps> = ({ days, onRefresh, onSnackbar, addDaySignal }) => {
   const today = todayStr()
   const [manageOpen, setManageOpen] = useState(false)
   const [editing, setEditing] = useState<ImportantDay | null>(null)
@@ -73,6 +75,12 @@ const CountdownSection: React.FC<CountdownSectionProps> = ({ days, onRefresh, on
     setFormError('')
     setManageOpen(true)
   }
+
+  // 方案 B：App 级操作条「＋ 添加日子」通过 addDaySignal 自增触发，直接打开单条添加表单
+  useEffect(() => {
+    if (addDaySignal) openAdd()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [addDaySignal])
 
   const validateForm = (): boolean => {
     if (!form.name.trim()) {
