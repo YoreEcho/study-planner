@@ -7,6 +7,7 @@ import { ThemeProvider, createTheme } from '@mui/material/styles'
 import { zhCN } from '@mui/material/locale'
 import CssBaseline from '@mui/material/CssBaseline'
 import App from './App'
+import './theme/tokens.css'
 import './theme/glass.css'
 import './theme/v3.css'
 
@@ -20,7 +21,13 @@ const theme = createTheme(
       background: { default: '#f6f8fc' }
     },
     typography: {
-      fontFamily: '"Microsoft YaHei", "PingFang SC", "Noto Sans SC", -apple-system, "Segoe UI", sans-serif'
+      fontFamily: '"Microsoft YaHei", "PingFang SC", "Noto Sans SC", -apple-system, "Segoe UI", sans-serif',
+      // 与 src/theme/tokens.css 的字号刻度保持一致（MUI 组件不走 v3.css，需在此对齐）
+      fontSize: 13
+    },
+    shape: {
+      // 与 tokens.css --r-md 对齐
+      borderRadius: 10
     }
   },
   zhCN

@@ -70,7 +70,7 @@
   -webkit-backdrop-filter: blur(var(--glass-blur));
   border: 1px solid var(--glass-border);
   color: var(--glass-text);
-  border-radius: 12px;
+  border-radius: var(--r-lg);
 }
 
 /* 深色玻璃下的次级文字提亮，保证可读性 */
