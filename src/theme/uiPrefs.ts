@@ -114,7 +114,7 @@ export function widgetAlphaToOpacity(widgetAlpha: unknown): number {
  * 必须原样呈现，不得被「撞色→改同源派生」改写（否则用户选的色不生效）。
  * 四色任一非法时该槽位回落到 `resolveBrand(card.hex)` 的对应派生值，保证非空。
  *
- * @param card 固定色卡；null → 回落全局兜底品牌（北交大蓝系）
+ * @param card 固定色卡；null → 回落全局兜底品牌（中性兜底蓝系）
  */
 export function colorCardToBrand(card: UiColorCard | null): ResolvedBrand {
   if (!card) return FALLBACK_RESOLVED_BRAND

@@ -8,14 +8,14 @@
 export type Weekday = 1 | 2 | 3 | 4 | 5 | 6 | 7 // 1=周一 … 7=周日
 export type EntryType = 'course' | 'exam' | 'study' | 'custom'
 export type EntrySource = 'manual' | 'doc-import' | 'schedule-import'
-export type SoundId = 'ding' | 'bell' | 'chime'
+export type SoundId = 'ding' | 'bell' | 'chime' | 'sunrise' | 'harp' | 'marimba' | 'glass' | 'warm'
 
 export interface RemindConfig {
   enabled: boolean
   advanceMinutes?: number // 缺省用 Settings.remindAdvanceMinutes
 }
 
-// ===== 周时间表条目（提醒的唯一数据源）=====
+// ===== 周时间表条目（提醒数据源之一，另一为导入课表 courses）=====
 export interface PlanEntry {
   id: string // crypto.randomUUID()
   title: string
@@ -37,7 +37,7 @@ export type PlanInput = Omit<PlanEntry, 'id' | 'createdAt' | 'updatedAt' | 'sour
   source?: EntrySource
 }
 
-// ===== 课表条目（网格视图用，不直接参与提醒）=====
+// ===== 课表条目（课表网格展示 + 参与提醒，按周次过滤后与 plans 合并）=====
 export interface CourseEntry {
   id: string
   weekday: Weekday
@@ -138,6 +138,74 @@ export interface UiPrefs {
   // —— 外观 · 背景图 ——
   bgImageEnabled: boolean // 「使用今日院校校园图作为背景图」默认 true
   customBgPath: string | null // 自定义背景图绝对路径；null = 未设置（沿用校园图）
+  /** 同校多背景自动轮播：开启后每隔 bgCarouselSeconds 秒切到下一张上传的背景 */
+  bgAutoCarousel: boolean
+  /** 自动轮播间隔（秒），合法区间 [10, 600] */
+  bgCarouselSeconds: number
+
+  // —— 提醒 · 导入课表的课程提前量 ——
+  /**
+   * V3.3 导入课表的课程提醒提前量（分钟）。
+   * 0 = 只在上课时刻提醒一次；合法区间 [0, 120]，落盘归一化 snap 到 5 的倍数。
+   * 独立于 Settings.remindAdvanceMinutes（全局提前量）：手动计划仍用全局值，
+   * 本字段仅作用于 coursesAsReminderPlans 现算出的课程提醒。
+   */
+  courseAdvanceMinutes: number
+
+  // —— 外观 · 外部工具 ——
+  /**
+   * V3.4 院校图片裁切工具（uni-image-cropper）的应用根目录绝对路径。
+   *
+   * null = 未指定 → 启动时按「同级目录 → 安装根目录」自动解析（见 electron/cropper.ts）。
+   * 用户手动指定一次后长期记住。
+   *
+   * ★ 与 customBgPath 同口径：一律走 ui-prefs.json，**绝不写入 settings.json**（硬约束 C1）。
+   */
+  cropperPath: string | null
+
+  // —— 院校归属（P0-①：校级假日层按校名生效）——
+  /**
+   * 用户就读学校（中文校名，如「北京交通大学」）。
+   * 空 / 缺省 = 未选择（首次启动引导选择；留空则仅展示国家统一节假日，不套用任何校级假日）。
+   * 仅当与 public/holidays-cn.json 的 schoolLayer.school 完全一致时，
+   * 该院校专属校级假日（秋假 / 校庆停课 / 国庆不补课等）才会并入节假日快照；
+   * 选其他学校则只展示国家统一节假日，避免把某校的假期误套到他人课表上。
+   * 独立落盘 userData/ui-prefs.json（不进 settings.json，不违反 C1）。
+   * schoolLayer 缺省 school 字段（旧数据）时向后兼容：无条件生效。
+   */
+  school?: string
+  /**
+   * 首次启动院校引导是否已处理（选过或跳过）。用于避免每次启动都弹引导。
+   * 独立落盘 userData/ui-prefs.json（不进 settings.json，不违反 C1）。
+   */
+  schoolGuideDone?: boolean
+}
+
+/** electron/cropper.ts 解析裁切工具目录的结果（渲染层共用，不 import electron） */
+export interface CropperPathInfo {
+  /** 解析到的绝对路径；null = 没找到 */
+  path: string | null
+  /** 命中来源：用户记住的路径 > 同级目录 > 安装根目录 > 未找到 */
+  source: 'pref' | 'sibling' | 'resources' | 'none'
+  /** path 非 null 且确实存在于磁盘 */
+  exists: boolean
+  /** 失败原因（可选），用于界面提示 */
+  reason?: string
+}
+
+/** electron/cropper.ts 启动裁切工具的结果 */
+export interface CropperLaunchResult {
+  ok: boolean
+  path: string | null
+  source: CropperPathInfo['source']
+  /** 已真的 spawn 出进程 */
+  started: boolean
+  /**
+   * 是否原本已有实例在运行。
+   * ★ 宿主无从得知（单实例锁在 cropper 侧），**恒为 false** —— 宁可少说，不可谎报。
+   */
+  alreadyRunning: boolean
+  error?: string
 }
 
 // ===== 通用文档导入（F03/F04）=====
@@ -259,8 +327,19 @@ export interface ReminderSlot {
 
 // ===================== V3 · 院校模块 =====================
 
-/** 教育部第四轮学科评估 0810 档位；null = 未参评（注意：中国科学院大学为 'A'） */
-export type DisciplineLevel = 'A+' | 'A' | 'A-' | 'B+' | 'B' | 'B-' | null
+/**
+ * 教育部第四轮学科评估档位；null = 未出现在该学科的官方名单中。
+ *
+ * ★ C 档（'C+' / 'C' / 'C-'）是真实存在于数据中的：
+ *   - 0810 复旦大学 = 'C'（第四轮位次 73/95）
+ *   - 0816 东北大学 = 'C'、西安科技大学 = 'C+'、北京建筑大学 = 'C+'
+ *   此前本类型只声明到 'B-'，属既有类型违规（数据里的 C 档值无法通过类型检查），
+ *   已于 2026-10-03 补齐。
+ *
+ * 与轮播池的关系（2026-10-03 起）：C / C- 档院校一律不参与每日自动轮换，
+ * C+ 及以上不受影响。判定逻辑见 electron/store.ts 的 setUniversityRotation。
+ */
+export type DisciplineLevel = 'A+' | 'A' | 'A-' | 'B+' | 'B' | 'B-' | 'C+' | 'C' | 'C-' | null
 
 /** 院校品牌四色；任一色可能为 null，渲染前必须经 resolveBrand 回退 */
 export interface BrandTheme {
@@ -340,6 +419,16 @@ export interface University {
   links: UniversityLink[]
   notes?: string
   ruanke: RuankeRank | null
+  /**
+   * V4.1：由用户手动新增 / 导入的院校（内置种子条目无此字段）。
+   * 落库持久化，仅用于「可否删除」判定 —— 见 electron/store.ts `isDeletable`。
+   */
+  userAdded?: boolean
+  /**
+   * V4.1：**瞬态**标记，由主进程 `uni:list` 在内存中注入表示该行可否删除。
+   * ⚠️ 绝不落盘：`writeUniversities` 写盘前会主动剥离此字段。
+   */
+  deletable?: boolean
 }
 
 /** 院校库文件（public/universities.json 种子 与 userData/data/universities.json 同构） */
@@ -360,7 +449,37 @@ export interface UniversityLibrary {
     qsBadgeThreshold: number
     note?: string
   }
+  /** V4：本专业归属（每个 universities-<code>.json 自带，与文件名一致） */
+  discipline?: { code: string; name: string; majorName: string }
+  /** V4：收录口径声明（逐字取自 disciplines.json 的 rankingPolicy，可核查） */
+  scope?: Record<string, unknown>
+  /** V4：本专业前沿方向；缺失 → [] */
+  fieldDirections?: FieldDirection[]
   universities: University[]
+}
+
+/**
+ * V3.4 · 新增院校的输入（设置页「院校库 → 新增院校」表单提交）。
+ *
+ * 全部字段都做宽松处理：主进程会 trim、判空、生成 id、补齐 University 的必填字段，
+ * 所以这里只约束"用户可能提供什么"，不约束"库里最终长什么样"。
+ */
+export interface NewUniversityInput {
+  /** 中文名（必填） */
+  name: string
+  /** 英文名；留空且未手填 id 时无法自动生成 id，会报错提示补填 */
+  enName?: string
+  /** 院校 id；留空则按英文名自动生成（规则见 src/lib/universityId.ts） */
+  id?: string
+  location?: string
+  motto?: string
+  /** 主色 hex（如 #660874）；提供时写入 brand.primary，其余三色留 null 由渲染层回退 */
+  brandPrimary?: string
+  /**
+   * 是否参与每日轮播池。
+   * ★ 默认 false：新增院校不能悄悄改变既有轮播池大小，否则每日轮换的整体结果都会漂移。
+   */
+  inRotation?: boolean
 }
 
 // ===================== V3 · pin 与状态 =====================
@@ -406,8 +525,13 @@ export interface UniversityState {
   version: number
   pin: PinState
   photos: PhotoCacheEntry[]
-  /** uniId → 'YYYY-MM-DD'，24h 联网节流 */
+  /** uniId → 'YYYY-MM-DD'，24h 联网节流（背景/校徽已改为仅上传，不再联网，此字段保留向后兼容） */
   lastPhotoAttemptOn: Record<string, string>
+  /**
+   * 同校多背景当前显示序号：universityId → 第几张（0 起，越界由取图逻辑回绕）。
+   * 切院校 / 跨日均不重置（持久保持用户停留的某一张）。
+   */
+  photoIndex: Record<string, number>
   lastLibraryUpdatedAt: string | null
   /** 年度 QS 更新幂等标记 */
   lastQsRefreshedYear: number | null
@@ -425,7 +549,23 @@ export interface UniversityImage {
   attribution: string
   license: string
   fromCache: boolean
+  /**
+   * V3.3：true = 来自用户自定义图片目录（userData/uni-images/），
+   * 优先级高于下载缓存与联网白名单。可选字段，缺省视为 false。
+   */
+  fromUser?: boolean
 }
+
+/** V3.3 用户自定义图片：某院校两类图的命中情况（仅上传，不联网） */
+export interface UniversityCustomImageEntry {
+  /** 校徽命中文件名（basename），null = 用户未提供 */
+  emblem: string | null
+  /** 背景图命中文件名数组（按序号升序的 basename），空数组 = 用户未提供 */
+  photos: string[]
+}
+
+/** V3.3 用户自定义图片扫描结果：universityId → 命中文件名 */
+export type UniversityCustomImages = Record<string, UniversityCustomImageEntry>
 
 export type BadgeTone = 'ghost' | 'solid' | 'tint' | 'gray'
 
@@ -525,4 +665,195 @@ export interface PhotoWhitelistItem {
   universityId: string
   kind: 'photo' | 'emblem'
   sources: PhotoSource[]
+}
+
+// ===================== V4 · 节假日与调休 =====================
+
+/** 日期性质。normal 不入表。 */
+export type HolidayKind = 'holiday' | 'workday'
+
+/** 单日性质记录 */
+export interface HolidayDay {
+  date: string                 // 'YYYY-MM-DD'
+  kind: HolidayKind
+  name?: string                // 展示名，如「国庆节」「国庆调休上班」
+  asWeekday?: Weekday          // 仅 workday 有效；缺省 = 按自然星期
+  origin: 'national' | 'school' | 'user' | 'rule' | 'import'
+  /** 缺省 = confirmed；tentative 只影响界面角标，不改变任何判定 */
+  confidence?: 'confirmed' | 'tentative'
+  /** origin==='national' | 'school' 时的通知标题 */
+  source?: string
+}
+
+/** 年度数据节 */
+export interface HolidayYear {
+  source: string
+  days: HolidayDay[]
+}
+
+/** 用户文件 userData/data/holidays.json */
+export interface HolidayFile {
+  schemaVersion: 1
+  version: string
+  updatedAt: string
+  years: Record<string, HolidayYear>
+  overrides: HolidayDay[]
+}
+
+/** holiday:get 返回的最终快照（种子 ∪ 用户文件 ∪ 兜底 已合并完毕） */
+export interface HolidaySnapshot {
+  version: string
+  updatedAt: string
+  source: string
+  /** 有官方数据的年份 */
+  coveredYears: number[]
+  /** 学期跨度内、但无官方数据的年份（非空 → 界面必须提示） */
+  fallbackYears: number[]
+  overrideCount: number
+  /** 稀疏表，键 'YYYY-MM-DD'；不含普通日；含兜底规则物化项 */
+  days: Record<string, HolidayDay>
+}
+
+// ===================== V4 · 多专业（P2） =====================
+
+/**
+ * 院校在本学科的档位（五态，2026-10-02 新口径）。
+ *
+ * | 值          | 含义       | 判定                                                        |
+ * |-------------|-----------|------------------------------------------------------------|
+ * | `core`      | 核心       | BCMR2026 评级 = A+                                          |
+ * | `standard`  | 标准       | BCMR2026 评级 = A                                           |
+ * | `basic`     | 达标       | **有** BCMR2026 评级但低于 A（如 B+、B）                      |
+ * | `program101`| 101 计划   | 入选教育部计算机领域「101 计划」33 所试点高校（仅对 0812 生效）|
+ * | `extended`  | 扩展       | 无 BCMR 评级，但被 GRAS / BCSR 收录                           |
+ *
+ * ⚠️ 这是**派生值，不是数据字段** —— 由证据库 `discipline-rankings.json` 运行时推导
+ * （见 src/lib/discipline.ts 的 tierOf），**绝不写进 universities-*.json**，
+ * 也不进 `University` 类型，避免出现「数据文件里一份、代码里一份」的两套口径。
+ */
+export type DisciplineTier = 'core' | 'standard' | 'basic' | 'program101' | 'extended'
+
+/** 单个专业（与 public/disciplines.json 的 disciplines[] 条目一一对应） */
+export interface Discipline {
+  /** 一级学科代码，如 '0810' */
+  code: string
+  /** 一级学科名，如 '信息与通信工程' */
+  name: string
+  /** 本科专业名，如 '通信工程' */
+  majorName: string
+  majorCode: string
+  category: string
+  /** 本专业院校库文件名，如 'universities-0810.json' */
+  library: string
+  /** null = 该学科不在 GRAS 的 57 个学科之列 */
+  grasSubject: string | null
+  grasSubjectAvailable: boolean
+  order: number
+  enabled: boolean
+  isDefault?: boolean
+  note?: string
+}
+
+/** public/disciplines.json（种子，只读） */
+export interface DisciplineCatalog {
+  schemaVersion: number
+  version: string
+  updatedAt: string
+  defaultCode: string
+  rankingPolicy: {
+    primary: string[]
+    crossCheck: string[]
+    statement: string
+    evidenceFile: string
+    selection: string
+    /**
+     * 档位口径文案，键即 DisciplineTier 的五个取值：
+     * core / standard / basic / program101 / extended（basic、program101 为 2026-10-02 新增）。
+     * 用 Record<string, string> 而非固定键：新增档位时不必改类型，读取侧按键取值即可。
+     */
+    tier: Record<string, string>
+    conflictHandling: string
+  }
+  disciplines: Discipline[]
+  uiCopy: {
+    switchTitle: string
+    switchHint: string
+    missingGras: string
+  }
+}
+
+/** 证据库 selection.phase1.schools[] 的一条（档位的唯一权威来源） */
+export interface DisciplineRankingSchool {
+  school: string
+  by: string[]
+  gras: number | null
+  bcmr: number | null
+  bcsr: number | null
+  /** 'core' | 'standard' | 'basic' | 'program101' | 'extended'；脏值时按「未入选」处理，绝不猜档 */
+  tier: string
+}
+
+/** 证据库 bcmr.list[] 的一条（兜底：A+ → core、A → standard、其它非空评级 → basic） */
+export interface DisciplineRankingBcmrEntry {
+  rank: number
+  school: string
+  score: number | null
+  tier: string | null
+}
+
+/**
+ * public/discipline-rankings.json（证据库，只读）。
+ * ⚠️ 实测结构：`selection.phase2` **只有 {cutoff, counts, deltaFromPhase1}，
+ * 没有 schools 数组** —— 档位只能从 `selection.phase1.schools[]` 取。
+ * phase1 规模随证据库口径调整（2026-10-02 起名次线放宽到 20），**不在此硬编码**。
+ * 另有顶层 `program101`（101 计划名单，只对 appliesTo 内的学科生效）参与档位判定，
+ * 优先级介于 phase1 与 bcmr 兜底之间（见 discipline.ts 的 tierOf）。
+ * 这里只声明被消费的子集，其余字段（gras / bcsr / policy / sources…）不解析。
+ */
+export interface DisciplineRankings {
+  schemaVersion?: number
+  version?: string
+  updatedAt?: string
+  /** 101 计划（计算机领域）名单；只对 appliesTo 里的学科生效 */
+  program101?: {
+    name?: string
+    abbr?: string
+    appliesTo?: string[]
+    schoolCount?: number
+    schools?: string[]
+    [key: string]: unknown
+  }
+  disciplines: Array<{
+    code: string
+    name?: string
+    selection?: {
+      phase1Cutoff?: number
+      phase2Cutoff?: number
+      phase1?: { cutoff?: number; schools?: DisciplineRankingSchool[] }
+      phase2?: {
+        cutoff?: number
+        counts?: Partial<Record<'total' | DisciplineTier, number>>
+        deltaFromPhase1?: number
+      }
+      rotation?: string[]
+    }
+    bcmr?: {
+      schoolCount?: number
+      aplusCutoff?: number
+      list?: DisciplineRankingBcmrEntry[]
+    }
+  }>
+}
+
+/** disc:get / disc:switch 的返回快照。today 为 null = 该专业院校库尚无数据（空库降级，不抛错） */
+export interface DisciplineSnapshot {
+  current: Discipline
+  today: TodayUniversity | null
+  fieldDirections: FieldDirection[]
+  /** universityId → 档位；null = 未入选（界面显示「未入选」，绝不猜档） */
+  tierByUniversity: Record<string, DisciplineTier | null>
+}
+
+export interface DisciplineSwitchResult extends DisciplineSnapshot {
+  previousCode: string
 }

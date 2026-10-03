@@ -4,18 +4,33 @@
  *            考试=var(--type-exam)(=#E0852B 警告色，不随换肤)
  * - 进行中（now）行底色 var(--brand-tint)
  * - 高亮条目（app:activateEntry 触发）显示品牌左边框
- * 数据通过 selectTodayPlans(plans, todayStr) 现算，组件层零硬编码品牌色。
+ * 数据通过 todayScheduleRows(plans, courses, todayStr, term, courseAdvanceMinutes) 现算
+ * （今日计划 + 今日当周课程合并，见 src/lib/courseSchedule.ts），组件层零硬编码品牌色。
+ *
+ * 行点击分流：课程行（id 前缀 course:）→ onOpenCourse()（切到课程表）；
+ *            计划行 → onEditEntry(p)。课程行绝不进入计划编辑（避免用不存在的 plan id 编辑）。
  */
 import React, { useMemo } from 'react'
-import type { EntryType, PlanEntry } from '../../types'
-import { hmToMinutes, nowHM } from '../../lib/dateUtils'
-import { selectTodayPlans } from '../../lib/today'
+import type { CourseEntry, EntryType, HolidayDay, PlanEntry, TermSettings } from '../../types'
+import { hmToMinutes, nowHM, weekdayName } from '../../lib/dateUtils'
+import { todayScheduleRows } from '../../lib/courseSchedule'
+import { holidayOf } from '../../lib/holiday'
 
 interface TodaySchedulePaneProps {
   plans: PlanEntry[]
+  /** 导入课表（现算「今日的课」并入面板；与提醒引擎共用 coursesAsReminderPlans） */
+  courses: CourseEntry[]
   todayStr: string
+  /** 学期设置；null = 未设置 → 课程行不产出（仅显示计划行） */
+  term: TermSettings | null
+  /** 课程提醒提前量（分钟，来自 UiPrefs）；仅透传给现算，不影响展示 */
+  courseAdvanceMinutes: number
   highlightEntryId: string | null
   onEditEntry: (entry: PlanEntry) => void
+  /** 点击课程行 → 打开课程表（绝不触发 onEditEntry） */
+  onOpenCourse: () => void
+  /** V4：节假日稀疏表（键 'YYYY-MM-DD'）；缺省 = 无节假日信息，行为与改造前完全一致 */
+  holidayDays?: Record<string, HolidayDay>
 }
 
 const TYPE_LABEL: Record<EntryType, string> = {
@@ -35,12 +50,26 @@ const TYPE_COLOR_VAR: Record<EntryType, string> = {
 
 const TodaySchedulePane: React.FC<TodaySchedulePaneProps> = ({
   plans,
+  courses,
   todayStr,
+  term,
+  courseAdvanceMinutes,
   highlightEntryId,
-  onEditEntry
+  onEditEntry,
+  onOpenCourse,
+  holidayDays
 }) => {
   const nowHm = nowHM()
-  const rows = useMemo(() => selectTodayPlans(plans, todayStr), [plans, todayStr])
+  const rows = useMemo(
+    () => todayScheduleRows(plans, courses, todayStr, term, courseAdvanceMinutes, holidayDays),
+    [plans, courses, todayStr, term, courseAdvanceMinutes, holidayDays]
+  )
+
+  /** V4：今日节假日信息（null = 普通日） */
+  const todayDay = holidayOf(holidayDays ?? {}, todayStr)
+  const isOff = todayDay?.kind === 'holiday'
+  const isWorkday = todayDay?.kind === 'workday'
+  const isTentative = todayDay?.confidence === 'tentative'
 
   /** 进行中判定：now 落在 [start, end) 内（跨零点条目：>=start 或 <end） */
   const isNow = (p: PlanEntry): boolean => {
@@ -52,20 +81,38 @@ const TodaySchedulePane: React.FC<TodaySchedulePaneProps> = ({
   }
 
   if (rows.length === 0) {
-    return <div className="sched-empty">今日暂无计划</div>
+    return <div className="sched-empty">{isOff ? (todayDay?.name ? `今日放假 · ${todayDay.name}` : '今日放假') : '今日暂无计划'}</div>
   }
 
   return (
     <>
+      {todayDay ? (
+        <div className={`sched-holi${isOff ? ' off' : ' work'}`}>
+          <b>{isOff ? '今日放假' : '调休上课日'}</b>
+          {todayDay.name ? <span className="nm">{todayDay.name}</span> : null}
+          {isWorkday && todayDay.asWeekday ? <span className="wk">按{weekdayName(todayDay.asWeekday)}课表</span> : null}
+          {isTentative ? (
+            <span
+              className="tent"
+              title="校方通知与转载口径不一致，请以教学运行中心通知为准；可在设置页对本日单独调整"
+            >
+              待确认
+            </span>
+          ) : null}
+        </div>
+      ) : null}
       {rows.map((p) => {
         const now = isNow(p)
         const highlighted = highlightEntryId === p.id
         const colorVar = TYPE_COLOR_VAR[p.type]
+        // 课程行由 coursesAsReminderPlans 现算，id 固定带 'course:' 前缀（见 courseToPlanEntry）
+        const isCourse = p.id.startsWith('course:')
         return (
           <div
             key={p.id}
             className={`sched-row${now ? ' now' : ''}${highlighted ? ' hl' : ''}`}
-            onClick={() => onEditEntry(p)}
+            title={isCourse ? '查看课程表' : undefined}
+            onClick={() => (isCourse ? onOpenCourse() : onEditEntry(p))}
           >
               <span className="type-dot" style={{ background: colorVar }} aria-hidden />
               <span className="sched-time">

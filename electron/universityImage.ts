@@ -1,227 +1,146 @@
 /**
- * 院校图片下载 / 缓存（V3 §2.3 / §T02 N17）
- * 三级回退：① 联网下载白名单 URL ② 本地缓存命中 ③ null（渲染层走纯色渐变 + 校训）
- * 安全基线：host 必须落在白名单内（防 SSRF）+ 8s 超时 + 8MB 上限 + content-type 必须 image/*
- * 零新增依赖：联网用 Electron 内置 net.fetch，超时用 AbortController，文件名哈希用 node:crypto
+ * 院校图片取图（V3 §2.3 / §T02 N17）—— **仅用户本地上传，绝不联网**。
+ *
+ * 取图逻辑（两程序共用命名约定）：
+ *   - 背景：`<universityId>-photo.<ext>`（兜底/第 0 张）或 `<universityId>-photo-1.<ext>` / `-2.<ext>` …（多张，按序号升序）
+ *   - 校徽：`<universityId>-emblem.<ext>`（单张）
+ *   - 目录：userData/uni-images/（放好即生效，点「重新读取图片」或「刷新背景」刷新）
+ *
+ * 行为：
+ *   - 背景按 store 中的 `photoIndex[universityId]` 取第 N 张，越界回绕（wrap），永不抛错；
+ *     该校无任何自定义背景 → 返回 null → 渲染层走纯色渐变 + 校训。
+ *   - 校徽同理：有则取，无则 null（不联网下载，避免覆盖用户上传的图）。
+ *
+ * 零新增依赖；任何异常一律静默返回 null。
  */
-import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
-import { net } from 'electron'
-import type { PhotoWhitelistItem, University, UniversityImage, UniversityState } from '../src/types'
-import { getSeedPath, type StoreService } from './store'
+import type { University, UniversityCustomImages, UniversityImage, UniversityState } from '../src/types'
+import { matchUserImageNumber, pickUserPhoto } from '../src/lib/photoIndex'
+import { type StoreService } from './store'
 
-/** 单次下载超时（毫秒） */
-const FETCH_TIMEOUT_MS = 8000
-/** 单张图片体积上限（字节） */
-const MAX_BYTES = 8 * 1024 * 1024
-/** 图片缓存 URL（CSP 只放行 themeimg:，禁止渲染层直接 https） */
+/** 用户图受支持扩展名（按此顺序匹配同名文件，png 优先） */
+const USER_IMAGE_EXTS = ['.png', '.jpg', '.jpeg', '.webp', '.gif', '.bmp', '.svg'] as const
+
+/** 用户自定义图片目录（位于 userData 下）。约定文件名见文件头注释。 */
+export const USER_IMAGE_DIR_NAME = 'uni-images'
+
+/** 图片 URL（CSP 只放行 themeimg:，禁止渲染层直接 file:/https）。追加 mtime 以便覆盖同名文件后即时刷新。 */
 function themeImgUrl(absPath: string): string {
-  return `themeimg://local?path=${encodeURIComponent(absPath)}`
+  let t = 0
+  try {
+    t = fs.statSync(absPath).mtimeMs
+  } catch {
+    // 文件不存在时回退 0，交给 themeimg:// handler 返回 404
+  }
+  return `themeimg://local?path=${encodeURIComponent(absPath)}&t=${t}`
 }
 
-/** 读取图片白名单（public/university-photos.json，随 dist 分发，首批为空数组） */
-export function readPhotoWhitelist(): PhotoWhitelistItem[] {
+/**
+ * 在用户自定义图片目录中扫描 `<universityId>-<kind>[-\d+].<ext>`，按序号升序返回**绝对路径数组**。
+ * 命中多条则为多背景；空数组 = 用户未提供。任何异常一律静默返回 []。
+ * 大小写不敏感：Windows 文件系统本身不区分，这里显式归一化以兼容其它平台。
+ */
+export function findUserImages(
+  store: StoreService,
+  universityId: string,
+  kind: 'photo' | 'emblem'
+): string[] {
   try {
-    const p = getSeedPath('university-photos.json')
-    if (!fs.existsSync(p)) return []
-    const parsed = JSON.parse(fs.readFileSync(p, 'utf-8')) as unknown
-    if (!Array.isArray(parsed)) return []
-    return parsed.filter(
-      (it): it is PhotoWhitelistItem =>
-        !!it &&
-        typeof it === 'object' &&
-        typeof (it as PhotoWhitelistItem).universityId === 'string' &&
-        Array.isArray((it as PhotoWhitelistItem).sources)
-    )
+    const dir = store.getUniImagesDir()
+    if (!fs.existsSync(dir)) return []
+    const files = fs.readdirSync(dir)
+    const matched: { file: string; num: number }[] = []
+    for (const f of files) {
+      const ext = path.extname(f).toLowerCase()
+      if (!(USER_IMAGE_EXTS as readonly string[]).includes(ext)) continue
+      const base = path.basename(f, path.extname(f)).toLowerCase()
+      const num = matchUserImageNumber(base, universityId.toLowerCase(), kind)
+      if (num === null) continue
+      matched.push({ file: f, num })
+    }
+    matched.sort((a, b) => a.num - b.num || a.file.localeCompare(b.file))
+    return matched.map((m) => path.join(dir, m.file))
   } catch {
     return []
   }
 }
 
-/** 从 URL 取 host；非法 URL 返回 null */
-function hostOf(url: string): string | null {
-  try {
-    return new URL(url).host
-  } catch {
-    return null
-  }
-}
-
-/** 扩展名推断：优先 URL 路径后缀，其次 content-type；兜底 .jpg */
-function guessExt(url: string, contentType: string | null): string {
-  const fromUrl = path.extname(new URL(url).pathname).toLowerCase()
-  if (/^\.(jpe?g|png|webp|gif|bmp|svg)$/.test(fromUrl)) return fromUrl === '.jpeg' ? '.jpg' : fromUrl
-  const mime = (contentType ?? '').toLowerCase()
-  if (mime.includes('png')) return '.png'
-  if (mime.includes('webp')) return '.webp'
-  if (mime.includes('gif')) return '.gif'
-  if (mime.includes('svg')) return '.svg'
-  if (mime.includes('bmp')) return '.bmp'
-  return '.jpg'
-}
-
-interface DownloadedImage {
-  bytes: Buffer
-  contentType: string | null
-}
-
-/** 单源下载：超时 / 类型 / 体积任一不满足即返回 null */
-async function downloadSource(url: string, allowedHosts: Set<string>): Promise<DownloadedImage | null> {
-  const host = hostOf(url)
-  if (!host || !allowedHosts.has(host)) return null
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS)
-  try {
-    const res = (await net.fetch(url, { signal: controller.signal, redirect: 'follow' })) as Response
-    if (!res || typeof res.status !== 'number' || res.status < 200 || res.status >= 300) return null
-    const contentType = typeof res.headers?.get === 'function' ? res.headers.get('content-type') : null
-    if (contentType && !contentType.toLowerCase().startsWith('image/')) return null
-    const buf = Buffer.from(await res.arrayBuffer())
-    if (buf.byteLength === 0 || buf.byteLength > MAX_BYTES) return null
-    return { bytes: buf, contentType }
-  } catch {
-    return null
-  } finally {
-    clearTimeout(timer)
-  }
-}
-
-/** 原子写图片：先写 .tmp 再 rename */
-function writeImageAtomic(absPath: string, bytes: Buffer): void {
-  const tmp = `${absPath}.tmp`
-  fs.writeFileSync(tmp, bytes)
-  fs.renameSync(tmp, absPath)
-}
-
-/** 缓存索引命中：条目存在且文件在盘上 */
-function findCacheEntry(
-  state: UniversityState,
+/**
+ * 单张取图（校徽 / 旧调用兼容）：返回命中的第一张绝对路径，无则 null。
+ * 背景多张场景请直接用 findUserImages + pickUserPhoto。
+ */
+export function findUserImage(
+  store: StoreService,
   universityId: string,
   kind: 'photo' | 'emblem'
-): { entry: (typeof state.photos)[number] } | null {
-  const entry = state.photos.find((p) => p.universityId === universityId && p.kind === kind)
-  if (!entry) return null
-  if (!fs.existsSync(entry.absPath)) return null
-  return { entry }
+): string | null {
+  return findUserImages(store, universityId, kind)[0] ?? null
 }
 
-/** 是否已过 24h 节流窗口（force=true 时强制跳过） */
-function isThrottled(state: UniversityState, universityId: string, today: string): boolean {
-  const last = state.lastPhotoAttemptOn[universityId]
-  if (!last) return false
-  // 字符串日期比较，规避时区问题（R6）
-  return last >= today
+/** 扫描全部院校的用户自定义图（供设置页显示「已自定义」状态与背景张数） */
+export function scanUserImages(store: StoreService, universityIds: string[]): UniversityCustomImages {
+  const out: UniversityCustomImages = {}
+  for (const id of universityIds) {
+    const emblems = findUserImages(store, id, 'emblem')
+    const photos = findUserImages(store, id, 'photo')
+    out[id] = {
+      emblem: emblems.length > 0 ? path.basename(emblems[0]!) : null,
+      photos: photos.map((p) => path.basename(p))
+    }
+  }
+  return out
 }
 
 export interface EnsureImageOptions {
-  /** 本地日期 'YYYY-MM-DD'，用于 24h 节流；缺省用今天 */
+  /** 本地日期 'YYYY-MM-DD'，保留参数以兼容既有调用方（当前仅本地图，不再用于节流） */
   today?: string
-  /** true = 跳过 24h 节流强制重下 */
-  force?: boolean
 }
 
 /**
- * 取得院校图片（三级回退）。任何异常一律静默返回 null，绝不抛错。
- * 白名单为空（首批）时直接返回 null → 渲染层走纯色渐变 + 校训。
+ * 取得院校图片（仅本地用户图，绝不联网）。
+ * - photo：按 store.photoIndex[universityId] 取第 N 张；无任何自定义图 → null
+ * - emblem：取单张；无 → null
+ * 任何异常一律静默返回 null，绝不抛错。
  */
 export async function ensureImage(
   store: StoreService,
   uni: University,
   kind: 'photo' | 'emblem',
-  opts: EnsureImageOptions = {}
+  _opts: EnsureImageOptions = {},
+  code?: string
 ): Promise<UniversityImage | null> {
   try {
-    const today = opts.today ?? new Date().toISOString().slice(0, 10)
-    const state = store.readUniversityState()
-
-    // ② 缓存命中
-    const cached = findCacheEntry(state, uni.id, kind)
-    if (cached) {
-      return {
-        url: themeImgUrl(cached.entry.absPath),
-        attribution: cached.entry.attribution,
-        license: cached.entry.license,
-        fromCache: true
+    if (kind === 'photo') {
+      const images = findUserImages(store, uni.id, 'photo')
+      if (images.length > 0) {
+        const state: UniversityState = store.readUniversityState(store.resolveDisciplineCode(code))
+        const picked = pickUserPhoto(images, state.photoIndex[uni.id] ?? 0)
+        if (picked) {
+          return {
+            url: themeImgUrl(picked),
+            attribution: '用户自定义图片',
+            license: '',
+            fromCache: false,
+            fromUser: true
+          }
+        }
       }
-    }
-
-    // 节流保护（同一院校每天最多联网尝试一次；refreshImage 可强制跳过）
-    if (!opts.force && isThrottled(state, uni.id, today)) return null
-
-    // ① 白名单下载
-    const whitelist = readPhotoWhitelist()
-    const item = whitelist.find((w) => w.universityId === uni.id && w.kind === kind)
-    const sources = item?.sources ?? []
-    const allowedHosts = new Set(
-      whitelist
-        .flatMap((w) => w.sources.map((s) => hostOf(s.url)))
-        .filter((h): h is string => typeof h === 'string' && h !== '')
-    )
-    if (sources.length === 0 || allowedHosts.size === 0) {
-      store.writeUniversityState({ ...state, lastPhotoAttemptOn: { ...state.lastPhotoAttemptOn, [uni.id]: today } })
       return null
     }
-
-    const cacheDir = store.ensureUniCacheDir()
-    const uniDir = path.join(cacheDir, uni.id)
-    if (!fs.existsSync(uniDir)) fs.mkdirSync(uniDir, { recursive: true })
-
-    for (const source of sources) {
-      const downloaded = await downloadSource(source.url, allowedHosts)
-      if (!downloaded) continue
-      const ext = guessExt(source.url, downloaded.contentType)
-      const fileName = `${kind}-${crypto.createHash('sha1').update(source.url).digest('hex').slice(0, 8)}${ext}`
-      const absPath = path.join(uniDir, fileName)
-      writeImageAtomic(absPath, downloaded.bytes)
-
-      const beforeWrite = store.readUniversityState()
-      const nextState: UniversityState = {
-        ...beforeWrite,
-        photos: [
-          ...beforeWrite.photos.filter((p) => !(p.universityId === uni.id && p.kind === kind)),
-          {
-            universityId: uni.id,
-            kind,
-            fileName,
-            absPath,
-            sourceUrl: source.url,
-            attribution: source.attribution ?? '',
-            license: source.license ?? '',
-            bytes: downloaded.bytes.byteLength,
-            savedAt: new Date().toISOString()
-          }
-        ],
-        lastPhotoAttemptOn: { ...beforeWrite.lastPhotoAttemptOn, [uni.id]: today }
-      }
-      store.writeUniversityState(nextState)
-
+    // emblem（单张，仅上传）
+    const emblem = findUserImage(store, uni.id, 'emblem')
+    if (emblem) {
       return {
-        url: themeImgUrl(absPath),
-        attribution: source.attribution ?? '',
-        license: source.license ?? '',
-        fromCache: false
+        url: themeImgUrl(emblem),
+        attribution: '用户自定义图片',
+        license: '',
+        fromCache: false,
+        fromUser: true
       }
     }
-
-    // 全部源失败：记录尝试日期，24h 内不再联网
-    const latest = store.readUniversityState()
-    store.writeUniversityState({ ...latest, lastPhotoAttemptOn: { ...latest.lastPhotoAttemptOn, [uni.id]: today } })
     return null
   } catch {
     return null
   }
-}
-
-/** 清空某院校的图片缓存索引（供设置页「清除缓存」用；不删目录，仅摘索引） */
-export function dropImageCache(store: StoreService, universityId: string): UniversityState {
-  const state = store.readUniversityState()
-  const next: UniversityState = {
-    ...state,
-    photos: state.photos.filter((p) => p.universityId !== universityId),
-    lastPhotoAttemptOn: { ...state.lastPhotoAttemptOn, [universityId]: '' }
-  }
-  delete next.lastPhotoAttemptOn[universityId]
-  store.writeUniversityState(next)
-  return next
 }

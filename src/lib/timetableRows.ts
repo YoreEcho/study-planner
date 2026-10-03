@@ -16,10 +16,10 @@ import type { CourseEntry, PeriodMapping } from '../types'
 import { hmToMinutes } from './dateUtils'
 import { fnv1a } from './hash'
 
-/** 课表行数：终审确认 7 个大节（第 1 ~ 第 7 节） */
+/** 课表默认行数（默认作息 7 个大节）；P0-② 起行数按 periodTimes 实际段数动态，此常量仅作默认值参考 */
 export const TIMETABLE_ROW_COUNT = 7
 
-/** 节次上限（7 行 × 2 小节 = 14） */
+/** 默认作息（7 行）的节次上限（7 行 × 2 小节 = 14）；动态作息下行号由 lastIndex 夹取，不再依赖此上限 */
 export const MAX_PERIOD_NUMBER = TIMETABLE_ROW_COUNT * 2
 
 /** 起止时间容错（分钟）：真实作息与内置默认常有 ±10 分钟差 */
@@ -33,12 +33,14 @@ export interface TimetableRow {
 }
 
 /**
- * 时段行定义：固定 7 行。periodTimes 不足 7 段时，缺行用「序号推导标签 + 空时间」兜底，
- * 保证网格行数恒定（不会因数据缺失抖成 5 / 6 行）。
+ * 时段行定义：行数 = periodTimes 实际段数（P0-② 动态，不再锁 7 行）。
+ * 某段缺 periods 数组时由序号推导标签（1-2, 3-4, …），保证每行都有可读标签；
+ * 空 / 非数组输入 → 0 行（真实渲染层由 normalizePeriodTimes 保证 ≥ 1 段，不会走到此分支）。
  */
 export function buildRows(periodTimes: PeriodMapping[]): TimetableRow[] {
-  return Array.from({ length: TIMETABLE_ROW_COUNT }, (_, i) => {
-    const pt = Array.isArray(periodTimes) ? periodTimes[i] : undefined
+  const list = Array.isArray(periodTimes) ? periodTimes : []
+  return Array.from({ length: list.length }, (_, i) => {
+    const pt = list[i]
     if (pt && Array.isArray(pt.periods) && pt.periods.length >= 2) {
       return { label: `${pt.periods[0]}-${pt.periods[1]}`, start: pt.start ?? '', end: pt.end ?? '' }
     }
@@ -58,13 +60,13 @@ export function buildRows(periodTimes: PeriodMapping[]): TimetableRow[] {
  */
 export function rowIndexForCourse(course: CourseEntry, periodTimes: PeriodMapping[]): number {
   const list = Array.isArray(periodTimes) ? periodTimes : []
-  const lastIndex = Math.max(0, Math.min(TIMETABLE_ROW_COUNT, list.length) - 1)
+  const lastIndex = Math.max(0, list.length - 1)
 
-  // ① periodRaw 前导节次（仅在合法节次范围内生效）
+  // ① periodRaw 前导节次（任意正整数节次均生效；越界由 lastIndex 夹到末行，绝不产生 undefined 行）
   const m = course.periodRaw ? course.periodRaw.match(/\d+/) : null
   if (m) {
     const p = Number(m[0])
-    if (Number.isFinite(p) && p >= 1 && p <= MAX_PERIOD_NUMBER) {
+    if (Number.isFinite(p) && p >= 1) {
       return Math.min(lastIndex, Math.floor((p - 1) / 2))
     }
   }

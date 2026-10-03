@@ -11,7 +11,14 @@ import { app } from 'electron'
 import type {
   CourseEntry,
   DayPickState,
+  DisciplineCatalog,
+  DisciplineRankings,
+  DisciplineTier,
   FavoriteRecord,
+  HolidayDay,
+  HolidayFile,
+  HolidayKind,
+  HolidaySnapshot,
   ImportantDay,
   PeriodMapping,
   PhotoCacheEntry,
@@ -24,9 +31,27 @@ import type {
   UniversityBrandOverride,
   UniversityBrandOverrides,
   UniversityLibrary,
-  UniversityState
+  UniversityState,
+  NewUniversityInput,
+  Weekday
 } from '../src/types'
 import { isValidDateStr } from '../src/lib/dateUtils'
+import { normalizePhotoIndex } from '../src/lib/photoIndex'
+import { FALLBACK_BRAND } from '../src/lib/brand'
+import { composeHolidaySnapshot, normalizeHolidayFile } from '../src/lib/holiday'
+import { readUiPrefs } from './uiPrefs'
+import { termWeekBounds } from '../src/lib/termWeek'
+import { buildIdCandidate, ensureUniqueId, isValidUniversityId } from '../src/lib/universityId'
+import {
+  DEFAULT_DISCIPLINE_CODE,
+  findDiscipline,
+  normalizeDisciplineCatalog,
+  normalizeFieldDirections,
+  tierOf
+} from '../src/lib/discipline'
+
+/** 默认专业代码（零迁移归属；与 src/lib/discipline 同源，不另造常量） */
+export { DEFAULT_DISCIPLINE_CODE }
 
 export interface FiredRecord {
   key: string
@@ -95,6 +120,7 @@ export function defaultUniversityState(): UniversityState {
     pin: { ...EMPTY_PIN },
     photos: [],
     lastPhotoAttemptOn: {},
+    photoIndex: {},
     lastLibraryUpdatedAt: null,
     lastQsRefreshedYear: null,
     qsRefreshDue: false
@@ -113,6 +139,78 @@ export function getSeedPath(rel: string): string {
   return fs.existsSync(fallback) ? fallback : primary
 }
 
+/**
+ * V4.1 · 写盘前剥离**瞬态**字段。
+ *
+ * 为什么要「结构性剥离」而不是靠调用方自觉：
+ *   `deletable` 由 `uni:list` 注入到返回对象上，若某条路径把这个对象原样喂回
+ *   `writeUniversities`（例如 uni:replaceAll），它就会永久写进用户的院校库文件，
+ *   变成一个再也不会被刷新的脏字段。normalizeLibrary 不剔除未知字段，所以必须在这里挡。
+ *
+ * ★ `userAdded` 是**持久化真值**（用户自建 / 导入标记），绝不能剥。
+ */
+function stripTransientFields(u: University): University {
+  if (!u || typeof u !== 'object' || !('deletable' in u)) return u
+  const { deletable: _drop, ...rest } = u
+  return rest as University
+}
+
+/** V4.1 · 返回「删掉指定键」的浅拷贝；键不存在时原样返回（不制造新对象） */
+function omitKey<T>(record: Record<string, T>, key: string): Record<string, T> {
+  if (!record || typeof record !== 'object' || !(key in record)) return record
+  const next = { ...record }
+  delete next[key]
+  return next
+}
+
+/**
+ * 读取当前专业种子院校的 id 集合；种子缺失 / 损坏返回 null（调用方据此退化判定）。
+ */
+export function readSeedUniversityIds(code: string = DEFAULT_DISCIPLINE_CODE): Set<string> | null {
+  const seed = readSeedLibrary(code)
+  if (!seed || seed.universities.length === 0) return null
+  return new Set(seed.universities.map((u) => u.id).filter((id) => typeof id === 'string'))
+}
+
+/**
+ * V4.1 · 该条目可否被用户删除。
+ *
+ * 难点：种子院校会被 `readUniversityLibrary` **物化**进用户库文件，
+ * 于是「读用户库文件」根本区分不出哪些是内置种子、哪些是用户自己加的。
+ * 判定用两条互补的线索：
+ *   ① `userAdded === true` —— 新增 / 导入路径显式打标（权威依据）
+ *   ② 不在当前专业的种子 id 集合里 —— 覆盖**打标功能之前**就已存在的历史新增院校，
+ *      以及通过「导入院校库 JSON」进来的外来数据（它们同样不在种子里，理应可删）
+ * 两条都不满足 → 内置种子院校，不可删。种子不可读时（seedIds === null）只认 ①。
+ */
+export function isDeletable(u: University, seedIds: ReadonlySet<string> | null): boolean {
+  if (!u || typeof u.id !== 'string') return false
+  if (u.userAdded === true) return true
+  if (!seedIds) return false
+  return !seedIds.has(u.id)
+}
+
+/**
+ * 2026-10-03 · 轮播池门槛：第四轮学科评估为 C / C- 档的院校不参与每日自动轮换。
+ *
+ * 为什么卡 C 档而不是 B+：按 B+ 门槛会把西北工业大学（0810，BCMR2026 A+ 全国第 10）、
+ * 西南交通大学（0816，BCMR 全国第 5）这类本科专业榜强势院校误伤，用户 2026-10-03
+ * 拍板收窄为「只卡 C 档」。C+ 视为可接受（西安科技大学、北京建筑大学均为 C+，仍在池内）。
+ *
+ * 语义边界（重要）：
+ *   - **只管轮播池，不管是否入库**。被判中的院校仍留在院校库中，仍可手动「设为当前」，
+ *     图片裁切工具也能正常配图。
+ *   - `disciplineLevel === null`（未出现在第四轮官方名单中）**不设限**。0839 网络空间安全
+ *     全库 31 所都是 null，若把 null 视为不达标会让该库池直接归零。
+ *   - 用户自建院校的 `disciplineLevel` 由 `addUniversity` 硬编码为 null，天然豁免。
+ *
+ * @returns true = 低于门槛，不允许进入轮播池
+ */
+export function isBelowRotationGate(u: Pick<University, 'disciplineLevel'> | null | undefined): boolean {
+  if (!u) return false
+  return u.disciplineLevel === 'C' || u.disciplineLevel === 'C-'
+}
+
 /** 院校库归一化：剔除结构非法的条目，保证 universities 一定是数组 */
 function normalizeLibrary(raw: unknown): UniversityLibrary {
   const obj = (raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {}) as Partial<UniversityLibrary>
@@ -120,6 +218,13 @@ function normalizeLibrary(raw: unknown): UniversityLibrary {
   const universities = list.filter(
     (u): u is University => !!u && typeof u === 'object' && typeof u.id === 'string' && typeof u.name === 'string'
   )
+  // V4：专业归属 / 收录口径 / 前沿方向透传（仅在原文件存在对应节时才写键，避免给文件引入空键）
+  const disc = (obj.discipline && typeof obj.discipline === 'object' ? obj.discipline : null) as {
+    code?: unknown
+    name?: unknown
+    majorName?: unknown
+  } | null
+  const scope = obj.scope && typeof obj.scope === 'object' && !Array.isArray(obj.scope) ? obj.scope : undefined
   return {
     version: typeof obj.version === 'string' ? obj.version : '',
     updatedAt: typeof obj.updatedAt === 'string' ? obj.updatedAt : '',
@@ -128,21 +233,42 @@ function normalizeLibrary(raw: unknown): UniversityLibrary {
     fieldNotes: obj.fieldNotes && typeof obj.fieldNotes === 'object' ? obj.fieldNotes : undefined,
     rotation: obj.rotation && typeof obj.rotation === 'object' ? obj.rotation : undefined,
     displayRules: obj.displayRules && typeof obj.displayRules === 'object' ? obj.displayRules : undefined,
+    ...(disc && typeof disc.code === 'string' && disc.code !== ''
+      ? {
+          discipline: {
+            code: disc.code,
+            name: typeof disc.name === 'string' ? disc.name : '',
+            majorName: typeof disc.majorName === 'string' ? disc.majorName : ''
+          }
+        }
+      : {}),
+    ...(scope ? { scope } : {}),
+    ...(obj.fieldDirections !== undefined ? { fieldDirections: normalizeFieldDirections(obj.fieldDirections) } : {}),
     universities
   }
 }
 
-/** 读取种子院校库（public/universities.json）；缺失或损坏返回 null */
-export function readSeedLibrary(): UniversityLibrary | null {
-  try {
-    const seedPath = getSeedPath('universities.json')
-    if (!fs.existsSync(seedPath)) return null
-    const parsed = JSON.parse(fs.readFileSync(seedPath, 'utf-8')) as unknown
-    const lib = normalizeLibrary(parsed)
-    return lib.universities.length > 0 ? lib : null
-  } catch {
-    return null
+/**
+ * 读取种子院校库（public/universities-<code>.json；默认专业回退 public/universities.json）。
+ * 缺失或损坏返回 null。
+ */
+export function readSeedLibrary(code: string = DEFAULT_DISCIPLINE_CODE): UniversityLibrary | null {
+  const names = [
+    `universities-${code}.json`,
+    ...(code === DEFAULT_DISCIPLINE_CODE ? ['universities.json'] : [])
+  ]
+  for (const name of names) {
+    try {
+      const seedPath = getSeedPath(name)
+      if (!fs.existsSync(seedPath)) continue
+      const parsed = JSON.parse(fs.readFileSync(seedPath, 'utf-8')) as unknown
+      const lib = normalizeLibrary(parsed)
+      if (lib.universities.length > 0) return lib
+    } catch {
+      /* 单个种子损坏 → 继续试下一个候选 */
+    }
   }
+  return null
 }
 
 /** 归一化单条图片缓存索引；非法返回 null */
@@ -202,6 +328,7 @@ export function normalizeUniversityState(raw: unknown): UniversityState {
     },
     photos: Array.isArray(s.photos) ? s.photos.map(normalizePhotoEntry).filter((p): p is PhotoCacheEntry => p !== null) : [],
     lastPhotoAttemptOn: attempts,
+    photoIndex: normalizePhotoIndex(s.photoIndex),
     lastLibraryUpdatedAt: typeof s.lastLibraryUpdatedAt === 'string' ? s.lastLibraryUpdatedAt : null,
     lastQsRefreshedYear:
       typeof s.lastQsRefreshedYear === 'number' && Number.isFinite(s.lastQsRefreshedYear) ? s.lastQsRefreshedYear : null,
@@ -239,13 +366,13 @@ export const DEFAULT_PERIOD_TIMES: Settings['periodTimes'] = [
   { periods: [13, 14], start: '21:00', end: '21:50' }
 ]
 
-/** 默认主题（V2 F21：渐变晨雾蓝 + 校训「知行」） */
+/** 默认主题（V2 F21：渐变晨雾蓝 + 默认格言「自强不息」） */
 export const DEFAULT_THEME: ThemeSettings = {
   bgType: 'gradient',
   gradientId: 'g1',
   customBgPath: undefined,
   customBgDark: false,
-  motto: '知行',
+  motto: '自强不息',
   logoPath: undefined
 }
 
@@ -288,18 +415,26 @@ export function normalizePeriodTime(raw: unknown): PeriodMapping | null {
 }
 
 /**
- * 节次映射数组归一化（QA DEFECT-2 入口校验）：
- * 长度不等于 7（终审 A 的作息 7 大节）或任一元素非法 → 整体回落 DEFAULT_PERIOD_TIMES。
- * 保证渲染层拿到的 periodTimes 一定是「7 段 × 元素完整」，脏数据根本到不了界面。
+ * 节次映射数组归一化（QA DEFECT-2 入口校验，P0-② 放开作息段数锁定）：
+ * - 非数组 → 回落 DEFAULT_PERIOD_TIMES（7 段）
+ * - 逐元素 normalizePeriodTime 校验：**任一元素非法 → 整体回落默认 7 段**
+ *   （保留 DEFECT-2「脏数据不白屏、不静默丢弃有效段」的强保证，避免单条手滑删掉整张作息）
+ * - 全部非法 / 空数组 → 回落 DEFAULT_PERIOD_TIMES
+ * - **全元素合法 → 保留用户配置的实际段数（可为 5 / 8 / …）**，不再因「长度 ≠ 7」整体回退；
+ *   渲染层与 CSS 均按实际行数动态渲染。
+ * 保证渲染层拿到的 periodTimes 元素完整，脏数据根本到不了界面。
  */
 export function normalizePeriodTimes(raw: unknown): Settings['periodTimes'] {
-  if (!Array.isArray(raw) || raw.length !== DEFAULT_PERIOD_TIMES.length) return DEFAULT_PERIOD_TIMES
+  if (!Array.isArray(raw)) return DEFAULT_PERIOD_TIMES
   const list: PeriodMapping[] = []
   for (const item of raw) {
     const pt = normalizePeriodTime(item)
+    // 任一元素非法 → 整体回落默认 7 段（P0-② 下不再要求长度恰好为 7，但仍要求每段合法）
     if (pt === null) return DEFAULT_PERIOD_TIMES
     list.push(pt)
   }
+  if (list.length === 0) return DEFAULT_PERIOD_TIMES
+  // 全合法 → 保留实际段数（放开作息段数锁定）
   return list
 }
 
@@ -329,6 +464,12 @@ export function writeJsonAtomic(filePath: string, data: unknown): void {
     }
   }
 }
+
+/**
+ * V4：证据库 public/discipline-rankings.json（72KB）的内存缓存 —— **按 mtimeMs 失效**。
+ * 该文件每次调用都解析代价过高，故只在 mtime 变化时才重新解析；缺/损同样缓存为 null。
+ */
+let rankingsCache: { filePath: string; mtimeMs: number; data: DisciplineRankings | null } | null = null
 
 /** 读取 JSON 文件；不存在或损坏时返回 fallback */
 function readJson<T>(filePath: string, fallback: T): T {
@@ -375,60 +516,299 @@ export class StoreService {
     return path.join(this.dir, 'favorites.json')
   }
 
-  // ===== V3：universities / university-state / term =====
-  private universitiesPath(): string {
-    return path.join(this.dir, 'universities.json')
+  // ===== V3：universities / university-state / term（V4：按专业分文件）=====
+
+  /**
+   * V4 · 按专业分文件的候选链。
+   * `[0]` 恒为**新命名**（唯一写入目标）；`[1]` 为 legacy 旧命名，
+   * **仅在 code === DEFAULT_DISCIPLINE_CODE 时参与回退**，且只读不写、永不删除、不产 .bak。
+   * 于是「首次在 0810 下执行写操作」天然完成「读旧写新」的平滑迁移。
+   */
+  private disciplineAware(base: string, code: string, legacy: string): string[] {
+    return [
+      path.join(this.dir, `${base}-${code}.json`),
+      ...(code === DEFAULT_DISCIPLINE_CODE ? [path.join(this.dir, legacy)] : [])
+    ]
   }
-  private universityStatePath(): string {
-    return path.join(this.dir, 'university-state.json')
+
+  /** 院校库候选链（ universities-<code>.json → 仅 DEFAULT 时 universities.json ） */
+  private universityLibraryPaths(code: string): string[] {
+    return this.disciplineAware('universities', code, 'universities.json')
   }
+  /** 院校状态候选链（ university-state-<code>.json → 仅 DEFAULT 时 university-state.json ） */
+  private universityStatePaths(code: string): string[] {
+    return this.disciplineAware('university-state', code, 'university-state.json')
+  }
+  /** 手填配色覆盖层候选链（ university-brand-overrides-<code>.json → 仅 DEFAULT 时 university-brand-overrides.json ） */
+  private brandOverridePaths(code: string): string[] {
+    return this.disciplineAware('university-brand-overrides', code, 'university-brand-overrides.json')
+  }
+  /** 当前专业：唯一文件，不按学科分 */
+  private disciplineCodePath(): string {
+    return path.join(this.dir, 'discipline.json')
+  }
+
   private termPath(): string {
     return path.join(this.dir, 'term.json')
   }
-  /** V3 增量：手填配色覆盖层（与 universities.json 同级，独立文件） */
-  private universityBrandOverridesPath(): string {
-    return path.join(this.dir, 'university-brand-overrides.json')
+  /**
+   * V4：用户节假日覆盖文件 userData/data/holidays.json。
+   * 设计铁律：**开箱即用时不存在** —— 只读种子、零拷贝、零写盘；
+   * 仅当用户改动（setHolidayOverride）时才创建，避免「首次读取即冻结快照」，
+   * 否则种子升级（新版带来 2027 数据）会被旧文件里的空 years 永久盖住。
+   */
+  private holidaysPath(): string {
+    return path.join(this.dir, 'holidays.json')
   }
 
   /**
-   * 院校库（含 version / displayRules / rotation 元信息）：
-   * 文件缺失或脏数据 → 读 public/universities.json 种子并写盘；种子也不可用 → 空库。
+   * 院校库（含 version / displayRules / rotation / discipline / scope / fieldDirections 元信息）。
+   *
+   * 候选链（首个「归一化后 universities.length > 0」者胜出）：
+   *   ① userData/data/universities-<code>.json
+   *   ② userData/data/universities.json（仅 code === DEFAULT）
+   *   ③ public/universities-<code>.json（种子）
+   *   ④ public/universities.json（种子，仅 code === DEFAULT）
+   * 命中 ①② → 直接返回，不写盘；命中 ③④ → 照原实现物化到 ①；四个候选全空 → 空壳，不写盘、不抛错。
    */
-  readUniversityLibrary(): UniversityLibrary {
-    const raw = readJson<unknown>(this.universitiesPath(), null)
-    const parsed = normalizeLibrary(raw)
-    if (parsed.universities.length > 0) return parsed
-    const seed = readSeedLibrary()
+  readUniversityLibrary(code?: string): UniversityLibrary {
+    const c = code ?? this.readCurrentDisciplineCode()
+    const paths = this.universityLibraryPaths(c)
+    for (const p of paths) {
+      const raw = readJson<unknown>(p, null)
+      if (raw === null) continue
+      const parsed = normalizeLibrary(raw)
+      if (parsed.universities.length > 0) return parsed
+    }
+    const seed = readSeedLibrary(c)
     if (seed) {
-      writeJsonAtomic(this.universitiesPath(), seed)
+      writeJsonAtomic(paths[0]!, seed)
       return seed
     }
-    return parsed
+    return { version: '', updatedAt: '', universities: [] }
   }
 
-  /** 院校列表（设置页表格数据源：全 20 所，含 inRotation=false） */
-  readUniversities(): University[] {
-    return this.readUniversityLibrary().universities
+  /**
+   * 取「元信息」用于写盘合并：只看**首个存在且可解析**的候选（不看是否为空库），
+   * 保证即使用户刚把库清空（universities: []），meta（含 discipline / scope / fieldDirections）也不丢。
+   */
+  private readLibraryMeta(code: string): UniversityLibrary {
+    for (const p of this.universityLibraryPaths(code)) {
+      const raw = readJson<unknown>(p, null)
+      if (raw === null) continue
+      return normalizeLibrary(raw)
+    }
+    return readSeedLibrary(code) ?? { version: '', updatedAt: '', universities: [] }
   }
 
-  /** 整体替换院校列表（保留 version / displayRules / rotation 元信息） */
-  writeUniversities(list: University[]): void {
-    const current = readJson<UniversityLibrary | null>(this.universitiesPath(), null)
-    const meta = current && typeof current === 'object' ? normalizeLibrary(current) : (readSeedLibrary() ?? { version: '', updatedAt: '', universities: [] })
+  /** 院校列表（设置页表格数据源：当前专业全库，含 inRotation=false） */
+  readUniversities(code?: string): University[] {
+    return this.readUniversityLibrary(code).universities
+  }
+
+  /**
+   * 整体替换院校列表（保留 version / displayRules / rotation / discipline / scope / fieldDirections 元信息）。
+   * 一律写新命名（候选①）。
+   *
+   * @param rotationOverride 仅 `setUniversityRotation` 传入：用户显式改轮换开关时，
+   *   rotation 元信息（poolSize / libraryOnly / excluded）必须跟着变，否则主界面
+   *   `TodayUniversity.poolSize` 会显示过期数字。**默认 undefined = 沿用磁盘 meta**，
+   *   这样 `uni:importFile` 导入外来 JSON 时不会把导入方的池规模口径覆盖成本地口径。
+   */
+  writeUniversities(
+    list: University[],
+    code?: string,
+    rotationOverride?: NonNullable<UniversityLibrary['rotation']>
+  ): void {
+    const c = code ?? this.readCurrentDisciplineCode()
+    const meta = this.readLibraryMeta(c)
     const next: UniversityLibrary = {
       ...meta,
+      ...(rotationOverride ? { rotation: rotationOverride } : {}),
       updatedAt: new Date().toISOString().slice(0, 10),
-      universities: Array.isArray(list) ? list : []
+      universities: (Array.isArray(list) ? list : []).map(stripTransientFields)
     }
-    writeJsonAtomic(this.universitiesPath(), next)
+    writeJsonAtomic(this.universityLibraryPaths(c)[0]!, next)
   }
 
-  /** 院校状态（pin / 图片缓存索引 / 年度更新标记） */
-  readUniversityState(): UniversityState {
-    return normalizeUniversityState(readJson<unknown>(this.universityStatePath(), null))
+  /** 院校状态（pin / 图片缓存索引 / 年度更新标记）；候选链首个存在且可解析者胜出，全缺/损 → 默认值 */
+  /**
+   * V3.4 · 追加一所院校到当前专业的用户库。
+   *
+   * 为什么是 StoreService 的方法而不是散在 ipc.ts：这一步需要
+   *   「读库存 → 生成唯一 id → 补齐全字段 → 整体写回」的原子序列，
+   *   拆到 IPC 层容易让事务性丢失（例如读到旧库后被别的操作覆盖）。
+   *
+   * ★ 必须先 `readUniversities()`：它会在命中种子时把种子**物化**到用户库，
+   *   保证我们基于一个"真实存在的库"做追加，而不是空中楼阁式的内存数据。
+   *
+   * id 冲突**不报错**，自动加 -2 / -3 后缀（见 ensureUniqueId），
+   * 最终 id 通过返回值回给界面明确展示。
+   *
+   * @returns 实际落库的完整院校对象（含最终 id）
+   * @throws 中文错误：院校名称不能为空 / 缺少英文名称 / id 形态非法 / id 超长
+   */
+  addUniversity(input: NewUniversityInput, code?: string): University {
+    if (!input || typeof input !== 'object') throw new Error('院校数据不能为空')
+    const name = String(input.name ?? '').trim()
+    if (name === '') throw new Error('院校名称不能为空')
+
+    // 生成一个形态合法的候选 id（手填优先 → 英文名派生；缺失时抛中文错误）
+    const baseId = buildIdCandidate({ id: input.id, enName: input.enName })
+    if (!isValidUniversityId(baseId)) {
+      throw new Error(
+        '院校 id 只允许英文字母开头，且只能包含字母 / 数字 / 连字符（用于图片文件名 <id>-photo-1.jpg）'
+      )
+    }
+
+    const c = code ?? this.readCurrentDisciplineCode()
+    const list = this.readUniversities(c) // ★ 必要：触发种子物化到用户库
+    const id = ensureUniqueId(
+      baseId,
+      new Set(list.map((u) => (u && typeof u.id === 'string' ? u.id : '')))
+    )
+
+    const primary = typeof input.brandPrimary === 'string' ? input.brandPrimary.trim() : ''
+    const university: University = {
+      id,
+      name,
+      enName: String(input.enName ?? '').trim(),
+      motto: typeof input.motto === 'string' && input.motto.trim() !== '' ? input.motto.trim() : null,
+      location: String(input.location ?? '').trim(),
+      // ★ 默认不进轮换池：保护既有每日轮换结果不被"加了一所院校"整体打乱
+      inRotation: input.inRotation === true,
+      disciplineLevel: null,
+      qsRank: null,
+      qsRankBand: null,
+      brand:
+        primary !== ''
+          ? { primary, secondary: null, tint: null, deep: null }
+          : null,
+      colorSource: primary !== '' ? '用户手工填写' : '',
+      colorCalibrated: false,
+      intro: '',
+      strengths: [],
+      links: [],
+      ruanke: null,
+      // V4.1：标记为用户自建 → 设置页允许删除（种子条目没有这个字段，故不可删）
+      userAdded: true
+    }
+
+    this.writeUniversities([...list, university], c) // 内部保留 meta，原子写
+    return university
   }
-  writeUniversityState(state: UniversityState): void {
-    writeJsonAtomic(this.universityStatePath(), normalizeUniversityState(state))
+
+  /**
+   * V4.1 · 切换某所院校是否参与每日轮换池（inRotation）。
+   *
+   * 为什么必须**同时重算 rotation 元信息**：`buildTodayUniversity` 用
+   * `library.rotation?.poolSize` 作为 `TodayUniversity.poolSize` 显示给用户，
+   * 开关一改，池规模就变了，元信息不跟着变就会显示过期数字。
+   *
+   * ★ 重算只发生在本方法内部（通过 writeUniversities 的可选第三参），
+   *   绝不塞进 writeUniversities 本身 —— 否则 `uni:importFile` 导入外来 JSON 时
+   *   会把导入方的池规模口径覆盖成本地口径，且没有任何测试能发现。
+   *
+   * @returns 最新全库（已剥离瞬态字段）
+   * @throws 中文错误：院校不存在或已被删除 / 低于轮播门槛的院校不允许开启
+   */
+  setUniversityRotation(universityId: string, inRotation: boolean, code?: string): University[] {
+    const id = typeof universityId === 'string' ? universityId.trim() : ''
+    if (id === '') throw new Error('院校 id 不能为空')
+
+    const c = code ?? this.readCurrentDisciplineCode()
+    const list = this.readUniversities(c) // ★ 原始读取，不带 ui 层注入的 deletable
+    const target = list.find((u) => u && u.id === id)
+    if (!target) throw new Error('院校不存在或已被删除')
+
+    // 2026-10-03 轮播门槛守卫：第四轮学科评估 C / C- 档的院校不允许被勾进轮播池。
+    // 为什么要在这里挡：数据文件里已把这类院校的 inRotation 置为 false，但用户可以在
+    // 设置页手动把开关打开 —— 不设守卫就等于数据层的口径形同虚设。
+    // 移出池（inRotation === false）永远放行：那本来就是门槛的预期行为。
+    if (inRotation === true && isBelowRotationGate(target)) {
+      throw new Error(
+        `${target.name} 的第四轮学科评估为 ${target.disciplineLevel} 档，` +
+          '低于每日轮播的门槛，不参与自动轮换。它仍保留在院校库中，可随时手动「设为当前」。'
+      )
+    }
+
+    const next = list.map((u) => (u.id === id ? { ...u, inRotation: inRotation === true } : u))
+    const pool = next.filter((u) => u.inRotation === true)
+    const prev = this.readLibraryMeta(c).rotation
+    const rotation: NonNullable<UniversityLibrary['rotation']> = {
+      poolSize: pool.length,
+      libraryOnly: next.length - pool.length,
+      excluded: next.filter((u) => u.inRotation !== true).map((u) => u.id),
+      // 兜底色沿用库内既有值；库内没有 rotation 节时才用统一默认蓝
+      fallbackBrand: prev?.fallbackBrand ?? FALLBACK_BRAND
+    }
+
+    this.writeUniversities(next, c, rotation)
+    return this.readUniversities(c)
+  }
+
+  /**
+   * V4.1 · 删除一所院校（**仅限用户自建 / 导入的**，内置种子院校受保护）。
+   *
+   * 语义边界（用户明确要求）：**只删院校条目**，磁盘上的校徽与背景图文件一律保留。
+   * 那些文件会成为孤儿（裁切工具刷新后不再列出该院校），确认框会提示用户手动清理。
+   *
+   * 同时清理 UniversityState 里**所有**按院校 id 索引的结构，否则会留下悬空引用：
+   *   pin（resolveCurrentUniversity 会静默跳过已不在库的 id，用户看不出为什么换了学校）
+   *   dayPick（buildTodayUniversity 的自愈只在 dayPick === null 时触发，不会因院校消失而清）
+   *   photoIndex / lastPhotoAttemptOn / photos（图片缓存索引）
+   *
+   * @returns 剩余院校列表
+   * @throws 中文错误：院校不存在或已被删除 / 内置院校不可删除 / 院校库至少要保留一所
+   */
+  removeUniversity(universityId: string, code?: string): University[] {
+    const id = typeof universityId === 'string' ? universityId.trim() : ''
+    if (id === '') throw new Error('院校 id 不能为空')
+
+    const c = code ?? this.readCurrentDisciplineCode()
+    const list = this.readUniversities(c)
+    const target = list.find((u) => u && u.id === id)
+    if (!target) throw new Error('院校不存在或已被删除')
+    if (!isDeletable(target, readSeedUniversityIds(c))) {
+      throw new Error('内置院校不可删除，只能删除你手动添加的院校')
+    }
+    // 防呆：readUniversityLibrary 遇到空数组会跳过该候选、继续回退种子并重新物化，
+    // 等于把用户的删除操作整体撤销 —— 所以必须在写盘前拦下。
+    if (list.length <= 1) throw new Error('院校库至少要保留一所院校')
+
+    this.writeUniversities(
+      list.filter((u) => u.id !== id),
+      c
+    )
+
+    // ★ 用 readUniversityState 起步，绝不能用 defaultUniversityState() 重建（会丢 photos 等字段）
+    const state = this.readUniversityState(c)
+    const nextState: UniversityState = {
+      ...state,
+      ...(state.pin?.universityId === id ? { pin: { ...EMPTY_PIN } } : {}),
+      ...(state.dayPick?.universityId === id ? { dayPick: null } : {}),
+      lastPhotoAttemptOn: omitKey(state.lastPhotoAttemptOn, id),
+      photoIndex: omitKey(state.photoIndex, id),
+      photos: state.photos.filter((p) => p.universityId !== id)
+    }
+    this.writeUniversityState(nextState, c)
+    this.clearBrandOverride(id, c) // 幂等：没有覆盖时零写盘
+
+    return this.readUniversities(c)
+  }
+
+  readUniversityState(code?: string): UniversityState {
+    const c = code ?? this.readCurrentDisciplineCode()
+    for (const p of this.universityStatePaths(c)) {
+      const raw = readJson<unknown>(p, null)
+      if (raw === null) continue
+      return normalizeUniversityState(raw)
+    }
+    return defaultUniversityState()
+  }
+  writeUniversityState(state: UniversityState, code?: string): void {
+    const c = code ?? this.readCurrentDisciplineCode()
+    writeJsonAtomic(this.universityStatePaths(c)[0]!, normalizeUniversityState(state))
   }
 
   /** 学期设置 */
@@ -441,9 +821,15 @@ export class StoreService {
 
   // ===== V3 增量：院校配色覆盖层（手填色号，独立 JSON，最高优先级）=====
 
-  /** 读取全部手填配色覆盖；文件缺失或脏数据 → 归一化后的干净对象 */
-  readBrandOverrides(): UniversityBrandOverrides {
-    return normalizeBrandOverrides(readJson<unknown>(this.universityBrandOverridesPath(), null))
+  /** 读取全部手填配色覆盖；候选链首个存在且可解析者胜出，全缺/损 → 归一化后的干净对象 */
+  readBrandOverrides(code?: string): UniversityBrandOverrides {
+    const c = code ?? this.readCurrentDisciplineCode()
+    for (const p of this.brandOverridePaths(c)) {
+      const raw = readJson<unknown>(p, null)
+      if (raw === null) continue
+      return normalizeBrandOverrides(raw)
+    }
+    return {}
   }
 
   /**
@@ -453,12 +839,14 @@ export class StoreService {
    */
   writeBrandOverride(
     universityId: string,
-    override: { primary?: string | null; secondary?: string | null }
+    override: { primary?: string | null; secondary?: string | null },
+    code?: string
   ): UniversityBrandOverrides {
     const id = typeof universityId === 'string' ? universityId.trim() : ''
     if (id === '') throw new Error('universityId 不能为空')
 
-    const current = this.readBrandOverrides()
+    const c = code ?? this.readCurrentDisciplineCode()
+    const current = this.readBrandOverrides(c)
     const prev = current[id] ?? { primary: null, secondary: null }
     const next: UniversityBrandOverrides = { ...current }
     next[id] = {
@@ -466,20 +854,108 @@ export class StoreService {
       secondary: override.secondary === undefined ? prev.secondary : override.secondary
     }
     const normalized = normalizeBrandOverrides(next)
-    writeJsonAtomic(this.universityBrandOverridesPath(), normalized)
+    writeJsonAtomic(this.brandOverridePaths(c)[0]!, normalized)
     return normalized
   }
 
   /** 清除单校全部手填配色（回落到库内官方色）；幂等，返回最新全量 */
-  clearBrandOverride(universityId: string): UniversityBrandOverrides {
+  clearBrandOverride(universityId: string, code?: string): UniversityBrandOverrides {
     const id = typeof universityId === 'string' ? universityId.trim() : ''
     if (id === '') throw new Error('universityId 不能为空')
-    const current = this.readBrandOverrides()
+    const c = code ?? this.readCurrentDisciplineCode()
+    const current = this.readBrandOverrides(c)
     if (!(id in current)) return current
     const next: UniversityBrandOverrides = { ...current }
     delete next[id]
-    writeJsonAtomic(this.universityBrandOverridesPath(), next)
+    writeJsonAtomic(this.brandOverridePaths(c)[0]!, next)
     return next
+  }
+
+  // ===== V4：多专业（种子 disciplines.json + 当前选择 discipline.json + 证据库）=====
+
+  /**
+   * 专业目录（种子 public/disciplines.json，只读）。
+   * 文件缺失或脏数据 → `normalizeDisciplineCatalog` 内置最小目录（只含中性兜底 0000）；**永不抛错**。
+   */
+  readDisciplineCatalog(): DisciplineCatalog {
+    try {
+      const seedPath = getSeedPath('disciplines.json')
+      if (!fs.existsSync(seedPath)) return normalizeDisciplineCatalog(null)
+      return normalizeDisciplineCatalog(JSON.parse(fs.readFileSync(seedPath, 'utf-8')) as unknown)
+    } catch {
+      return normalizeDisciplineCatalog(null)
+    }
+  }
+
+  /** 当前专业代码（userData/data/discipline.json，唯一、不分学科）；非法或未启用 → defaultCode → 中性兜底 '0000' */
+  readCurrentDisciplineCode(): string {
+    const catalog = this.readDisciplineCatalog()
+    const raw = readJson<unknown>(this.disciplineCodePath(), null)
+    const current = raw && typeof raw === 'object' ? (raw as { current?: unknown }).current : undefined
+    if (typeof current === 'string' && current !== '') {
+      const hit = findDiscipline(catalog, current)
+      if (hit && hit.enabled === true) return hit.code
+    }
+    const def = findDiscipline(catalog, catalog.defaultCode)
+    if (def && def.enabled === true) return def.code
+    return DEFAULT_DISCIPLINE_CODE
+  }
+
+  /** 写当前专业：校验「目录内存在 + enabled」后原子写 { schemaVersion:1, current, updatedAt:ISO } */
+  writeCurrentDisciplineCode(code: string): void {
+    const target = typeof code === 'string' ? code.trim() : ''
+    if (target === '') throw new Error('专业代码不能为空')
+    const hit = findDiscipline(this.readDisciplineCatalog(), target)
+    if (!hit) throw new Error(`专业不存在（code=${target}）`)
+    if (hit.enabled !== true) throw new Error(`该专业暂未开放（${hit.name}）`)
+    writeJsonAtomic(this.disciplineCodePath(), {
+      schemaVersion: 1,
+      current: hit.code,
+      updatedAt: new Date().toISOString()
+    })
+  }
+
+  /** code 给定且「目录内存在 + enabled」→ 它；否则回落 discipline.json → defaultCode → '0810' */
+  resolveDisciplineCode(code?: string | null): string {
+    if (typeof code === 'string' && code !== '') {
+      const hit = findDiscipline(this.readDisciplineCatalog(), code)
+      if (hit && hit.enabled === true) return hit.code
+    }
+    return this.readCurrentDisciplineCode()
+  }
+
+  /**
+   * 证据库（public/discipline-rankings.json，只读）。按 mtimeMs 失效的内存缓存。
+   * 缺失 / 损坏 / 结构非法 → null（tierOf 对 null 一律返回 null，绝不猜档）。
+   */
+  readDisciplineRankings(): DisciplineRankings | null {
+    const filePath = getSeedPath('discipline-rankings.json')
+    let mtimeMs = -1
+    try {
+      mtimeMs = fs.statSync(filePath).mtimeMs
+    } catch {
+      rankingsCache = null
+      return null
+    }
+    if (rankingsCache && rankingsCache.filePath === filePath && rankingsCache.mtimeMs === mtimeMs) {
+      return rankingsCache.data
+    }
+    let data: DisciplineRankings | null = null
+    try {
+      const parsed = JSON.parse(fs.readFileSync(filePath, 'utf-8')) as unknown
+      if (parsed && typeof parsed === 'object' && Array.isArray((parsed as { disciplines?: unknown }).disciplines)) {
+        data = parsed as DisciplineRankings
+      }
+    } catch {
+      data = null
+    }
+    rankingsCache = { filePath, mtimeMs, data }
+    return data
+  }
+
+  /** 某院校在某专业的档位（**派生值**，绝不写进院校库）；匹配不到 → null（界面显示「未入选」） */
+  tierForUniversity(code: string, universityName: string | null | undefined): DisciplineTier | null {
+    return tierOf(this.readDisciplineRankings(), code, universityName)
   }
 
   /** 图片缓存目录 userData/uni-cache/（不存在则递归创建） */
@@ -489,6 +965,107 @@ export class StoreService {
       fs.mkdirSync(dir, { recursive: true })
     }
     return dir
+  }
+
+  /**
+   * 用户自定义院校图片目录 userData/uni-images/ 的路径。
+   * 只求路径、不创建 —— 读取链路靠 fs.existsSync 判空，避免每次取图都产生副作用。
+   */
+  getUniImagesDir(): string {
+    return path.join(app.getPath('userData'), 'uni-images')
+  }
+
+  /** 确保并返回用户自定义院校图片目录（仅「打开目录」时创建） */
+  ensureUniImagesDir(): string {
+    const dir = this.getUniImagesDir()
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true })
+    }
+    return dir
+  }
+
+  // ===== V4：节假日与调休（种子 public/holidays-cn.json + 用户覆盖 holidays.json）=====
+
+  /**
+   * 读取节日种子原文（public/holidays-cn.json；打包态 dist/holidays-cn.json）。
+   * 参照 readSeedLibrary 的写法：existsSync + JSON.parse，任何异常 → null。
+   */
+  private readSeedHolidaysRaw(): unknown {
+    try {
+      const seedPath = getSeedPath('holidays-cn.json')
+      if (!fs.existsSync(seedPath)) return null
+      return JSON.parse(fs.readFileSync(seedPath, 'utf-8')) as unknown
+    } catch {
+      return null
+    }
+  }
+
+  /** 读取用户节假日文件（缺失 / 脏数据 → 归一化空文件对象；不写盘） */
+  readHolidayFile(): HolidayFile {
+    return normalizeHolidayFile(readJson<unknown>(this.holidaysPath(), null))
+  }
+
+  /**
+   * 最终快照：种子 ∪ 用户文件 ∪ 兜底规则（主进程合并完毕，渲染层零判断）。
+   * 学期跨度由 term.json 现算（termWeekBounds），据此判定 fallbackYears（无官方数据的年份）。
+   */
+  readHolidaySnapshot(): HolidaySnapshot {
+    const term = this.readTerm()
+    const bounds = termWeekBounds(term.startDate, term.weeks)
+    // P0-①：校级假日层按用户所在学校生效（ui-prefs.school；缺省为空 → 仅展示国家统一节假日）
+    return composeHolidaySnapshot(
+      this.readSeedHolidaysRaw(),
+      readJson<unknown>(this.holidaysPath(), null),
+      bounds.start,
+      bounds.end,
+      readUiPrefs().school
+    )
+  }
+
+  /** 稀疏日期表（提醒链路 / 今日视图唯一消费入口） */
+  readHolidayDays(): Record<string, HolidayDay> {
+    return this.readHolidaySnapshot().days
+  }
+
+  /**
+   * 单日覆盖（写入 holidays.json 的 overrides，最高优先级）：
+   * - 校验日期；非法 throw（中文消息）
+   * - 移除同 date 旧条目后 push 新条目（origin:'user'）→「后者胜」且同值重复调用字节一致（幂等）
+   * - 用户文件不存在时**此时才创建**（schemaVersion:1 / version:'' / years:{}）
+   * - 原子落盘后返回最新全量快照
+   */
+  setHolidayOverride(input: { date: string; kind: HolidayKind; name?: string; asWeekday?: Weekday }): HolidaySnapshot {
+    if (!isValidDateStr(input.date)) throw new Error('日期必须为 YYYY-MM-DD 格式')
+    const file = this.readHolidayFile()
+    const overrides = file.overrides.filter((o) => o.date !== input.date)
+    const entry: HolidayDay = { date: input.date, kind: input.kind, origin: 'user' }
+    if (typeof input.name === 'string' && input.name !== '') entry.name = input.name
+    if (typeof input.asWeekday === 'number') entry.asWeekday = input.asWeekday
+    overrides.push(entry)
+    const next: HolidayFile = {
+      schemaVersion: 1,
+      version: file.version,
+      updatedAt: new Date().toISOString().slice(0, 10),
+      years: file.years,
+      overrides
+    }
+    writeJsonAtomic(this.holidaysPath(), next)
+    return this.readHolidaySnapshot()
+  }
+
+  /** 清除某日覆盖（恢复官方数据）；overrides 内无该 date → 直接返回快照、不写盘（幂等） */
+  clearHolidayOverride(date: string): HolidaySnapshot {
+    const file = this.readHolidayFile()
+    if (!file.overrides.some((o) => o.date === date)) return this.readHolidaySnapshot()
+    const next: HolidayFile = {
+      schemaVersion: 1,
+      version: file.version,
+      updatedAt: new Date().toISOString().slice(0, 10),
+      years: file.years,
+      overrides: file.overrides.filter((o) => o.date !== date)
+    }
+    writeJsonAtomic(this.holidaysPath(), next)
+    return this.readHolidaySnapshot()
   }
 
   // ===== plans =====
@@ -539,10 +1116,20 @@ export class StoreService {
     return {
       remindAdvanceMinutes:
         typeof s.remindAdvanceMinutes === 'number' && Number.isFinite(s.remindAdvanceMinutes)
-          ? Math.max(0, Math.round(s.remindAdvanceMinutes))
+          ? Math.round(Math.min(120, Math.max(0, s.remindAdvanceMinutes)) / 5) * 5
           : DEFAULT_SETTINGS.remindAdvanceMinutes,
       soundEnabled: typeof s.soundEnabled === 'boolean' ? s.soundEnabled : DEFAULT_SETTINGS.soundEnabled,
-      soundId: s.soundId === 'ding' || s.soundId === 'bell' || s.soundId === 'chime' ? s.soundId : DEFAULT_SETTINGS.soundId,
+      soundId:
+        s.soundId === 'ding' ||
+        s.soundId === 'bell' ||
+        s.soundId === 'chime' ||
+        s.soundId === 'sunrise' ||
+        s.soundId === 'harp' ||
+        s.soundId === 'marimba' ||
+        s.soundId === 'glass' ||
+        s.soundId === 'warm'
+          ? s.soundId
+          : DEFAULT_SETTINGS.soundId,
       trayEnabled: typeof s.trayEnabled === 'boolean' ? s.trayEnabled : DEFAULT_SETTINGS.trayEnabled,
       // V3.2 终审 A：一次性值迁移 —— 存量 periodTimes 不是 7 段（旧 5 段默认）即用确认值覆盖；
       // 字段集不变（硬约束 C1 仍是 6 个字段），只改值。

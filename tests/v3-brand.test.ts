@@ -17,7 +17,7 @@ import {
 import type { BrandTheme } from '../src/types'
 
 describe('v3-brand 四态回退', () => {
-  it('brand 为 null → 主色回退 #003690，其余色由主色派生，且 isFallback = true', () => {
+  it('brand 为 null → 主色回退中性兜底蓝（FALLBACK_BRAND），其余色由主色派生，且 isFallback = true', () => {
     const b = resolveBrand(null)
     expect(b.primary).toBe(FALLBACK_BRAND)
     expect(b.isFallback).toBe(true)
@@ -162,7 +162,7 @@ describe('v3-brand 颜色纯函数', () => {
     expect(mixHex('#000000', '#ffffff', 0.5)).toBe('#808080')
   })
 
-  it('mixHex 单侧非法时回退到另一侧；两侧非法回退 #003690', () => {
+  it('mixHex 单侧非法时回退到另一侧；两侧非法回退中性兜底蓝（FALLBACK_BRAND）', () => {
     expect(mixHex('bad', '#ffffff', 1)).toBe('#ffffff')
     expect(mixHex('#000000', 'bad', 0)).toBe('#000000')
     expect(mixHex('bad', 'bad', 0.5)).toBe(FALLBACK_BRAND)
@@ -172,7 +172,7 @@ describe('v3-brand 颜色纯函数', () => {
     expect(hexToRgba('#660874', 0.18)).toBe('rgba(102, 8, 116, 0.18)')
     expect(hexToRgba('#000000', 0)).toBe('rgba(0, 0, 0, 0)')
     expect(hexToRgba('#ffffff', 5)).toBe('rgba(255, 255, 255, 1)')
-    expect(hexToRgba('bad')).toBe('rgba(0, 54, 144, 1)')
+    expect(hexToRgba('bad')).toBe('rgba(46, 90, 172, 1)')
   })
 
   it('hueRotate：旋转 360° 回到原色，旋转 40° 色相改变', () => {

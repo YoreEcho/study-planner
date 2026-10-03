@@ -65,10 +65,26 @@ describe('终审 A · 作息 7 行', () => {
     expect(rows[6]).toEqual({ label: '13-14', start: '21:00', end: '21:50' })
   })
 
-  it('buildRows 在 periodTimes 缺失 / 只有旧 5 段时仍补到 7 行（行数不抖）', () => {
-    expect(buildRows([])).toHaveLength(7)
-    expect(buildRows(PERIODS.slice(0, 5))).toHaveLength(7)
-    expect(buildRows(PERIODS.slice(0, 5))[6]).toEqual({ label: '13-14', start: '', end: '' })
+  it('buildRows 行数 = periodTimes 实际段数（P0-② 动态，不再锁 7 行）', () => {
+    expect(buildRows([])).toHaveLength(0)
+    expect(buildRows(PERIODS.slice(0, 5))).toHaveLength(5)
+    expect(buildRows(PERIODS.slice(0, 5)).map((r) => r.label)).toEqual(['1-2', '3-4', '5-6', '7-8', '9-10'])
+    expect(buildRows(PERIODS)).toHaveLength(7)
+  })
+
+  it('P0-② 8 段作息：buildRows 产出 8 行、rowIndexForCourse 命中第 8 行（periods 15-16）', () => {
+    const eight: PeriodMapping[] = [
+      ...PERIODS,
+      // ★ 必须标PeriodMapping：否则字面量里的 [15, 16] 被推断成 number[]，赋不进 [number, number] 元组
+      { periods: [15, 16], start: '22:00', end: '23:50' } satisfies PeriodMapping
+    ]
+    expect(buildRows(eight)).toHaveLength(8)
+    // 第 8 行标签
+    expect(buildRows(eight)[7]).toEqual({ label: '15-16', start: '22:00', end: '23:50' })
+    // periodRaw「第15-16节」命中行 7
+    expect(rowIndexForCourse(course({ courseName: '晚课', periodRaw: '第15-16节' }), eight)).toBe(7)
+    // 时间匹配命中第 8 行
+    expect(rowIndexForCourse(course({ courseName: '晚课2', startTime: '22:00', endTime: '23:50' }), eight)).toBe(7)
   })
 
   it('store 默认作息与渲染层兜底同为 7 段（一次性值迁移的迁移目标）', () => {

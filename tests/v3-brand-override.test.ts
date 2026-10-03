@@ -1,6 +1,11 @@
 /**
  * V3 增量：院校官方配色手工填写槽位
  * - 覆盖层独立 JSON（university-brand-overrides.json），绝不进 universities.json / settings.json
+ *
+ * ⚠️ V4 路径变更：覆盖层也按专业分文件，默认专业 0810 的**唯一写入目标**是
+ * `university-brand-overrides-0810.json`；legacy `university-brand-overrides.json`
+ * 仅在 code === '0810' 时作为**只读回退**参与候选链（electron/store.ts:443 disciplineAware）。
+ * 因此落盘类断言改指新文件，「legacy 回退仍有效」另用零迁移用例守住。
  * - normalizeBrandOverrides 脏数据剔除
  * - applyBrandOverrides 读取时合并（最高优先级，返回新对象）
  * - StoreService.writeBrandOverride / clearBrandOverride 往返
@@ -154,9 +159,12 @@ describe('applyBrandOverrides', () => {
   })
 })
 
-describe('StoreService 手填配色覆盖层往返', () => {
-  const overridesPath = path.join(store.getDataDir(), 'university-brand-overrides.json')
+/** V4 写入目标：默认专业 0810 的覆盖层文件名（candidate 链 [0]） */
+const overridesPath0810 = path.join(store.getDataDir(), 'university-brand-overrides-0810.json')
+/** legacy 命名：仅 0810 参与只读回退（candidate 链 [1]），V4 起不再被写入 */
+const overridesPath = path.join(store.getDataDir(), 'university-brand-overrides.json')
 
+describe('StoreService 手填配色覆盖层往返', () => {
   it('writeBrandOverride 写后读回，且只落盘合法 hex', () => {
     const next = store.writeBrandOverride('a', { primary: '#AABBCC', secondary: null })
     expect(next.a).toEqual({ primary: '#AABBCC', secondary: null })
@@ -189,10 +197,12 @@ describe('StoreService 手填配色覆盖层往返', () => {
     expect(store.clearBrandOverride('x')).toEqual(cleared)
   })
 
+  // 为什么路径变了：脏数据要打在 candidate 链 [0]（university-brand-overrides-0810.json）上
+  // 才会被真正读到；打在 legacy 上会被 [0] 挡住，用例形同虚设（V4 之前的写法已失效）。
   it('脏数据（非法 hex / 非对象）落盘后被归一化剔除', () => {
     const fsMod = require('node:fs') as typeof import('node:fs')
     fsMod.writeFileSync(
-      overridesPath,
+      overridesPath0810,
       JSON.stringify({
         good: { primary: '#aabbcc', secondary: null },
         bad: { primary: 'red', secondary: 42 },
@@ -206,10 +216,34 @@ describe('StoreService 手填配色覆盖层往返', () => {
     expect(read.good).toEqual({ primary: '#aabbcc', secondary: null })
   })
 
+  // 为什么路径变了：V4 的写入目标是 university-brand-overrides-0810.json，
+  // 只删 legacy 文件的话新文件仍在磁盘上，读回必然非空。两个候选都要清干净。
   it('文件缺失 → 返回空对象且不抛错', () => {
     const fsMod = require('node:fs') as typeof import('node:fs')
+    if (fsMod.existsSync(overridesPath0810)) fsMod.rmSync(overridesPath0810)
     if (fsMod.existsSync(overridesPath)) fsMod.rmSync(overridesPath)
     expect(store.readBrandOverrides()).toEqual({})
+  })
+
+  it('零迁移：只有 legacy 覆盖层文件时仍能读到，且只读不写', () => {
+    const fsMod = require('node:fs') as typeof import('node:fs')
+    if (fsMod.existsSync(overridesPath0810)) fsMod.rmSync(overridesPath0810)
+    // legacy 覆盖层文件只映射默认专业（DEFAULT_DISCIPLINE_CODE='0000'），
+    // 故显式读 '0000'；并清掉 0000 候选①，避免残留文件抢在 legacy 前命中。
+    const overridesPath0000 = path.join(store.getDataDir(), 'university-brand-overrides-0000.json')
+    if (fsMod.existsSync(overridesPath0000)) fsMod.rmSync(overridesPath0000)
+    fsMod.writeFileSync(
+      overridesPath,
+      JSON.stringify({ legacyOnly: { primary: '#123456', secondary: null } }),
+      'utf-8'
+    )
+    try {
+      expect(store.readBrandOverrides('0000').legacyOnly).toEqual({ primary: '#123456', secondary: null })
+      // 命中 legacy 直接返回，不写盘 —— 老用户首次启动不会被「迁移」出新文件
+      expect(fsMod.existsSync(overridesPath0810)).toBe(false)
+    } finally {
+      if (fsMod.existsSync(overridesPath)) fsMod.rmSync(overridesPath)
+    }
   })
 
   it('universityId 为空 → 抛错（写与清一致）', () => {
@@ -217,14 +251,20 @@ describe('StoreService 手填配色覆盖层往返', () => {
     expect(() => store.clearBrandOverride('   ')).toThrow()
   })
 
-  it('独立文件：不污染 universities.json 与 settings.json', () => {
+  it('独立文件：不污染 universities-0810.json（legacy universities.json）与 settings.json', () => {
     const fsMod = require('node:fs') as typeof import('node:fs')
     store.writeBrandOverride('z', { primary: '#abcdef', secondary: null })
-    const uniPath = path.join(store.getDataDir(), 'universities.json')
+    // V4 起院校库也按专业命名，两个名字都查一遍
+    const uniPaths = [
+      path.join(store.getDataDir(), 'universities-0810.json'),
+      path.join(store.getDataDir(), 'universities.json')
+    ]
     const settingsPath = path.join(store.getDataDir(), 'settings.json')
-    const uniText = fsMod.existsSync(uniPath) ? fsMod.readFileSync(uniPath, 'utf-8') : ''
+    for (const uniPath of uniPaths) {
+      const uniText = fsMod.existsSync(uniPath) ? fsMod.readFileSync(uniPath, 'utf-8') : ''
+      expect(uniText.includes('#abcdef')).toBe(false)
+    }
     const settingsText = fsMod.existsSync(settingsPath) ? fsMod.readFileSync(settingsPath, 'utf-8') : ''
-    expect(uniText.includes('#abcdef')).toBe(false)
     expect(settingsText.includes('#abcdef')).toBe(false)
   })
 })

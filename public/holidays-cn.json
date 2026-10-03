@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 2,
+  "version": "2026.3",
+  "updatedAt": "2026-10-01",
+  "priority": ["userOverride", "schoolLayer", "nationalYear", "fallbackRule"],
+  "priorityNote": "判定某一天的性质时按此顺序取第一个命中项：用户手动覆盖（overrides）> 校级差异层（schoolLayer）> 国务院年度数据（years）> 公历固定假兜底规则。",
+  "source": {
+    "national": {
+      "name": "国务院办公厅《关于 2026 年部分节假日安排的通知》",
+      "publisher": "国务院办公厅",
+      "publishedAt": "2025-11-04",
+      "url": "https://www.gov.cn/zhengce/content/202511/content_7048000.htm"
+    },
+    "school": {
+      "name": "北京交通大学《关于 2026 年中秋节、国庆节放假安排的通知》",
+      "publisher": "北京交通大学 学校办公室（海淀校区）",
+      "publishedAt": "2026-09-01",
+      "retrievedAt": "2026-10-01",
+      "url": "https://www.bjtu.edu.cn/（校内公告，检索自校内通知转载）",
+      "quotes": [
+        "9 月 25 日（星期五）至 10 月 7 日（星期三）放假。",
+        "9 月 20 日（星期日）、10 月 10 日（星期六）正常休息。",
+        "以上节假日涉及的具体教学安排，由教学运行中心另行通知。",
+        "原安排在 10 月 5 日 - 7 日的课程不统一安排补课。"
+      ]
+    },
+    "legalBasis": {
+      "name": "《全国年节及纪念日放假办法》（2024-11-10 国务院令第 793 号修订，2025-01-01 起施行）",
+      "note": "第七条法定假日为：元旦 1 天（1 月 1 日）、春节 4 天（农历除夕与正月初一至初三）、清明 1 天（农历清明当日）、劳动节 2 天（5 月 1 日、2 日）、端午 1 天（农历端午当日）、中秋 1 天（农历中秋当日）、国庆 3 天（10 月 1 日、2 日、3 日）。据此，公历固定且不依赖农历的法定假仅：1/1、5/1、5/2、10/1、10/2、10/3 —— 这六个日期构成「无年度数据时的兜底规则」。"
+    }
+  },
+  "fieldNotes": {
+    "kind": "holiday = 当日无课；workday = 当日有课（调休上班或校历安排的上课日）。普通日不写入本表。",
+    "asWeekday": "仅 workday 有意义。null / 缺省 = 按该日自然星期上课（10/10 周六 → 周六课表）；1-7 = 按指定星期的课表上课（如教务通知「10/10 补周三的课」则填 3）。国务院通知只规定「上班」，未规定「补哪天的课」；应用不替学校推断。",
+    "origin": "national = 国务院年度安排；school = 校级校历差异；user = 用户在设置页手改（写入 userData/data/holidays.json 的 overrides）。",
+    "confidence": "缺省/confirmed = 已有确证依据（国务院通知或学校明文通知）。tentative = 口径存在冲突或未经最终确认 —— 一律按保守方向处理（有课日仍按有课日），界面打「待确认」角标并提示自行核对教务通知。仅作界面提示，不改变任何判定结果。",
+    "conservativeRule": "任何未确证的日期一律按普通日处理 —— 宁可多课/多提醒，不可漏课/漏提醒。",
+    "workdaySemantics": "workday 不抑制任何提醒，且当日所有 weekly 条目按「生效星期」匹配（见 docs/V4-P1-节假日与调休规格.md §3）。"
+  },
+  "years": {
+    "2026": {
+      "layer": "national",
+      "source": "国务院办公厅《关于 2026 年部分节假日安排的通知》（2025-11-04）",
+      "days": [
+        { "date": "2026-01-01", "kind": "holiday", "name": "元旦" },
+        { "date": "2026-01-02", "kind": "holiday", "name": "元旦" },
+        { "date": "2026-01-03", "kind": "holiday", "name": "元旦" },
+        { "date": "2026-01-04", "kind": "workday", "name": "元旦调休上班" },
+
+        { "date": "2026-02-15", "kind": "holiday", "name": "春节" },
+        { "date": "2026-02-16", "kind": "holiday", "name": "春节" },
+        { "date": "2026-02-17", "kind": "holiday", "name": "春节" },
+        { "date": "2026-02-18", "kind": "holiday", "name": "春节" },
+        { "date": "2026-02-19", "kind": "holiday", "name": "春节" },
+        { "date": "2026-02-20", "kind": "holiday", "name": "春节" },
+        { "date": "2026-02-21", "kind": "holiday", "name": "春节" },
+        { "date": "2026-02-22", "kind": "holiday", "name": "春节" },
+        { "date": "2026-02-23", "kind": "holiday", "name": "春节" },
+        { "date": "2026-02-14", "kind": "workday", "name": "春节调休上班" },
+        { "date": "2026-02-28", "kind": "workday", "name": "春节调休上班" },
+
+        { "date": "2026-04-04", "kind": "holiday", "name": "清明节" },
+        { "date": "2026-04-05", "kind": "holiday", "name": "清明节" },
+        { "date": "2026-04-06", "kind": "holiday", "name": "清明节" },
+
+        { "date": "2026-05-01", "kind": "holiday", "name": "劳动节" },
+        { "date": "2026-05-02", "kind": "holiday", "name": "劳动节" },
+        { "date": "2026-05-03", "kind": "holiday", "name": "劳动节" },
+        { "date": "2026-05-04", "kind": "holiday", "name": "劳动节" },
+        { "date": "2026-05-05", "kind": "holiday", "name": "劳动节" },
+        { "date": "2026-05-09", "kind": "workday", "name": "劳动节调休上班" },
+
+        { "date": "2026-06-19", "kind": "holiday", "name": "端午节" },
+        { "date": "2026-06-20", "kind": "holiday", "name": "端午节" },
+        { "date": "2026-06-21", "kind": "holiday", "name": "端午节" },
+
+        { "date": "2026-09-25", "kind": "holiday", "name": "中秋节" },
+        { "date": "2026-09-26", "kind": "holiday", "name": "中秋节" },
+        { "date": "2026-09-27", "kind": "holiday", "name": "中秋节" },
+
+        { "date": "2026-09-20", "kind": "workday", "name": "国庆调休上班" },
+        { "date": "2026-10-01", "kind": "holiday", "name": "国庆节" },
+        { "date": "2026-10-02", "kind": "holiday", "name": "国庆节" },
+        { "date": "2026-10-03", "kind": "holiday", "name": "国庆节" },
+        { "date": "2026-10-04", "kind": "holiday", "name": "国庆节" },
+        { "date": "2026-10-05", "kind": "holiday", "name": "国庆节" },
+        { "date": "2026-10-06", "kind": "holiday", "name": "国庆节" },
+        { "date": "2026-10-07", "kind": "holiday", "name": "国庆节" },
+        { "date": "2026-10-10", "kind": "workday", "name": "国庆调休上班" }
+      ]
+    }
+  },
+  "schoolLayer": {
+    "enabled": true,
+    "school": "北京交通大学",
+    "scopeNote": "仅当用户在设置页把「所在学校」设为北京交通大学时生效；其他学校此层为空，行为与仅用国务院层一致。",
+    "differences": [
+      {
+        "date": "2026-09-09", "kind": "holiday", "name": "校庆停课（130 周年）",
+        "origin": "school",
+        "evidence": "校庆教学工作调整：9 月 9 日、10 日全校（海淀/威海/唐山）课程停课 2 天"
+      },
+      {
+        "date": "2026-09-10", "kind": "holiday", "name": "校庆停课（130 周年）",
+        "origin": "school",
+        "evidence": "同上"
+      },
+      {
+        "date": "2026-09-28", "kind": "holiday", "name": "秋假（校历）",
+        "origin": "school",
+        "evidence": "学校通知：9 月 25 日至 10 月 7 日放假（13 天），含 9 月 28-30 日"
+      },
+      {
+        "date": "2026-09-29", "kind": "holiday", "name": "秋假（校历）",
+        "origin": "school", "evidence": "同上"
+      },
+      {
+        "date": "2026-09-30", "kind": "holiday", "name": "秋假（校历）",
+        "origin": "school", "evidence": "同上"
+      },
+      {
+        "date": "2026-09-20", "kind": "workday", "name": "校历：正常休息（不调休补课）",
+        "asWeekday": 7, "origin": "school", "confidence": "tentative",
+        "evidence": "学校通知：「9 月 20 日（星期日）、10 月 10 日（星期六）正常休息」。保守处理：本日仍标记为「有课日」，按自然星期日课表匹配；若本人当日无周日课则等效于休息。与 10/10 同源、同存疑，故同样标 tentative。"
+      },
+      {
+        "date": "2026-10-10", "kind": "workday", "name": "校历：正常休息（不调休补课）",
+        "asWeekday": 6, "origin": "school", "confidence": "tentative",
+        "evidence": "三说并存：① 校方通知（2026-09-01）「9 月 20 日（星期日）、10 月 10 日（星期六）正常休息」；② 校外转载「按第 4 教学周星期六课表执行」；③ 用户口述先为「调休要补一天的课」、2026-10-01 追答「10/10 可能没上课」。均不构成确证，故保守处理：标记为「有课日」，按自然星期六课表匹配，界面打「待确认」角标。10/10 属第 5 教学周，课程自带的 weeksRaw 周次过滤已能覆盖「周六课不含第 5 周」这一最常见情形，详见 unresolved[U1]。"
+      },
+      {
+        "date": "2026-10-05", "kind": "holiday", "name": "国庆节（校历：不补课）", "origin": "school",
+        "evidence": "学校通知：「原安排在 10 月 5 日 - 7 日的课程不统一安排补课」"
+      },
+      {
+        "date": "2026-10-06", "kind": "holiday", "name": "国庆节（校历：不补课）", "origin": "school", "evidence": "同上"
+      },
+      {
+        "date": "2026-10-07", "kind": "holiday", "name": "国庆节（校历：不补课）", "origin": "school", "evidence": "同上"
+      }
+    ]
+  },
+  "overrides": [],
+  "pendingYears": [
+    {
+      "year": 2027,
+      "reason": "国务院办公厅通常在当年 11 月发布次年安排；2027 年安排截至 2026-10-01 尚未发布。",
+      "expectedPublish": "2026-11"
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "U1",
+      "date": "2026-10-10",
+      "issue": "10/10 的教学安排有三种并存说法：① 北京交通大学官方通知（2026-09-01）「10 月 10 日（星期六）正常休息」，隐含无课；② 校外转载「按第 4 教学周星期六课表执行」，即按自然周六上课；③ 用户口述先为「调休要补一天的课」，2026-10-01 追答「10/10 可能没上课」。",
+      "currentDefault": "kind = workday、asWeekday = 6（按自然星期六课表）、confidence = tentative（界面「待确认」角标）",
+      "whySafe": "10/10 属第 5 教学周，课程条目自带 weeksRaw 周次过滤。若周六课不含第 5 周 → 当日自然显示为空，无需任何特殊处理；若含第 5 周 → 显示课程并带「待确认」角标。两条路径都不会漏课，符合 conservativeRule「宁可多显示，不可漏课」。",
+      "resolution": "四条互斥路径均已预留，且都不需要改代码：① 确认整日停课 → 在设置页对该日做单日覆盖「不上课」（只需写 overrides，本文件不动）；② 确认补某工作日的课 → 把本文件 schoolLayer 中该条 asWeekday 改为 1-7 对应值；③ 维持「按自然周六」→ 保持现状；④ 学校发布教学运行中心最终通知 → 将本条 confidence 改为 confirmed 并把三条依据收敛为一条。",
+      "impact": "仅影响 10/10 单日。"
+    }
+  ]
+}

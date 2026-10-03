@@ -5,9 +5,17 @@
 import type {
   CourseEntry,
   CourseParseResult,
+  CropperLaunchResult,
+  CropperPathInfo,
+  DisciplineCatalog,
+  DisciplineSnapshot,
+  DisciplineSwitchResult,
+  HolidayKind,
+  HolidaySnapshot,
   ImageImportResult,
   ImportantDay,
   ImportResult,
+  NewUniversityInput,
   OcrProgressEvent,
   PinDuration,
   PinState,
@@ -21,7 +29,8 @@ import type {
   UiPrefs,
   University,
   UniversityBrandOverrides,
-  UniversityImage
+  UniversityCustomImages,
+  Weekday
 } from './types'
 
 /** preload 暴露的 window.api 形状 */
@@ -83,6 +92,8 @@ export const importParseCourseTable = (filePath: string): Promise<CourseParseRes
 export const appSelectFile = (filters: { name: string; extensions: string[] }[]): Promise<SelectFileResult> =>
   invokeTyped<SelectFileResult>('app:selectFile', { filters })
 export const appOpenUserDataFolder = (): Promise<void> => invokeTyped<void>('app:openUserDataFolder')
+/** V3.3：打开用户自定义院校图片目录（userData/uni-images/，不存在则创建）；返回绝对路径 */
+export const appOpenUniImagesFolder = (): Promise<string> => invokeTyped<string>('app:openUniImagesFolder')
 /** V2 F21：选择图片并复制进 userData/theme/（bg=背景图 / logo=校徽） */
 export const appImportImage = (kind: 'bg' | 'logo'): Promise<ImageImportResult> =>
   invokeTyped<ImageImportResult>('app:importImage', { kind })
@@ -135,9 +146,14 @@ export const uniUnpin = (): Promise<PinState> => invokeTyped<PinState>('uni:unpi
  */
 export const uniNext = (): Promise<TodayUniversity> => invokeTyped<TodayUniversity>('uni:next', {})
 
-/** 跳过 24h 节流强制重下图片；失败返回 null */
-export const uniRefreshImage = (universityId: string): Promise<UniversityImage | null> =>
-  invokeTyped<UniversityImage | null>('uni:refreshImage', { universityId })
+/**
+ * 切到「当前院校」的下一张用户上传背景（手动「刷新背景」+ 自动轮播共用）。
+ * 返回 { index, count }：index = 新显示的第几张（0 起），count = 该校背景总数。
+ * 绝不联网；该校无任何自定义背景时 count=0、index=0。
+ */
+export const uniNextBackground = (
+  universityId: string
+): Promise<{ index: number; count: number }> => invokeTyped<{ index: number; count: number }>('uni:nextBackground', { universityId })
 
 /** 系统浏览器打开外链（仅 http / https） */
 export const uniOpenLink = (url: string): Promise<void> => invokeTyped<void>('uni:openLink', { url })
@@ -163,6 +179,46 @@ export const uniSetBrandOverride = (
 export const uniClearBrandOverride = (universityId: string): Promise<UniversityBrandOverrides> =>
   invokeTyped<UniversityBrandOverrides>('uni:clearBrandOverride', { universityId })
 
+/**
+ * V3.3：重新扫描用户自定义院校图片目录并广播换肤，返回各院校命中文件名。
+ * 用户在 userData/uni-images/ 放入或删除图片后调用即可立即生效。
+ */
+export const uniReloadImages = (): Promise<UniversityCustomImages> =>
+  invokeTyped<UniversityCustomImages>('uni:reloadImages')
+
+/**
+ * V3.4：新增一所院校 → 写入当前专业的用户库。
+ * 返回落库后的完整条目（**含最终 id**，可能与表单里建议的值不同，例如重名时会变成 xxx-2）。
+ */
+export const uniAddUniversity = (input: NewUniversityInput): Promise<University> =>
+  invokeTyped<University>('uni:addUniversity', input)
+
+/**
+ * V4.1：切换某所院校是否参与每日轮换池。false = 仅库内（仍可手动设为当前）。
+ * 返回最新全库（不含瞬态字段）。
+ */
+export const uniSetRotation = (universityId: string, inRotation: boolean): Promise<University[]> =>
+  invokeTyped<University[]>('uni:setRotation', { universityId, inRotation })
+
+/**
+ * V4.1：删除一所院校。**仅限用户自建 / 导入的**，内置种子院校会抛中文错误。
+ * 只删院校条目，磁盘上的校徽与背景图文件保留。返回剩余院校列表。
+ */
+export const uniRemoveUniversity = (universityId: string): Promise<University[]> =>
+  invokeTyped<University[]>('uni:removeUniversity', { universityId })
+
+// ===== V3.4 · 院校图片裁切工具 cropper:*（3 个；外部 Electron 应用）=====
+
+/** 当前解析到的裁切工具目录（供设置页显示「当前指向 / 未找到」） */
+export const cropperGetPath = (): Promise<CropperPathInfo> => invokeTyped<CropperPathInfo>('cropper:getPath')
+
+/** 手动指定目录；用户取消时返回当前解析结果（不抛错） */
+export const cropperPickPath = (): Promise<CropperPathInfo> => invokeTyped<CropperPathInfo>('cropper:pickPath')
+
+/** 启动裁切工具；已真 spawn 出进程时 started=true */
+export const cropperLaunch = (dir?: string): Promise<CropperLaunchResult> =>
+  invokeTyped<CropperLaunchResult>('cropper:launch', dir ? { dir } : {})
+
 // ===== V3 · 学期 term:*（2 个）=====
 
 /** 读取学期设置（默认 2026-09-07 / 18 周） */
@@ -171,6 +227,42 @@ export const termGet = (): Promise<TermSettings> => invokeTyped<TermSettings>('t
 /** 保存学期设置（校验日期合法、1 <= weeks <= 30） */
 export const termSet = (startDate: string, weeks: number): Promise<TermSettings> =>
   invokeTyped<TermSettings>('term:set', { startDate, weeks })
+
+// ===== V4 · 节假日 holiday:*（3 个）=====
+
+/** 读取节假日快照（种子 ∪ 用户覆盖 ∪ 兜底，主进程已合并完毕） */
+export const holidayGet = (): Promise<HolidaySnapshot> => invokeTyped<HolidaySnapshot>('holiday:get')
+
+/** 单日覆盖（改放假 / 改调休上课 / 自定义名称）；返回最新全量快照 */
+export const holidaySetOverride = (input: {
+  date: string
+  kind: HolidayKind
+  name?: string
+  asWeekday?: Weekday
+}): Promise<HolidaySnapshot> => invokeTyped<HolidaySnapshot>('holiday:setOverride', input)
+
+/** 清除某日覆盖（恢复为官方数据）；返回最新全量快照 */
+export const holidayClearOverride = (date: string): Promise<HolidaySnapshot> =>
+  invokeTyped<HolidaySnapshot>('holiday:clearOverride', { date })
+
+// ===== V4 · 专业 disc:*（3 个）=====
+
+/** 专业目录 + 排名政策 + 口径文案（设置页「当前专业」选择器的数据源；永不抛错） */
+export const discList = (): Promise<DisciplineCatalog> => invokeTyped<DisciplineCatalog>('disc:list')
+
+/**
+ * 当前专业快照：专业 + 今日院校 + 前沿方向 + 逐校档位。
+ * `today === null` 表示该专业院校库尚无数据（空库降级），**不是错误**，请勿弹错误提示。
+ */
+export const discGet = (dateStr?: string): Promise<DisciplineSnapshot> =>
+  invokeTyped<DisciplineSnapshot>('disc:get', dateStr ? { dateStr } : {})
+
+/**
+ * 切换专业。返回切换后的快照（含 previousCode）。
+ * 主进程写盘成功后会广播 `uni:updated{reason:'discipline'}`，订阅方会自动刷新。
+ */
+export const discSwitch = (code: string): Promise<DisciplineSwitchResult> =>
+  invokeTyped<DisciplineSwitchResult>('disc:switch', { code })
 
 // ===== V3 第二批 · 开机自启 app:*（2 个，系统级）=====
 
@@ -209,10 +301,12 @@ export function onWindowMaximizedChanged(callback: (isMaximized: boolean) => voi
   return api().on('win:maximizedChanged', (payload) => callback(Boolean(payload)))
 }
 
-/** 订阅院校数据变更（M→R）：pin / 取消 / 导入库 / 图片更新 → 重新 uniToday 并换肤 */
-export function onUniUpdated(callback: (payload: { reason: 'pin' | 'unpin' | 'library' | 'image' }) => void): () => void {
+/** 订阅院校数据变更（M→R）：pin / 取消 / 导入库 / 图片更新 / 切专业 → 重新取快照并换肤 */
+export function onUniUpdated(
+  callback: (payload: { reason: 'pin' | 'unpin' | 'library' | 'image' | 'discipline' }) => void
+): () => void {
   return api().on('uni:updated', (payload) => {
-    const p = payload as { reason?: 'pin' | 'unpin' | 'library' | 'image' }
+    const p = payload as { reason?: 'pin' | 'unpin' | 'library' | 'image' | 'discipline' }
     callback({ reason: p?.reason ?? 'library' })
   })
 }

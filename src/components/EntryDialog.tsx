@@ -3,6 +3,7 @@
  * - weekly/once 二选一联动校验（weekly 必填星期；once 必填日期）
  * - 分钟粒度时间（HH:mm）
  * - 提醒开关 + 单条提前分钟数（缺省用全局值）
+ * - 编辑态（initial 非空）提供「删除」入口（带确认），承接原时间表编辑的删除能力
  */
 import React, { useEffect, useState } from 'react'
 import Dialog from '@mui/material/Dialog'
@@ -23,8 +24,8 @@ import FormLabel from '@mui/material/FormLabel'
 import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
 import type { EntryType, PlanEntry, PlanInput, Settings, Weekday } from '../types'
-import { isValidDateStr, isValidHM, todayStr } from '../lib/dateUtils'
-import { planCreate, planUpdate, ipcErrorMessage } from '../ipc'
+import { isValidDateStr, isValidHM, todayStr, weekdayName } from '../lib/dateUtils'
+import { planCreate, planUpdate, planDelete, ipcErrorMessage } from '../ipc'
 
 interface EntryDialogProps {
   open: boolean
@@ -50,6 +51,12 @@ interface FormState {
   remindEnabled: boolean
   useCustomAdvance: boolean
   advanceMinutes: string
+}
+
+/** 提前量规整：四舍五入 snap 到 5 的倍数，钳 0..120（防御脏数据） */
+function snapAdvanceMinutes(v: number): number {
+  if (!Number.isFinite(v)) return 0
+  return Math.round(Math.min(120, Math.max(0, v)) / 5) * 5
 }
 
 function toForm(initial: PlanEntry | null, settings: Settings | null, prefill?: { weekday?: Weekday; startTime?: string; endTime?: string }): FormState {
@@ -109,11 +116,13 @@ const TYPE_OPTIONS: { value: EntryType; label: string }[] = [
 const EntryDialog: React.FC<EntryDialogProps> = ({ open, initial, settings, prefill, onClose, onSaved, onSnackbar }) => {
   const [form, setForm] = useState<FormState>(() => toForm(initial, settings, prefill))
   const [errors, setErrors] = useState<Record<string, string>>({})
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false)
 
   useEffect(() => {
     if (open) {
       setForm(toForm(initial, settings, prefill))
       setErrors({})
+      setConfirmDeleteOpen(false)
     }
   }, [open, initial, settings, prefill])
 
@@ -132,7 +141,7 @@ const EntryDialog: React.FC<EntryDialogProps> = ({ open, initial, settings, pref
     if (form.repeat === 'once' && !isValidDateStr(form.specificDate)) e.specificDate = '请填写合法日期（YYYY-MM-DD）'
     if (form.useCustomAdvance) {
       const n = Number(form.advanceMinutes)
-      if (!Number.isFinite(n) || n < 0 || n > 720) e.advanceMinutes = '提前分钟数须为 0-720'
+      if (!Number.isFinite(n) || n < 0 || n > 120) e.advanceMinutes = '提前分钟数须为 0-120'
     }
     setErrors(e)
     return Object.keys(e).length === 0
@@ -154,7 +163,7 @@ const EntryDialog: React.FC<EntryDialogProps> = ({ open, initial, settings, pref
       source: initial?.source ?? 'manual',
       remind: {
         enabled: form.remindEnabled,
-        advanceMinutes: form.useCustomAdvance ? Number(form.advanceMinutes) : undefined
+        advanceMinutes: form.useCustomAdvance ? snapAdvanceMinutes(Number(form.advanceMinutes)) : undefined
       }
     }
     try {
@@ -172,11 +181,26 @@ const EntryDialog: React.FC<EntryDialogProps> = ({ open, initial, settings, pref
     }
   }
 
+  /** 删除当前编辑中的条目（仅编辑态可用）：确认后删除 → 提示 → 刷新 → 关闭 */
+  const handleDelete = async (): Promise<void> => {
+    if (!initial) return
+    try {
+      await planDelete(initial.id)
+      onSnackbar(`已删除「${initial.title}」`, 'success')
+      setConfirmDeleteOpen(false)
+      await onSaved()
+      onClose()
+    } catch (err) {
+      onSnackbar(ipcErrorMessage(err), 'error')
+    }
+  }
+
   const defaultAdvance = settings?.remindAdvanceMinutes ?? 10
 
   return (
-    <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
-      <DialogTitle>{initial ? '编辑条目' : '新建条目'}</DialogTitle>
+    <>
+      <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
+        <DialogTitle>{initial ? '编辑条目' : '新建条目'}</DialogTitle>
       <DialogContent dividers>
         <Box sx={{ display: 'grid', gap: 2, pt: 0.5 }}>
           <TextField
@@ -305,6 +329,10 @@ const EntryDialog: React.FC<EntryDialogProps> = ({ open, initial, settings, pref
                     label="提前分钟"
                     value={form.advanceMinutes}
                     onChange={(e) => setField('advanceMinutes', e.target.value)}
+                    onBlur={() => {
+                      const raw = Number(form.advanceMinutes)
+                      setField('advanceMinutes', String(snapAdvanceMinutes(Number.isFinite(raw) ? raw : 0)))
+                    }}
                     sx={{ width: 130 }}
                     error={Boolean(errors.advanceMinutes)}
                     helperText={errors.advanceMinutes}
@@ -320,12 +348,38 @@ const EntryDialog: React.FC<EntryDialogProps> = ({ open, initial, settings, pref
         </Box>
       </DialogContent>
       <DialogActions>
+        {initial && (
+          <Button color="error" sx={{ mr: 'auto' }} onClick={() => setConfirmDeleteOpen(true)}>
+            删除
+          </Button>
+        )}
         <Button onClick={onClose}>取消</Button>
         <Button variant="contained" onClick={() => void handleSave()}>
           保存
         </Button>
       </DialogActions>
-    </Dialog>
+      </Dialog>
+
+      {/* ===== 删除确认（仅编辑态可见的「删除」按钮触发）===== */}
+      <Dialog open={confirmDeleteOpen} onClose={() => setConfirmDeleteOpen(false)} maxWidth="xs" fullWidth>
+        <DialogTitle>确认删除</DialogTitle>
+        <DialogContent>
+          <Typography>
+            将删除条目「{initial?.title}」（
+            {initial?.repeat === 'weekly'
+              ? `${weekdayName(initial?.weekday ?? 1)} ${initial?.startTime}-${initial?.endTime}`
+              : `${initial?.specificDate} ${initial?.startTime}-${initial?.endTime}`}
+            ）。此操作不可撤销。
+          </Typography>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setConfirmDeleteOpen(false)}>取消</Button>
+          <Button color="error" variant="contained" onClick={() => void handleDelete()}>
+            删除
+          </Button>
+        </DialogActions>
+      </Dialog>
+    </>
   )
 }
 

@@ -1,12 +1,12 @@
 /**
  * 品牌色纯函数（V3 §2.2 / §T01）
  * 铁律：组件层禁止硬编码品牌色，一律消费 resolveBrand 产出的 ResolvedBrand。
- * 唯一允许硬编码的颜色是本文件的 FALLBACK_BRAND（北京交通大学蓝 #003690）。
+ * 唯一允许硬编码的颜色是本文件的 FALLBACK_BRAND（中性兜底蓝 #2e5aac，不绑定任何具体院校）。
  */
 import type { BrandTheme, ResolvedBrand } from '../types'
 
-/** 全局回退品牌色：北京交通大学蓝（与 universities.json 的 rotation.fallbackBrand 一致） */
-export const FALLBACK_BRAND = '#003690'
+/** 全局回退品牌色：中性兜底蓝（未考证到官方色的院校统一回退到此，不绑定任何具体院校） */
+export const FALLBACK_BRAND = '#2e5aac'
 
 /** tint 派生：向白色混合的比例 */
 const TINT_MIX_RATIO = 0.88
@@ -30,7 +30,7 @@ const SECONDARY_MAX_LIGHTNESS = 0.72
  * 明度分流阈值：主色明度低于此值时「往暗走」，否则「往亮走」。
  *
  * 缘由（用户 2026-09-30 确认）：单一「向下加深」策略在深色主色上效果干净
- * （北交 #003690 → #02173C 是清爽深蓝），但在中调色主色上会压出暗浊的褐/浊色
+ * （中性兜底蓝 #2e5aac → 派生深蓝是清爽深蓝），但在中调色主色上会压出暗浊的褐/浊色
  * （西电 #AF2125 → #601417 偏褐、上交 #C8161E → #731014 发闷）。
  * 故按主色明度分流：深色主色继续加深，中亮主色改为同源提亮，两者都保持干净。
  */
@@ -173,7 +173,7 @@ export function hueRotate(hex: unknown, deg: number): string {
  * 同源第二色派生：色相不变，明度按主色深浅分流调整 + 饱和度微降。
  *
  * 分流规则（用户 2026-09-30 确认）：
- *   - 主色明度 < 0.35（深色主色，如北交蓝 #003690 L=0.28）→ 明度**下移** 0.18 → 清爽深蓝
+ *   - 主色明度 < 0.35（深色主色，如中性兜底蓝 #2e5aac L=0.28）→ 明度**下移** 0.18 → 清爽深蓝
  *   - 主色明度 ≥ 0.35（中亮主色，如西电红 #AF2125 L=0.41）→ 明度**上移** 0.16 → 干净的亮红
  * 单一「向下加深」会让中调色主色压出暗浊的褐/浊色（西电 → #601417 偏褐），故分流处理。
  *
@@ -229,7 +229,7 @@ const HUE_CLASH_THRESHOLD = 60
  * 四态回退：
  *   1. brand 四色齐 → primary/accent 用官方值，secondary 按撞色规则裁决
  *   2. brand 缺项 → 用 primary 派生（tint 混白 0.88，deep 混黑 0.42）
- *   3. brand === null 或 primary 非法 → 全部回退 #003690（isFallback = true）
+ *   3. brand === null 或 primary 非法 → 全部回退 FALLBACK_BRAND（#2e5aac，isFallback = true）
  * 返回的 ResolvedBrand 四色必非空，渲染层可直接使用，绝不会渲染出 undefined。
  */
 export function resolveBrand(brand: BrandTheme | null | undefined): ResolvedBrand {

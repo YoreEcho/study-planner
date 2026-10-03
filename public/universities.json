@@ -30,8 +30,8 @@
     "inRotation": "true = 参与主界面「每日轮播池」；false = 仅存在于院校库，用户在设置页可见并可通过「设为当前」手动指定，但不参与自动轮换。",
     "qsRank": "QS 世界大学排名，降级为补充标签：仅当 qsRank 为数字且 <= 300 时才在界面上显示「QS #N」标签，否则不显示（区间名次、未上榜、或名次在 300 名之外一律不显示）。",
     "motto": "仅记录学校官方现行校训；无官方校训者填 null。",
-    "brand": "colorCalibrated 为 false 时 brand 四色全部为 null，UI 应回退到北京交通大学蓝 #003690。",
-    "brandFallback": "#003690",
+    "brand": "colorCalibrated 为 false 时 brand 四色全部为 null，UI 应回退到中性兜底蓝 #2e5aac。",
+    "brandFallback": "#2e5aac",
     "ruanke": "软科 2025 中国最好学科排名（0810 信息与通信工程），为主界面主要展示的排名指标。rank = 全国名次；percentile = 层次百分位段；percentileInferred = true 表示百分位段为推算值待复核；notRanked = true 表示该校未进入该榜。",
     "ruankeDisplay": "展示规则：名次 + 百分位段同时显示，例如「软科第 3 · 前 3%」。"
   },
@@ -42,7 +42,7 @@
       "sysu",
       "whu"
     ],
-    "fallbackBrand": "#003690"
+    "fallbackBrand": "#2e5aac"
   },
   "universities": [
     {

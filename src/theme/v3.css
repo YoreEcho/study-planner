@@ -1,17 +1,17 @@
 /* =============================================================
  * 学习计划助手 v3 · 渲染层令牌与组件类（T03）
  * 所有品牌色一律消费 CSS 变量（运行时由 src/theme/brand.ts 注入），
- * 唯一首帧兜底为北京交通大学蓝 #003690 系（与 src/lib/brand.ts FALLBACK_BRAND 一致）。
+ * 唯一首帧兜底为中性兜底蓝 #2e5aac 系（与 src/lib/brand.ts FALLBACK_BRAND 一致）。
  * 严禁出现院校专属硬编码色（如清华紫 / 玫红 / 旧的谷歌蓝）。
  * ============================================================= */
 
 :root {
   /* —— 今日院校换肤变量（运行时由院校数据注入；此处为首帧兜底） —— */
-  --brand: #003690;          /* 院校主色 */
-  --brand-2: #00225C;        /* 大面积第二色（渐变伙伴）；撞色院校此处为同源深色 */
-  --brand-accent: #E03B22;   /* 官方辅助色原值，仅小面积点缀用 */
+  --brand: #2e5aac;          /* 院校主色（中性兜底蓝，未定院校时回退） */
+  --brand-2: #19315F;        /* 大面积第二色（渐变伙伴）；撞色院校此处为同源深色 */
+  --brand-accent: #19315F;   /* 官方辅助色原值，仅小面积点缀用 */
   --brand-tint: #E8EEF9;     /* 院校浅色底 */
-  --brand-deep: #00225C;     /* 院校深色（背景图遮罩） */
+  --brand-deep: #19315F;     /* 院校深色（背景图遮罩） */
 
   /* —— 三色规则（§5.5）：课程=品牌主色；任务=辅助色；考试=警告色（不随换肤） —— */
   --type-course: var(--brand);
@@ -431,7 +431,18 @@ html, body {
 .sched-title .t { font-size: 13px; font-weight: 600; }
 .sched-title .sub { font-size: 11px; color: var(--muted); margin-top: 2px; display: flex; gap: 8px; flex-wrap: wrap; }
 .sched-ops { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 11.5px; }
-.sched-empty { padding: 28px 8px; text-align: center; color: var(--muted); font-size: 13px; }
+/* 空态（今日放假 · X / 今日暂无计划）：楷体 + 加大字号 + 宽字距，安静但不寡淡。
+   KaiTi 为 Windows 中文系统自带书法体；回退到应用衬线令牌（Songti SC / SimSun）。
+   字号取 28px：左栏可用宽 ≈ 800px（窗口 1180 − 右栏 336 − 左右内边距 44），
+   最长样本「今日放假 · 国庆节」在此字号 + 3px 字距下约 250px，任何窗口宽度下都不会换行。 */
+.sched-empty {
+  padding: 34px 8px 38px;
+  text-align: center;
+  color: var(--muted);
+  font-family: 'KaiTi', 'STKaiti', '楷体', var(--font-serif);
+  font-size: 28px;
+  letter-spacing: 3px;
+}
 
 /* ============================ 课程表（T05：Grid 严格等高） ============================
  * 行高不等的根因：旧实现为 <table>，`.slot{min-height:46px}` 会把「有课行」撑到
@@ -449,7 +460,7 @@ html, body {
   width: 100%;
   height: 100%;
   grid-template-columns: 52px repeat(7, minmax(0, 1fr));
-  grid-template-rows: auto repeat(5, minmax(0, 1fr)); /* 表头 auto + 5 节严格 1fr 等分 */
+  grid-template-rows: auto repeat(7, minmax(46px, auto)); /* 表头 auto + 默认 7 节；实际行数由渲染层 inline gridTemplateRows 按节次段数动态覆盖 */
   gap: 3px;                                            /* 等价于旧 border-spacing: 3px */
   align-content: stretch;
 }
@@ -473,7 +484,6 @@ html, body {
   text-align: center;
 }
 .tt-head-cell.today { color: var(--brand); font-weight: 800; }
-.tt-head-cell.today::after { content: " ·今日"; font-size: 9px; }
 
 /* 格子：固定 1fr 高，内容超出则内部滚动（min-height:0 不能漏，
    否则一行塞多门课时内容会把 1fr 约束撑破 → 行高又回到不等） */
@@ -484,7 +494,6 @@ html, body {
   flex-direction: column;
   overflow: hidden;
 }
-.tt-slot-cell.today-col { border-radius: 8px; background: color-mix(in srgb, var(--brand) 3%, transparent); }
 .slot-stack {
   flex: 1;
   min-height: 0;
@@ -522,7 +531,6 @@ html, body {
 .tt .slot.b b, .slot.b b { color: var(--slot-b-fg); }
 .tt .slot.c, .slot.c { background: var(--slot-c-bg); border-color: color-mix(in srgb, var(--slot-c-fg) 24%, transparent); }
 .tt .slot.c b, .slot.c b { color: var(--slot-c-fg); }
-.tt .slot.today-cell, .tt-slot-cell.today-col .slot { border-color: var(--brand); }
 .tt-note {
   margin-top: 9px;
   font-size: 10.5px;
@@ -644,13 +652,11 @@ html, body {
 }
 /* 放大字体（浮层空间充裕） */
 .tt-zoom-grid .tt-head-cell { font-size: 12px; padding: 4px 0 7px; }
-.tt-zoom-grid .tt-head-cell.today::after { font-size: 10px; }
 .tt-zoom-grid .tt-time-cell { font-size: 11px; padding-top: 8px; }
 .tt-zoom-grid .tt-time-cell b { font-size: 13px; }
 .tt-zoom-grid .slot { padding: 7px 9px; border-radius: 8px; }
 .tt-zoom-grid .slot b { font-size: 12.5px; }
 .tt-zoom-grid .slot span { font-size: 10.5px; margin-top: 3px; }
-.tt-slot-cell.today-col { background: color-mix(in srgb, var(--brand) 4%, transparent); border-radius: 8px; }
 
 /* 图例 + 统计脚注 */
 .tt-zoom-legend {
@@ -718,19 +724,26 @@ html, body {
 }
 .hero-refresh:hover { background: rgba(255, 255, 255, 0.28); }
 
-/* 校徽底盘：白色实心圆 + 白色外环（分离背景）+ 品牌色内环（院校识别）
-   外径恒 82px，避免校徽压在渐变/校园图上对比度不足 */
+/* 校徽底盘：白色实心圆 + 白色外环（分离背景）
+   外径恒 82px，避免校徽压在渐变/校园图上对比度不足。
+   V3.3 修正（用户截图反馈：「校徽没填满圈、周围白色过多、还有紫色条」）：
+   - padding 8px → 2px：内容盒 62×62 → **74×74px**，校徽直径由 62px 提到 ~74px（占圆盘约 90%），
+     四周白边由 8px+2px 缩到 2px+2px。⚠️ 改 padding 必须同步改 src/lib/emblemFit.ts 与下方
+     .emblem-fit-* 的几何注释（62 → 74）。
+   - 删除 `inset 0 0 0 1.5px var(--brand)` 品牌色内环：inset box-shadow 的绘制层级**在子元素之下**，
+     而校徽图是内切于 padding box 的正方形 —— 内环只在四个**轴向**露出，四个**对角**被白图盖住，
+     渲染出来是 4 段互不相连的紫色弧，观感像渲染故障（即用户所说的「紫色条」）。
+     校徽图本身已是圆形构图，院校识别交给 .uni-name 即可，不再保留这条内环。 */
 .emblem-plate {
   flex: 0 0 auto;
   box-sizing: border-box;
   width: 82px; height: 82px;
-  padding: 8px;                       /* 四周留白，校徽不被裁切 */
+  padding: 2px;                       /* 极细留白：内容盒 74×74，校徽几乎顶满圆盘 */
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.96);
   /* 外环恒白：与任何品牌色渐变背景都能稳定分离（外环若用 var(--brand) 会融进 hero 背景） */
   border: 2px solid rgba(255, 255, 255, 0.9);
-  /* 品牌色退到内侧细环：只承担院校识别，不承担背景分离职责 */
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3), inset 0 0 0 1.5px var(--brand);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3);
   display: grid; place-items: center;
   overflow: hidden;
 }
@@ -751,13 +764,13 @@ html, body {
    contain 反而恰好完整可见，所以必须按真实宽高比分流，而不是一刀切 cover。
    注：当前真正下载进 uni-cache 的 bjtu / sjtu 恰好都是正方形（走 contain），
    因此验收时必须手动切到 ustc / hit / seu 这类横版院校（或在设置页上传横版图）才能看到裁切效果。
-   几何推导（底盘内容盒 = 82 - 2×8 padding - 2×2 border = **62×62px**）：
-   - .emblem-fit-left（横版）：cover 按**高度**撑满 ⇒ 缩放后 (62×ratio) × 62，宽度远超容器，
-     水平溢出被裁；object-position: left center 保留左起 62×62 区块 = **原图左侧 h×h 的正方形**，
+   几何推导（底盘内容盒 = 82 - 2×2 padding - 2×2 border = **74×74px**，V3.3 由 62 提升）：
+   - .emblem-fit-left（横版）：cover 按**高度**撑满 ⇒ 缩放后 (74×ratio) × 74，宽度远超容器，
+     水平溢出被裁；object-position: left center 保留左起 74×74 区块 = **原图左侧 h×h 的正方形**，
      正是圆形徽章所在的位置。右侧校名被裁掉是有意为之 —— hero 左列已有 .uni-name 大号校名，
      圆形徽章只承担视觉识别。
-   - .emblem-fit-top（竖版「上徽下名」）：cover 按**宽度**撑满 ⇒ 62 × (62/ratio) 高于容器，
-     纵向溢出被裁；object-position: center top 保留顶部 62×62 区块 = 顶部徽章方块。
+   - .emblem-fit-top（竖版「上徽下名」）：cover 按**宽度**撑满 ⇒ 74 × (74/ratio) 高于容器，
+     纵向溢出被裁；object-position: center top 保留顶部 74×74 区块 = 顶部徽章方块。
    - 未命中两类的（近正方形 / 尺寸未测得）不加类，沿用上面的 contain + 居中。
    圆形构图由底盘的 border-radius: 50% + overflow: hidden 提供，图片本身无需重复圆角。 */
 .emblem-plate .emblem-fit-left {
@@ -768,10 +781,12 @@ html, body {
   object-fit: cover;
   object-position: center top;
 }
-/* 小号底盘（设置页校徽预览）：按比例缩放，不硬套 82px */
+/* 小号底盘（设置页校徽预览）：按比例缩放，不硬套 82px。
+   padding 与大盘等比：2 / 82 ≈ 0.8 → 取 1px（原 4px 会让 34px 预览盘白白缩掉 1/3 直径，
+   与大盘的填充率对不上，同一个校徽在设置页和大盘看起来大小不一致） */
 .emblem-plate.sm {
   width: 34px; height: 34px;
-  padding: 4px;
+  padding: 1px;
   border-width: 1.5px;
   border-color: rgba(0, 0, 0, 0.12);
   box-shadow: none;
@@ -965,7 +980,6 @@ html, body {
   box-shadow: var(--shadow-card);
   padding: 14px 16px;
 }
-.panel.flush { padding: 0; overflow: hidden; }
 
 /* ---------- 外观 · 配色方案 ---------- */
 .opt {
@@ -1120,26 +1134,6 @@ html, body {
   font-weight: 700;
   box-shadow: 0 1px 3px rgba(0, 0, 0, .09);
 }
-.lib tr.pinned { background: var(--brand-tint) !important; }
-.lib tr.pinned .s-cn::after {
-  content: "当前";
-  font-size: 9.5px;
-  font-weight: 700;
-  color: #fff;
-  background: var(--brand);
-  border-radius: 4px;
-  padding: 1px 5px;
-  margin-left: 6px;
-}
-.ops .op-pin {
-  color: var(--brand);
-  font-weight: 700;
-  padding: 1px 6px;
-  border-radius: 5px;
-  border: 1px solid rgba(102, 8, 116, .28);
-  cursor: pointer;
-}
-.ops .op-pin:hover { background: var(--brand); color: #fff; border-color: var(--brand); }
 
 /* ---------- 院校库 · 搜索 + 筛选 ---------- */
 .lib-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
@@ -1194,58 +1188,6 @@ table.lib th {
 }
 table.lib td { padding: 8px; border-bottom: 1px solid var(--line-2); vertical-align: middle; }
 table.lib tbody tr:hover td { background: #FBFAFD; }
-table.lib .s-cn { font-weight: 700; font-size: 12.5px; }
-table.lib .s-en { font-size: 10px; color: var(--muted); }
-table.lib .s-mt {
-  font-family: var(--font-serif);
-  font-size: 10.5px;
-  color: var(--muted);
-  margin-top: 3px;
-  letter-spacing: .5px;
-}
-table.lib .sw { display: inline-flex; align-items: center; gap: 7px; margin-top: 2px; }
-table.lib .sw i {
-  width: 18px;
-  height: 18px;
-  border-radius: 4px;
-  border: 1px solid rgba(0, 0, 0, .10);
-  flex: 0 0 auto;
-}
-table.lib .sw code { font-family: Consolas, monospace; font-size: 11px; color: var(--ink-2); }
-table.lib .sw-col { display: flex; flex-direction: column; gap: 4px; }
-table.lib .sw-col .sw code { font-size: 10.5px; }
-table.lib .sw-col .sw.na code { color: #B9B4C2; }
-table.lib .vi-src { font-size: 9.5px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
-
-.lvl {
-  display: inline-block;
-  min-width: 30px;
-  text-align: center;
-  padding: 2px 6px;
-  border-radius: 5px;
-  font-weight: 800;
-  font-size: 11.5px;
-}
-.lvl.a-plus { background: rgba(217, 51, 121, .12); color: var(--brand-accent); }
-.lvl.a      { background: rgba(102, 8, 116, .10); color: var(--brand); }
-.lvl.a-min  { background: rgba(47, 111, 191, .12); color: var(--info); }
-.lvl.b-plus { background: #F1EEF5; color: var(--ink-2); }
-.lvl.none   { background: #F1EEF5; color: var(--muted); font-weight: 700; }
-.lvl.b      { background: #F4F2F7; color: var(--ink-2); }
-.lvl.b-min  { background: #F7F6F9; color: var(--muted); }
-
-.rk { font-variant-numeric: tabular-nums; font-weight: 700; }
-.rk .pct { display: block; font-size: 10px; font-weight: 400; color: var(--muted); }
-.rk.na { color: var(--muted); font-weight: 400; }
-.qs { font-variant-numeric: tabular-nums; font-weight: 700; }
-.qs.na { color: var(--muted); font-weight: 400; }
-.rot-on  { color: var(--brand); font-weight: 700; }
-.rot-off { color: #C6C1CF; }
-.ops { color: var(--info); font-size: 11.5px; white-space: nowrap; }
-.ops span { cursor: default; }
-.ops span + span { margin-left: 8px; }
-.ops .op-act { cursor: pointer; }
-.ops .op-act:hover { color: var(--brand); }
 
 .lib-foot {
   display: flex;
@@ -1306,11 +1248,6 @@ select.sel:disabled, input.inp:disabled { color: var(--muted); background: #FBFA
 .set-embed > .MuiPaper-root,
 .set-embed .MuiCard-root { margin-top: 0 !important; box-shadow: none !important; border: none !important; }
 .set-embed .MuiCardContent-root { padding: 0 !important; }
-
-/* 设置页表格滚动容器（复用 table.lib 无需 sticky thead 冲突） */
-.lib-scroll { max-height: 430px; overflow: auto; }
-.lib-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
-.lib-scroll::-webkit-scrollbar-thumb { background: #E4E0EC; border-radius: 4px; }
 
 /* ---------- 底部状态栏 ---------- */
 .statusbar {
@@ -1485,11 +1422,6 @@ select.sel:disabled, input.inp:disabled { color: var(--muted); background: #FBFA
 
 /* 单元格：不描边、不圆角（整表连续性） */
 .tt-slot-cell { background: #fff; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
-/* 今日列：整列一条连续色带（上下各外扩 1px 补住缝隙 → 视觉完全连续） */
-.tt-slot-cell.today-col {
-  background: var(--brand-tint);
-  box-shadow: 0 -1px 0 var(--brand-tint), 0 1px 0 var(--brand-tint);
-}
 
 .slot-stack { min-height: 0; flex: 1; display: flex; flex-direction: column; overflow: hidden; }
 .tt-grid .slot-stack .slot + .slot { border-top: 1px dashed rgba(0, 0, 0, .14); }
@@ -1518,8 +1450,8 @@ select.sel:disabled, input.inp:disabled { color: var(--muted); background: #FBFA
 .tt-grid .slot.a { background: #F3E8F8; border-left-color: var(--brand); color: #5A2E6E; }
 .tt-grid .slot.b { background: #FDEAF2; border-left-color: var(--brand-2); color: #8A2A52; }
 .tt-grid .slot.c { background: #EDF2FA; border-left-color: #6C8FCB; color: #2E4470; }
-/* 非本周课程：灰显不隐藏（保留位置感） */
-.tt-grid .slot.offweek { opacity: .38; filter: grayscale(.7); }
+/* 非本周课程：灰显不隐藏（保留位置感）；V3.3.1 提高可读性——弃重度整块压透明（原 .38 与行内透明度叠乘后文字 ≈ .25），改全灰化 + 轻度降不透明 */
+.tt-grid .slot.offweek { opacity: .78; filter: grayscale(1); }
 
 /* 脚注 + 周导航 */
 .tt-note {
@@ -1749,3 +1681,74 @@ select.sel:disabled, input.inp:disabled { color: var(--muted); background: #FBFA
 }
 .cd-add:hover { border-color: var(--brand); background: var(--brand-tint); }
 .cd-manage-title { font-size: 13px; font-weight: 800; margin-bottom: 8px; }
+
+/* =============================================================
+ * V4 · 节假日与调休
+ * 一律复用既有 token（--type-exam 为语义警告色，不随换肤），
+ * 保证深色/换肤主题下文字仍可读；color-mix 与文件既有用法一致。
+ * ============================================================= */
+
+/* 表头节日 / 调休徽章 */
+.tt-head-cell .holi {
+  display: block;
+  margin-top: 1px;
+  padding: 0 3px;
+  border-radius: 4px;
+  font-size: 9.5px;
+  line-height: 1.35;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--type-exam);
+  background: color-mix(in srgb, var(--type-exam) 14%, transparent);
+}
+.tt-head-cell .holi.tent { opacity: .85; }
+/* 停课列：日期转琥珀色加粗 + 列头节日徽章；该列课程灰显（与 .offweek 同一视觉策略）。
+   注意：刻意不给 .tt-slot-cell.offday 铺底色 —— 格子是纯白底（.tt-slot-cell{background:#fff}），
+   整列铺淡琥珀会在白底上形成大片色块、与未停课列反差过大（用户 2026-10-02 反馈）。
+   停课信息由「列头徽章 + 日期琥珀色 + 课程灰显」承担，空格子保持与其他列一致的白色。 */
+.tt-head-cell.offday .dt { color: var(--type-exam); font-weight: 700; }
+.tt-grid .slot.offday { opacity: .78; filter: grayscale(1); }
+
+/* 今日日程：假日 / 调休上课状态条 */
+.sched-holi {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 0 0 6px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  border-left: 3px solid var(--type-exam);
+  background: color-mix(in srgb, var(--type-exam) 10%, transparent);
+}
+.sched-holi b { font-size: 12px; font-weight: 700; color: var(--type-exam); }
+.sched-holi .nm { font-weight: 600; }
+.sched-holi .wk,
+.sched-holi .tent { font-size: 11px; color: var(--muted); }
+.sched-holi .tent {
+  padding: 0 4px;
+  border-radius: 4px;
+  font-weight: 600;
+  color: var(--type-exam);
+  background: color-mix(in srgb, var(--type-exam) 16%, transparent);
+}
+
+/* 主界面右栏：兜底年份提示条 */
+.holiday-note {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  border-left: 3px solid var(--type-exam);
+  background: color-mix(in srgb, var(--type-exam) 10%, transparent);
+}
+.holiday-note b { color: var(--type-exam); }
+
+/* 设置页：节假日表格横向滚动容器 */
+.lib-scroll { overflow-x: auto; }

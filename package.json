@@ -1,6 +1,6 @@
 {
   "name": "study-planner",
-  "version": "1.0.0",
+  "version": "4.0.0",
   "private": true,
   "description": "学习计划助手 - 纯本地离线桌面学习计划工具（周时间表 + 准点提醒 + 文档解析 + 倒计日）",
   "main": "dist-electron/main.js",
@@ -14,7 +14,8 @@
     "gen:ico": "node scripts/gen-ico.mjs",
     "gen:fixtures": "node scripts/gen-fixtures.mjs",
     "sync:tessdata": "node scripts/sync-tessdata.mjs",
-    "dist": "npm run sync:tessdata && npm run build && npm run gen:ico && cross-env ELECTRON_BUILDER_BINARIES_MIRROR=https://npmmirror.com/mirrors/electron-builder-binaries/ electron-builder --win nsis",
+    "dist:cropper": "cross-env ELECTRON_BUILDER_BINARIES_MIRROR=https://npmmirror.com/mirrors/electron-builder-binaries/ electron-builder --projectDir ../uni-image-cropper --win dir --x64",
+    "dist": "npm run sync:tessdata && npm run build && npm run gen:ico && npm run dist:cropper && cross-env ELECTRON_BUILDER_BINARIES_MIRROR=https://npmmirror.com/mirrors/electron-builder-binaries/ electron-builder --win nsis",
     "postinstall": "node scripts/gen-assets.mjs && node scripts/gen-fixtures.mjs"
   },
   "dependencies": {

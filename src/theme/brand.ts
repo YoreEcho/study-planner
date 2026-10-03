@@ -3,7 +3,7 @@
  * 双通道：① CSS 变量（覆盖 90% 视觉）  ② MUI 动态主题
  *
  * 铁律：组件层禁止硬编码品牌色，一律消费 resolveBrand 产出的 ResolvedBrand。
- * 唯一允许硬编码的颜色是本文件用到的 FALLBACK_BRAND（北京交通大学蓝 #003690）
+ * 唯一允许硬编码的颜色是本文件用到的 FALLBACK_BRAND（中性兜底蓝 #2e5aac）
  * 与语义警告色 WARN_COLOR（#E0852B，考试类不随换肤）。
  */
 import { createTheme, type Theme } from '@mui/material/styles'
@@ -13,13 +13,13 @@ import { FALLBACK_BRAND, hexToRgba, mixHex } from '../lib/brand'
 /** 警告色（考试类，不随换肤，保证警示语义） */
 export const WARN_COLOR = '#E0852B'
 
-/** 首帧兜底品牌（与 v3.css :root 默认值一致，避免 JS 注入前空白） */
+/** 首帧兜底品牌（与 v3.css :root 默认值一致，避免 JS 注入前空白；中性兜底蓝系） */
 export const DEFAULT_RESOLVED_BRAND: ResolvedBrand = {
   primary: FALLBACK_BRAND,
-  secondary: '#00225C',
-  accent: '#E03B22',
+  secondary: '#19315F',
+  accent: '#19315F',
   tint: '#E8EEF9',
-  deep: '#00225C',
+  deep: '#19315F',
   isFallback: true
 }
 

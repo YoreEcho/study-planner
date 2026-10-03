@@ -41,6 +41,7 @@ function reset(): void {
     pin: { universityId: null, duration: null, pinnedOn: null, expiresOn: null },
     photos: [],
     lastPhotoAttemptOn: {},
+    photoIndex: {},
     lastLibraryUpdatedAt: null,
     lastQsRefreshedYear: null,
     qsRefreshDue: false
@@ -122,6 +123,7 @@ describe('v3.2 DEFECT-1 · 有激活 pin 时点「切换院校」立即生效', 
       pin: { universityId: 'sysu', duration: 'forever' as const, pinnedOn: '2026-09-30', expiresOn: null },
       photos: [],
       lastPhotoAttemptOn: {},
+      photoIndex: {},
       lastLibraryUpdatedAt: null,
       lastQsRefreshedYear: null,
       qsRefreshDue: false,
@@ -171,23 +173,25 @@ describe('v3.2 DEFECT-2 · periodTimes 脏元素不崩、恒 7 行', () => {
   ]
 
   for (const c of dirtyCases) {
-    it(`${c.name} → buildRows 恒 7 行、rowIndexForCourse 不抛错且落在 0..6`, () => {
-      const rows = buildRows(c.value as PeriodMapping[])
-      expect(rows).toHaveLength(TIMETABLE_ROW_COUNT)
-      expect(rows).toHaveLength(7)
+    it(`${c.name} → buildRows 行数 = 输入实际长度、rowIndexForCourse 不抛错且落在合法范围`, () => {
+      const input = c.value as PeriodMapping[] | null
+      const rows = buildRows(input as PeriodMapping[])
+      const len = Array.isArray(input) ? input.length : 0
+      const maxIdx = Math.max(0, len - 1)
+      expect(rows).toHaveLength(len)
 
       // 无 periodRaw、走时间匹配的课程（最容易踩到 list[i].start 的空指针）
-      expect(() => rowIndexForCourse(makeCourse('12:10', '14:00'), c.value as PeriodMapping[])).not.toThrow()
-      const idx = rowIndexForCourse(makeCourse('12:10', '14:00'), c.value as PeriodMapping[])
+      expect(() => rowIndexForCourse(makeCourse('12:10', '14:00'), input as PeriodMapping[])).not.toThrow()
+      const idx = rowIndexForCourse(makeCourse('12:10', '14:00'), input as PeriodMapping[])
       expect(idx).toBeGreaterThanOrEqual(0)
-      expect(idx).toBeLessThanOrEqual(6)
+      expect(idx).toBeLessThanOrEqual(maxIdx)
 
       // 带 periodRaw 的课程同样不抛错（① 级匹配：第 13-14 节 → 行 6；
       // periodTimes 整个缺失时按 lastIndex 夹到第 0 行，属预期降级）
-      const idx2 = rowIndexForCourse(makeCourse('21:00', '21:50', '第13-14节'), c.value as PeriodMapping[])
+      const idx2 = rowIndexForCourse(makeCourse('21:00', '21:50', '第13-14节'), input as PeriodMapping[])
       expect(idx2).toBeGreaterThanOrEqual(0)
-      expect(idx2).toBeLessThanOrEqual(6)
-      if (Array.isArray(c.value) && c.value.length >= TIMETABLE_ROW_COUNT) {
+      expect(idx2).toBeLessThanOrEqual(maxIdx)
+      if (Array.isArray(input) && input.length >= TIMETABLE_ROW_COUNT) {
         expect(idx2).toBe(6)
       }
     })
@@ -203,13 +207,12 @@ describe('v3.2 DEFECT-2 · periodTimes 脏元素不崩、恒 7 行', () => {
 })
 
 describe('v3.2 DEFECT-2 · normalizePeriodTimes 入口校验', () => {
-  it('脏数组（null / 非对象 / 缺字段 / 长度不符）一律回落默认 7 段', () => {
+  it('脏数组（null / 非对象 / 缺字段 / 全非法）一律回落默认 7 段', () => {
     const cases: unknown[] = [
       null,
       undefined,
       'not an array',
       [],
-      DEFAULT_PERIOD_TIMES.slice(0, 5), // 旧 5 段
       [null, null, null, null, null, null, null],
       Array.from({ length: 7 }, () => ({ periods: [1, 2], end: '09:50' })),
       Array.from({ length: 7 }, () => ({ periods: [1, 2], start: '08:00' })),
@@ -219,6 +222,19 @@ describe('v3.2 DEFECT-2 · normalizePeriodTimes 入口校验', () => {
     for (const c of cases) {
       expect(normalizePeriodTimes(c)).toEqual(DEFAULT_PERIOD_TIMES)
     }
+  })
+
+  it('P0-② 合法的非 7 段数组原样保留（放开作息段数锁定）：5 段保留为 5 段', () => {
+    const five = DEFAULT_PERIOD_TIMES.slice(0, 5)
+    expect(normalizePeriodTimes(five)).toEqual(five)
+    expect(normalizePeriodTimes(five)).toHaveLength(5)
+    // 8 段（含 periods 到 15-16）同样保留
+    const eight = [
+      ...DEFAULT_PERIOD_TIMES,
+      { periods: [15, 16], start: '22:00', end: '23:50' }
+    ]
+    expect(normalizePeriodTimes(eight)).toEqual(eight)
+    expect(normalizePeriodTimes(eight)).toHaveLength(8)
   })
 
   it('合法 7 段原样保留（值相等、顺序不变）', () => {

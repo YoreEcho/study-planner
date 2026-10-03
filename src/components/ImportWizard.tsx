@@ -146,7 +146,7 @@ const ImportWizard: React.FC<ImportWizardProps> = ({ open, existingPlans, onClos
   const handleSelectFile = async (): Promise<void> => {
     try {
       const result = await appSelectFile([
-        { name: '支持的文档（docx / xlsx / pdf / jpg / png）', extensions: ['docx', 'xlsx', 'pdf', 'jpg', 'jpeg', 'png'] }
+        { name: '支持的文档（docx / xlsx / xls / csv / pdf / jpg / png）', extensions: ['docx', 'xlsx', 'xls', 'xlsm', 'csv', 'pdf', 'jpg', 'jpeg', 'png'] }
       ])
       if (result.canceled || !result.filePath) return
       setFilePath(result.filePath)
@@ -353,7 +353,7 @@ const ImportWizard: React.FC<ImportWizardProps> = ({ open, existingPlans, onClos
                   <UploadFileIcon color="action" sx={{ fontSize: 40, mb: 1 }} />
                   <Typography>将文件拖到此处，或点击浏览</Typography>
                   <Typography variant="body2" color="text.secondary">
-                    支持 .docx / .xlsx / .pdf / .jpg / .png（完全离线解析；图片将离线 OCR 识别）
+                    支持 .docx / .xlsx / .xls / .csv / .pdf / .jpg / .png（完全离线解析；图片将离线 OCR 识别）
                   </Typography>
                   <Typography variant="caption" color="text.secondary">
                     已知限制：手写体 / 低分辨率照片识别率有限，结果需人工确认

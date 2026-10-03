@@ -76,6 +76,72 @@ describe('splitCell（单元格拆解）', () => {
     const parts = splitCell('高等数学\n思源302\n刘教授')
     expect(parts.teacher).toBe('刘教授')
   })
+
+  it('枚举+区间周次逗号不被段拆分（P0-③ 回归：1,3,5-7周 完整归档）', () => {
+    const parts = splitCell('线性代数\n思源302\n李老师\n1,3,5-7周')
+    expect(parts.weeksRaw).toBe('1,3,5-7周')
+    expect(parts.courseName).toBe('线性代数')
+    expect(parts.location).toBe('思源302')
+    expect(parts.teacher).toBe('李老师')
+  })
+
+  it('枚举带「第」周次完整归档（P0-③ 回归：第01,03,05周）', () => {
+    const parts = splitCell('物理\nA101\n王老师\n第01,03,05周')
+    expect(parts.weeksRaw).toBe('第01,03,05周')
+  })
+
+  it('括号内枚举周次：课程名剔除括号、weeksRaw 完整（化学(1,3,5-7周)）', () => {
+    const parts = splitCell('化学(1,3,5-7周)\nB202')
+    expect(parts.courseName).toBe('化学')
+    expect(parts.weeksRaw).toBe('1,3,5-7周')
+    expect(parts.location).toBe('B202')
+  })
+
+  it('逗号分隔字段中含枚举周次：周次完整且课程/教室不丢（P0-③ 回归核心场景）', () => {
+    // 历史 bug：逗号既作字段分隔又作枚举分隔 → 拆成 ["高等数学","1","3","5-7周","思源302"]，丢 1,3
+    const parts = splitCell('高等数学,1,3,5-7周,思源302')
+    expect(parts.courseName).toBe('高等数学')
+    expect(parts.weeksRaw).toBe('1,3,5-7周')
+    expect(parts.location).toBe('思源302')
+  })
+
+  it('无「周」字的裸区间 01-16 不误判为周次（保护 location）', () => {
+    const parts = splitCell('化学\nB202\n01-16')
+    expect(parts.weeksRaw).toBeUndefined()
+    expect(parts.location).toBe('B202')
+  })
+})
+
+describe('课表导入通用性（P0-③/P1-④ 回归）', () => {
+  it('带短横教室名 教三-301 被识别为地点', () => {
+    const parts = splitCell('线性代数\n教三-301\n李老师\n1-16周')
+    expect(parts.location).toBe('教三-301')
+    expect(parts.weeksRaw).toBe('1-16周')
+  })
+
+  it('list 布局星期支持数字「周1」（其它学校模板常见）', () => {
+    const rows: string[][] = [
+      ['星期', '节次', '课程', '教室'],
+      ['周1', '第1-2节', '高等数学', '教三-301'],
+      ['周3', '第3-4节', '物理', '东教-201']
+    ]
+    const r = parseCourseTable(rows, PERIOD_TIMES, 't.csv')
+    expect(r.layout).toBe('list')
+    const m = r.entries.find((e) => e.courseName === '高等数学')
+    expect(m?.weekday).toBe(1)
+    expect(m?.location).toBe('教三-301')
+  })
+
+  it('grid 表头支持数字「周1…周5」', () => {
+    const rows: string[][] = [
+      ['节次', '周1', '周2', '周3', '周4', '周5'],
+      ['第1-2节', '高等数学\n思源302', '', '', '', '']
+    ]
+    const r = parseCourseTable(rows, PERIOD_TIMES, 'g.csv')
+    expect(r.layout).toBe('grid')
+    const m = r.entries.find((e) => e.courseName === '高等数学')
+    expect(m?.weekday).toBe(1)
+  })
 })
 
 describe('grid 布局（教务系统风格）', () => {

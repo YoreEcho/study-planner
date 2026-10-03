@@ -17,7 +17,7 @@ import IconButton from '@mui/material/IconButton'
 import CloseIcon from '@mui/icons-material/Close'
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft'
 import ChevronRightIcon from '@mui/icons-material/ChevronRight'
-import type { CourseEntry, PeriodMapping, TermSettings } from '../../types'
+import type { CourseEntry, HolidayDay, PeriodMapping, TermSettings } from '../../types'
 import {
   currentTermWeek,
   DEFAULT_TERM_START,
@@ -27,6 +27,7 @@ import {
   normalizeTermWeeks,
   weekDateRange
 } from '../../lib/termWeek'
+import { isSchoolOff } from '../../lib/holiday'
 import TimetableMatrix, { countOffWeek } from './TimetableMatrix'
 
 export interface TimetableZoomDialogProps {
@@ -48,6 +49,8 @@ export interface TimetableZoomDialogProps {
   todayStr: string
   /** 学期设置；null = 未设置（退回内置锚点 2026-09-07 / 18 周） */
   term: TermSettings | null
+  /** V4：节假日稀疏表（键 'YYYY-MM-DD'）；缺省 = 无节假日信息，行为与改造前完全一致 */
+  holidayDays?: Record<string, HolidayDay>
 }
 
 const TimetableZoomDialog: React.FC<TimetableZoomDialogProps> = ({
@@ -59,7 +62,8 @@ const TimetableZoomDialog: React.FC<TimetableZoomDialogProps> = ({
   courses,
   periodTimes,
   todayStr,
-  term
+  term,
+  holidayDays
 }) => {
   /** 学期锚点（终审 D：不改锚点，第 1 周周一 = 学期起始日） */
   const termStart = term && term.startDate ? term.startDate : DEFAULT_TERM_START
@@ -74,6 +78,12 @@ const TimetableZoomDialog: React.FC<TimetableZoomDialogProps> = ({
   const range = useMemo(() => weekDateRange(termStart, safeWeek, totalWeeks), [termStart, safeWeek, totalWeeks])
   const todayColIndex = useMemo(() => range.dates.indexOf(todayStr), [range.dates, todayStr])
   const offWeekCount = useMemo(() => countOffWeek(courses, safeWeek, totalWeeks), [courses, safeWeek, totalWeeks])
+
+  /** 本周停课天数（holiday 列数）；为 0 时不显示 */
+  const offDays = useMemo(
+    () => range.dates.filter((d) => d !== '' && isSchoolOff(holidayDays ?? {}, d)).length,
+    [range.dates, holidayDays]
+  )
 
   /** 今日真实所在周（null = 未开学 / 已结束 → 「本周」按钮禁用） */
   const currentWeek = useMemo(() => currentTermWeek(termStart, todayStr, totalWeeks).week, [
@@ -166,6 +176,7 @@ const TimetableZoomDialog: React.FC<TimetableZoomDialogProps> = ({
             todayColIndex={todayColIndex}
             className="tt-zoom-grid"
             ariaLabel={`第 ${safeWeek} 周课程表 · 放大视图`}
+            holidayDays={holidayDays}
           />
 
           <div className="tt-zoom-legend">
@@ -183,7 +194,8 @@ const TimetableZoomDialog: React.FC<TimetableZoomDialogProps> = ({
             </span>
             <span className="tt-zoom-legend-spacer" />
             <span className="tt-zoom-note">
-              {`第 ${safeWeek} 周（${formatMonthDay(range.start)} ~ ${formatMonthDay(range.end)}）· 灰显 = 本周不上`}
+              {`第 ${safeWeek} 周（${formatMonthDay(range.start)} ~ ${formatMonthDay(range.end)}）· 灰显 = 当日停课 / 本周不上`}
+              {offDays > 0 ? ` · 本周停课 ${offDays} 天` : ''}
             </span>
           </div>
         </div>

@@ -7,7 +7,6 @@
  */
 import React, { useEffect, useState } from 'react'
 import Box from '@mui/material/Box'
-import Typography from '@mui/material/Typography'
 import Button from '@mui/material/Button'
 import Card from '@mui/material/Card'
 import CardContent from '@mui/material/CardContent'
@@ -63,13 +62,6 @@ const TermSettingsPanel: React.FC<TermSettingsPanelProps> = ({ defaultTerm, onSn
   return (
     <Card variant="outlined" sx={{ mt: 2 }}>
       <CardContent>
-        <Typography variant="subtitle1" sx={{ mb: 0.5, fontWeight: 700 }}>
-          学期设置
-        </Typography>
-        <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1.5 }}>
-          设置开学日期与学期周数；下方实时预览当前教学周次
-        </Typography>
-
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, flexWrap: 'wrap' }}>
           <TextField
             label="开学日期"

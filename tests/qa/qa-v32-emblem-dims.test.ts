@@ -22,7 +22,8 @@ import {
   EMBLEM_WIDE_RATIO,
   emblemFitClass,
   resolveEmblemFitMode,
-  resolveEmblemRatio
+  resolveEmblemRatio,
+  resolveMeasuredRatio
 } from '../../src/lib/emblemFit'
 
 /** 真实测得：横版组合标识（左圆徽 + 右校名），判定应全为 .emblem-fit-left */
@@ -151,6 +152,165 @@ describe('QA · 硬约束 C3：裁切判定必须是纯函数，不得写回任�
     const b = emblemFitClass(resolveEmblemRatio(470, 90))
     expect(a).toBe('emblem-fit-left')
     expect(b).toBe(a)
+  })
+})
+
+/* =================================================================================
+ * QA-J · DEFECT-3（onLoad 与 useEffect 抢先后手）加固复验
+ *
+ * 原始缺陷：校徽 ratio 单存 + effect 里 setEmblemRatio(null) 复位。内存缓存命中时
+ * 图片 load 可能早于 React 的 passive effect，导致真实 ratio 被后手清空、
+ * 此后 src 不变则 load 不再来 → 裁切档永久退化成 contain（「校徽第二次出现」这条
+ * 最高频路径正是要修的那个 bug 原样复发）。
+ *
+ * 加固方案（A）：ratio 与所属 src 配对存储，判定改派生，reset effect 删除。
+ * 以下用例不复用实现方的断言，专门覆盖竞态本身那条路径。
+ * ================================================================================= */
+describe('QA-J · resolveMeasuredRatio · 竞态加固后的派生语义', () => {
+  const SRC_A = 'themeimg://local?path=C%3A%5Ccache%5C-wide.png' // ustc 5.2222 横版
+  const SRC_B = 'themeimg://local?path=C%3A%5Ccache%5C-square.png' // bit 0.9993 近正方形
+
+  it('从未测得（metrics 为 null）→ null → contain 安全渲染', () => {
+    expect(resolveMeasuredRatio(null, SRC_A)).toBeNull()
+  })
+
+  it('当前无校徽地址（空串）→ null，不沿用上一次的比值', () => {
+    expect(resolveMeasuredRatio({ src: SRC_A, ratio: 5.2222 }, '')).toBeNull()
+  })
+
+  it('src 一致 → 采用已测得比值（这条是免疫 effect 抢先后手的关键）', () => {
+    expect(resolveMeasuredRatio({ src: SRC_A, ratio: 5.2222 }, SRC_A)).toBe(5.2222)
+    expect(resolveMeasuredRatio({ src: SRC_B, ratio: 0.9993 }, SRC_B)).toBe(0.9993)
+  })
+
+  it('src 不一致（换院校 / 换图）→ null → 立即退回 contain 等新图 load', () => {
+    expect(resolveMeasuredRatio({ src: SRC_A, ratio: 5.2222 }, SRC_B)).toBeNull()
+    expect(resolveMeasuredRatio({ src: SRC_B, ratio: 0.9993 }, SRC_A)).toBeNull()
+  })
+
+  it('★ 温暖缓存往返 A→B→A：回到 A 时直接复用旧比值，无需再等一次 load', () => {
+    // 这正是原缺陷的失效路径：旧实现回到 A 时 ratio 已被 effect 清成 null 且 load 不再来
+    const measuredOnce = { src: SRC_A, ratio: 5.2222 } // A 首次加载写入，此后一直留在 state 里
+    expect(resolveMeasuredRatio(measuredOnce, SRC_B)).toBeNull() // 切到 B，A 的比值失效
+    const measuredB = { src: SRC_B, ratio: 0.9993 }
+    expect(resolveMeasuredRatio(measuredB, SRC_A)).toBeNull() // 再切回 A，B 的比值同样失效
+    // 回到 A —— A 的比值一直在 state 里没被任何人清掉
+    expect(resolveMeasuredRatio(measuredOnce, SRC_A)).toBe(5.2222)
+    expect(emblemFitClass(resolveMeasuredRatio(measuredOnce, SRC_A))).toBe('emblem-fit-left')
+  })
+
+  it('同一 src 重复 load（缓存命中二次触发）结果恒定，幂等', () => {
+    const m = { src: SRC_A, ratio: 5.2222 }
+    expect(resolveMeasuredRatio(m, SRC_A)).toBe(resolveMeasuredRatio(m, SRC_A))
+  })
+
+  it('配对比值为脏数据（0 / NaN / 负数 / Infinity）→ 回落 1（contain）而非 null', () => {
+    expect(resolveMeasuredRatio({ src: SRC_A, ratio: 0 }, SRC_A)).toBe(1)
+    expect(resolveMeasuredRatio({ src: SRC_A, ratio: Number.NaN }, SRC_A)).toBe(1)
+    expect(resolveMeasuredRatio({ src: SRC_A, ratio: -2 }, SRC_A)).toBe(1)
+    expect(resolveMeasuredRatio({ src: SRC_A, ratio: Number.POSITIVE_INFINITY }, SRC_A)).toBe(1)
+    for (const r of [0, Number.NaN, -2, Number.POSITIVE_INFINITY]) {
+      expect(emblemFitClass(resolveMeasuredRatio({ src: SRC_A, ratio: r }, SRC_A))).toBe('')
+    }
+  })
+
+  it('src 区分大小写与前后空白（不得模糊匹配导致张冠李戴）', () => {
+    expect(resolveMeasuredRatio({ src: SRC_A, ratio: 5.2222 }, SRC_A.toUpperCase())).toBeNull()
+    expect(resolveMeasuredRatio({ src: SRC_A, ratio: 5.2222 }, ` ${SRC_A}`)).toBeNull()
+  })
+})
+
+/* =================================================================================
+ * QA-K · 消费点的结构护栏
+ *
+ * A 方案的成立前提是三处 src 字符串**严格同源**：<img src={X}>、onLoad 里存的 src: X、
+ * resolveMeasuredRatio(metrics, Y) 的 Y。任何一处被改写（比如改成 e.currentTarget.src），
+ * 配对就永远对不上 → 永久 contain，而且现象与原缺陷一模一样，极难排查。这里用源码文本把它锁死。
+ *
+ * 注：设置页的 34px 校徽预览盘（第二个消费点）已在「设置界面重排版」中整区移除，
+ * 现全应用仅剩 UniversityHeroCard 一处消费点，相关护栏随之收敛为单点校验。
+ * ================================================================================= */
+describe('QA-K · 消费点结构护栏（src 必须同源 + 不得再有 reset effect）', () => {
+  const heroPath = path.resolve(__dirname, '../../src/components/v3/UniversityHeroCard.tsx')
+  const setPath = path.resolve(__dirname, '../../src/components/SettingsView.tsx')
+  const hero = fs.readFileSync(heroPath, 'utf8')
+  const set = fs.readFileSync(setPath, 'utf8')
+  /** 压平空白，避免格式调整造成假红 */
+  const flat = (s: string) => s.replace(/\s+/g, ' ')
+
+  it('全 src/ 目录内已无旧的「单存 ratio」state 复位写法', () => {
+    for (const rel of ['src/lib/emblemFit.ts', 'src/components/v3/UniversityHeroCard.tsx', 'src/components/SettingsView.tsx']) {
+      const t = fs.readFileSync(path.resolve(__dirname, '../../', rel), 'utf8')
+      expect(t.includes('setEmblemRatio'), `${rel} 仍存在 setEmblemRatio`).toBe(false)
+    }
+  })
+
+  /** 从 setEmblemMetrics({ ... src: <expr>, ... }) 里抽出实际存入的 src 表达式 */
+  const extractStoredSrc = (t: string): string | null => {
+    const m = /setEmblemMetrics\(\{[\s\S]{0,400}?\bsrc:\s*([\s\S]*?),\s*\n?\s*ratio:/.exec(t)
+    return m ? m[1].replace(/\s+/g, ' ').trim() : null
+  }
+
+  it('UniversityHeroCard：onLoad 存入的 src 必须是渲染绑定值本身', () => {
+    const expr = extractStoredSrc(hero)
+    expect(expr, '未找到 onLoad 里存入的 src 表达式').toBeTruthy()
+    // 不得取 DOM 解析后的地址：一旦发生任何 URL 序列化归一化，存储的 src 就会与
+    // 比对用的 emblemSrc 不等，配对永远失配 → 永久 contain（与原缺陷现象完全一致）
+    expect(expr, `实际存入的是 ${expr}`).not.toMatch(/currentTarget/)
+    expect(expr).toBe('today.emblem!.url')
+  })
+
+  it('UniversityHeroCard：渲染 src / 比对 src / 派生调用三者同源', () => {
+    expect(flat(hero)).toContain("const emblemSrc = today?.emblem?.url ?? ''")
+    expect(flat(hero)).toContain('resolveMeasuredRatio(emblemMetrics, emblemSrc)')
+    expect(flat(hero)).toContain('src={today.emblem!.url}')
+  })
+
+  it('UniversityHeroCard：ratio 只能在 <img onLoad> 里写入（恰好 1 处 setEmblemMetrics）', () => {
+    const writes = (hero.match(/setEmblemMetrics\(/g) ?? []).length
+    expect(writes, 'UniversityHeroCard 的 setEmblemMetrics 调用数应为 1').toBe(1)
+    // 写入点必须紧跟在 onLoad 之后（不允许出现在 useEffect 里）
+    const at = hero.indexOf('setEmblemMetrics(')
+    const nearestOnLoad = hero.lastIndexOf('onLoad', at)
+    const nearestEffect = hero.lastIndexOf('useEffect', at)
+    expect(nearestOnLoad, 'UniversityHeroCard 写入点前应能找到 onLoad').toBeGreaterThan(-1)
+    expect(nearestOnLoad, 'UniversityHeroCard 写入点不应落在 useEffect 之后').toBeGreaterThan(nearestEffect)
+  })
+
+  it('两个组件的 effect 中已不再复位比值（只保留失败态复位）', () => {
+    const heroEffect = hero.slice(hero.indexOf('useEffect(() => {'), hero.indexOf('}, [today?.university.id'))
+    expect(heroEffect).toContain('setImgFailed(false)')
+    expect(heroEffect).toContain('setEmblemFailed(false)')
+    expect(heroEffect).not.toContain('EmblemMetrics')
+    expect(heroEffect).not.toContain('emblemRatio')
+    // SettingsView 侧：旧的 logoPath reset effect 已整个删除（依赖数组不复存在）
+    expect(set).not.toContain('}, [theme?.logoPath])')
+  })
+
+  it('真实 18 张校徽在「配对派生」语义下仍全部判定正确（端到端串一遍）', () => {
+    for (const s of ALL_MEASURED) {
+      const src = `themeimg://local?path=${encodeURIComponent(s.id)}`
+      const ratio = resolveEmblemRatio(s.w, s.h)
+      const metrics = { src, ratio }
+      const derived = resolveMeasuredRatio(metrics, src)
+      expect(derived, `${s.id} 同源派生应命中`).not.toBeNull()
+      expect(emblemFitClass(derived)).toBe(emblemFitClass(ratio))
+    }
+  })
+
+  it('themeimg:// 地址经 URL 序列化后必须与原始字符串完全一致', () => {
+    // 这条是「若将来改成存 DOM 解析地址（img.src / img.currentSrc）」时的体检项。
+    // 浏览器取 img.src 返回的是 URL **序列化**结果而非原始属性，一旦对自定义 scheme
+    // 发生归一化（补斜杠、大小写折叠等），存储的 src 与比对用的 emblemSrc 就不等，
+    // 配对永久失配 → 裁切档退化成 contain。真实地址形态取自 university-state.json。
+    const realUrls = [
+      'themeimg://local?path=C%3A%5CUsers%5C32573%5CAppData%5CRoaming%5Cstudy-planner%5Cuni-cache%5Cbjtu%5Cemblem-15cb087a.png',
+      'themeimg://local?path=C%3A%5CUsers%5C32573%5CAppData%5CRoaming%5Cstudy-planner%5Cuni-cache%5Csjtu%5Cemblem-e858eeaa.png',
+      'themeimg://local?path=C%3A%5CUsers%5C32573%5CAppData%5CRoaming%5Cstudy-planner%5Cdata%5Ctheme%5Clogo-1790711266182.png'
+    ]
+    for (const u of realUrls) {
+      expect(new URL(u).href, `themeimg 地址序列化后发生变化：${u}`).toBe(u)
+    }
   })
 })
 

@@ -6,18 +6,20 @@
  * 本组件为两者的**唯一渲染源**，只接受已算好的纯数据，自身不做业务判定。
  *
  * 渲染契约（对齐 docs/v3-preview/main-v3.2-design.html）：
- * - 表头两行：星期 N + MM-DD（今日列追加「·今日」并品牌实底）
+ * - 表头两行：星期 N + MM-DD（今日列品牌实底；V3.3 起表体不再做今日列专属视觉）
  * - 时间列两行：第 N 节 + HH:MM-HH:MM
  * - 格子四行：节次原文 / 课程名（粗） / 橘色周次 + 教师 / 灰色地点
  * - 非本周课程：灰显（.slot.offweek），**绝不隐藏**（终审 B）
- * - 今日列：整列连续色带（.today-col，box-shadow 补住 1px 缝）
+ * - 停课日（holiday）整列：课程**保留但灰显**（.slot.offday，与终审 B 同一策略——保留位置感）
+ * - 今日列：V3.3 起仅表头高亮，表体与普通列一致（原整列色带已删）
  *
- * 硬约束 C2：weeksRaw 的解释只在本组件的渲染层现算，绝不写回 CourseEntry。
+ * 硬约束 C3：weeksRaw 的解释只在本组件的渲染层现算，绝不写回 CourseEntry。
  */
 import React, { useMemo } from 'react'
-import type { CourseEntry, PeriodMapping } from '../../types'
-import { buildRows, rowIndexForCourse, slotTierClass, TIMETABLE_ROW_COUNT } from '../../lib/timetableRows'
+import type { CourseEntry, HolidayDay, PeriodMapping, Weekday } from '../../types'
+import { buildRows, rowIndexForCourse, slotTierClass } from '../../lib/timetableRows'
 import { formatMonthDay, resolveWeekSet, weekInSet } from '../../lib/termWeek'
+import { holidayOf, isSchoolOff, matchWeekday } from '../../lib/holiday'
 
 /** 表头星期标签（周一 … 周日） */
 export const WEEKDAY_LABELS: readonly string[] = ['周一', '周二', '周三', '周四', '周五', '周六', '周日']
@@ -39,12 +41,23 @@ export interface TimetableMatrixProps {
   className?: string
   /** 无障碍标签 */
   ariaLabel?: string
+  /** V4：节假日稀疏表（键 'YYYY-MM-DD'）；缺省 = 无节假日信息，行为与改造前完全一致 */
+  holidayDays?: Record<string, HolidayDay>
 }
 
 /** 单元格条目：课程 + 本周是否有课（false → 灰显） */
 interface CellItem {
   course: CourseEntry
   inWeek: boolean
+}
+
+/** 每列的节假日信息：停课 → 该列课程灰显（保留不隐藏）；workday → 展示「生效星期」那一列的课程 */
+interface ColInfo {
+  off: boolean // true = holiday（.slot 照常渲染但带 .offday 灰显，不隐藏、不留白）
+  eff: Weekday // 本列应展示的课程所属星期（1..7）
+  name: string | null // 节日 / 调休展示名
+  workday: boolean // 调休上课日
+  tentative: boolean // 口径待确认（只作提示，不改变任何判定）
 }
 
 const TimetableMatrix: React.FC<TimetableMatrixProps> = ({
@@ -55,37 +68,88 @@ const TimetableMatrix: React.FC<TimetableMatrixProps> = ({
   dates,
   todayColIndex,
   className,
-  ariaLabel
+  ariaLabel,
+  holidayDays
 }) => {
   const rows = useMemo(() => buildRows(periodTimes), [periodTimes])
 
-  // 单元格：grid[weekday-1][rowIndex] = CellItem[]
+  // 单元格：grid[weekday-1][rowIndex] = CellItem[]；行数 = 实际节次段数（P0-② 动态）
   const grid = useMemo(() => {
     const next: CellItem[][][] = Array.from({ length: 7 }, () =>
-      Array.from({ length: TIMETABLE_ROW_COUNT }, () => [] as CellItem[])
+      Array.from({ length: rows.length }, () => [] as CellItem[])
     )
     for (const c of courses) {
       const wd = c.weekday
       if (wd < 1 || wd > 7) continue
       const r = rowIndexForCourse(c, periodTimes)
-      if (r < 0 || r >= TIMETABLE_ROW_COUNT) continue
+      if (r < 0 || r >= rows.length) continue
       // 渲染层现算周次（硬约束 C2）；空 / 无法解析的 weeksRaw → weekInSet 兜底为「每周都上」
       next[wd - 1][r].push({ course: c, inWeek: weekInSet(week, resolveWeekSet(c.weeksRaw, totalWeeks)) })
     }
     return next
-  }, [courses, periodTimes, week, totalWeeks])
+  }, [courses, periodTimes, week, totalWeeks, rows])
+
+  // 列信息：与 grid 相互独立（本组件 dates 恒为「周一 … 周日」，故自然星期 = i+1）
+  const cols = useMemo<ColInfo[]>(
+    () =>
+      WEEKDAY_LABELS.map((_, i) => {
+        const natural = (i + 1) as Weekday
+        const d = dates[i] ?? ''
+        if (d === '') {
+          // 学期起始非法降级：不做任何判定 → 现行为
+          return { off: false, eff: natural, name: null, workday: false, tentative: false }
+        }
+        const day = holidayOf(holidayDays ?? {}, d)
+        return {
+          off: isSchoolOff(holidayDays ?? {}, d),
+          eff: matchWeekday(holidayDays ?? {}, d, natural),
+          name: day?.name ?? null,
+          workday: day?.kind === 'workday',
+          tentative: day?.confidence === 'tentative'
+        }
+      }),
+    [dates, holidayDays]
+  )
+
+  // 行高：主网格 46px、放大浮层 66px；行数随 periodTimes 实际段数动态（覆盖 CSS 里写死的 repeat 数）
+  const rowRule = className?.includes('tt-zoom-grid')
+    ? `auto repeat(${rows.length}, minmax(66px, auto))`
+    : `auto repeat(${rows.length}, minmax(46px, auto))`
 
   return (
-    <div className={`tt-grid${className ? ` ${className}` : ''}`} role="table" aria-label={ariaLabel ?? '课程表'}>
+    <div
+      className={`tt-grid${className ? ` ${className}` : ''}`}
+      role="table"
+      aria-label={ariaLabel ?? '课程表'}
+      style={{ gridTemplateRows: rowRule }}
+    >
       {/* ---------- 表头行（auto）：星期 + 日期两行 ---------- */}
       <div className="tt-head-cell" role="columnheader" />
       {WEEKDAY_LABELS.map((label, i) => {
         const isToday = i === todayColIndex
         const d = dates[i] ?? ''
+        const col = cols[i]
         return (
-          <div key={label} role="columnheader" className={`tt-head-cell${isToday ? ' today' : ''}`}>
+          <div
+            key={label}
+            role="columnheader"
+            className={`tt-head-cell${isToday ? ' today' : ''}${col.off ? ' offday' : ''}${col.workday ? ' workday' : ''}`}
+          >
             <span className="wd">{label}</span>
-            <span className="dt">{d ? `${formatMonthDay(d)}${isToday ? ' ·今日' : ''}` : ''}</span>
+            <span className="dt">{d ? formatMonthDay(d) : ''}</span>
+            {col.name ? (
+              <span
+                className={`holi${col.tentative ? ' tent' : ''}`}
+                title={
+                  col.tentative
+                    ? '校方通知与转载口径不一致，请以教学运行中心通知为准；可在设置页对本日单独调整'
+                    : undefined
+                }
+              >
+                {col.name}
+                {col.tentative ? ' · 待确认' : ''}
+              </span>
+            ) : null}
           </div>
         )
       })}
@@ -98,16 +162,24 @@ const TimetableMatrix: React.FC<TimetableMatrixProps> = ({
             <span className="pt">{row.start && row.end ? `${row.start}-${row.end}` : row.label}</span>
           </div>
           {WEEKDAY_LABELS.map((_, wIdx) => {
-            const list = grid[wIdx][rIdx]
-            const isTodayCol = wIdx === todayColIndex
+            const col = cols[wIdx]
+            // 停课日（holiday）：课程**保留但灰显**（与「非本周课程灰显不隐藏」同一策略，保留位置感）；
+            // 其余情况取「生效星期」那一列的课程
+            const list: CellItem[] = grid[col.eff - 1][rIdx]
             return (
-              <div key={`${rIdx}-${wIdx}`} role="cell" className={`tt-slot-cell${isTodayCol ? ' today-col' : ''}`}>
+              <div key={`${rIdx}-${wIdx}`} role="cell" className={`tt-slot-cell${col.off ? ' offday' : ''}`}>
                 <div className="slot-stack">
                   {list.map(({ course: c, inWeek }) => (
                     <div
                       key={c.id}
-                      className={`slot ${slotTierClass(c.courseName)}${inWeek ? '' : ' offweek'}`}
-                      title={inWeek ? c.courseName : `${c.courseName}（${c.weeksRaw ?? '周次未标注'} · 本周无课）`}
+                      className={`slot ${slotTierClass(c.courseName)}${inWeek ? '' : ' offweek'}${col.off ? ' offday' : ''}`}
+                      title={
+                        col.off
+                          ? `${c.courseName}（${col.name ?? '节假日'} · 当日停课）`
+                          : inWeek
+                            ? c.courseName
+                            : `${c.courseName}（${c.weeksRaw ?? '周次未标注'} · 本周无课）`
+                      }
                     >
                       {c.periodRaw ? <div className="s-code">{c.periodRaw}</div> : null}
                       <div className="s-name">{c.courseName}</div>

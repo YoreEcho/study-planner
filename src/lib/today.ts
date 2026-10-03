@@ -3,15 +3,24 @@
  * 注：V3.2 F5 后左栏改走 TodaySchedulePane，TodayView.tsx / QuoteCard.tsx 已作为死代码删除；
  *     本文件是这两个纯函数的**唯一归属**，App 与 TodaySchedulePane 均从此处导入。
  */
-import type { PlanEntry, Settings } from '../types'
-import { hmToMinutes } from './dateUtils'
+import type { HolidayDay, PlanEntry, Settings } from '../types'
+import { hmToMinutes, weekdayOf } from './dateUtils'
+import { isReminderSuppressed, matchWeekday } from './holiday'
 
-/** 今日条目：weekly 当日星期 + once 当日日期，按 startTime 升序 */
-export function selectTodayPlans(plans: PlanEntry[], dateStr: string): PlanEntry[] {
-  const d = new Date(`${dateStr}T00:00:00`)
-  const wd = d.getDay() === 0 ? 7 : d.getDay()
+/**
+ * 今日条目：weekly 当日「生效星期」+ once 当日日期，按 startTime 升序。
+ * - 生效星期由 matchWeekday 现算（workday 可重映射；holiday 不改变星期）
+ * - 停课日（holiday）抑制课表来源（schedule-import）条目，手写计划照常保留
+ */
+export function selectTodayPlans(
+  plans: PlanEntry[],
+  dateStr: string,
+  holidayDays: Record<string, HolidayDay> = {}
+): PlanEntry[] {
+  const wd = matchWeekday(holidayDays, dateStr, weekdayOf(dateStr))
   return plans
     .filter((p) => (p.repeat === 'weekly' ? p.weekday === wd : p.specificDate === dateStr))
+    .filter((p) => !isReminderSuppressed(holidayDays, dateStr, p.source))
     .sort((a, b) => (hmToMinutes(a.startTime) ?? 0) - (hmToMinutes(b.startTime) ?? 0))
 }
 
@@ -20,9 +29,10 @@ export function nextReminderInfo(
   plans: PlanEntry[],
   settings: Settings | null,
   dateStr: string,
-  nowHm: string
+  nowHm: string,
+  holidayDays: Record<string, HolidayDay> = {}
 ): { time: string; title: string; advance: number } | null {
-  const todayPlans = selectTodayPlans(plans, dateStr).filter((p) => p.remind?.enabled)
+  const todayPlans = selectTodayPlans(plans, dateStr, holidayDays).filter((p) => p.remind?.enabled)
   const nowMin = hmToMinutes(nowHm) ?? 0
   const defaultAdvance = settings?.remindAdvanceMinutes ?? 10
 

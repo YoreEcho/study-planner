@@ -112,11 +112,13 @@ describe('QA-store settings 默认值与坏字段兜底', () => {
     expect(s.trayEnabled).toBe(false) // 合法字段保留
   })
 
-  it('remindAdvanceMinutes 小数取整、负数钳 0', () => {
+  it('remindAdvanceMinutes 小数取整并 snap 到 5 的倍数、负数钳 0、超 120 钳 120', () => {
     fs.writeFileSync(path.join(DATA_DIR, 'settings.json'), JSON.stringify({ remindAdvanceMinutes: 7.6 }), 'utf-8')
-    expect(store.readSettings().remindAdvanceMinutes).toBe(8)
+    expect(store.readSettings().remindAdvanceMinutes).toBe(10)
     fs.writeFileSync(path.join(DATA_DIR, 'settings.json'), JSON.stringify({ remindAdvanceMinutes: -5 }), 'utf-8')
     expect(store.readSettings().remindAdvanceMinutes).toBe(0)
+    fs.writeFileSync(path.join(DATA_DIR, 'settings.json'), JSON.stringify({ remindAdvanceMinutes: 122 }), 'utf-8')
+    expect(store.readSettings().remindAdvanceMinutes).toBe(120)
   })
 })
 

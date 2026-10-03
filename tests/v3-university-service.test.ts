@@ -1,7 +1,7 @@
 /**
  * V3 §T02 N24：轮换确定性 · pin 生效 · pin 到期回落 · 明日院校不受 pin 影响
  */
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -34,11 +34,22 @@ function reset(): void {
     pin: { universityId: null, duration: null, pinnedOn: null, expiresOn: null },
     photos: [],
     lastPhotoAttemptOn: {},
+    photoIndex: {},
     lastLibraryUpdatedAt: null,
     lastQsRefreshedYear: null,
     qsRefreshDue: false
   })
 }
+
+/**
+ * 与 v3-store.test.ts 同款处理：先把 legacy 库的**完整内容（含 rotation.poolSize=18 元信息）**
+ * 铺到「默认专业」的用户库文件上。否则 V4 会直接物化 0810 种子（rotation.poolSize=30），
+ * 使 poolSize 断言取决于「上一次运行残留在磁盘上的文件」，干净目录下必然失真。
+ */
+beforeAll(() => {
+  const code = store.readCurrentDisciplineCode()
+  fs.writeFileSync(path.join(store.getDataDir(), `universities-${code}.json`), JSON.stringify(lib, null, 2), 'utf-8')
+})
 
 beforeEach(() => {
   reset()

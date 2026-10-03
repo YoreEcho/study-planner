@@ -54,8 +54,12 @@ describe('V2-parseByExt 图片路由', () => {
     await expect(parseByExt('D:/x/课表.png')).rejects.toThrow('图片解析缺少 OCR 配置')
   })
 
-  it('不支持的扩展名提示已扩展为含 jpg/png', async () => {
-    await expect(parseByExt('D:/x/课表.bmp')).rejects.toThrow(/\.docx \/ \.xlsx \/ \.pdf \/ \.jpg \/ \.png/)
+  // ★ 这里刻意用 .txt 而不是 .bmp —— 图片扩展名已扩到 bmp/gif/webp/svg，
+  //拿一个**合法**图片扩展名去断言"不支持"本身就是自相矛盾的用例。
+  it('不支持的扩展名 → 报错文案列出全部合法扩展名（含图片类）', async () => {
+    await expect(parseByExt('D:/x/课表.txt')).rejects.toThrow(
+      /\.docx \/ \.xlsx \/ \.xls \/ \.xlsm \/ \.csv \/ \.pdf \/ \.jpg \/ \.png/
+    )
   })
 
   it('图片走 ocrImage 校验链：不存在的 jpg → 图片文件不存在（不触 tesseract）', async () => {

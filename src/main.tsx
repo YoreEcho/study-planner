@@ -13,10 +13,10 @@ import './theme/v3.css'
 const theme = createTheme(
   {
     palette: {
-      // 首帧兜底：北京交通大学蓝 #003690 系（与 src/lib/brand.ts FALLBACK_BRAND 一致）
-      // secondary 用「主色同源深色」而非砖红 —— 大面积用色不撞色，避免首帧红蓝对撞
-      primary: { main: '#003690' },
-      secondary: { main: '#00225C' },
+      // 首帧兜底：中性兜底蓝 #2e5aac 系（与 src/lib/brand.ts FALLBACK_BRAND 一致）
+      // secondary 用「主色同源深色」—— 大面积用色不撞色
+      primary: { main: '#2e5aac' },
+      secondary: { main: '#19315F' },
       background: { default: '#f6f8fc' }
     },
     typography: {

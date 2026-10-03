@@ -59,6 +59,7 @@ function resetUniState(): void {
     pin: { universityId: null, duration: null, pinnedOn: null, expiresOn: null },
     photos: [],
     lastPhotoAttemptOn: {},
+    photoIndex: {},
     lastLibraryUpdatedAt: null,
     lastQsRefreshedYear: null,
     qsRefreshDue: false
@@ -89,37 +90,41 @@ function course(patch: Partial<CourseEntry> & { courseName: string }): CourseEnt
 }
 
 /* ============================================================ QA-A */
-describe('QA-A · buildRows 行数恒为 7（终审 A）', () => {
-  it('periodTimes 为空数组 → 仍 7 行，标签按序号推导，时间为空串兜底', () => {
-    const rows = buildRows([])
-    expect(rows).toHaveLength(7)
-    expect(rows.map((r) => r.label)).toEqual(['1-2', '3-4', '5-6', '7-8', '9-10', '11-12', '13-14'])
-    for (const r of rows) {
-      expect(r.start).toBe('')
-      expect(r.end).toBe('')
-    }
+describe('QA-A · buildRows 行数 = periodTimes 实际段数（P0-② 动态）', () => {
+  it('periodTimes 为空数组 → 0 行（真实渲染层由 normalizePeriodTimes 保证 ≥ 1 段）', () => {
+    expect(buildRows([])).toHaveLength(0)
   })
 
-  it('periodTimes 只有 5 段（旧作息）→ 补到 7 行，第 6/7 行时间为空、标签正确', () => {
+  it('periodTimes 只有 5 段（旧作息）→ 5 行，标签按序号推导', () => {
     const rows = buildRows(REAL_7.slice(0, 5))
-    expect(rows).toHaveLength(7)
+    expect(rows).toHaveLength(5)
+    expect(rows.map((r) => r.label)).toEqual(['1-2', '3-4', '5-6', '7-8', '9-10'])
     expect(rows[0]).toEqual({ label: '1-2', start: '08:00', end: '09:50' })
     expect(rows[4]).toEqual({ label: '9-10', start: '16:20', end: '18:10' })
-    expect(rows[5]).toEqual({ label: '11-12', start: '', end: '' })
-    expect(rows[6]).toEqual({ label: '13-14', start: '', end: '' })
   })
 
-  it('periodTimes 被裁到 3 段 → 仍 7 行，第 4~7 行时间为空、标签正确', () => {
+  it('periodTimes 被裁到 3 段 → 3 行，标签按序号推导', () => {
     const rows = buildRows(REAL_7.slice(0, 3))
-    expect(rows).toHaveLength(7)
+    expect(rows).toHaveLength(3)
     expect(rows[2]).toEqual({ label: '5-6', start: '12:10', end: '14:00' })
-    expect(rows[3]).toEqual({ label: '7-8', start: '', end: '' })
-    expect(rows[6]).toEqual({ label: '13-14', start: '', end: '' })
   })
 
-  it('periodTimes 非数组（undefined / null）→ 不抛错，仍 7 行', () => {
-    expect(buildRows(undefined as unknown as PeriodMapping[])).toHaveLength(7)
-    expect(buildRows(null as unknown as PeriodMapping[])).toHaveLength(7)
+  it('periodTimes 非数组（undefined / null）→ 不抛错，0 行', () => {
+    expect(buildRows(undefined as unknown as PeriodMapping[])).toHaveLength(0)
+    expect(buildRows(null as unknown as PeriodMapping[])).toHaveLength(0)
+  })
+
+  it('某段脏元素（缺 periods）→ 标签回落到序号推导，不抛错', () => {
+    const dirty: PeriodMapping[] = [
+      { periods: [1, 2], start: '08:00', end: '09:50' },
+      // ★ 故意构造缺 periods 的脏数据：必须显式标 PeriodMapping[]，
+      //   否则 TS 会从数组字面量反推 number[]，与[number, number] 元组不兼容而报错
+      { start: '10:10', end: '12:00' } as unknown as PeriodMapping
+    ]
+    const rows = buildRows(dirty)
+    expect(rows).toHaveLength(2)
+    // 时间一并置空：脏段落的 start/end 不可信，宁可留空也不显示错的时间
+    expect(rows[1]).toEqual({ label: '3-4', start: '', end: '' })
   })
 
   it('store 默认作息与真实作息逐段一致（7 段，末段 21:00-21:50）', () => {
@@ -293,7 +298,7 @@ describe('QA-D · TimetableMatrix 真实渲染：灰显而非隐藏（终审 B�
     expect(html).toContain('第01,03,05,07,09,11,13,15周 · 本周无课')
   })
 
-  it('放大浮层与主表同一渲染源：除附加 class 外 HTML 完全一致', () => {
+  it('放大浮层与主表同一渲染源：除附加 class 与行高外 HTML 完全一致', () => {
     const main = renderToStaticMarkup(
       React.createElement(TimetableMatrix, { courses, periodTimes: REAL_7, week: 4, totalWeeks: 18, dates, todayColIndex: 2 })
     )
@@ -309,15 +314,24 @@ describe('QA-D · TimetableMatrix 真实渲染：灰显而非隐藏（终审 B�
       })
     )
     expect(zoom).toContain('tt-zoom-grid')
-    expect(zoom.replace('tt-grid tt-zoom-grid', 'tt-grid')).toBe(main)
+    // ★ 行高是刻意的差异：主网格 46px、放大浮层 66px（浮层要更大更易读）。
+    //   所以只能归一化掉这一处再比 —— 原断言直接 toBe 会把行高也锁死成相等，
+    //   属于把「实现细节」误当「契约」，一旦调行高就假红。
+    const normalized = zoom
+      .replace('tt-grid tt-zoom-grid', 'tt-grid')
+      .replace('minmax(66px, auto)', 'minmax(46px, auto)')
+    expect(normalized).toBe(main)
+    // 反向钉住：行高差异确实来自 className，而非两处硬编码
+    expect(main).toContain('minmax(46px, auto)')
+    expect(zoom).toContain('minmax(66px, auto)')
   })
 
-  it('periodTimes 只有 5 段时网格仍渲染 7 行（行数不抖）', () => {
+  it('periodTimes 只有 5 段时网格渲染 5 行（P0-②：行数跟随实际作息，不再抖成 7 行）', () => {
     const html = renderToStaticMarkup(
       React.createElement(TimetableMatrix, { courses, periodTimes: REAL_7.slice(0, 5), week: 4, totalWeeks: 18, dates, todayColIndex: 2 })
     )
     const timeCells = html.match(/class="tt-time-cell"/g) ?? []
-    expect(timeCells).toHaveLength(7)
+    expect(timeCells).toHaveLength(5)
   })
 })
 
@@ -536,6 +550,7 @@ describe('QA-G · DEFECT-1 复验：pin 激活时切换院校必须当场生效'
       version: 1,
       photos: [],
       lastPhotoAttemptOn: {},
+      photoIndex: {},
       lastLibraryUpdatedAt: null,
       lastQsRefreshedYear: null,
       qsRefreshDue: false

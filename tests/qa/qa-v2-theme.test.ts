@@ -49,8 +49,8 @@ describe('QA-V2-theme normalizeTheme 逐字段隔离兜底', () => {
     expect(t.customBgPath).toBe('C:/t/bg.png')
   })
 
-  it('motto 纯空白 → 回落「知行」；60 字 motto 截断为前 50 字', () => {
-    expect(normalizeTheme({ ...BASE, motto: '   ' }).motto).toBe('知行')
+  it('motto 纯空白 → 回落「自强不息」；60 字 motto 截断为前 50 字', () => {
+    expect(normalizeTheme({ ...BASE, motto: '   ' }).motto).toBe('自强不息')
     const t = normalizeTheme({ ...BASE, motto: '学'.repeat(60) })
     expect(t.motto).toHaveLength(50)
     expect(t.motto).toBe('学'.repeat(50))

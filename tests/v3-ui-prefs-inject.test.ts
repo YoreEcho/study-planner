@@ -33,6 +33,7 @@ import {
   maskDepthToStrength,
   widgetAlphaToOpacity
 } from '../src/theme/uiPrefs'
+import { DEFAULT_UI_PREFS, normalizeUiPrefs } from '../electron/uiPrefs'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const glassCss = fs.readFileSync(path.resolve(here, '../src/theme/glass.css'), 'utf-8')
@@ -49,7 +50,11 @@ const BASE_PREFS: UiPrefs = {
   maskDepth: 78,
   widgetAlpha: 92,
   bgImageEnabled: true,
-  customBgPath: null
+  customBgPath: null,
+  bgAutoCarousel: false,
+  bgCarouselSeconds: 60,
+  courseAdvanceMinutes: 0,
+  cropperPath: null
 }
 
 const TSINGHUA_CARD: UiColorCard = {
@@ -342,5 +347,43 @@ describe('T04 回归 · 继承陷阱防护（作用域内不得直接声明成�
     expect(mask).not.toMatch(/--hero-mask-strength:\s*[\d.]+/)
     const widget = v3Css.match(/\.v3-widget\s*\{[^}]*\}/)![0]
     expect(widget).not.toMatch(/--widget-alpha:\s*[\d.]+/)
+  })
+})
+
+describe('V3.3 UiPrefs · courseAdvanceMinutes 默认值与归一化（越界钳制 + snap5）', () => {
+  it('DEFAULT_UI_PREFS.courseAdvanceMinutes = 10（默认提前 10 分钟，符合上课前提醒直觉）', () => {
+    expect(DEFAULT_UI_PREFS.courseAdvanceMinutes).toBe(10)
+  })
+
+  it('缺失 / 非对象 / 空对象 → 回落默认 10', () => {
+    expect(normalizeUiPrefs(undefined).courseAdvanceMinutes).toBe(10)
+    expect(normalizeUiPrefs(null).courseAdvanceMinutes).toBe(10)
+    expect(normalizeUiPrefs('nope').courseAdvanceMinutes).toBe(10)
+    expect(normalizeUiPrefs({}).courseAdvanceMinutes).toBe(10)
+  })
+
+  it('越界先钳制到 [0,120] 再 snap 到 5 的倍数', () => {
+    expect(normalizeUiPrefs({ courseAdvanceMinutes: -10 }).courseAdvanceMinutes).toBe(0)
+    expect(normalizeUiPrefs({ courseAdvanceMinutes: 999 }).courseAdvanceMinutes).toBe(120)
+    expect(normalizeUiPrefs({ courseAdvanceMinutes: 117 }).courseAdvanceMinutes).toBe(115)
+  })
+
+  it('snap5：13 → 15、62 → 60、1 → 0', () => {
+    expect(normalizeUiPrefs({ courseAdvanceMinutes: 13 }).courseAdvanceMinutes).toBe(15)
+    expect(normalizeUiPrefs({ courseAdvanceMinutes: 62 }).courseAdvanceMinutes).toBe(60)
+    expect(normalizeUiPrefs({ courseAdvanceMinutes: 1 }).courseAdvanceMinutes).toBe(0)
+  })
+
+  it('非有限数 / 非 number → 回落默认 10', () => {
+    expect(normalizeUiPrefs({ courseAdvanceMinutes: Number.NaN }).courseAdvanceMinutes).toBe(10)
+    expect(normalizeUiPrefs({ courseAdvanceMinutes: Number.POSITIVE_INFINITY }).courseAdvanceMinutes).toBe(10)
+    expect(normalizeUiPrefs({ courseAdvanceMinutes: '15' as unknown as number }).courseAdvanceMinutes).toBe(10)
+  })
+
+  it('归一化口径与 scheduler.clampAdvance 一致（同样 clamp [0,120] + snap5）', () => {
+    for (const x of [-30, 0, 7, 13, 62, 117, 120, 999]) {
+      const expected = Math.round(Math.min(120, Math.max(0, x)) / 5) * 5
+      expect(normalizeUiPrefs({ courseAdvanceMinutes: x }).courseAdvanceMinutes).toBe(expected)
+    }
   })
 })

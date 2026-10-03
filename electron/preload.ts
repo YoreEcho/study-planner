@@ -38,7 +38,12 @@ const INVOKE_CHANNELS = [
   'fav:remove'
 ] as const
 
-/** V3 新增 invoke 通道（院校 uni:* 8 + 学期 term:* 2 + 开机自启 app:* 2 + 手填配色 3 + 窗口控制 4 + UI 偏好 2） */
+/**
+ * V3 新增 invoke 通道（共 36 项：院校 uni:* 13 + 学期 term:* 2 + 开机自启 app:* 2
+ * + 窗口控制 4 + UI 偏好 2 + 自定义图片目录 app:* 1 + 节假日 holiday:* 3
+ * + 专业 disc:* 3 + 新增院校 uni:* 1 + 裁切工具 cropper:* 3 + 院校管理 uni:* 2）。
+ * ⚠️ 本数组无长度冻结断言，可安全追加；上方 INVOKE_CHANNELS（25 项）才是冻结契约。
+ */
 const V3_INVOKE_CHANNELS = [
   'uni:today',
   'uni:list',
@@ -47,21 +52,38 @@ const V3_INVOKE_CHANNELS = [
   'uni:pin',
   'uni:unpin',
   'uni:next',
-  'uni:refreshImage',
+  'uni:nextBackground',
   'uni:openLink',
   'term:get',
   'term:set',
   'app:getAutoLaunch',
   'app:setAutoLaunch',
+  'app:openUniImagesFolder',
   'uni:getBrandOverrides',
   'uni:setBrandOverride',
   'uni:clearBrandOverride',
+  'uni:reloadImages',
   'win:minimize',
   'win:toggleMaximize',
   'win:close',
   'win:isMaximized',
   'ui:getPrefs',
-  'ui:setPrefs'
+  'ui:setPrefs',
+  'holiday:get',
+  'holiday:setOverride',
+  'holiday:clearOverride',
+  'disc:list',
+  'disc:get',
+  'disc:switch',
+  // V3.4：院校库可新增（写当前专业用户库）
+  'uni:addUniversity',
+  // V3.4：从设置页一键打开「院校图片裁切工具」（外部 Electron 应用）
+  'cropper:getPath',
+  'cropper:pickPath',
+  'cropper:launch',
+  // V4.1：院校库管理（切换是否参与每日轮换 / 删除用户自建院校）
+  'uni:setRotation',
+  'uni:removeUniversity'
 ] as const
 
 /** M→R 事件通道白名单（V2：2 → 3 个；冻结契约，同上） */

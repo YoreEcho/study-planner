@@ -7,8 +7,24 @@ import type { EntryType, ExtractedSchedule, ImportResult, PeriodMapping, Weekday
 
 // ===== 行内模式常量（供 courseTableParser 复用）=====
 
-/** 星期：周/星期/礼拜 + 一二三四五六日天 */
-export const WEEKDAY_RE = /(?:周|星期|礼拜)([一二三四五六日天])/
+/** 星期：周/星期/礼拜 + 一二三四五六日天（含数字 1-7，兼容「周1 / 星期1 / 礼拜1」等模板） */
+export const WEEKDAY_RE = /(?:周|星期|礼拜)([一二三四五六日天1-7])/
+/** 英文星期缩写（独立匹配，避免污染中文表头识别）：Mon/Tue/.../Sun（大小写不敏感） */
+export const WEEKDAY_EN_RE = /\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b/i
+/** 星期后缀 → 数字（1=周一 … 7=周日）；同时覆盖中文/数字/英文三种写法 */
+const WEEKDAY_TOKEN_MAP: Record<string, Weekday> = {
+  一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 日: 7, 天: 7,
+  '1': 1, '2': 2, '3': 3, '4': 4, '5': 5, '6': 6, '7': 7,
+  mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6, sun: 7
+}
+/** 从文本解析星期（中文/数字/英文三态统一入口）；无匹配返回 null */
+export function matchWeekday(text: string): Weekday | null {
+  const m = WEEKDAY_RE.exec(text)
+  if (m) return WEEKDAY_TOKEN_MAP[m[1]]
+  const e = WEEKDAY_EN_RE.exec(text)
+  if (e) return WEEKDAY_TOKEN_MAP[e[1].toLowerCase()]
+  return null
+}
 
 /** 时间段：8:00-10:00 / 08:00～09:50 / 14:30 至 16:00（全角冒号已统一化） */
 export const TIME_RANGE_RE = /([0-2]?\d)[:：]([0-5]\d)\s*[-–—~～至到]\s*([0-2]?\d)[:：]([0-5]\d)/
@@ -22,18 +38,24 @@ export const SHORT_DATE_RE = /(\d{1,2})\s*月\s*(\d{1,2})\s*[日号]/
 /** 节次：第3-4节 / 第 3 节 / 第3~4节 */
 export const PERIOD_RE = /第\s*(\d+)\s*(?:[-–—~～至到]\s*(\d+))?\s*节/
 
-/** 周次存档：1-16周 / 单周 / 双周 / 前八周 / 后八周 */
-export const WEEKS_RE = /(\d+\s*[-–—~～至到]\s*\d+\s*周|单周|双周|前八周|后八周)/
+/**
+ * 周次存档：匹配「完整、干净」的周次片段，喂给 src/lib/termWeek.ts 的 resolveWeekSet。
+ * 支持：1-16周 / 1~16周 / 第1周 / 第01,03,05周（枚举）/ 1,3,5-7周（枚举+区间）/
+ *       单周 / 双周 / 前八周 / 后八周 / 前10周 / 后12周 / 1-16周(单)（括号单双标记，resolveWeekSet 用 includes('单') 识别）。
+ * 「周」字必选（含 单周/双周/前X周/后X周 自带周字）—— 故意不支持无「周」字的裸区间（如 01-16），
+ * 否则会把教室号 / 学号里的数字（思源302、A101 中的 02）误判为周次，污染 weeksRaw 并破坏 location。
+ * ⚠️ 历史 bug：旧正则只匹配「区间+周」与「单双/前后八周」，导致
+ *   1,3,5-7周 → 仅截到 5-7周（丢 1,3，静默数据损坏）、1-16周(单) → 丢「(单)」变每周都上、
+ *   第01,03,05周 / 第1周 → 全部漏判（视为每周都上）。本次重写为宽匹配统一覆盖。
+ */
+export const WEEKS_RE =
+  /(第?\d{1,2}(?:[,，、;；]\s*\d{1,2})*(?:[-–—~～至到]\s*\d{1,2})?\s*周(?:\s*[（(]?(?:单周|双周|单|双)[）)]?)?|单周|双周|前\d+周|后\d+周|前八周|后八周)/
 
 /** 事件关键词 → type='exam' */
 export const EVENT_KEYWORD_RE = /考试|答辩|截止|提交|面试|竞赛|报名/
 
-/** 地点启发：中文0-6字+2-4位数字（思源302 / 思西104 / XG402）或 东西南北 区 */
-export const LOCATION_RE = /(?:[\u4e00-\u9fa5]{0,6}\d{2,4}(?:楼|室|馆)?|[A-Za-z]{1,4}\d{2,4}|[东西南北]区)/
-
-const WEEKDAY_MAP: Record<string, Weekday> = {
-  一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 日: 7, 天: 7
-}
+/** 地点启发：中文0-6字+2-4位数字（思源302 / 教三-301 / XG402）或 东西南北 区（允许「中文-数字」如教三-301） */
+export const LOCATION_RE = /(?:[\u4e00-\u9fa5]{0,6}-?\d{2,4}(?:楼|室|馆)?|[A-Za-z]{1,4}-?\d{2,4}|[东西南北]区)/
 
 /** 行预处理：全角冒号/点/连字符统一化、空白折叠 */
 export function normalizeLine(raw: string): string {
@@ -62,21 +84,30 @@ function nextTempId(): string {
   return `tmp-${Date.now().toString(36)}-${tempCounter}`
 }
 
-/** 节次区间 → 起止时间（periodTimes 中 periods 区间包含起始节次；区间 [a,b] 与 [c,d] 相交即命中） */
+/**
+ * 节次区间 → 起止时间（periodTimes 中 periods 区间与 [periodStart,periodEnd] 相交即命中）。
+ * 跨大节课时（如 第2-3节 跨「1-2 节 08:00-09:50」与「3-4 节 10:10-12:00」）取所有命中段的
+ * 最早开始 + 最晚结束，得到 08:00-12:00，而非错误塌缩到单段（旧实现仅返回首个相交段 → 10:10-11:50）。
+ */
 export function mapPeriodsToTimes(
   periodStart: number,
   periodEnd: number,
   periodTimes: PeriodMapping[]
 ): { start: string; end: string } | null {
   const target: [number, number] = [periodStart, Math.max(periodEnd, periodStart)]
+  let minStart = ''
+  let maxEnd = ''
+  let hit = false
   for (const p of periodTimes) {
     const [a, b] = p.periods
-    // 区间相交判定
+    // 区间相交判定（target 与 [a,b] 有重叠）
     if (target[0] <= b && a <= target[1]) {
-      return { start: p.start, end: p.end }
+      hit = true
+      if (!minStart || (p.start ?? '') < minStart) minStart = p.start ?? ''
+      if (!maxEnd || (p.end ?? '') > maxEnd) maxEnd = p.end ?? ''
     }
   }
-  return null
+  return hit && minStart && maxEnd ? { start: minStart, end: maxEnd } : null
 }
 
 /** 关键词 → 条目类型推断 */
@@ -89,7 +120,7 @@ export function inferType(title: string): EntryType {
 
 /** 行是否含任何时间信号（星期+时间段 / 日期 / 节次）——无信号行静默丢弃 */
 export function hasTimeSignal(line: string): boolean {
-  return WEEKDAY_RE.test(line) || TIME_RANGE_RE.test(line) || FULL_DATE_RE.test(line) || SHORT_DATE_RE.test(line) || PERIOD_RE.test(line)
+  return WEEKDAY_RE.test(line) || WEEKDAY_EN_RE.test(line) || TIME_RANGE_RE.test(line) || FULL_DATE_RE.test(line) || SHORT_DATE_RE.test(line) || PERIOD_RE.test(line)
 }
 
 /**
@@ -122,11 +153,10 @@ interface MatchParts {
 
 /** P1 周重复型匹配：星期 + 时间段 */
 function matchWeekly(line: string): MatchParts | null {
-  const wd = WEEKDAY_RE.exec(line)
-  if (!wd) return null
+  const weekday = matchWeekday(line)
+  if (!weekday) return null
   const tr = TIME_RANGE_RE.exec(line)
   if (!tr) return null
-  const weekday = WEEKDAY_MAP[wd[1]]
   const startTime = normHM(Number(tr[1]), Number(tr[2]))
   const endTime = normHM(Number(tr[3]), Number(tr[4]))
   if (!startTime || !endTime) return null
@@ -212,10 +242,9 @@ function matchOnce(line: string, currentYear: number): MatchParts | null {
 
 /** P3 节次型匹配：星期 + 第X(-Y)节（节次经 periodTimes 映射补全时间） */
 function matchPeriod(line: string, periodTimes: PeriodMapping[]): MatchParts | null {
-  const wd = WEEKDAY_RE.exec(line)
+  const weekday = matchWeekday(line)
   const pd = PERIOD_RE.exec(line)
-  if (!wd || !pd) return null
-  const weekday = WEEKDAY_MAP[wd[1]]
+  if (!weekday || !pd) return null
   const periodStart = Number(pd[1])
   const periodEnd = pd[2] ? Number(pd[2]) : Number(pd[1])
   if (periodStart < 1 || periodEnd < periodStart) return null

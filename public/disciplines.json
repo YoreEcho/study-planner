@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 2,
+  "version": "2026.10-r1",
+  "updatedAt": "2026-10-01",
+  "defaultCode": "0810",
+  "rankingPolicy": {
+    "primary": [
+      "gras2026",
+      "bcmr2026"
+    ],
+    "crossCheck": [
+      "bcsr2025"
+    ],
+    "statement": "院校库的「国内排名」以 2026 软科世界一流学科排名（GRAS，2026-09-15 发布）与 2026 软科中国大学专业排名（BCMR，2026-06-15 发布）二者较新数据为依据；2025 软科中国最好学科排名（BCSR）作为一级学科维度的第三方交叉校验，2026 版发布后替换。",
+    "evidenceFile": "public/discipline-rankings.json",
+    "selection": "primary ∪ crossCheck ∪ 101 计划去重：BCMR2026 / BCSR2025 / GRAS2026 三榜的中国内地（国内）序，任一榜 ≤ 20 即入选（N = 20 为 0810 / 0812 / 0839 / 0816 四专业统一口径，不分阶段）；有 BCMR2026 评级者须 ≥ B+（B 及以下不收），无评级者保留；0812 另加教育部计算机领域「101 计划」33 所试点高校无条件收录（补充规则，仅作用于 0812，实测本轮净增 12 所）",
+    "tier": {
+      "core": "BCMR2026 评级 = A+",
+      "standard": "BCMR2026 评级 = A",
+      "basic": "有 BCMR2026 评级但低于 A（本轮实测为 B+），靠名次线入选而非靠评级",
+      "program101": "入选教育部计算机领域『101 计划』33 所试点高校（仅 0812 生效）",
+      "extended": "无 BCMR 评级，但被 GRAS/BCSR 收录（学科强、本科专业未上榜）"
+    },
+    "conflictHandling": "两个榜单并列展示，不合成综合名次、不择一覆盖；界面在每个院校卡片上同时显示「专业排名」与「学科排名」两个数字。"
+  },
+  "disciplines": [
+    {
+      "code": "0810",
+      "name": "信息与通信工程",
+      "majorName": "通信工程",
+      "majorCode": "080703",
+      "category": "工学",
+      "library": "universities-0810.json",
+      "grasSubject": "通信工程",
+      "grasSubjectAvailable": true,
+      "order": 1,
+      "enabled": true,
+      "isDefault": true,
+      "note": "用户当前专业。现有院校库、pin 锁定、图片缓存、手填配色自动归属本学科，零迁移。"
+    },
+    {
+      "code": "0812",
+      "name": "计算机科学与技术",
+      "majorName": "计算机科学与技术",
+      "majorCode": "080901",
+      "category": "工学",
+      "library": "universities-0812.json",
+      "grasSubject": "计算机科学与工程",
+      "grasSubjectAvailable": true,
+      "order": 2,
+      "enabled": true,
+      "note": "两个榜单差异最大：GRAS 内地第 1 为清华，BCSR 第 1 亦为清华；但 BCMR 前 5 含北航（GRAS 内地第 11）。"
+    },
+    {
+      "code": "0839",
+      "name": "网络空间安全",
+      "majorName": "信息安全",
+      "majorCode": "080904K",
+      "category": "工学",
+      "library": "universities-0839.json",
+      "grasSubject": null,
+      "grasSubjectAvailable": false,
+      "order": 3,
+      "enabled": true,
+      "note": "GRAS 无「网络空间安全」学科（已核实，非数据缺失）。故本学科以 BCMR2026 + BCSR2025 双国内榜为准，界面标注「该学科无世界一流学科排名」而不留空白或借用邻接学科。"
+    },
+    {
+      "code": "0816",
+      "name": "测绘科学与技术",
+      "majorName": "测绘工程",
+      "majorCode": "081201",
+      "category": "工学",
+      "library": "universities-0816.json",
+      "grasSubject": null,
+      "grasSubjectAvailable": false,
+      "order": 4,
+      "enabled": true,
+      "note": "GRAS 无「测绘科学与技术」学科；最接近的国际化对标为「遥感技术」（2026 全球第 1 = 武汉大学）。为避免口径混用，界面显示 BCMR2026 + BCSR2025，并注明 GRAS 缺项及最近邻学科。"
+    }
+  ],
+  "uiCopy": {
+    "switchTitle": "切换专业",
+    "switchHint": "切换专业只更换院校库、前沿方向与配色；你的课表、计划与学期设置不受影响。",
+    "missingGras": "该学科不在世界一流学科排名的 57 个学科之列。"
+  }
+}

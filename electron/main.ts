@@ -13,6 +13,7 @@ import { todayStr } from '../src/lib/dateUtils'
 import { StoreService } from './store'
 import { SchedulerService } from './scheduler'
 import { registerIpcHandlers, sendReminderShow } from './ipc'
+import { readUiPrefs } from './uiPrefs'
 import { runDailyJobs } from './universityUpdater'
 import { getAutoLaunch } from './autoLaunch'
 
@@ -324,6 +325,7 @@ if (!app.requestSingleInstanceLock()) {
     // 调度器：tick → 匹配 → 去重 → 合并 → 小窗 + silent 通知
     scheduler = new SchedulerService({
       store,
+      readUiPrefs,
       showReminder: (payload: ReminderPayload) => {
         if (reminderWindow && !reminderWindow.isDestroyed()) {
           showReminderWindowAtBottomRight(reminderWindow)

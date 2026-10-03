@@ -3,10 +3,10 @@
  *
  * - 布局：CSS Grid `66px repeat(7, 1fr)` 列 × `auto repeat(7, auto)` 行（终审 A：作息 7 大节）
  * - 网格：整表连续（gap:1px + 容器底色作分隔线 + 圆角 overflow:hidden），格子不再各自描边
- * - 表头：两行（星期 N + MM-DD），今日列品牌实底 + 「·今日」
+ * - 表头：两行（星期 N + MM-DD），今日列品牌实底（V3.3 起「·今日」小字已删）
  * - 格子：教务系统四行信息（节次原文 / 课程名 / 橘色周次 + 教师 / 灰色地点）
  * - 非本周课程：**灰显不隐藏**（.slot.offweek，终审 B）；空 / 无法解析 weeksRaw 视为每周都上
- * - 今日列：整列连续色带（.today-col，box-shadow 补住 1px 缝）
+ * - 今日列：V3.3 起仅表头高亮，表体与普通列一致（原整列色带已删）
  * - 脚注：周次说明 + 周导航「◀ 第 N 周 · 起止 [本周] ▶」
  * - 整表点击 → 打开放大浮层（TimetableZoomDialog 由 App 挂载）
  *
@@ -14,7 +14,7 @@
  * 硬约束 C2：周次只在渲染层现算，绝不写回 CourseEntry。
  */
 import React, { useCallback, useMemo } from 'react'
-import type { CourseEntry, PeriodMapping, TermSettings } from '../../types'
+import type { CourseEntry, HolidayDay, PeriodMapping, TermSettings } from '../../types'
 import {
   currentTermWeek,
   DEFAULT_TERM_START,
@@ -25,6 +25,7 @@ import {
   termWeekText,
   weekDateRange
 } from '../../lib/termWeek'
+import { isSchoolOff } from '../../lib/holiday'
 import TimetableMatrix, { countOffWeek } from './TimetableMatrix'
 
 interface TimetableGridProps {
@@ -38,6 +39,8 @@ interface TimetableGridProps {
   onWeekChange: (week: number) => void
   /** 整表点击回调（点击即打开放大浮层）；缺省时表体不可点击 */
   onClick?: () => void
+  /** V4：节假日稀疏表（键 'YYYY-MM-DD'）；缺省 = 无节假日信息，行为与改造前完全一致 */
+  holidayDays?: Record<string, HolidayDay>
 }
 
 const TimetableGrid: React.FC<TimetableGridProps> = ({
@@ -47,7 +50,8 @@ const TimetableGrid: React.FC<TimetableGridProps> = ({
   todayStr,
   week,
   onWeekChange,
-  onClick
+  onClick,
+  holidayDays
 }) => {
   const clickable = typeof onClick === 'function'
 
@@ -63,6 +67,12 @@ const TimetableGrid: React.FC<TimetableGridProps> = ({
   const isCurrentWeek = todayColIndex >= 0
 
   const offWeekCount = useMemo(() => countOffWeek(courses, safeWeek, totalWeeks), [courses, safeWeek, totalWeeks])
+
+  /** 本周停课天数（holiday 列数）；为 0 时不显示 */
+  const offDays = useMemo(
+    () => range.dates.filter((d) => d !== '' && isSchoolOff(holidayDays ?? {}, d)).length,
+    [range.dates, holidayDays]
+  )
 
   const termInfo = term ? currentTermWeek(term.startDate, todayStr, term.weeks) : null
   /** 学期尚未开始 / 已结束时补一句状态文案（学期内时脚注已有「第 N 周」信息，不重复） */
@@ -111,6 +121,7 @@ const TimetableGrid: React.FC<TimetableGridProps> = ({
           dates={range.dates}
           todayColIndex={todayColIndex}
           ariaLabel={`第 ${safeWeek} 周课程表（点击放大）`}
+          holidayDays={holidayDays}
         />
       </div>
 
@@ -118,7 +129,8 @@ const TimetableGrid: React.FC<TimetableGridProps> = ({
         <span>
           {`第 ${safeWeek} 周 / 共 ${totalWeeks} 周 · 本学期 ${courses.length} 门次`}
           {offWeekCount > 0 && ` · ${offWeekCount} 门次本周无课`}
-          {' · 灰显 = 本周不上'}
+          {offDays > 0 && ` · 本周停课 ${offDays} 天`}
+          {' · 灰显 = 当日停课 / 本周不上'}
           {termText && ` · ${termText}`}
           {clickable && ' · 点击课表可放大查看'}
         </span>

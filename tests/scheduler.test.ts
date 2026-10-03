@@ -40,14 +40,16 @@ const TUESDAY = '2026-09-29' // 星期二
 const WEDNESDAY = '2026-09-30' // 星期三
 
 describe('computeSlots', () => {
-  it('启用提醒的 weekly 条目在对应星期产生 advance+start 两槽', () => {
+  it('启用提醒的 weekly 条目产生 advance 窗口内每 5 分钟一槽 + start 槽', () => {
     const slots = computeSlots([makeEntry({})], SETTINGS, TUESDAY)
-    expect(slots).toHaveLength(2)
-    const advance = slots.find((s) => s.kind === 'advance')
+    // 提前 10 分钟：13:50 / 13:55 两个 advance 槽 + 14:00 start 槽 = 3 槽
+    expect(slots).toHaveLength(3)
+    const advances = slots.filter((s) => s.kind === 'advance').map((s) => s.minute)
+    expect(advances).toEqual(['13:50', '13:55'])
     const start = slots.find((s) => s.kind === 'start')
-    expect(advance?.minute).toBe('13:50')
     expect(start?.minute).toBe('14:00')
-    expect(advance?.line.timeText).toContain('10 分钟后开始')
+    expect(slots.find((s) => s.minute === '13:50')?.line.timeText).toContain('10 分钟后开始')
+    expect(slots.find((s) => s.minute === '13:55')?.line.timeText).toContain('5 分钟后开始')
     expect(start?.line.timeText).toContain('现在开始')
   })
 
@@ -59,7 +61,7 @@ describe('computeSlots', () => {
   it('once 条目仅对应日期产生槽', () => {
     const once = makeEntry({ repeat: 'once', specificDate: TUESDAY, weekday: undefined })
     const slots = computeSlots([once], SETTINGS, TUESDAY)
-    expect(slots).toHaveLength(2)
+    expect(slots).toHaveLength(3)
 
     const wrongDay = computeSlots([makeEntry({ repeat: 'once', specificDate: WEDNESDAY, weekday: undefined })], SETTINGS, TUESDAY)
     expect(wrongDay).toHaveLength(0)
@@ -82,29 +84,47 @@ describe('computeSlots', () => {
     expect(slots[0].kind).toBe('start')
   })
 
-  it('advance 与 start 同分钟时只保留 start 槽', () => {
-    const slots = computeSlots([makeEntry({ startTime: '00:10', endTime: '01:00', remind: { enabled: true, advanceMinutes: 10 } })], SETTINGS, TUESDAY)
-    expect(slots).toHaveLength(1)
-    expect(slots[0].kind).toBe('start')
+  it('advance 窗口内产生多个 5 分钟一报的槽，且与 start 互不重合（key 含分钟天然去重）', () => {
+    const slots = computeSlots(
+      [makeEntry({ startTime: '14:00', endTime: '16:00', remind: { enabled: true, advanceMinutes: 10 } })],
+      SETTINGS,
+      TUESDAY
+    )
+    // 13:50 / 13:55 + 14:00 = 3 槽；advance 槽与 start 槽分钟不同
+    expect(slots).toHaveLength(3)
+    const advances = slots.filter((s) => s.kind === 'advance').map((s) => s.minute)
+    expect(advances).toEqual(['13:50', '13:55'])
+    expect(slots.some((s) => s.minute === '14:00' && s.kind === 'advance')).toBe(false)
   })
 
-  it('提前量跨零点回退（00:10 提前 20 分钟）时丢弃 advance 槽（归属开始日）', () => {
-    const slots = computeSlots([makeEntry({ startTime: '00:10', endTime: '01:00', remind: { enabled: true, advanceMinutes: 20 } })], SETTINGS, TUESDAY)
-    expect(slots).toHaveLength(1)
-    expect(slots[0].kind).toBe('start')
+  it('提前量跨零点时仅保留当天内（00:00 之后）的 advance 槽，跨日槽丢弃', () => {
+    const slots = computeSlots(
+      [makeEntry({ startTime: '00:10', endTime: '01:00', remind: { enabled: true, advanceMinutes: 20 } })],
+      SETTINGS,
+      TUESDAY
+    )
+    // 00:10 提前 20 分钟 → 最早 23:50（前日，丢弃）；当天 00:00 / 00:05 保留 + start 00:10 = 3 槽
+    expect(slots).toHaveLength(3)
+    const advances = slots.filter((s) => s.kind === 'advance').map((s) => s.minute)
+    expect(advances).toEqual(['00:00', '00:05'])
+    expect(slots.find((s) => s.kind === 'start')?.minute).toBe('00:10')
   })
 
   it('跨零点条目（endTime<startTime）按 startTime 正常提醒、归属开始日', () => {
     const slots = computeSlots([makeEntry({ startTime: '23:00', endTime: '01:00' })], SETTINGS, TUESDAY)
-    expect(slots).toHaveLength(2)
+    expect(slots).toHaveLength(3)
     const start = slots.find((s) => s.kind === 'start')
     expect(start?.minute).toBe('23:00')
     expect(start?.line.timeText).toContain('23:00-01:00')
   })
 
-  it('槽 key 格式为 entryId|date|kind|HH:mm 且同条目两槽 key 不同', () => {
+  it('槽 key 格式为 entryId|date|kind|HH:mm 且同条目多槽 key 互异', () => {
     const slots = computeSlots([makeEntry({ id: 'x1' })], SETTINGS, TUESDAY)
-    expect(slots.map((s) => s.key)).toEqual(['x1|2026-09-29|start|14:00', 'x1|2026-09-29|advance|13:50'])
+    expect(slots.map((s) => s.key)).toEqual([
+      'x1|2026-09-29|start|14:00',
+      'x1|2026-09-29|advance|13:50',
+      'x1|2026-09-29|advance|13:55'
+    ])
   })
 })
 
@@ -132,7 +152,7 @@ describe('diffMissed（24h 补发差集）', () => {
     const e = makeEntry({ startTime: '08:00', endTime: '09:00' })
     const slots = computeSlots([e], SETTINGS, TUESDAY)
     const missed = diffMissed(slots, new Set(), TUESDAY, '12:00')
-    expect(missed).toHaveLength(2) // advance 07:50 + start 08:00 均已过去
+    expect(missed).toHaveLength(3) // advance 07:50 / 07:55 + start 08:00 均已过去
   })
 
   it('已 fired 的槽不补发（firedKeys 去重）', () => {
@@ -154,11 +174,11 @@ describe('diffMissed（24h 补发差集）', () => {
     const monday = '2026-09-28'
     const e = makeEntry({ weekday: 1, startTime: '10:00', endTime: '11:00' }) // 周一条目
     const yesterdaySlots = computeSlots([e], SETTINGS, monday)
-    expect(yesterdaySlots).toHaveLength(2)
+    expect(yesterdaySlots).toHaveLength(3)
 
     // 周一 10:00 距 周二 09:00 = 23h → 在窗口内，补发
     const missed23h = diffMissed(yesterdaySlots, new Set(), TUESDAY, '09:00')
-    expect(missed23h).toHaveLength(2)
+    expect(missed23h).toHaveLength(3)
 
     // 周一 10:00 距 周二 11:01 = 25h → 超出 24h 窗口，不补
     const missed25h = diffMissed(yesterdaySlots, new Set(), TUESDAY, '11:01')

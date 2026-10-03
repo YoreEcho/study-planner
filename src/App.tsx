@@ -6,7 +6,7 @@
  *     （V3.2 F5：原底部「每日格言」卡整卡删除，左栏课表自动占满腾出的高度）
  *   · 右栏：CountdownSection(V3.2 F4 极简数字卡) + 常驻「📡 通信领域前沿方向」(T06：取消分段切换)
  * - 换肤：useLayoutEffect 注入 applyBrandTheme(res.brand)；嵌套 ThemeProvider 用 createAppTheme
- * - 设置 / 计划编辑改为 Dialog 挂载（SettingsView / PlanEditor / EntryDialog）
+ * - 设置 / 条目编辑改为 Dialog 挂载（SettingsView / EntryDialog）
  * - 保留 app:activateEntry：触发时切到今日并高亮条目
  */
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
@@ -20,12 +20,16 @@ import Snackbar from '@mui/material/Snackbar'
 import Alert from '@mui/material/Alert'
 import IconButton from '@mui/material/IconButton'
 import Button from '@mui/material/Button'
+import Select from '@mui/material/Select'
+import MenuItem from '@mui/material/MenuItem'
 import RefreshIcon from '@mui/icons-material/Refresh'
 import SettingsIcon from '@mui/icons-material/Settings'
-import EditCalendarIcon from '@mui/icons-material/EditCalendar'
 import SwapHorizIcon from '@mui/icons-material/SwapHoriz'
 import type {
   CourseEntry,
+  Discipline,
+  FieldDirection,
+  HolidaySnapshot,
   ImportantDay,
   PlanEntry,
   PeriodMapping,
@@ -37,9 +41,11 @@ import type {
 import {
   courseList,
   daysList,
+  discGet,
   favAdd,
   favList,
   favRemove,
+  holidayGet,
   ipcErrorMessage,
   onAppActivateEntry,
   onUniUpdated,
@@ -47,14 +53,20 @@ import {
   settingsGet,
   termGet,
   uiGetPrefs,
-  uniToday,
+  uiSetPrefs,
+  uniList,
   uniNext,
-  uniRefreshImage,
+  uniNextBackground,
   winClose,
   winMinimize,
   winToggleMaximize
 } from './ipc'
-import { fieldDirections } from './data/fieldDirections'
+/**
+ * V4：前沿方向的专业无关兜底 —— 仅在首帧（`disc:get` 返回前）避免右栏空白。
+ * 取到的 `snap.fieldDirections` 为空时**不回退到这里**：内置 6 条是通信方向，
+ * 在测绘 / 信息安全专业下显示属于错误数据。
+ */
+import { fieldDirections as fallbackFieldDirections } from './data/fieldDirections'
 import { applyBrandTheme, createAppTheme, DEFAULT_RESOLVED_BRAND } from './theme/brand'
 import { applyUiPrefs } from './theme/uiPrefs'
 import { todayStr, formatChineseDate } from './lib/dateUtils'
@@ -63,7 +75,6 @@ import { currentTermWeek, termWeekText } from './lib/termWeek'
 import { quoteOfDay, pickRandomExcept } from './data/quotes'
 import CountdownSection from './components/CountdownSection'
 import EntryDialog from './components/EntryDialog'
-import PlanEditor from './components/PlanEditor'
 import SettingsView from './components/SettingsView'
 import ImportWizard from './components/ImportWizard'
 import { ScheduleImportWizard } from './components/ScheduleImport'
@@ -107,8 +118,17 @@ const App: React.FC = () => {
   const [todayUni, setTodayUni] = useState<TodayUniversity | null>(null)
   const [term, setTerm] = useState<TermSettings | null>(null)
 
+  // ===== V4：当前专业 + 本专业前沿方向 =====
+  /** 当前专业（discGet → snap.current）；切到尚无院校库的专业时该值仍非空 */
+  const [currentDiscipline, setCurrentDiscipline] = useState<Discipline | null>(null)
+  /** 本专业前沿方向；首帧兜底用内置 6 条（0810），避免启动瞬间空白 */
+  const [fieldDirections, setFieldDirections] = useState<FieldDirection[]>(fallbackFieldDirections)
+
   // ===== V3 T04：UI 偏好（userData/ui-prefs.json；驱动 --glass-* / --hero-mask-strength / --widget-alpha）=====
   const [uiPrefs, setUiPrefs] = useState<UiPrefs | null>(null)
+
+  // ===== V4：节假日快照（holiday:get；驱动课表停课列课程灰显 / 今日状态条 / 兜底提示）=====
+  const [holiday, setHoliday] = useState<HolidaySnapshot | null>(null)
 
   // ===== 布局状态 =====
   const [leftPane, setLeftPane] = useState<'today' | 'timetable'>('today')
@@ -119,7 +139,6 @@ const App: React.FC = () => {
 
   // ===== Dialog 挂载 =====
   const [entryDialog, setEntryDialog] = useState<EntryDialogState>({ open: false, initial: null })
-  const [planEditorOpen, setPlanEditorOpen] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [importDocOpen, setImportDocOpen] = useState(false)
   const [importScheduleOpen, setImportScheduleOpen] = useState(false)
@@ -127,6 +146,12 @@ const App: React.FC = () => {
   // ===== V3 T05：课表放大浮层（周次状态与主课表共享，点开即定位到当前查看周） =====
   const [timetableZoomOpen, setTimetableZoomOpen] = useState(false)
   const [timetableWeek, setTimetableWeek] = useState(1)
+
+  // ===== P1-⑦：首次启动院校引导（school 为空且尚未处理引导时弹出） =====
+  const [schoolGuideOpen, setSchoolGuideOpen] = useState(false)
+  const [schoolGuideOptions, setSchoolGuideOptions] = useState<string[]>([])
+  const [guideSelectedSchool, setGuideSelectedSchool] = useState('')
+  const schoolGuideShownRef = useRef(false)
 
   const [snackbar, setSnackbar] = useState<{ open: boolean; message: string; severity: 'success' | 'error' | 'info' }>({
     open: false,
@@ -149,11 +174,13 @@ const App: React.FC = () => {
     }
   }, [])
 
-  // ===== V3：今日院校 + 学期 =====
+  // ===== V3：今日院校 + 学期（V4：改走 discGet，空库时 today 为 null 属正常降级）=====
   const refreshUni = useCallback(async (): Promise<void> => {
     try {
-      const [u, t] = await Promise.all([uniToday(today), termGet()])
-      setTodayUni(u)
+      const [snap, t] = await Promise.all([discGet(today), termGet()])
+      setCurrentDiscipline(snap.current)
+      setTodayUni(snap.today)
+      setFieldDirections(snap.fieldDirections)
       setTerm(t)
     } catch (err) {
       setSnackbar({ open: true, message: ipcErrorMessage(err), severity: 'error' })
@@ -181,17 +208,51 @@ const App: React.FC = () => {
     void refreshUiPrefs()
   }, [refreshUiPrefs])
 
-  // 设置页关闭时重新读取 ui-prefs（设置页内改滑杆 → 关窗后主界面实时生效）
+  // ===== P1-⑦：首次启动院校引导 —— 仅当尚未选择院校且未处理过引导时弹一次 =====
   useEffect(() => {
-    if (!settingsOpen) void refreshUiPrefs()
-  }, [settingsOpen, refreshUiPrefs])
+    if (schoolGuideShownRef.current) return
+    if (uiPrefs && !uiPrefs.school && !uiPrefs.schoolGuideDone) {
+      schoolGuideShownRef.current = true
+      void uniList()
+        .then((list) => {
+          setSchoolGuideOptions(
+            list.map((u) => u.name).filter((n): n is string => typeof n === 'string' && n.trim() !== '')
+          )
+        })
+        .catch(() => {
+          /* 院校库读取失败不打断启动，引导仍可手动在设置页完成 */
+        })
+      setSchoolGuideOpen(true)
+    }
+  }, [uiPrefs])
+
+  // ===== V4：读取节假日快照（首次加载 + 设置页关闭时重读）=====
+  const refreshHoliday = useCallback(async (): Promise<void> => {
+    try {
+      setHoliday(await holidayGet())
+    } catch (err) {
+      setSnackbar({ open: true, message: ipcErrorMessage(err), severity: 'error' })
+    }
+  }, [])
+
+  useEffect(() => {
+    void refreshHoliday()
+  }, [refreshHoliday])
+
+  // 设置页关闭时重新读取 ui-prefs 与节假日（设置页内改滑杆 / 单日覆盖 → 关窗后主界面实时生效）
+  useEffect(() => {
+    if (!settingsOpen) {
+      void refreshUiPrefs()
+      void refreshHoliday()
+    }
+  }, [settingsOpen, refreshUiPrefs, refreshHoliday])
 
   // ===== 换肤（两个正交维度，互不覆盖）=====
   // ① 品牌色：colorMode==='follow' 时跟随今日院校；'fixed' 时由 applyUiPrefs 用色卡接管。
   useLayoutEffect(() => {
-    if (!todayUni) return
     if (uiPrefs?.colorMode === 'fixed') return // fixed 模式品牌色归 applyUiPrefs，避免互相覆盖
-    applyBrandTheme(todayUni.brand)
+    // todayUni 为 null = 该专业院校库待录入 → 显式落默认品牌色，不沿用上一个专业的品牌色
+    applyBrandTheme(todayUni ? todayUni.brand : DEFAULT_RESOLVED_BRAND)
   }, [todayUni, uiPrefs?.colorMode])
 
   // ② 外观质感 + （fixed 时）品牌色：uiPrefs 变更即注入 CSS 变量（首帧由 v3.css 兜底）
@@ -269,16 +330,49 @@ const App: React.FC = () => {
     setOverrideQuote(pickRandomExcept(displayQuote.id))
   }
 
-  // ===== V3：刷新今日院校图片（跳过 24h 节流强制重下，再重拉 uniToday 换肤） =====
-  const handleRefreshImage = useCallback(async (): Promise<void> => {
+  // ===== 同校多背景：手动「刷新背景」（切到用户上传的下一张；不联网） =====
+  const handleNextBackground = useCallback(async (): Promise<void> => {
     if (!todayUni) return
     try {
-      await uniRefreshImage(todayUni.university.id)
+      const { index, count } = await uniNextBackground(todayUni.university.id)
       await refreshUni()
+      if (count > 1) {
+        setSnackbar({
+          open: true,
+          message: `已切换到第 ${index + 1} / ${count} 张背景`,
+          severity: 'success'
+        })
+      }
     } catch (err) {
       setSnackbar({ open: true, message: ipcErrorMessage(err), severity: 'error' })
     }
   }, [todayUni, refreshUni])
+
+  /**
+   * 同校多背景：自动轮播（设置页「自动轮播背景」开关 + 间隔）。
+   * 用 ref 持有当前院校 id，避免把 todayUni 塞进 deps 导致定时器被频繁重建。
+   */
+  const currentUniIdRef = useRef<string>('')
+  useEffect(() => {
+    currentUniIdRef.current = todayUni?.university.id ?? ''
+  }, [todayUni])
+
+  useEffect(() => {
+    if (!uiPrefs?.bgAutoCarousel) return
+    const seconds = uiPrefs.bgCarouselSeconds
+    if (typeof seconds !== 'number' || !Number.isFinite(seconds) || seconds <= 0) return
+    const timer = setInterval((): void => {
+      const id = currentUniIdRef.current
+      if (!id) return
+      // 自动轮播为「无感」切换：不弹 snackbar，避免每隔几十秒打断用户
+      void uniNextBackground(id)
+        .then(() => refreshUni())
+        .catch(() => {
+          /* 自动轮播失败静默，绝不打断当前使用 */
+        })
+    }, seconds * 1000)
+    return () => clearInterval(timer)
+  }, [uiPrefs?.bgAutoCarousel, uiPrefs?.bgCarouselSeconds, refreshUni])
 
   // ===== V3.2 C：切换到轮换池下一所院校（当日保持、不写锁定；次日恢复确定性轮换） =====
   const handleNextUniversity = useCallback(async (): Promise<void> => {
@@ -292,7 +386,12 @@ const App: React.FC = () => {
   }, [])
 
   // ===== 左栏标题文案 =====
-  const todayPlansCount = useMemo(() => selectTodayPlans(plans, today).length, [plans, today])
+  const holidayDays = useMemo(() => holiday?.days ?? {}, [holiday])
+  const todayPlansCount = useMemo(() => selectTodayPlans(plans, today, holidayDays).length, [
+    plans,
+    today,
+    holidayDays
+  ])
   const termInfo = term ? currentTermWeek(term.startDate, today, term.weeks) : null
 
   /** 当前教学周（null = 未开学 / 已结束 → 课表默认停在第 1 周） */
@@ -322,6 +421,39 @@ const App: React.FC = () => {
 
   const openNewEntry = (): void => setEntryDialog({ open: true, initial: null })
   const openEditEntry = (entry: PlanEntry): void => setEntryDialog({ open: true, initial: entry })
+
+  // ===== P1-⑦：首次启动院校引导处理 =====
+  const handleSchoolGuideConfirm = async (): Promise<void> => {
+    const selected = guideSelectedSchool.trim()
+    if (!selected) return
+    try {
+      await uiSetPrefs({ school: selected, schoolGuideDone: true })
+      setSchoolGuideOpen(false)
+      await refreshUiPrefs()
+      await refreshUni()
+      await refreshHoliday()
+    } catch (err) {
+      showSnackbar(ipcErrorMessage(err), 'error')
+    }
+  }
+
+  const handleSchoolGuideSkip = async (): Promise<void> => {
+    try {
+      await uiSetPrefs({ schoolGuideDone: true })
+      setSchoolGuideOpen(false)
+      await refreshUiPrefs()
+    } catch (err) {
+      showSnackbar(ipcErrorMessage(err), 'error')
+    }
+  }
+
+  // ===== V4：右栏「前沿方向」的专业化文案（专业名取自 disciplines.json 的 disciplines[].name） =====
+  const fieldDisciplineName = currentDiscipline?.name ?? '信息与通信工程'
+  const fieldTitle = `${fieldDisciplineName}领域前沿方向`
+  const fieldNote = useMemo(
+    () => `以上为${fieldDisciplineName}跨校通用前沿方向，不随今日院校轮换。`,
+    [fieldDisciplineName]
+  )
 
   // ===== 跟随院校品牌的 MUI 主题 =====
   const appTheme = useMemo(
@@ -353,7 +485,7 @@ const App: React.FC = () => {
             </button>
           </Box>
 
-          {/* 右：切换院校 + 分隔线 + 时间表编辑 + 设置 + ─ □ ✕ */}
+          {/* 右：切换院校 + 分隔线 + 设置 + ─ □ ✕ */}
           <Box className="tb-right">
             <button
               type="button"
@@ -364,14 +496,6 @@ const App: React.FC = () => {
               <SwapHorizIcon sx={{ fontSize: 14 }} />切换院校
             </button>
             <Box component="span" className="tb-sep" />
-            <IconButton
-              className="tb-btn"
-              color="inherit"
-              title="时间表编辑"
-              onClick={() => setPlanEditorOpen(true)}
-            >
-              <EditCalendarIcon fontSize="small" />
-            </IconButton>
             <IconButton className="tb-btn" color="inherit" title="设置" onClick={() => setSettingsOpen(true)}>
               <SettingsIcon fontSize="small" />
             </IconButton>
@@ -387,7 +511,9 @@ const App: React.FC = () => {
         {/* ===== hero（今日院校通栏；V3.2 F1 右列 = 格言独立区，收藏/换一条入口在此） ===== */}
         <UniversityHeroCard
           today={todayUni}
-          onRefreshImage={handleRefreshImage}
+          bgEnabled={uiPrefs?.bgImageEnabled ?? true}
+          customBgPath={uiPrefs?.customBgPath ?? null}
+          onNextBackground={() => void handleNextBackground()}
           quoteText={displayQuote.text}
           quoteAuthor={displayQuote.author}
           isFavorite={favIds.includes(displayQuote.id)}
@@ -426,9 +552,14 @@ const App: React.FC = () => {
                 {leftPane === 'today' ? (
                   <TodaySchedulePane
                     plans={plans}
+                    courses={courses}
                     todayStr={today}
+                    term={term}
+                    courseAdvanceMinutes={uiPrefs?.courseAdvanceMinutes ?? 10}
                     highlightEntryId={highlightEntryId}
                     onEditEntry={openEditEntry}
+                    onOpenCourse={() => setLeftPane('timetable')}
+                    holidayDays={holidayDays}
                   />
                 ) : (
                   <TimetableGrid
@@ -439,6 +570,7 @@ const App: React.FC = () => {
                     week={timetableWeek}
                     onWeekChange={setTimetableWeek}
                     onClick={openTimetableZoom}
+                    holidayDays={holidayDays}
                   />
                 )}
               </Box>
@@ -465,16 +597,31 @@ const App: React.FC = () => {
               </Box>
             </Box>
 
-            {/* 通信领域前沿方向（T06：常驻展示，取消分段切换） */}
+            {/* V4：兜底年份提示（该年放假安排未发布 → 仅按公历固定假日兜底显示） */}
+            {holiday && holiday.fallbackYears.length > 0 ? (
+              <Box className="holiday-note">
+                <b>{holiday.fallbackYears.join('、')} 年放假安排未发布</b>
+                <span>
+                  已按兜底规则显示：仅含公历固定假日（1 月 1 日、5 月 1-2 日、10 月 1-3 日），不含调休；正式安排发布后可在设置页「节假日与校历」手动调整。
+                </span>
+              </Box>
+            ) : null}
+
+            {/* V4：{专业名}领域前沿方向（T06 布局保持：常驻展示，取消分段切换） */}
             <Box className="card" sx={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
               <Box className="card-hd">
                 <Box component="h3" sx={{ mr: 1 }}>
-                  📡 通信领域前沿方向
+                  📡 {fieldTitle}
                 </Box>
-                <Box className="hd-sub">跨校通用 · 内置 6 个方向</Box>
+                <Box className="hd-sub">跨校通用 · 内置 {fieldDirections.length} 个方向</Box>
               </Box>
               <Box className="card-bd scroll" sx={{ flex: 1, overflow: 'auto' }}>
-                <FieldDirectionCard fields={fieldDirections} />
+                {fieldDirections.length > 0 ? (
+                  <FieldDirectionCard fields={fieldDirections} note={fieldNote} />
+                ) : (
+                  // 该专业尚无前沿方向数据：显示空态，**不回退**内置 6 条（那是通信方向，跨专业显示属错误数据）
+                  <Box sx={{ color: 'var(--muted)', fontSize: 12.5, py: 1 }}>本专业前沿方向待录入</Box>
+                )}
               </Box>
             </Box>
           </Box>
@@ -491,6 +638,7 @@ const App: React.FC = () => {
           periodTimes={settings?.periodTimes ?? DEFAULT_PERIODS}
           todayStr={today}
           term={term}
+          holidayDays={holidayDays}
         />
 
         {/* ===== Dialog 挂载：条目新增/编辑 ===== */}
@@ -503,26 +651,14 @@ const App: React.FC = () => {
           onSnackbar={showSnackbar}
         />
 
-        {/* ===== Dialog 挂载：时间表编辑 ===== */}
-        <Dialog open={planEditorOpen} onClose={() => setPlanEditorOpen(false)} maxWidth="lg" fullWidth>
-          <DialogTitle>时间表编辑</DialogTitle>
-          <DialogContent dividers sx={{ p: 0 }}>
-            <PlanEditor
-              plans={plans}
-              settings={settings}
-              pendingEdit={null}
-              onConsumePendingEdit={() => undefined}
-              onRefresh={refreshAll}
-              onSnackbar={showSnackbar}
-            />
-          </DialogContent>
-          <DialogActions>
-            <Button onClick={() => setPlanEditorOpen(false)}>关闭</Button>
-          </DialogActions>
-        </Dialog>
-
         {/* ===== Dialog 挂载：设置 ===== */}
-        <Dialog open={settingsOpen} onClose={() => setSettingsOpen(false)} maxWidth="md" fullWidth>
+        <Dialog
+          open={settingsOpen}
+          onClose={() => setSettingsOpen(false)}
+          maxWidth="xl"
+          fullWidth
+          PaperProps={{ sx: { height: '88vh' } }}
+        >
           <DialogTitle>设置</DialogTitle>
           <DialogContent dividers sx={{ p: 0 }}>
             <SettingsView settings={settings} onRefresh={refreshAll} onSnackbar={showSnackbar} />
@@ -576,6 +712,37 @@ const App: React.FC = () => {
             {snackbar.message}
           </Alert>
         </Snackbar>
+
+        {/* ===== P1-⑦：首次启动院校引导弹窗 ===== */}
+        <Dialog open={schoolGuideOpen} onClose={handleSchoolGuideSkip} maxWidth="xs" fullWidth>
+          <DialogTitle>选择你的就读院校</DialogTitle>
+          <DialogContent dividers>
+            <Box sx={{ fontSize: 13, color: 'var(--muted)', mb: 2, lineHeight: 1.6 }}>
+              欢迎使用学习计划助手。请选择你的院校，应用会据此套用该校专属的校级假日与配色；
+              暂不选择则仅展示国家统一节假日，你可以在设置页随时更改。
+            </Box>
+            <Select
+              value={guideSelectedSchool}
+              onChange={(e) => setGuideSelectedSchool(String(e.target.value))}
+              displayEmpty
+              fullWidth
+              size="small"
+            >
+              <MenuItem value="">— 暂不选择 —</MenuItem>
+              {schoolGuideOptions.map((n) => (
+                <MenuItem key={n} value={n}>
+                  {n}
+                </MenuItem>
+              ))}
+            </Select>
+          </DialogContent>
+          <DialogActions>
+            <Button onClick={handleSchoolGuideSkip}>暂不设置</Button>
+            <Button onClick={() => void handleSchoolGuideConfirm()} variant="contained" disabled={!guideSelectedSchool}>
+              确定
+            </Button>
+          </DialogActions>
+        </Dialog>
       </Box>
     </ThemeProvider>
   )

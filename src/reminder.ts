@@ -38,7 +38,7 @@ function render(payload: ReminderPayload): void {
   // 标题栏
   const header = document.createElement('div')
   header.style.cssText = `
-    background: linear-gradient(135deg,#003690,#00225C); color:#fff;
+    background: linear-gradient(135deg,#2e5aac,#19315F); color:#fff;
     padding: 10px 16px; display:flex; align-items:center; justify-content:space-between;
   `
   const titleEl = document.createElement('span')
@@ -81,7 +81,7 @@ function render(payload: ReminderPayload): void {
     kindTag.textContent = line.kind === 'advance' ? '即将开始' : '现在开始'
     kindTag.style.cssText = `
       display:inline-block; margin-right:6px; padding:1px 8px; border-radius:10px;
-      font-size:11px; color:#003690; background:#E8EEF9;
+      font-size:11px; color:#2e5aac; background:#E8EEF9;
     `
     line2.appendChild(kindTag)
     line2.appendChild(document.createTextNode(line.timeText))

@@ -23,14 +23,15 @@
  *   | 其余 / 未知  | contain   | （无附加类）       | contain 全图完整可见       |
  *
  * 裁切为什么落在「左侧 / 顶部」——cover 的几何推导（底盘 .emblem-plate 为 82px 外径、
- * box-sizing: border-box、padding 8px、border 2px ⇒ **内容盒 = 62×62px**）：
- *   - 横版图（w > h）：cover 取较大缩放比 ⇒ 按**高度**撑满，缩放后尺寸为 (62×ratio) × 62，
- *     总宽远大于容器宽 62px，于是水平方向溢出并被裁切；`object-position: left center`
- *     保留左起 62×62 区块 = **原图左侧 h×h 的正方形**，正是「左圆徽 + 右校名」里
+ * box-sizing: border-box、padding 2px、border 2px ⇒ **内容盒 = 74×74px**；V3.3 把 padding
+ * 由 8px 收到 2px，内容盒随之由 62×62 提到 74×74，让校徽顶满圆盘）：
+ *   - 横版图（w > h）：cover 取较大缩放比 ⇒ 按**高度**撑满，缩放后尺寸为 (74×ratio) × 74，
+ *     总宽远大于容器宽 74px，于是水平方向溢出并被裁切；`object-position: left center`
+ *     保留左起 74×74 区块 = **原图左侧 h×h 的正方形**，正是「左圆徽 + 右校名」里
  *     圆形徽章所在的那一块。校名文字被裁掉是刻意的：hero 左列已有 .uni-name 大号校名，
  *     圆形徽章只承担视觉识别职责。
- *   - 竖版图（h > w）：cover 按**宽度**撑满 ⇒ 缩放后 62 × (62/ratio) 高于容器，
- *     `object-position: center top` 保留顶部 62×62 区块 = 「上徽下名」排版里徽章所在的顶部方块。
+ *   - 竖版图（h > w）：cover 按**宽度**撑满 ⇒ 缩放后 74 × (74/ratio) 高于容器，
+ *     `object-position: center top` 保留顶部 74×74 区块 = 「上徽下名」排版里徽章所在的顶部方块。
  *   - 底盘自身已 `border-radius: 50%` + `overflow: hidden`，方形截图自动呈现圆形构图，
  *     无需在 <img> 上重复圆角。
  *

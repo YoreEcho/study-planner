@@ -1,15 +1,22 @@
 /**
  * SchedulerService + 纯函数核心（架构 §1.5 提醒调度）
  * - tick 间隔 20s，分钟键去重（同一分钟只处理一次），误差 ≤1 分钟
- * - 每条目每天至多 2 槽：advance（开始前 N 分钟）与 start；同分钟或 advance 落在过去/负值时只保留一个
+ * - 每条目每天：1 个 start 槽 + advance 窗口内每 5 分钟一个 advance 槽；槽 key 含分钟天然去重
  * - 槽 key = entryId|YYYY-MM-DD|advance|HH:mm，持久化 reminder-log.json（48h）
  * - 同分钟合并为一个 ReminderPayload；启动 24h 差集补发（逐条）
  * - 跨零点条目 endTime < startTime 归属开始日，仅按 startTime 提醒
  *
+ * 提醒数据源 = plans + courses 合并（V3.2 F6「导入即可提醒」）：
+ *   - tick / catchUpMissed 经 slotsForDate() 统一读数据 → 合并 → computeSlots，避免两处分叉
+ *   - 导入课表（courses）按周次过滤（coursesAsReminderPlans）后与 plans 一并参与提醒
+ *   - 课程提前量取自 ui-prefs.json 的 UiPrefs.courseAdvanceMinutes（默认 10），独立于全局 remindAdvanceMinutes
+ *
  * 可测性铁律：computeSlots / groupSlotsByMinute / diffMissed 为纯函数，不 import electron 之外的任何运行时状态
  */
-import type { PlanEntry, ReminderLine, ReminderPayload, ReminderSlot, Settings } from '../src/types'
-import { hmToMinutes, minutesToHM } from '../src/lib/dateUtils'
+import type { HolidayDay, PlanEntry, ReminderLine, ReminderPayload, ReminderSlot, Settings, UiPrefs } from '../src/types'
+import { hmToMinutes, minutesToHM, weekdayOf } from '../src/lib/dateUtils'
+import { coursesAsReminderPlans } from '../src/lib/courseSchedule'
+import { isReminderSuppressed, matchWeekday } from '../src/lib/holiday'
 import type { StoreService } from './store'
 
 export const TICK_INTERVAL_MS = 20 * 1000
@@ -48,30 +55,43 @@ function buildLine(entry: PlanEntry, kind: 'advance' | 'start', advanceMinutes: 
   }
 }
 
+/** 提前量规整：四舍五入 snap 到 5 的倍数，钳 0..120（防御脏数据） */
+function clampAdvance(x: number): number {
+  if (!Number.isFinite(x)) return 0
+  return Math.round(Math.min(120, Math.max(0, x)) / 5) * 5
+}
+
 /**
  * 纯函数：给定 plans + settings + 日期，计算当日全部提醒槽
- * - 每个启用提醒的条目产生 advance 与 start 两槽
- * - advance 分钟值 = entry.remind.advanceMinutes ?? settings.remindAdvanceMinutes
- * - advance 与 start 同分钟、或 advance ≤ 0（落在过去/负值）时只保留 start 槽
- * - advance 跨零点回退（如 00:10 提前 20 分钟 → 前一天 23:50）时按归属开始日原则丢弃 advance 槽
+ * - 每个启用提醒的条目产生 1 个 start 槽 + advance 窗口内每 5 分钟一个 advance 槽
+ * - advance 分钟值 = entry.remind.advanceMinutes ?? settings.remindAdvanceMinutes（snap 到 5 的倍数、钳 0..120）
+ * - advance 槽从 startMin−advanceMinutes 到 startMin（不含 start）每 5 分钟一槽；槽距开始的实际分钟数 N 写入文案
+ * - advance ≤ 0 时只保留 start 槽；advance 槽落在前日（m<0）时丢弃，归属开始日
+ * - 节假日闸门（第 4 参，可选）：
+ *     ① 停课日（kind==='holiday'）抑制 source==='schedule-import' 的条目；
+ *     ② 生效星期由 matchWeekday 现算（workday 且带 asWeekday 时重映射，holiday 不改变星期）。
+ *   缺省 {} → 与改造前逐字行为完全一致（零回归）。
  */
-export function computeSlots(plans: PlanEntry[], settings: Settings, dateStr: string): ReminderSlot[] {
+export function computeSlots(
+  plans: PlanEntry[],
+  settings: Settings,
+  dateStr: string,
+  holidayDays: Record<string, HolidayDay> = {}
+): ReminderSlot[] {
   const slots: ReminderSlot[] = []
-  const weekday = (() => {
-    const d = new Date(`${dateStr}T00:00:00`)
-    const day = d.getDay()
-    return day === 0 ? 7 : day
-  })()
+  const natural = weekdayOf(dateStr)
+  const effWeekday = matchWeekday(holidayDays, dateStr, natural)
 
   for (const entry of plans) {
     if (!entry.remind?.enabled) continue
-    if (!entryActiveOn(entry, dateStr, weekday)) continue
+    if (isReminderSuppressed(holidayDays, dateStr, entry.source)) continue // ← 假日唯一闸门
+    if (!entryActiveOn(entry, dateStr, effWeekday)) continue
 
     const startMin = hmToMinutes(entry.startTime)
     if (startMin === null) continue
 
-    const advanceMinutes = entry.remind.advanceMinutes ?? settings.remindAdvanceMinutes
-    const advanceMin = startMin - advanceMinutes
+    // advance 窗口（snap 到 5 的倍数、钳 0..120，防御脏数据）
+    const advanceMinutes = clampAdvance(entry.remind.advanceMinutes ?? settings.remindAdvanceMinutes)
 
     // start 槽（永远存在）
     slots.push({
@@ -83,17 +103,23 @@ export function computeSlots(plans: PlanEntry[], settings: Settings, dateStr: st
       line: buildLine(entry, 'start', advanceMinutes)
     })
 
-    // advance 槽：同分钟或非法（≤0 即落在零点之前）时跳过
-    if (advanceMinutes > 0 && advanceMin > 0 && advanceMin !== startMin) {
-      const minute = minutesToHM(advanceMin)
-      slots.push({
-        key: `${entry.id}|${dateStr}|advance|${minute}`,
-        entryId: entry.id,
-        date: dateStr,
-        minute,
-        kind: 'advance',
-        line: buildLine(entry, 'advance', advanceMinutes)
-      })
+    // advance 槽：从 startMin−advanceMinutes 到 startMin（不含 start）每 5 分钟一槽
+    // 槽距开始的实际分钟数 N 写入文案；m<0（前日）的槽丢弃，归属开始日
+    if (advanceMinutes > 0) {
+      const earliest = startMin - advanceMinutes
+      for (let m = earliest; m < startMin; m += 5) {
+        if (m < 0) continue
+        const minute = minutesToHM(m)
+        const n = startMin - m
+        slots.push({
+          key: `${entry.id}|${dateStr}|advance|${minute}`,
+          entryId: entry.id,
+          date: dateStr,
+          minute,
+          kind: 'advance',
+          line: buildLine(entry, 'advance', n)
+        })
+      }
     }
   }
   return slots
@@ -146,8 +172,13 @@ export function buildPayload(slots: ReminderSlot[]): ReminderPayload {
 export interface SchedulerDeps {
   store: Pick<
     StoreService,
-    'readPlans' | 'readSettings' | 'loadFiredLog' | 'appendFiredKeys' | 'pruneFiredLog'
-  >
+    'readPlans' | 'readCourses' | 'readTerm' | 'readSettings' | 'loadFiredLog' | 'appendFiredKeys' | 'pruneFiredLog'
+  > & { readHolidayDays?: () => Record<string, HolidayDay> }
+  /**
+   * 读取 UI 偏好（userData/ui-prefs.json）。
+   * 课程提前量 courseAdvanceMinutes 取自此处（默认 10），与全局 Settings.remindAdvanceMinutes 相互独立。
+   */
+  readUiPrefs: () => UiPrefs
   /** 展示提醒小窗（payload 合并行） */
   showReminder(payload: ReminderPayload): void
   /** 发送系统通知（silent，正文为明细） */
@@ -179,17 +210,36 @@ export class SchedulerService {
     }
   }
 
+  /**
+   * 单一数据出口：读 plans + courses → 合并 → computeSlots。
+   * 把「读数据 → 合并 → computeSlots」收敛到一处，避免 tick / catchUpMissed 两处分叉。
+   */
+  private slotsForDate(settings: Settings, dateStr: string): ReminderSlot[] {
+    const plans = this.deps.store.readPlans()
+    const courses = this.deps.store.readCourses()
+    const term = this.deps.store.readTerm()
+    // 课程提前量取自 ui-prefs.json（UiPrefs.courseAdvanceMinutes），默认 10（上课前 10 分钟提醒）；
+    // 与 settings.remindAdvanceMinutes（全局提前量，作用于手动计划）相互独立。
+    const courseAdvanceMinutes = this.deps.readUiPrefs().courseAdvanceMinutes
+    // 节假日稀疏表（可选注入；测试替身未提供 → {} → 与改造前行为一致）
+    const holidayDays = this.deps.store.readHolidayDays?.() ?? {}
+    const merged = [
+      ...plans,
+      ...coursesAsReminderPlans(courses, plans, dateStr, term, courseAdvanceMinutes, holidayDays)
+    ]
+    return computeSlots(merged, settings, dateStr, holidayDays)
+  }
+
   /** 启动补发：过去 24h 内应发而未 fired 的槽逐条弹窗 */
   catchUpMissed(): void {
     try {
       const nowDateStr = todayDateStr()
       const nowMinute = nowHMStr()
-      const plans = this.deps.store.readPlans()
       const settings = this.deps.store.readSettings()
       const firedKeys = new Set(this.deps.store.loadFiredLog().map((f) => f.key))
 
-      const todaySlots = computeSlots(plans, settings, nowDateStr)
-      const yesterdaySlots = computeSlots(plans, settings, addDaysStr(nowDateStr, -1))
+      const todaySlots = this.slotsForDate(settings, nowDateStr)
+      const yesterdaySlots = this.slotsForDate(settings, addDaysStr(nowDateStr, -1))
       const missed = diffMissed([...todaySlots, ...yesterdaySlots], firedKeys, nowDateStr, nowMinute)
 
       // 按时间顺序逐条补发（每条独立 payload，带"错过的提醒"标记）
@@ -221,11 +271,10 @@ export class SchedulerService {
       this.lastTickMinute = nowMinute
 
       const dateStr = todayDateStr()
-      const plans = this.deps.store.readPlans()
       const settings = this.deps.store.readSettings()
       const firedKeys = new Set(this.deps.store.loadFiredLog().map((f) => f.key))
 
-      const slots = computeSlots(plans, settings, dateStr)
+      const slots = this.slotsForDate(settings, dateStr)
       const grouped = groupSlotsByMinute(slots)
       const hits = (grouped.get(nowMinute) ?? []).filter((s) => !firedKeys.has(s.key))
 

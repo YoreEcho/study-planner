@@ -18,11 +18,11 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
-import TextField from '@mui/material/TextField'
 import Button from '@mui/material/Button'
 import Switch from '@mui/material/Switch'
 import Divider from '@mui/material/Divider'
 import Chip from '@mui/material/Chip'
+import TextField from '@mui/material/TextField'
 import List from '@mui/material/List'
 import ListItem from '@mui/material/ListItem'
 import IconButton from '@mui/material/IconButton'
@@ -34,6 +34,14 @@ import FolderOpenIcon from '@mui/icons-material/FolderOpen'
 import DriveFileMoveOutlinedIcon from '@mui/icons-material/DriveFileMoveOutlined'
 import type {
   ColorMode,
+  CropperPathInfo,
+  Discipline,
+  DisciplineCatalog,
+  DisciplineTier,
+  HolidayDay,
+  HolidayKind,
+  HolidaySnapshot,
+  NewUniversityInput,
   PeriodMapping,
   PinDuration,
   Quote,
@@ -44,33 +52,46 @@ import type {
   UiColorCard,
   UiPrefs,
   University,
-  UniversityBrandOverrides
+  UniversityBrandOverrides,
+  Weekday
 } from '../types'
-import { isValidHM, todayStr } from '../lib/dateUtils'
-import type { EmblemMetrics } from '../lib/emblemFit'
-import { emblemFitClass, resolveEmblemRatio, resolveMeasuredRatio } from '../lib/emblemFit'
+import { isValidHM, weekdayName, weekdayOf } from '../lib/dateUtils'
+import { DEFAULT_TERM_START, DEFAULT_TERM_WEEKS, termWeekBounds } from '../lib/termWeek'
+import { grasNotice, enabledDisciplines, policyStatement, selectionText } from '../lib/discipline'
 import { quotes } from '../data/quotes'
+import { universityAbbr } from '../data/universityAbbr'
 import { resolveBrand } from '../lib/brand'
 import {
   appGetAutoLaunch,
   appImportImage,
   appOpenUserDataFolder,
   appSetAutoLaunch,
+  discGet,
+  discList,
+  discSwitch,
+  cropperGetPath,
+  cropperLaunch,
+  cropperPickPath,
   favList,
   favRemove,
+  holidayClearOverride,
+  holidayGet,
+  holidaySetOverride,
   ipcErrorMessage,
   settingsSet,
   termGet,
-  themeImageUrl,
   uiGetPrefs,
   uiSetPrefs,
+  uniAddUniversity,
   uniClearBrandOverride,
   uniGetBrandOverrides,
   uniImportFile,
   uniList,
+  uniOpenLink,
   uniPin,
+  uniRemoveUniversity,
   uniSetBrandOverride,
-  uniToday,
+  uniSetRotation,
   uniUnpin
 } from '../ipc'
 import UniversityLibrarySettings from './v3/UniversityLibrarySettings'
@@ -94,10 +115,22 @@ const UNI_DATA_VERSION = '2026.09'
 const SOUND_OPTIONS: { value: SoundId; label: string }[] = [
   { value: 'ding', label: '叮咚（清脆）' },
   { value: 'bell', label: '铃声（柔和）' },
-  { value: 'chime', label: '钟声（低沉）' }
+  { value: 'chime', label: '钟声（低沉）' },
+  { value: 'sunrise', label: '日出琶音' },
+  { value: 'harp', label: '竖琴' },
+  { value: 'marimba', label: '木琴' },
+  { value: 'glass', label: '玻璃铃' },
+  { value: 'warm', label: '暖和弦' }
 ]
 
-const ADVANCE_OPTIONS: number[] = [0, 5, 10, 15, 20, 30, 45, 60]
+const ADVANCE_OPTIONS: number[] = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60]
+
+/** 同校多背景自动轮播间隔（秒）：与 electron/uiPrefs.ts 的 carouselSeconds 合法区间 [10,600] 一致 */
+const CAROUSEL_INTERVAL_OPTIONS: { value: number; label: string }[] = [
+  { value: 30, label: '30 秒' },
+  { value: 60, label: '1 分钟' },
+  { value: 300, label: '5 分钟' }
+]
 
 const TOPIC_LABEL: Record<QuoteTopic, string> = {
   study: '学习',
@@ -107,9 +140,30 @@ const TOPIC_LABEL: Record<QuoteTopic, string> = {
   life: '人生'
 }
 
-/** 「固定色（可读性保底）」内置色卡：北交大蓝 / 清华紫 / 东南绿（来自设计稿 settings-preview.html:409-426） */
+/** 节假日来源 → 中文展示名（V4） */
+const ORIGIN_LABEL: Record<HolidayDay['origin'], string> = {
+  national: '国务院',
+  school: '校历',
+  user: '手动',
+  rule: '兜底规则',
+  import: '导入'
+}
+
+/** 「按课表」下拉选项（0 = 按当日自然星期，1..7 = 指定星期） */
+const WORKDAY_WEEKDAY_OPTIONS: { value: string; label: string }[] = [
+  { value: '0', label: '按当日星期（默认）' },
+  { value: '1', label: '按周一' },
+  { value: '2', label: '按周二' },
+  { value: '3', label: '按周三' },
+  { value: '4', label: '按周四' },
+  { value: '5', label: '按周五' },
+  { value: '6', label: '按周六' },
+  { value: '7', label: '按周日' }
+]
+
+/** 「固定色（可读性保底）」内置色卡：默认蓝 / 清华紫 / 东南绿（来自设计稿 settings-preview.html:409-426） */
 const BUILTIN_COLOR_CARDS: UiColorCard[] = [
-  { hex: '#003690', deep: '#001B48', c2: '#2A6BD0', tint: '#E7EDF9', name: '北交大蓝', src: '用户提供 · 已校准' },
+  { hex: '#2e5aac', deep: '#19315F', c2: '#5B86D6', tint: '#E8EEF9', name: '默认蓝', src: '内置中性兜底色' },
   { hex: '#660874', deep: '#3A0644', c2: '#D93379', tint: '#F3E6F7', name: '清华紫', src: '章程附件三 · 已校准' },
   { hex: '#4D7C2C', deep: '#26401A', c2: '#8DBF5A', tint: '#EDF4E6', name: '东南绿', src: '校标标准色 · 已校准' }
 ]
@@ -135,19 +189,6 @@ const SLIDER_META: SliderMeta[] = [
 /** 滑块值 → 显示文本（'92%' / '10 px'，与设计稿 .vl 输出逐字一致） */
 function formatSliderValue(value: number, unit: '%' | 'px'): string {
   return unit === '%' ? `${value}%` : `${value} px`
-}
-
-/** 学科评估 → .lvl 修饰类名（A+ / A / A- / B+ / B / B- / 未参评） */
-function levelClass(level: string | null): string {
-  if (level === null) return 'lvl none'
-  const key = level.trim().toUpperCase()
-  if (key === 'A+') return 'lvl a-plus'
-  if (key === 'A') return 'lvl a'
-  if (key === 'A-') return 'lvl a-min'
-  if (key === 'B+') return 'lvl b-plus'
-  if (key === 'B') return 'lvl b'
-  if (key === 'B-') return 'lvl b-min'
-  return 'lvl b-plus'
 }
 
 /** 学科评估展示文本 */
@@ -216,14 +257,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
   const [periodError, setPeriodError] = useState<string>('')
 
   // ===== V2 外观 / 收藏 =====
-  const [mottoDraft, setMottoDraft] = useState<string>('知行')
   const [favorites, setFavorites] = useState<Quote[]>([])
-  /**
-   * 校徽「src → 真实宽高比」配对（设置页 34px 预览用；纯渲染层派生，不落盘）。
-   * 与 hero 卡片同构：配对存 src 而非「单存 ratio + effect 里 reset」，
-   * 避免缓存命中时 onLoad 早于 passive effect、真实比值被后手清空而永久退化成 contain。
-   */
-  const [emblemMetrics, setEmblemMetrics] = useState<EmblemMetrics | null>(null)
 
   // ===== V3 院校库 + 学期 =====
   const [universities, setUniversities] = useState<University[]>([])
@@ -245,6 +279,25 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
   // 用户手选的固定色卡（本地维护候选集；当前生效值在 uiPrefs.fixedColor）
   const [colorCards, setColorCards] = useState<UiColorCard[]>(BUILTIN_COLOR_CARDS)
 
+  // ===== V4：当前专业（disc:* =====
+  const [catalog, setCatalog] = useState<DisciplineCatalog | null>(null)
+  const [currentDiscipline, setCurrentDiscipline] = useState<Discipline | null>(null)
+  /** 院校 id → 本专业档位（discGet().tierByUniversity；null = 未入选）。院校表「档位」列数据源 */
+  const [tierMap, setTierMap] = useState<Record<string, DisciplineTier | null>>({})
+
+  // ===== V4：节假日与校历 =====
+  const [holiday, setHoliday] = useState<HolidaySnapshot | null>(null)
+  const [holidayDate, setHolidayDate] = useState<string>('')
+  const [holidayKind, setHolidayKind] = useState<HolidayKind>('holiday')
+  const [holidayName, setHolidayName] = useState<string>('')
+  const [holidayErr, setHolidayErr] = useState<string>('')
+
+  // ===== V3.4：院校图片裁切工具（外部 Electron 应用）=====
+  /** 当前解析到的裁切工具目录；null = 还没查 / 没找到 */
+  const [cropperPath, setCropperPath] = useState<CropperPathInfo | null>(null)
+  /** 启动/指定目录的过程态：置位时禁用按钮，防连点 */
+  const [cropperBusy, setCropperBusy] = useState<boolean>(false)
+
   // ===== 院校库页签的本地筛选态 =====
   const [libQuery, setLibQuery] = useState<string>('')
   const [libFilter, setLibFilter] = useState<string>('all')
@@ -263,7 +316,6 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
       setSoundId(settings.soundId)
       setTrayEnabled(settings.trayEnabled)
       setPeriodTimes(settings.periodTimes.map((p) => ({ ...p })))
-      setMottoDraft(settings.theme.motto)
     }
   }, [settings])
 
@@ -282,6 +334,44 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
     void loadUiPrefs()
   }, [loadUiPrefs])
 
+  // ===== V4 节假日快照读取 / 单日覆盖 =====
+  const loadHoliday = useCallback(async (): Promise<void> => {
+    try {
+      setHoliday(await holidayGet())
+    } catch (err) {
+      onSnackbar(ipcErrorMessage(err), 'error')
+    }
+  }, [onSnackbar])
+
+  useEffect(() => {
+    void loadHoliday()
+  }, [loadHoliday])
+
+  /** 设置单日覆盖（放假 / 调休上课） */
+  const handleSetHolidayOverride = async (
+    date: string,
+    kind: HolidayKind,
+    name?: string,
+    asWeekday?: Weekday
+  ): Promise<void> => {
+    try {
+      setHoliday(await holidaySetOverride({ date, kind, name, asWeekday }))
+      onSnackbar(`${date} 已设为${kind === 'holiday' ? '放假' : '调休上课'}`, 'success')
+    } catch (err) {
+      onSnackbar(ipcErrorMessage(err), 'error')
+    }
+  }
+
+  /** 恢复该日为官方数据 */
+  const handleClearHolidayOverride = async (date: string): Promise<void> => {
+    try {
+      setHoliday(await holidayClearOverride(date))
+      onSnackbar(`${date} 已恢复为官方数据`, 'success')
+    } catch (err) {
+      onSnackbar(ipcErrorMessage(err), 'error')
+    }
+  }
+
   // ===== V2 格言收藏 =====
   const loadFavorites = useCallback(async (): Promise<void> => {
     try {
@@ -296,20 +386,30 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
     void loadFavorites()
   }, [loadFavorites])
 
-  // ===== V3 院校库 + 学期 + 今日院校 =====
+  // ===== V3 院校库 + 学期 + 今日院校（V4：改走 discGet，空库时 today 为 null，不报错）=====
   const refreshUniLibrary = useCallback(async (): Promise<void> => {
     try {
-      const [list, today, term] = await Promise.all([uniList(), uniToday(todayStr()), termGet()])
+      const [list, snap, term] = await Promise.all([uniList(), discGet(), termGet()])
       setUniversities(list)
-      setTodayUniversity(today.university)
-      // V3.2 DEFECT-1 裁决后：当日手动切换（dayPick）会盖过 pin 的展示，
-      // 但 pin 本身仍在 —— 这里用 pinnedUniversityId 如实回显锁定，避免误以为锁定丢了。
-      const pinnedId = today.pinnedUniversityId ?? (today.isPinned ? today.university.id : null)
-      setPinnedId(pinnedId)
-      // 到期日取「真实 pin」的 pinnedExpiresOn（与 isPinned 解耦），
-      // 避免 dayPick 盖住 pin 的当天到期日被置空 → 页面误显示「永久锁定」。
-      setPinExpiresOn(pinnedId ? today.pinnedExpiresOn ?? today.pinExpiresOn : null)
-      setQsRefreshDue(today.qsRefreshDue)
+      setCurrentDiscipline(snap.current)
+      setTierMap(snap.tierByUniversity ?? {})
+      const today = snap.today
+      // today === null = 该专业院校库尚无数据（空库降级），属预期状态，不提示错误
+      setTodayUniversity(today ? today.university : null)
+      if (today) {
+        // V3.2 DEFECT-1 裁决后：当日手动切换（dayPick）会盖过 pin 的展示，
+        // 但 pin 本身仍在 —— 这里用 pinnedUniversityId 如实回显锁定，避免误以为锁定丢了。
+        const pid = today.pinnedUniversityId ?? (today.isPinned ? today.university.id : null)
+        setPinnedId(pid)
+        // 到期日取「真实 pin」的 pinnedExpiresOn（与 isPinned 解耦），
+        // 避免 dayPick 盖住 pin 的当天到期日被置空 → 页面误显示「永久锁定」。
+        setPinExpiresOn(pid ? today.pinnedExpiresOn ?? today.pinExpiresOn : null)
+        setQsRefreshDue(today.qsRefreshDue)
+      } else {
+        setPinnedId(null)
+        setPinExpiresOn(null)
+        setQsRefreshDue(false)
+      }
       setTermSettings(term)
     } catch (err) {
       onSnackbar(ipcErrorMessage(err), 'error')
@@ -346,6 +446,42 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
     void loadBrandOverrides()
   }, [loadBrandOverrides])
 
+  // ===== V4：专业目录 + 当前专业 =====
+  const loadDisciplines = useCallback(async (): Promise<void> => {
+    try {
+      const [c, snap] = await Promise.all([discList(), discGet()])
+      setCatalog(c)
+      setCurrentDiscipline(snap.current)
+    } catch (err) {
+      onSnackbar(ipcErrorMessage(err), 'error')
+    }
+  }, [onSnackbar])
+
+  useEffect(() => {
+    void loadDisciplines()
+  }, [loadDisciplines])
+
+  /**
+   * 切换专业：院校库 / 前沿方向 / 配色随专业走；课表与学习计划绝不参与。
+   * 主进程写盘成功后会广播 uni:updated{reason:'discipline'}，主界面自动刷新。
+   */
+  const handleSwitchDiscipline = useCallback(
+    async (code: string): Promise<void> => {
+      if (!code || code === currentDiscipline?.code) return
+      try {
+        const r = await discSwitch(code)
+        setCurrentDiscipline(r.current)
+        // 手填配色按专业存放，切专业后必须重读，否则会把甲专业的手填色显示到乙专业
+        setBrandOverrides(await uniGetBrandOverrides())
+        await refreshUniLibrary()
+        onSnackbar(`已切换到「${r.current.name}」`, 'success')
+      } catch (err) {
+        onSnackbar(ipcErrorMessage(err), 'error')
+      }
+    },
+    [currentDiscipline, onSnackbar, refreshUniLibrary]
+  )
+
   // ---------------------------------------------------------------- ui-prefs 写入
 
   /**
@@ -373,6 +509,23 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
       }
     },
     [onSnackbar, uiPrefs]
+  )
+
+  // ===== P0-① 所在学校下拉项（取自已加载的院校库；不再强制保底任何特定学校）=====
+  const schoolOptions = useMemo(() => {
+    const set = new Set<string>()
+    if (uiPrefs?.school && uiPrefs.school.trim() !== '') set.add(uiPrefs.school.trim())
+    for (const u of universities) if (u.name && u.name.trim() !== '') set.add(u.name.trim())
+    return Array.from(set).map((n) => ({ value: n, label: n }))
+  }, [universities, uiPrefs?.school])
+
+  /** 切换所在学校：写 ui-prefs → 重读本地节假日预览（主界面在关闭设置页时会自动重读） */
+  const handleSchoolChange = useCallback(
+    async (value: string): Promise<void> => {
+      await saveUiPrefs({ school: value })
+      void loadHoliday()
+    },
+    [saveUiPrefs, loadHoliday]
   )
 
   // ---------------------------------------------------------------- 保留功能：手填配色
@@ -455,6 +608,65 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
       onSnackbar(ipcErrorMessage(err), 'error')
     }
   }, [onSnackbar, refreshUniLibrary])
+
+  /**
+   * V3.4：新增一所院校（写当前专业的用户库）。
+   *
+   * ★ 错误必须**继续抛给子组件**：表单里已就地展示主进程的中文报错（如 id 非法 / 形态不对），
+   *   若这里吞掉改弹 snackbar，用户会同时看到红字和 toast，且红字一闪而过没读完。
+   */
+  const handleAddUniversity = useCallback(
+    async (input: NewUniversityInput): Promise<University> => {
+      const created = await uniAddUniversity(input)
+      await refreshUniLibrary()
+      onSnackbar(
+        created.id === input.id || input.id === undefined
+          ? `已添加 ${created.name}（id: ${created.id}）`
+          : `已添加 ${created.name}，因 id 冲突自动改为 ${created.id}`,
+        'success'
+      )
+      return created
+    },
+    [onSnackbar, refreshUniLibrary]
+  )
+
+  /**
+   * V4.1：切换某所院校是否参与每日轮换池。
+   *
+   * ★ 错误只弹 snackbar、不往子组件抛 —— 与 handleAddUniversity 相反：
+   *   这里是表格里的开关，没有就地展示错误的表单，红字无处可放。
+   */
+  const handleSetRotation = useCallback(
+    async (universityId: string, inRotation: boolean): Promise<void> => {
+      try {
+        await uniSetRotation(universityId, inRotation)
+        await refreshUniLibrary()
+        onSnackbar(inRotation ? '已加入每日轮换池' : '已移出每日轮换池，仍可手动设为当前', 'success')
+      } catch (err) {
+        onSnackbar(ipcErrorMessage(err), 'error')
+      }
+    },
+    [onSnackbar, refreshUniLibrary]
+  )
+
+  /**
+   * V4.1：删除院校（仅用户自建 / 导入的可删）。
+   *
+   * ★ 只删院校条目，磁盘上的校徽与背景图文件保留 —— snackbar 必须说清，
+   *   否则用户会以为图片也被清了而手动去删（而裁切工具此时已不再列出该院校）。
+   */
+  const handleRemoveUniversity = useCallback(
+    async (universityId: string): Promise<void> => {
+      try {
+        await uniRemoveUniversity(universityId)
+        await refreshUniLibrary()
+        onSnackbar('院校已删除（已上传的校徽与背景图文件仍保留在磁盘）', 'info')
+      } catch (err) {
+        onSnackbar(ipcErrorMessage(err), 'error')
+      }
+    },
+    [onSnackbar, refreshUniLibrary]
+  )
 
   const handleRemoveFavorite = async (quoteId: number): Promise<void> => {
     try {
@@ -585,41 +797,21 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
     }
   }
 
-  // ---------------------------------------------------------------- V2 外观（theme 整传）
+  // ---------------------------------------------------------------- V2 外观（自定义背景图）
 
-  const theme = settings?.theme ?? null
-
-  /** 当前预览校徽地址；与 emblemMetrics.src 不一致即视为「尚未测得」（换图后自动失效回 contain） */
-  const emblemSrc = theme?.logoPath ? themeImageUrl(theme.logoPath) : ''
-  /** 派生宽高比：未测得 / 已换图 → null → 按 contain 安全渲染 */
-  const emblemRatio = resolveMeasuredRatio(emblemMetrics, emblemSrc)
-  /** 34px 预览盘的附加裁切类：横版 → .emblem-fit-left / 竖版 → .emblem-fit-top / 近正方形 → 空串 */
-  const emblemFitCls = emblemFitClass(emblemRatio)
-
-  const saveTheme = async (patch: Partial<NonNullable<Settings['theme']>>): Promise<void> => {
-    if (!theme) return
+  /**
+   * 上传本地图片（仅背景图）：复制进 userData/theme/ → 把绝对路径写入 ui-prefs.customBgPath。
+   * 存储桶统一到 ui-prefs.json（与界面回显 / 「恢复默认」同源），不再写 settings.json 的 theme。
+   */
+  const handleImportImage = async (): Promise<void> => {
     try {
-      await settingsSet({ theme: { ...theme, ...patch } })
-      onSnackbar('外观设置已保存（即时生效）', 'success')
-      await onRefresh()
-    } catch (err) {
-      onSnackbar(ipcErrorMessage(err), 'error')
-    }
-  }
-
-  const handleImportImage = async (kind: 'bg' | 'logo'): Promise<void> => {
-    try {
-      const r = await appImportImage(kind)
+      const r = await appImportImage('bg')
       if (r.canceled) return
       if (r.error || !r.savedPath) {
         onSnackbar(r.error ?? '图片导入失败', 'error')
         return
       }
-      if (kind === 'bg') {
-        await saveTheme({ bgType: 'image', customBgPath: r.savedPath })
-      } else {
-        await saveTheme({ logoPath: r.savedPath })
-      }
+      await saveUiPrefs({ customBgPath: r.savedPath })
     } catch (err) {
       onSnackbar(ipcErrorMessage(err), 'error')
     }
@@ -644,7 +836,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
 
   /** 切换配色模式 */
   const handlePickColorMode = async (mode: ColorMode): Promise<void> => {
-    // 切到 fixed 且尚无选中色卡时，默认选中第一张内置卡（北交大蓝），保证注入值非空
+    // 切到 fixed 且尚无选中色卡时，默认选中第一张内置卡（默认蓝），保证注入值非空
     const patch: Partial<UiPrefs> = { colorMode: mode }
     if (mode === 'fixed' && !uiPrefs?.fixedColor && colorCards.length > 0) {
       patch.fixedColor = colorCards[0]
@@ -681,74 +873,151 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
     await saveUiPrefs({ customBgPath: null })
   }
 
+  // ---------------------------------------------------------------- 外观页：院校图片裁切工具
+
+  /** 查询裁切工具当前解析到的目录（只读，用于回显「当前指向」） */
+  const loadCropperPath = useCallback(async (): Promise<void> => {
+    try {
+      setCropperPath(await cropperGetPath())
+    } catch (err) {
+      // 只读查询失败不该打扰用户：静默降级为"未找到"，用户点按钮时才会看到明确报错
+      setCropperPath({ path: null, source: 'none', exists: false, reason: 'ipc-error' })
+    }
+  }, [])
+
+  useEffect(() => {
+    void loadCropperPath()
+  }, [loadCropperPath])
+
+  /** 启动裁切工具。重复点击不会开第二个窗口 —— 由 cropper 侧单实例锁把已有窗口带到前台。 */
+  const handleLaunchCropper = async (): Promise<void> => {
+    if (cropperBusy) return
+    setCropperBusy(true)
+    try {
+      const r = await cropperLaunch()
+      if (!r.ok) {
+        onSnackbar(r.error ?? '启动失败', 'error')
+        return
+      }
+      setCropperPath({ path: r.path, source: r.source, exists: true })
+      onSnackbar('已启动院校图片裁切工具；若没有弹出来，请查看任务栏是否已有窗口被激活', 'success')
+    } catch (err) {
+      onSnackbar(ipcErrorMessage(err), 'error')
+    } finally {
+      setCropperBusy(false)
+    }
+  }
+
+  /** 手动指定裁切工具目录：选中的路径由主进程写入 ui-prefs.cropperPath 长期记住 */
+  const handlePickCropperPath = async (): Promise<void> => {
+    if (cropperBusy) return
+    setCropperBusy(true)
+    try {
+      const info = await cropperPickPath()
+      setCropperPath(info)
+      if (info.path && info.exists) {
+        await loadUiPrefs()
+        onSnackbar('已记住该目录，以后直接点「启动」即可', 'success')
+      }
+    } catch (err) {
+      onSnackbar(ipcErrorMessage(err), 'error')
+    } finally {
+      setCropperBusy(false)
+    }
+  }
+
+  /** 裁切工具目录的中文回显（用户不需要看 source 这类内部值） */
+  const cropperPathLabel = useMemo(() => {
+    if (!cropperPath) return '正在检测…'
+    if (!cropperPath.path) return '未找到（请点击右侧「指定目录…」选择）'
+    const from =
+      cropperPath.source === 'pref'
+        ? '你指定的目录'
+        : cropperPath.source === 'sibling'
+          ? '与应用同级'
+          : '安装目录'
+    return `${from}：${cropperPath.path}`
+  }, [cropperPath])
+
   // ---------------------------------------------------------------- 院校库页：筛选
 
-  /** 每所院校是否「配色已校准」（决定 fchip 的官方配色 / 待校准 计数） */
-  const officialCount = useMemo(
-    () => universities.filter((u) => u.colorCalibrated && u.brand !== null).length,
-    [universities]
-  )
-  const pendingCount = universities.length - officialCount
-
-  /** 按学科评估分档计数（A+ / A / A- / B+ / 未参评） */
+  /** 按学科评估分档计数（仅 A+ / A / A- / B+，与 chips 口径一致） */
   const levelCounts = useMemo(() => {
-    const acc: Record<string, number> = { 'A+': 0, 'A': 0, 'A-': 0, 'B+': 0, 未参评: 0 }
+    const acc: Record<string, number> = { 'A+': 0, 'A': 0, 'A-': 0, 'B+': 0 }
     for (const u of universities) {
-      const key = u.disciplineLevel ?? '未参评'
+      const key = u.disciplineLevel ?? ''
       if (key in acc) acc[key] += 1
     }
     return acc
   }, [universities])
 
-  const regionCount = useMemo(
-    () => universities.filter((u) => (u.location ?? '').includes('北京')).length,
-    [universities]
-  )
-  const rotationCount = useMemo(() => universities.filter((u) => u.inRotation).length, [universities])
-
-  /** 筛选 chips 定义 */
+  /** 筛选 chips 定义（5 条，顺序固定：全部 + 学科评估档位 A+ / A / A- / B+） */
   const filterChips = useMemo(
     () => [
       { key: 'all', label: '全部', count: universities.length },
       { key: 'level:A+', label: 'A+', count: levelCounts['A+'] ?? 0 },
       { key: 'level:A', label: 'A', count: levelCounts['A'] ?? 0 },
       { key: 'level:A-', label: 'A-', count: levelCounts['A-'] ?? 0 },
-      { key: 'level:B+', label: 'B+', count: levelCounts['B+'] ?? 0 },
-      { key: 'level:未参评', label: '未参评', count: levelCounts['未参评'] ?? 0 },
-      { key: 'vi:official', label: '官方配色 已校准', count: officialCount },
-      { key: 'vi:pending', label: '待校准', count: pendingCount },
-      { key: 'region:beijing', label: '北京', count: regionCount },
-      { key: 'rot:1', label: '当日轮换', count: rotationCount }
+      { key: 'level:B+', label: 'B+', count: levelCounts['B+'] ?? 0 }
     ],
-    [levelCounts, officialCount, pendingCount, regionCount, rotationCount, universities.length]
+    [levelCounts, universities.length]
   )
 
-  /** 当前筛选条件下的院校列表 */
+  /** 当前筛选条件下的院校列表（表二数据源） */
   const visibleUniversities = useMemo(() => {
     const kw = libQuery.trim().toLowerCase()
     return universities.filter((u) => {
       let okFilter = true
       if (libFilter !== 'all') {
         const [field, value] = libFilter.split(':')
-        if (field === 'level') {
-          okFilter = (u.disciplineLevel ?? '未参评') === value
-        } else if (field === 'vi') {
-          const calibrated = u.colorCalibrated && u.brand !== null
-          okFilter = value === 'official' ? calibrated : !calibrated
-        } else if (field === 'region') {
-          okFilter = (u.location ?? '').toLowerCase().includes(value.toLowerCase())
-        } else if (field === 'rot') {
-          okFilter = u.inRotation === (value === '1')
-        }
+        if (field === 'level') okFilter = (u.disciplineLevel ?? '未参评') === value
       }
       const okKw =
         kw === '' ||
         u.name.toLowerCase().includes(kw) ||
         u.enName.toLowerCase().includes(kw) ||
-        u.id.toLowerCase().includes(kw)
+        u.id.toLowerCase().includes(kw) ||
+        universityAbbr(u.id).toLowerCase().includes(kw)
       return okFilter && okKw
     })
   }, [libFilter, libQuery, universities])
+
+  // ---------------------------------------------------------------- V4 专业派生
+
+  /**
+   * 「当前专业」下拉选项：`{name}（{majorName}）`。
+   * 0812 的 name 与 majorName 同名（均为「计算机科学与技术」）→ 只显示 name，避免出现重复括号。
+   */
+  const disciplineOptions = useMemo(
+    () =>
+      enabledDisciplines(catalog).map((d) => ({
+        value: d.code,
+        label: d.name === d.majorName ? d.name : `${d.name}（${d.majorName}）`
+      })),
+    [catalog]
+  )
+
+  /** GRAS 缺项提示（仅 0839 / 0816 命中）；无需提示时为 null → 不渲染「排名口径」行 */
+  const disciplineGrasNotice = useMemo(
+    () => grasNotice(currentDiscipline, catalog),
+    [currentDiscipline, catalog]
+  )
+
+  // ---------------------------------------------------------------- V4 节假日派生
+
+  /** 学期起止（与课表同一锚点） */
+  const termBounds = useMemo(
+    () => termWeekBounds(termSettings?.startDate ?? DEFAULT_TERM_START, termSettings?.weeks ?? DEFAULT_TERM_WEEKS),
+    [termSettings]
+  )
+
+  /** 学期跨度内的全部非普通日（放假 / 调休上课），按日期升序 */
+  const holidayRows = useMemo(() => {
+    if (!holiday) return [] as HolidayDay[]
+    return Object.values(holiday.days)
+      .filter((d) => d.date >= termBounds.start && d.date <= termBounds.end)
+      .sort((a, b) => a.date.localeCompare(b.date))
+  }, [holiday, termBounds])
 
   // ---------------------------------------------------------------- 渲染
 
@@ -760,17 +1029,11 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
     )
   }
 
-  /** 左侧导航项定义（V3 新增 3 项可切换；已有功能灰显） */
+  /** 左侧导航项定义（三个可切换页签：外观 / 院校库 / 常规） */
   const navItems: { key: SettingsTab; icon: string; label: string; count?: number }[] = [
     { key: 'skin', icon: '🎨', label: '外观' },
     { key: 'lib', icon: '🎓', label: '院校库', count: universities.length },
     { key: 'gen', icon: '🧩', label: '常规' }
-  ]
-  const mutedNav: { icon: string; label: string }[] = [
-    { icon: '⏰', label: '提醒' },
-    { icon: '🗂', label: '数据备份' },
-    { icon: '💬', label: '格言收藏' },
-    { icon: 'ℹ', label: '关于' }
   ]
 
   return (
@@ -797,14 +1060,6 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
               <span className="ic">{item.icon}</span>
               {item.label}
               {item.count !== undefined && <span className="cnt">{item.count}</span>}
-            </div>
-          ))}
-
-          <div className="grp">已有功能</div>
-          {mutedNav.map((item) => (
-            <div key={item.label} className="nav-item muted">
-              <span className="ic">{item.icon}</span>
-              {item.label}
             </div>
           ))}
 
@@ -1001,7 +1256,10 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
                 <div className="set-row tight">
                   <span className="lb">
                     <span className="t">使用今日院校校园图作为背景图</span>
-                    <span className="d">图片在首次显示时联网下载并保存在本机；断网时改用「纯色 + 校训」。</span>
+                    <span className="d">
+                      背景<b>全部取自你上传的图片，不联网下载</b>：同一院校可上传多张，按 &lt;院校 id&gt;-photo-1.jpg / -2.jpg
+                      … 命名（放好后点「重新读取图片」生效）；未上传时显示纯色渐变（校训取自院校资料）。
+                    </span>
                   </span>
                   <span className="ctl">
                     <Switch
@@ -1019,10 +1277,11 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
                       {uiPrefs?.customBgPath
                         ? `当前：${uiPrefs.customBgPath}`
                         : '当前：未设置（沿用今日院校校园图）'}
+                      建议使用横向图片；hero 为宽扁区域，竖版图会被裁切。
                     </span>
                   </span>
                   <span className="ctl">
-                    <Button size="small" variant="outlined" onClick={() => void handleImportImage('bg')}>
+                    <Button size="small" variant="outlined" onClick={() => void handleImportImage()}>
                       上传本地图片…
                     </Button>
                     <Button
@@ -1035,96 +1294,71 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
                     </Button>
                   </span>
                 </div>
-              </div>
-            </div>
-
-            {/* ---------- 沿用 V2 的主题背景 / 校训 / 校徽（保留原功能，不外迁） ---------- */}
-            <div className="sec">
-              <div className="sec-t">
-                <span>幻灯片背景与校徽</span>
-                <span className="sp" />
-                <span className="sub">沿用 V2 主题设置（存于 settings.json）</span>
-              </div>
-              <div className="panel">
+                <div className="hr" />
+                {/* ---------- 同校多背景：自动轮播 ---------- */}
                 <div className="set-row tight">
                   <span className="lb">
-                    <span className="t">背景类型</span>
-                    <span className="d">内置渐变 / 自定义图片；卡片统一毛玻璃，深色背景自动切换深色玻璃。</span>
-                  </span>
-                  <span className="ctl">
-                    <Button
-                      size="small"
-                      variant={theme?.bgType === 'gradient' ? 'contained' : 'outlined'}
-                      onClick={() => void saveTheme({ bgType: 'gradient' })}
-                    >
-                      内置渐变
-                    </Button>
-                    <Button
-                      size="small"
-                      variant={theme?.bgType === 'image' ? 'contained' : 'outlined'}
-                      disabled={!theme?.customBgPath}
-                      onClick={() => void saveTheme({ bgType: 'image' })}
-                    >
-                      自定义图片
-                    </Button>
-                  </span>
-                </div>
-                <div className="set-row tight">
-                  <span className="lb">
-                    <span className="t">自定义图片用深色卡片</span>
-                    <span className="d">仅在已上传自定义背景图时生效。</span>
+                    <span className="t">自动轮播背景</span>
+                    <span className="d">
+                      开启后按下方间隔自动切到该院校的下一张<b>已上传</b>背景；也可随时手动点 hero 卡片右上角「刷新背景」。
+                      该校不足 2 张时切换无变化（属预期）。背景不联网，全部取你上传的图。（已设置自定义背景图时 hero 显示自定义图，轮播不生效。）
+                    </span>
                   </span>
                   <span className="ctl">
                     <Switch
                       size="small"
-                      disabled={!theme?.customBgPath}
-                      checked={theme?.customBgDark ?? false}
-                      onChange={(e) => void saveTheme({ customBgDark: e.target.checked })}
+                      checked={uiPrefs?.bgAutoCarousel ?? false}
+                      onChange={(e) => void saveUiPrefs({ bgAutoCarousel: e.target.checked })}
                     />
                   </span>
                 </div>
                 <div className="set-row tight">
                   <span className="lb">
-                    <span className="t">校训（今日视图展示）</span>
-                    <span className="d">校徽不内置（版权限制），请自备图片；图片复制进 userData/theme/。</span>
+                    <span className="t">轮播间隔</span>
+                    <span className="d">自动轮播开启时生效；间隔越大越省电、越少打扰。</span>
                   </span>
                   <span className="ctl">
-                    <TextField
-                      size="small"
-                      value={mottoDraft}
-                      onChange={(e) => setMottoDraft(e.target.value)}
-                      inputProps={{ maxLength: 50 }}
-                      sx={{ width: 180 }}
-                    />
+                    {CAROUSEL_INTERVAL_OPTIONS.map((opt) => (
+                      <Button
+                        key={opt.value}
+                        size="small"
+                        variant={(uiPrefs?.bgCarouselSeconds ?? 60) === opt.value ? 'contained' : 'outlined'}
+                        disabled={!(uiPrefs?.bgAutoCarousel ?? false)}
+                        onClick={() => void saveUiPrefs({ bgCarouselSeconds: opt.value })}
+                      >
+                        {opt.label}
+                      </Button>
+                    ))}
+                  </span>
+                </div>
+                <div className="hr" />
+                {/* ---------- V3.4：院校图片裁切工具（校徽/背景图的来源） ---------- */}
+                <div className="set-row tight">
+                  <span className="lb">
+                    <span className="t">院校图片裁切工具</span>
+                    <span className="d">
+                      校徽与背景图都需要<b>先裁切好</b>再放到 uni-images 目录，工具会自动按
+                      &lt;院校 id&gt;-emblem.png / &lt;院校 id&gt;-photo-1.jpg 命名保存，之后回本页点
+                      「重新读取图片」生效。{cropperPathLabel}
+                    </span>
+                  </span>
+                  <span className="ctl">
                     <Button
                       size="small"
-                      variant="contained"
-                      onClick={() => void saveTheme({ motto: mottoDraft.trim() || '知行' })}
+                      variant="outlined"
+                      startIcon={<PlayArrowIcon />}
+                      disabled={cropperBusy}
+                      onClick={() => void handleLaunchCropper()}
                     >
-                      保存校训
+                      启动裁切工具
                     </Button>
-                    {theme?.logoPath && (
-                      /* 与 hero 校徽同一套底盘（34px 等比缩小版）：白底盘 + 同一套自适应裁切。
-                         横版组合徽 → .emblem-fit-left 裁出左侧圆徽区块；近正方形 → contain 全图可见。 */
-                      <span className="emblem-plate sm" title="当前校徽">
-                        <Box
-                          component="img"
-                          className={emblemFitCls ? `emblem-plate-img ${emblemFitCls}` : 'emblem-plate-img'}
-                          src={emblemSrc}
-                          alt="校徽"
-                          onLoad={(e) =>
-                            setEmblemMetrics({
-                              // 与 hero 同口径：存入渲染绑定值本身（= 比对用的 emblemSrc），
-                              // 不用 DOM 解析地址，避免自定义 scheme 序列化差异导致配对恒失配
-                              src: emblemSrc,
-                              ratio: resolveEmblemRatio(e.currentTarget.naturalWidth, e.currentTarget.naturalHeight)
-                            })
-                          }
-                        />
-                      </span>
-                    )}
-                    <Button size="small" variant="outlined" onClick={() => void handleImportImage('logo')}>
-                      上传校徽
+                    <Button
+                      size="small"
+                      variant="text"
+                      disabled={cropperBusy}
+                      onClick={() => void handlePickCropperPath()}
+                    >
+                      指定目录…
                     </Button>
                   </span>
                 </div>
@@ -1137,8 +1371,54 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
             <div className="page-hd">
               <h2>院校库</h2>
               <p>
-                本地院校数据文件可自行编辑/导入；每月 1 号联网刷新一次。带「待校准」角标的配色需对照学校官网核对。
+                院校数据与图片全部保存在本机、不会自动联网刷新；如需更新院校信息请手动导入院校库 JSON。联网仅用于你主动点开的官网链接。带「待校准」角标的配色需对照学校官网核对。
               </p>
+            </div>
+
+            {/* ---------- 当前专业（V4：切专业 → 院校库 / 前沿方向 / 配色一起换，课表与计划不受影响） ---------- */}
+            <div className="sec" id="sec-discipline">
+              <div className="sec-t">
+                <span>{catalog ? catalog.uiCopy.switchTitle : '切换专业'}</span>
+                <span className="sp" />
+                <span className="sub">当前：{currentDiscipline?.name ?? '—'}</span>
+              </div>
+              <div className="panel">
+                {/* 当前专业（下拉：四个 enabled 专业，不用分段控件 —— 中文专业名过长会换行挤压） */}
+                <div className="set-row">
+                  <span className="lb">
+                    <span className="t">当前专业</span>
+                    <span className="d">{catalog?.uiCopy.switchHint}</span>
+                  </span>
+                  <span className="ctl">
+                    <NativeSelect
+                      value={currentDiscipline?.code ?? ''}
+                      options={disciplineOptions}
+                      ariaLabel="当前专业"
+                      disabled={disciplineOptions.length === 0}
+                      onChange={(code) => void handleSwitchDiscipline(code)}
+                    />
+                  </span>
+                </div>
+
+                {/* 收录口径：逐字取自 disciplines.json 的 rankingPolicy */}
+                <div className="set-row">
+                  <span className="lb">
+                    <span className="t">收录口径</span>
+                    <span className="d">{selectionText(catalog)}</span>
+                    <span className="d">{policyStatement(catalog)}</span>
+                  </span>
+                </div>
+
+                {/* 排名口径：仅在该学科缺 GRAS 时渲染（0839 / 0816 命中） */}
+                {disciplineGrasNotice ? (
+                  <div className="set-row">
+                    <span className="lb">
+                      <span className="t">排名口径</span>
+                      <span className="d">{disciplineGrasNotice}</span>
+                    </span>
+                  </div>
+                ) : null}
+              </div>
             </div>
 
             {/* 当前院校 / 锁定状态条 */}
@@ -1212,149 +1492,10 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
               ))}
             </div>
 
-            {/* 表格 */}
-            <div className="panel flush">
-              <div className="lib-scroll">
-                <table className="lib" id="lib-table">
-                  <thead>
-                    <tr>
-                      <th style={{ width: 196 }}>学校 / 校训</th>
-                      <th style={{ width: 72 }}>学科评估</th>
-                      <th style={{ width: 98 }}>软科 2025</th>
-                      <th style={{ width: 62 }}>QS</th>
-                      <th style={{ width: 150 }}>主色 / 辅色</th>
-                      <th style={{ width: 112 }}>配色状态</th>
-                      <th style={{ width: 64 }}>轮换</th>
-                      <th style={{ width: 168 }}>设为当前 / 操作</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {visibleUniversities.map((uni) => {
-                      const rb = resolveBrand(uni.brand)
-                      const override = brandOverrides[uni.id]
-                      const hasOverride =
-                        !!override && (override.primary !== null || override.secondary !== null)
-                      const primaryShown = override?.primary ?? rb.primary
-                      const secondaryShown = override?.secondary ?? rb.accent
-                      const pinned = pinnedId === uni.id
-                      return (
-                        <tr
-                          key={uni.id}
-                          className={pinned ? 'pinned' : undefined}
-                          data-level={uni.disciplineLevel ?? '未参评'}
-                          data-rot={uni.inRotation ? '1' : '0'}
-                        >
-                          {/* 学校 / 校训 */}
-                          <td>
-                            <div className="s-cn">{uni.name}</div>
-                            <div className="s-en">{uni.enName}</div>
-                            {uni.motto && <div className="s-mt">{uni.motto}</div>}
-                          </td>
-                          {/* 学科评估 */}
-                          <td>
-                            <span className={levelClass(uni.disciplineLevel)}>{levelText(uni.disciplineLevel)}</span>
-                          </td>
-                          {/* 软科 2025 */}
-                          <td className={uni.ruanke && !uni.ruanke.notRanked && uni.ruanke.rank != null ? 'rk' : 'rk na'}>
-                            {uni.ruanke && !uni.ruanke.notRanked && uni.ruanke.rank != null ? (
-                              <>
-                                {uni.ruanke.rank}
-                                <span className="pct">
-                                  {uni.ruanke.percentile ?? ''}
-                                  {uni.ruanke.percentileInferred ? ' *' : ''}
-                                </span>
-                              </>
-                            ) : (
-                              <>
-                                —
-                                <span className="pct">{uni.ruanke?.notRanked ? '未上榜' : '待补'}</span>
-                              </>
-                            )}
-                          </td>
-                          {/* QS */}
-                          <td className={uni.qsRank != null ? 'qs' : 'qs na'}>
-                            {uni.qsRank != null
-                              ? `#${uni.qsRank}`
-                              : uni.qsRankBand != null
-                                ? uni.qsRankBand
-                                : uni.qsRank === undefined && uni.qsRankBand === undefined
-                                  ? '—'
-                                  : '不参与'}
-                          </td>
-                          {/* 主色 / 辅色（纵向双行） */}
-                          <td>
-                            <div className="sw-col">
-                              <span className={`sw${uni.brand === null && !hasOverride ? ' na' : ''}`}>
-                                <i style={{ background: primaryShown }} />
-                                <code>{primaryShown}</code>
-                              </span>
-                              <span className={`sw${uni.brand === null && !hasOverride ? ' na' : ''}`}>
-                                <i style={{ background: secondaryShown }} />
-                                <code>{secondaryShown}</code>
-                              </span>
-                            </div>
-                          </td>
-                          {/* 配色状态 */}
-                          <td>
-                            {hasOverride ? (
-                              <span className="badge tint">手填覆盖</span>
-                            ) : uni.colorCalibrated && uni.brand !== null ? (
-                              <span className="badge ok">官方配色</span>
-                            ) : (
-                              <span className="badge warn">待校准</span>
-                            )}
-                            {uni.colorSource && <div className="vi-src">{uni.colorSource}</div>}
-                          </td>
-                          {/* 轮换 */}
-                          <td className={uni.inRotation ? 'rot-on' : 'rot-off'}>
-                            {uni.inRotation ? '✔' : '○'}
-                          </td>
-                          {/* 操作 */}
-                          <td className="ops">
-                            <span
-                              className="op-pin"
-                              role="button"
-                              tabIndex={0}
-                              onClick={() => void handlePin(uni.id, pinDuration)}
-                              onKeyDown={(e) => {
-                                if (e.key === 'Enter' || e.key === ' ') {
-                                  e.preventDefault()
-                                  void handlePin(uni.id, pinDuration)
-                                }
-                              }}
-                            >
-                              {pinned ? '已锁定' : '设为当前'}
-                            </span>
-                            <span>{pinned ? '取消' : '加入'}</span>
-                          </td>
-                        </tr>
-                      )
-                    })}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <div className="lib-foot">
-              <span>
-                数据版本 {UNI_DATA_VERSION} · 共 <b>{universities.length}</b> 所（当前显示{' '}
-                <b>{visibleUniversities.length}</b> 所）
-              </span>
-              <span className="sp" />
-              <Button size="small" variant="outlined" onClick={() => void handleUniImport()}>
-                导入院校数据文件…
-              </Button>
-            </div>
-
-            {/* 学期设置（保留，并入院校库页） */}
-            <div className="set-embed" style={{ marginTop: 12 }}>
-              <TermSettingsPanel defaultTerm={termSettings} onSnackbar={onSnackbar} onSave={onRefresh} />
-            </div>
-
-            {/* 手填配色覆盖层（保留原组件：可选颜色/清除回退官方色的细分编辑区） */}
+            {/* 院校库表格（唯一表格：MUI Table，受上方搜索 + 筛选 chips 驱动） */}
             <div className="set-embed">
               <UniversityLibrarySettings
-                universities={universities}
+                universities={visibleUniversities}
                 pinnedId={pinnedId}
                 pinExpiresOn={pinExpiresOn}
                 qsRefreshDue={qsRefreshDue}
@@ -1362,9 +1503,28 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
                 onPin={handlePin}
                 onUnpin={handleUnpin}
                 onImport={handleUniImport}
+                onAddUniversity={handleAddUniversity}
+                onSetRotation={handleSetRotation}
+                onRemoveUniversity={handleRemoveUniversity}
                 onSetBrandOverride={handleSetBrandOverride}
                 onClearBrandOverride={handleClearBrandOverride}
+                tierMap={tierMap}
               />
+            </div>
+
+            {/* 空库降级提示：该专业尚无院校数据（不是错误，不弹 snackbar） */}
+            {universities.length === 0 ? (
+              <div className="tip">
+                <b>说明：</b>本专业院校数据待录入
+              </div>
+            ) : null}
+
+            {/* 表脚：数据版本 + 当前显示数（重复的「导入院校数据文件…」入口已删除，导入统一收敛到「常规」页） */}
+            <div className="lib-foot">
+              <span>
+                数据版本 {UNI_DATA_VERSION} · 共 <b>{universities.length}</b> 所（当前显示{' '}
+                <b>{visibleUniversities.length}</b> 所）
+              </span>
             </div>
 
             <div className="tip">
@@ -1378,7 +1538,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
           <div className={`page${tab === 'gen' ? ' active' : ''}`} id="page-gen">
             <div className="page-hd">
               <h2>常规</h2>
-              <p>启动与常驻、院校数据更新节奏、提醒节奏与合规署名。</p>
+              <p>启动与常驻、院校数据维护、提醒节奏与合规署名。</p>
             </div>
 
             {/* ---------- 启动与常驻 ---------- */}
@@ -1408,26 +1568,6 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
                     <Switch size="small" checked={trayEnabled} onChange={(e) => void handleTrayEnabled(e.target.checked)} />
                   </span>
                 </div>
-                <div className="set-row">
-                  <span className="lb">
-                    <span className="t">提醒声音</span>
-                    <span className="d">内置提示音，完全离线；下方可开关与试听。</span>
-                  </span>
-                  <span className="ctl">
-                    <Switch size="small" checked={soundEnabled} onChange={(e) => void handleSoundEnabled(e.target.checked)} />
-                    <NativeSelect
-                      value={soundId}
-                      ariaLabel="提醒声音"
-                      options={SOUND_OPTIONS.map((o) => ({ value: o.value, label: o.label }))}
-                      onChange={(v) => void handleSoundId(v as SoundId)}
-                    />
-                    <Tooltip title="试听">
-                      <IconButton size="small" onClick={() => previewSound(soundId)} sx={{ p: 0.25 }}>
-                        <PlayArrowIcon sx={{ fontSize: 16 }} />
-                      </IconButton>
-                    </Tooltip>
-                  </span>
-                </div>
               </div>
             </div>
 
@@ -1439,13 +1579,13 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
               <div className="panel">
                 <div className="set-row">
                   <span className="lb">
-                    <span className="t">每月自动更新院校数据</span>
+                    <span className="t">院校数据更新方式</span>
                     <span className="d">
-                      每月 1 号（或本地数据超过 30 天）联网刷新院校信息与图片；失败时沿用本地缓存，断网不影响其他功能。
+                      院校数据与图片全部存储在本机，应用不自动联网刷新；如需更新院校信息，请手动导入院校库 JSON（下方「立即更新」，或院校库页的导入入口）。联网仅用于你主动点开的官网链接。
                     </span>
                   </span>
                   <span className="ctl">
-                    <span className="badge tint">每月 1 号</span>
+                    <span className="badge tint">仅本地手动</span>
                   </span>
                 </div>
                 <div className="set-row">
@@ -1476,6 +1616,32 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
               </div>
             </div>
 
+            {/* ---------- 所在学校（P0-①：校级假日层按校名生效） ---------- */}
+            <div className="sec">
+              <div className="sec-t">
+                <span>所在学校</span>
+              </div>
+              <div className="panel">
+                <div className="set-row">
+                  <span className="lb">
+                    <span className="t">我就读的学校</span>
+                    <span className="d">
+                      选填。选择你的就读院校后，应用会套用该校专属的校级假日（如秋假、校庆停课、国庆不补课等）；
+                      留空或选其他学校则只展示国家统一节假日，避免把某校的假期误套到你的课表上。改完后关闭设置页，主界面课表即刻按新口径重算。
+                    </span>
+                  </span>
+                  <span className="ctl">
+                    <NativeSelect
+                      value={uiPrefs?.school ?? ''}
+                      ariaLabel="所在学校"
+                      options={schoolOptions}
+                      onChange={(v) => void handleSchoolChange(v)}
+                    />
+                  </span>
+                </div>
+              </div>
+            </div>
+
             {/* ---------- 提醒 ---------- */}
             <div className="sec">
               <div className="sec-t">
@@ -1485,7 +1651,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
                 <div className="set-row">
                   <span className="lb">
                     <span className="t">提醒提前量</span>
-                    <span className="d">全局默认值，单条计划可单独覆盖。</span>
+                    <span className="d">全局默认值，单条计划可单独覆盖；提前量窗口内每 5 分钟提醒一次。</span>
                   </span>
                   <span className="ctl">
                     <NativeSelect
@@ -1501,11 +1667,230 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
                 </div>
                 <div className="set-row">
                   <span className="lb">
-                    <span className="t">提醒声音开关</span>
-                    <span className="d">关闭后仅弹窗不发声。</span>
+                    <span className="t">课程提醒提前量</span>
+                    <span className="d">
+                      仅作用于导入课表的课程；0 = 只在上课时刻提醒一次。手动计划仍用上方全局提前量。
+                    </span>
+                  </span>
+                  <span className="ctl">
+                    <NativeSelect
+                      value={String(uiPrefs?.courseAdvanceMinutes ?? 10)}
+                      ariaLabel="课程提醒提前量"
+                      options={ADVANCE_OPTIONS.map((n) => ({
+                        value: String(n),
+                        label: n === 0 ? '不提前（仅开始时）' : `${n} 分钟`
+                      }))}
+                      onChange={(v) => void saveUiPrefs({ courseAdvanceMinutes: Number(v) })}
+                    />
+                  </span>
+                </div>
+                <div className="set-row">
+                  <span className="lb">
+                    <span className="t">提醒声音</span>
+                    <span className="d">内置提示音，完全离线；可在此开关与试听（关闭后仅弹窗不发声）。</span>
                   </span>
                   <span className="ctl">
                     <Switch size="small" checked={soundEnabled} onChange={(e) => void handleSoundEnabled(e.target.checked)} />
+                    <NativeSelect
+                      value={soundId}
+                      ariaLabel="提醒声音"
+                      options={SOUND_OPTIONS.map((o) => ({ value: o.value, label: o.label }))}
+                      onChange={(v) => void handleSoundId(v as SoundId)}
+                    />
+                    <Tooltip title="试听">
+                      <IconButton size="small" onClick={() => previewSound(soundId)} sx={{ p: 0.25 }}>
+                        <PlayArrowIcon sx={{ fontSize: 16 }} />
+                      </IconButton>
+                    </Tooltip>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* ---------- 学期设置（自院校库页迁入，避免两处维护） ---------- */}
+            <div className="sec">
+              <div className="sec-t">
+                <span>学期设置</span>
+                <span className="sp" />
+                <span className="sub">设置开学日期与学期周数；下方实时预览当前教学周次</span>
+              </div>
+              <div className="panel">
+                <div className="set-embed">
+                  <TermSettingsPanel defaultTerm={termSettings} onSnackbar={onSnackbar} onSave={onRefresh} />
+                </div>
+              </div>
+            </div>
+
+            {/* ---------- 节假日与校历（V4 新增） ---------- */}
+            <div className="sec">
+              <div className="sec-t">
+                <span>节假日与校历</span>
+                <span className="sp" />
+                <span className="sub">放假当日课程灰显留位、调休按指定星期上课；数据全部离线内置，可对单日手动调整</span>
+              </div>
+              <div className="panel">
+                <div className="set-row tight">
+                  <span className="lb">
+                    <span className="t">数据版本</span>
+                    <span className="d">
+                      {holiday?.version || '—'}
+                      {holiday?.updatedAt ? ` · 更新于 ${holiday.updatedAt}` : ''}
+                    </span>
+                  </span>
+                  <span className="ctl">
+                    <span className="badge tint">离线内置</span>
+                  </span>
+                </div>
+                <div className="set-row tight">
+                  <span className="lb">
+                    <span className="t">官方来源</span>
+                    <span className="d">{holiday?.source || '—'}</span>
+                  </span>
+                  <span className="ctl">
+                    <Button
+                      size="small"
+                      variant="outlined"
+                      onClick={() => void uniOpenLink('https://www.gov.cn/zhengce/content/202511/content_7048000.htm')}
+                    >
+                      查看通知原文
+                    </Button>
+                  </span>
+                </div>
+                <div className="set-row tight">
+                  <span className="lb">
+                    <span className="t">已覆盖年份 / 学期跨度</span>
+                    <span className="d">
+                      已覆盖年份：{holiday?.coveredYears.join('、') || '—'} · 本学期跨度：{termBounds.start} ~{' '}
+                      {termBounds.end}
+                    </span>
+                  </span>
+                </div>
+
+                {holiday && holiday.fallbackYears.length > 0 ? (
+                  <div style={{ marginTop: 6 }}>
+                    <span className="badge warn">
+                      {holiday.fallbackYears.join('、')} 年放假安排未发布，已按兜底规则显示（仅含公历固定假日，不含调休）
+                    </span>
+                  </div>
+                ) : null}
+
+                <div className="lib-scroll" style={{ marginTop: 10 }}>
+                  <table className="lib">
+                    <thead>
+                      <tr>
+                        <th style={{ width: 96 }}>日期</th>
+                        <th style={{ width: 60 }}>星期</th>
+                        <th style={{ width: 150 }}>性质</th>
+                        <th>名称</th>
+                        <th style={{ width: 80 }}>来源</th>
+                        <th style={{ width: 210 }}>操作</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {holidayRows.length === 0 ? (
+                        <tr>
+                          <td colSpan={6}>本学期跨度内暂无「放假 / 调休上课」记录</td>
+                        </tr>
+                      ) : (
+                        holidayRows.map((d) => (
+                          <tr key={d.date}>
+                            <td style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace' }}>{d.date}</td>
+                            <td>{weekdayName(weekdayOf(d.date))}</td>
+                            <td>
+                              {d.kind === 'holiday' ? '放假' : '调休上课'}
+                              {d.confidence === 'tentative' ? (
+                                <span
+                                  className="badge warn"
+                                  style={{ marginLeft: 6 }}
+                                  title="校方通知与转载口径不一致，请以教学运行中心通知为准；可在设置页对本日单独调整"
+                                >
+                                  待确认
+                                </span>
+                              ) : null}
+                            </td>
+                            <td>{d.name ?? '—'}</td>
+                            <td>{ORIGIN_LABEL[d.origin]}</td>
+                            <td>
+                              {d.kind === 'workday' ? (
+                                <NativeSelect
+                                  value={String(d.asWeekday ?? 0)}
+                                  ariaLabel={`${d.date} 生效星期`}
+                                  options={WORKDAY_WEEKDAY_OPTIONS}
+                                  onChange={(v) =>
+                                    void handleSetHolidayOverride(
+                                      d.date,
+                                      'workday',
+                                      d.name,
+                                      Number(v) === 0 ? undefined : (Number(v) as Weekday)
+                                    )
+                                  }
+                                />
+                              ) : null}
+                              {d.origin === 'user' ? (
+                                <Button size="small" onClick={() => void handleClearHolidayOverride(d.date)}>
+                                  恢复官方
+                                </Button>
+                              ) : null}
+                            </td>
+                          </tr>
+                        ))
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+
+                <div className="set-row" style={{ marginTop: 10 }}>
+                  <span className="lb">
+                    <span className="t">新增 / 修改单日覆盖</span>
+                    <span className="d">
+                      放假 = 课表该日课程仍显示但灰显（表示当日不上）、今日日程不显示课表来源的课；调休上课 = 照常有课。手写计划不受影响。
+                    </span>
+                  </span>
+                  <span className="ctl">
+                    <TextField
+                      label="日期"
+                      type="date"
+                      size="small"
+                      value={holidayDate}
+                      onChange={(e) => setHolidayDate(e.target.value)}
+                      InputLabelProps={{ shrink: true }}
+                      inputProps={{ min: termBounds.start, max: termBounds.end }}
+                    />
+                    <NativeSelect
+                      value={holidayKind}
+                      ariaLabel="日期性质"
+                      options={[
+                        { value: 'holiday', label: '放假（当日无课）' },
+                        { value: 'workday', label: '调休上课（当日有课）' }
+                      ]}
+                      onChange={(v) => setHolidayKind(v as HolidayKind)}
+                    />
+                    <input
+                      className="inp"
+                      style={{ width: 150, textAlign: 'left' }}
+                      placeholder="如：校运动会（可留空）"
+                      aria-label="节假日名称"
+                      value={holidayName}
+                      onChange={(e) => setHolidayName(e.target.value)}
+                    />
+                    <Button
+                      size="small"
+                      variant="contained"
+                      onClick={() => {
+                        if (holidayDate === '') {
+                          setHolidayErr('请选择日期')
+                          return
+                        }
+                        void (async () => {
+                          await handleSetHolidayOverride(holidayDate, holidayKind, holidayName.trim() || undefined)
+                          setHolidayName('')
+                          setHolidayErr('')
+                        })()
+                      }}
+                    >
+                      保存
+                    </Button>
+                    {holidayErr !== '' ? <span style={{ color: '#E0852B', fontSize: 12 }}>{holidayErr}</span> : null}
                   </span>
                 </div>
               </div>
@@ -1605,7 +1990,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
                   <span className="lb">
                     <span className="t">图片来源署名（常开）</span>
                     <span className="d">
-                      校园图与校徽在首次显示时联网下载、保存在本机自用；界面每张图角落显示「图源：{todayName}官网」，不随安装包分发第三方素材。
+                      校园图与校徽全部取你上传的本地图片、保存在本机自用；界面每张图角落显示「图源：{todayName}官网」，不随安装包分发第三方素材，联网仅用于你主动点开的官网链接。
                     </span>
                   </span>
                   <span className="ctl">
@@ -1716,7 +2101,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
             <Divider sx={{ my: 1.5 }} />
 
             <div className="tip">
-              <b>提示：</b>本页为 v3 预览稿；「提醒 / 数据备份 / 格言收藏 / 关于」沿用既有实现，导航中灰显未展开。
+              <b>提示：</b>本页为 v3 预览稿；提醒、数据备份、格言收藏、关于等内容已并入「常规」页，可在左侧导航切换查看。
             </div>
           </div>
         </div>

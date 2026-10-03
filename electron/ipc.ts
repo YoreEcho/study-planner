@@ -10,8 +10,16 @@ import { app, dialog, ipcMain, shell } from 'electron'
 import type { BrowserWindow, IpcMainInvokeEvent, OpenDialogOptions } from 'electron'
 import type {
   CourseEntry,
+  CropperLaunchResult,
+  CropperPathInfo,
+  DisciplineCatalog,
+  DisciplineSnapshot,
+  DisciplineSwitchResult,
+  HolidayKind,
+  HolidaySnapshot,
   ImageImportResult,
   ImportantDay,
+  NewUniversityInput,
   OcrProgressEvent,
   PinDuration,
   PinState,
@@ -25,10 +33,11 @@ import type {
   UiPrefs,
   University,
   UniversityBrandOverrides,
-  UniversityImage
+  UniversityCustomImages,
+  Weekday
 } from '../src/types'
 import type { StoreService } from './store'
-import { MAX_TERM_WEEKS, MIN_TERM_WEEKS, normalizeTheme } from './store'
+import { MAX_TERM_WEEKS, MIN_TERM_WEEKS, isDeletable, normalizeTheme, readSeedUniversityIds } from './store'
 import { isValidDateStr, todayStr } from '../src/lib/dateUtils'
 import { parseByExt, type OcrRouteOptions } from './parser'
 import type { TesseractRuntimePaths } from './main'
@@ -38,17 +47,28 @@ import { extract } from './ruleEngine'
 import { parseCourseTable } from './courseTableParser'
 import {
   buildTodayUniversity,
+  getDisciplineSnapshot,
   isPinDuration,
   loadLibrary,
   pinUniversity,
+  switchDiscipline,
   switchToNextUniversity,
   unpinUniversity
 } from './universityService'
-import { ensureImage } from './universityImage'
+import { scanUserImages } from './universityImage'
+import { advancePhotoIndex } from './photoCarousel'
 import { readUiPrefs, writeUiPrefs } from './uiPrefs'
+import {
+  CROPPER_DIR_NAME,
+  CROPPER_ENTRY,
+  launchCropper,
+  looksLikeCropperDir,
+  pickCropperDir,
+  resolveCropperDir
+} from './cropper'
 
-/** uni:updated 事件的触发原因 */
-export type UniUpdatedReason = 'pin' | 'unpin' | 'library' | 'image'
+/** uni:updated 事件的触发原因（V4：'discipline' = 切换专业导致院校库整体换掉） */
+export type UniUpdatedReason = 'pin' | 'unpin' | 'library' | 'image' | 'discipline'
 
 /** 校验非空字符串参数 */
 function requireString(v: unknown, name: string): string {
@@ -286,11 +306,18 @@ export function registerIpcHandlers(deps: IpcDeps): void {
     const merged: Settings = {
       remindAdvanceMinutes:
         typeof partial.remindAdvanceMinutes === 'number' && Number.isFinite(partial.remindAdvanceMinutes)
-          ? Math.max(0, Math.round(partial.remindAdvanceMinutes))
+          ? Math.round(Math.min(120, Math.max(0, partial.remindAdvanceMinutes)) / 5) * 5
           : current.remindAdvanceMinutes,
       soundEnabled: typeof partial.soundEnabled === 'boolean' ? partial.soundEnabled : current.soundEnabled,
       soundId:
-        partial.soundId === 'ding' || partial.soundId === 'bell' || partial.soundId === 'chime'
+        partial.soundId === 'ding' ||
+        partial.soundId === 'bell' ||
+        partial.soundId === 'chime' ||
+        partial.soundId === 'sunrise' ||
+        partial.soundId === 'harp' ||
+        partial.soundId === 'marimba' ||
+        partial.soundId === 'glass' ||
+        partial.soundId === 'warm'
           ? partial.soundId
           : current.soundId,
       trayEnabled: typeof partial.trayEnabled === 'boolean' ? partial.trayEnabled : current.trayEnabled,
@@ -354,7 +381,7 @@ export function registerIpcHandlers(deps: IpcDeps): void {
         entries.push({
           id: crypto.randomUUID(),
           weekday: item.weekday,
-          periodRaw: item.weeksRaw,
+          periodRaw: undefined, // 文本行（PDF）解析路径无法还原「第X节」原文，时间来自节次映射
           startTime: item.startTime,
           endTime: item.endTime,
           courseName: item.title,
@@ -463,6 +490,56 @@ export function registerIpcHandlers(deps: IpcDeps): void {
     if (err) throw new Error(`无法打开存储目录：${err}`)
   })
 
+  /**
+   * V3.3：打开用户自定义院校图片目录（userData/uni-images/，不存在则创建）。
+   * 返回目录绝对路径；用户把 <universityId>-emblem.<ext> / <universityId>-photo.<ext>
+   * 放进去即可覆盖该校图片，无需重启。
+   */
+  handle('app:openUniImagesFolder', async (): Promise<string> => {
+    const dir = store.ensureUniImagesDir()
+    const err = await shell.openPath(dir)
+    if (err) throw new Error(`无法打开自定义图片目录：${err}`)
+    return dir
+  })
+
+  // ===== V3.4：院校图片裁切工具（外部 Electron 应用；默认路径 + 手动指定并长期记住）=====
+
+  /**
+   * 当前解析到的裁切工具目录（供设置页显示「当前指向 / 未找到」）。
+   * 只读，不产生副作用。
+   */
+  handle('cropper:getPath', (): CropperPathInfo =>
+    resolveCropperDir({ prefPath: readUiPrefs().cropperPath })
+  )
+
+  /**
+   * 手动指定裁切工具目录（只选文件夹）。
+   * 选中且含 main.js → 写入 ui-prefs 长期记住；取消 → 原样返回当前解析结果。
+   */
+  handle('cropper:pickPath', async (): Promise<CropperPathInfo> => {
+    const dir = await pickCropperDir(getMainWindow())
+    if (!dir) return resolveCropperDir({ prefPath: readUiPrefs().cropperPath })
+    if (!looksLikeCropperDir(dir)) {
+      throw new Error(`该目录下没有 ${CROPPER_ENTRY} 或裁切工具的 exe，请选择 ${CROPPER_DIR_NAME} 文件夹`)
+    }
+    // ★ writeUiPrefs 是整对象 + 归一化写（不是 patch）—— 必须先展开当前值
+    writeUiPrefs({ ...readUiPrefs(), cropperPath: dir })
+    return resolveCropperDir({ prefPath: dir })
+  })
+
+  /**
+   * 启动裁切工具。dir 非空时优先使用（并长期记住）。
+   * 重复点击不会开第二个窗口：由 cropper 侧单实例锁把已有窗口带到前台。
+   */
+  handle('cropper:launch', (raw: unknown): CropperLaunchResult => {
+    const payload = raw && typeof raw === 'object' ? (raw as { dir?: unknown }) : {}
+    const dir = typeof payload.dir === 'string' && payload.dir.trim() !== '' ? payload.dir.trim() : null
+    return launchCropper(dir, {
+      prefPath: readUiPrefs().cropperPath,
+      remember: (p) => writeUiPrefs({ ...readUiPrefs(), cropperPath: p })
+    })
+  })
+
   // ===== V3 第二批：开机自启（2 个；系统级状态，不入 settings.json）=====
 
   /** 读取开机自启状态（以操作系统实际设置为准） */
@@ -557,16 +634,29 @@ export function registerIpcHandlers(deps: IpcDeps): void {
 
   /** 主界面唯一入口：轮换 / pin / 到期 / 徽章 / 图片 / 明日院校一次算完 */
   handle('uni:today', async (raw: unknown): Promise<TodayUniversity> => {
+    const code = store.readCurrentDisciplineCode()
     const params = (raw && typeof raw === 'object' ? raw : {}) as { dateStr?: string }
     const dateStr = typeof params.dateStr === 'string' && isValidDateStr(params.dateStr) ? params.dateStr : todayStr()
-    return await buildTodayUniversity(store, dateStr)
+    return await buildTodayUniversity(store, dateStr, code)
   })
 
-  /** 设置页院校库数据源（全 20 所，含 inRotation=false） */
-  handle('uni:list', (): University[] => loadLibrary(store).universities)
+  /**
+   * 设置页院校库数据源（当前专业全库，含 inRotation=false）
+   *
+   * V4.1：逐条注入**瞬态**字段 `deletable`，供设置页决定是否渲染删除按钮。
+   * ⚠️ 必须 map 出新对象、绝不原地 mutate —— `applyBrandOverrides` 在无覆盖时
+   *   会返回原引用，就地改会污染 store 缓存的对象并可能被写盘。
+   */
+  handle('uni:list', (): University[] => {
+    const code = store.readCurrentDisciplineCode()
+    const list = loadLibrary(store, code).universities
+    const seedIds = readSeedUniversityIds(code)
+    return list.map((u) => ({ ...u, deletable: isDeletable(u, seedIds) }))
+  })
 
   /** 导入 JSON 后整体替换（校验：非空数组、id 唯一、name 非空） */
   handle('uni:replaceAll', (raw: unknown): University[] => {
+    const code = store.readCurrentDisciplineCode()
     const list = raw as University[]
     if (!Array.isArray(list)) throw new Error('参数必须为 University 数组')
     if (list.length === 0) throw new Error('院校库不能为空')
@@ -578,13 +668,14 @@ export function registerIpcHandlers(deps: IpcDeps): void {
       seen.add(u.id)
       if (typeof u.name !== 'string' || u.name.trim() === '') throw new Error('院校名称不能为空')
     }
-    store.writeUniversities(list)
+    store.writeUniversities(list, code)
     sendUniUpdated('library')
     return list
   })
 
   /** 选择本地 JSON 文件导入院校库 */
   handle('uni:importFile', async (): Promise<{ canceled: true } | { canceled: false; count: number }> => {
+    const code = store.readCurrentDisciplineCode()
     const win = getMainWindow()
     const options: OpenDialogOptions = {
       title: '导入院校库 JSON',
@@ -611,24 +702,25 @@ export function registerIpcHandlers(deps: IpcDeps): void {
       seen.add(u.id)
       if (typeof u.name !== 'string' || u.name.trim() === '') throw new Error('院校名称不能为空')
     }
-    store.writeUniversities(list)
+    store.writeUniversities(list, code)
     sendUniUpdated('library')
     return { canceled: false, count: list.length }
   })
 
   /** 手动设为当前（pin）；expiresOn 由本地日期 + 档位算出 */
   handle('uni:pin', (raw: unknown): PinState => {
+    const code = store.readCurrentDisciplineCode()
     const params = requireObject<{ universityId: string; duration: PinDuration }>(raw, 'uni:pin 参数')
     requireString(params.universityId, 'universityId')
     if (!isPinDuration(params.duration)) throw new Error('锁定期档位必须为 1日 / 3日 / 一周 / 一月 / 永久')
-    const pin = pinUniversity(store, params.universityId, params.duration)
+    const pin = pinUniversity(store, params.universityId, params.duration, undefined, code)
     sendUniUpdated('pin')
     return pin
   })
 
   /** 取消锁定，立即恢复每日轮换 */
   handle('uni:unpin', (): PinState => {
-    const pin = unpinUniversity(store)
+    const pin = unpinUniversity(store, store.readCurrentDisciplineCode())
     sendUniUpdated('unpin')
     return pin
   })
@@ -640,22 +732,27 @@ export function registerIpcHandlers(deps: IpcDeps): void {
    * - 返回最新 TodayUniversity，渲染层直接换肤；snackbar 文案由渲染层给（「已切换到 X 大学」）
    */
   handle('uni:next', async (raw: unknown): Promise<TodayUniversity> => {
+    const code = store.readCurrentDisciplineCode()
     const params = (raw && typeof raw === 'object' ? raw : {}) as { dateStr?: string }
     const dateStr =
       typeof params.dateStr === 'string' && isValidDateStr(params.dateStr) ? params.dateStr : undefined
     // 不广播 uni:updated —— 返回值已是最新 TodayUniversity，渲染层直接换肤，避免重复取图
-    return await switchToNextUniversity(store, dateStr)
+    return await switchToNextUniversity(store, dateStr, code)
   })
 
-  /** 跳过 24h 节流强制重下图片；失败返回 null */
-  handle('uni:refreshImage', async (raw: unknown): Promise<UniversityImage | null> => {
-    const { universityId } = requireObject<{ universityId: string }>(raw, 'universityId')
+  /**
+   * 切换到「当前院校」的下一张用户上传背景（手动「刷新背景」按钮 + 自动轮播共用）。
+   * - 读取该校自定义背景数量 count；count<=1 时 index 保持 0（切不动，属预期）
+   * - 写 store.photoIndex[universityId] = (cur+1) % count，并广播 uni:updated('image')
+   * - 返回 { index, count } 供渲染层提示「第 N / M 张」
+   * - 绝不联网；该校无任何自定义背景时 count=0，index 复位为 0。
+   */
+  handle('uni:nextBackground', (raw: unknown): { index: number; count: number } => {
+    const { universityId } = requireObject<{ universityId: string }>(raw, 'uni:nextBackground 参数')
     requireString(universityId, 'universityId')
-    const uni = loadLibrary(store).universities.find((u) => u.id === universityId)
-    if (!uni) throw new Error(`院校不存在（id=${universityId}）`)
-    const image = await ensureImage(store, uni, 'photo', { force: true })
+    const result = advancePhotoIndex(store, universityId, store.readCurrentDisciplineCode())
     sendUniUpdated('image')
-    return image
+    return result
   })
 
   /** 系统浏览器打开外链；只放行 http / https */
@@ -667,7 +764,7 @@ export function registerIpcHandlers(deps: IpcDeps): void {
   })
 
   /** 读取全部院校的手填配色覆盖（设置页回显手填值） */
-  handle('uni:getBrandOverrides', (): UniversityBrandOverrides => store.readBrandOverrides())
+  handle('uni:getBrandOverrides', (): UniversityBrandOverrides => store.readBrandOverrides(store.readCurrentDisciplineCode()))
 
   /**
    * 手填院校配色：primary / secondary 必须为 #RRGGBB 或 null。
@@ -675,6 +772,7 @@ export function registerIpcHandlers(deps: IpcDeps): void {
    * 写后广播换肤，渲染层重新 uni:today() 取用新配色。
    */
   handle('uni:setBrandOverride', (raw: unknown): UniversityBrandOverrides => {
+    const code = store.readCurrentDisciplineCode()
     const params = requireObject<{ universityId: string; primary?: string | null; secondary?: string | null }>(
       raw,
       'uni:setBrandOverride 参数'
@@ -687,10 +785,14 @@ export function registerIpcHandlers(deps: IpcDeps): void {
         throw new Error(`${key} 必须为 #RRGGBB 格式或 null`)
       }
     }
-    const next = store.writeBrandOverride(params.universityId, {
-      primary: params.primary,
-      secondary: params.secondary
-    })
+    const next = store.writeBrandOverride(
+      params.universityId,
+      {
+        primary: params.primary,
+        secondary: params.secondary
+      },
+      code
+    )
     sendUniUpdated('library')
     return next
   })
@@ -699,9 +801,98 @@ export function registerIpcHandlers(deps: IpcDeps): void {
   handle('uni:clearBrandOverride', (raw: unknown): UniversityBrandOverrides => {
     const { universityId } = requireObject<{ universityId: string }>(raw, 'uni:clearBrandOverride 参数')
     requireString(universityId, 'universityId')
-    const next = store.clearBrandOverride(universityId)
+    const next = store.clearBrandOverride(universityId, store.readCurrentDisciplineCode())
     sendUniUpdated('library')
     return next
+  })
+
+  /**
+   * V3.3：重新扫描用户自定义院校图片（userData/uni-images/）并广播换肤。
+   * 用户在自定义目录放好/删除图片后调用即可立即生效（无需重启）：
+   * 广播 uni:updated → 主界面重新 uni:today() → ensureImage 走到「⓿ 用户自定义图」分支。
+   * 返回各院校两类图命中的文件名，供设置页显示「已自定义」状态。
+   */
+  handle('uni:reloadImages', (): UniversityCustomImages => {
+    const ids = loadLibrary(store, store.readCurrentDisciplineCode()).universities.map((u) => u.id)
+    sendUniUpdated('image')
+    return scanUserImages(store, ids)
+  })
+
+  /**
+   * V3.4：新增一所院校 → 写入**当前专业**的用户库 universities-<code>.json。
+   *
+   * ★ id 冲突不报错：自动加 -2 / -3 后缀，最终 id 随返回值回给界面明说。
+   * ★ 新增院校默认 inRotation=false —— 不能让"加了一所院校"就把每日轮换整体打乱。
+   * ★ 写库后广播 'library'：院校库表格、今日院校、以及**裁切工具下次刷新**都会看到它。
+   */
+  handle('uni:addUniversity', (raw: unknown): University => {
+    const code = store.readCurrentDisciplineCode()
+    const input = requireObject<NewUniversityInput>(raw, 'uni:addUniversity 参数')
+    const university = store.addUniversity(input, code)
+    sendUniUpdated('library')
+    return university
+  })
+
+  /**
+   * V4.1：切换某所院校是否参与每日轮换池（设置页表格「轮换」列的开关）。
+   *
+   * ★ 语义：关闭 = 仅库内（仍可手动「设为当前」），不参与每日自动轮换。
+   * ★ 会连带重算 rotation 元信息（poolSize / libraryOnly / excluded），
+   *   否则主界面显示的池规模会是过期数字。
+   * ★ 写库后广播 'library'：今日院校与明日预告都会立即按新池重算。
+   */
+  handle('uni:setRotation', (raw: unknown): University[] => {
+    const code = store.readCurrentDisciplineCode()
+    const params = requireObject<{ universityId: string; inRotation: boolean }>(raw, 'uni:setRotation 参数')
+    requireString(params.universityId, 'universityId')
+    if (typeof params.inRotation !== 'boolean') throw new Error('inRotation 必须为布尔值')
+    const list = store.setUniversityRotation(params.universityId, params.inRotation, code)
+    sendUniUpdated('library')
+    return list
+  })
+
+  /**
+   * V4.1：删除一所院校（**仅限用户自建 / 导入的**，内置种子院校受保护）。
+   *
+   * ★ 只删院校条目 —— 磁盘上的校徽与背景图文件一律保留（用户明确要求），
+   *   设置页的确认框会列出文件名并提示手动清理。
+   * ★ 写库后广播 'library'：若被删的正是今日显示的院校，主界面会自动切到另一所。
+   */
+  handle('uni:removeUniversity', (raw: unknown): University[] => {
+    const code = store.readCurrentDisciplineCode()
+    const { universityId } = requireObject<{ universityId: string }>(raw, 'uni:removeUniversity 参数')
+    requireString(universityId, 'universityId')
+    const list = store.removeUniversity(universityId, code)
+    sendUniUpdated('library')
+    return list
+  })
+
+  // ===== V4 · disc:*（3 个；切专业只换院校库与前沿方向，绝不碰课表与学习计划）=====
+
+  /** 专业目录 + 排名政策 + 口径文案（设置页「当前专业」选择器数据源）；无参、永不抛错 */
+  handle('disc:list', (): DisciplineCatalog => store.readDisciplineCatalog())
+
+  /**
+   * 当前专业快照：专业 + 今日院校 + 前沿方向 + 逐校档位。
+   * `dateStr` 非法 → 视为 undefined（沿用 uni:today 的校验范式）；
+   * 该专业院校库为空时 `today = null`，**不是错误**，请勿弹错误提示。
+   */
+  handle('disc:get', async (raw: unknown): Promise<DisciplineSnapshot> => {
+    const params = (raw && typeof raw === 'object' ? raw : {}) as { dateStr?: string }
+    const dateStr = typeof params.dateStr === 'string' && isValidDateStr(params.dateStr) ? params.dateStr : undefined
+    return await getDisciplineSnapshot(store, undefined, dateStr)
+  })
+
+  /**
+   * 切换专业：校验 → 写 discipline.json → 返回切换后快照（含 previousCode）。
+   * 写盘成功后广播 uni:updated{reason:'discipline'}，渲染层自动重新拉取。
+   */
+  handle('disc:switch', async (raw: unknown): Promise<DisciplineSwitchResult> => {
+    const params = requireObject<{ code: string }>(raw, 'disc:switch 参数')
+    requireString(params.code, 'code')
+    const result = await switchDiscipline(store, params.code)
+    sendUniUpdated('discipline')
+    return result
   })
 
   // ===== V3 · term:*（2 个）=====
@@ -721,6 +912,31 @@ export function registerIpcHandlers(deps: IpcDeps): void {
     const term: TermSettings = { startDate, weeks, updatedAt: new Date().toISOString() }
     store.writeTerm(term)
     return term
+  })
+
+  // ===== V4 · 节假日 holiday:*（3 个；种子 ∪ 用户覆盖 ∪ 兜底，主进程合并完毕）=====
+
+  /** 读取节假日快照（渲染层零判断直出） */
+  handle('holiday:get', (): HolidaySnapshot => store.readHolidaySnapshot())
+
+  /** 单日覆盖（改放假 / 改调休上课 / 自定义名称）；返回最新全量快照 */
+  handle('holiday:setOverride', (raw: unknown): HolidaySnapshot => {
+    const input = requireObject<{ date: string; kind: HolidayKind; name?: string; asWeekday?: number }>(
+      raw,
+      'HolidayOverride'
+    )
+    return store.setHolidayOverride({
+      date: input.date,
+      kind: input.kind,
+      name: input.name,
+      asWeekday: typeof input.asWeekday === 'number' ? (input.asWeekday as Weekday) : undefined
+    })
+  })
+
+  /** 清除某日覆盖（恢复为官方数据）；返回最新全量快照 */
+  handle('holiday:clearOverride', (raw: unknown): HolidaySnapshot => {
+    const { date } = requireObject<{ date: string }>(raw, 'date')
+    return store.clearHolidayOverride(date)
   })
 
   // ===== V3 · win:*（4 个；自绘标题栏窗口控制）=====

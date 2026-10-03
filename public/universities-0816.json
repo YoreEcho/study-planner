@@ -1,0 +1,1162 @@
+{
+  "version": "2026.10-0816 r2",
+  "updatedAt": "2026-10-02",
+  "revision": "2026.10 rev.1 — 2026-10-02：新建 0816 测绘科学与技术院校库。复用 4 所（whu / sysu / pku 取自 public/universities-0810.json，tongji 取自 public/universities-0812.json）的身份类字段 enName、motto、location、qsRank、qsRankBand、brand、colorSource、colorCalibrated、links（一字不改沿用），并按 0816 口径重构 intro、strengths、disciplineLevel、ruanke、inRotation；新建 15 所（cumt / cumtb / csu / swjtu / cug / cugb / chd / sdust / nuist / hhu / upc / lzjtu / jlu / hpu / plsie）。院校名单与数组顺序取自 public/discipline-rankings.json 的 disciplines[3]（0816）selection.phase1.schools，共 19 所。轮播池 16 所：信息工程大学为军队院校（招生走军校渠道）、中山大学与北京大学在 0816 中为 extended 档，三者均不入自动轮播（libraryOnly 3），仅在院校库供用户手动「设为当前」。该学科不在软科世界一流学科排名（GRAS）的 57 个学科之列，本库不收录任何 GRAS 名次，也不借用邻接学科「遥感技术」的名次冒充。档位由证据库运行时推导，本文件不写 tier。　｜　2026.10 rev.2 — 2026-10-02：按用户拍板的新口径修订。① 入选名次线由 15 放宽到 20（四专业统一）。② 新增 B+ 门槛（BCMR2026 评级须 ≥ B+，无评级者保留），据此新增 basic 档。③ 院校由 19 所扩至 25 所，本次补录 6 所：南京师范大学（nnu）、西安科技大学（xust）、东北大学（neu）、北京建筑大学（bucea）、电子科技大学（uestc）、湖南科技大学（hnust）；名单与名次取自 _target-lists.json 的 disciplines[\"0816\"]。④ 轮播池规则改为「凡入选都进池、只排除军队院校」：原 libraryOnly 3（plsie / sysu / pku）改为 libraryOnly 1，仅 plsie（信息工程大学，军队院校）保留 inRotation = false，sysu 与 pku 翻转为 true，池规模 16 → 24。⑤ 既有 19 所条目除 sysu / pku 的 inRotation 外均未改动（intro / strengths / brand / links / ruanke 等一律保持 r1 原值）；其中 cugb / hhu / jlu / upc 四条在 r1 按「前 15 口径」记为 notRanked，r2 目标名单已给出其中 cugb=16、hhu=19 的 BCSR 名次，本轮按「只改 inRotation」的约束未回填，留待用户确认后统一处理。 【2026-10-03 rev.3】新增轮播池门槛：第四轮学科评估为 C / C- 档的院校不参与每日自动轮换（C+ 及以上不受影响，本库西安科技大学 C+、北京建筑大学 C+ 均仍在池内；disciplineLevel 为 null 即未出现在第四轮官方名单者不设限）。本库据此把东北大学（C 档）的 inRotation 由 true 改为 false，poolSize 24→23、libraryOnly 1→2、excluded 由 [plsie] 改为 [plsie, neu]。★ 院校总规模仍为 25 所不变，东北大学仍保留在库中、可手动「设为当前」、图片裁切工具仍可正常配图；入选依据与 disciplineLevel 字段值均未改动，本次仅收窄轮播池。",
+  "source": {
+    "discipline": {
+      "name": "教育部第四轮学科评估 · 0816 测绘科学与技术",
+      "publisher": "教育部学位与研究生教育发展中心",
+      "url": "https://www.cdgdc.edu.cn/dslxkpgjggb",
+      "publishedAt": "2017-12-28",
+      "note": "第五轮学科评估结果未向社会公布，第四轮为目前唯一可公开核查的官方口径。本学科共 34 个单位参评，公布前 70% 共 23 所，A+ 至 C- 共 9 档。本次直接抓取学位中心「全国第四轮学科评估结果公布」页（cdgdc.edu.cn/dslxkpgjggb）未取到 0816 明细（该页为图片/PDF 形式呈现），故档位取自多源转载的官方表格并逐条按学校代码核对：中国教育在线 kaoyan.eol.cn/nnews/201712/t20171228_1577249.shtml、新东方在线 m.koolearn.com/kaoyan/20171229/1004066.html、大学生必备网 dxsbb.com/news/70671.html，三源含学校代码的表格完全一致。本库 12 所可按学校代码直接对上官方条目并填档位；7 所（cugb / cumtb / upc / nuist / jlu / lzjtu / sysu）在官方 23 所名单中无对应条目，disciplineLevel 记 null，理由见各条 notes。"
+    },
+    "qs": {
+      "name": "QS 世界大学排名 2027",
+      "publisher": "Quacquarelli Symonds",
+      "url": "https://www.topuniversities.com/world-university-rankings/2027",
+      "publishedAt": "2026-06-18",
+      "note": "QS 排名每年 6 月更新，本表为 2026-10-02 时可查到的最新一版。精确名次写入 qsRank；区间名次只写入 qsRankBand，qsRank 为 null；未参与/未上榜两者均为 null。复用的 4 所（whu / sysu / pku / tongji）沿用 0810、0812 库取值；本轮新建的 15 所 QS 名次未逐条核实，故 qsRank 与 qsRankBand 均为 null。"
+    },
+    "ruanke": {
+      "name": "软科中国最好学科排名 2025 · 测绘科学与技术",
+      "publisher": "上海软科教育信息咨询有限公司",
+      "url": "https://www.shanghairanking.cn/rankings/bcsr/2025/0816",
+      "publishedAt": "2025-10-15",
+      "note": "本库仅采信 public/discipline-rankings.json 按前 15 口径记录的 BCSR 名次。4 所（cugb / hhu / upc / jlu）证据库 bcsr 为 null，置 notRanked，其榜单原文真实名次见各条 notes（已核对软科 2025 榜单原文转载）。百分位段（层次）本库未逐校取得，percentile 一律为 null，未做推算，故全库无 percentileInferred。"
+    }
+  },
+  "fieldNotes": {
+    "disciplineLevel": "第四轮 0816 官方档位（含学校代码，三源一致）：A+（2 所）= 10486 武汉大学、90005 解放军信息工程大学；A-（1 所）= 10290 中国矿业大学；B+（3 所）= 10001 北京大学、10247 同济大学、10533 中南大学；B（4 所）= 10424 山东科技大学、10491 中国地质大学、10613 西南交通大学、10710 长安大学；B-（3 所）= 10147 辽宁工程技术大学、10294 河海大学、10460 河南理工大学；C+（4 所）= 10016 北京建筑大学、10027 北京师范大学、10286 东南大学、10704 西安科技大学；C（3 所）= 10145 东北大学、10405 东华理工大学、11414 中国石油大学；C-（3 所）= 10407 江西理工大学、10596 桂林理工大学、10674 昆明理工大学。据此本库 12 所可落档：whu A+、plsie A+、cumt A-、pku B+、tongji B+、csu B+、sdust B、cug B、swjtu B、chd B、hhu B-、hpu B-。另 7 所（cugb / cumtb / upc / nuist / jlu / lzjtu / sysu）在官方 23 所名单中查无对应学校代码，disciplineLevel 记 null，理由逐条写在 notes 中（其中 cumtb、cugb 两校自述档位的公开页面口径互相冲突且涉及未公布的第五轮，本库不予采信）。出处：教育部学位与研究生教育发展中心 https://www.cdgdc.edu.cn/dslxkpgjggb（官方公布页，本次抓取未取到明细）；官方表格转载 https://kaoyan.eol.cn/nnews/201712/t20171228_1577249.shtml 。　｜　r2 补录 6 所的核实结论：按上述同一份官方 23 所名单逐条比对，3 所可落档 —— 北京建筑大学（10016）C+、西安科技大学（10704）C+、东北大学（10145）C（该 3 条档位与名次线放宽后新增的 B+ 门槛无关，均为第四轮原始档位）；3 所查无对应条目，disciplineLevel 记 null —— 南京师范大学（10319）、电子科技大学（10614）、湖南科技大学（10534），理由见各条 notes。需特别注意：官方 C+ 档中的「10027 北京师范大学」是北京师范大学，不是本次补录的南京师范大学，不得误植。",
+    "inRotation": "true = 参与主界面「每日轮播池」；false = 仅存在于院校库，用户在设置页可见并可通过「设为当前」手动指定，但不参与自动轮换。本库不入池的共 2 所：plsie（信息工程大学）为军队院校，招生渠道为军校招生、需军籍/政审，与普通高校统考路径不同；neu（东北大学）因第四轮学科评估为 C 档，按 2026-10-03 新增的轮播门槛排除。r2 起规则改为「凡入选都进池、只排除军队院校」：extended 档（无 BCMR 评级、仅凭 BCSR 入名单）不再作为排除理由，故 sysu（中山大学）与 pku（北京大学）已由 r1 的 false 翻转为 true；不得沿用 r1 的 false，也不得沿用 universities-0812.json 的取值作为判断依据（0821 数据口径不同，本库以 0816 新口径为准）。★ 2026-10-03 追加的 C/C- 档门槛：C+ 及以上不受影响（西安科技大学 C+、北京建筑大学 C+ 仍在池内），disciplineLevel 为 null（未出现在第四轮官方名单）不设限。",
+    "qsRank": "QS 世界大学排名，降级为补充标签：仅当 qsRank 为数字且 <= 300 时才在界面上显示「QS #N」标签，否则不显示（区间名次、未上榜、或名次在 300 名之外一律不显示）。本轮新建 15 所的 QS 名次未核实，均为 null。",
+    "motto": "仅记录学校官方现行校训；无官方校训或未能核实者填 null。本轮新建 15 所中，仅中国矿业大学（北京）「明德至善，好学力行」（取自中国矿业大学（北京）福中书院官网 fzsy.cumtb.edu.cn 对校训的释义）与兰州交通大学「尚德、励志、博学、笃行」（取自兰州交通大学测绘与地理信息学院公开页面）两条有明确出处；其余为通行表述或未核实（plsie 填 null），均未逐条比对学校官方校训文件，建议人工复核。",
+    "brand": "colorCalibrated 为 false 时 brand 四色全部为 null，UI 应回退到中性兜底蓝 #2e5aac。本轮新建 15 所均未找到官方 VI 色值，四色全 null、colorCalibrated false；复用的 whu / sysu / pku / tongji 沿用 0810、0812 取值（whu、sysu、tongji 同为四色 null）。",
+    "brandFallback": "#2e5aac",
+    "ruanke": "软科 2025 中国最好学科排名（0816 测绘科学与技术），为主界面主要展示的排名指标。rank = 全国名次；percentile = 层次百分位段（本库未逐校取得，一律 null）；percentileInferred = true 表示百分位段为推算值待复核（本库无此情形）；notRanked = true 表示该校未进入证据库按前 15 口径记录的 BCSR 名单（榜单原文真实名次见各条 notes）。",
+    "ruankeDisplay": "展示规则：本库只显示名次，不显示百分位段（percentile 全为 null），例如「软科第 4」；notRanked 的条目显示「软科未上榜（前 15 口径）」。",
+    "worldRanking": "本学科无 GRAS 数据：软科世界一流学科排名（GRAS）覆盖 57 个学科，不含「测绘科学与技术」，故本库任何条目都不出现 GRAS 名次字段，界面按 disciplines.json 的 uiCopy.missingGras 显示「该学科不在世界一流学科排名的 57 个学科之列」。最接近的国际化对标学科为「遥感技术」，其 2026 年全球第 1 为武汉大学；但该名次属于邻接学科，为避免口径混用，不写入本库任何名次字段，仅在此处与相关条目的 notes/intro 中作文字说明。",
+    "tier": "档位（core = BCMR2026 评级 A+、standard = A、extended = 无 BCMR 评级但被 GRAS/BCSR 收录）由 public/discipline-rankings.json 在运行时按 rankingPolicy.tier 推导，本文件不写 tier 字段，避免与证据库产生第二处真值来源。界面在每个院校卡片上并列显示「专业排名」（BCMR2026）与「学科排名」（BCSR2025）两个数字，不合成综合名次、不择一覆盖；其中兰州交通大学无 BCMR 名次、信息工程大学/中山大学/北京大学无 BCMR 名次，对应一侧留空并注明。"
+  },
+  "rotation": {
+    "poolSize": 23,
+    "libraryOnly": 2,
+    "excluded": [
+      "plsie",
+      "neu"
+    ],
+    "fallbackBrand": "#2e5aac"
+  },
+  "displayRules": {
+    "primaryRanking": "ruanke",
+    "qsBadgeThreshold": 300,
+    "note": "主界面院校卡片徽章顺序：① 学科评估等级（disciplineLevel 为 null 时该徽章不显示，改在卡片副标题注明「第四轮未公布档位」）② 软科（名次 + 年份）③ QS 标签（仅 qsRank<=300 时出现）。本学科无 GRAS 数据，卡片不显示世界排名，改由学科切换页统一提示。"
+  },
+  "discipline": {
+    "code": "0816",
+    "name": "测绘科学与技术",
+    "majorName": "测绘工程"
+  },
+  "scope": {
+    "primary": [
+      "gras2026",
+      "bcmr2026"
+    ],
+    "crossCheck": [
+      "bcsr2025"
+    ],
+    "statement": "院校库的「国内排名」以 2026 软科世界一流学科排名（GRAS，2026-09-15 发布）与 2026 软科中国大学专业排名（BCMR，2026-06-15 发布）二者较新数据为依据；2025 软科中国最好学科排名（BCSR）作为一级学科维度的第三方交叉校验，2026 版发布后替换。",
+    "evidenceFile": "public/discipline-rankings.json",
+    "selection": "primary ∪ crossCheck ∪ 101 计划去重：BCMR2026 / BCSR2025 / GRAS2026 三榜的中国内地（国内）序，任一榜 ≤ 20 即入选（N = 20 为 0810 / 0812 / 0839 / 0816 四专业统一口径，不分阶段）；有 BCMR2026 评级者须 ≥ B+（B 及以下不收），无评级者保留；0812 另加教育部计算机领域「101 计划」33 所试点高校无条件收录（补充规则，仅作用于 0812，实测本轮净增 12 所）",
+    "tier": {
+      "core": "BCMR2026 评级 = A+",
+      "standard": "BCMR2026 评级 = A",
+      "basic": "有 BCMR2026 评级但低于 A（本轮实测为 B+），靠名次线入选而非靠评级",
+      "program101": "入选教育部计算机领域『101 计划』33 所试点高校（仅 0812 生效）",
+      "extended": "无 BCMR 评级，但被 GRAS/BCSR 收录（学科强、本科专业未上榜）"
+    },
+    "conflictHandling": "两个榜单并列展示，不合成综合名次、不择一覆盖；界面在每个院校卡片上同时显示「专业排名」与「学科排名」两个数字。"
+  },
+  "fieldDirections": [
+    {
+      "id": "real-scene-3d",
+      "index": 1,
+      "name": "实景三维中国与新型基础测绘",
+      "desc": "把地形级、城市级、部件级三维模型拼成统一的时空基底，测绘主体产品从基本比例尺数据转向实景三维；按官方部署 2025 年初步建成、2030 年全面建成。",
+      "sourceLabel": "自然资源部（中国政府网转载）",
+      "url": "https://www.gov.cn/lianbo/bumen/202408/content_6971431.htm"
+    },
+    {
+      "id": "beidou-pnt",
+      "index": 2,
+      "name": "北斗导航与综合定位导航授时（PNT）",
+      "desc": "从单一卫星导航走向多源融合的时空基准服务，毫米级国家坐标框架、厘米级似大地水准面与「全国卫星导航定位基准站一张网」共同构成新型基础设施。",
+      "sourceLabel": "中国北斗卫星导航系统官网",
+      "url": "https://www.beidou.gov.cn"
+    },
+    {
+      "id": "remote-sensing-realtime",
+      "index": 3,
+      "name": "遥感智能解译与空天信息实时服务",
+      "desc": "国产卫星遥感数据高精度处理、高分辨率影像智能解译、通导遥一体化实时服务，把「事后成图」推向「即时感知」。",
+      "sourceLabel": "武汉大学测绘遥感信息工程全国重点实验室",
+      "url": "https://liesmars.whu.edu.cn/"
+    },
+    {
+      "id": "satellite-earth-observation",
+      "index": 4,
+      "name": "卫星遥感应用与对地观测",
+      "desc": "自然资源卫星遥感影像实现自主保障与月度、季度更新，公益与商业卫星协同、卫星—航空—无人机多源联动，支撑自然资源调查监测。",
+      "sourceLabel": "自然资源部国土卫星遥感应用中心",
+      "url": "http://www.lasac.cn"
+    },
+    {
+      "id": "spatiotemporal-intelligence",
+      "index": 5,
+      "name": "时空智能与位置服务",
+      "desc": "位置服务从导航定位走向时空智能，测绘地理信息数据要素与智慧城市、低空经济、自动驾驶等场景深度耦合。",
+      "sourceLabel": "中国测绘学会",
+      "url": "https://www.csgpc.org/"
+    },
+    {
+      "id": "polar-marine-remote-sensing",
+      "index": 6,
+      "name": "极地与海洋遥感",
+      "desc": "面向「深空深地深海和极地探测」，用极地遥感小卫星、破冰科考船与空—天—冰—海立体观测，补全全球对地观测的最后几块拼图。",
+      "sourceLabel": "中山大学测绘科学与技术学院",
+      "url": "https://sges.sysu.edu.cn/"
+    }
+  ],
+  "universities": [
+    {
+      "id": "whu",
+      "name": "武汉大学",
+      "enName": "Wuhan University",
+      "motto": "自强 弘毅 求是 拓新",
+      "location": "湖北·武汉",
+      "inRotation": true,
+      "disciplineLevel": "A+",
+      "qsRank": 165,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "测绘科学与技术第四轮学科评估 A+ 档（学校代码 10486），BCMR2026 全国第 1、BCSR2025 全国第 1，是 0816 名单中唯一同时登顶两榜的高校。学科由测绘学院承载（sgg.whu.edu.cn，已核实），测绘科学与技术入选国家「双一流」建设学科，并依托测绘遥感信息工程全国重点实验室（前身测绘遥感信息工程国家重点实验室，1989 年成立，我国测绘学科第一个国家级重点实验室）。",
+      "strengths": [
+        "大地测量学与测量工程",
+        "摄影测量与遥感",
+        "地图制图学与地理信息工程"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.whu.edu.cn/"
+        },
+        {
+          "label": "研究生院",
+          "url": "https://gs.whu.edu.cn/"
+        }
+      ],
+      "notes": "身份类字段（enName / motto / location / qsRank / qsRankBand / brand / colorSource / colorCalibrated / links）沿用 universities-0810.json，未改动。inRotation 沿用 true（本所进入 discipline-rankings.json 中 0816 的 rotation 名单，16 所）。disciplineLevel 依教育部第四轮 0816 官方名单（学校代码 10486）核实为 A+。ruanke 名次 1 取自证据库 BCSR2025；percentile 为 null（未取得榜单原文层次段）。intro 中「双一流」建设学科与全国重点实验室两项均已核实（武汉大学测绘学院官网 sgg.whu.edu.cn/xygk/xyjj.htm；测绘遥感信息工程全国重点实验室 liesmars.whu.edu.cn，该室 2025 年 1 月在原国家重点实验室基础上重组获批）。strengths 三项为学院公开的三个二级学科博士学位授权点。GRAS 缺项说明：本学科不在软科世界一流学科排名之列，最接近的国际化对标「遥感技术」2026 年全球第 1 为武汉大学，该名次属邻接学科，未写入本条任何名次字段。",
+      "ruanke": {
+        "rank": 1,
+        "percentile": null,
+        "year": 2025
+      }
+    },
+    {
+      "id": "cumt",
+      "name": "中国矿业大学",
+      "enName": "China University of Mining and Technology",
+      "motto": "好学力行，求是创新",
+      "location": "江苏·徐州",
+      "inRotation": true,
+      "disciplineLevel": "A-",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "测绘科学与技术第四轮学科评估 A- 档（学校代码 10290），BCMR2026 全国第 2、BCSR2025 全国第 2。学科由环境与测绘学院承载（cesi.cumt.edu.cn，已核实）；1953 年设立国内第一个「矿山测量」本科专业（现测绘工程），大地测量学与测量工程为国家重点（培育）学科。",
+      "strengths": [
+        "矿山与地下测量（开采沉陷控制）",
+        "大地测量学与测量工程",
+        "摄影测量与遥感"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.cumt.edu.cn/"
+        },
+        {
+          "label": "环境与测绘学院",
+          "url": "https://cesi.cumt.edu.cn/"
+        }
+      ],
+      "notes": "本所为 0816 库新建条目。disciplineLevel 依教育部第四轮 0816 官方名单（学校代码 10290）核实为 A-。ruanke 名次 2 取自证据库 BCSR2025；percentile 为 null（未取得榜单原文层次段）。intro 三项事实均已核实：环境与测绘学院官网 cesi.cumt.edu.cn/xkjs/zdxk.htm 列出「国家重点（培育）学科：大地测量学与测量工程（2007 年）」；学院招生页载明 1953 年设立国内第一个「矿山测量」本科专业。strengths 中「矿山与地下测量」对应学院二级学科方向「矿山空间信息学与沉陷控制工程」，另两项为学院二级学科博士点。motto「好学力行，求是创新」为通行表述，未逐条比对学校官方校训文件，建议人工复核。配色未核实：四色全 null，UI 回退 #003690。qsRank / qsRankBand 均为 null：QS 2027 名次本轮未联网核实。",
+      "ruanke": {
+        "rank": 2,
+        "percentile": null,
+        "year": 2025
+      }
+    },
+    {
+      "id": "tongji",
+      "name": "同济大学",
+      "enName": "Tongji University",
+      "motto": "同舟共济",
+      "location": "上海",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "测绘科学与技术第四轮学科评估 B+ 档（学校代码 10247），BCMR2026 全国第 3、BCSR2025 全国第 4。学科由测绘与地理信息学院承载（celiang.tongji.edu.cn，已核实），同济测绘学科创建于 1932 年；大地测量学与测量工程为国家重点学科，2017 年入选国家「双一流」建设学科。",
+      "strengths": [
+        "航天测绘遥感与深空探测",
+        "卫星导航与位置服务",
+        "全球变化与重大灾害监测"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.tongji.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yz.tongji.edu.cn/"
+        }
+      ],
+      "notes": "身份类字段（enName / motto / location / qsRank / qsRankBand / brand / colorSource / colorCalibrated / links）沿用 universities-0812.json 新建的 tongji 条目，未改动。inRotation 沿用 true（本所进入 0816 的 rotation 名单）。disciplineLevel 依教育部第四轮 0816 官方名单（学校代码 10247）核实为 B+（注意：0812 库中该校为 A-，学科不同档位不同，不得沿用）。ruanke 名次 4 取自证据库 BCSR2025；percentile 为 null。intro 事实已核实：同济大学测绘与地理信息学院官网 celiang.tongji.edu.cn 载明学科 1932 年成立、大地测量学与测量工程为国家重点学科；同济大学新闻网 news.tongji.edu.cn/info/1002/81106.htm 载明 2017 年测绘科学与技术入选国家一流学科。strengths 三项为学院官网列出的三个优势方向。motto「同舟共济」为通行表述，建议人工复核（沿用 0812 说明）。",
+      "ruanke": {
+        "rank": 4,
+        "percentile": null,
+        "year": 2025
+      }
+    },
+    {
+      "id": "csu",
+      "name": "中南大学",
+      "enName": "Central South University",
+      "motto": "知行合一，经世致用",
+      "location": "湖南·长沙",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "测绘科学与技术第四轮学科评估 B+ 档（学校代码 10533），BCMR2026 全国第 4、BCSR2025 全国第 3。学科由地球科学与信息物理学院承载（gip.csu.edu.cn，已核实）；2003 年获测绘科学与技术一级学科博士学位授权点并设立博士后流动站，2011 年获批湖南省一级重点学科。",
+      "strengths": [
+        "精密工程测量与形变灾害监测",
+        "合成孔径雷达（InSAR）遥感",
+        "测绘仪器装备研发"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.csu.edu.cn/"
+        },
+        {
+          "label": "地球科学与信息物理学院",
+          "url": "https://gip.csu.edu.cn/"
+        }
+      ],
+      "notes": "本所为 0816 库新建条目。disciplineLevel 依教育部第四轮 0816 官方名单（学校代码 10533）核实为 B+。ruanke 名次 3 取自证据库 BCSR2025；percentile 为 null。intro 事实已核实：中南大学地球科学与信息物理学院官网 gip.csu.edu.cn/chyg/xsjj.htm 载明 1956 年招收本科生、1986 年获博士学位授权点、2003 年获一级学科博士点及博士后流动站、2006 年获批湖南省重点学科、2011 年获批湖南省一级重点学科。strengths 依据学院/博士后站公开的学科优势方向（精密工程测量与形变灾害监测湖南省普通高校重点实验室、合成孔径雷达遥感、EFC 系列光电测距频率校准仪与 AGT-1 自动陀螺经纬仪等仪器装备研发）。motto 为通行表述，未逐条比对官方文件。配色、QS 名次均未核实。",
+      "ruanke": {
+        "rank": 3,
+        "percentile": null,
+        "year": 2025
+      }
+    },
+    {
+      "id": "swjtu",
+      "name": "西南交通大学",
+      "enName": "Southwest Jiaotong University",
+      "motto": "精勤求学，敦笃励志，果毅力行，忠恕任事",
+      "location": "四川·成都",
+      "inRotation": true,
+      "disciplineLevel": "B",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "测绘科学与技术第四轮学科评估 B 档（学校代码 10613），BCMR2026 全国第 5、BCSR2025 全国第 6。学科由地球科学与环境工程学院承载（gsee.swjtu.edu.cn，已核实），拥有测绘科学与技术一级学科博士学位授权点，为四川省一级重点学科；2024 年该学位授权点周期性合格评估专家意见称其已成为我国轨道交通测绘地理信息人才培养的重要基地。",
+      "strengths": [
+        "轨道交通精密工程测量",
+        "摄影测量与遥感",
+        "地图制图学与地理信息工程"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.swjtu.edu.cn/"
+        },
+        {
+          "label": "地球科学与环境工程学院",
+          "url": "https://gsee.swjtu.edu.cn/"
+        }
+      ],
+      "notes": "本所为 0816 库新建条目。disciplineLevel 依教育部第四轮 0816 官方名单（学校代码 10613）核实为 B。ruanke 名次 6 取自证据库 BCSR2025；percentile 为 null（软科 2025 榜单转载显示该校该学科为「前12%」，因未逐校取得官方层次表，本库不回填）。intro 事实已核实：西南交通大学地球科学与环境工程学院官网 gsee.swjtu.edu.cn/yjsjy/bsd.htm 载明一级学科博士点含测绘科学与技术、四川省一级重点学科含测绘科学与技术；gsee.swjtu.edu.cn/info/1072/24653.htm 载明 2024-12-08 学位授权点周期性合格评估专家意见原文。strengths 前两项中的「摄影测量与遥感」「地图制图学与地理信息工程」为该院二级学科博士点（官网列明），「轨道交通精密工程测量」对应上述专家意见中的办学特色表述。motto 为通行表述，未逐条比对官方文件。配色、QS 名次均未核实。",
+      "ruanke": {
+        "rank": 6,
+        "percentile": null,
+        "year": 2025
+      }
+    },
+    {
+      "id": "cug",
+      "name": "中国地质大学（武汉）",
+      "enName": "China University of Geosciences (Wuhan)",
+      "motto": "艰苦朴素，求真务实",
+      "location": "湖北·武汉",
+      "inRotation": true,
+      "disciplineLevel": "B",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "测绘科学与技术第四轮学科评估 B 档（学校代码 10491），BCMR2026 全国第 6、BCSR2025 全国第 8。学科由地理与信息工程学院承载（xgxy.cug.edu.cn，已核实）；拥有测绘科学与技术一级学科博士点与博士后流动站，为湖北省一级重点学科，建有国家地理信息系统工程技术研究中心。",
+      "strengths": [
+        "地理信息系统与国产 GIS 平台研发",
+        "摄影测量与遥感",
+        "大地测量与导航"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.cug.edu.cn/"
+        },
+        {
+          "label": "地理与信息工程学院",
+          "url": "https://xgxy.cug.edu.cn/"
+        }
+      ],
+      "notes": "本所为 0816 库新建条目。disciplineLevel 依教育部第四轮 0816 官方名单（学校代码 10491，官方表作「中国地质大学」，即武汉校区）核实为 B。ruanke 名次 8 取自证据库 BCSR2025；percentile 为 null。intro 事实已核实：中国地质大学（武汉）地理与信息工程学院官网 xgxy.cug.edu.cn/xygk/xyjj.htm 载明「获批测绘科学与技术、地理学两个湖北省一级重点学科」「建有国家地理信息系统工程技术研究中心」「测绘科学与技术一级学科博士后流动站、一级学科博士点」。strengths 依据该院公开的科研团队（大地测量与导航研究中心、资源环境遥感研究中心）与 MAPGIS 国产 GIS 平台成果。motto「艰苦朴素，求真务实」为地大通行校训表述，未逐条比对官方文件。配色、QS 名次均未核实。",
+      "ruanke": {
+        "rank": 8,
+        "percentile": null,
+        "year": 2025
+      }
+    },
+    {
+      "id": "cugb",
+      "name": "中国地质大学（北京）",
+      "enName": "China University of Geosciences (Beijing)",
+      "motto": "艰苦朴素，求真务实",
+      "location": "北京",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "BCMR2026 全国第 7（与长安大学并列，同为 49.1 分）；BCSR2025 按证据库前 15 口径未记录（榜单原文为第 16 名）。学科由土地科学技术学院承载（slst.cugb.edu.cn，已核实），拥有测绘科学与技术一级学科博士点与博士后流动站。",
+      "strengths": [
+        "北斗导航与位置服务",
+        "深空遥感探测",
+        "自然资源调查登记与实景三维建模"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.cugb.edu.cn/"
+        },
+        {
+          "label": "土地科学技术学院",
+          "url": "https://slst.cugb.edu.cn/"
+        }
+      ],
+      "notes": "本所为 0816 库新建条目。disciplineLevel 记 null（未核实，非该校学科弱）：教育部第四轮 0816 官方公布的 23 所名单中只有「10491 中国地质大学」（武汉校区），无「11415 中国地质大学（北京）」条目；中国地质大学（北京）本科教育教学审核评估网 bm.cugb.edu.cn/bkpgw/c/2025-08-15/831742.shtml 称「在第五轮学科评估中，测绘科学与技术从 B 上升为 B+」，该表述指向第四轮为 B，但第五轮结果未由教育部向社会公布，且该表述本身针对第五轮，为避免把未公布轮次的结论当作第四轮档位，本库不予采信，记 null 待人工复核。ruanke 已回填 2026-10-02（口径放宽到 20）：BCSR2025 软科 2025 榜单原文为第 16 名（与中国地质大学（武汉）分列），名次取自 study-planner/_target-lists.json 中本条的 bcsr 字段；软科榜按校分列、未给出本校区对应的层次百分比，故 percentile 留 null（不是推断值，不加 percentileInferred）。intro 中 BCMR 名次 7 与并列分数取自 public/discipline-rankings.json；学院与学位点信息取自 slst.cugb.edu.cn/xygk/lsyg/。strengths 依据该院公开的特色方向（北斗导航与位置服务、深空遥感探测、实景三维建模、自然资源调查登记）。motto 为地大通行校训表述，未逐条比对官方文件。配色、QS 名次均未核实。",
+      "ruanke": {
+        "rank": 16,
+        "percentile": null,
+        "year": 2025,
+        "notRanked": false,
+        "note": "BCSR2025 软科 2025 榜单原文第 16 名（与中国地质大学（武汉）分列）；名次取自 _target-lists.json（0816 本条 bcsr=16）。软科榜未给出本校区对应层次，percentile 无法确定故留 null"
+      }
+    },
+    {
+      "id": "chd",
+      "name": "长安大学",
+      "enName": "Chang'an University",
+      "motto": "弘毅明德，笃学创新",
+      "location": "陕西·西安",
+      "inRotation": true,
+      "disciplineLevel": "B",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "测绘科学与技术第四轮学科评估 B 档（学校代码 10710），BCMR2026 全国第 7（与中国地质大学（北京）并列，同为 49.1 分）、BCSR2025 全国第 7。学科由地质工程与测绘学院承载（dcxy.chd.edu.cn，已核实），拥有测绘科学与技术一级学科博士点与博士后科研流动站；大地测量学与测量工程为省部级重点学科。",
+      "strengths": [
+        "大地测量学与测量工程",
+        "摄影测量与遥感",
+        "地图制图学与地理信息工程"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.chd.edu.cn/"
+        },
+        {
+          "label": "地质工程与测绘学院",
+          "url": "https://dcxy.chd.edu.cn/"
+        }
+      ],
+      "notes": "本所为 0816 库新建条目。disciplineLevel 依教育部第四轮 0816 官方名单（学校代码 10710）核实为 B。ruanke 名次 7 取自证据库 BCSR2025；percentile 为 null（软科院校页转载显示该校该学科为「前20%」，因未逐校取得官方层次表，本库不回填）。intro 事实已核实：长安大学地质工程与测绘学院官网 dcxy.chd.edu.cn/xyjj.htm 载明「地质资源与地质工程、测绘科学与技术、地球物理学 3 个一级学科博士点」「地球探测与信息技术、大地测量学与测量工程等为省部级重点学科」。strengths 三项为该院测绘科学与技术学科公开的博硕学位点方向（dcxy.chd.edu.cn/info/1053/4405.htm）。BCMR2026 该校与中国地质大学（北京）并列第 7（同为 49.1 分）。motto 为通行表述，未逐条比对官方文件。配色、QS 名次均未核实。",
+      "ruanke": {
+        "rank": 7,
+        "percentile": null,
+        "year": 2025
+      }
+    },
+    {
+      "id": "cumtb",
+      "name": "中国矿业大学（北京）",
+      "enName": "China University of Mining and Technology, Beijing",
+      "motto": "明德至善，好学力行",
+      "location": "北京",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "BCMR2026 全国第 9、BCSR2025 全国第 13。学科由地球科学与测绘工程学院承载（dcxy.cumtb.edu.cn，已核实）；学院拥有大地测量学与测量工程国家重点（培育）学科、测绘科学与技术一级学科博士学位授权点。",
+      "strengths": [
+        "大地测量学与测量工程（国家重点（培育）学科）",
+        "遥感与地理信息",
+        "矿山与地下测量"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.cumtb.edu.cn/"
+        },
+        {
+          "label": "地球科学与测绘工程学院",
+          "url": "https://dcxy.cumtb.edu.cn/"
+        }
+      ],
+      "notes": "本所为 0816 库新建条目。disciplineLevel 记 null（未核实）：教育部第四轮 0816 官方公布的 23 所名单中只有「10290 中国矿业大学」（徐州），无「11413 中国矿业大学（北京）」条目；中国矿业大学（北京）地球科学与测绘工程学院官网 dcxy.cumtb.edu.cn/xygk.htm 称「在教育部第四轮学科评估中，地质资源与地质工程和测绘科学与技术评为 A-类」，但该校另一公开页面（fzsy.cumtb.edu.cn/info/1198/1671.htm）对同一结论表述为「第五轮学科评估」，两处口径冲突且第五轮结果未由教育部公布，故本库不采信、记 null 待人工复核。ruanke 名次 13 取自证据库 BCSR2025；percentile 为 null。intro 中学院与学位点信息取自 dcxy.cumtb.edu.cn/xygk.htm 与 toutiao.com 转载的该校招生材料（均载明大地测量学与测量工程为国家重点（培育）学科）。strengths 依据学院下设系所（测绘与土地利用系、遥感与地理信息系）及国家重点（培育）学科。motto「明德至善，好学力行」取自中国矿业大学（北京）福中书院官网对校训的释义（fzsy.cumtb.edu.cn/info/1198/1671.htm）。配色、QS 名次均未核实。",
+      "ruanke": {
+        "rank": 13,
+        "percentile": null,
+        "year": 2025
+      }
+    },
+    {
+      "id": "sdust",
+      "name": "山东科技大学",
+      "enName": "Shandong University of Science and Technology",
+      "motto": "惟真求新",
+      "location": "山东·青岛",
+      "inRotation": true,
+      "disciplineLevel": "B",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "测绘科学与技术第四轮学科评估 B 档（学校代码 10424），BCMR2026 全国第 10、BCSR2025 全国第 9。学科由测绘与空间信息学院承载（gc.sdust.edu.cn，已核实）；学院自述在第四轮学科评估中本学科获评 B 级，拥有测绘科学与技术一级学科博士点与博士后科研流动站，突出海洋测绘特色。",
+      "strengths": [
+        "海洋测绘",
+        "导航与位置服务",
+        "摄影测量与遥感"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.sdust.edu.cn/"
+        },
+        {
+          "label": "测绘与空间信息学院",
+          "url": "https://gc.sdust.edu.cn/"
+        }
+      ],
+      "notes": "本所为 0816 库新建条目。disciplineLevel 依教育部第四轮 0816 官方名单（学校代码 10424）核实为 B，并由学院官网旁证：山东科技大学测绘与空间信息学院 gc.sdust.edu.cn/info/1032/2688.htm 载明「在教育部第四轮学科评估中，本学科获评 B 级，位居国内同类学科 7-10 位区间，省内同类学科首位」。ruanke 名次 9 取自证据库 BCSR2025；percentile 为 null。intro 与 strengths 中的学位点、海洋测绘特色、二级学科方向（海洋测绘、导航与位置服务）均取自 gc.sdust.edu.cn/info/1030/2641.htm 与 info/1032/2688.htm。motto 为通行表述，未逐条比对官方文件。配色、QS 名次均未核实。",
+      "ruanke": {
+        "rank": 9,
+        "percentile": null,
+        "year": 2025
+      }
+    },
+    {
+      "id": "nuist",
+      "name": "南京信息工程大学",
+      "enName": "Nanjing University of Information Science & Technology",
+      "motto": "明德格物，立己达人",
+      "location": "江苏·南京",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "BCMR2026 全国第 11、BCSR2025 全国第 10。学科由遥感与测绘工程学院承载（ycxy.nuist.edu.cn，已核实）；拥有测绘科学与技术一级学科硕士点与遥感科学与技术一级交叉学科博士点，建有自然资源部遥感导航一体化应用工程技术创新中心。",
+      "strengths": [
+        "遥感信息科学与技术",
+        "3S 集成与气象应用",
+        "导航与空间信息"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.nuist.edu.cn/"
+        },
+        {
+          "label": "遥感与测绘工程学院",
+          "url": "https://ycxy.nuist.edu.cn/"
+        }
+      ],
+      "notes": "本所为 0816 库新建条目。disciplineLevel 记 null（未核实）：教育部第四轮 0816 官方公布的 23 所名单中无南京信息工程大学条目（该校测绘学科第四轮时尚未取得该一级学科博士点，2018 年获批测绘科学与技术一级学科硕士点），故无官方档位可填。ruanke 名次 10 取自证据库 BCSR2025；percentile 为 null。intro 与 strengths 事实已核实：南京信息工程大学遥感与测绘工程学院官网 ycxy.nuist.edu.cn/58/list.htm 载明「遥感科学与技术一级交叉学科博士点 1 个，3S 集成与气象应用、遥感信息科学与技术二级学科博士点 2 个；遥感科学与技术和测绘科学与技术一级学科硕士点 2 个」；shpg.nuist.edu.cn/2024/0709/c9382a248493/page.htm 载明自然资源部遥感导航一体化应用工程技术创新中心。注意：本条 strengths 中的博士点方向属遥感科学与技术学科，非测绘科学与技术学科本身，界面展示时不应混淆。motto 为通行表述，未逐条比对官方文件。配色、QS 名次均未核实。",
+      "ruanke": {
+        "rank": 10,
+        "percentile": null,
+        "year": 2025
+      }
+    },
+    {
+      "id": "hhu",
+      "name": "河海大学",
+      "enName": "Hohai University",
+      "motto": "艰苦朴素，实事求是，严格要求，勇于探索",
+      "location": "江苏·南京",
+      "inRotation": true,
+      "disciplineLevel": "B-",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "测绘科学与技术第四轮学科评估 B- 档（学校代码 10294），BCMR2026 全国第 12；BCSR2025 按证据库前 15 口径未记录（榜单原文为第 19 名）。学科由地球科学与工程学院测绘科学与工程系承载（dxy.hhu.edu.cn，已核实）；测绘教育始于 1915 年，2018 年获测绘科学与技术一级学科博士学位授权点，2022 年获批江苏省「十四五」重点学科。",
+      "strengths": [
+        "精密工程测量与变形监测",
+        "卫星大地测量与导航定位",
+        "摄影测量与遥感"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.hhu.edu.cn/"
+        },
+        {
+          "label": "地球科学与工程学院",
+          "url": "https://dxy.hhu.edu.cn/"
+        }
+      ],
+      "notes": "本所为 0816 库新建条目。disciplineLevel 依教育部第四轮 0816 官方名单（学校代码 10294）核实为 B-。ruanke 已回填 2026-10-02（口径放宽到 20）：BCSR2025 软科 2025 榜单原文为第 19 名，名次取自 study-planner/_target-lists.json 中本条的 bcsr 字段；软科榜该条目未见公开的层次百分比，故 percentile 留 null（非推断值，不加 percentileInferred）。intro 事实已核实：河海大学地球科学与工程学院官网 dxy.hhu.edu.cn/2013/1025/c6466a94090/page.htm 载明测绘教育始于 1915 年、2018 年获测绘科学与技术一级博士点、2022 年获批江苏省十四五重点学科；学院另设测绘科学与工程系（zsw.hhu.edu.cn/zskx/854.html）。strengths 依据学院学科简介页 dxy.hhu.edu.cn/6404/list.htm 列出的稳定研究方向（精密工程测量、卫星大地测量、大型建筑物安全监测、数字摄影测量及遥感、「3S」集成技术）。未采信该院页面中「2025 教育部公布的全国测绘学科评估排名中位居全国前十」一句：第五轮学科评估未由教育部向社会公布，故不写入。motto 为通行表述，未逐条比对官方文件。配色、QS 名次均未核实。",
+      "ruanke": {
+        "rank": 19,
+        "percentile": null,
+        "year": 2025,
+        "notRanked": false,
+        "note": "BCSR2025 软科 2025 榜单原文第 19 名；名次取自 _target-lists.json（0816 本条 bcsr=19）。软科榜该条目未见公开层次百分比，percentile 无法确定故留 null"
+      }
+    },
+    {
+      "id": "upc",
+      "name": "中国石油大学（华东）",
+      "enName": "China University of Petroleum (East China)",
+      "motto": "惟真惟实",
+      "location": "山东·青岛",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "BCMR2026 全国第 13；BCSR2025 按证据库前 15 口径未记录（榜单原文为第 22 名）。测绘工程专业由海洋与空间信息学院承载（学校本科招生网专业介绍页，已核实），为国家级一流本科专业建设点、山东省级特色专业并通过工程教育专业认证。",
+      "strengths": [
+        "卫星导航定位",
+        "摄影测量与遥感",
+        "地理信息系统与地图制图"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.upc.edu.cn/"
+        },
+        {
+          "label": "地球科学与技术学院",
+          "url": "https://geo.upc.edu.cn/"
+        }
+      ],
+      "notes": "本所为 0816 库新建条目。disciplineLevel 记 null（未核实）：教育部第四轮 0816 官方公布的 23 所名单中「11414 中国石油大学」为中国石油大学（北京）代码，未见「10425 中国石油大学（华东）」条目；部分二手榜单把同一代码拆给北京、华东两个校区，属民间整理、未获官方确认，故本库不采信，记 null 待人工复核。ruanke 置 notRanked：证据库按前 15 口径未记录 BCSR 名次；本次核对软科 2025 榜单原文转载，该校实为第 22 名，待证据库扩榜后回填。intro 事实已核实：中国石油大学（华东）本科招生网测绘工程专业介绍页（zhaosheng.upc.edu.cn）载明专业导游单位为海洋与空间信息学院、国家级一流专业建设点、山东省级特色专业。strengths 取自该专业介绍页列出的核心课程方向（卫星定位原理及应用、遥感原理及应用、摄影测量学基础、地理信息系统原理、地图学基础）。links 第二条为该校地球科学与技术学院（geo.upc.edu.cn），与测绘学科相关的海洋与空间信息学院未取得可信官网入口，故沿用地球科学与技术学院并在此说明。motto 为通行表述，未逐条比对官方文件。配色、QS 名次均未核实。",
+      "ruanke": {
+        "rank": null,
+        "percentile": null,
+        "year": 2025,
+        "notRanked": true,
+        "note": "证据库按前 15 口径未记录；软科 2025 榜单原文实为第 22 名"
+      }
+    },
+    {
+      "id": "lzjtu",
+      "name": "兰州交通大学",
+      "enName": "Lanzhou Jiaotong University",
+      "motto": "尚德、励志、博学、笃行",
+      "location": "甘肃·兰州",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "BCSR2025 全国第 14（与河南理工大学并列）；BCMR2026 该校为 B+ 档（全国第 20），未进入 A 档划线。学科由测绘与地理信息学院承载（cdxy.lzjtu.edu.cn，已核实）；2018 年获批测绘科学与技术一级学科博士/硕士学位授权点，建有地理国情监测技术应用国家地方联合工程研究中心、甘肃省测绘科学与技术重点实验室。",
+      "strengths": [
+        "地理国情监测",
+        "摄影测量与遥感",
+        "地图制图学与地理信息工程"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.lzjtu.edu.cn/"
+        },
+        {
+          "label": "测绘与地理信息学院",
+          "url": "https://cdxy.lzjtu.edu.cn/"
+        }
+      ],
+      "notes": "本所为 0816 库新建条目。disciplineLevel 记 null（未核实）：教育部第四轮 0816 官方公布的 23 所名单中无兰州交通大学条目（该校 2018 年才获批测绘科学与技术一级学科硕士/博士点，第四轮评估时不具备参评条件），故无官方档位可填。ruanke 名次 14 取自证据库 BCSR2025（与河南理工大学并列第 14）；percentile 为 null。intro 事实已核实：兰州交通大学测绘与地理信息学院官网 cdxy.lzjtu.edu.cn/dqjczx/xkjs/xkjj.htm 载明 2018 年获批测绘科学与技术一级学科博士/硕士点、建有国家级「地理国情监测技术应用国家地方联合工程研究中心」与甘肃省测绘科学与技术重点实验室。strengths 依据该院学科方向列表（大地测量学与测量工程、摄影测量与遥感、地图制图学与地理信息工程、矿山与地下工程测量）及国家级工程研究中心方向。motto「尚德、励志、博学、笃行」取自兰州交通大学测绘与地理信息学院公开页面所载校训。配色、QS 名次均未核实。",
+      "ruanke": {
+        "rank": 14,
+        "percentile": null,
+        "year": 2025
+      }
+    },
+    {
+      "id": "jlu",
+      "name": "吉林大学",
+      "enName": "Jilin University",
+      "motto": "求实创新，励志图强，艰苦创业",
+      "location": "吉林·长春",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "BCMR2026 全国第 14；BCSR2025 按证据库前 15 口径未记录（榜单原文为第 23 名）。学科由地球探测科学与技术学院承载（gest.jlu.edu.cn，已核实），拥有测绘科学与技术一级学科硕士学位授权点，并入选吉林省特色高水平学科「优势特色学科 B 类」。",
+      "strengths": [
+        "大地测量学与测量工程",
+        "地图制图学与地理信息工程",
+        "遥感与地理信息系统"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.jlu.edu.cn/"
+        },
+        {
+          "label": "地球探测科学与技术学院",
+          "url": "https://gest.jlu.edu.cn/"
+        }
+      ],
+      "notes": "本所为 0816 库新建条目。disciplineLevel 记 null（未核实）：教育部第四轮 0816 官方公布的 23 所名单中无吉林大学条目，故无官方档位可填。ruanke 置 notRanked：证据库按前 15 口径未记录 BCSR 名次；本次核对软科 2025 榜单原文转载，该校实为第 23 名，待证据库扩榜后回填。intro 与 strengths 事实已核实：吉林大学地球探测科学与技术学院官网 gest.jlu.edu.cn/xyg/xyjj.htm 载明「拥有测绘科学与技术一级学科硕士学位授权点」「测绘科学与技术学科入选吉林省特色高水平学科优势特色学科 B 类」「下设测绘工程系、遥感与地理信息系统系」，二级学科含大地测量学与测量工程、地图制图学与地理信息工程。注意：该院公开页面中「地质资源与地质工程在第五轮评估中结果为 A」一句指向地质资源与地质工程学科、且第五轮未由教育部公布，与本条 0816 档位无关，未采信。motto 为通行表述，未逐条比对官方文件。配色、QS 名次均未核实。",
+      "ruanke": {
+        "rank": null,
+        "percentile": null,
+        "year": 2025,
+        "notRanked": true,
+        "note": "证据库按前 15 口径未记录；软科 2025 榜单原文实为第 23 名"
+      }
+    },
+    {
+      "id": "hpu",
+      "name": "河南理工大学",
+      "enName": "Henan Polytechnic University",
+      "motto": "明德任责",
+      "location": "河南·焦作",
+      "inRotation": true,
+      "disciplineLevel": "B-",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "测绘科学与技术第四轮学科评估 B- 档（学校代码 10460），BCMR2026 全国第 15、BCSR2025 全国第 14（与兰州交通大学并列）。学科由测绘与国土信息工程学院承载（chxy.hpu.edu.cn，已核实）；源于 1909 年焦作路矿学堂开设的《测绘学》课程，1960 年开始招收矿山测量本科生，拥有测绘科学与技术一级学科博士点与博士后科研流动站，为河南省「双一流」创建学科。",
+      "strengths": [
+        "北斗导航定位与感知",
+        "卫星遥感与自然资源监测",
+        "时空大数据与智能服务"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.hpu.edu.cn/"
+        },
+        {
+          "label": "测绘与国土信息工程学院",
+          "url": "https://chxy.hpu.edu.cn/"
+        }
+      ],
+      "notes": "本所为 0816 库新建条目。disciplineLevel 依教育部第四轮 0816 官方名单（学校代码 10460）核实为 B-。ruanke 名次 14 取自证据库 BCSR2025（与兰州交通大学并列第 14）；percentile 为 null。intro 与 strengths 事实已核实：河南理工大学测绘与国土信息工程学院官网 chxy.hpu.edu.cn/info/1003/1001.htm 载明源于 1909 年焦作路矿学堂《测绘学》课程、1960 年招收矿山测量本科生、拥有测绘科学与技术一级学科博士点与博士后流动站、河南省「双一流」创建学科，以及「北斗导航定位与感知、卫星遥感与自然资源监测、时空大数据与智能服务」三方向协同发展模式、自然资源部矿山时空信息与生态修复重点实验室。motto「明德任责」为通行表述，未逐条比对官方文件，建议人工复核。配色、QS 名次均未核实。",
+      "ruanke": {
+        "rank": 14,
+        "percentile": null,
+        "year": 2025
+      }
+    },
+    {
+      "id": "nnu",
+      "name": "南京师范大学",
+      "enName": "Nanjing Normal University",
+      "motto": "正德厚生，笃学敏行",
+      "location": "江苏·南京",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "BCMR2026 全国第 16（B+ 档，与西安科技大学并列）；BCSR2025 证据库未记录该校名次。测绘工程专业由地理科学学院承载（dky.njnu.edu.cn，已核实），2007 年批准设立、2008 年开始招生，依托地理学国家「双一流」建设学科、地图学与地理信息系统国家重点学科与虚拟地理环境教育部重点实验室，拥有测绘科学与技术一级学科学术硕士点。",
+      "strengths": [
+        "智能化城市测绘",
+        "自然资源调查与监测",
+        "虚拟地理环境与地理信息科学"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.njnu.edu.cn/"
+        },
+        {
+          "label": "地理科学学院",
+          "url": "https://dky.njnu.edu.cn/"
+        }
+      ],
+      "notes": "本所为 0816 库 r2 补录条目（id 取自 _target-lists.json 的 idHint = nnu）。disciplineLevel 记 null（未核实，非该校学科弱）：教育部第四轮 0816 官方公布的 23 所名单中无南京师范大学（学校代码 10319）条目；官方 C+ 档中的「10027 北京师范大学」是北京师范大学而非南京师范大学，本轮已逐条比对确认，不得误植。ruanke 置 notRanked：_target-lists.json 的 0816 all[] 中该校 bcsr 为 null（本轮按前 20 口径仍无记录）。intro 与 strengths 事实出处：南京师范大学教务处测绘工程专业介绍页 jwc.njnu.edu.cn/rcpy/zysz/dlkxxy/chgc.htm（专业 2007 年批准设立、2008 年招生；依托地理学国家「双一流」学科、地图学与地理信息系统国家重点学科、国家实验教学示范中心、虚拟地理环境教育部重点实验室；拥有测绘科学与技术一级学科学术硕士点与「资源与环境」专业学位硕士点；专业特色表述为「智能化城市测绘、自然资源调查与监测」）；学院与实验室主页 dky.njnu.edu.cn。strengths 前两项直接取自该页专业特色表述，第三项取自虚拟地理环境教育部重点实验室的公开研究方向（该校该实验室 2005 年经教育部批准依托地理科学学院建设）。motto「正德厚生，笃学敏行」为通行表述，未逐条比对学校官方校训文件，建议人工复核。配色未核实：四色全 null，UI 回退 #003690。qsRank / qsRankBand 均为 null：QS 2027 名次本轮未联网核实。无 GRAS 名次字段（0816 不在软科世界一流学科排名 57 个学科之列）。",
+      "ruanke": {
+        "rank": null,
+        "percentile": null,
+        "year": 2025,
+        "notRanked": true
+      }
+    },
+    {
+      "id": "xust",
+      "name": "西安科技大学",
+      "enName": "Xi'an University of Science and Technology",
+      "motto": "祖国利益高于一切",
+      "location": "陕西·西安",
+      "inRotation": true,
+      "disciplineLevel": "C+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "测绘科学与技术第四轮学科评估 C+ 档（学校代码 10704），BCMR2026 全国第 16（B+ 档，与南京师范大学并列）、BCSR2025 全国第 20。学科由测绘科学与技术学院承载（chxy.xust.edu.cn，已核实），前身是 1988 年成立的测量工程系，2005 年获测绘科学与技术一级学科硕士学位授予权、2018 年获一级学科博士学位授予权、2023 年获批博士后科研流动站；测绘工程为国家级一流本科专业建设点并通过中国工程教育专业认证。",
+      "strengths": [
+        "矿山与地下测量",
+        "遥感科学与技术",
+        "地理信息与智能时空信息"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.xust.edu.cn/"
+        },
+        {
+          "label": "测绘科学与技术学院",
+          "url": "https://chxy.xust.edu.cn/"
+        }
+      ],
+      "notes": "本所为 0816 库 r2 补录条目（id 取自 _target-lists.json 的 idHint = xust）。disciplineLevel 依教育部第四轮 0816 官方名单（学校代码 10704）核实为 C+，本轮再次比对三源转载的官方表格确认一致。ruanke 名次 20 取自 _target-lists.json（BCSR2025）；percentile 为 null（未取得榜单原文层次段）。intro 与 strengths 出处：西安科技大学测绘科学与技术学院官网 chxy.xust.edu.cn/xygk/xyjj.htm（学院 2008 年成立、前身 1988 年测量工程系、办学历史追溯至 1958 年西安矿业学院采矿系测量组；2005 年一级学科硕士点、2018 年一级学科博士点、2023 年博士后科研流动站、2024 年新增遥感科学与技术一级学科硕士点；设测绘工程、遥感科学与技术、地理信息科学三个本科专业，测绘工程与地理信息科学为国家级一流本科专业建设点，测绘工程与遥感科学与技术通过工程教育专业认证；学院自述「立足传统测绘优势、深耕智能时空信息新兴领域」）。strengths 第一项对应学院前身与办学特色（矿山测量，1978 年招收第一届矿山测量专业本科生），后两项取自该院三个本科专业名称与「智能时空信息」表述。motto「祖国利益高于一切」为通行表述，未逐条比对学校官方校训文件，建议人工复核。配色、QS 名次均未核实。无 GRAS 名次字段。",
+      "ruanke": {
+        "rank": 20,
+        "percentile": null,
+        "year": 2025
+      }
+    },
+    {
+      "id": "neu",
+      "name": "东北大学",
+      "enName": "Northeastern University",
+      "motto": "自强不息，知行合一",
+      "location": "辽宁·沈阳",
+      "inRotation": false,
+      "disciplineLevel": "C",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "测绘科学与技术第四轮学科评估 C 档（学校代码 10145），BCMR2026 全国第 18（B+ 档）；BCSR2025 证据库未记录该校名次。学科由资源与土木工程学院测绘工程系承载（zitu.neu.edu.cn，已核实），1999 年开始招收测绘工程专业本科生，2005 年获测绘科学与技术一级学科硕士学位授予权（下设大地测量学与测量工程、地图制图与地理信息工程、摄影测量与遥感三个二级学科硕士点），2008 年大地测量学与测量工程获辽宁省重点学科。",
+      "strengths": [
+        "灾变遥感与 3S 集成应用",
+        "数字矿山理论与关键技术",
+        "卫星定位与变形测量分析"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.neu.edu.cn/"
+        },
+        {
+          "label": "资源与土木工程学院",
+          "url": "http://www.zitu.neu.edu.cn/"
+        }
+      ],
+      "notes": "本所为 0816 库 r2 补录条目（id 取自 _target-lists.json 的 idHint = neu）。disciplineLevel 依教育部第四轮 0816 官方名单（学校代码 10145）核实为 C，本轮再次比对三源转载的官方表格确认一致。ruanke 置 notRanked：_target-lists.json 的 0816 all[] 中该校 bcsr 为 null。★ 2026-10-03：因该校第四轮学科评估为 C 档，按新增的轮播门槛 inRotation 由 true 改为 false，退出每日轮播池（仍保留在库中、可手动「设为当前」、图片裁切工具仍可正常配图）。BCMR2026 第 18 名与 BCSR 记录均未变动，入库资格不受影响。intro 与 strengths 出处：东北大学资源与土木工程学院测绘工程系官网 zitu.neu.edu.cn/1071/list.htm（1999 年招收测绘工程本科生；2003 年获大地测量学与测量工程二级学科硕士点；2005 年获测绘科学与技术一级学科硕士学位整体授予权，下设大地测量学与测量工程、地图制图与地理信息工程、摄影测量与遥感三个二级学科硕士点，并自主设置数字矿山二级学科博士点；2008 年大地测量学与测量工程获辽宁省重点学科；学科自述「以灾变遥感及 3S 技术（GIS、RS、GPS）集成应用为特色，以数字矿山理论与关键技术创新为标志」，研究方向含卫星定位应用、变形测量与分析）。motto「自强不息，知行合一」为通行表述，未逐条比对学校官方校训文件，建议人工复核。配色、QS 名次均未核实。无 GRAS 名次字段。",
+      "ruanke": {
+        "rank": null,
+        "percentile": null,
+        "year": 2025,
+        "notRanked": true
+      }
+    },
+    {
+      "id": "bucea",
+      "name": "北京建筑大学",
+      "enName": "Beijing University of Civil Engineering and Architecture",
+      "motto": "实事求是，精益求精",
+      "location": "北京",
+      "inRotation": true,
+      "disciplineLevel": "C+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "测绘科学与技术第四轮学科评估 C+ 档（学校代码 10016），BCMR2026 全国第 19（B+ 档）、BCSR2025 全国第 18。学科由测绘与城市空间信息学院承载（chxy.bucea.edu.cn，已核实），为北京市重点学科与北京市高校高精尖学科，拥有测绘科学与技术一级学科博士学位授权点与博士后科研流动站；测绘工程为首批国家级一流本科专业建设点并通过中国工程教育专业认证，学科突出「城市+建筑」特色。",
+      "strengths": [
+        "城市高精度测绘与导航定位",
+        "城市典型地物要素与生态环境监测评估",
+        "数字建筑遗产与虚拟修复"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.bucea.edu.cn/"
+        },
+        {
+          "label": "测绘与城市空间信息学院",
+          "url": "https://chxy.bucea.edu.cn/"
+        }
+      ],
+      "notes": "本所为 0816 库 r2 补录条目（id 取自 _target-lists.json 的 idHint = bucea）。disciplineLevel 依教育部第四轮 0816 官方名单（学校代码 10016）核实为 C+，本轮再次比对三源转载的官方表格确认一致。ruanke 名次 18 取自 _target-lists.json（BCSR2025）；percentile 为 null。intro 与 strengths 出处：北京建筑大学测绘与城市空间信息学院官网 chxy.bucea.edu.cn/xygk/xyjj/（肇始于 1936 年测量教研室、1973 年设置测绘工程专业；拥有测绘科学与技术博士一级学科与博士后流动站，为北京市重点学科、北京市高校高精尖学科；设测绘工程、遥感科学与技术、地理空间信息工程、地理信息科学、导航工程五个本科专业方向，测绘工程为首批国家一流本科专业建设点并于 2015、2019 年通过工程教育认证及复评；省部级平台含自然资源部城市空间信息重点实验室、代表性建筑与古建筑数据库教育部工程研究中心、建筑遗产精细重构与健康监测北京市重点实验室）；strengths 三项取自北京建筑大学研究生院学科简介页 yjsy.bucea.edu.cn 列出的四个「城市+建筑」特色学科方向中的三个。motto「实事求是 精益求精」取自北京建筑大学官网「精神文化体系」页 bucea.edu.cn/gbxxgk/gbjswhtx/index.htm（官方出处，非通行推测）。配色未核实：四色全 null，UI 回退 #003690。QS 名次未核实。未采信学院页面「在教育部第三、第四轮学科评估中均名列前茅」一类定性表述（无档位信息），档位以官方名单为准。无 GRAS 名次字段。",
+      "ruanke": {
+        "rank": 18,
+        "percentile": null,
+        "year": 2025
+      }
+    },
+    {
+      "id": "plsie",
+      "name": "信息工程大学",
+      "enName": "Information Engineering University",
+      "motto": null,
+      "location": "河南·郑州",
+      "inRotation": false,
+      "disciplineLevel": "A+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "测绘科学与技术第四轮学科评估 A+ 档（学校代码 90005 解放军信息工程大学），BCSR2025 全国第 5；军队院校，BCMR2026 未收录。学科由地理空间信息学院承载，测绘科学与技术于 2007 年被评为国家重点学科，学院公开资料称第四轮、第五轮连续获评 A+。",
+      "strengths": [
+        "大地测量与卫星导航",
+        "航空航天遥感与地理空间智能",
+        "军事地理信息工程"
+      ],
+      "links": [
+        {
+          "label": "地理空间信息学院简介（公开转载）",
+          "url": "https://baike.baidu.com/item/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E7%BD%91%E7%BB%9C%E7%A9%BA%E9%97%B4%E9%83%A8%E9%98%9F%E4%BF%A1%E6%81%AF%E5%B7%A5%E7%A8%8B%E5%A4%A7%E5%AD%A6%E5%9C%B0%E7%90%86%E7%A9%BA%E9%97%B4%E4%BF%A1%E6%81%AF%E5%AD%A6%E9%99%A2/67115836"
+        }
+      ],
+      "notes": "本所为 0816 库新建条目，为军队院校（现名中国人民解放军网络空间部队信息工程大学，前身为解放军信息工程大学）。inRotation = false：军队院校招生走军校渠道、需军籍/政审，与普通高校统考路径不同，且未进入 discipline-rankings.json 中 0816 的 rotation 名单（16 所），故仅保留在院校库供用户手动「设为当前」；建议 UI 在卡片上给出提示。disciplineLevel 依教育部第四轮 0816 官方名单（学校代码 90005 解放军信息工程大学）核实为 A+，并由学院公开资料旁证（学院简介称「在全国第四轮学科评估中荣获 A+，是全军 7 个 A+ 学科之一」；2025 年夏令营通知称第四轮、第五轮连获 A+）。ruanke 名次 5 取自证据库 BCSR2025；percentile 为 null。intro 中「2007 年被评为国家重点学科」取自学院 2025 年夏令营公开通知。strengths 依据学院开设的本科专业（测绘工程、遥感科学与技术（地理空间智能）、导航工程、军事地理信息工程）。motto 填 null：军队院校校训未核实。配色未核实，四色全 null，UI 回退 #003690。qsRank 为 null：军队院校不参与 QS 世界大学排名。links 仅一条且为百科转载页：该校及学院无公开可访问的官方网站，该词条引自学院官方微信公众号「信大招生」，故作为替代入口并如实标注「公开转载」，待人工替换为权威入口。",
+      "ruanke": {
+        "rank": 5,
+        "percentile": null,
+        "year": 2025
+      }
+    },
+    {
+      "id": "sysu",
+      "name": "中山大学",
+      "enName": "Sun Yat-sen University",
+      "motto": "博学 审问 慎思 明辨 笃行",
+      "location": "广东·广州（另有珠海、深圳校区）",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": 258,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "BCSR2025 全国第 11；BCMR2026 未收录（本学科在证据库中为 extended 档，本科专业未上榜）。学科由测绘科学与技术学院承载（sges.sysu.edu.cn，已核实），2019 年 4 月在珠海校区整建制成立；重点发展遥感科学与技术交叉一级学科，部署先进遥感技术、大地测量与导航技术、极地与海洋遥感、空天遥感与数智环境四大研究方向。",
+      "strengths": [
+        "先进遥感技术",
+        "大地测量与导航技术",
+        "极地与海洋遥感"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.sysu.edu.cn/"
+        },
+        {
+          "label": "研究生院",
+          "url": "https://graduate.sysu.edu.cn/"
+        }
+      ],
+      "notes": "身份类字段（enName / motto / location / qsRank / qsRankBand / brand / colorSource / colorCalibrated / links）沿用 universities-0810.json，未改动。inRotation 由 0812 的 true 改为 false：本所在 0816 中无 BCMR 评级、仅凭 BCSR 第 11 入名单，证据库归为 extended 档，且未进入 0816 的 rotation 名单（16 所），故不参与自动轮播，仅保留在院校库供手动「设为当前」；不得沿用 0810 或 0812 的取值。disciplineLevel 记 null（未核实）：教育部第四轮 0816 官方公布的 23 所名单中无中山大学条目（该校测绘科学与技术学院 2019 年才成立），故无官方档位可填。ruanke 名次 11 取自证据库 BCSR2025；percentile 为 null。intro 与 strengths 事实已核实：中山大学测绘科学与技术学院官网 sges.sysu.edu.cn/node/1525 与 /node/1346 载明学院 2019 年 4 月成立于珠海、四大研究方向、极地研究中心、「中山大学极地」号破冰科考船与「冰路卫星」；sysu.edu.cn/news/info/2161/506111.htm 载明 2019 年 4 月整建制成立。配色沿用 0810 的 null（未核实）。",
+      "ruanke": {
+        "rank": 11,
+        "percentile": null,
+        "year": 2025
+      }
+    },
+    {
+      "id": "pku",
+      "name": "北京大学",
+      "enName": "Peking University",
+      "motto": null,
+      "location": "北京",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": 13,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#94070A",
+        "secondary": "#3B0405",
+        "tint": "#F2E1E2",
+        "deep": "#560406"
+      },
+      "colorSource": "北京大学校徽主色调「北大红」，官方未公布标准色值，此处为通行的近似取值。",
+      "colorCalibrated": false,
+      "intro": "测绘科学与技术第四轮学科评估 B+ 档（学校代码 10001），BCSR2025 全国第 12；BCMR2026 未收录（本学科在证据库中为 extended 档，本科专业未上榜）。学科由地球与空间科学学院下属遥感与地理信息系统研究所承载（irsgis.pku.edu.cn，已核实），该所负责全校测绘科学与技术一级学科的教学与科研工作，拥有地图学与地理信息系统国家重点学科。",
+      "strengths": [
+        "定量遥感反演与遥感信息提取",
+        "地理信息科学与时空大数据",
+        "卫星导航定位与应用"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.pku.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://admission.pku.edu.cn/"
+        }
+      ],
+      "notes": "身份类字段（enName / motto / location / qsRank / qsRankBand / brand / colorSource / colorCalibrated / links）沿用 universities-0810.json，未改动。inRotation 由 0812 的 true 改为 false：本所在 0816 中无 BCMR 评级、仅凭 BCSR 第 12 入名单，证据库归为 extended 档，且未进入 0816 的 rotation 名单（16 所），故不参与自动轮播；不得沿用 0810 或 0812 的取值。disciplineLevel 依教育部第四轮 0816 官方名单（学校代码 10001）核实为 B+。ruanke 名次 12 取自证据库 BCSR2025；percentile 为 null。intro 与 strengths 事实已核实：北京大学遥感与地理信息研究所官网 irsgis.pku.edu.cn/gk/sgk/index.htm 载明「遥感所负责全校『测绘科学与技术』一级学科、『地图学与地理信息系统』二级学科的教学和科研工作」，含地图学与地理信息系统国家重点学科，以及定量遥感、地理信息科学、卫星导航三大研究领域。motto 填 null 的理由同 0810 库：北大官方无认定校训。配色沿用 0810 取值（非官方色值，colorCalibrated false）。",
+      "ruanke": {
+        "rank": 12,
+        "percentile": null,
+        "year": 2025
+      }
+    },
+    {
+      "id": "uestc",
+      "name": "电子科技大学",
+      "enName": "University of Electronic Science and Technology of China",
+      "motto": "求实求真，大气大为",
+      "location": "四川·成都",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": 488,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#0060ED",
+        "secondary": "#043C8E",
+        "tint": "#E0ECFD",
+        "deep": "#003889"
+      },
+      "colorSource": "电子科技大学视觉形象识别系统（vi.uestc.edu.cn，需校园网访问）。成电蓝 PANTONE 2945C / CMYK C100 M70 Y0 K0，对应 rgb(0,96,237) = #0060ED。官方 VI 站校外 403，CMYK/PANTONE 取自公开转载，RGB 为 ICC 换算推算值。",
+      "colorCalibrated": false,
+      "intro": "BCSR2025 全国第 16；BCMR2026 未收录（本学科在证据库中为 extended 档，本科专业未上榜）。学科方向由资源与环境学院承载（sre.uestc.edu.cn，已核实），该院成立于 2012 年 1 月、首任院长为中国科学院院士李小文教授，拥有测绘科学与技术一级学科硕士学位授权点，并于 2024 年获批遥感科学与技术一级交叉学科博士学位授权点。",
+      "strengths": [
+        "定量遥感",
+        "生态环境与自然灾害智能感知与预警",
+        "极端环境遥感应用技术"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.uestc.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yz.uestc.edu.cn/"
+        }
+      ],
+      "notes": "本所为 0816 库 r2 补录条目。身份类字段（enName / motto / location / qsRank / qsRankBand / brand / colorSource / colorCalibrated / links）一字不改沿用 universities-0810.json，与 universities-0812.json、universities-0839.json 中该校取值完全一致，未改动。inRotation = true：按 r2 口径凡入选即进池，本所非军队院校。disciplineLevel 记 null（未核实）：教育部第四轮 0816 官方公布的 23 所名单中无电子科技大学（学校代码 10614）条目，故无官方档位可填；⚠️ 不得沿用 0810 库该校「0810 信息与通信工程 A+」或 0812 库「0812 计算机科学与技术 A」的取值，学科不同档位不同。ruanke 名次 16 取自 _target-lists.json（BCSR2025）；percentile 为 null。intro 与 strengths 出处：电子科技大学资源与环境学院官网 sre.uestc.edu.cn/xygk.htm（2012 年 1 月建院、李小文院士任首任院长；2024 年获批遥感科学与技术一级交叉学科博士学位授权点；形成定量遥感、智能油气地球物理、生态环境和自然灾害智能感知与预警、极端环境遥感应用技术四个研究方向；建有科技部国家遥感中心四川分部等省部级平台）。⚠️ 其中「拥有测绘科学与技术一级学科硕士学位授权点」一句取自中国科教评价网转载的学院简介（school.nseac.com/a/10614/10614015.html），属二手来源，建议人工以学校研究生院招生专业目录复核；学院官网现行页面只列遥感科学与技术一级交叉学科博士点与本科专业，未明示测绘科学与技术硕士点。GRAS 说明：本学科不在软科世界一流学科排名的 57 个学科之列，本条不写入任何 GRAS 名次；学院页面自述软科 2025「遥感技术」位列全球第 5，该名次属邻接学科「遥感技术」而非 0816 测绘科学与技术，仅在此处作文字说明，未写入本条任何名次字段。配色沿用 0810（非官方 HEX 原件，colorCalibrated false）。",
+      "ruanke": {
+        "rank": 16,
+        "percentile": null,
+        "year": 2025
+      }
+    },
+    {
+      "id": "hnust",
+      "name": "湖南科技大学",
+      "enName": "Hunan University of Science and Technology",
+      "motto": "唯实惟新，至诚致志",
+      "location": "湖南·湘潭",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "BCSR2025 全国第 20；BCMR2026 未收录（本学科在证据库中为 extended 档）。学科由地球科学与空间信息工程学院承载（dxy.hnust.edu.cn，已核实），测绘科学与技术学科始于 1978 年原湘潭矿业学院时期，2016 年获测绘科学与技术一级学科硕士学位授权点，建有测绘遥感信息工程湖南省重点实验室与湖南省 3S 技术实验教学示范中心。",
+      "strengths": [
+        "测绘遥感与地理信息",
+        "地理国情监测与国土空间规划",
+        "地质灾害防控"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.hnust.edu.cn/"
+        },
+        {
+          "label": "地球科学与空间信息工程学院",
+          "url": "https://dxy.hnust.edu.cn/"
+        }
+      ],
+      "notes": "本所为 0816 库 r2 补录条目（id 取自 _target-lists.json 的 idHint = hnust）。disciplineLevel 记 null（未核实）：教育部第四轮 0816 官方公布的 23 所名单中无湖南科技大学（学校代码 10534）条目，故无官方档位可填。ruanke 名次 20 取自 _target-lists.json（BCSR2025）；percentile 为 null。intro 与 strengths 出处：湖南科技大学地球科学与空间信息工程学院简介（本科招生网 zs.hnust.edu.cn/yxzl/xyyl/dqkxykjxxgcxy/dkxyjj/index.htm 与学院官网 dxy.hnust.edu.cn，两处一致）——学院成立于 2021 年，肇始于原湘潭矿业学院；拥有地质资源与地质工程、测绘科学与技术 2 个一级硕士学位授予权与资源与环境（含测绘工程）专业硕士点；地球科学学科群建有测绘遥感信息工程湖南省重点实验室、地理空间信息技术国家地方联合工程实验室等 6 个国家和省部级科研平台，以及湖南省 3S 技术实验教学示范中心；围绕自然资源开发利用、国土空间规划、生态修复、地理国情监测和地质灾害防控等领域，以勘查技术与装备、新能源、测绘地信遥感和地理师范教育为重点。「测绘科学与技术学科始于 1978 年」与「2007 年组建测绘工程系并招收测绘工程本科生」「2016 年获一级学科硕士点」取自该校本科招生网测绘工程专业介绍页 zs.hnust.edu.cn/yxzl/zszy/dqxy/zychgc/index.htm（该页另称 2018 年获校「双一流」计划博士点培育学科建设立项；⚠️ 该校已于 2024 年经湖南省公示申请新增测绘科学与技术博士学位授权点，但是否正式获批本次未取得权威结论，故 intro 未写博士点）。strengths 三项取自学院简介中「测绘遥感」与「国土空间规划、地理国情监测、地质灾害防控」的公开表述。motto「唯实惟新，至诚致志」取自湖南科技大学官网校训页 hnust.edu.cn/xxgk/xxbz/xx/index.htm（官方出处，并经学校章程页复核对）。配色未核实：四色全 null，UI 回退 #003690。QS 名次未核实。无 GRAS 名次字段。",
+      "ruanke": {
+        "rank": 20,
+        "percentile": null,
+        "year": 2025
+      }
+    }
+  ]
+}

@@ -10,8 +10,13 @@
 import { addDays, diffDays, isValidDateStr, todayStr } from '../src/lib/dateUtils'
 import { fnv1a } from '../src/lib/hash'
 import { resolveBrand } from '../src/lib/brand'
+import { findDiscipline, resolveDiscipline } from '../src/lib/discipline'
 import type {
   DayPickState,
+  DisciplineSnapshot,
+  DisciplineSwitchResult,
+  DisciplineTier,
+  FieldDirection,
   PinDuration,
   PinState,
   TodayUniversity,
@@ -72,10 +77,12 @@ export function applyBrandOverrides(list: University[], overrides: UniversityBra
 /**
  * 读取院校库（含种子回退），并套用手填配色覆盖层。
  * 覆盖层有最高优先级：设置页回显、uni:today、buildTodayUniversity 全部自动生效。
+ * `code` 缺省 → `store.resolveDisciplineCode(undefined)`（当前专业），不再写死默认专业。
  */
-export function loadLibrary(store: StoreService): UniversityLibrary {
-  const lib = store.readUniversityLibrary()
-  return { ...lib, universities: applyBrandOverrides(lib.universities, store.readBrandOverrides()) }
+export function loadLibrary(store: StoreService, code?: string): UniversityLibrary {
+  const resolved = store.resolveDisciplineCode(code)
+  const lib = store.readUniversityLibrary(resolved)
+  return { ...lib, universities: applyBrandOverrides(lib.universities, store.readBrandOverrides(resolved)) }
 }
 
 /** 轮播池：仅保留 inRotation === true 的院校（18 所） */
@@ -173,10 +180,12 @@ export function pinUniversity(
   store: StoreService,
   universityId: string,
   duration: PinDuration,
-  today?: string
+  today?: string,
+  code?: string
 ): PinState {
+  const resolved = store.resolveDisciplineCode(code)
   const dateStr = today && isValidDateStr(today) ? today : todayStr()
-  const lib = store.readUniversityLibrary()
+  const lib = store.readUniversityLibrary(resolved)
   if (!lib.universities.some((u) => u.id === universityId)) {
     throw new Error(`院校不存在（id=${universityId}）`)
   }
@@ -187,15 +196,16 @@ export function pinUniversity(
     pinnedOn: dateStr,
     expiresOn: computePinExpiry(dateStr, duration)
   }
-  const state = store.readUniversityState()
-  store.writeUniversityState({ ...state, pin })
+  const state = store.readUniversityState(resolved)
+  store.writeUniversityState({ ...state, pin }, resolved)
   return pin
 }
 
 /** 取消锁定：立即恢复每日轮换 */
-export function unpinUniversity(store: StoreService): PinState {
-  const state = store.readUniversityState()
-  store.writeUniversityState({ ...state, pin: { ...EMPTY_PIN } })
+export function unpinUniversity(store: StoreService, code?: string): PinState {
+  const resolved = store.resolveDisciplineCode(code)
+  const state = store.readUniversityState(resolved)
+  store.writeUniversityState({ ...state, pin: { ...EMPTY_PIN } }, resolved)
   return { ...EMPTY_PIN }
 }
 
@@ -245,16 +255,21 @@ export function resolveCurrentUniversity(
  *   pin 四字段原样保留，跨日后 dayPick 失效 → 回到 pin。
  * - 返回最新 TodayUniversity，渲染层直接换肤 + 提示「已切换到 X 大学」
  */
-export async function switchToNextUniversity(store: StoreService, dateStr?: string): Promise<TodayUniversity> {
+export async function switchToNextUniversity(
+  store: StoreService,
+  dateStr?: string,
+  code?: string
+): Promise<TodayUniversity> {
+  const resolved = store.resolveDisciplineCode(code)
   const today = dateStr && isValidDateStr(dateStr) ? dateStr : todayStr()
-  const library = store.readUniversityLibrary()
+  const library = store.readUniversityLibrary(resolved)
   const all = library.universities
   const pool = rotationPool(all)
   if (all.length === 0) {
     throw new Error('院校库为空，请在「设置 → 院校库」导入院校数据')
   }
 
-  const state = store.readUniversityState()
+  const state = store.readUniversityState(resolved)
   const current = resolveCurrentUniversity(state, all, pool, today).university
   // 轮换池为空（全部 inRotation=false）时退化为「全库顺序轮换」
   const list = pool.length > 0 ? pool : all
@@ -265,8 +280,8 @@ export async function switchToNextUniversity(store: StoreService, dateStr?: stri
   }
 
   const dayPick: DayPickState = { date: today, universityId: next.id }
-  store.writeUniversityState({ ...state, pin: state.pin ?? { ...EMPTY_PIN }, dayPick })
-  return await buildTodayUniversity(store, today)
+  store.writeUniversityState({ ...state, pin: state.pin ?? { ...EMPTY_PIN }, dayPick }, resolved)
+  return await buildTodayUniversity(store, today, resolved)
 }
 
 /**
@@ -274,19 +289,24 @@ export async function switchToNextUniversity(store: StoreService, dateStr?: stri
  * 内部顺带跑一次 runDailyJobs()（幂等年度调度）。
  * 院校库为空时抛中文错误，由 IPC 统一转交 snackbar。
  */
-export async function buildTodayUniversity(store: StoreService, dateStr?: string): Promise<TodayUniversity> {
+export async function buildTodayUniversity(
+  store: StoreService,
+  dateStr?: string,
+  code?: string
+): Promise<TodayUniversity> {
+  const resolved = store.resolveDisciplineCode(code)
   const today = dateStr && isValidDateStr(dateStr) ? dateStr : todayStr()
-  // 年度 QS / 软科更新调度（幂等，一年只生效一次）
-  runDailyJobs(store, today)
+  // 年度 QS / 软科更新调度（幂等，一年只生效一次）；标记落在该专业自己的状态文件
+  runDailyJobs(store, today, resolved)
 
-  const library = store.readUniversityLibrary()
+  const library = store.readUniversityLibrary(resolved)
   const all = library.universities
   const pool = rotationPool(all)
   if (all.length === 0) {
     throw new Error('院校库为空，请在「设置 → 院校库」导入院校数据')
   }
 
-  const state = store.readUniversityState()
+  const state = store.readUniversityState(resolved)
   const pin = resolvePin(state, today, all)
   const dayPick = normalizeDayPick(state.dayPick, today)
 
@@ -294,7 +314,7 @@ export async function buildTodayUniversity(store: StoreService, dateStr?: string
   let nextState: UniversityState | null = null
   if (pin.universityId !== (state.pin?.universityId ?? null)) nextState = { ...state, pin }
   if (state.dayPick != null && dayPick === null) nextState = { ...(nextState ?? state), dayPick: null }
-  if (nextState !== null) store.writeUniversityState(nextState)
+  if (nextState !== null) store.writeUniversityState(nextState, resolved)
 
   // 优先级（与 resolveCurrentUniversity 完全一致）：当日 dayPick > pin > 日期哈希轮换
   const effState: UniversityState = nextState ?? state
@@ -308,10 +328,10 @@ export async function buildTodayUniversity(store: StoreService, dateStr?: string
   // 明日院校：按明日日期哈希轮换，不受 pin 影响（pin 只锁今日）
   const next = pickForDate(addDays(today, 1), pool)
 
-  const image: UniversityImage | null = await ensureImage(store, university, 'photo', { today })
-  const emblem: UniversityImage | null = await ensureImage(store, university, 'emblem', { today })
+  const image: UniversityImage | null = await ensureImage(store, university, 'photo', { today }, resolved)
+  const emblem: UniversityImage | null = await ensureImage(store, university, 'emblem', { today }, resolved)
 
-  const latestState = store.readUniversityState()
+  const latestState = store.readUniversityState(resolved)
   return {
     university,
     brand: resolveBrand(university.brand),
@@ -329,4 +349,61 @@ export async function buildTodayUniversity(store: StoreService, dateStr?: string
     poolSize: typeof library.rotation?.poolSize === 'number' ? library.rotation.poolSize : pool.length,
     qsRefreshDue: latestState.qsRefreshDue
   }
+}
+
+// ==================== V4 · 多专业（院校库 / 前沿方向 / 档位按专业隔离） ====================
+
+/** 本专业的前沿方向（读库文件 `fieldDirections` 节）；缺失或无库 → []（永不抛错） */
+export function getFieldDirections(store: StoreService, code?: string): FieldDirection[] {
+  const dirs = loadLibrary(store, code).fieldDirections
+  return Array.isArray(dirs) ? dirs : []
+}
+
+/**
+ * 当前专业快照：专业 + 今日院校 + 前沿方向 + 逐校档位。
+ * ⚠️ **空库降级**：该专业院校库为空时 `today = null`，**不是错误**（此时不调 buildTodayUniversity，
+ * 它对空库仍保持既有的抛错行为，供 uni:today 直接使用）。
+ */
+export async function getDisciplineSnapshot(
+  store: StoreService,
+  code?: string,
+  dateStr?: string
+): Promise<DisciplineSnapshot> {
+  const resolvedCode = store.resolveDisciplineCode(code)
+  const catalog = store.readDisciplineCatalog()
+  const current = findDiscipline(catalog, resolvedCode) ?? resolveDiscipline(catalog, resolvedCode)
+  if (!current) throw new Error('专业目录不可用（public/disciplines.json 缺失或全部未启用）')
+
+  const library = loadLibrary(store, resolvedCode)
+  const all = library.universities
+  const today = all.length === 0 ? null : await buildTodayUniversity(store, dateStr, resolvedCode)
+
+  const tierByUniversity: Record<string, DisciplineTier | null> = {}
+  for (const uni of all) {
+    tierByUniversity[uni.id] = store.tierForUniversity(resolvedCode, uni.name)
+  }
+
+  return {
+    current,
+    today,
+    fieldDirections: Array.isArray(library.fieldDirections) ? library.fieldDirections : [],
+    tierByUniversity
+  }
+}
+
+/**
+ * 切换专业：校验 → 写 discipline.json → 返回切换后的快照（含 previousCode）。
+ * 只换院校库与前沿方向，**绝不碰课表 / 学习计划 / 学期设置**。
+ * @throws 专业不在目录内 → `专业不存在（code=xxx）`；存在但未启用 → `该专业暂未开放（专业名）`
+ */
+export async function switchDiscipline(store: StoreService, code: string): Promise<DisciplineSwitchResult> {
+  const target = typeof code === 'string' ? code.trim() : ''
+  const hit = findDiscipline(store.readDisciplineCatalog(), target)
+  if (!hit) throw new Error(`专业不存在（code=${target}）`)
+  if (hit.enabled !== true) throw new Error(`该专业暂未开放（${hit.name}）`)
+
+  const previousCode = store.readCurrentDisciplineCode()
+  store.writeCurrentDisciplineCode(hit.code)
+  const snapshot = await getDisciplineSnapshot(store, hit.code)
+  return { previousCode, ...snapshot }
 }

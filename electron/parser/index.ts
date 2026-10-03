@@ -7,6 +7,7 @@
 import type { DocxParseResult, OcrProgressEvent, XlsxParseResult } from '../../src/types'
 import { parseDocx } from './docxParser'
 import { parseXlsx } from './xlsxParser'
+import { parseCsv } from './csvParser'
 import { parsePdf } from './pdfParser'
 import type { OcrRuntimeOptions } from './imageParser'
 
@@ -33,9 +34,9 @@ export async function parseByExt(filePath: string, ocrOpts?: OcrRouteOptions): P
     const r: DocxParseResult = await parseDocx(filePath)
     return { textLines: r.textLines, tables: r.tables, sheets: [], kind: 'docx' }
   }
-  if (ext === 'xlsx' || ext === 'xls' || ext === 'xlsm') {
-    const r: XlsxParseResult = await parseXlsx(filePath)
-    // xlsx：每 sheet 每行单元格以空格拼接为 line（RuleEngine 用）
+  if (ext === 'xlsx' || ext === 'xls' || ext === 'xlsm' || ext === 'csv') {
+    const r: XlsxParseResult = ext === 'csv' ? await parseCsv(filePath) : await parseXlsx(filePath)
+    // xlsx/csv：每 sheet 每行单元格以空格拼接为 line（RuleEngine 用）
     const textLines: string[] = []
     for (const sheet of r.sheets) {
       for (const row of sheet.rows) {
@@ -65,5 +66,5 @@ export async function parseByExt(filePath: string, ocrOpts?: OcrRouteOptions): P
     return { textLines, tables: [], sheets: [], kind: 'image' }
   }
 
-  throw new Error(`不支持的文件类型 .${ext}（仅支持 .docx / .xlsx / .pdf / .jpg / .png）`)
+  throw new Error(`不支持的文件类型 .${ext}（仅支持 .docx / .xlsx / .xls / .xlsm / .csv / .pdf / .jpg / .png）`)
 }

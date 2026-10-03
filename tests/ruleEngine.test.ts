@@ -2,7 +2,7 @@
  * 规则引擎单测（架构 T06 验收：≥30 条样例行，覆盖三类模式 + 置信度分档 + unrecognized）
  */
 import { describe, expect, it } from 'vitest'
-import { extract, scoreConfidence, mapPeriodsToTimes, normalizeLine, hasTimeSignal } from '../electron/ruleEngine'
+import { extract, scoreConfidence, mapPeriodsToTimes, normalizeLine, hasTimeSignal, WEEKS_RE, matchWeekday } from '../electron/ruleEngine'
 import type { PeriodMapping } from '../src/types'
 
 const PERIOD_TIMES: PeriodMapping[] = [
@@ -155,11 +155,18 @@ describe('mapPeriodsToTimes', () => {
   it('单节命中所在区间', () => {
     expect(mapPeriodsToTimes(6, 6, PERIOD_TIMES)).toEqual({ start: '14:00', end: '15:50' })
   })
-  it('跨区间（2-3节）命中第一节次所在区间', () => {
-    expect(mapPeriodsToTimes(2, 3, PERIOD_TIMES)).toEqual({ start: '08:00', end: '09:50' })
+  it('跨区间（2-3节）取最早开始+最晚结束（08:00-11:50，不再是旧实现的 09:50）', () => {
+    expect(mapPeriodsToTimes(2, 3, PERIOD_TIMES)).toEqual({ start: '08:00', end: '11:50' })
   })
   it('超界返回 null', () => {
     expect(mapPeriodsToTimes(13, 14, PERIOD_TIMES)).toBeNull()
+  })
+  it('跨大节取最早开始+最晚结束（演示：段1 08:00-09:00、段2 10:00-11:00 → 08:00-11:00）', () => {
+    const pts = [
+      { periods: [1, 2], start: '08:00', end: '09:00' },
+      { periods: [3, 4], start: '10:00', end: '11:00' }
+    ] as any
+    expect(mapPeriodsToTimes(2, 3, pts)).toEqual({ start: '08:00', end: '11:00' })
   })
 })
 
@@ -270,5 +277,56 @@ describe('批量 30+ 条样例总检（G2 内部测试集缩影）', () => {
     expect(r.items.some((i) => i.kind === 'weekly' && i.startTime && i.endTime)).toBe(true)
     expect(r.items.some((i) => i.kind === 'once')).toBe(true)
     expect(r.items.some((i) => i.weekday === 3 && i.startTime === '10:00')).toBe(true) // P3 映射
+  })
+})
+
+describe('WEEKS_RE 周次存档捕获（P0-③ 回归）', () => {
+  it('枚举+区间：1,3,5-7周 完整捕获', () => {
+    expect(WEEKS_RE.exec('1,3,5-7周')?.[1]).toBe('1,3,5-7周')
+  })
+  it('括号单双标记：1-16周(单) 不丢「(单)」', () => {
+    expect(WEEKS_RE.exec('1-16周(单)')?.[1]).toBe('1-16周(单)')
+  })
+  it('枚举带「第」：第01,03,05周 完整捕获', () => {
+    expect(WEEKS_RE.exec('第01,03,05周')?.[1]).toBe('第01,03,05周')
+  })
+  it('单周次带「第」：第1周', () => {
+    expect(WEEKS_RE.exec('第1周')?.[1]).toBe('第1周')
+  })
+  it('前/后 N 周：前八周 / 后12周', () => {
+    expect(WEEKS_RE.exec('前八周')?.[1]).toBe('前八周')
+    expect(WEEKS_RE.exec('后12周')?.[1]).toBe('后12周')
+  })
+  it('裸区间无「周」字：01-16 返回 null（防止教室号误判）', () => {
+    expect(WEEKS_RE.exec('01-16')).toBeNull()
+  })
+  it('extract 文本行保留枚举周次：周一 8:00-9:50 高等数学 1,3,5周', () => {
+    const r = extractOne('周一 8:00-9:50 高等数学 1,3,5周')
+    expect(r.items[0].weeksRaw).toBe('1,3,5周')
+  })
+  it('extract 文本行保留括号单双：周二 第1-2节 线性代数 1-16周(双)', () => {
+    const r = extractOne('周二 第1-2节 线性代数 1-16周(双)')
+    expect(r.items[0].weeksRaw).toBe('1-16周(双)')
+  })
+})
+
+describe('matchWeekday 三态（中文/数字/英文，P1-④ 回归）', () => {
+  it('中文：周一/星期三/礼拜天', () => {
+    expect(matchWeekday('周一')).toBe(1)
+    expect(matchWeekday('星期三')).toBe(3)
+    expect(matchWeekday('礼拜天')).toBe(7)
+  })
+  it('数字：周1 … 周7', () => {
+    expect(matchWeekday('周1')).toBe(1)
+    expect(matchWeekday('周5')).toBe(5)
+    expect(matchWeekday('周7')).toBe(7)
+  })
+  it('英文缩写：Mon … Sun（大小写不敏感）', () => {
+    expect(matchWeekday('Mon 8:00-10:00')).toBe(1)
+    expect(matchWeekday('sun')).toBe(7)
+    expect(matchWeekday('WED')).toBe(3)
+  })
+  it('无星期返回 null', () => {
+    expect(matchWeekday('高等数学')).toBeNull()
   })
 })

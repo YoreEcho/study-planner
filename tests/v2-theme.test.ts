@@ -51,7 +51,7 @@ describe('V2-theme normalizeTheme 坏字段兜底', () => {
   it('全非法输入 → 全默认（含 motto 知行）', () => {
     const t = normalizeTheme({ bgType: 'xxx', gradientId: 'g99', motto: 123, customBgDark: 'yes' })
     expect(t).toEqual(DEFAULT_THEME)
-    expect(t.motto).toBe('知行')
+    expect(t.motto).toBe('自强不息')
   })
 
   it('非对象输入（null/数组/undefined）→ 默认主题', () => {
@@ -84,7 +84,7 @@ describe('V2-theme settings 存储层', () => {
     const s = store.readSettings()
     expect(s.theme.bgType).toBe('gradient')
     expect(s.theme.gradientId).toBe('g1')
-    expect(s.theme.motto).toBe('知行')
+    expect(s.theme.motto).toBe('自强不息')
   })
 
   it('旧版 settings.json 无 theme 字段 → 读取时兜底默认主题', () => {

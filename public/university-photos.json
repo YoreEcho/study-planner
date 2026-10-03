@@ -275,6 +275,16 @@
         "url": "https://www.zju.edu.cn/_upload/tpl/0b/bf/3007/template3007/static/media/zju.edbb6eb802e082f4a896.jpg",
         "attribution": "浙江大学官网（www.zju.edu.cn）首页校园全景素材图",
         "license": "校方官网"
+      },
+      {
+        "url": "https://www.zju.edu.cn/_upload/tpl/0b/bf/3007/template3007/static/media/column_banner.99e12e0277da8eda92ba.jpg",
+        "attribution": "浙江大学官网（www.zju.edu.cn）栏目页横幅素材图",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://www.zju.edu.cn/_upload/article/images/50/90/5ec882e8477c84a67c68c81ef170/4bd0f44a-7fdd-411a-a0c8-408a9309dcec.jpg",
+        "attribution": "浙江大学官网（www.zju.edu.cn）校园风光素材图",
+        "license": "校方官网"
       }
     ]
   },
@@ -597,6 +607,54 @@
       {
         "url": "https://gonghui.njupt.edu.cn/_upload/article/images/c7/6d/7816a2b94b6d84dd5368648c3b33/f8f42505-685a-45aa-b4b0-94a5e77cdc49.jpg",
         "attribution": "南京邮电大学工会·教职工摄影作品（仙林校区）",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "bupt",
+    "kind": "photo",
+    "sources": [
+      {
+        "url": "https://vi.bupt.edu.cn/images/ban1.jpg",
+        "attribution": "北京邮电大学视觉形象识别系统（vi.bupt.edu.cn）首页横幅图",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://vi.bupt.edu.cn/images/bg2.jpg",
+        "attribution": "北京邮电大学视觉形象识别系统（vi.bupt.edu.cn）首页背景图",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://vi.bupt.edu.cn/images/ban2.jpg",
+        "attribution": "北京邮电大学视觉形象识别系统（vi.bupt.edu.cn）首页横幅图2",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "nudt",
+    "kind": "photo",
+    "sources": [
+      {
+        "url": "https://www.nudt.edu.cn/images/2024-09/e7e131ae2f1b4ce68208f12471d34e9d.jpg",
+        "attribution": "国防科技大学官网（www.nudt.edu.cn）校园风光",
+        "license": "校方官网"
+      },
+      {
+        "url": "https://www.nudt.edu.cn/images/banner1.jpg",
+        "attribution": "国防科技大学官网（www.nudt.edu.cn）首页横幅图",
+        "license": "校方官网"
+      }
+    ]
+  },
+  {
+    "universityId": "bit",
+    "kind": "photo",
+    "sources": [
+      {
+        "url": "https://www.bit.edu.cn/images/gb20190805/link03.jpg",
+        "attribution": "北京理工大学官网（www.bit.edu.cn）校园风光",
         "license": "校方官网"
       }
     ]

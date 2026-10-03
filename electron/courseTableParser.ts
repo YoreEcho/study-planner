@@ -6,14 +6,15 @@ import type { CourseEntry, PeriodMapping, Weekday } from '../src/types'
 import { WEEKDAY_RE, PERIOD_RE, TIME_RANGE_RE, WEEKS_RE, mapPeriodsToTimes } from './ruleEngine'
 
 const WEEKDAY_MAP: Record<string, Weekday> = {
-  一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 日: 7, 天: 7
+  一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 日: 7, 天: 7,
+  '1': 1, '2': 2, '3': 3, '4': 4, '5': 5, '6': 6, '7': 7
 }
 
 /** 行内"星期 token"出现次数（周一/星期一/礼拜一 各算一次） */
 function countWeekdayTokens(row: string[]): number {
   let count = 0
   for (const cell of row) {
-    const matches = cell.match(/(?:周|星期|礼拜)[一二三四五六日天]/g)
+    const matches = cell.match(/(?:周|星期|礼拜)[一二三四五六日天1-7]/g)
     if (matches) count += matches.length
   }
   return count
@@ -23,7 +24,7 @@ function countWeekdayTokens(row: string[]): number {
 function buildWeekdayColumnMap(row: string[]): Map<number, Weekday> {
   const map = new Map<number, Weekday>()
   row.forEach((cell, idx) => {
-    const m = /(?:周|星期|礼拜)([一二三四五六日天])/.exec(cell)
+    const m = WEEKDAY_RE.exec(cell)
     if (m) map.set(idx, WEEKDAY_MAP[m[1]])
   })
   return map
@@ -45,10 +46,11 @@ function detectListHeader(row: string[]): ListHeaderIndex | null {
   let hitCount = 0
   row.forEach((cell, i) => {
     const c = cell.trim()
-    if (/^(星期|周[一二三四五六日天]|礼拜)/.test(c) || c === '周几') { if (idx.weekday < 0) { idx.weekday = i; hitCount++ } }
+    if (/^(星期|周[一二三四五六日天1-7]|礼拜)/.test(c) || c === '周几') { if (idx.weekday < 0) { idx.weekday = i; hitCount++ } }
     else if (/节次|节号/.test(c)) { if (idx.period < 0) { idx.period = i; hitCount++ } }
     else if (/时间|时段/.test(c)) { if (idx.time < 0) { idx.time = i; hitCount++ } }
-    else if (/课程|科目|课名/.test(c)) { if (idx.course < 0) { idx.course = i; hitCount++ } }
+    else if (/课程名称|课名|科目|课程名/.test(c)) { if (idx.course < 0) { idx.course = i; hitCount++ } }
+    else if (idx.course < 0 && /课程/.test(c) && !/代码|编号|课号|号/.test(c)) { idx.course = i; hitCount++ }
     else if (/教室|地点|上课地点/.test(c)) { if (idx.location < 0) { idx.location = i; hitCount++ } }
     else if (/教师|老师|授课/.test(c)) { if (idx.teacher < 0) { idx.teacher = i; hitCount++ } }
     else if (/周次/.test(c)) { if (idx.weeks < 0) { idx.weeks = i; hitCount++ } }
@@ -66,8 +68,8 @@ export interface CellParts {
   raw: string
 }
 
-/** 教室模式：字母/中文+数字（思源302 / XG402 / 东区-301） */
-const CELL_LOCATION_RE = /(?:[\u4e00-\u9fa5]{1,6}[A-Za-z]?\d{2,4}(?:楼|室|馆)?|[A-Za-z]{1,4}\d{2,4}(?:楼|室|馆)?)/
+/** 教室模式：字母/中文+数字（思源302 / 教三-301 / XG402）；允许「中文-数字」短横（教三-301） */
+const CELL_LOCATION_RE = /(?:[\u4e00-\u9fa5]{1,6}[A-Za-z]?-?\d{2,4}(?:楼|室|馆)?|[A-Za-z]{1,4}-?\d{2,4}(?:楼|室|馆)?)/
 /** 教师模式：1-4 个中文 + 老师/教授/讲师（如"张老师""刘教授"），需整段相等 */
 const CELL_TEACHER_RE = /^[\u4e00-\u9fa5]{1,4}(?:老师|教授|讲师)$/
 /** 无数字地点模式：东操场/西体育馆/南区 等（仅对课程名之后的短段生效） */
@@ -80,10 +82,28 @@ export function splitCell(text: string): CellParts {
   const raw = text.trim()
   if (!raw) return { courseName: '', raw }
 
-  const segments = raw
+  // 先把「周次片段」整体用占位符包起来，避免其内部逗号/顿号被下方段拆分误拆。
+  // 历史 bug：枚举周次 1,3,5-7周 / 第01,03,05周 内含逗号，与字段分隔符（,）冲突，
+  // 被拆成 ["1","3","5-7周"]，只提取到末段 5-7周，丢 1,3 → weeksRaw 静默数据损坏。
+  // 占位符不含任何拆分字符（\n；;，, 与 \s{2,}），故周次在拆分后保持完整，再原位还原。
+  const SENT = String.fromCharCode(1) // 占位符定界符（非打印控制符，绝不会出现在课表文本中）
+  const weekSpans: string[] = []
+  const WEEKS_G = new RegExp(WEEKS_RE.source, 'g')
+  const masked = raw.replace(WEEKS_G, (m) => {
+    const token = `${SENT}${weekSpans.length}${SENT}`
+    weekSpans.push(m)
+    return token
+  })
+  const restore = (s: string): string => s.replace(
+    new RegExp(`${SENT}(\\d+)${SENT}`, 'g'),
+    (_m, i) => weekSpans[Number(i)]
+  )
+
+  const segments = masked
     .split(/[\n；;，,]+|\s{2,}/)
     .map((s) => s.trim())
     .filter((s) => s.length > 0)
+    .map(restore)
 
   let courseName = ''
   let location: string | undefined
@@ -95,6 +115,13 @@ export function splitCell(text: string): CellParts {
     const weeks = WEEKS_RE.exec(seg)
     if (weeks && weeks[1].length === seg.replace(/[(（）)\s]/g, '').length) {
       weeksRaw = weeksRaw ? `${weeksRaw} ${weeks[1]}` : weeks[1]
+      continue
+    }
+    // 周次+教师同段（如「第01-16周 朱圣芝」）：周次在段首、非括号内 → 提取周次，剩余 1-5 个汉字视为教师
+    if (weeks && !/[(（][^()（）]*周[^()（）]*[)）]/.test(seg)) {
+      weeksRaw = weeksRaw ? `${weeksRaw} ${weeks[1]}` : weeks[1]
+      const rest = seg.replace(/^第/, '').replace(weeks[0], '').replace(/[\s（）()]/g, '').trim()
+      if (rest && courseName && /^[\u4e00-\u9fa5]{1,5}$/.test(rest) && !teacher) teacher = rest
       continue
     }
     // 教师段
@@ -183,7 +210,7 @@ export function parseCourseTable(
   let listHeader: ListHeaderIndex | null = null
   let listHeaderRow = -1
 
-  const scanLimit = Math.min(rows.length, 6)
+  const scanLimit = Math.min(rows.length, 15)
   for (let i = 0; i < scanLimit; i++) {
     const row = rows[i].map((c) => String(c ?? ''))
     // 某行星期 token ≥3 → grid 表头行
@@ -338,7 +365,7 @@ function parseList(
 
     // 星期列 → Weekday
     const weekdayCell = (row[header.weekday] ?? '').trim()
-    const wdMatch = /(?:周|星期|礼拜)([一二三四五六日天])/.exec(weekdayCell)
+    const wdMatch = WEEKDAY_RE.exec(weekdayCell)
     if (!wdMatch) {
       warnings.push(`第 ${r + 1} 行星期字段"${weekdayCell.slice(0, 10)}"无法解析，已跳过`)
       continue

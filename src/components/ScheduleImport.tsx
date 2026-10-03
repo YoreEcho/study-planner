@@ -31,14 +31,19 @@ import UploadFileIcon from '@mui/icons-material/UploadFile'
 import NotificationsActiveIcon from '@mui/icons-material/NotificationsActive'
 import RefreshIcon from '@mui/icons-material/Refresh'
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline'
+import AddIcon from '@mui/icons-material/Add'
 import IconButton from '@mui/material/IconButton'
 import Tooltip from '@mui/material/Tooltip'
-import type { CourseEntry, PlanEntry, PlanInput, Settings } from '../types'
+import Select from '@mui/material/Select'
+import MenuItem from '@mui/material/MenuItem'
+import InputBase from '@mui/material/InputBase'
+import type { CourseEntry, PlanEntry, PlanInput, Settings, Weekday } from '../types'
 import { weekdayName } from '../lib/dateUtils'
 import { isSameIdentity } from '../lib/conflict'
 import {
   appSelectFile,
   courseDelete,
+  courseList,
   courseReplaceAll,
   importParseCourseTable,
   planBulkCreate,
@@ -72,6 +77,34 @@ export const ScheduleImportWizard: React.FC<ScheduleImportWizardProps> = ({
   const [warnings, setWarnings] = useState<string[]>([])
   const [sourceFile, setSourceFile] = useState('')
   const [confirming, setConfirming] = useState(false)
+  const [importMode, setImportMode] = useState<'replace' | 'append'>('replace')
+
+  /** 草稿逐条行内编辑：局部更新某条目的字段 */
+  const handleEntryChange = (id: string, patch: Partial<CourseEntry>): void => {
+    setEntries((es) => es.map((e) => (e.id === id ? { ...e, ...patch } : e)))
+  }
+
+  /** 草稿删行 */
+  const handleEntryDelete = (id: string): void => {
+    setEntries((es) => es.filter((e) => e.id !== id))
+  }
+
+  /** 草稿新增一行空白条目（手动录入用） */
+  const handleAddRow = (): void => {
+    const now = new Date().toISOString()
+    setEntries((es) => [
+      ...es,
+      {
+        id: `manual-${Date.now()}-${Math.floor(Math.random() * 1e6)}`,
+        weekday: 1 as Weekday,
+        startTime: '08:00',
+        endTime: '09:50',
+        courseName: '',
+        createdAt: now,
+        updatedAt: now
+      }
+    ])
+  }
 
   const reset = (): void => {
     setStep(0)
@@ -81,6 +114,7 @@ export const ScheduleImportWizard: React.FC<ScheduleImportWizardProps> = ({
     setWarnings([])
     setSourceFile('')
     setConfirming(false)
+    setImportMode('replace')
   }
 
   const handleClose = (): void => {
@@ -91,7 +125,7 @@ export const ScheduleImportWizard: React.FC<ScheduleImportWizardProps> = ({
   const handleSelectFile = async (): Promise<void> => {
     try {
       const result = await appSelectFile([
-        { name: '课表文件（xlsx / docx / pdf）', extensions: ['xlsx', 'xls', 'docx', 'pdf'] }
+        { name: '课表文件（xlsx / xls / csv / docx / pdf）', extensions: ['xlsx', 'xls', 'xlsm', 'csv', 'docx', 'pdf'] }
       ])
       if (result.canceled || !result.filePath) return
       setFilePath(result.filePath)
@@ -119,12 +153,22 @@ export const ScheduleImportWizard: React.FC<ScheduleImportWizardProps> = ({
     }
   }
 
-  /** 用户已确认才整表替换（course:replaceAll 仅此触发） */
+  /** 用户已确认才写库：「整表替换」直接覆盖；「追加」先读现有课表并入新条目再整体写回 */
   const handleConfirm = async (): Promise<void> => {
     setConfirming(true)
     try {
-      await courseReplaceAll(entries)
-      onSnackbar(`课表已导入（整表替换，共 ${entries.length} 条）`, 'success')
+      let toWrite = entries
+      if (importMode === 'append') {
+        const existing = await courseList()
+        toWrite = [...existing, ...entries]
+      }
+      await courseReplaceAll(toWrite)
+      onSnackbar(
+        importMode === 'append'
+          ? `已追加导入 ${entries.length} 条（现有课表共 ${toWrite.length} 条）`
+          : `课表已导入（整表替换，共 ${entries.length} 条）`,
+        'success'
+      )
       reset()
       onImported()
     } catch (err) {
@@ -185,11 +229,11 @@ export const ScheduleImportWizard: React.FC<ScheduleImportWizardProps> = ({
           </Box>
         )}
 
-        {/* ② 预览 */}
+        {/* ② 预览（可逐条行内编辑 / 删行 / 加行） */}
         {step === 1 && (
           <Box>
             <Typography sx={{ mb: 1 }}>
-              已解析「{sourceFile}」· 识别出 {entries.length} 条课表条目
+              已解析「{sourceFile}」· 识别出 {entries.length} 条课表条目（可直接在下方单元格内修改，或删除 / 新增）
             </Typography>
             {warnings.length > 0 && (
               <Alert severity="warning" sx={{ mb: 1.5 }}>
@@ -206,18 +250,56 @@ export const ScheduleImportWizard: React.FC<ScheduleImportWizardProps> = ({
                 )}
               </Alert>
             )}
-            <CoursePreviewList courses={entries} />
+            <EditableCourseList
+              courses={entries}
+              onChange={handleEntryChange}
+              onDelete={handleEntryDelete}
+            />
+            <Box sx={{ mt: 1 }}>
+              <Button size="small" startIcon={<AddIcon />} onClick={handleAddRow}>
+                添加一行
+              </Button>
+            </Box>
           </Box>
         )}
 
-        {/* ③ 确认导入 */}
+        {/* ③ 确认导入（可选整表替换 / 追加） */}
         {step === 2 && (
           <Box sx={{ display: 'grid', gap: 2 }}>
-            <Typography variant="h6">将以整表替换方式导入 {entries.length} 条课表条目</Typography>
-            <Alert severity="warning">
-              「确认导入」将<b>替换现有课表数据</b>（courses.json 整表覆盖）。此操作不影响已有学习计划条目；仅由本确认按钮触发。
+            <Typography variant="h6">
+              将以「{importMode === 'replace' ? '整表替换' : '追加'}」方式导入 {entries.length} 条课表条目
+            </Typography>
+            <Alert severity="info">
+              <Typography variant="body2" sx={{ mb: 1 }}>
+                请选择导入方式（不影响已有学习计划条目）：
+              </Typography>
+              <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
+                <Button
+                  size="small"
+                  variant={importMode === 'replace' ? 'contained' : 'outlined'}
+                  onClick={() => setImportMode('replace')}
+                >
+                  整表替换（覆盖现有课表）
+                </Button>
+                <Button
+                  size="small"
+                  variant={importMode === 'append' ? 'contained' : 'outlined'}
+                  onClick={() => setImportMode('append')}
+                >
+                  追加（保留现有课表，并入新条目）
+                </Button>
+              </Box>
             </Alert>
-            <CoursePreviewList courses={entries} />
+            <EditableCourseList
+              courses={entries}
+              onChange={handleEntryChange}
+              onDelete={handleEntryDelete}
+            />
+            <Box sx={{ mt: 1 }}>
+              <Button size="small" startIcon={<AddIcon />} onClick={handleAddRow}>
+                添加一行
+              </Button>
+            </Box>
           </Box>
         )}
       </DialogContent>
@@ -423,6 +505,124 @@ const ScheduleImport: React.FC<ScheduleImportProps> = ({ courses, plans, onRefre
         </DialogActions>
       </Dialog>
     </Box>
+  )
+}
+
+// =====================================================================
+// 共享：可编辑课表草稿列表（导入向导预览 / 确认步共用，支持逐条行内编辑、删行、加行）
+// =====================================================================
+const WEEKDAY_OPTIONS = ['周一', '周二', '周三', '周四', '周五', '周六', '周日']
+
+interface EditableCourseListProps {
+  courses: CourseEntry[]
+  onChange: (id: string, patch: Partial<CourseEntry>) => void
+  onDelete: (id: string) => void
+}
+
+const EditableCourseList: React.FC<EditableCourseListProps> = ({ courses, onChange, onDelete }) => {
+  if (courses.length === 0) {
+    return (
+      <Alert severity="info" sx={{ py: 3, justifyContent: 'center' }}>
+        暂无条目，可点击「添加一行」手动录入
+      </Alert>
+    )
+  }
+  return (
+    <TableContainer component={Paper} variant="outlined" sx={{ maxHeight: 460, overflow: 'auto' }}>
+      <Table size="small">
+        <TableHead>
+          <TableRow>
+            <TableCell sx={{ fontWeight: 700, minWidth: 150 }}>课程</TableCell>
+            <TableCell sx={{ fontWeight: 700 }}>星期</TableCell>
+            <TableCell sx={{ fontWeight: 700 }}>起</TableCell>
+            <TableCell sx={{ fontWeight: 700 }}>止</TableCell>
+            <TableCell sx={{ fontWeight: 700, minWidth: 90 }}>地点</TableCell>
+            <TableCell sx={{ fontWeight: 700, minWidth: 90 }}>教师</TableCell>
+            <TableCell sx={{ fontWeight: 700, minWidth: 90 }}>周次</TableCell>
+            <TableCell align="right" sx={{ fontWeight: 700 }}>
+              操作
+            </TableCell>
+          </TableRow>
+        </TableHead>
+        <TableBody>
+          {courses.map((c) => (
+            <TableRow key={c.id} hover>
+              <TableCell sx={{ p: 0.5 }}>
+                <InputBase
+                  value={c.courseName}
+                  onChange={(e) => onChange(c.id, { courseName: e.target.value })}
+                  placeholder="课程名"
+                  sx={{ fontSize: 13 }}
+                />
+              </TableCell>
+              <TableCell sx={{ p: 0.5 }}>
+                <Select
+                  value={c.weekday}
+                  onChange={(e) => onChange(c.id, { weekday: Number(e.target.value) as Weekday })}
+                  size="small"
+                  sx={{ minWidth: 64, fontSize: 13 }}
+                >
+                  {WEEKDAY_OPTIONS.map((w, i) => (
+                    <MenuItem key={w} value={i + 1}>
+                      {w}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </TableCell>
+              <TableCell sx={{ p: 0.5 }}>
+                <InputBase
+                  value={c.startTime}
+                  onChange={(e) => onChange(c.id, { startTime: e.target.value })}
+                  placeholder="HH:mm"
+                  inputProps={{ style: { fontSize: 13 } }}
+                  sx={{ width: 64 }}
+                />
+              </TableCell>
+              <TableCell sx={{ p: 0.5 }}>
+                <InputBase
+                  value={c.endTime}
+                  onChange={(e) => onChange(c.id, { endTime: e.target.value })}
+                  placeholder="HH:mm"
+                  inputProps={{ style: { fontSize: 13 } }}
+                  sx={{ width: 64 }}
+                />
+              </TableCell>
+              <TableCell sx={{ p: 0.5 }}>
+                <InputBase
+                  value={c.location ?? ''}
+                  onChange={(e) => onChange(c.id, { location: e.target.value || undefined })}
+                  placeholder="地点"
+                  sx={{ fontSize: 13 }}
+                />
+              </TableCell>
+              <TableCell sx={{ p: 0.5 }}>
+                <InputBase
+                  value={c.teacher ?? ''}
+                  onChange={(e) => onChange(c.id, { teacher: e.target.value || undefined })}
+                  placeholder="教师"
+                  sx={{ fontSize: 13 }}
+                />
+              </TableCell>
+              <TableCell sx={{ p: 0.5 }}>
+                <InputBase
+                  value={c.weeksRaw ?? ''}
+                  onChange={(e) => onChange(c.id, { weeksRaw: e.target.value || undefined })}
+                  placeholder="如 1-16周"
+                  sx={{ fontSize: 13 }}
+                />
+              </TableCell>
+              <TableCell align="right" sx={{ p: 0.5 }}>
+                <Tooltip title="删除该条目">
+                  <IconButton size="small" onClick={() => onDelete(c.id)}>
+                    <DeleteOutlineIcon fontSize="small" />
+                  </IconButton>
+                </Tooltip>
+              </TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </TableContainer>
   )
 }
 

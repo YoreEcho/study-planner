@@ -13,6 +13,21 @@ asarUnpack:
 extraResources:
   - from: assets/tessdata
     to: tessdata
+  # ★ 院校图片裁切工具（V4 起与主应用打进**同一个**安装包）
+  #
+  # 为什么放 extraResources 而不是 files：
+  #   files 打进 app.asar 内部，裁切工具必须以「独立 Electron 应用」身份启动
+  #   （有自己的 exe / 自己的单实例锁 / 能双击直接打开），不能被 asar 包住。
+  #
+  # 为什么必须是独立 exe 而不能是「纯目录 + 复用主应用 exe」：
+  #   实测 Electron 33 packaged 态会**完全忽略位置参数**，主应用 exe 无法当 bootloader。
+  #   详见 uni-image-cropper/electron-builder.yml 顶部注释。
+  #
+  # 落点 resources/uni-image-cropper/ → 与 electron/cropper.ts 的解析规则一致
+  #   （packaged 态 app.getAppPath() = resources/app.asar，其上两级 = 安装根目录；
+  #     而 resources 同级 = resources/uni-image-cropper，由 pref/sibling 规则命中）。
+  - from: release-cropper/win-unpacked
+    to: uni-image-cropper
 win:
   icon: build/icon.ico
   target:

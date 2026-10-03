@@ -1,8 +1,15 @@
 /**
  * V3 §T02 N26：三个新 JSON（universities / university-state / term）的读写与脏数据兜底
  * 硬约束 C1 落点：所有新配置一律走独立 JSON，绝不进 settings.json
+ *
+ * ⚠️ V4 路径变更：院校库改为「按专业分文件」。默认专业 0810 的**唯一写入目标**是
+ * `universities-0810.json`；legacy `universities.json` 只在 code === '0810' 时作为
+ * **只读回退**参与候选链（见 electron/store.ts:443 `disciplineAware`）——只读不写、
+ * 永不删除、不产 .bak，老用户数据零迁移。
+ * 因此：凡是「写入后落在哪」的断言一律改指 `universities-0810.json`；
+ * 而「legacy 回退仍然有效」这一原始意图用独立的零迁移用例继续守住。
  */
-import { describe, expect, it } from 'vitest'
+import { beforeAll, describe, expect, it } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -24,7 +31,20 @@ process.env.STUDY_PLANNER_TEST_ROOT = '/tmp/study-planner-test-v3-store'
 
 const store = new StoreService()
 
+/** V4 写入目标：默认专业 0810 的院校库文件名（candidate 链 [0]） */
+const LIB_0810 = path.join(store.getDataDir(), 'universities-0810.json')
+/** legacy 命名：仅 0810 参与只读回退（candidate 链 [1]），V4 起不再被写入 */
+const LIB_LEGACY = path.join(store.getDataDir(), 'universities.json')
+
 describe('v3-store universities.json', () => {
+  // 本组断言的 displayRules.qsBadgeThreshold(300) / rotation.poolSize(18) 来自 legacy 库；
+  // 若让 V4 直接物化种子，拿到的是 0810 种子的 poolSize(20)。故先把 legacy 库的完整内容
+  // （含元信息）铺到 V4 写入目标上，使本组用例不依赖上一次运行残留在磁盘上的文件。
+  beforeAll(() => {
+    fs.writeFileSync(LIB_0810, JSON.stringify(lib, null, 2), 'utf-8')
+    if (fs.existsSync(LIB_LEGACY)) fs.rmSync(LIB_LEGACY)
+  })
+
   it('写入后读回，20 所往返一致', () => {
     store.writeUniversities(lib.universities)
     const list = store.readUniversities()
@@ -40,12 +60,13 @@ describe('v3-store universities.json', () => {
     expect(l.universities).toHaveLength(20)
   })
 
+  // 脏数据要打在 candidate 链 [0]（universities-0810.json）上才真正被读到；
+  // 打在 legacy 上的话会被 [0] 挡住，用例形同虚设（V4 之前的写法已失效）。
   it('脏数据（非数组 / 结构非法条目）→ 回退种子且不抛错', () => {
-    const p = path.join(store.getDataDir(), 'universities.json')
-    fs.writeFileSync(p, '{ this is not json', 'utf-8')
+    fs.writeFileSync(LIB_0810, '{ this is not json', 'utf-8')
     expect(store.readUniversities().length).toBeGreaterThan(0)
 
-    fs.writeFileSync(p, JSON.stringify({ universities: [{ bad: 1 }, null, 'x'] }), 'utf-8')
+    fs.writeFileSync(LIB_0810, JSON.stringify({ universities: [{ bad: 1 }, null, 'x'] }), 'utf-8')
     const list2 = store.readUniversities()
     expect(Array.isArray(list2)).toBe(true)
     expect(list2.length).toBeGreaterThan(0)
@@ -55,12 +76,36 @@ describe('v3-store universities.json', () => {
     }
   })
 
-  it('文件缺失 → 自动写入种子（首次启动场景）', () => {
-    const p = path.join(store.getDataDir(), 'universities.json')
-    if (fs.existsSync(p)) fs.rmSync(p)
+  it('文件缺失 → 自动写入种子（首次启动场景；V4 落盘到 universities-0810.json）', () => {
+    // 为什么路径变了：V4 把院校库按专业分文件，0810 的写入目标是 universities-0810.json，
+    // legacy universities.json 只做只读回退、不再被写入，所以「文件缺失 → 补种」要断言新文件。
+    if (fs.existsSync(LIB_0810)) fs.rmSync(LIB_0810)
+    if (fs.existsSync(LIB_LEGACY)) fs.rmSync(LIB_LEGACY)
     const list = store.readUniversities()
     expect(list.length).toBeGreaterThan(0)
-    expect(fs.existsSync(p)).toBe(true)
+    expect(fs.existsSync(LIB_0810)).toBe(true)
+    // 回退补种只写新文件，绝不反过来生成 legacy 文件（避免两套真值来源）
+    expect(fs.existsSync(LIB_LEGACY)).toBe(false)
+  })
+
+  it('零迁移：只有 legacy universities.json 时仍能读到，且只读不写', () => {
+    // 保留「legacy 回退仍然有效」的原始意图：只造 legacy 文件，不造新文件。
+    if (fs.existsSync(LIB_0810)) fs.rmSync(LIB_0810)
+    fs.writeFileSync(
+      LIB_LEGACY,
+      JSON.stringify({ version: 'legacy', universities: [{ id: 'legacy-only', name: '遗留院校' }] }),
+      'utf-8'
+    )
+    try {
+      // legacy 旧文件只映射默认专业（DEFAULT_DISCIPLINE_CODE='0000'），故显式读 '0000'
+      expect(store.readUniversities('0000').map((u) => u.id)).toEqual(['legacy-only'])
+      // 命中 legacy 直接返回，不写盘 —— 老用户首次启动不会被「迁移」出新文件
+      expect(fs.existsSync(LIB_0810)).toBe(false)
+      expect(fs.existsSync(path.join(store.getDataDir(), 'universities-0000.json'))).toBe(false)
+    } finally {
+      // 复原：本组用例不该把 legacy 文件留给后续 describe
+      if (fs.existsSync(LIB_LEGACY)) fs.rmSync(LIB_LEGACY)
+    }
   })
 })
 
@@ -71,6 +116,7 @@ describe('v3-store university-state.json', () => {
       pin: { ...EMPTY_PIN },
       photos: [],
       lastPhotoAttemptOn: {},
+      photoIndex: {},
       lastLibraryUpdatedAt: null,
       lastQsRefreshedYear: null,
       qsRefreshDue: false

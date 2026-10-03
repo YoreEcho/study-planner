@@ -93,11 +93,13 @@ describe('QA-00:00 恰好触发边界', () => {
     expect(missed).toHaveLength(1)
   })
 
-  it('advance 恰落 00:00（00:10 提前 10 分钟）→ 现行行为：丢弃 advance，仅 start（刻画，详见 QA 报告观察项）', () => {
+  it('advance 槽落在 00:00（00:10 提前 10 分钟）→ 当天 00:00 / 00:05 两槽 + start（跨日槽已丢弃）', () => {
     const e = makeEntry({ startTime: '00:10', endTime: '01:00', remind: { enabled: true, advanceMinutes: 10 } })
     const slots = computeSlots([e], SETTINGS, TUESDAY)
-    expect(slots).toHaveLength(1)
-    expect(slots[0].kind).toBe('start')
+    expect(slots).toHaveLength(3)
+    const advances = slots.filter((s) => s.kind === 'advance').map((s) => s.minute)
+    expect(advances).toEqual(['00:00', '00:05'])
+    expect(slots.find((s) => s.kind === 'start')?.minute).toBe('00:10')
   })
 })
 
@@ -116,6 +118,7 @@ describe('QA-24h 补发精确边界', () => {
 
   it('恰好 24h 前（周一 10:00 vs 周二 10:00）→ 仍补发（窗口含端点）；advance 槽 24h10m 已超窗', () => {
     const slots = computeSlots([mondayEntry], SETTINGS, MONDAY)
+    expect(slots).toHaveLength(3) // 09:50 / 09:55 / 10:00 三槽
     const missed = diffMissed(slots, new Set(), TUESDAY, '10:00')
     expect(missed).toHaveLength(1)
     expect(missed[0].kind).toBe('start')

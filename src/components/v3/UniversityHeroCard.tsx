@@ -1,15 +1,16 @@
 /**
  * 今日院校 hero 卡片（V3 T04 / T06 · V3.2 F1 修正）
  * - 图片三级回退：image 非空 → <img> + .hero-mask + .credit；为 null（或 onError）→ 纯色渐变 + 校训
- * - 校徽：emblem 非空用图（外包白色圆形底盘 + 品牌色细环，外径 82px，避免压在渐变/校园图上对比度不足）；
+ * - 校徽：emblem 非空用图（外包白色圆形底盘，外径 82px，避免压在渐变/校园图上对比度不足）；
  *   否则内联 SVG 品牌色实心徽章盘 + 白色外环 + 校名前两字（正经徽章，非一眼占位）
  * - V3.2 校徽自适应裁切：18 张入库校徽里 13 张是「左圆徽 + 右校名」的横版组合标识
  *   （QA 逐字节实测口径；近正方形 5 张走 contain），
- *   contain 塞进 62px 圆形底盘会被压成小横条 —— 故在 <img onLoad> 里读 naturalWidth/naturalHeight
+ *   contain 塞进 74px 圆形底盘会被压成小横条 —— 故在 <img onLoad> 里读 naturalWidth/naturalHeight
  *   算出真实宽高比，渲染层派生成 .emblem-fit-left / .emblem-fit-top / contain 三档
  *   （纯派生，绝不写回数据文件；阈值逻辑见 src/lib/emblemFit.ts）
  * - 徽章：today.badges 直出，渲染层零判断（阈值/排序全在主进程算好）
- * - 简介 / 优势学科 chips / 官网·研招入口（uniOpenLink）；右上角刷新图片按钮 → onRefreshImage
+ * - 简介 / 优势学科 chips / 官网·研招入口（uniOpenLink）；右上角「刷新背景」按钮 → onNextBackground
+ *   （切到该校**用户自己上传的**下一张背景，按命名 `<id>-photo-1.jpg / -2.jpg …` 轮转；**绝不联网**）
  * - V3.2 F1：hero-inner 改两列 grid —— 左列院校信息，右列**.hero-quote-col 格言独立列**
  *   （垂直居中 + 左侧渐变竖分隔线）。旧实现把格言 absolute 压在 hero 底部，
  *   与 .credit（右下 absolute）和 .hero-foot（margin-top:auto）三者撞车；现彻底分离，
@@ -23,12 +24,20 @@ import React, { useEffect, useState } from 'react'
 import Box from '@mui/material/Box'
 import type { TodayUniversity } from '../../types'
 import type { EmblemMetrics } from '../../lib/emblemFit'
-import { uniOpenLink } from '../../ipc'
+import { themeImageUrl, uniOpenLink } from '../../ipc'
 import { emblemFitClass, resolveEmblemRatio, resolveMeasuredRatio } from '../../lib/emblemFit'
 
 interface UniversityHeroCardProps {
   today: TodayUniversity | null
-  onRefreshImage: () => void
+  /**
+   * 刷新背景：切到该校用户上传背景的下一张（同校多背景轮转，不联网）。
+   * 该校只上传 1 张或 0 张时，画面不会变化（属预期）。
+   */
+  onNextBackground: () => void
+  /** 是否允许用今日院校校园图作背景（uiPrefs.bgImageEnabled；首帧/缺省为 true） */
+  bgEnabled?: boolean
+  /** 自定义背景图绝对路径（uiPrefs.customBgPath；非空时优先级最高，且不受 bgEnabled 影响） */
+  customBgPath?: string | null
   /** 格言正文（复用 App 的 displayQuote） */
   quoteText?: string
   /** 格言出处 */
@@ -68,7 +77,9 @@ const RefreshImageIcon: React.FC = () => (
 
 const UniversityHeroCard: React.FC<UniversityHeroCardProps> = ({
   today,
-  onRefreshImage,
+  onNextBackground,
+  bgEnabled = true,
+  customBgPath = null,
   quoteText,
   quoteAuthor,
   isFavorite = false,
@@ -100,7 +111,7 @@ const UniversityHeroCard: React.FC<UniversityHeroCardProps> = ({
   useEffect(() => {
     setImgFailed(false)
     setEmblemFailed(false)
-  }, [today?.university.id, today?.image?.url, today?.emblem?.url])
+  }, [today?.university.id, today?.image?.url, today?.emblem?.url, customBgPath, bgEnabled])
 
   // V3.2 F1：格言独立右列（数据缺失或空串时不渲染，避免空引号）
   const hasQuote = typeof quoteText === 'string' && quoteText.trim() !== ''
@@ -136,6 +147,10 @@ const UniversityHeroCard: React.FC<UniversityHeroCardProps> = ({
                 <Box className="cn">今日院校</Box>
               </Box>
             </Box>
+            {/* V4：该专业院校库待录入 —— 纯占位，不弹错、不提示刷新 */}
+            <Box sx={{ mt: 1.5, textAlign: 'center', color: 'var(--muted)', fontSize: 12.5 }}>
+              本专业院校数据待录入
+            </Box>
           </Box>
           {quoteCol}
         </Box>
@@ -144,7 +159,11 @@ const UniversityHeroCard: React.FC<UniversityHeroCardProps> = ({
   }
 
   const uni = today.university
-  const showImage = today.image != null && !imgFailed
+  // 背景优先级：自定义背景图（不受 bgEnabled 影响） > 今日院校校园图（需开关开启） > 纯色渐变
+  const customSrc = customBgPath ? themeImageUrl(customBgPath) : null
+  const showUniImage = bgEnabled && today.image != null
+  const finalBgSrc = customSrc ?? (showUniImage ? today.image!.url : null)
+  const showImage = finalBgSrc != null && !imgFailed
   const showEmblemImg = today.emblem != null && !emblemFailed
   const initials = initialOf(uni.name)
   // 横版组合校徽 → .emblem-fit-left（cover + 左对齐，裁出左侧圆形徽章区块）；
@@ -159,7 +178,7 @@ const UniversityHeroCard: React.FC<UniversityHeroCardProps> = ({
       {showImage && (
         <img
           className="hero-img"
-          src={today.image!.url}
+          src={finalBgSrc!}
           alt={uni.name}
           onError={() => setImgFailed(true)}
         />
@@ -223,9 +242,9 @@ const UniversityHeroCard: React.FC<UniversityHeroCardProps> = ({
             <button
               type="button"
               className="hero-refresh"
-              title="刷新院校图片"
-              aria-label="刷新院校图片"
-              onClick={onRefreshImage}
+              title="刷新背景 · 切换到你上传的下一张背景（不联网；同一院校需上传多张才可看出切换）"
+              aria-label="刷新背景"
+              onClick={onNextBackground}
             >
               <RefreshImageIcon />
             </button>
@@ -270,8 +289,8 @@ const UniversityHeroCard: React.FC<UniversityHeroCardProps> = ({
         {quoteCol}
       </Box>
 
-      {/* 图片署名（仅图片态显示；保持右下 absolute 不动） */}
-      {showImage && today.image && (
+      {/* 图片署名（仅「院校校园图」态显示；自定义背景图不署名，保持右下 absolute 不动） */}
+      {showImage && today.image && customSrc == null && (
         <Box className="credit">图源：{today.image.attribution}</Box>
       )}
     </Box>
