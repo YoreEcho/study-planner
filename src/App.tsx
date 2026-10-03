@@ -143,8 +143,6 @@ const App: React.FC = () => {
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [importDocOpen, setImportDocOpen] = useState(false)
   const [importScheduleOpen, setImportScheduleOpen] = useState(false)
-  // 方案 B：操作条「＋ 添加日子」通过自增信号让 CountdownSection 直接打开单条添加弹窗
-  const [addDayNonce, setAddDayNonce] = useState(0)
 
   // ===== V3 T05：课表放大浮层（周次状态与主课表共享，点开即定位到当前查看周） =====
   const [timetableZoomOpen, setTimetableZoomOpen] = useState(false)
@@ -539,11 +537,8 @@ const App: React.FC = () => {
           <button className="btn" onClick={() => setImportScheduleOpen(true)}>
             导入课表
           </button>
-          <button className="btn primary" onClick={() => setAddDayNonce((n) => n + 1)}>
-            ＋ 添加日子
-          </button>
           <button className="btn" onClick={() => setImportDocOpen(true)}>
-            导入文档…
+            导入日程…
           </button>
         </Box>
 
@@ -606,7 +601,7 @@ const App: React.FC = () => {
                 </Box>
               </Box>
               <Box className="card-bd">
-                <CountdownSection days={days} onRefresh={refreshAll} onSnackbar={showSnackbar} addDaySignal={addDayNonce} />
+                <CountdownSection days={days} onRefresh={refreshAll} onSnackbar={showSnackbar} />
               </Box>
             </Box>
 
@@ -681,7 +676,7 @@ const App: React.FC = () => {
           </DialogActions>
         </Dialog>
 
-        {/* ===== 文档导入向导 ===== */}
+        {/* ===== 导入日程向导 ===== */}
         {settings && (
           <ImportWizard
             open={importDocOpen}

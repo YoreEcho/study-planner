@@ -307,7 +307,7 @@ const ImportWizard: React.FC<ImportWizardProps> = ({ open, existingPlans, onClos
 
   return (
     <Dialog open={open} onClose={handleClose} maxWidth="md" fullWidth>
-      <DialogTitle>导入文档 · 提取时间安排</DialogTitle>
+      <DialogTitle>导入日程 · 提取时间安排</DialogTitle>
       <DialogContent dividers>
         <Stepper activeStep={step} sx={{ mb: 3 }}>
           {STEPS.map((label) => (
