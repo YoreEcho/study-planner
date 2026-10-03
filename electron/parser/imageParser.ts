@@ -6,6 +6,9 @@
  * - 禁 CDN：langPath 显式指向本地 tessdata，workerPath/corePath 打包态显式指向 asar.unpacked
  */
 import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import zlib from 'node:zlib'
 import type { OcrProgressEvent } from '../../src/types'
 
 /** OCR 运行时配置（由 ipc 层从 main.ts 注入，保持本模块 electron-free） */
@@ -22,7 +25,7 @@ export interface OcrRuntimeOptions {
 
 /** tesseract.js Worker 的最小类型面（避免在类型层引入整包依赖树） */
 interface TesseractWorkerLike {
-  recognize(image: string): Promise<{ data: { text: string } }>
+  recognize(image: string | Buffer | Uint8Array): Promise<{ data: { text: string } }>
   terminate(): Promise<unknown>
 }
 
@@ -38,6 +41,8 @@ interface CreateWorkerFn {
     options: {
       langPath: string
       gzip: boolean
+      cachePath?: string
+      cacheMethod?: 'read' | 'write' | 'refresh' | 'none'
       workerPath?: string
       corePath?: string
       logger?: (m: LoggerMessageLike) => void
@@ -60,16 +65,45 @@ function mapStage(status: string): OcrProgressEvent['stage'] {
   return 'init'
 }
 
+/**
+ * 把 langPath 里的 `chi_sim.traineddata.gz` 解压成未压缩的 `chi_sim.traineddata`，
+ * 放进本应用专属的缓存目录，作为 tesseract 的 cachePath 供其用 fs 读取。
+ *
+ * 背景（关键 bug 修复）：tesseract.js 在 Electron 主进程的 worker_threads 里，
+ * `is-electron()` 因 `process.versions.electron` 存在而返回 true → 把运行环境误判为
+ * 'electron'（而非 'node'）→ 语言包加载逻辑把本地 langPath 当 URL 交给 node-fetch
+ * → 抛 "Only absolute URLs are supported"。
+ * 强制走「文件缓存优先」路径（cachePath + cacheMethod:'read'）可让 tesseract 直接用
+ * fs.readFile 读语言包，完全绕开 fetch/URL 分支，环境误判不再触发崩溃。
+ * 缓存文件存在则复用，不重复解压。
+ */
+function ensureTessCache(langDir: string): string {
+  const cacheDir = path.join(os.tmpdir(), 'study-planner', 'tessdata-cache')
+  fs.mkdirSync(cacheDir, { recursive: true })
+  const out = path.join(cacheDir, 'chi_sim.traineddata')
+  if (!fs.existsSync(out)) {
+    const gz = path.join(langDir, 'chi_sim.traineddata.gz')
+    if (!fs.existsSync(gz)) {
+      throw new Error(`未找到 OCR 语言包：${gz}（请先执行 npm run sync:tessdata）`)
+    }
+    fs.writeFileSync(out, zlib.gunzipSync(fs.readFileSync(gz)))
+  }
+  return cacheDir
+}
+
 /** 懒创建单例 worker（chi_sim + LSTM；显式 langPath 禁 CDN） */
 async function ensureWorker(opts: OcrRuntimeOptions): Promise<TesseractWorkerLike> {
   if (worker) return worker
   if (!workerPromise) {
     workerPromise = (async (): Promise<TesseractWorkerLike> => {
+      const cachePath = ensureTessCache(opts.langPath)
       const mod = (await import('tesseract.js')) as { createWorker: CreateWorkerFn }
       const createWorker = mod.createWorker
       const w = await createWorker('chi_sim', 1, {
         langPath: opts.langPath,
-        gzip: true,
+        cachePath,
+        cacheMethod: 'read',
+        gzip: false,
         ...(opts.workerPath ? { workerPath: opts.workerPath } : {}),
         ...(opts.corePath ? { corePath: opts.corePath } : {}),
         logger: (m: LoggerMessageLike) => {
@@ -130,7 +164,11 @@ export async function ocrImage(filePath: string, opts: OcrRuntimeOptions): Promi
     if (cancelled) throw new Error('已取消')
     let text: string
     try {
-      const { data } = await w.recognize(filePath)
+      // 读取为 Buffer 再识别：tesseract 的 loadImage 对 Buffer 直接走内存分支，
+      // 不会因 is-url 把本地路径 / file:// URL 误判为 URL 再交给 node-fetch
+      // （否则会抛 "Only absolute URLs are supported"，Electron 端实际触发过的崩溃）。
+      const imgBuf = fs.readFileSync(filePath)
+      const { data } = await w.recognize(imgBuf)
       text = data.text
     } catch (err) {
       // 取消导致的 recognize 失败统一为『已取消』（预期流程）
