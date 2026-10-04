@@ -1,6 +1,7 @@
 {
   "version": "2026.10-0839 r2",
   "updatedAt": "2026-10-02",
+  "libRevision": "1",
   "revision": "2026.10 rev.1 — 2026-10-02：复用 public/universities-0812.json 中已存在的 16 所院校（sjtu / ustc / hit / zju / hust / beihang / nwpu / bupt / xidian / whu / ruc / bit / tsinghua / uestc / xjtu / hnu）的身份类字段 enName、motto、location、qsRank、qsRankBand、brand、colorSource、colorCalibrated、links（一字不改沿用），并按 0839 网络空间安全学科重构 intro、strengths、disciplineLevel、ruanke、inRotation；新建 fudan（复旦大学）、nankai（南开大学）、csu（中南大学）、gzhu（广州大学）、sdu（山东大学）、jnu（暨南大学）、scu（四川大学）7 所，共 23 所。院校名单与数组顺序取自 public/discipline-rankings.json 的 disciplines[2]（0839）selection.phase1.schools（共 23 所：core 3 / standard 12 / extended 8），逐条照抄。轮播池 15 所：extended 档 8 所（bit / gzhu / tsinghua / sdu / uestc / jnu / xjtu / scu）不入池，仅保留在院校库供用户手动「设为当前」。本学科不在软科世界一流学科排名（GRAS）的 57 个学科之列，全库无 GRAS 名次。档位由证据库运行时推导，本文件不写 tier。2026.10 rev.2 — 2026-10-02：按需求方 2026-10-02 拍板的新口径修订 —— ① 入选口径的名次线由 15 放宽到 20（四专业统一）；② 新增 B+ 门槛（BCMR2026 评级须 ≥ B+，无评级者保留）；③ 0839 由 23 所扩到 31 所，补录同济大学（tongji，BCMR 16）、华南理工大学（scut，BCMR 17）、重庆大学（cqu，BCMR 18）、杭州电子科技大学（hdu，BCMR 19）、南京航空航天大学（nuaa，BCMR 20）、北京交通大学（bjtu，BCSR 20）、东南大学（seu，BCSR 16）、信息工程大学（plsie，BCSR 18，军队院校）；④ 轮播池规则改为「凡入选都进池、只排除军队院校」，故 bit / gzhu / tsinghua / sdu / uestc / jnu / xjtu / scu 八所原 inRotation = false 全部翻转为 true，轮播池由 15 所扩到 30 所，libraryOnly 由 8 降为 1（仅 plsie）。既有 23 所条目除 inRotation 外未作任何改动（intro / strengths / brand / links / ruanke / notes 一律保留原文）。",
   "source": {
     "discipline": {

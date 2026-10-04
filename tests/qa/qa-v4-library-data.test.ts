@@ -2,11 +2,11 @@
  * QA · V4 四个院校库的数据完整性（只读 public/，不写盘）
  *
 /**
- * 规模：0810 = 31、0812 = 35、0839 = 31、0816 = 25，合计 122（**总规模不随轮播池变化**）。
+ * 规模：0810 = 31、0812 = 35、0839 = 31、0816 = 47，合计 144（**总规模不随轮播池变化**）。
  *
  * 轮播池 = 全部入选院校 − 军队院校 − 第四轮学科评估 C/C- 档院校：
  *   2026-10-02 口径 = 30 / 34 / 30 / 24（当时只排除军队院校）
- *   2026-10-03 口径 = 29 / 34 / 30 / 23（新增 C/C- 档门槛，剔除 0810 fudan 与 0816 neu）
+ *   2026-10-04 口径 = 29 / 34 / 30 / 44（0816 于2026-10-04 由 N=20 放宽到 N=40，25 → 47）（新增 C/C- 档门槛，剔除 0810 fudan 与 0816 neu）
  *
  * 两条排除理由并存，缺一不可：
  *   - 军队院校：0810 / 0812 = nudt 国防科技大学；0839 / 0816 = plsie 信息工程大学
@@ -34,14 +34,14 @@ function readLib(code: string): UniversityLibrary {
   return JSON.parse(fs.readFileSync(path.resolve(PUBLIC_DIR, `universities-${code}.json`), 'utf-8')) as UniversityLibrary
 }
 
-const POOL_SIZES = new Map([['0810', 29], ['0812', 34], ['0839', 30], ['0816', 23]])
+const POOL_SIZES = new Map([['0810', 29], ['0812', 34], ['0839', 30], ['0816', 44]])
 
 /** 军队院校：不进轮播池，但保留在库里 */
 const MILITARY_IDS = new Map([
   ['0810', ['nudt']],
   ['0812', ['nudt']],
   ['0839', ['plsie']],
-  ['0816', ['plsie']]
+  ['0816', ['plsie', 'dalian-naval']]
 ])
 
 /**
@@ -59,7 +59,7 @@ const SPECS: { code: string; count: number }[] = [
   { code: '0810', count: 31 },
   { code: '0812', count: 35 },
   { code: '0839', count: 31 },
-  { code: '0816', count: 25 }
+  { code: '0816', count: 47 }
 ]
 
 const LIBS = new Map(SPECS.map((s) => [s.code, readLib(s.code)]))
@@ -204,21 +204,21 @@ describe('QA-V4 院校库 GRAS 名次约束', () => {
 })
 
 describe('QA-V4 新口径（2026-10-02）四库总规模与名单一致性', () => {
-  it('四库合计 122 所 = 31 / 35 / 31 / 25', () => {
+  it('四库合计 144 所 = 31 / 35 / 31 / 47', () => {
     const sizes = SPECS.map((s) => LIBS.get(s.code)!.universities.length)
-    expect(sizes).toEqual([31, 35, 31, 25])
-    expect(sizes.reduce((a, b) => a + b, 0)).toBe(122)
+    expect(sizes).toEqual([31, 35, 31, 47])
+    expect(sizes.reduce((a, b) => a + b, 0)).toBe(144)
   })
 
-  it('轮播池合计 116 所 = 29 / 34 / 30 / 23（= 总规模 − 军队院校 − C/C- 档院校）', () => {
+  it('轮播池合计 137 所 = 29 / 34 / 30 / 44（= 总规模 − 军队院校 − C/C- 档院校）', () => {
     const pools = SPECS.map((s) => {
       const lib = LIBS.get(s.code)!
       return (lib.universities as University[]).filter((u) => u.inRotation === true).length
     })
-    expect(pools).toEqual([29, 34, 30, 23])
-    expect(pools.reduce((a, b) => a + b, 0)).toBe(116)
-    // 被排除的共 6 所 = 4 所军队院校 + 2 所 C 档院校（0810 fudan / 0816 neu）
-    expect(122 - 116).toBe(6)
+    expect(pools).toEqual([29, 34, 30, 44])
+    expect(pools.reduce((a, b) => a + b, 0)).toBe(137)
+    // 被排除的共 7 所 = 5 所军队院校 + 2 所 C 档院校（0810 fudan / 0816 neu）
+    expect(144 - 137).toBe(7)
   })
 
   it('四个库的院校名单与证据库 selection.phase1.schools 逐条一致（不多不少）', () => {

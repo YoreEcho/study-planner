@@ -94,6 +94,13 @@ interface UniversityLibrarySettingsProps {
   onClearBrandOverride: (universityId: string) => Promise<void>
 }
 
+/**
+ * 表格总列数 —— 分组标题行要横跨整表。
+ * ⚠️ 改表格列时**必须**同步改这里，否则分组标题只盖住前 N 列，右边露出空白。
+ * 计数依据下方 <TableHead>：院校 / 学科评估 / 档位 / 软科 2025 / QS 2027 / 配色 / 轮换 / 自定义图 / 操作 = 9。
+ */
+const TABLE_COLSPAN = 9
+
 /** 合法手填色号：#RRGGBB（严格 6 位，与主进程校验一致） */
 const BRAND_HEX_RE = /^#[0-9a-fA-F]{6}$/
 
@@ -265,6 +272,59 @@ function renderQs(uni: University): React.ReactNode {
   if (uni.qsRank === undefined && uni.qsRankBand === undefined) return '—'
   return '不参与'
 }
+
+/** 渲染序列里的一项：分组标题，或一所院校（判别联合，替代提取 Row 组件） */
+type RotationRowItem =
+  | {
+      kind: 'group'
+      key: string
+      title: string
+      count: number
+      note: string
+      barColor: string
+      hint?: string
+    }
+  | { kind: 'row'; key: string; uni: University }
+
+/**
+ * V4.1：分组标题行（「每日轮换池」/「未加入轮换」）。
+ *
+ * 语义：这是**纯视觉分组辅助**，不是一所院校。它活在 <tbody> 里，读屏软件会当成
+ * 一行数据念出来（"每日轮换池 29 所" 后面紧跟真正的院校行，反而更乱）。
+ * 故整行 role="presentation" + 单元格 aria-hidden，让辅助技术直接跳过。
+ * 分组信息本身不丢：每行「轮换」列的开关已有 `aria-label={`${uni.name} 参与每日轮换`}`，
+ * 读屏用户逐行听开关状态即可知道分组。
+ */
+const GroupTitleRow: React.FC<{
+  /** 组名，如「每日轮换池」 */
+  title: string
+  /** 该组院校数（已筛选后的数量） */
+  count: number
+  /** 组说明，如「每日自动轮换」 */
+  note: string
+  /** 竖条颜色：轮换组用品牌色，非轮换组用 --line 弱化 */
+  barColor: string
+  /** 右侧灰字补充说明；为空则不渲染（避免空元素占位） */
+  hint?: string
+}> = ({ title, count, note, barColor, hint }) => (
+  <TableRow
+    role="presentation"
+    sx={{ '& td': { py: 0.5, borderBottom: '1px solid var(--line-2)', bgcolor: 'transparent' } }}
+  >
+    <TableCell colSpan={TABLE_COLSPAN} aria-hidden="true" sx={{ py: 0.5 }}>
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+        <Box sx={{ width: 3, height: 14, borderRadius: '2px', flex: 'none', bgcolor: barColor }} />
+        <Box sx={{ fontSize: 12, fontWeight: 700, color: 'var(--ink-2)' }}>{title}</Box>
+        <Box sx={{ fontSize: 11, color: 'var(--muted)' }}>
+          {count} 所 · {note}
+        </Box>
+        {hint !== undefined && (
+          <Box sx={{ ml: 'auto', fontSize: 11, color: 'var(--muted)' }}>{hint}</Box>
+        )}
+      </Box>
+    </TableCell>
+  </TableRow>
+)
 
 const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
   universities,
@@ -520,6 +580,55 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
     return <span style={{ color: 'var(--muted)' }}>{tierMissingText()}</span>
   }
 
+  /**
+   * V4.1：把 `universities` 摊平成「分组标题 + 院校行」交错的渲染序列。
+   *
+   * 为什么摊平而不是「两个 map + 提取 Row 组件」：
+   *   院校行那段 JSX 有 200+ 行、内部引用了 tierMap / customImages / brandOverrides /
+   *   busyId 等一大堆闭包变量。提取成独立组件要手工搬十几条 props，搬错一处就是
+   *   静默的渲染异常。摊平后**院校行的 JSX 一个字符都不用改**，只在 map 回调开头
+   *   多加一个「这一项是标题就 return 标题」的分支 —— 破坏面最小。
+   *
+   * ★ 刻意**不在这里排序**：`universities` 已在 SettingsView.tsx 的
+   *   visibleUniversities 里按 `inRotation` 排好序（轮换在前），本组件只做**切分**。
+   * ★ 按**筛选后**的结果切分（prop 本身就是筛选后的列表），所以搜索某一所时
+   *   计数天然是筛选后的数量，不会出现「每日轮换池 · 0 所」的空标题。
+   * ★ 空组整组不渲染（连标题一起省掉）。
+   */
+  const rotationRows = useMemo<RotationRowItem[]>(() => {
+    const rot: University[] = []
+    const off: University[] = []
+    for (const u of universities) {
+      if (u.inRotation === true) rot.push(u)
+      else off.push(u)
+    }
+    const items: RotationRowItem[] = []
+    if (rot.length > 0) {
+      items.push({
+        kind: 'group',
+        key: '__group_rot__',
+        title: '每日轮换池',
+        count: rot.length,
+        note: '每日自动轮换',
+        barColor: 'var(--brand)',
+        hint: '置顶显示'
+      })
+    }
+    for (const u of rot) items.push({ kind: 'row', key: u.id, uni: u })
+    if (off.length > 0) {
+      items.push({
+        kind: 'group',
+        key: '__group_off__',
+        title: '未加入轮换',
+        count: off.length,
+        note: '仍可手动设为当前',
+        barColor: 'var(--line)'
+      })
+    }
+    for (const u of off) items.push({ kind: 'row', key: u.id, uni: u })
+    return items
+  }, [universities])
+
   return (
     <Card variant="outlined" sx={{ mt: 2 }}>
       <CardContent>
@@ -704,7 +813,27 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
               </TableRow>
             </TableHead>
             <TableBody>
-              {universities.map((uni) => {
+              {/*
+               * 「每日轮换池置顶」分组渲染。
+               *
+               * rotationRows 已把「分组标题 + 院校行」摊平成一个交错序列
+               * （见上方 useMemo 的注释：为什么不提取 Row 组件）。
+               * 这里只有一个 map —— 院校行那 200+ 行 JSX 原样保留在回调里。
+               */}
+              {rotationRows.map((item) => {
+                if (item.kind === 'group') {
+                  return (
+                    <GroupTitleRow
+                      key={item.key}
+                      title={item.title}
+                      count={item.count}
+                      note={item.note}
+                      barColor={item.barColor}
+                      {...(item.hint !== undefined ? { hint: item.hint } : {})}
+                    />
+                  )
+                }
+                const uni = item.uni
                 const rb = resolveBrand(uni.brand)
                 const override = brandOverrides[uni.id]
                 const hasOverride = !!override && (override.primary !== null || override.secondary !== null)
@@ -719,7 +848,31 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
                  */
                 const gateBlocked = uni.disciplineLevel === 'C' || uni.disciplineLevel === 'C-'
                 return (
-                  <TableRow key={uni.id} hover>
+                  <TableRow
+                    key={item.key}
+                    hover
+                    sx={{
+                      /**
+                       * 视觉突出信号①：左竖条。
+                       * ★ 用 inset box-shadow 而**不是** border-left ——
+                       *   border-left 会给这一行多 3px 宽度，导致「有竖条的行比没竖条的行宽」，
+                       *   同一张表里列对不齐、整张表看着向左偏。inset 阴影不占布局宽度。
+                       * 轮换池用品牌色，非轮换组用 --line 弱化（仍保留分组边界感）。
+                       */
+                      boxShadow: uni.inRotation === true
+                        ? 'inset 3px 0 0 var(--brand)'
+                        : 'inset 3px 0 0 var(--line)',
+                      /**
+                       * 视觉突出信号②：轮换行底色 #f2f6fc。
+                       * 比 --brand-tint(#E8EEF9) 更淡 —— 轮换池动辄 29 行，
+                       * 用 tint 会在长表里显出一条很重的色带。
+                       * 只给轮换行上色，非轮换行保持纸白，两组对比靠「色带 + 竖条」叠加。
+                       */
+                      bgcolor: uni.inRotation === true ? '#f2f6fc' : 'transparent',
+                      // hover 保持与常态一致的深浅关系（否则悬停时色带会闪一下消失）
+                      '&:hover': { bgcolor: uni.inRotation === true ? '#e8eef9' : 'action.hover' }
+                    }}
+                  >
                     {/* 院校：中文名 + 英文简称 + 校训 + 自定义图文件名（4 行视觉层级） */}
                     <TableCell>
                       <Box sx={{ fontWeight: 600, fontSize: 13 }}>{uni.name}</Box>

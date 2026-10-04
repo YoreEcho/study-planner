@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 const rootDir = path.dirname(fileURLToPath(import.meta.url))
 
 /**
- * Vite 配置：双页入口（index.html 主窗口 + reminder.html 提醒小窗）
+ * Vite 配置：三页入口（index.html 主窗口 + reminder.html 提醒小窗 + widget.html 桌面挂件）
  * base:'./' 保证 Electron loadFile 相对路径加载
  * vitest 配置内嵌：electron 模块在测试中别名到 tests/electron-stub.ts
  */
@@ -18,7 +18,10 @@ export default defineConfig({
     rollupOptions: {
       input: {
         index: path.resolve(rootDir, 'index.html'),
-        reminder: path.resolve(rootDir, 'reminder.html')
+        reminder: path.resolve(rootDir, 'reminder.html'),
+        // V4.1 阶段 1：桌面挂件（透明置顶小窗）。产物 dist/widget.html 已被
+        // electron-builder.yml 的 `dist/**` 白名单覆盖，无需额外配置。
+        widget: path.resolve(rootDir, 'widget.html')
       }
     }
   },

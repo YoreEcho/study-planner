@@ -54,7 +54,14 @@ const BASE_PREFS: UiPrefs = {
   bgAutoCarousel: false,
   bgCarouselSeconds: 60,
   courseAdvanceMinutes: 0,
-  cropperPath: null
+  cropperPath: null,
+  // V4.1 阶段 4：挂件三字段 + 位置记忆（normalizeUiPrefs 总会补全，此处给合法基准值）
+  widgetEnabled: true,
+  widgetCollapsed: false,
+  widgetPos: null,
+  widgetSections: { schedule: true, countdown: true, focus: true },
+  // V4.1 阶段 4 · 轮盘：默认 25 分钟（normalizeUiPrefs 对老档 / 非法值同样补 25）
+  widgetFocusMinutes: 25
 }
 
 const TSINGHUA_CARD: UiColorCard = {

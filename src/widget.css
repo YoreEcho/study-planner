@@ -1,0 +1,551 @@
+/* =============================================================
+ * 桌面挂件样式（V4.1 阶段 2~4）
+ * ---------------------------------------------------------------
+ * ★ 数值全部逐项照抄视觉稿 悬浮窗UI视觉稿_study-planner.html:107-255，
+ *   不自行发挥。令牌一律取 src/theme/tokens.css + v3.css 的既有变量，
+ *   **不写死任何 DPR 放大倍数**（用户决策③：全用 px 令牌，由 Chromium 按 DPR 缩放）。
+ *
+ * 冲突③的落地：头部声明 -webkit-app-region:drag 后，
+ *   区域内所有交互元素必须显式 -webkit-app-region:no-drag，否则点击被拖拽吞掉。
+ *   本文件对每一个 button / input / chip 都写了 no-drag。
+ * ============================================================= */
+
+/* ---------- 根容器（.v3-widget 契约消费 --widget-alpha）---------- */
+.wg-root {
+  /* 冲突④：transparent 窗下 1px 亮 border 贴圆角会显黑边 → 改用内描边 outline */
+  outline: 1px solid rgba(226, 222, 233, 0.9);
+  outline-offset: -1px;
+  border-radius: var(--r-lg);
+  /* hasShadow:false 下阴影由 CSS 提供（稿子 :111） */
+  box-shadow: 0 10px 30px rgba(25, 49, 95, 0.22), 0 2px 6px rgba(25, 49, 95, 0.1);
+  background: var(--card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  font-size: var(--fs-md);
+  color: var(--text);
+  /* 宽度由窗口给，V4.2 起窗口宽度**锁死 320**（resizable:false）。
+     高度由内容自然撑开，不写 height:100% —— 写死 100% 会让内容超出时被裁，
+     这正是 N1 的第二个成因。窗口高度由 widget.tsx 实测内容后回报主进程贴合，
+     主进程再夹到 [101, min(490, 屏幕可用高-48)]。 */
+  width: 100%;
+  height: auto;
+  /* 兜底：主进程贴合生效前的那一两帧里，根容器至少铺满窗口，不露出透明缺口。
+     ★ 不能改成 height:100% —— 那会把「窗口被外部改大」变成永久空白。 */
+  min-height: 100%;
+}
+
+/* ---------- 头部：品牌蓝渐变 + 拖拽区（稿子 :121-127）---------- */
+.wg-hd {
+  height: 36px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-3) 0 var(--sp-4);
+  background: linear-gradient(100deg, var(--brand-deep) 0%, var(--brand) 58%, var(--brand-2) 100%);
+  color: #ffffff;
+  -webkit-app-region: drag;
+}
+.wg-hd .wk {
+  font-size: var(--fs-micro);
+  opacity: 0.9;
+  letter-spacing: 0.3px;
+}
+.wg-hd .sp { flex: 1; }
+
+/* 冲突③：头部三个图标按钮必须解除拖拽区，否则点击被吞 */
+.wg-icobtn {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--r-xs);
+  border: none;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 11px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  -webkit-app-region: no-drag;
+}
+.wg-icobtn:hover { background: rgba(255, 255, 255, 0.3); }
+
+/* ---------- 主体（稿子 :138）---------- */
+/*
+ * ★★ N1 根治点：主体**不再**是「固定窗口高 + 裁剪」的滚动容器 ━━━━━━━━━━━━━
+ *   旧样式：flex:1 + min-height:0 + overflow-y:auto，且窗口高被硬编码成 420。
+ *   后果：四模块全开时内容自然高度 > 420，超出部分被裁掉并与底栏重叠 →
+ *        「开始专注 / 重置」按钮的 top/bottom 落在 .wg-bd 可视区之外，
+ *        既看不见也点不到（实测被裁 34.7px，150% 缩放下扩大到 192px）。
+ *   现在：高度由**内容自然撑开**（flex: none，不裁剪），窗口高度则由
+ *   widget.tsx 用 ResizeObserver 实测本元素高度后经 widget:autoFit 回报主进程，
+ *   由主进程 setContentSize 贴合 —— 「内容决定窗口」，而非「窗口裁剪内容」。
+ *   ⚠️ overflow 仍保留 hidden 作为兜底：万一某帧窗口还没贴合上，
+ *      不至于让内容溢出到窗口外产生视觉破口（也不会出现滚动条）。
+ *   ★ 但它同时是「静默裁切」的元凶：一旦窗口比内容矮，超出部分直接消失、
+ *     不留任何滚动条，用户只会看到"下面被砍了"。V4.2 起widget.tsx 已补
+ *     window resize 监听（窗口被改小也重新上报），裁切可自愈。
+ */
+.wg-bd {
+  padding: var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  /* flex:none = 高度由内容决定，不被窗口拉伸也不被压缩 */
+  flex: none;
+  overflow: hidden;
+}
+
+/* 模块区块的灰色小标签。
+   ★ V4.2 只删了「下一节」那一处节点（用户反馈措辞奇怪），
+     专注模块的「专注计时 / 专注中」标签仍在用本类，故规则必须保留。
+     误删会让专注模块标题退回 14px 正文大小、与视觉稿不符。 */
+.wg-label {
+  font-size: var(--fs-micro);
+  color: var(--muted);
+  letter-spacing: 0.6px;
+  font-weight: 500;
+  /* ★ 行高与下边距在 V4.3.3 被下调到 12 / 0，用来抵消常驻三行轮盘多占的 44px。
+     离屏探针实测：回收前窗口 512px（超WIDGET_MAX_H=490），回收后 466px。
+     ★ 必须钉死 line-height（不能写 normal）：行盒高度会随兄弟节点数量抖动，
+     实测在 14↔16px 之间跳，把 .wg-focus 整体下推 2px → 数字 y 300→302。 */
+  line-height: 12px;
+  margin-bottom: 0;
+}
+
+.wg-divider {
+  height: 1px;
+  background: var(--line-2);
+  margin: 2px 0;
+  flex: none;
+}
+
+/* ---------- 模块1：下一节（稿子 :145-156）---------- */
+.wg-next {
+  background: var(--line-3);
+  border-radius: var(--r-md);
+  padding: var(--sp-3);
+  /* ★ V4.3.3 必须允许 .t 折行：本模块高度是 auto，不封顶就会把下方内容整体下推。
+     真实课程名（「数字信号处理」「大学物理（下册）」「马克思主义基本原理」）
+     在 264px 可用宽下都只有一行，但**用户自建的长名字会折**（实测 24 字→ 2 行，
+     +20.8px），而 V4.3.3 高度回收后窗口余量只剩 490 − 466 = 24px ——
+     折 3 行就超限，底栏被 .wg-bd{overflow:hidden} 静默裁掉。
+     所以「最多两行 + 超出省略」是**必需**的高度上界，不是可选的美化。 */
+  min-width: 0;
+}
+.wg-next .t {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  line-height: 1.3;
+  /* ★ 高度上界：最多两行（2 × 20.8 = 41.6px），超出打省略号。
+     -webkit-box + line-clamp 是唯一能让「行数」变成「确定高度」的做法，
+     overflow:hidden 单用会按内容高度增长，起不到封顶作用。 */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  /* 长单词/URL 类课程名不折行时会横向溢出，必须允许断行 */
+  overflow-wrap: anywhere;
+}
+.wg-next .m {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  margin-top: 2px;
+}
+.wg-cd-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: var(--sp-2);
+}
+/* 焦点数字：28px/700，行高 1（稿子 :538 + :153；token --fs-2xl + --lh-display） */
+.wg-cd-num {
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  color: var(--brand);
+  line-height: var(--lh-display);
+  letter-spacing: -0.5px;
+}
+.wg-cd-unit { font-size: var(--fs-sm); color: var(--muted); }
+.wg-cd-pre { font-size: var(--fs-sm); color: var(--muted); margin-right: 2px; }
+
+/* ---------- 模块2：倒计日（稿子 :161-167）---------- */
+.wg-day {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--brand-tint);
+  border-radius: var(--r-md);
+  padding: 10px var(--sp-3);
+}
+.wg-day .n { font-size: var(--fs-md); font-weight: 500; }
+.wg-day .d { font-size: var(--fs-sm); color: var(--brand); }
+.wg-day .d b { font-size: var(--fs-lg); font-weight: 700; }
+
+/* ---------- 模块3：专注计时 ---------- */
+/* ★ V4.3.3：align-items 用 flex-start 而非 center —— 右侧常驻轮盘 72px 比左侧
+   进度环 56px 高，center 会把环压到轮盘垂直中间、上下都不齐。 */
+.wg-focus {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+}
+/* 56px：V4.3.3 从 64px 回收 8px（环是装饰，尺寸不影响信息量） */
+.wg-ring { width: 56px; height: 56px; flex: none; position: relative; }
+/* 选择态：进度环兼任「确定」按钮 */
+.wg-ring.picking { cursor: pointer; -webkit-app-region: no-drag; }
+.wg-ring.picking .rbg { stroke: var(--brand); }
+.wg-ring svg { transform: rotate(-90deg); }
+.wg-ring .rbg { fill: none; stroke: var(--line-2); stroke-width: 6; }
+.wg-ring .rf { fill: none; stroke: var(--brand); stroke-width: 6; stroke-linecap: round; }
+/* 计时中：环形转--ok 绿（稿子 :175 .rl） */
+.wg-ring .rf.running { stroke: var(--ok); }
+.wg-ring .txt {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--brand);
+}
+/* 选择态环心是 ✓ 而非百分比：此刻环已不是进度指示器。
+   .rbg 同时转品牌色（见上），所以 ✓ 必须是白字才有对比。16px 在 64px 环里不挤。 */
+.wg-ring .txt.ok { font-size: var(--fs-lg); color: #ffffff; }
+/* ★ V4.3.3：不再需要 position:relative —— 上一版 .tm 要当浮层轮盘的定位上下文，
+   常驻后轮盘自己就是 relative，且它与 .tm 是**互斥渲染**（计时中出数字，否则出轮盘），
+   两者永不共存。 */
+.wg-focus-mid { flex: 1; min-width: 0; }
+/* 倒计时数字：28px/700，与焦点数字同层，不制造第二视觉重心。
+   ★ 计时中才出现（V4.3.3），所以不再需要 [role='button'] 那套可点态样式，
+     也不需要 fit-content —— 空闲位被轮盘占着，数字的宽度由内容自然决定。 */
+.wg-focus-mid .tm {
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  /* ★ 与 .wg-wheel-row 的 28px 行高一致：两者互斥出现在同一个盒子里，
+     行高不等时父容器 align-items:flex-start 会让数字 y 与轮盘选中行差半个行高。 */
+  line-height: 28px;
+  letter-spacing: -0.5px;
+}
+.wg-focus-btns { display: flex; gap: var(--sp-2); margin-top: 6px; }
+
+.wg-btn {
+  flex: 1;
+  min-height: var(--hit-min);
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-2);
+  background: var(--card);
+  color: var(--text);
+  font-size: var(--fs-sm);
+  font-family: inherit;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+.wg-btn:hover { background: var(--hover-wash); }
+.wg-btn.primary {
+  background: linear-gradient(100deg, var(--brand) 0%, var(--brand-2) 100%);
+  color: #ffffff;
+  border: none;
+  font-weight: 500;
+}
+
+/* ---------- 底栏（稿子 :196-210）---------- */
+.wg-ft {
+  display: flex;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4);
+  border-top: 1px solid var(--line-2);
+  background: var(--card);
+  flex: none;
+}
+.wg-ft .quick {
+  flex: 1;
+  min-height: 32px;
+  border-radius: var(--r-sm);
+  border: 1px dashed var(--brand);
+  background: var(--brand-tint);
+  color: var(--brand);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+.wg-ft .open {
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-2);
+  background: var(--card);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  font-family: inherit;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+
+/* =============================================================
+ * 折叠态 · 方案 B 统一骨架（视觉稿 :236-266）
+ * ---------------------------------------------------------------
+ * 三种信息源（今日日程 / 倒计日 / 专注计时）共用同一套壳，只换竖条颜色与文案：
+ *   左侧 4px 满高竖条（来源标识）+ 白底 + 双行结构
+ *   上行 up：11px 灰标签 —— 交代语境（下一节时间地点 / 今日无课 / 专注中）
+ *   下行 dn：主名 nm 16px/700 深色 + 焦点数字 n 28px 品牌色 + 单位 u
+ *
+ * ★★ 为什么不用「整条淡底」来突出（这是用户两轮不满意后才改定的）━━━━━━━━━━━━
+ *    白底 + 竖条在桌面上更低调，且不与展开态卡片（--brand-tint 底色）抢视觉；
+ *    真正的「突出」来自**焦点层**：把数字从 14px 混排提到 28px 独立视觉重心，
+ *    并把日子名从 11px 灰次级标签提到 16px/700 标题层 —— 是层级重分配，不是放大色块。
+ * ============================================================= */
+/* 竖直色条必须有定位参照：挂在根容器上，被 .wg-root 的 overflow:hidden 裁成圆角 */
+.wg-cb { position: relative; }
+.wg-cb::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: var(--brand);
+  z-index: 3;
+}
+/* ③ 专注计时：竖条转绿区分来源（沿用 --ok，不新增色值） */
+.wg-cb.mode-ok::before { background: var(--ok); }
+/* 三模块全关：没有信息源可标，转中性灰（沿用 --line-2） */
+.wg-cb.mode-off::before { background: var(--line-2); }
+
+.wg-collapsed {
+  /* 折叠态就是这一行，高度固定 56（稿子 :536），不参与内容撑高 */
+  height: 56px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  /* 左侧给竖条让位：--sp-5 而不是 --sp-4 */
+  padding: 0 var(--sp-4) 0 var(--sp-5);
+  -webkit-app-region: drag;
+  min-width: 0;
+}
+/* 双行容器：flex 子项必须 min-width:0，否则长名字会撑破 320px（ellipsis 才生效） */
+.wg-cd-stack { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
+.wg-cd-stack .up {
+  font-size: var(--fs-micro);
+  color: var(--muted);
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wg-cd-stack .dn { display: flex; align-items: baseline; gap: 6px; line-height: 1; min-width: 0; }
+.wg-cd-stack .dn .nm {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  /* flex:0 1 auto = 可被压缩但不被拉伸；配合 min-width:0 才真的能 ellipsis */
+  min-width: 0;
+  flex: 0 1 auto;
+}
+.wg-cd-stack .dn .n {
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  color: var(--brand);
+  letter-spacing: -0.5px;
+  flex: none;
+}
+.wg-cd-stack .dn .u { font-size: var(--fs-sm); color: var(--brand); font-weight: 500; flex: none; }
+.wg-cb.mode-ok .dn .n,
+.wg-cb.mode-ok .dn .u { color: var(--ok); }
+.wg-cb.mode-off .dn .nm { color: var(--muted); }
+.wg-collapsed .wg-exp {
+  border: none;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 11px;
+  font-family: inherit;
+  flex: none;
+  -webkit-app-region: no-drag;
+}
+
+/* ---------- 快捷添加态（稿子 :230-249）---------- */
+.wg-add-box { display: flex; flex-direction: column; gap: var(--sp-3); }
+/* 冲突②③：输入框必须 no-drag，否则既拖不动窗口也点不中 */
+.wg-add-inp {
+  width: 100%;
+  min-height: 34px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--brand);
+  padding: 6px 10px;
+  font-size: var(--fs-md);
+  font-family: inherit;
+  outline: none;
+  background: var(--card);
+  color: var(--text);
+  -webkit-app-region: no-drag;
+}
+.wg-add-inp::placeholder { color: var(--muted); }
+.wg-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.wg-chip {
+  font-size: var(--fs-micro);
+  padding: 4px 10px;
+  border-radius: var(--r-full);
+  border: 1px solid var(--line-2);
+  background: var(--card);
+  color: var(--muted);
+  cursor: pointer;
+  font-family: inherit;
+  -webkit-app-region: no-drag;
+}
+.wg-chip.on {
+  background: var(--brand-tint);
+  border-color: var(--brand);
+  color: var(--brand);
+  font-weight: 500;
+}
+.wg-add-meta { display: flex; gap: var(--sp-2); }
+.wg-add-meta input {
+  flex: 1;
+  min-width: 0;
+  min-height: 30px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-2);
+  padding: 4px 8px;
+  font-size: var(--fs-sm);
+  font-family: inherit;
+  outline: none;
+  background: var(--card);
+  color: var(--text);
+  -webkit-app-region: no-drag;
+}
+.wg-add-err { font-size: var(--fs-micro); color: #d93025; }
+
+/* ---------- 空态（稿子 :252-255）---------- */
+.wg-empty { text-align: center; padding: var(--sp-5) var(--sp-4); color: var(--muted); }
+.wg-empty .ic { font-size: 26px; opacity: 0.5; }
+.wg-empty .t { font-size: var(--fs-md); margin-top: var(--sp-2); }
+.wg-empty .s { font-size: var(--fs-micro); margin-top: 2px; }
+
+/* =============================================================
+ * 专注时长轮盘 · V4.3.3 常驻三行态
+ * ---------------------------------------------------------------
+ * ★★ 形态变更：浮层迷你（28px 只露一行）→ **常驻三行（72px）** ━━━━━━━━━━
+ *   用户反馈「数字位置还是改变了」+「不用点击，直接将轮盘放在卡片中」。
+ *   复盘：上一版浮层方案保住了 .tm 的**元素盒**，但用户看到的是**墨迹** ——
+ *   浮层盖住数字、.tm 隐藏后，「25:00」变成「25」本身就是内容替换，观感必然变。
+ *   「位置不变」这个承诺在「点开→收起」这组状态下本身就不成立。
+ *   改为常驻三行后，轮盘就是卡片里的一等内容，不再有开合状态，也就不需要该承诺。
+ *
+ * ★ 高度代价：可视高 28 → 72（+44px）。窗口实测 468 → 512，**超过 WIDGET_MAX_H(490)**，
+ *   必须同步压缩下方（.wg-label / .wg-focus-btns 的行高与间距），见文件末尾 V4.3.3 段。
+ *
+ * ★★ .wg-wheel 的 `-webkit-app-region: no-drag` 是刚需，不是可选优化 ━━━
+ *   本窗口无边框，可拖区域靠 drag 声明而来；
+ *   轮盘若继承 drag，按住上下拖就变成「拖动整个挂件窗口」而不是滚动数值
+ *   （实测表现：数字纹丝不动、挂件跟着鼠标跑）。
+ * ============================================================= */
+/* =============================================================
+ * ★★ 形态变更：浮层迷你（28px 只露一行）→ **常驻三行（72px）** ━━━━━━━━━━
+ *   用户反馈「数字位置还是改变了」+「不用点击，直接将轮盘放在卡片中」。
+ *   复盘：上一版浮层方案保住了 .tm 的**元素盒**，但用户看到的是**墨迹** ——
+ *   浮层盖住数字、.tm 隐藏后，「25:00」变成「25」本身就是内容替换，观感必然变。
+ *   「位置不变」这个承诺在「点开→收起」这组状态下本身就不成立。
+ *   改为常驻三行后，轮盘就是卡片里的一等内容，不再有开合状态，也就不需要该承诺。
+ *
+ * ★ 72px 的构成要说清楚：它不是「3 个整行」（那是 84），
+ *   而是**完整 2 行 + 上下各露 22px** —— 露出的那两条正是渐隐要压的邻行。
+ *   正因为 72 % 28 = 16 ≠ 0，上下才必然是「一部分」而不是「一整行」。
+ *   TSX 的 WHEEL_VIS_H 必须写**字面量 72**（曾误写成 WHEEL_ROW_H * 3 → 84，
+ *   与下面的 band top:22 差 6px，数字浮在底衬边缘；探针抓不到，只有静态护栏能抓）。
+ *
+ * ★ 高度代价：可视高 28 → 72（+44px）。窗口实测 468 → 512，**超过 WIDGET_MAX_H(490)**，
+ *   必须同步压缩下方（.wg-label / .wg-focus-btns 的行高与间距），见文件末尾 V4.3.3 段。
+ *
+ * ★★ .wg-wheel 的 `-webkit-app-region: no-drag` 是刚需，不是可选优化 ━━━
+ *   本窗口无边框，可拖区域靠 drag 声明而来；
+ *   轮盘若继承 drag，按住上下拖就变成「拖动整个挂件窗口」而不是滚动数值
+ *   （实测表现：数字纹丝不动、挂件跟着鼠标跑）。
+ * ============================================================= */
+.wg-wheel {
+  /* ★★★ 常驻三行：可视高 72px，上下行各露一部分 + 渐隐。
+     必须是 relative（文档流内）而不是 absolute —— 常驻态要真实占位。
+     本值必须与 TSX 的 WHEEL_VIS_H 严格相等（护栏会断言）。 */
+  position: relative;
+  height: 72px;
+  overflow: hidden;
+  cursor: grab;
+  -webkit-app-region: no-drag;
+  user-select: none;
+}
+.wg-wheel.dragging { cursor: grabbing; }
+/* 选中行底衬：与数字同宽贴左，避免「底衬铺满212px、数字缩在左角」的怪相。 */
+.wg-wheel-band {
+  position: absolute;
+  left: 0;
+  /* ★ 停留位 22 = (72 - 28) / 2，与 TSX 的 WHEEL_VIS_TOP 同一事实。
+     底衬必须压在**正中那一行**上；写成 0 会让它压在被裁掉的上半行。 */
+  top: 22px;
+  width: fit-content;
+  min-width: 46px;
+  height: 28px;
+  background: var(--brand-tint);
+  border-radius: var(--r-sm);
+  z-index: 0;
+}
+.wg-wheel-list { position: relative; z-index: 1; transition: transform 140ms cubic-bezier(0.2, 0, 0.2, 1); }
+/* 拖拽中要跟手：关掉过渡，否则每一帧都在追赶动画 */
+.wg-wheel-list.dragging { transition: none; }
+/* ★ 字号 28px：用户反馈「轮盘字体太小」。与 .tm 同号 → 视觉上「数字大小不变」。 */
+.wg-wheel-row {
+  height: 28px;
+  line-height: 28px;
+  /* ★★★ 必须是 left，不能是 center —— 这是「点击后数字位置不变」的真凶 ━━━
+     离屏探针量**文字墨迹盒**（Range.measureText）实测：
+       空闲「25:00」ink 起点 x=92，轮盘「25」ink 起点 x=181.23 → 右移 89px
+     根因：.tm 是 text-align:start（贴左），.wg-wheel-row 曾是 center
+     （在 212px 宽的容器里居中 → 起点随字数变化）。
+     上一版探针量的是**元素盒**（两态都是 x=92 w=212/74.57），所以误报「不变」——
+     教训：验证「可见内容位置」必须量那个内容的墨迹盒，容器不动 ≠ 用户看到的东西不动。
+     left + 下面的 padding-left 让各档数字**左边缘对齐**，滚轮时不再左右跳。 */
+  text-align: left;
+  padding-left: 2px;
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: -0.5px;
+}
+.wg-wheel-row.sel { color: var(--brand); }
+/* 上下渐隐制造纵深：可视高 72px，上下行各露 22px。
+   ★ 中间两格用 transparent 而不是 rgba(255,255,255,0)：后者是**白色**半透明，
+     深色主题下会在卡片上糊出一层白雾；transparent 与底色无关，两种主题都对。
+   ★★ 百分比必须 ≥ 22/72 = 30.6% 才能真正盖住被裁的邻行 ━━━━━━━━━━━━━━━━━
+     之前写 26%（= 18.7px）→ 邻行还有 3.3px 露在渐隐之外，
+     而 28px 字号在 28px 行盒里墨迹向上溢出约 4px（探针实测 inkVsBox = -0.33，
+     墨迹盒比行盒高 8.67px）—— 于是上一行数字**压在底衬上沿**，看着像底衬盖偏了。
+     改 32% / 68% 后上下各盖 23px > 22px，邻行被完全压掉。 */
+.wg-wheel-fade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(180deg,
+    var(--card) 0%, var(--card) 8%,
+    transparent 32%, transparent 68%,
+    var(--card) 92%, var(--card) 100%);
+}
+/* =============================================================
+ * V4.3.3 常驻三行轮盘的高度回收（**已内联到各自的基础规则，此处仅留账本**）
+ * ---------------------------------------------------------------
+ * 轮盘可视高 28 → 72（+44px），窗口实测 468 → 512，**超 WIDGET_MAX_H(490) 22px**。
+ * 不回收的话底部被 .wg-bd{overflow:hidden} 静默裁掉「重置」按钮——
+ * 这正是 V4.2 踩过的「展开后显示不全」，绝不能重演。
+ *
+ * 回收明细（每一步都已改在基础规则里，避免「文件末尾覆盖式补丁」这种易腐化写法）：
+ *   ① .wg-focus-btns margin-top 12 → 6省 6px
+ *   ② .wg-ring 64 → 56（进度环本就是装饰）省 8px
+ *   ③ .wg-label margin-bottom 2 → 0、line-height 14 → 12          省 4px
+ * 探针实测：contentH 512 → 466，innerHeight 466，低于 490。
+ * ★ 若日后再次上调轮盘行数，**不要下调 WIDGET_MAX_H(490)**，
+ *   先从这里继续回收（下一步候选：.wg-divider 的 1px×2）。
+ * ============================================================= */

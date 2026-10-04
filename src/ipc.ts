@@ -125,6 +125,14 @@ export const uniToday = (dateStr: string): Promise<TodayUniversity> =>
 /** 设置页院校库数据源（全 20 所，含 inRotation=false） */
 export const uniList = (): Promise<University[]> => invokeTyped<University[]>('uni:list')
 
+/**
+ * 「所在学校」下拉的选项来源：四专业院校库并集的校名（已去重，**未排序**）。
+ *
+ * ★ 与 `uniList` 的区别：uniList 只给当前专业；本通道给全部四个专业，
+ *   供「新用户选学校」覆盖四专业所有学校。排序由 `buildSchoolOptions` 负责。
+ */
+export const uniListAllNames = (): Promise<string[]> => invokeTyped<string[]>('uni:listAllNames')
+
 /** 导入 JSON 后整体替换（校验：非空数组、id 唯一、name 非空） */
 export const uniReplaceAll = (list: University[]): Promise<University[]> =>
   invokeTyped<University[]>('uni:replaceAll', list)
@@ -295,6 +303,85 @@ export const uiGetPrefs = (): Promise<UiPrefs> => invokeTyped<UiPrefs>('ui:getPr
 /** 保存 UI 偏好（部分更新；返回实际写入值） */
 export const uiSetPrefs = (partial: Partial<UiPrefs>): Promise<UiPrefs> =>
   invokeTyped<UiPrefs>('ui:setPrefs', partial)
+
+// ===== V4.1 · 桌面挂件 widget:*（9 个）=====
+
+/** 显示桌面挂件（懒建→ 显示） */
+export const widgetShow = (): Promise<void> => invokeTyped<void>('widget:show')
+
+/** 隐藏桌面挂件 */
+export const widgetHide = (): Promise<void> => invokeTyped<void>('widget:hide')
+
+/** 切换挂件可见性；返回切换后的可见性 */
+export const widgetToggle = (): Promise<boolean> => invokeTyped<boolean>('widget:toggle')
+
+/** 落盘当前挂件位置 / 尺寸（拖动或缩放结束后调用） */
+export const widgetSaveBounds = (): Promise<void> => invokeTyped<void>('widget:saveBounds')
+
+/** 折叠 / 展开挂件（主进程负责 320×420 ↔ 320×56 的尺寸切换） */
+export const widgetSetCollapsed = (collapsed: boolean): Promise<void> =>
+  invokeTyped<void>('widget:setCollapsed', { collapsed })
+
+/**
+ * ★ 冲突②：展开快捷添加输入态时传 true（主进程 setFocusable(true)+focus()），
+ *   收起后传 false 复原「不抢焦点」。不改这里快捷添加就打不出字。
+ */
+export const widgetSetInputMode = (enabled: boolean): Promise<void> =>
+  invokeTyped<void>('widget:setInputMode', { enabled })
+
+/**
+ * 唤起主窗口。
+ *
+ * @param target `'settings'` 打开设置页（挂件头部「设置」按钮）；
+ *   `'main'` 关掉设置页并回到今日主页（挂件底栏「主界面」按钮）。
+ *   省略时等同 `'settings'`（旧调用方兼容）。
+ *
+ * ★ V4.3：底栏「主界面」此前调的是本函数且不带参，打开的是设置页 ——
+ *   用户反馈「主界面打开是设置界面，不是主界面」。根因就是漏了这个参数。
+ */
+export const widgetOpenSettings = (target: 'settings' | 'main' = 'settings'): Promise<void> =>
+  invokeTyped<void>('widget:openSettings', { target })
+
+/** 重置挂件位置到视觉稿默认值（设置页「重置位置」） */
+export const widgetResetPos = (): Promise<void> => invokeTyped<void>('widget:resetPos')
+
+/**
+ * 通知挂件重拉数据（阶段 3 刷新机制）。
+ * 课程/计划变更无任何 M→R 广播，故由主界面在数据变更后主动调用一次。
+ */
+export const widgetNotifyRefresh = (): Promise<void> => invokeTyped<void>('widget:notifyRefresh')
+
+/**
+ * 请求挂件窗口贴合内容高度（用户决策②：三个模块全关时不留一大块空白）。
+ *
+ * @param contentH **实测**的内容自然高度（CSS px，未乘 zoom）。主进程按
+ *   `getZoomFactor()` 换算成窗口高度。缺省时主进程沿用上次实测值。
+ *   ⚠️ 不要再在主进程侧按「模块数」猜高度 —— 那是 N1 裁切的根因。
+ */
+export const widgetAutoFit = (contentH?: number): Promise<void> =>
+  invokeTyped<void>('widget:autoFit', { contentH })
+
+/** 订阅「数据变更 → 重拉」（M→R：widget:refresh） */
+export function onWidgetRefresh(callback: () => void): () => void {
+  return api().on('widget:refresh', () => callback())
+}
+
+/** 订阅「打开设置页」（M→R：app:openSettings；挂件「设置」按钮触发） */
+export function onOpenSettings(callback: () => void): () => void {
+  return api().on('app:openSettings', () => callback())
+}
+
+/**
+ * 订阅「回到今日主页」（M→R：app:openHome；挂件底栏「主界面」按钮触发）
+ *
+ * ★ 与 onOpenSettings 分开：主窗口的处理是**相反方向**的 ——
+ *   openSettings 置 settingsOpen=true，openHome 要把它置回 false。
+ *   合并成一个带参事件的话，主窗口就得自己判断「上次是什么状态」，
+ *   反而更容易出「关了又开」这类 bug。
+ */
+export function onOpenHome(callback: () => void): () => void {
+  return api().on('app:openHome', () => callback())
+}
 
 /** 订阅窗口最大化状态变化（M→R）：win:maximizedChanged → boolean */
 export function onWindowMaximizedChanged(callback: (isMaximized: boolean) => void): () => void {

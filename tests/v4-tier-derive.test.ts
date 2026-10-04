@@ -132,19 +132,20 @@ function libNames(code: string): string[] {
 const ALLOWED_RATINGS = ['A+', 'A', 'A-', 'B+']
 
 describe('v4-tier-derive 新口径：四专业统一名次线 20', () => {
-  it('0810 / 0812 / 0839 / 0816 的 phase1.cutoff 全为 20', () => {
-    for (const code of CODES) {
+  it('phase1.cutoff：0810 / 0812 / 0839 为 20，0816 于 2026-10-04 放宽到 40', () => {
+    for (const code of ['0810', '0812', '0839']) {
       expect(discOf(code).selection?.phase1?.cutoff, `${code} 的 cutoff`).toBe(20)
     }
+    expect(discOf('0816').selection?.phase1?.cutoff).toBe(40)
   })
 
-  it('phase1.schools 规模 = 31 / 35 / 31 / 25，合计 122', () => {
+  it('phase1.schools 规模 = 31 / 35 / 31 / 47，合计 144', () => {
     expect(discOf('0810').selection?.phase1?.schools).toHaveLength(31)
     expect(discOf('0812').selection?.phase1?.schools).toHaveLength(35)
     expect(discOf('0839').selection?.phase1?.schools).toHaveLength(31)
-    expect(discOf('0816').selection?.phase1?.schools).toHaveLength(25)
+    expect(discOf('0816').selection?.phase1?.schools).toHaveLength(47)
     const total = CODES.reduce((n, c) => n + (discOf(c).selection?.phase1?.schools?.length ?? 0), 0)
-    expect(total).toBe(122)
+    expect(total).toBe(144)
   })
 })
 
@@ -191,13 +192,13 @@ describe('v4-tier-derive 新口径：B+ 门槛与 basic 档', () => {
     }
   })
 
-  it('basic 档分布：0839 / 0816 各 5 所；0810 / 0812 本轮 0 所', () => {
+  it('basic 档分布：0839 = 5 所、0816 = 26 所；0810 / 0812 本轮 0 所', () => {
     const basicOf = (code: string): string[] =>
       (discOf(code).selection?.phase1?.schools ?? [])
         .filter((s) => s.tier === 'basic')
         .map((s) => s.school)
     expect(basicOf('0839')).toHaveLength(5)
-    expect(basicOf('0816')).toHaveLength(5)
+    expect(basicOf('0816')).toHaveLength(26)
     expect(basicOf('0810')).toEqual([])
     expect(basicOf('0812')).toEqual([])
   })

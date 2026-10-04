@@ -1,6 +1,7 @@
 {
   "version": "2026.10-0812 r2",
   "updatedAt": "2026-10-02",
+  "libRevision": "1",
   "revision": "2026.10 rev.1 — 2026-10-02：以 public/universities-0810.json 为基底，复用其中已存在的 17 所院校（tsinghua / zju / hit / beihang / sjtu / pku / hust / ustc / bit / xidian / nwpu / seu / uestc / bupt / whu / sysu / nudt）的身份类字段 enName、motto、location、qsRank、qsRankBand、brand、colorSource、colorCalibrated、links（一字不改沿用），并按 0812 计算机科学与技术学科重构 intro、strengths、disciplineLevel、ruanke、inRotation；新建 nju（南京大学）、tongji（同济大学）、xjtu（西安交通大学）、scut（华南理工大学）、hnu（湖南大学）、ruc（中国人民大学）6 所。院校名单与数组顺序取自 public/discipline-rankings.json 的 disciplines[1]（0812）selection.phase1.schools，共 23 所。轮播池 22 所：国防科技大学为军队院校，不参与自动轮播（libraryOnly 1），仅在院校库中供用户手动「设为当前」。档位由证据库运行时推导，本文件不写 tier。 ｜ 2026.10 rev.2 — 2026-10-02：① 名次线由前 15 放宽到前 20（四个专业统一），BCMR2026 / BCSR2025 / GRAS2026 任一榜前 20 即入选；② 新增「101 计划」补充规则且仅作用于 0812：教育部计算机领域「101 计划」33 所试点高校即便没有榜单名次也全部收录，档位为 program101 且进入轮播池；③ 本轮补录 12 所（fudan 复旦大学 / bjtu 北京交通大学 / cqu 重庆大学 / dlut 大连理工大学 / ecnu 华东师范大学 / jlu 吉林大学 / sdu 山东大学 / tju 天津大学 / ucas 中国科学院大学 / csu 中南大学 / nuaa 南京航空航天大学 / szu 深圳大学），全库由 23 所增至 35 所，名单以 _target-lists.json 的 disciplines[0812].all 为准；④ 轮播池规则改为「凡入选都进池、只排除军队院校」：池内 34 所，libraryOnly 1，excluded 仅 nudt（国防科技大学）；⑤ 档位仍由证据库运行时推导，本文件任何条目都不写 tier；⑥ 既有 23 所的 intro / strengths / brand / links 等一律未改动。",
   "source": {
     "discipline": {

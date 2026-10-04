@@ -15,3 +15,12 @@ qa-*.txt
 _weeks_entry.ts
 _target-lists.json
 _tmp-*/
+
+# 阶段性验证留档（png 截图 + 调研取证，共约 7.7MB）
+# ★ 为什么要忽略：这些是「当时验证过」的证据，不是构建依赖也不是设计文档。
+#   入库会让仓库体积永久增长（git 历史无法真正删除大文件），
+#   而它们的价值有保质期 —— 设计定稿后靠的是代码注释里的实测数据。
+#   需要回溯时文件仍在本地工作区。
+docs/*-evidence/
+docs/widget-verify/
+docs/survey-bcmr-2026.json

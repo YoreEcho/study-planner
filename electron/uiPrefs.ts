@@ -11,7 +11,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { app } from 'electron'
-import type { ColorMode, UiColorCard, UiPrefs } from '../src/types'
+import type { ColorMode, UiColorCard, UiPrefs, WidgetSections } from '../src/types'
+import { normalizeWidgetBounds, reconcileWidgetCollapsed } from '../src/lib/widgetBounds'
 import { writeJsonAtomic } from './store'
 
 /** UI 偏好契约版本 */
@@ -26,7 +27,9 @@ export const UI_PREFS_RANGES = {
   /** 同校多背景自动轮播间隔（秒）：下限 10s 防抖，上限 10min */
   carouselSeconds: { min: 10, max: 600 },
   /** 导入课表的课程提醒提前量（分钟）：clamp 后 snap 到 5 的倍数，见 snapAdvance5 */
-  courseAdvance: { min: 0, max: 120 }
+  courseAdvance: { min: 0, max: 120 },
+  /** 挂件专注计时时长（分钟）：下限 5 防设成 0，上限 120（2 小时）足够一轮学习；步长 5 */
+  focusMinutes: { min: 5, max: 120 }
 } as const
 
 /** 默认 UI 偏好（字段与设计稿默认 value 一致） */
@@ -49,7 +52,20 @@ export const DEFAULT_UI_PREFS: UiPrefs = {
   /** 默认所在学校：空 = 未选择（首次启动引导用户选择；留空则仅展示国家统一节假日，不套用任何校级假日） */
   school: '',
   /** 首次启动院校引导是否已处理（选过或跳过）；用于避免每次启动都弹引导 */
-  schoolGuideDone: false
+  schoolGuideDone: false,
+  /** V4.1 阶段 4：桌面挂件默认开启 */
+  widgetEnabled: true,
+  /** V4.1 阶段 4：默认不折叠（综合态420px 高） */
+  widgetCollapsed: false,
+  /** V4.1 阶段 4：位置/尺寸记忆；null = 首次启动，用视觉稿默认位置 */
+  widgetPos: null,
+  /** V4.1 阶段 4：三模块默认全开 */
+  widgetSections: { schedule: true, countdown: true, focus: true },
+  /**
+   * V4.1 阶段 4 · 桌面挂件专注时长（分钟）：默认 25（番茄钟的经典值，也是上一版硬编码值）。
+   * 合法区间 [5, 120]、步长 5，详见悬浮窗视觉稿第 2 节「专注时长轮盘」。
+   */
+  widgetFocusMinutes: 25
 }
 
 /** 合法 6 位 hex 色号 */
@@ -78,6 +94,21 @@ function snapAdvance5(v: unknown, fallback: number): number {
   return Math.round(Math.min(max, Math.max(min, v)) / 5) * 5
 }
 
+/**
+ * 挂件专注时长归一化：先 clamp 到 [5, 120]，再 snap 到 5 的倍数。
+ *
+ * 与 snapAdvance5 同公式、不同区间，故单独一份（不合并）以保持各自的语义边界清晰。
+ * 非法（非 number / NaN / Infinity）→ 回落 fallback（默认 25）。
+ *
+ * @param v 原始值（类型不可信，ui-prefs.json 可被手工编辑）
+ * @param fallback 非法输入时的回落值
+ */
+function snapFocusMinutes5(v: unknown, fallback: number): number {
+  if (typeof v !== 'number' || !Number.isFinite(v)) return fallback
+  const { min, max } = UI_PREFS_RANGES.focusMinutes
+  return Math.round(Math.min(max, Math.max(min, v)) / 5) * 5
+}
+
 /** 归一化单个固定色卡；任一必填字段非法则整体丢弃（返回 null） */
 function normalizeColorCard(raw: unknown): UiColorCard | null {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null
@@ -98,6 +129,24 @@ function normalizeColorCard(raw: unknown): UiColorCard | null {
 }
 
 /**
+ * 挂件三模块勾选归一化：逐字段独立回落。
+ * 单个字段非法（缺省 / 非布尔）→ 用默认值 true（用户决策②：默认全开），
+ * 而不是整体丢弃 —— 否则用户勾掉一个模块后重启，另外两个会被意外重置。
+ */
+function normalizeWidgetSections(raw: unknown): WidgetSections {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    return { ...DEFAULT_UI_PREFS.widgetSections }
+  }
+  const s = raw as Partial<WidgetSections>
+  const pick = (v: unknown, fallback: boolean): boolean => (typeof v === 'boolean' ? v : fallback)
+  return {
+    schedule: pick(s.schedule, DEFAULT_UI_PREFS.widgetSections.schedule),
+    countdown: pick(s.countdown, DEFAULT_UI_PREFS.widgetSections.countdown),
+    focus: pick(s.focus, DEFAULT_UI_PREFS.widgetSections.focus)
+  }
+}
+
+/**
  * UI 偏好归一化：脏数据一律回落默认值，绝不抛出。
  * - 缺失 / 非对象 → 整体默认
  * - 逐字段：类型错误 / 超范围 → 各自回落（滑块 clamp 到区间，布尔/字符串严格校验）
@@ -109,6 +158,10 @@ export function normalizeUiPrefs(raw: unknown): UiPrefs {
   }
   const p = raw as Partial<UiPrefs>
   const colorMode: ColorMode = p.colorMode === 'fixed' ? 'fixed' : 'follow'
+  // ★ 归一化必须**先于**折叠态纠正：reconcileWidgetCollapsed 以「归一化后的尺寸」
+  //   为权威去判 flag（见 widgetBounds.ts 的说明）。顺序反了就会拿未夹过的旧高度
+  //   去判折叠态，脏数据纠正就失效了。
+  const widgetPos = normalizeWidgetBounds(p.widgetPos)
   return {
     version: UI_PREFS_VERSION,
     colorMode,
@@ -140,7 +193,21 @@ export function normalizeUiPrefs(raw: unknown): UiPrefs {
     school:
       typeof p.school === 'string' && p.school.trim() !== '' ? p.school.trim() : DEFAULT_UI_PREFS.school,
     // 院校引导标记：缺省回落 false（未处理）
-    schoolGuideDone: typeof p.schoolGuideDone === 'boolean' ? p.schoolGuideDone : DEFAULT_UI_PREFS.schoolGuideDone
+    schoolGuideDone: typeof p.schoolGuideDone === 'boolean' ? p.schoolGuideDone : DEFAULT_UI_PREFS.schoolGuideDone,
+    // —— V4.1 阶段 4 · 桌面挂件（硬约束 C1：全部落 ui-prefs.json，不进恒 6 字段的 Settings）——
+    widgetEnabled: typeof p.widgetEnabled === 'boolean' ? p.widgetEnabled : DEFAULT_UI_PREFS.widgetEnabled,
+    // ★ 不再直接回落：旧版persistWidgetBounds 用窗口高度反推过这个 flag，
+    //   「用户在折叠态拖了一下窗口」就会把它误写成 false（实测脏数据）。
+    //   改为由归一化后的尺寸纠正 —— 尺寸是权威，flag 只是线索。
+    widgetCollapsed: reconcileWidgetCollapsed(p.widgetCollapsed, widgetPos),
+    // ★ 越界校验不在此处做：normalizeUiPrefs 是纯函数、不碰 electron/screen。
+    //   workArea 包含判定由 main.ts 的 ensureWidgetWindow 在真正建窗时用
+    //   resolveWidgetBounds() 完成（换显示器 / 拔外设的越界场景由那个函数回落默认）。
+    widgetPos,
+    widgetSections: normalizeWidgetSections(p.widgetSections),
+    // 老档（阶段 4 之前写的 ui-prefs.json）没有这个字段 → undefined → 回落默认 25。
+    // 非法值（负数 / NaN / 字符串）同样回落 25，保证渲染层拿到的恒为合法的 5 的倍数。
+    widgetFocusMinutes: snapFocusMinutes5(p.widgetFocusMinutes, DEFAULT_UI_PREFS.widgetFocusMinutes)
   }
 }
 

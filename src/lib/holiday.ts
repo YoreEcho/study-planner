@@ -236,15 +236,21 @@ export function composeHolidaySnapshot(
 
   // —— 种子校级差异层（school）——
   const schoolDays: HolidayDay[] = []
+  // 校级层归属的校名：随快照下发给渲染层，供「所在学校」下拉并入选项。
+  // ⚠️ 与是否并入本层无关 —— 即使当前用户没选这所学校，也必须能选它。
+  let schoolLayerSchool = ''
   const schoolLayer = seed.schoolLayer
   if (schoolLayer && typeof schoolLayer === 'object' && !Array.isArray(schoolLayer)) {
     const sl = schoolLayer as Record<string, unknown>
     // P0-①：仅当层未声明 school（旧数据向后兼容）或 school 与用户所在学校一致时生效
     const slSchool = typeof sl.school === 'string' ? sl.school : undefined
-    if (sl.enabled !== false && Array.isArray(sl.differences) && (!slSchool || slSchool === school)) {
-      for (const d of sl.differences) {
-        const day = normalizeHolidayDay(d, 'school')
-        if (day !== null) schoolDays.push(day)
+    if (sl.enabled !== false && Array.isArray(sl.differences)) {
+      if (typeof slSchool === 'string' && slSchool.trim() !== '') schoolLayerSchool = slSchool.trim()
+      if (!slSchool || slSchool === school) {
+        for (const d of sl.differences) {
+          const day = normalizeHolidayDay(d, 'school')
+          if (day !== null) schoolDays.push(day)
+        }
       }
     }
   }
@@ -284,6 +290,7 @@ export function composeHolidaySnapshot(
     coveredYears,
     fallbackYears,
     overrideCount: user.overrides.length,
+    schoolLayerSchool,
     days
   }
 }

@@ -102,6 +102,33 @@ export interface IpcDeps {
   store: StoreService
   getMainWindow: () => BrowserWindow | null
   getReminderWindow: () => BrowserWindow | null
+  /**
+   * V4.1 阶段 1：桌面挂件单例获取器。
+   * `show=true` 确保窗口存在并显示（首次调用时懒建），`show=false` 只确保存在。
+   * 由 main.ts 注入以复用其单例与右下角定位逻辑，避免 ipc ↔ main 循环依赖。
+   */
+  ensureWidgetWindow: (show: boolean) => BrowserWindow | null
+  /**
+   * V4.1 阶段 4：挂件窗口操作（位置记忆/ 折叠 / 输入态 focusable / 重置位置 / 打开设置页）。
+   * 窗口机制一律留在 main.ts，本文件只做通道转发，避免 ipc ↔ main 循环依赖。
+   */
+  widgetOps: {
+    saveBounds: () => void
+    setCollapsed: (collapsed: boolean) => void
+    setInputMode: (enabled: boolean) => void
+    resetPos: () => void
+    /**
+     * 唤起主窗口。`target` 决定落点：
+     *  - `'settings'` 打开设置页（挂件头部 ⚙ 按钮）
+     *  - `'main'` 关掉设置页并回到今日主页（挂件底栏「主界面」按钮）
+     */
+    openSettings: (target?: 'settings' | 'main') => void
+    /**
+     * 把窗口高度贴合渲染层实测的内容高度。
+     * @param contentH 实测内容自然高度（CSS px，未乘 zoom）；缺省时主进程沿用上次实测值
+     */
+    autoFit: (contentH?: number) => void
+  }
   /** V2：tessdata 目录（dev=assets/tessdata；prod=resources/tessdata） */
   getTessdataPath: () => string
   /** V2：tesseract worker/core 打包态真实路径（asar.unpacked） */
@@ -109,7 +136,7 @@ export interface IpcDeps {
 }
 
 export function registerIpcHandlers(deps: IpcDeps): void {
-  const { store, getMainWindow, getReminderWindow } = deps
+  const { store, getMainWindow, getReminderWindow, ensureWidgetWindow, widgetOps } = deps
 
   // ===== V2 OCR 进度事件（M→R：ocr:progress，主进程节流 ≤10 次/秒）=====
   const OCR_THROTTLE_MS = 100
@@ -630,6 +657,105 @@ export function registerIpcHandlers(deps: IpcDeps): void {
     if (reminder && !reminder.isDestroyed()) reminder.hide()
   })
 
+  // ===== V4.1 阶段 1 · 桌面挂件 widget:*（3 个 R→M）=====
+  // 阶段 1 只为验证「透明 + 拖动 + 缩放」可行性，业务内容与右键菜单留到阶段 2/4。
+  // 窗口单例由 main.ts 的 ensureWidgetWindow 保证（首次懒建，之后只 hide/show）。
+
+  handle('widget:show', (): void => {
+    ensureWidgetWindow(true)
+  })
+
+  handle('widget:hide', (): void => {
+    // 只在已存在时 hide；不存在则什么都不做（不为此触发懒建）
+    const win = ensureWidgetWindow(false)
+    if (win && !win.isDestroyed()) win.hide()
+  })
+
+  /** 返回切换后的可见性，便于调用方确认结果 */
+  handle('widget:toggle', (): boolean => {
+    const win = ensureWidgetWindow(false)
+    if (!win || win.isDestroyed()) {
+      ensureWidgetWindow(true)
+      return true
+    }
+    if (win.isVisible()) {
+      win.hide()
+      return false
+    }
+    ensureWidgetWindow(true)
+    return true
+  })
+
+  // ===== V4.1 阶段 2~4 · 桌面挂件位置记忆 / 交互 / 入口（6 个 R→M）=====
+
+  /**
+   * 保存拖动或缩放后的位置尺寸。
+   * 由渲染层在 window 空闲时调用一次即可（主进程侧也挂了 moved/resized 兜底落盘，
+   * 本通道用于「渲染层主动上报」场景，例如折叠导致的高度变化后立即对齐磁盘值）。
+   */
+  handle('widget:saveBounds', (): void => {
+    widgetOps.saveBounds()
+  })
+
+  /** 折叠 / 展开：主进程换 minHeight 档位 + setBounds + 落盘 widgetCollapsed */
+  handle('widget:setCollapsed', (raw: unknown): void => {
+    const { collapsed } = requireObject<{ collapsed: boolean }>(raw, 'collapsed')
+    widgetOps.setCollapsed(Boolean(collapsed))
+  })
+
+  /**
+   * ★ 冲突②：`focusable:false` 的窗内<input> 拿不到键盘输入，
+   *   故展开快捷添加输入态时必须临时放开并focus()，收起后立刻复原。
+   */
+  handle('widget:setInputMode', (raw: unknown): void => {
+    const { enabled } = requireObject<{ enabled: boolean }>(raw, 'enabled')
+    widgetOps.setInputMode(Boolean(enabled))
+  })
+
+  /**
+   * 唤起主窗口。`target` 决定落点：
+   *  - `'settings'` 打开设置页（挂件头部 ⚙ 按钮）
+   *  - `'main'` 关掉设置页并回到今日主页（挂件底栏「主界面」按钮）
+   *
+   * ★ V4.3 新增 'main'：原先底栏那个「主界面」按钮调的就是本通道且不带参，
+   *   于是打开的是设置页 —— 用户反馈「主界面打开是设置界面，不是主界面」。
+   */
+  handle('widget:openSettings', (_e, raw): void => {
+    const { target } = requireObject<{ target?: string }>(raw, 'target')
+    widgetOps.openSettings(target === 'main' ? 'main' : 'settings')
+  })
+
+  /** 设置页「重置位置」→ 清空持久化坐标并回落到视觉稿默认位置 */
+  handle('widget:resetPos', (): void => {
+    widgetOps.resetPos()
+  })
+
+  /**
+   * 阶段 3 刷新机制：主界面数据变更时调用 → 主进程向挂件广播 `widget:refresh`。
+   * 挂件侧订阅后重拉数据。**平时零开销**（无轮询），也不需要主进程常驻定时器。
+   */
+  handle('widget:notifyRefresh', (): void => {
+    const win = ensureWidgetWindow(false)
+    if (win && !win.isDestroyed() && win.webContents) {
+      win.webContents.send('widget:refresh')
+    }
+  })
+
+  /**
+   * 把窗口高度贴合内容（三个模块都关掉时不留一大块空白）。
+   *
+   * ★ 高度由**渲染层实测**后随参数传上来（contentH，CSS px）：
+   *   主进程按 getZoomFactor() 换算成窗口高度再 setContentSize。
+   *   旧实现是主进程用「模块数线性插值」猜一个高度（420/313.67/207.33/101），
+   *   而 420 是视觉稿的「建议尺寸」而非实测内容高 → 内容超出即被裁掉（N1）。
+   */
+  handle('widget:autoFit', (raw: unknown): void => {
+    // 参数可缺失（老调用方不传），故按 unknown 接住后自行判断
+    const params = (raw && typeof raw === 'object' ? raw : {}) as { contentH?: unknown }
+    const contentH = typeof params.contentH === 'number' ? params.contentH : undefined
+    widgetOps.autoFit(contentH)
+  })
+
   // ===== V3 · uni:*（8 个）=====
 
   /** 主界面唯一入口：轮换 / pin / 到期 / 徽章 / 图片 / 明日院校一次算完 */
@@ -652,6 +778,36 @@ export function registerIpcHandlers(deps: IpcDeps): void {
     const list = loadLibrary(store, code).universities
     const seedIds = readSeedUniversityIds(code)
     return list.map((u) => ({ ...u, deletable: isDeletable(u, seedIds) }))
+  })
+
+  /**
+   * 「所在学校」下拉的选项来源：**四专业院校库并集的校名**（已去重）。
+   *
+   * 需求：「新用户选学校时包含现在四专业所有学校，并且按照拼音顺序排序」。
+   * 排序不在这里做 —— 排序是纯函数 `buildSchoolOptions` 的职责（渲染层），
+   * 这里只负责「把四个专业的校名取齐」，避免同一份排序逻辑散落两处。
+   *
+   * ★ 为什么必须开新通道而不能复用 `uni:list`：uni:list 硬编码
+   *   `readCurrentDisciplineCode()`，只能拿到当前专业；`disc:list` 只返回专业目录元信息
+   *   （code / name / enabled），**不含院校**。渲染层没有任何既有通道能读到其它三个专业的院校库。
+   * ★ 为什么返回 `string[]` 而不是 `University[]`：跨专业同一所学校（如「北京邮电大学」
+   *   同时在 0810 与 0839）的 `id` 不同，返回整个 University 会让调用方误以为是两所不同的学校；
+   *   而「所在学校」只按**校名**匹配 `holidays-cn.json` 的 `schoolLayer.school`，只需要名字。
+   * ★ 去重按 `name`（不是 id），与buildSchoolOptions 的去重口径一致。
+   */
+  handle('uni:listAllNames', (): string[] => {
+    const seen = new Set<string>()
+    const names: string[] = []
+    for (const d of store.readDisciplineCatalog().disciplines) {
+      if (d?.enabled !== true) continue
+      for (const u of loadLibrary(store, d.code).universities) {
+        const name = typeof u?.name === 'string' ? u.name.trim() : ''
+        if (name === '' || seen.has(name)) continue
+        seen.add(name)
+        names.push(name)
+      }
+    }
+    return names
   })
 
   /** 导入 JSON 后整体替换（校验：非空数组、id 唯一、name 非空） */

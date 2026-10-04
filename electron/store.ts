@@ -42,6 +42,7 @@ import { composeHolidaySnapshot, normalizeHolidayFile } from '../src/lib/holiday
 import { readUiPrefs } from './uiPrefs'
 import { termWeekBounds } from '../src/lib/termWeek'
 import { buildIdCandidate, ensureUniqueId, isValidUniversityId } from '../src/lib/universityId'
+import { shouldUpgradeLibrary } from '../src/lib/universityRevision'
 import {
   DEFAULT_DISCIPLINE_CODE,
   findDiscipline,
@@ -164,6 +165,50 @@ function omitKey<T>(record: Record<string, T>, key: string): Record<string, T> {
 }
 
 /**
+ * V4.2 · 由院校列表重算 rotation 派生快照。
+ *
+ * 抽成独立纯函数的原因：`rotation.{poolSize, libraryOnly, excluded}` 是**派生值**，
+ * 有两条路径必须用**同一份**算法重算，否则两处口径会漂移：
+ *   ① `setUniversityRotation`（用户拨开关）
+ *   ② 种子覆盖用户库的迁移（见 readUniversityLibrary）
+ * 而 `buildTodayUniversity` 直接把 `poolSize` 显示给用户，算错就是界面上的错误数字。
+ *
+ * @param list 全库条目（已含最新inRotation）
+ * @param prevFallbackBrand 上一份rotation 的兜底色；缺省用统一中性蓝
+ */
+export function computeRotation(
+  list: University[],
+  prevFallbackBrand?: string
+): NonNullable<UniversityLibrary['rotation']> {
+  const pool = list.filter((u) => u.inRotation === true)
+  return {
+    poolSize: pool.length,
+    libraryOnly: list.length - pool.length,
+    excluded: list.filter((u) => u.inRotation !== true).map((u) => u.id),
+    fallbackBrand: prevFallbackBrand ?? FALLBACK_BRAND
+  }
+}
+
+/**
+ * V4.2 · 合并「种子 + 用户自建院校」。
+ *
+ * 覆盖时以**种子为基底**，把用户库里 `userAdded === true` 的条目追加进去。
+ * 两条细则：
+ *   - id 已在种子中 → 跳过（用户那份是种子条目的陈旧副本，保留种子版即可，否则会出现两所同名院校）
+ *   - 非 userAdded 的用户库条目**一律不保留**：它们本来就是旧种子物化出来的，
+ *     保留等于让被官方删除/改名的院校永远赖在用户库里，那正是本次迁移要消灭的问题
+ *
+ * 导出为纯函数便于单测（它决定哪些用户数据能活下来）。
+ */
+export function mergeUserAddedUniversities(seedList: University[], userList: University[]): University[] {
+  const seedIds = new Set(seedList.filter((u) => u && typeof u.id === 'string').map((u) => u.id))
+  const extra = userList.filter(
+    (u) => u && typeof u.id === 'string' && u.userAdded === true && !seedIds.has(u.id)
+  )
+  return [...seedList, ...extra]
+}
+
+/**
  * 读取当前专业种子院校的 id 集合；种子缺失 / 损坏返回 null（调用方据此退化判定）。
  */
 export function readSeedUniversityIds(code: string = DEFAULT_DISCIPLINE_CODE): Set<string> | null {
@@ -228,6 +273,10 @@ function normalizeLibrary(raw: unknown): UniversityLibrary {
   return {
     version: typeof obj.version === 'string' ? obj.version : '',
     updatedAt: typeof obj.updatedAt === 'string' ? obj.updatedAt : '',
+    // V4.2：libRevision 可比较（决定种子覆盖）；revision 是散文变更日志，仅透传给人看
+    ...(typeof obj.libRevision === 'string' && obj.libRevision.trim() !== ''
+      ? { libRevision: obj.libRevision.trim() }
+      : {}),
     revision: typeof obj.revision === 'string' ? obj.revision : undefined,
     source: obj.source && typeof obj.source === 'object' ? obj.source : undefined,
     fieldNotes: obj.fieldNotes && typeof obj.fieldNotes === 'object' ? obj.fieldNotes : undefined,
@@ -519,16 +568,61 @@ export class StoreService {
   // ===== V3：universities / university-state / term（V4：按专业分文件）=====
 
   /**
+   * 某 code 是否「归属 legacy 旧命名」。
+   *
+   * legacy 三个文件（`universities.json` / `university-state.json` /
+   * `university-brand-overrides.json`）是 V3 时代的**单一**全局文件，V3 没有专业概念，
+   * 所以它们天然归属于 V4 的**默认专业**（目录 `defaultCode`，实测 0810）。
+   * 因此「哪些专业有资格回退读 legacy」的判据是「该 code 就是默认专业」。
+   */
+  private isLegacyOwnerCode(code: string): boolean {
+    // 目录损坏时 defaultCode 会回落成 DEFAULT_DISCIPLINE_CODE('0000')，
+    // 此时 readCurrentDisciplineCode() 也只会返回 '0000'，两者天然自洽；
+    // 故 '0000' 显式列出即可覆盖「目录损坏」这条兜底路径（沿用 V3 旧行为）。
+    if (code === DEFAULT_DISCIPLINE_CODE) return true
+    return code === this.readDisciplineCatalog().defaultCode
+  }
+
+  /**
    * V4 · 按专业分文件的候选链。
-   * `[0]` 恒为**新命名**（唯一写入目标）；`[1]` 为 legacy 旧命名，
-   * **仅在 code === DEFAULT_DISCIPLINE_CODE 时参与回退**，且只读不写、永不删除、不产 .bak。
-   * 于是「首次在 0810 下执行写操作」天然完成「读旧写新」的平滑迁移。
+   *
+   * `[0]` 恒为**新命名**（唯一写入目标）；`[1]` 为 legacy 旧命名，**只读不写、
+   * 永不删除、永不产 .bak**。
+   *
+   * ★★ legacy 进链是一个**合取条件**，两个条件缺一不可：
+   *
+   *   ① 当前专业的新命名文件**尚不存在**（这个专业还没有自己的数据文件）
+   *   ② 该 code 是**目录默认专业**（`isLegacyOwnerCode`，见上）
+   *
+   * **为什么不能只看条件 ①**：`readCurrentDisciplineCode()` 在任何正常情况下都返回
+   * 0810/0812/0816/0839 之一（目录里根本没有 '0000' 条目），而新用户首次运行 V4 时
+   * **任何专业的**新命名文件都不存在。若只判 ①，则 0812/0816/0839 用户也会去读
+   * V3 的全局 legacy 文件 —— 那份数据属于默认专业，会跨专业污染别人的院校库，
+   * 直接破坏「按专业隔离」这条硬约束。
+   *
+   * **为什么 V3 老用户升级时这个条件恰好成立**：V3 老用户的 userData/data/ 下只有
+   * legacy 三件套，**既没有 `discipline.json`（`readCurrentDisciplineCode()` 回落到
+   * 目录 defaultCode = 0810），也没有 `universities-0810.json`**（那是 V4 首次写时才
+   * 物化出来的）。于是 code=0810 同时满足 ①② → 能读到自己的 pin / 手填配色 / 自建院校。
+   * 而一旦他执行任意写操作，`writeUniversities` 等只写 `paths[0]`（新命名），
+   * `universities-0810.json` 出现 → 条件 ① 不再成立 → 此后**不再读旧文件**，
+   * 「读旧写新」的平滑迁移就此自然完成，且全程不删旧文件、不产 .bak。
    */
   private disciplineAware(base: string, code: string, legacy: string): string[] {
-    return [
-      path.join(this.dir, `${base}-${code}.json`),
-      ...(code === DEFAULT_DISCIPLINE_CODE ? [path.join(this.dir, legacy)] : [])
-    ]
+    const primary = path.join(this.dir, `${base}-${code}.json`)
+    // 条件 ①：新命名文件尚不存在（已存在 → 该专业已迁移过，不再读旧文件）
+    if (fs.existsSync(primary) || !this.isLegacyOwnerCode(code)) return [primary]
+    return [primary, path.join(this.dir, legacy)]
+  }
+
+  /**
+   * 写入目标：**恒为**新命名的 `paths[0]`，与读候选链是否含 legacy 无关。
+   *
+   * 单独抽出来的目的是把「读」与「写」的语义钉死：读可以回退，写绝不回退。
+   * 任何时候都不写 legacy 文件、不删 legacy 文件、不产 .bak（零迁移铁律）。
+   */
+  private disciplineWritePath(base: string, code: string): string {
+    return path.join(this.dir, `${base}-${code}.json`)
   }
 
   /** 院校库候选链（ universities-<code>.json → 仅 DEFAULT 时 universities.json ） */
@@ -566,26 +660,118 @@ export class StoreService {
    *
    * 候选链（首个「归一化后 universities.length > 0」者胜出）：
    *   ① userData/data/universities-<code>.json
-   *   ② userData/data/universities.json（仅 code === DEFAULT）
+   *   ② userData/data/universities.json（**仅当** ① 不存在**且** code 是目录默认专业，见 disciplineAware）
    *   ③ public/universities-<code>.json（种子）
    *   ④ public/universities.json（种子，仅 code === DEFAULT）
    * 命中 ①② → 直接返回，不写盘；命中 ③④ → 照原实现物化到 ①；四个候选全空 → 空壳，不写盘、不抛错。
+   *
+   * ## V4.2 · 种子版本更高时自动迁移（本次新增）
+   *
+   * 原来「命中 ①② 就永远返回那份文件」导致**改 public 种子对老用户 0 生效**：
+   * 种子只在首次读取时被物化一次，之后再不参与判断。
+   * 现在命中 ① 时会比对`libRevision`：
+   *   -种子版本更高 → 用种子覆盖 ①，并**合并保留**用户自建院校（`userAdded`）+重算 rotation
+   *   - 否则 → 维持原样返回（用户自己拨过开关的库不能被种子冲掉）
+   * 比较逻辑见 src/lib/universityRevision.ts的 `shouldUpgradeLibrary`。
+   *
+   * ★ **只在候选 ① 上迁移，候选 ②（legacy）绝不迁移**。两个理由：
+   *   ① 零迁移铁律：legacy 是 V3 时代的文件，「读 legacy 只读不写、不建新命名文件」有冻结断言
+   *      （tests/qa/qa-v4-legacy-real-entry.test.ts）。在这里写盘会直接把它打红。
+   *   ② legacy 与新命名文件是两条不同的血脉；V3 老用户会在**首次写操作**时由
+   *      `writeUniversities` 平滑迁移到 ①，此后 ① 上的版本比较自然接管。
+   *   —— 即：V3 老用户要「先写一次」才开始享受种子升级，这是既有设计的延续，不在本轮改动范围。
+   *
+   * ★ pin 锁定不受影响：pin 存在另一个文件（university-state-<code>.json），
+   *   本方法只写院校库文件，绝不碰 state。
    */
   readUniversityLibrary(code?: string): UniversityLibrary {
     const c = code ?? this.readCurrentDisciplineCode()
     const paths = this.universityLibraryPaths(c)
-    for (const p of paths) {
-      const raw = readJson<unknown>(p, null)
+    for (let i = 0; i < paths.length; i += 1) {
+      const raw = readJson<unknown>(paths[i], null)
       if (raw === null) continue
       const parsed = normalizeLibrary(raw)
-      if (parsed.universities.length > 0) return parsed
+      if (parsed.universities.length === 0) continue
+      // 候选 ①：唯一允许触发种子覆盖的候选（legacy 见上方说明）
+      if (i === 0) {
+        const migrated = this.migrateLibraryFromSeedIfNewer(c, parsed)
+        if (migrated) return migrated
+      }
+      return parsed
     }
     const seed = readSeedLibrary(c)
     if (seed) {
-      writeJsonAtomic(paths[0]!, seed)
+      // 种子物化恒写新命名（绝不写 legacy）
+      writeJsonAtomic(this.disciplineWritePath('universities', c), seed)
       return seed
     }
     return { version: '', updatedAt: '', universities: [] }
+  }
+
+/**
+   * V4.2 · 该用户库能否被种子安全覆盖（迁移前的**安全闸门**）。
+   *
+   * 判据：库里**不存在**「种子里没有、且又没打 `userAdded` 标」的条目。
+   * 换句话说，只有「这份库完全由种子物化而来（外加用户自建条目）」时才允许覆盖。
+   *
+   * ★ 为什么必须有这道闸门（这是实测踩到的坑，不是假想）：
+   *   用户可以走 `uni:replaceAll` 导入一整套外来 JSON，或手工编辑院校库。
+   *   那种库里必然含有种子从未收录的院校（既无 `userAdded` 标，也不属于任何种子专业库）。
+   *   若无差别覆盖，用户这批数据会被**静默删除** —— 而且本项目最忌讳的就是「静默丢数据」。
+   *   这类库我们无法与「老用户从旧种子物化出来的库」区分开，所以一律**保守放行 = 不覆盖**。
+   *
+   * 宁可漏覆盖（用户手动重装一次即可）也不能误删用户数据：这两个错误不对称。
+   *
+   * @param userList 用户库条目
+   * @param seedIdSet 种子条目 id 集合
+   */
+  private isLibraryOverwritableBySeed(userList: University[], seedIdSet: ReadonlySet<string>): boolean {
+    return !userList.some(
+      (u) => u && typeof u.id === 'string' && u.userAdded !== true && !seedIdSet.has(u.id)
+    )
+  }
+
+  /**
+   * V4.2 · 种子 libRevision 更高时用种子覆盖用户库，返回合并后的新库（不覆盖则返回 null）。
+   *
+   * 覆盖时**显式重算 rotation** 并直接写盘，而不是走 `writeUniversities`：
+   * 后者的 meta 来自 `readLibraryMeta`，会把用户库的旧 meta（含旧 rotation）当基底，
+   * 只有显式传第三参才能压住 —— 这正是 `setUniversityRotation` 用的同一个机制。
+   *
+   * 三道闸门任一不通过即放弃覆盖（返回 null，调用方维持返回 userLib）：
+   *   ① 种子读不到 / 没有可比较的 libRevision
+   *   ② 种子版本不高于用户库版本
+   *   ③ `isLibraryOverwritableBySeed` 判定库里含有「非种子且未打标」的条目（用户自己写的库）
+   *
+   * @param code 当前专业
+   * @param userLib 用户库（候选① 的内容）
+   * @returns 合并后的库；若不需要迁移返回 null（调用方维持返回 userLib）
+   */
+  private migrateLibraryFromSeedIfNewer(code: string, userLib: UniversityLibrary): UniversityLibrary | null {
+    const seed = readSeedLibrary(code)
+    if (!seed) return null
+    if (!shouldUpgradeLibrary(seed.libRevision, userLib.libRevision)) return null
+
+    // 闸门③：库里含有「种子没有、用户也没打 userAdded 标」的条目 → 那是用户自己写的库，不动
+    const seedIds = new Set(seed.universities.map((u) => u.id))
+    if (!this.isLibraryOverwritableBySeed(userLib.universities, seedIds)) return null
+
+    const merged = mergeUserAddedUniversities(seed.universities, userLib.universities)
+    // 兜底色沿用用户库里既有的值（用户可能通过 uni:importFile 导入过自定义兜底色）
+    const rotation = computeRotation(merged, userLib.rotation?.fallbackBrand)
+    const next: UniversityLibrary = {
+      ...seed,
+      updatedAt: new Date().toISOString().slice(0, 10),
+      rotation,
+      // stripTransientFields：deletable 是 ui 层注入的瞬态字段，绝不能随覆盖写进磁盘
+      universities: merged.map(stripTransientFields)
+    }
+    writeJsonAtomic(this.disciplineWritePath('universities', code), next)
+    console.info(
+      `[uni] 院校库已从种子升级：专业 ${code} libRevision ${String(userLib.libRevision)} → ${String(seed.libRevision)}，` +
+        `院校 ${userLib.universities.length} → ${next.universities.length}（保留自建 ${next.universities.length - seed.universities.length} 所）`
+    )
+    return next
   }
 
   /**
@@ -628,7 +814,7 @@ export class StoreService {
       updatedAt: new Date().toISOString().slice(0, 10),
       universities: (Array.isArray(list) ? list : []).map(stripTransientFields)
     }
-    writeJsonAtomic(this.universityLibraryPaths(c)[0]!, next)
+    writeJsonAtomic(this.disciplineWritePath('universities', c), next)
   }
 
   /** 院校状态（pin / 图片缓存索引 / 年度更新标记）；候选链首个存在且可解析者胜出，全缺/损 → 默认值 */
@@ -733,15 +919,8 @@ export class StoreService {
     }
 
     const next = list.map((u) => (u.id === id ? { ...u, inRotation: inRotation === true } : u))
-    const pool = next.filter((u) => u.inRotation === true)
-    const prev = this.readLibraryMeta(c).rotation
-    const rotation: NonNullable<UniversityLibrary['rotation']> = {
-      poolSize: pool.length,
-      libraryOnly: next.length - pool.length,
-      excluded: next.filter((u) => u.inRotation !== true).map((u) => u.id),
-      // 兜底色沿用库内既有值；库内没有 rotation 节时才用统一默认蓝
-      fallbackBrand: prev?.fallbackBrand ?? FALLBACK_BRAND
-    }
+    // V4.2：重算走computeRotation —— 与「种子覆盖迁移」共用同一份算法，避免两处口径漂移
+    const rotation = computeRotation(next, this.readLibraryMeta(c).rotation?.fallbackBrand)
 
     this.writeUniversities(next, c, rotation)
     return this.readUniversities(c)
@@ -808,7 +987,7 @@ export class StoreService {
   }
   writeUniversityState(state: UniversityState, code?: string): void {
     const c = code ?? this.readCurrentDisciplineCode()
-    writeJsonAtomic(this.universityStatePaths(c)[0]!, normalizeUniversityState(state))
+    writeJsonAtomic(this.disciplineWritePath('university-state', c), normalizeUniversityState(state))
   }
 
   /** 学期设置 */
@@ -854,7 +1033,7 @@ export class StoreService {
       secondary: override.secondary === undefined ? prev.secondary : override.secondary
     }
     const normalized = normalizeBrandOverrides(next)
-    writeJsonAtomic(this.brandOverridePaths(c)[0]!, normalized)
+    writeJsonAtomic(this.disciplineWritePath('university-brand-overrides', c), normalized)
     return normalized
   }
 
@@ -867,7 +1046,7 @@ export class StoreService {
     if (!(id in current)) return current
     const next: UniversityBrandOverrides = { ...current }
     delete next[id]
-    writeJsonAtomic(this.brandOverridePaths(c)[0]!, next)
+    writeJsonAtomic(this.disciplineWritePath('university-brand-overrides', c), next)
     return next
   }
 

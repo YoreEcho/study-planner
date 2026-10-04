@@ -1,0 +1,598 @@
+/**
+ * V4.1 阶段 2~4 · 桌面挂件派生与几何单测
+ *
+ * 覆盖两块新增纯函数：
+ *  - src/lib/widgetBounds.ts：尺寸常量、坐标归一化、workArea 包含判定、位置记忆决策
+ *  - src/lib/widgetData.ts：minutesUntilHM（本次唯一新增的纯函数）、pickNextClass、
+ *    widgetTermWeekText、pickCountdown、collapsedSummaryText、formatCountdown、focusPercent
+ *
+ * ★ 重点验证用户决策①的越界回落：换显示器/拔外设后磁盘坐标不能把窗口送出屏幕。
+ */
+import { describe, expect, it } from 'vitest'
+import {
+  WIDGET_BARE_H,
+  WIDGET_COLLAPSED_H,
+  WIDGET_DEFAULT_H,
+  WIDGET_DEFAULT_W,
+  WIDGET_EDGE_MARGIN,
+  WIDGET_FIT_TOLERANCE,
+  WIDGET_MAX_H,
+  WIDGET_MIN_H,
+  WIDGET_MIN_W,
+  defaultWidgetPosition,
+  fittedWidgetHeight,
+  heightFits,
+  isBoundsInsideWorkArea,
+  normalizeWidgetBounds,
+  normalizeWidgetHeight,
+  reconcileWidgetCollapsed,
+  resolveWidgetBounds,
+  widgetMaxHeight
+} from '../src/lib/widgetBounds'
+import {
+  FOCUS_MINUTES_DEFAULT,
+  FOCUS_MINUTES_MAX,
+  FOCUS_MINUTES_MIN,
+  FOCUS_MINUTES_STEP,
+  focusDurationOptions,
+  focusMinutesToClock,
+  focusPercent,
+  formatCountdown,
+  minutesUntilHM,
+  pickCollapsedSource,
+  pickCountdown,
+  pickNextClass,
+  snapFocusMinutes,
+  widgetTermWeekText
+} from '../src/lib/widgetData'
+import type {
+  CourseEntry,
+  HolidayDay,
+  ImportantDay,
+  PlanEntry,
+  TermSettings,
+  WidgetSections
+} from '../src/types'
+
+/** 常见显示器工作区（本机 1920×1080，任务栏 48px） */
+const AREA = { x: 0, y: 0, width: 1920, height: 1032 }
+
+describe('widgetBounds · 视觉稿尺寸常量（:535-537）', () => {
+  it('综合态 320×420 / 折叠态 320×56 / 最小 260×180 / 边距 24', () => {
+    expect([WIDGET_DEFAULT_W, WIDGET_DEFAULT_H]).toEqual([320, 420])
+    expect(WIDGET_COLLAPSED_H).toBe(56)
+    expect([WIDGET_MIN_W, WIDGET_MIN_H]).toEqual([260, 180])
+    expect(WIDGET_EDGE_MARGIN).toBe(24)
+  })
+
+  it('冲突①已消解：最小高度 180 < 四模块所需 ~340，故首屏兜底高度放大到 420', () => {
+    expect(WIDGET_DEFAULT_H).toBeGreaterThan(340)
+  })
+
+  it('容差为正（严格相等会让 autoFit 每次都重写 bounds）', () => {
+    expect(WIDGET_FIT_TOLERANCE).toBeGreaterThan(0)
+  })
+})
+
+describe('widgetBounds · V4.2 尺寸锁死（用户决策：固定悬浮窗窗口大小）', () => {
+  it('宽度常量 320 / 展开态高度上限 490', () => {
+    expect(WIDGET_DEFAULT_W).toBe(320)
+    expect(WIDGET_MAX_H).toBe(490)
+  })
+
+  it('widgetMaxHeight：常规屏取 490', () => {
+    // 1080p 屏可用高 1032 - 48 = 984 > 490 → 取业务上限
+    expect(widgetMaxHeight(AREA)).toBe(490)
+  })
+
+  it('widgetMaxHeight：矮屏自动降档为「可用高 - 48」', () => {
+    // 只有可用高低于 538 的屏才会真正降档（538 - 48 = 490）。
+    // 常见的 1366×768（可用高约 728）仍取490。
+    expect(widgetMaxHeight({ x: 0, y: 0, width: 1366, height: 768 })).toBe(490)
+    expect(widgetMaxHeight({ x: 0, y: 0, width: 1280, height: 500 })).toBe(500 - 48)
+  })
+
+  it('widgetMaxHeight：极矮屏以不超屏优先，但不低于 BARE_H', () => {
+    expect(widgetMaxHeight({ x: 0, y: 0, width: 800, height: 120 })).toBe(WIDGET_BARE_H)
+  })
+
+  it('normalizeWidgetHeight：折叠档（含 ±8 容差）→ 56', () => {
+    expect(normalizeWidgetHeight(56)).toBe(56)
+    expect(normalizeWidgetHeight(30)).toBe(56)
+    expect(normalizeWidgetHeight(64)).toBe(56)
+  })
+
+  it('normalizeWidgetHeight：64~100 的非法中间地带 → 101（最矮展开态）', () => {
+    // 这段区间的唯一成因是旧版「用户拖动过窗口」，不纠正就会留下一条缝
+    expect(normalizeWidgetHeight(70)).toBe(101)
+    expect(normalizeWidgetHeight(100)).toBe(101)
+  })
+
+  it('normalizeWidgetHeight：展开档超上限 → 夹到 490（防止顶穿屏幕后拖不回来）', () => {
+    expect(normalizeWidgetHeight(600)).toBe(490)
+    expect(normalizeWidgetHeight(1200)).toBe(490)
+  })
+
+  it('normalizeWidgetHeight：非法值 → 回落首屏兜底 420', () => {
+    expect(normalizeWidgetHeight(undefined)).toBe(WIDGET_DEFAULT_H)
+    expect(normalizeWidgetHeight(NaN)).toBe(WIDGET_DEFAULT_H)
+  })
+
+  it('★ normalizeWidgetBounds：宽度一律回 320（旧值 500 / 260 / 9999 全部丢弃）', () => {
+    expect(normalizeWidgetBounds({ x: 10, y: 10, w: 500, h: 400 })).toEqual({
+      x: 10,
+      y: 10,
+      w: 320,
+      h: 400
+    })
+    expect(normalizeWidgetBounds({ x: 0, y: 0, w: 9999, h: 400 })?.w).toBe(320)
+  })
+
+  it('★ normalizeWidgetBounds：荒谬旧高度被夹到 490（这就是「巨大白框」的解药）', () => {
+    expect(normalizeWidgetBounds({ x: 692, y: 664, w: 320, h: 1200 })?.h).toBe(490)
+  })
+
+  it('reconcileWidgetCollapsed：尺寸是权威，flag 只是线索', () => {
+    // 落盘 flag=false 但尺寸是折叠档 → 纠正为折叠（旧版反推的脏数据形态）
+    expect(reconcileWidgetCollapsed(false, { x: 0, y: 0, w: 320, h: 56 })).toBe(true)
+    // 落盘 flag=true 但尺寸是展开档 → 纠正为展开
+    expect(reconcileWidgetCollapsed(true, { x: 0, y: 0, w: 320, h: 490 })).toBe(false)
+    expect(reconcileWidgetCollapsed(true, { x: 0, y: 0, w: 320, h: 101 })).toBe(false)
+  })
+
+  it('reconcileWidgetCollapsed：无落盘位置时 flag 是唯一线索，原样回落', () => {
+    expect(reconcileWidgetCollapsed(true, null)).toBe(true)
+    expect(reconcileWidgetCollapsed(false, null)).toBe(false)
+    expect(reconcileWidgetCollapsed('yes', null)).toBe(false)
+  })
+})
+
+describe('widgetBounds · normalizeWidgetBounds 非法值回落', () => {
+  it('非对象 / null / 数组 → null', () => {
+    expect(normalizeWidgetBounds(null)).toBeNull()
+    expect(normalizeWidgetBounds(undefined)).toBeNull()
+    expect(normalizeWidgetBounds(42)).toBeNull()
+    expect(normalizeWidgetBounds([1, 2])).toBeNull()
+    expect(normalizeWidgetBounds('320,420')).toBeNull()
+  })
+
+  it('任一坐标非有限数（NaN / Infinity / 字符串 / 缺失）→ 整体 null', () => {
+    expect(normalizeWidgetBounds({ x: NaN, y: 0, w: 320, h: 420 })).toBeNull()
+    expect(normalizeWidgetBounds({ x: 0, y: Infinity, w: 320, h: 420 })).toBeNull()
+    expect(normalizeWidgetBounds({ x: 0, y: 0, w: '320', h: 420 })).toBeNull()
+    expect(normalizeWidgetBounds({ x: 0, y: 0, w: 320 })).toBeNull()
+  })
+
+  it('负坐标 → null（屏幕坐标不可能为负，出现即数据被改坏）', () => {
+    expect(normalizeWidgetBounds({ x: -1, y: 0, w: 320, h: 420 })).toBeNull()
+    expect(normalizeWidgetBounds({ x: 0, y: -5, w: 320, h: 420 })).toBeNull()
+  })
+
+  it('尺寸过小 → 夹到下限而非丢弃（用户拖到边缘略小可恢复）', () => {
+    // ★ V4.2：宽度已锁死 320，w=100 这种旧值不再被夹到 WIDGET_MIN_W(260)，
+    //   而是直接回320（宽度是常量，见normalizeWidgetBounds 的注释）。
+    //   h=100 落在 64~100 的非法中间地带 → 归到最矮展开态 WIDGET_BARE_H(101)。
+    //   h 的下限仍是 WIDGET_COLLAPSED_H(56) 而**不是** WIDGET_MIN_H(180)：
+    //   折叠态本来就只有 56 高，若按 180 夹会让落盘的折叠坐标每次都被撑成 180。
+    expect(normalizeWidgetBounds({ x: 0, y: 0, w: 100, h: 100 })).toEqual({
+      x: 0,
+      y: 0,
+      w: WIDGET_DEFAULT_W,
+      h: WIDGET_BARE_H
+    })
+    // h 低于折叠态下限时才夹到 56
+    expect(normalizeWidgetBounds({ x: 0, y: 0, w: 320, h: 10 })).toEqual({
+      x: 0,
+      y: 0,
+      w: 320,
+      h: WIDGET_COLLAPSED_H
+    })
+  })
+
+  it('★ 折叠态的 56px 高必须原样保留（回归：曾被错误夹成 180）', () => {
+    expect(normalizeWidgetBounds({ x: 692, y: 664, w: 320, h: 56 })).toEqual({
+      x: 692,
+      y: 664,
+      w: 320,
+      h: 56
+    })
+  })
+
+  it('合法值 → 取整后原样返回', () => {
+    expect(normalizeWidgetBounds({ x: 100.4, y: 200.6, w: 320, h: 420 })).toEqual({
+      x: 100,
+      y: 201,
+      w: 320,
+      h: 420
+    })
+  })
+})
+
+describe('widgetBounds · isBoundsInsideWorkArea（换显示器 / 拔外设的守卫）', () => {
+  it('完整落在工作区内 → true（含贴边）', () => {
+    expect(isBoundsInsideWorkArea({ x: 0, y: 0, w: 320, h: 420 }, AREA)).toBe(true)
+    expect(
+      isBoundsInsideWorkArea({ x: AREA.width - 320, y: AREA.height - 420, w: 320, h: 420 }, AREA)
+    ).toBe(true)
+  })
+
+  it('任一边越界 → false', () => {
+    // 右侧越界（曾接外接屏，拔掉后坐标 2560 落到主屏之外）
+    expect(isBoundsInsideWorkArea({ x: 2560, y: 100, w: 320, h: 420 }, AREA)).toBe(false)
+    // 底部越界
+    expect(isBoundsInsideWorkArea({ x: 100, y: 1200, w: 320, h: 420 }, AREA)).toBe(false)
+    // 负坐标（曾把窗口拖到左上方副屏）
+    expect(isBoundsInsideWorkArea({ x: -300, y: 0, w: 320, h: 420 }, AREA)).toBe(false)
+    // 高度超出（换了个矮屏）
+    expect(isBoundsInsideWorkArea({ x: 0, y: 800, w: 320, h: 600 }, AREA)).toBe(false)
+  })
+})
+
+describe('widgetBounds · defaultWidgetPosition（稿子 :325右下角距边 24）', () => {
+  it('落在工作区右下角内侧 24px', () => {
+    expect(defaultWidgetPosition(AREA, 320, 420)).toEqual({
+      x: 1920 - 320 - 24,
+      y: 1032 - 420 - 24
+    })
+  })
+
+  it('窗口比工作区还大 → 退化为贴左上角，保证可见', () => {
+    const small = { x: 0, y: 0, width: 200, height: 150 }
+    expect(defaultWidgetPosition(small, 320, 420)).toEqual({ x: 0, y: 0 })
+  })
+})
+
+describe('widgetBounds · resolveWidgetBounds（位置记忆唯一决策点）', () => {
+  it('有合法且在屏内的持久化坐标 → 恢复用户位置', () => {
+    const saved = { x: 700, y: 300, w: 320, h: 420 }
+    expect(resolveWidgetBounds(saved, AREA, false)).toEqual(saved)
+  })
+
+  it('★ 越界坐标 → 回落默认位置（用户决策① 的核心要求）', () => {
+    const outOfScreen = { x: 2560, y: 100, w: 320, h: 420 }
+    const r = resolveWidgetBounds(outOfScreen, AREA, false)
+    expect(r.x).toBe(1920 - 320 - 24)
+    expect(r.y).toBe(1032 - 420 - 24)
+  })
+
+  it('无持久化值（首次启动）→ 默认位置', () => {
+    const r = resolveWidgetBounds(null, AREA, false)
+    expect([r.w, r.h]).toEqual([320, 420])
+    expect(r.x).toBe(AREA.width - 320 - 24)
+  })
+
+  it('折叠态 → 高度 56 且宽度回到 320（位置沿用，底边不动由 main.ts 处理）', () => {
+    const r = resolveWidgetBounds({ x: 700, y: 300, w: 400, h: 420 }, AREA, true)
+    expect([r.w, r.h]).toEqual([320, 56])
+    expect([r.x, r.y]).toEqual([700, 300])
+  })
+
+  it('折叠态的旧坐标因高度变小而重新落入屏内时，仍应恢复', () => {
+    // 高520 的旧值在 1032 高的屏内；折叠成 56 后同样在屏内
+    const r = resolveWidgetBounds({ x: 100, y: 500, w: 320, h: 520 }, AREA, true)
+    expect([r.x, r.y]).toEqual([100, 500])
+  })
+
+  it('★ 展开态宽度恒 320、高度不再采信落盘值（V4.2 锁死尺寸）', () => {
+    const r = resolveWidgetBounds({ x: 10, y: 10, w: 500, h: 600 }, AREA, false)
+    // 宽度：resizable:false 之后用户拖不出别的宽度，落盘 w 只作历史记录
+    expect(r.w).toBe(WIDGET_DEFAULT_W)
+    // 高度：不再「优先沿用落盘值」。那是「展开后显示不全」的直接成因 ——
+    // 落盘 600 而内容只有 ~465，底部 135px 全是空白；反过来若落盘 200 就裁切。
+    // 现在高度只由实测内容高决定，本例没给contentH → 回落 420 首屏兜底。
+    expect(r.h).toBe(WIDGET_DEFAULT_H)
+  })
+
+  it('★ 展开态高度 = 实测内容高（不设 contentH 时才回落 420）', () => {
+    const r = resolveWidgetBounds({ x: 10, y: 10, w: 320, h: 0 }, AREA, false, 466)
+    expect(r.h).toBe(466)
+  })
+
+  it('★ 展开态高度按 zoom 换算并夹到 490（CSS px → 窗口 DIP）', () => {
+    // 150% 缩放下 300 CSS px → 450 DIP
+    expect(resolveWidgetBounds(null, AREA, false, 300, 1.5).h).toBe(450)
+    // 内容极高时夹到 WIDGET_MAX_H，不顶穿屏幕
+    expect(resolveWidgetBounds(null, AREA, false, 600, 1).h).toBe(WIDGET_MAX_H)
+    // 矮屏（可用高 500）进一步降档到 452
+    expect(resolveWidgetBounds(null, { x: 0, y: 0, width: 1280, height: 500 }, false, 600, 1).h).toBe(452)
+  })
+
+  it('实测高也没给 → 回落 420 首屏兜底（保证窗口一定可见）', () => {
+    const r = resolveWidgetBounds(null, AREA, false)
+    expect(r.h).toBe(WIDGET_DEFAULT_H)
+  })
+})
+
+describe('widgetBounds · fittedWidgetHeight（N1 根治：高度来自实测，不来自插值）', () => {
+  it('实测内容高 × zoom = 目标窗口高（zoom 1.0 直通）', () => {
+    expect(fittedWidgetHeight(460, 1, 1019)).toBe(460)
+  })
+
+  it('★ zoom 1.5 时窗口高必须是实测 CSS 高 × 1.5（否则内容被裁 1/3）', () => {
+    //实测：四模块全开内容自然高约 460 CSS px；zoom 1.5 下窗口需 690 DIP 才装得下
+    expect(fittedWidgetHeight(460, 1.5, 1019)).toBe(690)
+  })
+
+  it('非法实测值（0 / NaN /负数）→ 回落 420 兜底，绝不返回 0 或 NaN', () => {
+    expect(fittedWidgetHeight(0, 1, 1019)).toBe(WIDGET_DEFAULT_H)
+    expect(fittedWidgetHeight(Number.NaN, 1, 1019)).toBe(WIDGET_DEFAULT_H)
+    expect(fittedWidgetHeight(-5, 1, 1019)).toBe(WIDGET_DEFAULT_H)
+  })
+
+  it('内容比屏幕还高 → 夹到上限（绝不产生永远滚不到底的窗口）', () => {
+    expect(fittedWidgetHeight(5000, 1, 1019)).toBe(1019)
+  })
+
+  it('过小的实测值夹到 WIDGET_BARE_H（不留一条缝）', () => {
+    expect(fittedWidgetHeight(10, 1, 1019)).toBe(WIDGET_BARE_H)
+  })
+
+  it('小数实测高被取整（setBounds 不接受小数，见实机探针）', () => {
+    expect(fittedWidgetHeight(313.667, 1, 1019)).toBe(314)
+  })
+})
+
+describe('widgetBounds · heightFits（N2：容差比较，杜绝每次都重写 bounds）', () => {
+  it('差值在容差内 → 视为已贴合，不再重写', () => {
+    expect(heightFits(420, 420)).toBe(true)
+    expect(heightFits(420, 421)).toBe(true)
+    expect(heightFits(421, 420)).toBe(true)
+  })
+
+  it('★ 严格相等会永远不成立 → 旧代码 `cur === target` 每次都重写并落盘', () => {
+    // 回归：target 常是小数经 zoom 换算/取整而来，与回读值差 1~2px
+    expect(heightFits(420, 421)).toBe(true)
+    expect(heightFits(313, 314)).toBe(true)
+  })
+
+  it('差值超出容差 → 判定未贴合，必须重写', () => {
+    expect(heightFits(420, 423)).toBe(false)
+    expect(heightFits(420, 300)).toBe(false)
+  })
+
+  it('非法值一律视为「未贴合」，宁可多改一次也不能卡住', () => {
+    expect(heightFits(Number.NaN, 420)).toBe(false)
+    expect(heightFits(420, Number.NaN)).toBe(false)
+  })
+})
+
+describe('widgetData · minutesUntilHM（本次唯一新增纯函数）', () => {
+  it('未来 → 正分钟差（视觉稿 :354 的 48）', () => {
+    expect(minutesUntilHM('10:10', '09:22')).toBe(48)
+  })
+
+  it('已过 → 负数', () => {
+    expect(minutesUntilHM('08:00', '10:10')).toBe(-130)
+  })
+
+  it('同一时刻 → 0', () => {
+    expect(minutesUntilHM('09:00', '09:00')).toBe(0)
+  })
+
+  it('跨零点：目标已过但未满 24 小时 → 视作次日（+1440）', () => {
+    // 目标 23:30、现在 01:00 → 差 1350 分钟（约 22.5 小时）
+    expect(minutesUntilHM('23:30', '01:00')).toBe(1350)
+  })
+
+  it('非法输入 → null（调用方须显式处理，不静默当 0）', () => {
+    expect(minutesUntilHM('abc', '09:00')).toBeNull()
+    expect(minutesUntilHM('09:00', '')).toBeNull()
+    expect(minutesUntilHM('25:00', '09:00')).toBeNull()
+    expect(minutesUntilHM('09:70', '09:00')).toBeNull()
+  })
+})
+
+/** 构造一个最小可用的计划条目 */
+function plan(over: Partial<PlanEntry> = {}): PlanEntry {
+  return {
+    id: 'p1',
+    title: '高等数学 A（二）',
+    type: 'course',
+    repeat: 'once',
+    specificDate: '2026-10-05',
+    startTime: '10:10',
+    endTime: '12:00',
+    location: '思源楼 302',
+    source: 'manual',
+    remind: { enabled: false, advanceMinutes: 10 },
+    createdAt: '2026-10-01T00:00:00.000Z',
+    updatedAt: '2026-10-01T00:00:00.000Z',
+    ...over
+  }
+}
+
+const TERM: TermSettings = { startDate: '2026-09-07', weeks: 18, updatedAt: '2026-09-01T00:00:00.000Z' }
+
+describe('widgetData · pickNextClass（复用 todayScheduleRows）', () => {
+  const base = {
+    courses: [] as CourseEntry[],
+    days: [] as ImportantDay[],
+    term: TERM,
+    holidayDays: {} as Record<string, HolidayDay>,
+    courseAdvanceMinutes: 10,
+    today: '2026-10-05'
+  }
+
+  it('取尚未开始的第一条，给出正分钟差', () => {
+    const r = pickNextClass({ ...base, plans: [plan()], nowHm: '09:22' })
+    expect(r).not.toBeNull()
+    expect(r?.title).toBe('高等数学 A（二）')
+    expect(r?.minutesLeft).toBe(48)
+    expect(r?.inProgress).toBe(false)
+    expect(r?.timeRange).toBe('10:10 - 12:00')
+    expect(r?.location).toBe('思源楼 302')
+  })
+
+  it('正在进行中 → inProgress=true 且 minutesLeft=0', () => {
+    const r = pickNextClass({ ...base, plans: [plan()], nowHm: '11:00' })
+    expect(r?.inProgress).toBe(true)
+    expect(r?.minutesLeft).toBe(0)
+  })
+
+  it('今日已全部结束 → null（渲染层走空态）', () => {
+    const r = pickNextClass({ ...base, plans: [plan()], nowHm: '13:00' })
+    expect(r).toBeNull()
+  })
+
+  it('今日无安排 → null', () => {
+    expect(pickNextClass({ ...base, plans: [], nowHm: '09:00' })).toBeNull()
+  })
+
+  it('多条时取开始时间最早的一条（todayScheduleRows 已升序）', () => {
+    const early = plan({ id: 'a', title: '早课', startTime: '08:00', endTime: '09:00' })
+    const late = plan({ id: 'b', title: '晚课', startTime: '15:00', endTime: '16:00' })
+    const r = pickNextClass({ ...base, plans: [late, early], nowHm: '07:00' })
+    expect(r?.title).toBe('早课')
+  })
+
+  it('nowHm 不可解析 → null（不猜）', () => {
+    expect(pickNextClass({ ...base, plans: [plan()], nowHm: 'bad' })).toBeNull()
+  })
+})
+
+describe('widgetData · widgetTermWeekText（复用 currentTermWeek，周次不落盘）', () => {
+  it('学期内 → 「第 N 教学周 · 周X」（稿子 :338）', () => {
+    // 2026-09-07 是第 1 周周一 → 2026-10-05 为第 5 周，周一
+    expect(widgetTermWeekText(TERM, '2026-10-05')).toBe('第 5 教学周 · 周一')
+  })
+
+  it('学期前 → 距开学天数', () => {
+    expect(widgetTermWeekText(TERM, '2026-08-31')).toBe('距开学 7 天')
+  })
+
+  it('学期最后一天仍是学期内（边界：2026-09-07 + 18*7-1 = 2027-01-10）', () => {
+    expect(widgetTermWeekText(TERM, '2027-01-10')).toBe('第 18 教学周 · 周日')
+  })
+
+  it('学期后 → 学期已结束', () => {
+    expect(widgetTermWeekText(TERM, '2027-01-11')).toBe('学期已结束')
+  })
+
+  it('未设置学期 → 明确降级文案，不抛错', () => {
+    expect(widgetTermWeekText(null, '2026-10-05')).toBe('未设置学期')
+  })
+})
+
+describe('widgetData · pickCountdown（复用 buildCountdownItems）', () => {
+  const day = (over: Partial<ImportantDay> = {}): ImportantDay => ({
+    id: 'd1',
+    name: '期末考试',
+    date: '2026-10-28',
+    repeatYearly: false,
+    createdAt: '2026-10-01T00:00:00.000Z',
+    ...over
+  })
+
+  it('取最近一条未来条目（稿子 :363-366）', () => {
+    const r = pickCountdown([day({ id: 'a', name: '四级考试', date: '2026-10-10' }), day()], '2026-10-05')
+    expect(r?.day.name).toBe('四级考试')
+    expect(r?.remain).toBe(5)
+  })
+
+  it('全部已过期 → null（不渲染该模块，而不是显示负数天）', () => {
+    expect(pickCountdown([day({ date: '2026-09-01' })], '2026-10-05')).toBeNull()
+  })
+
+  it('无条目 → null', () => {
+    expect(pickCountdown([], '2026-10-05')).toBeNull()
+  })
+})
+
+describe('widgetData · 文案与进度', () => {
+  it('formatCountdown：25:00 / 24:13 / 归零不出现负数', () => {
+    expect(formatCountdown(25 * 60)).toBe('25:00')
+    expect(formatCountdown(24 * 60 + 13)).toBe('24:13')
+    expect(formatCountdown(0)).toBe('00:00')
+    expect(formatCountdown(-5)).toBe('00:00')
+  })
+
+  it('focusPercent：0% / 30% / 100%，越界夹取', () => {
+    expect(focusPercent(0, 1500)).toBe(0)
+    expect(focusPercent(450, 1500)).toBe(30)
+    expect(focusPercent(1500, 1500)).toBe(100)
+    expect(focusPercent(9999, 1500)).toBe(100)
+    expect(focusPercent(10, 0)).toBe(0)
+  })
+})
+
+describe('widgetData · 专注时长轮盘取值（视觉稿第 2 节：5–120 / 步长 5）', () => {
+  it('options：24 档，首尾为 5 与 120，公差恒为步长', () => {
+    const vals = focusDurationOptions()
+    expect(vals).toHaveLength(24)
+    expect(vals[0]).toBe(FOCUS_MINUTES_MIN)
+    expect(vals[vals.length - 1]).toBe(FOCUS_MINUTES_MAX)
+    for (let i = 1; i < vals.length; i++) {
+      expect(vals[i] - vals[i - 1]).toBe(FOCUS_MINUTES_STEP)
+    }
+    // 默认值必须在可选值里，否则轮盘打开会 indexOf 为 -1（渲染层兜到第 0 档）
+    expect(vals).toContain(FOCUS_MINUTES_DEFAULT)
+  })
+
+  it('snapFocusMinutes：夹边界并 snap 到 5 的倍数', () => {
+    expect(snapFocusMinutes(45)).toBe(45)
+    expect(snapFocusMinutes(23)).toBe(25) // 四舍五入到最近的 5 倍数
+    expect(snapFocusMinutes(22)).toBe(20)
+    expect(snapFocusMinutes(0)).toBe(FOCUS_MINUTES_MIN) // 低于下限 → 夹到 5
+    expect(snapFocusMinutes(-30)).toBe(FOCUS_MINUTES_MIN)
+    expect(snapFocusMinutes(999)).toBe(FOCUS_MINUTES_MAX)
+    expect(snapFocusMinutes(120)).toBe(120)
+  })
+
+  it('snapFocusMinutes：脏数据一律回落，绝不返回 NaN（否则 UI 会渲染 NaN:00）', () => {
+    expect(snapFocusMinutes(undefined)).toBe(FOCUS_MINUTES_DEFAULT)
+    expect(snapFocusMinutes(null)).toBe(FOCUS_MINUTES_DEFAULT)
+    expect(snapFocusMinutes(NaN)).toBe(FOCUS_MINUTES_DEFAULT)
+    expect(snapFocusMinutes(Infinity)).toBe(FOCUS_MINUTES_DEFAULT)
+    expect(snapFocusMinutes('45')).toBe(FOCUS_MINUTES_DEFAULT)
+    expect(snapFocusMinutes({})).toBe(FOCUS_MINUTES_DEFAULT)
+    // fallback 可指定（主进程那里的默认值来源不同）
+    expect(snapFocusMinutes(NaN, 30)).toBe(30)
+  })
+
+  it('focusMinutesToClock：补零到两位，非法输入不炸', () => {
+    expect(focusMinutesToClock(25)).toBe('25:00')
+    expect(focusMinutesToClock(5)).toBe('05:00')
+    expect(focusMinutesToClock(120)).toBe('120:00')
+    expect(focusMinutesToClock(NaN)).toBe('25:00')
+  })
+})
+
+describe('widgetData · pickCollapsedSource（折叠态三级降级链）', () => {
+  /** 三模块默认全开，按需覆盖 */
+  const sec = (over: Partial<WidgetSections> = {}): WidgetSections => ({
+    schedule: true,
+    countdown: true,
+    focus: true,
+    ...over
+  })
+
+  it('① 有今日日程 → schedule（优先级最高）', () => {
+    expect(pickCollapsedSource(sec(), true, true)).toBe('schedule')
+    expect(pickCollapsedSource(sec(), true, false)).toBe('schedule')
+  })
+
+  it('② 无日程但有倒计日 → countdown', () => {
+    expect(pickCollapsedSource(sec(), false, true)).toBe('countdown')
+  })
+
+  it('③ 既无日程也无倒计日 → focus（专注计时恒有值，绝对兜底）', () => {
+    expect(pickCollapsedSource(sec(), false, false)).toBe('focus')
+  })
+
+  it('★ 降级必须跳过「被用户关掉的模块」，不能只看有没有数据', () => {
+    // 关掉「下一节」：即便今天有课，也不能显示课程 —— 显示 countdown 才对
+    expect(pickCollapsedSource(sec({ schedule: false }), true, true)).toBe('countdown')
+    // 关掉「倒计日」：即便有倒计日，也不能显示它 —— 显示 focus 才对
+    expect(pickCollapsedSource(sec({ countdown: false }), false, true)).toBe('focus')
+    // 只留「下一节」但今天没课 → 不是空壳，而是继续往下降级
+    expect(pickCollapsedSource(sec({ countdown: false, focus: false }), false, true)).toBe('none')
+    // 只留 focus → 无论数据如何都是 focus
+    expect(pickCollapsedSource(sec({ schedule: false, countdown: false }), true, true)).toBe('focus')
+  })
+
+  it('三模块全关 → none（此时才允许折叠态不显示任何业务信息）', () => {
+    expect(pickCollapsedSource(sec({ schedule: false, countdown: false, focus: false }), true, true)).toBe('none')
+    // 关掉 focus 且其余两路无数据 → 同样 none
+    expect(pickCollapsedSource(sec({ focus: false }), false, false)).toBe('none')
+  })
+})

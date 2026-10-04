@@ -48,13 +48,16 @@ import {
   holidayGet,
   ipcErrorMessage,
   onAppActivateEntry,
+  onOpenHome,
+  onOpenSettings,
   onUniUpdated,
+  widgetNotifyRefresh,
   planList,
   settingsGet,
   termGet,
   uiGetPrefs,
   uiSetPrefs,
-  uniList,
+  uniListAllNames,
   uniNext,
   uniNextBackground,
   winClose,
@@ -210,22 +213,18 @@ const App: React.FC = () => {
   }, [refreshUiPrefs])
 
   // ===== P1-⑦：首次启动院校引导 — 仅当尚未选择院校且未处理过引导时弹一次 =====
-  // 选项来源与专业解耦：当前专业院校库 ∪ 校级假日已知院校（见 lib/schoolOptions）。
-  // ★ 引导同样必须能选到「不在当前专业库、但有校级假日差异」的院校，
+  // 选项来源与专业解耦：四专业院校库并集 ∪ 校级假日已知院校（见 lib/schoolOptions）。
+  // ★ 引导同样必须能选到「不在任何专业库、但有校级假日差异」的院校，
   //   否则该专业的用户在这里也选不到自己学校，校历差异就永久失效了。
+  // ★ 用 uniListAllNames 而非 uniList：需求要求「新用户选学校包含四专业所有学校」，
+  //   而 uniList 只给当前专业（0810），新用户看不到测绘 / 网安等专业的好学校。
   useEffect(() => {
     if (schoolGuideShownRef.current) return
     if (uiPrefs && !uiPrefs.school && !uiPrefs.schoolGuideDone) {
       schoolGuideShownRef.current = true
-      void Promise.all([uniList(), holidayGet()])
-        .then(([list, snap]) => {
-          setSchoolGuideOptions(
-            buildSchoolOptions(
-              list.map((u) => u?.name),
-              undefined,
-              snap.schoolLayerSchool
-            )
-          )
+      void Promise.all([uniListAllNames(), holidayGet()])
+        .then(([names, snap]) => {
+          setSchoolGuideOptions(buildSchoolOptions(names, undefined, snap.schoolLayerSchool))
         })
         .catch(() => {
           /* 院校库 / 节假日读取失败不打断启动，引导仍可手动在设置页完成 */
@@ -275,6 +274,36 @@ const App: React.FC = () => {
     })
     return off
   }, [refreshUni])
+
+  // ===== V4.1 阶段 4：挂件「设置」按钮 → 唤起本窗口并打开设置页 =====
+  useEffect(() => {
+    return onOpenSettings(() => {
+      setSettingsOpen(true)
+    })
+  }, [])
+
+  // ===== V4.3：挂件底栏「主界面」→ 唤起本窗口并回到今日主页 =====
+  // ★ 关键是**关掉设置页**：用户从设置页里点挂件的「主界面」，
+  //   若只 setLeftPane('today') 而不动 settingsOpen，界面会毫无反应
+  //   （设置页盖在主页之上，leftPane 变了但看不见）。
+  useEffect(() => {
+    return onOpenHome(() => {
+      setSettingsOpen(false)
+      setLeftPane('today')
+    })
+  }, [])
+
+  // ===== V4.1 阶段 3：数据变更后广播 widget:refresh 让挂件重拉=====
+  // 课程/计划变更无任何 M→R 广播，故以「数据重拉后顺带通知」的方式接入：
+  // plans / courses 任一变化都会重拉，挂件随之刷新。事件驱动，平时零开销。
+  const notifyWidget = useCallback(() => {
+    void widgetNotifyRefresh().catch(() => {
+      // 挂件未创建时通道仍合法（ensureWidgetWindow(false) 不会懒建），失败可安全忽略
+    })
+  }, [])
+  useEffect(() => {
+    notifyWidget()
+  }, [plans, courses, days, notifyWidget])
 
   // ===== 保留 app:activateEntry：切到今日并高亮条目 =====
   useEffect(() => {

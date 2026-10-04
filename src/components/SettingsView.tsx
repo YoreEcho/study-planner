@@ -20,6 +20,8 @@ import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
 import Button from '@mui/material/Button'
 import Switch from '@mui/material/Switch'
+import Checkbox from '@mui/material/Checkbox'
+import FormControlLabel from '@mui/material/FormControlLabel'
 import Divider from '@mui/material/Divider'
 import Chip from '@mui/material/Chip'
 import TextField from '@mui/material/TextField'
@@ -61,6 +63,7 @@ import { grasNotice, enabledDisciplines, policyStatement, selectionText } from '
 import { quotes } from '../data/quotes'
 import { universityAbbr } from '../data/universityAbbr'
 import { resolveBrand } from '../lib/brand'
+import { buildSchoolOptions } from '../lib/schoolOptions'
 import {
   appGetAutoLaunch,
   appImportImage,
@@ -82,11 +85,14 @@ import {
   termGet,
   uiGetPrefs,
   uiSetPrefs,
+  widgetNotifyRefresh,
+  widgetResetPos,
   uniAddUniversity,
   uniClearBrandOverride,
   uniGetBrandOverrides,
   uniImportFile,
   uniList,
+  uniListAllNames,
   uniOpenLink,
   uniPin,
   uniRemoveUniversity,
@@ -261,6 +267,12 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
 
   // ===== V3 院校库 + 学期 =====
   const [universities, setUniversities] = useState<University[]>([])
+  /**
+   * 「所在学校」下拉的选项来源：四专业院校库并集的校名（uni:listAllNames）。
+   * ★ 与 `universities`（仅当前专业，喂院校库表格）是**两份不同的数据**，互不替代：
+   *   表格要显示 id / 配色 / 轮换开关，必须拿完整 University；下拉只需要校名。
+   */
+  const [allSchoolNames, setAllSchoolNames] = useState<string[]>([])
   const [pinnedId, setPinnedId] = useState<string | null>(null)
   const [pinExpiresOn, setPinExpiresOn] = useState<string | null>(null)
   const [qsRefreshDue, setQsRefreshDue] = useState<boolean>(false)
@@ -420,6 +432,23 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
     void refreshUniLibrary()
   }, [refreshUniLibrary])
 
+  // ===== V4.3：「所在学校」下拉需要四专业并集（uni:list 只给当前专业）=====
+  // 独立于 refreshUniLibrary 单独拉：拉取失败只影响下拉里的其它专业院校，
+  // 不该把整个院校库表格 / 今日院校一起拖挂。
+  useEffect(() => {
+    let alive = true
+    void uniListAllNames()
+      .then((names) => {
+        if (alive) setAllSchoolNames(names)
+      })
+      .catch(() => {
+        /* 读不到并集时退化为「当前专业库 ∪ 已选值」，下拉仍可用，不弹错误打断设置页 */
+      })
+    return () => {
+      alive = false
+    }
+  }, [])
+
   // ===== V3 第二批：开机自启 =====
   const loadAutoLaunch = useCallback(async (): Promise<void> => {
     try {
@@ -486,6 +515,15 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
 
   /**
    * 局部更新 ui-prefs.json：先乐观更新本地态，再落盘，失败时回滚并提示。
+   *
+   * ★ N3：写入成功后必须 `widgetNotifyRefresh()` 通知挂件立即重拉。
+   *   旧实现只写盘 + setState，挂件要等 src/widget.tsx 里 30 秒的兜底定时器
+   *   才发现「模块勾选变了」—— 用户取消勾选「专注计时」后最长 30 秒才生效。
+   *   规格 V4.1 阶段 3 要求的就是「数据变更时通知挂件立即重拉」。
+   *
+   *   ⚠️ 不会形成无限循环：挂件收到 widget:refresh 后只重拉数据（load()），
+   *   而 load() 不写 ui-prefs、不调 saveUiPrefs —— 单向通知，闭环不存在。
+   *
    * @param patch 待写入字段（Partial<UiPrefs>）
    */
   const saveUiPrefs = useCallback(
@@ -500,6 +538,10 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
         const saved = await uiSetPrefs(patch)
         setUiPrefs(saved)
         lastPrefsRef.current = saved
+        // 通知挂件立即重拉（挂件未创建时内部会走懒建/静默，不影响主流程）
+        void widgetNotifyRefresh().catch(() => {
+          // 挂件窗口不存在属于正常情况（懒建），不必打扰用户
+        })
       } catch (err) {
         if (previous) {
           setUiPrefs(previous)
@@ -511,13 +553,24 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
     [onSnackbar, uiPrefs]
   )
 
-  // ===== P0-① 所在学校下拉项（取自已加载的院校库；不再强制保底任何特定学校）=====
-  const schoolOptions = useMemo(() => {
-    const set = new Set<string>()
-    if (uiPrefs?.school && uiPrefs.school.trim() !== '') set.add(uiPrefs.school.trim())
-    for (const u of universities) if (u.name && u.name.trim() !== '') set.add(u.name.trim())
-    return Array.from(set).map((n) => ({ value: n, label: n }))
-  }, [universities, uiPrefs?.school])
+  // ===== P0-① 所在学校下拉项 =====
+  // 选项来源 = 用户已选值 ∪ **四专业院校并集** ∪ 校级假日已知院校（见 lib/schoolOptions）。
+  // ★ 校级假日按「学校名」匹配，与专业库成员资格无关：某校不在当前专业库里，
+  //   只要种子为它提供了校级假日差异，就必须能选到它，否则该校校历差异对该专业用户永久失效。
+  // ★ 用 allSchoolNames（uni:listAllNames，四专业并集）而非 universities（uni:list，仅当前专业）：
+  //   需求要求选学校时能看到四专业所有学校；settings 里的院校库表格仍用 universities，互不影响。
+  // ★ 兜底：并集还没拉到（首帧 / IPC 失败）时退回当前专业库，绝不让下拉空掉。
+  //   用 useMemo 稳定引用：兜底分支每次渲染都新建数组会让下游 useMemo 依赖永不稳定。
+  const currentDisciplineNames = useMemo(() => universities.map((u) => u?.name), [universities])
+  const schoolNameSource = allSchoolNames.length > 0 ? allSchoolNames : currentDisciplineNames
+  const schoolOptions = useMemo(
+    () =>
+      buildSchoolOptions(schoolNameSource, uiPrefs?.school, holiday?.schoolLayerSchool).map((n) => ({
+        value: n,
+        label: n
+      })),
+    [schoolNameSource, uiPrefs?.school, holiday?.schoolLayerSchool]
+  )
 
   /** 切换所在学校：写 ui-prefs → 重读本地节假日预览（主界面在关闭设置页时会自动重读） */
   const handleSchoolChange = useCallback(
@@ -966,7 +1019,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
   /** 当前筛选条件下的院校列表（表二数据源） */
   const visibleUniversities = useMemo(() => {
     const kw = libQuery.trim().toLowerCase()
-    return universities.filter((u) => {
+    const matched = universities.filter((u) => {
       let okFilter = true
       if (libFilter !== 'all') {
         const [field, value] = libFilter.split(':')
@@ -980,6 +1033,25 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
         universityAbbr(u.id).toLowerCase().includes(kw)
       return okFilter && okKw
     })
+    /**
+     * 「每日轮换池」置顶（用户需求：进入轮换的放在前面）。
+     *
+     * ★ 纯显示层排序，**不重排任何数据文件** —— 因此轮换池成员集合、数组顺序、
+     *   `pickForDate` 的每日取校、pin、dayPick 全部不受影响。
+     *
+     * 两条实现约束（改这里之前先读，改错会让整张表乱序）：
+     *   1. 比较式只能是 `Number(b) - Number(a)`。写反成 `Number(a) - Number(b)` 时，
+     *      布尔相减得 `NaN`，`Array.prototype.sort` 对 NaN 返回 NaN，
+     *      结果是**顺序完全不变**（看起来像"没生效"，但也不会打乱）。
+     *   2. **不能**用 `||` 兜底（`false || x` 会吃掉合法的 0，而这里正是要比较 0/1）。
+     *
+     * 组内保持原相对顺序：V8 的 `Array.prototype.sort` 稳定，ES2019 起为规范要求。
+     * ⚠️ 刻意**不**引入 `localeCompare` —— 全库原本没有中文拼音排序，
+     * 一旦引入会让整个列表的既有顺序全变，超出本次需求范围。
+     */
+    return matched
+      .slice()
+      .sort((a, b) => Number(b.inRotation === true) - Number(a.inRotation === true))
   }, [libFilter, libQuery, universities])
 
   // ---------------------------------------------------------------- V4 专业派生
@@ -1566,6 +1638,86 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
                   </span>
                   <span className="ctl">
                     <Switch size="small" checked={trayEnabled} onChange={(e) => void handleTrayEnabled(e.target.checked)} />
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* ---------- 桌面挂件（V4.1 阶段 4） ---------- */}
+            <div className="sec">
+              <div className="sec-t">
+                <span>桌面挂件</span>
+                <span className="sp" />
+                <span className="sub">常驻桌面的悬浮信息窗：下一节 / 倒计日 / 专注计时</span>
+              </div>
+              <div className="panel">
+                <div className="set-row">
+                  <span className="lb">
+                    <span className="t">启用桌面挂件</span>
+                    <span className="d">
+                      关闭后托盘菜单里的「打开桌面挂件」会置灰；挂件窗口位置与折叠状态会被记住。
+                    </span>
+                  </span>
+                  <span className="ctl">
+                    <Switch
+                      size="small"
+                      checked={uiPrefs?.widgetEnabled ?? true}
+                      onChange={(e) => void saveUiPrefs({ widgetEnabled: e.target.checked })}
+                    />
+                  </span>
+                </div>
+                <div className="set-row">
+                  <span className="lb">
+                    <span className="t">显示模块</span>
+                    <span className="d">取消勾选的模块在挂件里整块不显示；三个都关掉时挂件只剩头部与底栏。</span>
+                  </span>
+                  <span className="ctl">
+                    {(
+                      [
+                        ['schedule', '下一节'],
+                        ['countdown', '倒计日'],
+                        ['focus', '专注计时']
+                      ] as const
+                    ).map(([key, label]) => (
+                      <FormControlLabel
+                        key={key}
+                        control={
+                          <Checkbox
+                            size="small"
+                            checked={uiPrefs?.widgetSections?.[key] ?? true}
+                            onChange={(e) =>
+                              void saveUiPrefs({
+                                widgetSections: {
+                                  ...(uiPrefs?.widgetSections ?? { schedule: true, countdown: true, focus: true }),
+                                  [key]: e.target.checked
+                                }
+                              })
+                            }
+                          />
+                        }
+                        label={label}
+                      />
+                    ))}
+                  </span>
+                </div>
+                <div className="set-row">
+                  <span className="lb">
+                    <span className="t">窗口位置</span>
+                    <span className="d">拖动或缩放挂件后自动记住；换过显示器或拔掉外设导致坐标越界时，会自动回落到右下角默认位置。</span>
+                  </span>
+                  <span className="ctl">
+                    <Button
+                      size="small"
+                      variant="outlined"
+                      onClick={() => {
+                        void widgetResetPos().then(() => {
+                          void widgetNotifyRefresh()
+                          onSnackbar('挂件位置已重置到默认', 'success')
+                        })
+                      }}
+                    >
+                      重置位置
+                    </Button>
                   </span>
                 </div>
               </div>

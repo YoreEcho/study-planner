@@ -1,6 +1,7 @@
 {
   "version": "2026.10-0810 r2",
   "updatedAt": "2026-10-02",
+  "libRevision": "1",
   "revision": "2026.10 rev.1 — 2026-10-02：以 public/universities.json 的 20 所院校为基底（id 集合与数组顺序逐条不变），构成 0810 信息与通信工程学科院校库；依据 public/discipline-rankings.json 中 0810 的 BCMR2026 A+ 档（tier=core，共 11 所）名单比对补齐缺口的哈尔滨工程大学、西北工业大学 2 所，并完成联网核实建档。新增 discipline / scope / fieldDirections 三节；档位由证据库运行时推导，本文件不写 tier。 【2026-10-02 rev.2】按产品决策将院校入选口径的名次线由 15 放宽到 20（四个专业统一）：依据 public/discipline-rankings.json 中 0810 的完整入选名单 31 所，在 rev.1 的 22 所基础上补录至 31 所（新增重庆邮电大学、武汉理工大学、上海大学、南京理工大学、复旦大学、西南交通大学、重庆大学、华南理工大学、南京航空航天大学、深圳大学、香港中文大学（深圳）11 所）。轮播池规则改为「凡入选都进池、只排除军队院校」：国防科技大学由 inRotation=true 改为 false，武汉大学、中山大学由 false 改为 true，poolSize 20→30、libraryOnly 2→1、excluded 由 [sysu, whu] 改为 [nudt]。新增 11 条的 disciplineLevel 均为教育部第四轮 0810 官方名单原文核对结果（香港中文大学（深圳）未出现在官方名单中，置 null）；复旦/华南理工/西南交通大学的 enName、motto、location、qsRank、qsRankBand、brand、colorSource、colorCalibrated、links 从同项目其它专业院校库原样复用。本文件仍不写 tier 字段，档位由证据库运行时推导。 同时按完整名单移除 rev.1 中入选依据不成立的 2 所：中国科学院大学（0810 无 BCMR/BCSR/GRAS 前 20 名次）、北京大学（仅 BCSR2025 第 22，超出 20 名次的入选口径），院校数由 33 收敛为 31。 【2026-10-03 rev.3】新增轮播池门槛：第四轮学科评估为 C / C- 档的院校不参与每日自动轮换（C+ 及以上不受影响，disciplineLevel 为 null 即未参评者不设限）。本库据此把复旦大学（C 档）的 inRotation 由 true 改为 false，poolSize 30→29、libraryOnly 1→2、excluded 由 [nudt] 改为 [nudt, fudan]。★ 院校总规模仍为 31 所不变，复旦仍保留在库中、可手动「设为当前」、图片裁切工具仍可正常配图；其入选依据（BCMR2026 全国第 16、评级 A）与 disciplineLevel 字段值均未改动，本次仅收窄轮播池。",
   "source": {
     "discipline": {

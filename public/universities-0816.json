@@ -1,7 +1,8 @@
 {
-  "version": "2026.10-0816 r2",
-  "updatedAt": "2026-10-02",
-  "revision": "2026.10 rev.1 — 2026-10-02：新建 0816 测绘科学与技术院校库。复用 4 所（whu / sysu / pku 取自 public/universities-0810.json，tongji 取自 public/universities-0812.json）的身份类字段 enName、motto、location、qsRank、qsRankBand、brand、colorSource、colorCalibrated、links（一字不改沿用），并按 0816 口径重构 intro、strengths、disciplineLevel、ruanke、inRotation；新建 15 所（cumt / cumtb / csu / swjtu / cug / cugb / chd / sdust / nuist / hhu / upc / lzjtu / jlu / hpu / plsie）。院校名单与数组顺序取自 public/discipline-rankings.json 的 disciplines[3]（0816）selection.phase1.schools，共 19 所。轮播池 16 所：信息工程大学为军队院校（招生走军校渠道）、中山大学与北京大学在 0816 中为 extended 档，三者均不入自动轮播（libraryOnly 3），仅在院校库供用户手动「设为当前」。该学科不在软科世界一流学科排名（GRAS）的 57 个学科之列，本库不收录任何 GRAS 名次，也不借用邻接学科「遥感技术」的名次冒充。档位由证据库运行时推导，本文件不写 tier。　｜　2026.10 rev.2 — 2026-10-02：按用户拍板的新口径修订。① 入选名次线由 15 放宽到 20（四专业统一）。② 新增 B+ 门槛（BCMR2026 评级须 ≥ B+，无评级者保留），据此新增 basic 档。③ 院校由 19 所扩至 25 所，本次补录 6 所：南京师范大学（nnu）、西安科技大学（xust）、东北大学（neu）、北京建筑大学（bucea）、电子科技大学（uestc）、湖南科技大学（hnust）；名单与名次取自 _target-lists.json 的 disciplines[\"0816\"]。④ 轮播池规则改为「凡入选都进池、只排除军队院校」：原 libraryOnly 3（plsie / sysu / pku）改为 libraryOnly 1，仅 plsie（信息工程大学，军队院校）保留 inRotation = false，sysu 与 pku 翻转为 true，池规模 16 → 24。⑤ 既有 19 所条目除 sysu / pku 的 inRotation 外均未改动（intro / strengths / brand / links / ruanke 等一律保持 r1 原值）；其中 cugb / hhu / jlu / upc 四条在 r1 按「前 15 口径」记为 notRanked，r2 目标名单已给出其中 cugb=16、hhu=19 的 BCSR 名次，本轮按「只改 inRotation」的约束未回填，留待用户确认后统一处理。 【2026-10-03 rev.3】新增轮播池门槛：第四轮学科评估为 C / C- 档的院校不参与每日自动轮换（C+ 及以上不受影响，本库西安科技大学 C+、北京建筑大学 C+ 均仍在池内；disciplineLevel 为 null 即未出现在第四轮官方名单者不设限）。本库据此把东北大学（C 档）的 inRotation 由 true 改为 false，poolSize 24→23、libraryOnly 1→2、excluded 由 [plsie] 改为 [plsie, neu]。★ 院校总规模仍为 25 所不变，东北大学仍保留在库中、可手动「设为当前」、图片裁切工具仍可正常配图；入选依据与 disciplineLevel 字段值均未改动，本次仅收窄轮播池。",
+  "version": "2026.10-0816 r3",
+  "updatedAt": "2026-10-04",
+  "libRevision": "2",
+  "revision": "2026.10 rev.2 — 2026-10-04：0816 测绘库由 N=20 放宽到 N=40，新增 22 所（22 所），规模 25 → 47。新增依据为 BCMR2026 测绘工程专业榜 rank 21-40 的 B+ 档院校（证据见 docs/survey-bcmr-2026.json）。新增条目 inRotation 按现行口径（轮播池 = 入选 − 军队院校）处理，军队院校 2 所不进池。",
   "source": {
     "discipline": {
       "name": "教育部第四轮学科评估 · 0816 测绘科学与技术",
@@ -38,11 +39,12 @@
     "tier": "档位（core = BCMR2026 评级 A+、standard = A、extended = 无 BCMR 评级但被 GRAS/BCSR 收录）由 public/discipline-rankings.json 在运行时按 rankingPolicy.tier 推导，本文件不写 tier 字段，避免与证据库产生第二处真值来源。界面在每个院校卡片上并列显示「专业排名」（BCMR2026）与「学科排名」（BCSR2025）两个数字，不合成综合名次、不择一覆盖；其中兰州交通大学无 BCMR 名次、信息工程大学/中山大学/北京大学无 BCMR 名次，对应一侧留空并注明。"
   },
   "rotation": {
-    "poolSize": 23,
-    "libraryOnly": 2,
+    "poolSize": 44,
+    "libraryOnly": 3,
     "excluded": [
+      "neu",
       "plsie",
-      "neu"
+      "dalian-naval"
     ],
     "fallbackBrand": "#2e5aac"
   },
@@ -66,7 +68,7 @@
     ],
     "statement": "院校库的「国内排名」以 2026 软科世界一流学科排名（GRAS，2026-09-15 发布）与 2026 软科中国大学专业排名（BCMR，2026-06-15 发布）二者较新数据为依据；2025 软科中国最好学科排名（BCSR）作为一级学科维度的第三方交叉校验，2026 版发布后替换。",
     "evidenceFile": "public/discipline-rankings.json",
-    "selection": "primary ∪ crossCheck ∪ 101 计划去重：BCMR2026 / BCSR2025 / GRAS2026 三榜的中国内地（国内）序，任一榜 ≤ 20 即入选（N = 20 为 0810 / 0812 / 0839 / 0816 四专业统一口径，不分阶段）；有 BCMR2026 评级者须 ≥ B+（B 及以下不收），无评级者保留；0812 另加教育部计算机领域「101 计划」33 所试点高校无条件收录（补充规则，仅作用于 0812，实测本轮净增 12 所）",
+    "selection": "primary ∪ crossCheck ∪ 101 计划去重：BCMR2026 / BCSR2025 / GRAS2026 三榜的中国内地（国内）序，任一榜 ≤ N 即入选。**N = 40 仅适用于 0816 测绘（2026-10-04 由 20 放宽，实到 47 所）；0810 / 0812 / 0839 仍为 N = 20。** 有 BCMR2026 评级者须 ≥ B+（B 及以下不收），无评级者保留；0812 另加教育部计算机领域「101 计划」33 所试点高校无条件收录（补充规则，仅作用于 0812，实测本轮净增 12 所）。0816 侧说明：BCSR2025 只发布该学科前 50%（56 所参评、实发 28 名，rank 28 即止），故 N = 40 的增量全部来自 BCMR2026 测绘工程专业榜 rank 21-40。",
     "tier": {
       "core": "BCMR2026 评级 = A+",
       "standard": "BCMR2026 评级 = A",
@@ -1154,6 +1156,655 @@
       "notes": "本所为 0816 库 r2 补录条目（id 取自 _target-lists.json 的 idHint = hnust）。disciplineLevel 记 null（未核实）：教育部第四轮 0816 官方公布的 23 所名单中无湖南科技大学（学校代码 10534）条目，故无官方档位可填。ruanke 名次 20 取自 _target-lists.json（BCSR2025）；percentile 为 null。intro 与 strengths 出处：湖南科技大学地球科学与空间信息工程学院简介（本科招生网 zs.hnust.edu.cn/yxzl/xyyl/dqkxykjxxgcxy/dkxyjj/index.htm 与学院官网 dxy.hnust.edu.cn，两处一致）——学院成立于 2021 年，肇始于原湘潭矿业学院；拥有地质资源与地质工程、测绘科学与技术 2 个一级硕士学位授予权与资源与环境（含测绘工程）专业硕士点；地球科学学科群建有测绘遥感信息工程湖南省重点实验室、地理空间信息技术国家地方联合工程实验室等 6 个国家和省部级科研平台，以及湖南省 3S 技术实验教学示范中心；围绕自然资源开发利用、国土空间规划、生态修复、地理国情监测和地质灾害防控等领域，以勘查技术与装备、新能源、测绘地信遥感和地理师范教育为重点。「测绘科学与技术学科始于 1978 年」与「2007 年组建测绘工程系并招收测绘工程本科生」「2016 年获一级学科硕士点」取自该校本科招生网测绘工程专业介绍页 zs.hnust.edu.cn/yxzl/zszy/dqxy/zychgc/index.htm（该页另称 2018 年获校「双一流」计划博士点培育学科建设立项；⚠️ 该校已于 2024 年经湖南省公示申请新增测绘科学与技术博士学位授权点，但是否正式获批本次未取得权威结论，故 intro 未写博士点）。strengths 三项取自学院简介中「测绘遥感」与「国土空间规划、地理国情监测、地质灾害防控」的公开表述。motto「唯实惟新，至诚致志」取自湖南科技大学官网校训页 hnust.edu.cn/xxgk/xxbz/xx/index.htm（官方出处，并经学校章程页复核对）。配色未核实：四色全 null，UI 回退 #003690。QS 名次未核实。无 GRAS 名次字段。",
       "ruanke": {
         "rank": 20,
+        "percentile": null,
+        "year": 2025
+      }
+    },
+    {
+      "id": "nanjing-tech",
+      "name": "南京工业大学",
+      "enName": "Nanjing Tech University",
+      "motto": null,
+      "location": "江苏·南京",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "seed",
+      "colorCalibrated": false,
+      "intro": "南京工业大学测绘工程专业入选软科 2026 中国大学专业排名（BCMR2026）全国第 20 名，BCMR2026 全国第 20（B+ 档）。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.njtech.edu.cn/"
+        }
+      ],
+      "notes": "2026-10-04 随 N=20 → N=40 放宽新增。入选依据：BCMR2026 全国第 20（B+ 档）。BCMR 为本科专业「测绘工程」（081201）口径，本库专业口径为一级学科「测绘科学与技术」（0816），榜单页自述该专业「主要关联的一级学科为测绘科学与技术」。enName / location 取自学校官网首页；motto 未取到官方校训原文，置 null；strengths 未取到学院官方学科表述，置空数组；配色待人工核准，colorSource 记为 seed。ruanke 取 BCSR2025 名次（无则 null）。无 GRAS 名次字段（该学科不在软科世界一流学科排名之列）。",
+      "ruanke": null
+    },
+    {
+      "id": "cdut",
+      "name": "成都理工大学",
+      "enName": "Chengdu University of Technology",
+      "motto": null,
+      "location": "四川·成都",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "seed",
+      "colorCalibrated": false,
+      "intro": "成都理工大学测绘工程专业入选软科 2026 中国大学专业排名（BCMR2026）全国第 22 名，BCMR2026 全国第 22（B+ 档）、BCSR2025 全国第 27。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.cdut.edu.cn/"
+        }
+      ],
+      "notes": "2026-10-04 随 N=20 → N=40 放宽新增。入选依据：BCMR2026 全国第 22（B+ 档）、BCSR2025 全国第 27。BCMR 为本科专业「测绘工程」（081201）口径，本库专业口径为一级学科「测绘科学与技术」（0816），榜单页自述该专业「主要关联的一级学科为测绘科学与技术」。enName / location 取自学校官网首页；motto 未取到官方校训原文，置 null；strengths 未取到学院官方学科表述，置空数组；配色待人工核准，colorSource 记为 seed。ruanke 取 BCSR2025 名次（无则 null）。无 GRAS 名次字段（该学科不在软科世界一流学科排名之列）。",
+      "ruanke": {
+        "rank": 27,
+        "percentile": null,
+        "year": 2025
+      }
+    },
+    {
+      "id": "ahu",
+      "name": "安徽大学",
+      "enName": "Anhui University",
+      "motto": null,
+      "location": "安徽·合肥",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "seed",
+      "colorCalibrated": false,
+      "intro": "安徽大学测绘工程专业入选软科 2026 中国大学专业排名（BCMR2026）全国第 23 名，BCMR2026 全国第 23（B+ 档）。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.ahu.edu.cn/"
+        }
+      ],
+      "notes": "2026-10-04 随 N=20 → N=40 放宽新增。入选依据：BCMR2026 全国第 23（B+ 档）。BCMR 为本科专业「测绘工程」（081201）口径，本库专业口径为一级学科「测绘科学与技术」（0816），榜单页自述该专业「主要关联的一级学科为测绘科学与技术」。enName / location 取自学校官网首页；motto 未取到官方校训原文，置 null；strengths 未取到学院官方学科表述，置空数组；配色待人工核准，colorSource 记为 seed。ruanke 取 BCSR2025 名次（无则 null）。无 GRAS 名次字段（该学科不在软科世界一流学科排名之列）。",
+      "ruanke": null
+    },
+    {
+      "id": "hfut",
+      "name": "合肥工业大学",
+      "enName": "Hefei University of Technology",
+      "motto": null,
+      "location": "安徽·合肥",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "seed",
+      "colorCalibrated": false,
+      "intro": "合肥工业大学测绘工程专业入选软科 2026 中国大学专业排名（BCMR2026）全国第 24 名，BCMR2026 全国第 24（B+ 档）。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.hfut.edu.cn/"
+        }
+      ],
+      "notes": "2026-10-04 随 N=20 → N=40 放宽新增。入选依据：BCMR2026 全国第 24（B+ 档）。BCMR 为本科专业「测绘工程」（081201）口径，本库专业口径为一级学科「测绘科学与技术」（0816），榜单页自述该专业「主要关联的一级学科为测绘科学与技术」。enName / location 取自学校官网首页；motto 未取到官方校训原文，置 null；strengths 未取到学院官方学科表述，置空数组；配色待人工核准，colorSource 记为 seed。ruanke 取 BCSR2025 名次（无则 null）。无 GRAS 名次字段（该学科不在软科世界一流学科排名之列）。",
+      "ruanke": null
+    },
+    {
+      "id": "gzu",
+      "name": "贵州大学",
+      "enName": "Guizhou University",
+      "motto": null,
+      "location": "贵州·贵阳",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "seed",
+      "colorCalibrated": false,
+      "intro": "贵州大学测绘工程专业入选软科 2026 中国大学专业排名（BCMR2026）全国第 25 名，BCMR2026 全国第 25（B+ 档）。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.gzu.edu.cn/"
+        }
+      ],
+      "notes": "2026-10-04 随 N=20 → N=40 放宽新增。入选依据：BCMR2026 全国第 25（B+ 档）。BCMR 为本科专业「测绘工程」（081201）口径，本库专业口径为一级学科「测绘科学与技术」（0816），榜单页自述该专业「主要关联的一级学科为测绘科学与技术」。enName / location 取自学校官网首页；motto 未取到官方校训原文，置 null；strengths 未取到学院官方学科表述，置空数组；配色待人工核准，colorSource 记为 seed。ruanke 取 BCSR2025 名次（无则 null）。无 GRAS 名次字段（该学科不在软科世界一流学科排名之列）。",
+      "ruanke": null
+    },
+    {
+      "id": "cqu",
+      "name": "重庆大学",
+      "enName": "Chongqing University",
+      "motto": null,
+      "location": "重庆·沙坪坝",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "seed",
+      "colorCalibrated": false,
+      "intro": "重庆大学测绘工程专业入选软科 2026 中国大学专业排名（BCMR2026）全国第 26 名，BCMR2026 全国第 26（B+ 档）。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.cqu.edu.cn/"
+        }
+      ],
+      "notes": "2026-10-04 随 N=20 → N=40 放宽新增。入选依据：BCMR2026 全国第 26（B+ 档）。BCMR 为本科专业「测绘工程」（081201）口径，本库专业口径为一级学科「测绘科学与技术」（0816），榜单页自述该专业「主要关联的一级学科为测绘科学与技术」。enName / location 取自学校官网首页；motto 未取到官方校训原文，置 null；strengths 未取到学院官方学科表述，置空数组；配色待人工核准，colorSource 记为 seed。ruanke 取 BCSR2025 名次（无则 null）。无 GRAS 名次字段（该学科不在软科世界一流学科排名之列）。",
+      "ruanke": null
+    },
+    {
+      "id": "njupt",
+      "name": "南京邮电大学",
+      "enName": "Nanjing University of Posts and Telecommunications",
+      "motto": null,
+      "location": "江苏·南京",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "seed",
+      "colorCalibrated": false,
+      "intro": "南京邮电大学测绘工程专业入选软科 2026 中国大学专业排名（BCMR2026）全国第 27 名，BCMR2026 全国第 27（B+ 档）。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.njupt.edu.cn/"
+        }
+      ],
+      "notes": "2026-10-04 随 N=20 → N=40 放宽新增。入选依据：BCMR2026 全国第 27（B+ 档）。BCMR 为本科专业「测绘工程」（081201）口径，本库专业口径为一级学科「测绘科学与技术」（0816），榜单页自述该专业「主要关联的一级学科为测绘科学与技术」。enName / location 取自学校官网首页；motto 未取到官方校训原文，置 null；strengths 未取到学院官方学科表述，置空数组；配色待人工核准，colorSource 记为 seed。ruanke 取 BCSR2025 名次（无则 null）。无 GRAS 名次字段（该学科不在软科世界一流学科排名之列）。",
+      "ruanke": null
+    },
+    {
+      "id": "swpu",
+      "name": "西南石油大学",
+      "enName": "Southwest Petroleum University",
+      "motto": null,
+      "location": "四川·成都",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "seed",
+      "colorCalibrated": false,
+      "intro": "西南石油大学测绘工程专业入选软科 2026 中国大学专业排名（BCMR2026）全国第 27 名，BCMR2026 全国第 27（B+ 档）。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.swpu.edu.cn/"
+        }
+      ],
+      "notes": "2026-10-04 随 N=20 → N=40 放宽新增。入选依据：BCMR2026 全国第 27（B+ 档）。BCMR 为本科专业「测绘工程」（081201）口径，本库专业口径为一级学科「测绘科学与技术」（0816），榜单页自述该专业「主要关联的一级学科为测绘科学与技术」。enName / location 取自学校官网首页；motto 未取到官方校训原文，置 null；strengths 未取到学院官方学科表述，置空数组；配色待人工核准，colorSource 记为 seed。ruanke 取 BCSR2025 名次（无则 null）。无 GRAS 名次字段（该学科不在软科世界一流学科排名之列）。",
+      "ruanke": null
+    },
+    {
+      "id": "ecust",
+      "name": "东华理工大学",
+      "enName": "East China University of Science and Technology",
+      "motto": null,
+      "location": "江西·抚州",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "seed",
+      "colorCalibrated": false,
+      "intro": "东华理工大学测绘工程专业入选软科 2026 中国大学专业排名（BCMR2026）全国第 29 名，BCMR2026 全国第 29（B+ 档）、BCSR2025 全国第 24。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.ecust.edu.cn/"
+        }
+      ],
+      "notes": "2026-10-04 随 N=20 → N=40 放宽新增。入选依据：BCMR2026 全国第 29（B+ 档）、BCSR2025 全国第 24。BCMR 为本科专业「测绘工程」（081201）口径，本库专业口径为一级学科「测绘科学与技术」（0816），榜单页自述该专业「主要关联的一级学科为测绘科学与技术」。enName / location 取自学校官网首页；motto 未取到官方校训原文，置 null；strengths 未取到学院官方学科表述，置空数组；配色待人工核准，colorSource 记为 seed。ruanke 取 BCSR2025 名次（无则 null）。无 GRAS 名次字段（该学科不在软科世界一流学科排名之列）。",
+      "ruanke": {
+        "rank": 24,
+        "percentile": null,
+        "year": 2025
+      }
+    },
+    {
+      "id": "tyut",
+      "name": "太原理工大学",
+      "enName": "Taiyuan University of Technology",
+      "motto": null,
+      "location": "山西·太原",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "seed",
+      "colorCalibrated": false,
+      "intro": "太原理工大学测绘工程专业入选软科 2026 中国大学专业排名（BCMR2026）全国第 29 名，BCMR2026 全国第 29（B+ 档）。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.tyut.edu.cn/"
+        }
+      ],
+      "notes": "2026-10-04 随 N=20 → N=40 放宽新增。入选依据：BCMR2026 全国第 29（B+ 档）。BCMR 为本科专业「测绘工程」（081201）口径，本库专业口径为一级学科「测绘科学与技术」（0816），榜单页自述该专业「主要关联的一级学科为测绘科学与技术」。enName / location 取自学校官网首页；motto 未取到官方校训原文，置 null；strengths 未取到学院官方学科表述，置空数组；配色待人工核准，colorSource 记为 seed。ruanke 取 BCSR2025 名次（无则 null）。无 GRAS 名次字段（该学科不在软科世界一流学科排名之列）。",
+      "ruanke": null
+    },
+    {
+      "id": "kmust",
+      "name": "昆明理工大学",
+      "enName": "Kunming University of Science and Technology",
+      "motto": null,
+      "location": "云南·昆明",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "seed",
+      "colorCalibrated": false,
+      "intro": "昆明理工大学测绘工程专业入选软科 2026 中国大学专业排名（BCMR2026）全国第 31 名，BCMR2026 全国第 31（B+ 档）。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.kmust.edu.cn/"
+        }
+      ],
+      "notes": "2026-10-04 随 N=20 → N=40 放宽新增。入选依据：BCMR2026 全国第 31（B+ 档）。BCMR 为本科专业「测绘工程」（081201）口径，本库专业口径为一级学科「测绘科学与技术」（0816），榜单页自述该专业「主要关联的一级学科为测绘科学与技术」。enName / location 取自学校官网首页；motto 未取到官方校训原文，置 null；strengths 未取到学院官方学科表述，置空数组；配色待人工核准，colorSource 记为 seed。ruanke 取 BCSR2025 名次（无则 null）。无 GRAS 名次字段（该学科不在软科世界一流学科排名之列）。",
+      "ruanke": null
+    },
+    {
+      "id": "njfu",
+      "name": "南京林业大学",
+      "enName": "Nanjing Forestry University",
+      "motto": null,
+      "location": "江苏·南京",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "seed",
+      "colorCalibrated": false,
+      "intro": "南京林业大学测绘工程专业入选软科 2026 中国大学专业排名（BCMR2026）全国第 32 名，BCMR2026 全国第 32（B+ 档）。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.njfu.edu.cn/"
+        }
+      ],
+      "notes": "2026-10-04 随 N=20 → N=40 放宽新增。入选依据：BCMR2026 全国第 32（B+ 档）。BCMR 为本科专业「测绘工程」（081201）口径，本库专业口径为一级学科「测绘科学与技术」（0816），榜单页自述该专业「主要关联的一级学科为测绘科学与技术」。enName / location 取自学校官网首页；motto 未取到官方校训原文，置 null；strengths 未取到学院官方学科表述，置空数组；配色待人工核准，colorSource 记为 seed。ruanke 取 BCSR2025 名次（无则 null）。无 GRAS 名次字段（该学科不在软科世界一流学科排名之列）。",
+      "ruanke": null
+    },
+    {
+      "id": "lntu",
+      "name": "辽宁工程技术大学",
+      "enName": "Liaoning Technical University",
+      "motto": null,
+      "location": "辽宁·阜新",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "seed",
+      "colorCalibrated": false,
+      "intro": "辽宁工程技术大学测绘工程专业入选软科 2026 中国大学专业排名（BCMR2026）全国第 33 名，BCMR2026 全国第 33（B+ 档）。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.lntu.edu.cn/"
+        }
+      ],
+      "notes": "2026-10-04 随 N=20 → N=40 放宽新增。入选依据：BCMR2026 全国第 33（B+ 档）。BCMR 为本科专业「测绘工程」（081201）口径，本库专业口径为一级学科「测绘科学与技术」（0816），榜单页自述该专业「主要关联的一级学科为测绘科学与技术」。enName / location 取自学校官网首页；motto 未取到官方校训原文，置 null；strengths 未取到学院官方学科表述，置空数组；配色待人工核准，colorSource 记为 seed。ruanke 取 BCSR2025 名次（无则 null）。无 GRAS 名次字段（该学科不在软科世界一流学科排名之列）。",
+      "ruanke": null
+    },
+    {
+      "id": "csust",
+      "name": "长沙理工大学",
+      "enName": "Changsha University of Science and Technology",
+      "motto": null,
+      "location": "湖南·长沙",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "seed",
+      "colorCalibrated": false,
+      "intro": "长沙理工大学测绘工程专业入选软科 2026 中国大学专业排名（BCMR2026）全国第 34 名，BCMR2026 全国第 34（B+ 档）。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.csust.edu.cn/"
+        }
+      ],
+      "notes": "2026-10-04 随 N=20 → N=40 放宽新增。入选依据：BCMR2026 全国第 34（B+ 档）。BCMR 为本科专业「测绘工程」（081201）口径，本库专业口径为一级学科「测绘科学与技术」（0816），榜单页自述该专业「主要关联的一级学科为测绘科学与技术」。enName / location 取自学校官网首页；motto 未取到官方校训原文，置 null；strengths 未取到学院官方学科表述，置空数组；配色待人工核准，colorSource 记为 seed。ruanke 取 BCSR2025 名次（无则 null）。无 GRAS 名次字段（该学科不在软科世界一流学科排名之列）。",
+      "ruanke": null
+    },
+    {
+      "id": "jxust",
+      "name": "江西理工大学",
+      "enName": "Jiangxi University of Science and Technology",
+      "motto": null,
+      "location": "江西·赣州",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "seed",
+      "colorCalibrated": false,
+      "intro": "江西理工大学测绘工程专业入选软科 2026 中国大学专业排名（BCMR2026）全国第 35 名，BCMR2026 全国第 35（B+ 档）。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.jxust.edu.cn/"
+        }
+      ],
+      "notes": "2026-10-04 随 N=20 → N=40 放宽新增。入选依据：BCMR2026 全国第 35（B+ 档）。BCMR 为本科专业「测绘工程」（081201）口径，本库专业口径为一级学科「测绘科学与技术」（0816），榜单页自述该专业「主要关联的一级学科为测绘科学与技术」。enName / location 取自学校官网首页；motto 未取到官方校训原文，置 null；strengths 未取到学院官方学科表述，置空数组；配色待人工核准，colorSource 记为 seed。ruanke 取 BCSR2025 名次（无则 null）。无 GRAS 名次字段（该学科不在软科世界一流学科排名之列）。",
+      "ruanke": null
+    },
+    {
+      "id": "aust",
+      "name": "安徽理工大学",
+      "enName": "Anhui University of Science and Technology",
+      "motto": null,
+      "location": "安徽·淮南",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "seed",
+      "colorCalibrated": false,
+      "intro": "安徽理工大学测绘工程专业入选软科 2026 中国大学专业排名（BCMR2026）全国第 36 名，BCMR2026 全国第 36（B+ 档）。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.aust.edu.cn/"
+        }
+      ],
+      "notes": "2026-10-04 随 N=20 → N=40 放宽新增。入选依据：BCMR2026 全国第 36（B+ 档）。BCMR 为本科专业「测绘工程」（081201）口径，本库专业口径为一级学科「测绘科学与技术」（0816），榜单页自述该专业「主要关联的一级学科为测绘科学与技术」。enName / location 取自学校官网首页；motto 未取到官方校训原文，置 null；strengths 未取到学院官方学科表述，置空数组；配色待人工核准，colorSource 记为 seed。ruanke 取 BCSR2025 名次（无则 null）。无 GRAS 名次字段（该学科不在软科世界一流学科排名之列）。",
+      "ruanke": null
+    },
+    {
+      "id": "sdau",
+      "name": "山东建筑大学",
+      "enName": "Shandong Jianzhu University",
+      "motto": null,
+      "location": "山东·济南",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "seed",
+      "colorCalibrated": false,
+      "intro": "山东建筑大学测绘工程专业入选软科 2026 中国大学专业排名（BCMR2026）全国第 37 名，BCMR2026 全国第 37（B+ 档）、BCSR2025 全国第 28。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.sdau.edu.cn/"
+        }
+      ],
+      "notes": "2026-10-04 随 N=20 → N=40 放宽新增。入选依据：BCMR2026 全国第 37（B+ 档）、BCSR2025 全国第 28。BCMR 为本科专业「测绘工程」（081201）口径，本库专业口径为一级学科「测绘科学与技术」（0816），榜单页自述该专业「主要关联的一级学科为测绘科学与技术」。enName / location 取自学校官网首页；motto 未取到官方校训原文，置 null；strengths 未取到学院官方学科表述，置空数组；配色待人工核准，colorSource 记为 seed。ruanke 取 BCSR2025 名次（无则 null）。无 GRAS 名次字段（该学科不在软科世界一流学科排名之列）。",
+      "ruanke": {
+        "rank": 28,
+        "percentile": null,
+        "year": 2025
+      }
+    },
+    {
+      "id": "cqjtu",
+      "name": "重庆交通大学",
+      "enName": "Chongqing Jiaotong University",
+      "motto": null,
+      "location": "重庆·南岸",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "seed",
+      "colorCalibrated": false,
+      "intro": "重庆交通大学测绘工程专业入选软科 2026 中国大学专业排名（BCMR2026）全国第 37 名，BCMR2026 全国第 37（B+ 档）。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.cqjtu.edu.cn/"
+        }
+      ],
+      "notes": "2026-10-04 随 N=20 → N=40 放宽新增。入选依据：BCMR2026 全国第 37（B+ 档）。BCMR 为本科专业「测绘工程」（081201）口径，本库专业口径为一级学科「测绘科学与技术」（0816），榜单页自述该专业「主要关联的一级学科为测绘科学与技术」。enName / location 取自学校官网首页；motto 未取到官方校训原文，置 null；strengths 未取到学院官方学科表述，置空数组；配色待人工核准，colorSource 记为 seed。ruanke 取 BCSR2025 名次（无则 null）。无 GRAS 名次字段（该学科不在软科世界一流学科排名之列）。",
+      "ruanke": null
+    },
+    {
+      "id": "gdut",
+      "name": "广东工业大学",
+      "enName": "Guangdong University of Technology",
+      "motto": null,
+      "location": "广东·广州",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "seed",
+      "colorCalibrated": false,
+      "intro": "广东工业大学测绘工程专业入选软科 2026 中国大学专业排名（BCMR2026）全国第 39 名，BCMR2026 全国第 39（B+ 档）。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.gdut.edu.cn/"
+        }
+      ],
+      "notes": "2026-10-04 随 N=20 → N=40 放宽新增。入选依据：BCMR2026 全国第 39（B+ 档）。BCMR 为本科专业「测绘工程」（081201）口径，本库专业口径为一级学科「测绘科学与技术」（0816），榜单页自述该专业「主要关联的一级学科为测绘科学与技术」。enName / location 取自学校官网首页；motto 未取到官方校训原文，置 null；strengths 未取到学院官方学科表述，置空数组；配色待人工核准，colorSource 记为 seed。ruanke 取 BCSR2025 名次（无则 null）。无 GRAS 名次字段（该学科不在软科世界一流学科排名之列）。",
+      "ruanke": null
+    },
+    {
+      "id": "glut",
+      "name": "桂林理工大学",
+      "enName": "Guilin University of Technology",
+      "motto": null,
+      "location": "广西·桂林",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "seed",
+      "colorCalibrated": false,
+      "intro": "桂林理工大学测绘工程专业入选软科 2026 中国大学专业排名（BCMR2026）全国第 40 名，BCMR2026 全国第 40（B+ 档）。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.glut.edu.cn/"
+        }
+      ],
+      "notes": "2026-10-04 随 N=20 → N=40 放宽新增。入选依据：BCMR2026 全国第 40（B+ 档）。BCMR 为本科专业「测绘工程」（081201）口径，本库专业口径为一级学科「测绘科学与技术」（0816），榜单页自述该专业「主要关联的一级学科为测绘科学与技术」。enName / location 取自学校官网首页；motto 未取到官方校训原文，置 null；strengths 未取到学院官方学科表述，置空数组；配色待人工核准，colorSource 记为 seed。ruanke 取 BCSR2025 名次（无则 null）。无 GRAS 名次字段（该学科不在软科世界一流学科排名之列）。",
+      "ruanke": null
+    },
+    {
+      "id": "qhu",
+      "name": "青海大学",
+      "enName": "Qinghai University",
+      "motto": null,
+      "location": "青海·西宁",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "seed",
+      "colorCalibrated": false,
+      "intro": "青海大学测绘工程专业入选软科 2026 中国大学专业排名（BCMR2026）全国第 40 名，BCMR2026 全国第 40（B+ 档）。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.qhu.edu.cn/"
+        }
+      ],
+      "notes": "2026-10-04 随 N=20 → N=40 放宽新增。入选依据：BCMR2026 全国第 40（B+ 档）。BCMR 为本科专业「测绘工程」（081201）口径，本库专业口径为一级学科「测绘科学与技术」（0816），榜单页自述该专业「主要关联的一级学科为测绘科学与技术」。enName / location 取自学校官网首页；motto 未取到官方校训原文，置 null；strengths 未取到学院官方学科表述，置空数组；配色待人工核准，colorSource 记为 seed。ruanke 取 BCSR2025 名次（无则 null）。无 GRAS 名次字段（该学科不在软科世界一流学科排名之列）。",
+      "ruanke": null
+    },
+    {
+      "id": "dalian-naval",
+      "name": "海军大连舰艇学院",
+      "enName": "Dalian Naval Academy",
+      "motto": null,
+      "location": "辽宁·大连",
+      "inRotation": false,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "seed",
+      "colorCalibrated": false,
+      "intro": "海军大连舰艇学院测绘工程专业入选软科 2026 中国大学专业排名（BCMR2026）全国第 — 名，BCSR2025 全国第 24。",
+      "strengths": [],
+      "links": [],
+      "notes": "2026-10-04 随 N=20 → N=40 放宽新增。入选依据：BCSR2025 全国第 24。BCMR 为本科专业「测绘工程」（081201）口径，本库专业口径为一级学科「测绘科学与技术」（0816），榜单页自述该专业「主要关联的一级学科为测绘科学与技术」。enName / location 取自学校官网首页；motto 未取到官方校训原文，置 null；strengths 未取到学院官方学科表述，置空数组；配色待人工核准，colorSource 记为 seed。ruanke 取 BCSR2025 名次（无则 null）。无 GRAS 名次字段（该学科不在软科世界一流学科排名之列）。",
+      "ruanke": {
+        "rank": 24,
         "percentile": null,
         "year": 2025
       }

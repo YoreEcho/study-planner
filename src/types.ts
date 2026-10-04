@@ -118,6 +118,30 @@ export interface UiColorCard {
 }
 
 /**
+ * V4.1阶段 2~4 · 桌面挂件窗口几何。
+ * 与 src/lib/widgetBounds.ts 的 WidgetBounds 同形（此处声明以避免 types.ts 反向依赖 lib）。
+ */
+export interface WidgetBounds {
+  x: number
+  y: number
+  w: number
+  h: number
+}
+
+/**
+ * V4.1 阶段 4 · 桌面挂件三模块显示勾选（用户决策②：内容可勾选）。
+ * 默认全true；关闭的模块在渲染层**整块不渲染**（不是隐藏成空壳）。
+ */
+export interface WidgetSections {
+  /** 模块1：下一节 */
+  schedule: boolean
+  /** 模块2：倒计日 */
+  countdown: boolean
+  /** 模块3：专注计时 */
+  focus: boolean
+}
+
+/**
  * V3 新增 UI 偏好契约。独立落盘 userData/ui-prefs.json（原子写）。
  * 取值范围 / 默认值逐条来自设计稿 settings-preview.html:436-455。
  */
@@ -179,6 +203,35 @@ export interface UiPrefs {
    * 独立落盘 userData/ui-prefs.json（不进 settings.json，不违反 C1）。
    */
   schoolGuideDone?: boolean
+
+  // —— V4.1 阶段 2~4 · 桌面挂件（全部落 ui-prefs.json，绝不进恒6 字段的 Settings）——
+
+  /**
+   * 挂件窗口位置 + 尺寸记忆。
+   * null = 首次启动（或数据非法 / 越界回落）→ 用视觉稿默认位置（右下角距边 24px）。
+   * 恢复时**必须**校验该矩形是否完整落在当前显示器 workArea 内，
+   * 否则（换过显示器 / 拔掉外设）回落默认，避免挂件彻底看不见。
+   */
+  widgetPos: WidgetBounds | null
+  /** 挂件是否处于折叠态（决定窗口高度 420 ↔ 56） */
+  widgetCollapsed: boolean
+  /** 挂件总开关（设置页「常规」区；false = 托盘菜单项禁用且不自动显示） */
+  widgetEnabled: boolean
+  /** 挂件三模块显示勾选；默认全开。关闭的模块**整块不渲染**。 */
+  widgetSections: WidgetSections
+
+  /**
+   * 挂件专注计时的时长（分钟）。
+   *
+   * 取代原先硬编码的 25 分钟，由折叠态 / 展开态的「轮盘选择器」修改。
+   * 合法区间 [5, 120]，落盘归一化 snap 到 **5 的倍数**（与 courseAdvanceMinutes 同口径）。
+   * 取值来自悬浮窗视觉稿第 2 节「专注时长轮盘」：范围 5–120 分钟、步长 5（共 24 档）。
+   *
+   * ★ 硬约束 C1：与挂件其他字段一样落 ui-prefs.json，**绝不进恒 6 字段的 Settings**。
+   * ★ 老的 ui-prefs.json 没有这个字段 → normalizeUiPrefs 会补 DEFAULT_UI_PREFS 的 25，
+   *   渲染层拿到的一定是合法 number，不需要自己兜 `?? 25` 之外的额外防御。
+   */
+  widgetFocusMinutes: number
 }
 
 /** electron/cropper.ts 解析裁切工具目录的结果（渲染层共用，不 import electron） */
@@ -435,6 +488,18 @@ export interface University {
 export interface UniversityLibrary {
   version: string
   updatedAt: string
+  /**
+   * V4.2：**可比较**的库版本号（纯 token，如 `"1"` / `"2026.10.1"`）。
+   *
+   * ⚠️ 不要用 `version` / `revision` 做版本比较：前者在种子里是 `"2026.10-0810 r2"` 这类
+   * 人读标签，后者是一整段变更日志散文，两者都不可排序。
+   *
+   * 用途：种子版本更高时`readUniversityLibrary` 用种子覆盖 userData 的库
+   * （合并保留 `userAdded` 条目 + 重算 rotation），从而让「改种子对老用户生效」。
+   * 比较逻辑见 src/lib/universityRevision.ts 的 `shouldUpgradeLibrary`。
+   */
+  libRevision?: string
+  /** 自由文本变更日志（仅供人阅读，**不可**用于比较） */
   revision?: string
   source?: Record<string, unknown>
   fieldNotes?: Record<string, unknown>
@@ -710,6 +775,15 @@ export interface HolidaySnapshot {
   /** 学期跨度内、但无官方数据的年份（非空 → 界面必须提示） */
   fallbackYears: number[]
   overrideCount: number
+  /**
+   * 校级假日层所归属的院校名（取自种子 `holidays-cn.json` 的 `schoolLayer.school`）。
+   *
+   * 存在的意义：「所在学校」是一个**按学校名匹配**的校级假日控件，**不受专业库成员资格限制** ——
+   * 某校即便不在用户当前专业的院校库里，只要种子为它提供了校级假日差异，它也必须能出现在
+   * 「所在学校」选项中，否则该校的校庆停课 / 秋假等差异永远无法生效。
+   * 空串 = 种子未声明校级层（或该层未启用）。
+   */
+  schoolLayerSchool: string
   /** 稀疏表，键 'YYYY-MM-DD'；不含普通日；含兜底规则物化项 */
   days: Record<string, HolidayDay>
 }
