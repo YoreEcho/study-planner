@@ -11,9 +11,12 @@
  *           动态算出且随视口变化；raw≤260 时宽高比与 viewBox 一致（无
  *           letterbox），raw>260（大屏极高卡）时夹子咬合、以宽为限缩放
  *           垂直居中留带（MAX_H 既定行为，见总结论段口径注释）；
- *           1024×640 为最紧 rail 档（窗口最小 → 卡身最矮 → chartH 贴近
- *           下限 100），该档重点验 ResizeObserver 联动：chartH 必须恒等于
- *           clamp(raw)（量到盒子才算数，不是粘在默认值 100 上）
+ *           1024×640 为最紧 rail 档（窗口最小 → 卡身最矮），该档重点验
+ *           ResizeObserver 联动：chartH 必须恒等于 clamp(raw)（量到盒子
+ *           才算数，不是粘在默认值 100 上）—— 注意该档实测 chartH=153
+ *           （raw=153，**并未**咬合下限）；下限咬合（raw<100 → chartH=100、
+ *           以高为限水平居中留带）由总结论段 clampedLo 分支覆盖，当前
+ *           矩阵无此档（该分支为完备性预留，不是死代码）
  *        ⑤ x 轴标签不被裁（基线 viewBox y = chartH − 4，11px 字降部）、
  *           .seg 两个 tab 同行、相邻 x 标签中心距 ≥ 半字宽和（不重叠）
  *        ⑥ 降级档（1024×560 极矮窗）：无头条、三卡同屏、专注卡非 fill、
@@ -77,8 +80,9 @@ const PROBE_HTML = path.join(ROOT, '.probe-focus-card.html')
  * 五档视口。分档口径与 App.tsx 的 railMode 判定逐字同源：
  *   window.matchMedia('(min-width: 861px) and (min-height: 601px)')
  * （CSS 写 max-width:860px / max-height:600px 降级，JS 写 min- 且各 +1 对齐边界）
- *   · 1024×640：宽高均过线 → **rail**（不是降级！窗口最小 → 卡身最矮 →
- *     chartH 贴近下限 100 的最紧 rail 档，验 RO 联动与下限）；
+ *   · 1024×640：宽高均过线 → **rail**（不是降级！窗口最小 → 卡身最矮的
+ *     最紧 rail 档，重点验 RO 联动；实测 chartH=153 未咬合下限，下限咬合
+ *     由 clampedLo 分支覆盖，当前矩阵未触发该档）；
  *   · 1180×760 / 1280×860 / 1920×1080：rail（A+B）；
  *   · 1024×560：高 560 ≤ 600 → 降级（极矮窗，整栏滚动兜底）：三卡同屏、
  *     无头条、专注卡非 fill、各卡不低于自身 min-height 地板、col-right 无溢出。
@@ -946,8 +950,9 @@ ${css}
         const r = rows[key][caseId]
         const c = []
         // 溢出容差分档：rail 档 ≤0.5px（四档实测全 0.00，严格口径不动）；
-        // 降级极矮窗 1024×560 是刀刃位置 —— ≤820px 的 media（v3.css:2211）把
-        // .col-right 改成 gap:8px + padding:10px，三卡 flex 分配后内容总高
+        // 降级极矮窗 1024×560 是刀刃位置 —— ≤820px **高**的 media
+        // （max-height，v3.css:2211）把 .col-right 改成 gap:8px + padding:10px，
+        // 三卡 flex 分配后内容总高
         // 346.999…，每张卡按 1/64px 取整累积 +0.016px，把底边推过 padding 盒，
         // scrollHeight 整数化成 348（实测 1.00px）。该档滚动条被 CSS 隐藏
         // （scrollbar-width:none + ::-webkit-scrollbar{display:none}），

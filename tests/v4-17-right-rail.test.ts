@@ -17,11 +17,14 @@
  *   headless Edge 五档实测兜底 —— 静态断言管「代码这么写」，探针管「真的如此」。
  *
  * ★ 防回归的关键不变量（都在下面钉住）：
- *   I1 单卡/降级模式由同一处 matchMedia 断点驱动，与 v3.css 的 860/600 对齐；
+ *   I1 单卡/降级模式由 matchMedia 断点驱动（两处调用同值计数断言），与
+ *      v3.css 的 860/600 对齐；
  *   I2 三卡 flex/minHeight 字面量一个字母不动（活跃卡靠原 flex 值即填满）；
  *   I3 滚轮高频取值全走 ref（widget.tsx:161-196 同帧丢事件教训）；
  *   I4 .rail-strip 段必须在 .fc-wrap 之前（v4-16 裸 hex/px 扫描不假红）；
- *   I5 组件内禁字面量几何：viewBox 高来自 chartH 变量，clamp 上下限来自常量。
+ *   I5 组件内禁字面量几何：viewBox 高来自 chartH 变量，clamp 上下限来自常量；
+ *   I6 探针 VIEWPORTS 每档 mode 与断点规则逐档一致（NC-5 教训：矩阵标错
+ *      会静默通过 —— 探针照样输出「全部判据通过 ✓」）。
  */
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
@@ -113,7 +116,12 @@ describe('focusStats：chartH 入参与 rail clamp 常量', () => {
 describe('源码静态断言：App.tsx railMode 与三卡 display', () => {
   it('★ I1 activeCard 默认 countdown；matchMedia 断点 861/601 与 CSS 的 860/600 对齐', () => {
     expect(appSrc).toMatch(/useState<RightCardKey>\('countdown'\)/)
-    expect(appSrc).toContain("window.matchMedia('(min-width: 861px) and (min-height: 601px)')")
+    // ★ 断点必须**两处同值**：useState 初始值（App.tsx:177-179）+ useEffect
+    //   的 change 监听（App.tsx:201）。旧断言是 toContain —— QA 阴性对照实证：
+    //   只把 :201 的 601 改成 641，单测依然全绿（另一处仍命中），单点漂移
+    //   静默通过。改计数断言：两处都必须逐字命中，改任一处的红。
+    expect(appSrc.match(/min-width: 861px/g) ?? []).toHaveLength(2)
+    expect(appSrc.match(/min-height: 601px/g) ?? []).toHaveLength(2)
     // change 监听 + 清理（跨断点时切模式，不是每次 resize 都 setState）
     expect(appSrc).toMatch(/mq\.addEventListener\('change', onChange\)/)
     expect(appSrc).toMatch(/mq\.removeEventListener\('change', onChange\)/)
@@ -434,5 +442,57 @@ describe('tone 一致性：头条 tone 阈值与 countdownUrgency 分档', () =>
     expect(resolveCountdownTier(31)).toBe('calm') // → tone brand
     // past 档到不了头条：buildCountdownItems 已滤掉 remain<0（该文件 docstring 钉死）
     expect(resolveCountdownTier(-1)).toBe('past')
+  })
+})
+
+// ============================================================
+// 十、探针视口矩阵机械化核对：VIEWPORTS 每档 mode ⟺ App.tsx 断点规则
+//     —— QA 阴性对照 NC-5：把探针里 1024×640 的 mode 改回 'degrade'，
+//        探针照样输出「全部判据通过 ✓」——矩阵定性此前只靠注释与人工，
+//        没有任何机械化护栏（上一轮「分档标错」bug 正是这样静默通过复验）。
+//        本节把「mode 标对没有」变成单测：解析探针 VIEWPORTS 逐档
+//        {w,h,mode}，与 App.tsx 断点规则逐档比对。
+// ============================================================
+describe('探针视口矩阵：VIEWPORTS mode 与断点规则逐档一致', () => {
+  it('★ I6 mode==="rail" 当且仅当 w≥861 且 h≥601（否则 degrade）；两类档各至少一档', () => {
+    // 断点从 App.tsx 提取（不写死数字）—— 源头漂了这里先红
+    const wHits = appSrc.match(/min-width: (\d+)px/g)
+    const hHits = appSrc.match(/min-height: (\d+)px/g)
+    expect(wHits, 'App.tsx 应含 min-width 断点（两处）').not.toBeNull()
+    expect(hHits, 'App.tsx 应含 min-height 断点（两处）').not.toBeNull()
+    expect(wHits).toHaveLength(2)
+    expect(hHits).toHaveLength(2)
+    const minW = Number(/(\d+)/.exec(wHits![0])![1])
+    const minH = Number(/(\d+)/.exec(hHits![0])![1])
+    expect(minW, 'JS min-width 断点 = CSS max-width 860 + 1').toBe(861)
+    expect(minH, 'JS min-height 断点 = CSS max-height 600 + 1').toBe(601)
+
+    // 解析探针 VIEWPORTS：切出数组字面量块（块上方 doc 注释天然被排除，
+    // 块内注释由 stripComments 容忍）；解析失败必须明确报错，不静默跳过。
+    const probeSrc = read('scripts/probe-focus-card.cjs')
+    const at = probeSrc.indexOf('const VIEWPORTS = [')
+    expect(at, '探针应定义 const VIEWPORTS = [').toBeGreaterThan(-1)
+    const closeAt = probeSrc.indexOf(']', at)
+    expect(closeAt, 'VIEWPORTS 数组应能闭合（找到 ] ）').toBeGreaterThan(-1)
+    const block = stripComments(probeSrc.slice(at, closeAt))
+    const parsed = [
+      ...block.matchAll(/\{\s*w:\s*(\d+)\s*,\s*h:\s*(\d+)\s*,[^}]*?mode:\s*'(rail|degrade)'\s*\}/g)
+    ].map((m) => ({ w: Number(m[1]), h: Number(m[2]), mode: m[3] as 'rail' | 'degrade' }))
+    // 块内每个 { 都必须被解析成一档 —— 漏解析（格式漂移）即红，不静默跳过
+    const braces = (block.match(/\{/g) ?? []).length
+    expect(
+      parsed.length,
+      `VIEWPORTS 解析失败：块内 ${braces} 个 { 只解析出 ${parsed.length} 档 —— 矩阵格式是否变了？`
+    ).toBe(braces)
+    expect(parsed.length, '矩阵不应为空').toBeGreaterThan(0)
+
+    // 逐档断言：mode==='rail' ⟺ w≥minW 且 h≥minH（与 App.tsx 判定同源）
+    for (const vp of parsed) {
+      const want = vp.w >= minW && vp.h >= minH ? 'rail' : 'degrade'
+      expect(vp.mode, `${vp.w}×${vp.h} 标了 ${vp.mode}，按断点规则应为 ${want}`).toBe(want)
+    }
+    // 矩阵必须同时覆盖两类档（纯 rail 或纯降级的矩阵没有回归价值）
+    expect(parsed.filter((v) => v.mode === 'rail').length, '矩阵至少 1 档 rail').toBeGreaterThan(0)
+    expect(parsed.filter((v) => v.mode === 'degrade').length, '矩阵至少 1 档 degrade').toBeGreaterThan(0)
   })
 })
