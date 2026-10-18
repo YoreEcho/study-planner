@@ -23,7 +23,7 @@ import {
   buildMonthSeries,
   buildWeekSeries,
   focusChartGeometry,
-  toFocusMinutes,
+  focusMinutesText,
   totalFocusSeconds
 } from '../../lib/focusStats'
 
@@ -142,7 +142,7 @@ const FocusSection: React.FC<FocusSectionProps> = ({ log, today, fill = false })
                   rx={2}
                 />
                 <text className="fc-val" x={b.x + b.w / 2} y={b.y - 3} textAnchor="middle">
-                  {toFocusMinutes(p.seconds)}
+                  {focusMinutesText(p.seconds)}
                 </text>
               </g>
             )
@@ -156,7 +156,7 @@ const FocusSection: React.FC<FocusSectionProps> = ({ log, today, fill = false })
             y2={geo.avgLineY}
           />
           <text className="fc-avg-label" x={geo.plotRight} y={geo.avgLineY - 3} textAnchor="end">
-            均 {toFocusMinutes(geo.avgSeconds)}
+            均 {focusMinutesText(geo.avgSeconds)}
           </text>
           {/* x 轴标签（零值日期也保留）。
               ★ 基线取 chartH - 4 而非 - 2：11px 字降部约 2.5px，- 2 时底边
@@ -185,14 +185,14 @@ const FocusSection: React.FC<FocusSectionProps> = ({ log, today, fill = false })
         <div className="fc-stat">
           <div className="fc-stat-label">{view === 'week' ? '当日学习' : '当月学习'}</div>
           <div className="fc-stat-num">
-            <b>{toFocusMinutes(leftSec)}</b>
+            <b>{focusMinutesText(leftSec)}</b>
             <span className="fc-stat-unit"> 分钟</span>
           </div>
         </div>
         <div className="fc-stat">
           <div className="fc-stat-label">总时长</div>
           <div className="fc-stat-num">
-            <b>{toFocusMinutes(totalSec)}</b>
+            <b>{focusMinutesText(totalSec)}</b>
             <span className="fc-stat-unit"> 分钟</span>
           </div>
         </div>

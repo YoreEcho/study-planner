@@ -33,6 +33,7 @@ import {
   buildWeekSeries,
   dayKeysEndingAt,
   focusChartGeometry,
+  focusMinutesText,
   formatFocusMinutes,
   monthKeysEndingAt,
   toFocusMinutes,
@@ -214,10 +215,21 @@ describe('toFocusMinutes / formatFocusMinutes', () => {
     expect(toFocusMinutes(3661)).toBe(61)
   })
 
-  it('展示文本（0 / 45 / 3661 秒）', () => {
-    expect(formatFocusMinutes(0)).toBe('0 分钟')
+  it('展示文本：0 秒「0 分钟」不动；0<秒<60 开区间「＜1 分钟」；≥60 不变', () => {
+    expect(formatFocusMinutes(0)).toBe('0 分钟') // 真 0 秒：准确，不动
+    expect(formatFocusMinutes(1)).toBe('＜1 分钟') // 开区间下沿（>0）
+    expect(formatFocusMinutes(30)).toBe('＜1 分钟')
+    expect(formatFocusMinutes(59.9)).toBe('＜1 分钟') // 开区间上沿（<60）
     expect(formatFocusMinutes(45 * 60)).toBe('45 分钟')
     expect(formatFocusMinutes(3661)).toBe('61 分钟')
+  })
+
+  it('focusMinutesText（无后缀，图表内数值）：同一开区间口径「＜1」', () => {
+    expect(focusMinutesText(0)).toBe('0') // 真 0 秒
+    expect(focusMinutesText(1)).toBe('＜1')
+    expect(focusMinutesText(59.9)).toBe('＜1')
+    expect(focusMinutesText(45 * 60)).toBe('45')
+    expect(focusMinutesText(3661)).toBe('61')
   })
 })
 
@@ -328,7 +340,7 @@ describe('源码静态断言：FocusSection 组件', () => {
     expect(focusSectionSrc).toContain('className="fc-avg"')
     expect(focusSectionSrc).toContain('className={`fc-x${p.highlight')
     // 平均线右端标签「均 N」
-    expect(focusSectionSrc).toContain('均 {toFocusMinutes(geo.avgSeconds)}')
+    expect(focusSectionSrc).toContain('均 {focusMinutesText(geo.avgSeconds)}')
   })
 })
 

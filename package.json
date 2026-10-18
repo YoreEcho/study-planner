@@ -1,6 +1,6 @@
 {
   "name": "study-planner",
-  "version": "4.3.5",
+  "version": "4.4.0",
   "private": true,
   "description": "学习计划助手 - 纯本地离线桌面学习计划工具（周时间表 + 准点提醒 + 文档解析 + 倒计日）",
   "main": "dist-electron/main.js",

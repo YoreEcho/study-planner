@@ -14,7 +14,7 @@
  *     ② 渲染层与接线的**显式契约**（import、display 条件、ref 模式、
  *        clamp 调用、CSS 段位）→ 静态断言。
  *   真实排版（滚轮切换、图表填充、头条 44px）由 scripts/probe-focus-card.cjs
- *   headless Edge 五档实测兜底 —— 静态断言管「代码这么写」，探针管「真的如此」。
+ *   headless Edge 六档实测兜底 —— 静态断言管「代码这么写」，探针管「真的如此」。
  *
  * ★ 防回归的关键不变量（都在下面钉住）：
  *   I1 单卡/降级模式由 matchMedia 断点驱动（两处调用同值计数断言），与
@@ -70,9 +70,9 @@ const v3Css = stripComments(read('src/theme/v3.css'))
 // 一、focusStats 纯函数：chartH 入参 + RAIL_CHART_* 常量
 // ============================================================
 describe('focusStats：chartH 入参与 rail clamp 常量', () => {
-  it('RAIL_CHART_MIN_H=100 / RAIL_CHART_MAX_H=260（单卡态图表高夹取区间）', () => {
+  it('RAIL_CHART_MIN_H=100 / RAIL_CHART_MAX_H=400（单卡态图表高夹取区间）', () => {
     expect(RAIL_CHART_MIN_H).toBe(100)
-    expect(RAIL_CHART_MAX_H).toBe(260)
+    expect(RAIL_CHART_MAX_H).toBe(400)
     expect(RAIL_CHART_MIN_H).toBe(FOCUS_CHART_H) // 下限即非 fill 态基准高
   })
 
@@ -200,7 +200,7 @@ describe('源码静态断言：railItems 头条值口径', () => {
   })
 
   it('专注条：今日分钟 + 暂无记录兜底；前沿条：N 个方向', () => {
-    expect(appSrc).toContain('value: focusTotal === 0 ? \'暂无记录\' : `今日 ${toFocusMinutes(focusLog[today] ?? 0)} 分钟`')
+    expect(appSrc).toContain('value: focusTotal === 0 ? \'暂无记录\' : `今日 ${formatFocusMinutes(focusLog[today] ?? 0)}`')
     expect(appSrc).toContain("tone: focusTotal === 0 ? 'muted' : 'brand'")
     expect(appSrc).toContain('value: `${fieldDirections.length} 个方向`')
     // 顺序 = 固定 canonical 去掉活跃者
@@ -309,7 +309,7 @@ describe('源码静态断言：focusStats 入参默认值', () => {
   it('默认参数字面量 chartH: number = FOCUS_CHART_H；两个 clamp 常量已导出', () => {
     expect(focusStatsSrc).toMatch(/chartH:\s*number\s*=\s*FOCUS_CHART_H/)
     expect(focusStatsSrc).toMatch(/RAIL_CHART_MIN_H\s*=\s*100/)
-    expect(focusStatsSrc).toMatch(/RAIL_CHART_MAX_H\s*=\s*260/)
+    expect(focusStatsSrc).toMatch(/RAIL_CHART_MAX_H\s*=\s*400/)
     // 几何函数内部 FOCUS_CHART_H 只应出现在默认参处（内部一律用入参 chartH）
     const body = focusStatsSrc.slice(focusStatsSrc.indexOf('export function focusChartGeometry'))
     expect(body.match(/FOCUS_CHART_H/g) ?? []).toHaveLength(1)

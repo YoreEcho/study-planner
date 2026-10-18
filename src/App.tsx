@@ -82,7 +82,7 @@ import { currentTermWeek, termWeekText } from './lib/termWeek'
 import { buildSchoolOptions } from './lib/schoolOptions'
 import { quoteOfDay, pickRandomExcept } from './data/quotes'
 import { buildCountdownItems, URGENT_MAX_DAYS, WARN_MAX_DAYS } from './lib/countdownUrgency'
-import { toFocusMinutes, totalFocusSeconds } from './lib/focusStats'
+import { formatFocusMinutes, totalFocusSeconds } from './lib/focusStats'
 // V4.17 E1：滚轮切换的纯函数层（RIGHT_CARDS 顺序 + 四个判据函数；阈值常量
 // WHEEL_SWITCH_ACCUM/COOLDOWN_MS 封装在 shouldSwitch 内，随函数层单测覆盖）。
 // 从本文件抽出到 src/lib/rightRail.ts：高频多分支算术需单测真跑覆盖，
@@ -657,7 +657,8 @@ const App: React.FC = () => {
   // ===== V4.17 E1：右栏迷你头条（rail 模式；顺序固定「专注→倒计日→前沿」去掉活跃者）=====
   /**
    * 头条值口径（与各卡内容同源，不另造数据）：
-   *   · 专注：今日分钟（toFocusMinutes(log[today])）；全表 0 → 「暂无记录」muted
+   *   · 专注：今日分钟（formatFocusMinutes(log[today])，0<秒<60 → 「＜1 分钟」）；
+   *     全表 0 → 「暂无记录」muted
    *   · 倒计日：buildCountdownItems(days, today, 5)[0]（与 CountdownSection 同一函数）
    *     → 「N 天后」，tone 随紧急度：今天「就是今天」brand / ≤7 danger /
    *       ≤30 warn / >30 brand；无条目「未添加」muted
@@ -669,7 +670,7 @@ const App: React.FC = () => {
     items.push({
       key: 'focus',
       title: '专注时长',
-      value: focusTotal === 0 ? '暂无记录' : `今日 ${toFocusMinutes(focusLog[today] ?? 0)} 分钟`,
+      value: focusTotal === 0 ? '暂无记录' : `今日 ${formatFocusMinutes(focusLog[today] ?? 0)}`,
       tone: focusTotal === 0 ? 'muted' : 'brand'
     })
     const next = buildCountdownItems(days, today, 5)[0]

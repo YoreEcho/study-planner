@@ -25,10 +25,16 @@ export const FOCUS_CHART_H = 100
 /**
  * rail 单卡态（V4.17 E1 策略 B）图表 viewBox 高的 clamp 上下限。
  * FocusSection 的 fill prop 按盒子实测 {w,h} 反推 chartH 后夹在本区间：
- * 下限 100 = 非 fill 态的基准高（矮卡也不低于它），上限 260 防无限拉长。
+ * 下限 100 = 非 fill 态的基准高（矮卡也不低于它），上限 400 防无限拉长。
+ *
+ * ★ V4.17 修复轮：上限 260 → 400。260 把 1920×1080（实测 raw=376）这个
+ *   主流分辨率就咬住了 —— svg（340×260）在 340×426 的盒里 xMidYMid 居中，
+ *   上下各留 ~66px 带（探针实测留带 65.7px），图表明明有空间却填不满。
+ *   上限本该只在极端大屏咬合；400 覆盖 1080p 的 376 并留 ~6% headroom，
+ *   2560×1440 档实测 raw 是否咬合见 scripts/probe-focus-card.cjs 汇总表。
  */
 export const RAIL_CHART_MIN_H = 100
-export const RAIL_CHART_MAX_H = 260
+export const RAIL_CHART_MAX_H = 400
 
 /** 单个数据点：一天（周视图）或一个自然月（月视图） */
 export interface FocusPoint {
@@ -139,9 +145,27 @@ export function toFocusMinutes(seconds: number): number {
   return Math.round(seconds / 60)
 }
 
-/** 展示用分钟文本：'45 分钟' / '0 分钟' */
+/**
+ * 展示用分钟文本（带「分钟」后缀）：'45 分钟' / '0 分钟' / '＜1 分钟'
+ *
+ * ★ 0<秒<60 开区间显示「＜1 分钟」（全角 ＜，与中文文案风格一致）：
+ *   有记录但不足 1 分钟时四舍五入成「0 分钟」，会让用户以为没专注
+ *   （V4.17 用户决断）。seconds===0 仍显示「0 分钟」（准确，不动）；
+ *   seconds>=60 行为完全不变。分钟换算唯一来源仍是 toFocusMinutes。
+ */
 export function formatFocusMinutes(seconds: number): string {
+  if (seconds > 0 && seconds < 60) return '＜1 分钟'
   return `${toFocusMinutes(seconds)} 分钟`
+}
+
+/**
+ * 图表内数值用分钟文本（无「分钟」后缀，柱顶数值/均值/统计数字直接渲染）：
+ * '45' / '0' / '＜1' —— 与 formatFocusMinutes 同一开区间口径，
+ * 只是不重复「分钟」二字（这些位置的单位由相邻 UI 元素或语境给出）。
+ */
+export function focusMinutesText(seconds: number): string {
+  if (seconds > 0 && seconds < 60) return '＜1'
+  return String(toFocusMinutes(seconds))
 }
 
 /* 图表内边距：左右各 6、上 14（留给柱顶数值）、下 16（留给 x 标签） */

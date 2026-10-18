@@ -2,15 +2,17 @@
  * 主界面右栏「单卡视图 + 迷你头条」（V4.17 E1）布局实测探针（headless Edge + CDP）
  * ============================================================================
  * 目的：实测右栏在「宽>860px 且高>600px」时的新布局（一张全高活跃卡 + 两条
- * 44px 迷你头条，滚轮边界式切换）在五档视口下的真实几何：
+ * 44px 迷你头条，滚轮边界式切换）在六档视口下的真实几何：
  *        ① .col-right 是否溢出（scrollHeight − clientHeight，核心指标）
  *        ② 活跃卡是否按 offsetParent !== null 唯一可见（其余两卡 display:none）
  *        ③ 头条是否恰好 2 条且各高 44px（flex:0 0 44px + height:44px）
  *        ④ 策略 B：专注活跃态（fill）图表是否真的填满卡片 ——
- *           svg 渲染高 ≈ 盒子高、chartH 由 clamp(round(h*300/w),100,260)
- *           动态算出且随视口变化；raw≤260 时宽高比与 viewBox 一致（无
- *           letterbox），raw>260（大屏极高卡）时夹子咬合、以宽为限缩放
- *           垂直居中留带（MAX_H 既定行为，见总结论段口径注释）；
+ *           svg 渲染高 ≈ 盒子高、chartH 由 clamp(round(h*300/w),100,400)
+ *           动态算出且随视口变化；raw≤400 时宽高比与 viewBox 一致（无
+ *           letterbox），raw>400（2K 屏等高卡）时夹子咬合、以宽为限缩放
+ *           垂直居中留带（MAX_H 既定行为，见总结论段口径注释；★ V4.17
+ *           修复轮上限 260→400：260 把 1080p（实测 raw=376）咬住、上下
+ *           各留 ~66px 带，主流分辨率明明有空间却填不满）；
  *           1024×640 为最紧 rail 档（窗口最小 → 卡身最矮），该档重点验
  *           ResizeObserver 联动：chartH 必须恒等于 clamp(raw)（量到盒子
  *           才算数，不是粘在默认值 100 上）—— 注意该档实测 chartH=153
@@ -77,13 +79,17 @@ const USER_DATA = path.join(os.tmpdir(), 'probe-focus-card-edge-' + Date.now())
 const PROBE_HTML = path.join(ROOT, '.probe-focus-card.html')
 
 /**
- * 五档视口。分档口径与 App.tsx 的 railMode 判定逐字同源：
+ * 六档视口。分档口径与 App.tsx 的 railMode 判定逐字同源：
  *   window.matchMedia('(min-width: 861px) and (min-height: 601px)')
  * （CSS 写 max-width:860px / max-height:600px 降级，JS 写 min- 且各 +1 对齐边界）
  *   · 1024×640：宽高均过线 → **rail**（不是降级！窗口最小 → 卡身最矮的
  *     最紧 rail 档，重点验 RO 联动；实测 chartH=153 未咬合下限，下限咬合
  *     由 clampedLo 分支覆盖，当前矩阵未触发该档）；
- *   · 1180×760 / 1280×860 / 1920×1080：rail（A+B）；
+ *   · 1180×760 / 1280×860：rail（A+B）；
+ *   · 1920×1080：rail（A+B）—— 1080p 主流档：上限 400 后 raw=376<400
+ *     不再咬合、无留带（260 时代该档上下各留 ~66px 带，本轮消除）；
+ *   · 2560×1440：rail（A+B）—— 2K 档：实测 raw=694>400 **咬合上限**
+ *     （chartH=400，垂直居中留带），clamp 上限分支的真实覆盖档；
  *   · 1024×560：高 560 ≤ 600 → 降级（极矮窗，整栏滚动兜底）：三卡同屏、
  *     无头条、专注卡非 fill、各卡不低于自身 min-height 地板、col-right 无溢出。
  */
@@ -92,6 +98,7 @@ const VIEWPORTS = [
   { w: 1180, h: 760, note: '默认窗', mode: 'rail' },
   { w: 1280, h: 860, note: '', mode: 'rail' },
   { w: 1920, h: 1080, note: '大屏', mode: 'rail' },
+  { w: 2560, h: 1440, note: '2K 大屏', mode: 'rail' },
   { w: 1024, h: 560, note: '极矮窗', mode: 'degrade' }
 ]
 
@@ -390,7 +397,9 @@ window.__focusGeo = function (points, chartH) {
 window.__focusSvgHtml = function (points, chartH) {
   // DOM 映射逐字对齐 FocusSection.tsx（含 SegmentedControl.tsx:88-111 的 .seg 形态）。
   // viewBox = 0 0 300 chartH；x 轴标签基线 = chartH - 4（2026-10-18 探针结论，勿改 -2）。
-  var toMin = function (s) { return Math.round(s / 60) }
+  // 与 focusStats 的 focusMinutesText 等价：0<秒<60 → '＜1'（全角＜）；
+  // 探针页面内算术必须与真实产物同口径（0 秒仍 '0'，≥60 四舍五入）
+  var toMin = function (s) { return s > 0 && s < 60 ? '＜1' : String(Math.round(s / 60)) }
   var geo = window.__focusGeo(points, chartH)
   var h = ''
   h += '<svg class="fc-chart" viewBox="0 0 300 ' + chartH + '" role="img" aria-label="专注时长统计图">'
@@ -413,10 +422,10 @@ window.__focusSvgHtml = function (points, chartH) {
   h += '</svg>'
   return h
 }
-/** clamp 算术同 FocusSection.tsx 的 clampChartH（上下限来自 focusStats 常量） */
+/** clamp 算术同 FocusSection.tsx 的 clampChartH（上下限来自 focusStats 常量：100 / 400） */
 window.__clampChartH = function (w, h) {
   var raw = Math.round(h * 300 / w)
-  return { raw: raw, chartH: Math.min(260, Math.max(100, raw)) }
+  return { raw: raw, chartH: Math.min(400, Math.max(100, raw)) }
 }
 /**
  * fill 态挂载（场景 B）：对齐组件「首帧 chartH=FOCUS_CHART_H → ResizeObserver
@@ -813,9 +822,9 @@ ${css}
     })
     const clampCheck = JSON.parse(clampRes.result.result.value)
     log('setupScript 完成，clamp 单测：', JSON.stringify(clampCheck))
-    if (clampCheck.hi.chartH !== 260 || clampCheck.lo.chartH !== 100) {
+    if (clampCheck.hi.chartH !== 400 || clampCheck.lo.chartH !== 100) {
       throw new Error(
-        `页面内 clamp 算术与 FocusSection 不一致：hi=${clampCheck.hi.chartH}(期望260) lo=${clampCheck.lo.chartH}(期望100) —— 骨架假数据，中止`
+        `页面内 clamp 算术与 FocusSection 不一致：hi=${clampCheck.hi.chartH}(期望400) lo=${clampCheck.lo.chartH}(期望100) —— 骨架假数据，中止`
       )
     }
 
@@ -868,7 +877,7 @@ ${css}
         log(`  ${key} / ${caseId}：测量完成`)
       }
     }
-    log('五档测量全部完成，开始输出')
+    log('六档测量全部完成，开始输出')
 
     /* ---------- 汇总表：每档每场景 ---------- */
     const pad = (s, n) => String(s).padEnd(n)
@@ -949,7 +958,7 @@ ${css}
       for (const caseId of caseIds) {
         const r = rows[key][caseId]
         const c = []
-        // 溢出容差分档：rail 档 ≤0.5px（四档实测全 0.00，严格口径不动）；
+        // 溢出容差分档：rail 档 ≤0.5px（各 rail 档实测全 0.00，严格口径不动）；
         // 降级极矮窗 1024×560 是刀刃位置 —— ≤820px **高**的 media
         // （max-height，v3.css:2211）把 .col-right 改成 gap:8px + padding:10px，
         // 三卡 flex 分配后内容总高
@@ -982,26 +991,26 @@ ${css}
         }
         if (caseId === 'B') {
           const f = r.focus
-          c.push([`chartH∈[100,260]（实测 ${r.mount.chartH}）`, r.mount.chartH >= 100 && r.mount.chartH <= 260])
+          c.push([`chartH∈[100,400]（实测 ${r.mount.chartH}）`, r.mount.chartH >= 100 && r.mount.chartH <= 400])
           c.push([`clamp 收敛（rawAfter=${r.mount.rawAfter}≈raw=${r.mount.raw}）`, Math.abs(r.mount.rawAfter - r.mount.raw) <= 1])
           // ★ RO 联动：chartH 必须恒等于 clamp(raw) —— 量到盒子才算数，
           //   不是粘在默认值 100 上（1024×640 最紧档重点验这条）
-          const expectChartH = Math.min(260, Math.max(100, r.mount.raw))
+          const expectChartH = Math.min(400, Math.max(100, r.mount.raw))
           c.push([`★ RO 联动：chartH===clamp(raw)（${r.mount.chartH}===${expectChartH}）`, r.mount.chartH === expectChartH])
           c.push([`svg 渲染高≈盒高（差 ${(f.svgH - f.boxH).toFixed(2)}px）`, Math.abs(f.svgH - f.boxH) <= 1.5])
           // 宽高比判据分三种口径（规格 §5：策略 B 填满 + 验 chartH clamp 生效）：
-          //  ① raw∈(100,260)（夹子未咬合）：viewBox 精确跟随盒子宽高比 → 无 letterbox；
-          //  ② raw>260（夹子上限咬合，大屏极高卡）：夹到 260，preserveAspectRatio
+          //  ① raw∈(100,400)（夹子未咬合）：viewBox 精确跟随盒子宽高比 → 无 letterbox；
+          //  ② raw>400（夹子上限咬合，2K 以上极高卡）：夹到 400，preserveAspectRatio
           //     以宽为限缩放、垂直居中，上下留带 —— MAX_H 既定行为；
           //  ③ raw<100（夹子下限咬合，极矮/极窄卡）：夹到 100，以高为限缩放、
           //     水平居中，左右留带 —— MIN_H 既定行为（镜像对称）。
           const clampedLo = r.mount.raw < 100
-          const clampedHi = r.mount.raw > 260
+          const clampedHi = r.mount.raw > 400
           if (clampedHi) {
-            const contentH = (260 * f.svgW) / 300
+            const contentH = (400 * f.svgW) / 300
             const band = (f.boxH - contentH) / 2
-            c.push([`★ clamp 咬合上限（raw=${r.mount.raw}>260 → chartH=260）`, r.mount.chartH === 260])
-            c.push([`夹子态宽为限（内容高 ${contentH.toFixed(1)}px ≤ 盒高 ${f.boxH.toFixed(1)}px，横向填满）`, f.svgW / 300 <= f.boxH / 260 + 1e-9])
+            c.push([`★ clamp 咬合上限（raw=${r.mount.raw}>400 → chartH=400）`, r.mount.chartH === 400])
+            c.push([`夹子态宽为限（内容高 ${contentH.toFixed(1)}px ≤ 盒高 ${f.boxH.toFixed(1)}px，横向填满）`, f.svgW / 300 <= f.boxH / 400 + 1e-9])
             c.push([`垂直居中留带（上下各 ${band.toFixed(1)}px，xMidYMid 既定行为）`, band > 0])
           } else if (clampedLo) {
             const contentW = (300 * f.svgH) / 100
