@@ -23,20 +23,27 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { applyUiPrefs } from './theme/uiPrefs'
 import {
+  applyBrandTheme,
+  DEFAULT_RESOLVED_BRAND
+} from './theme/brand'
+import {
   courseList,
   daysList,
   holidayGet,
   onWidgetRefresh,
+  onUniUpdated,
   planCreate,
   planList,
   termGet,
   uiGetPrefs,
   uiSetPrefs,
+  uniToday,
   widgetAutoFit,
   widgetOpenSettings,
   widgetSetCollapsed,
   widgetSetInputMode,
-  daysCreate
+  daysCreate,
+  focusAdd
 } from './ipc'
 import { nowHM, todayStr, isValidHM, isValidDateStr } from './lib/dateUtils'
 import {
@@ -55,9 +62,6 @@ import {
 import type { CountdownItem } from './lib/countdownUrgency'
 import type { WidgetSections } from './types'
 
-/** 环形周长：2πr，r=27 → 169.6（稿子 :378 的 stroke-dasharray，逐项照抄） */
-const RING_CIRCUMFERENCE = 169.6
-/**
 /**
  * 轮盘几何 —— **常驻三行式（V4.3.3）**。
  *
@@ -76,16 +80,29 @@ const RING_CIRCUMFERENCE = 169.6
  */
 const WHEEL_ROW_H = 28
 /**
- * ★★★ V4.3.3 常驻三行：可视高必须是**字面量 72**，不能写 `WHEEL_ROW_H * 3` ━━━
- *   72px 里装的是「**完整 2 行 + 上下各露 22px**」，不是 3 个整行（那是 84px）。
- *   写 `* 3` 会得到 VIS_H=84、VIS_TOP=28，而 CSS 的 `.wg-wheel-band{top:22px}` 不动
- *   → 选中行比底衬低 6px，数字浮在底衬边缘。
- *   离屏探针实测（bandTop 300 − wheelTop 278 = 22）就是这个 22 的来源。
- *   ★ 后果是**探针抓不到**：band 与数字仍然重叠、只是没对齐，纯几何断言全绿。
- *     所以必须靠下面这条静态护栏把两个数字钉在一起。
+ * ★★★ V4.4 常驻三行：可视高从 72 改为 **84 = WHEEL_ROW_H * 3** ━━━━━━━━━━━━━
+ *   72px 是**装不下三行**的：行高写死 28px，三行需要 84px，差 12px。
+ *   离屏探针实测（真实挂件窗口，Range 量文字墨迹盒而非元素盒）：
+ *     上邻行 "20" 墨迹 −5 → 21px  → **顶部被窗口裁掉 5px**
+ *     下邻行 "30" 墨迹 51 → 77px  → **底部被窗口裁掉 5px**
+ *   表现为「20」「30」各缺一头，看着像渲染出错而不是「还有更多档位」。
+ *
+ *   ★ 为什么不能靠调阈值绕开 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ *     隔离带（40px）必须完整落在渐隐的透明区里，否则带沿被削；
+ *     而渐隐要用不透明段盖住邻行的切口（0–21px / 51–72px），
+ *     两者在 72px 高度下**数学上互斥** —— 不存在既保住色带又盖住切口的阈值。
+ *     只有把可视高提到「装得下三行」两个条件才同时成立。
+ *
+ *   ★ 高度代价：72 → 84（+12px）。窗口 contentH 原本 490 = WIDGET_MAX_H(490)，零余量。
+ *     按 widget.css 末尾 V4.3.3 段的预留指引（「先从这里继续回收」）从
+ *     `.wg-ft` 的上下padding 各 6px 回收，详见该文件的 V4.4 段。
  */
-const WHEEL_VIS_H = 72
-/** band 停留位 =(72-28)/2 = 22，与 CSS `.wg-wheel-band { top: 22px }` 同一事实 */
+const WHEEL_VIS_H = 84
+/**
+ * band/选中行的停留位 = (84-28)/2 = 28。
+ * ★ 不再写死像素 —— CSS 的 `.wg-wheel-band` 用的是 `top:50% + translateY(-50%)`
+ *   （相对选中行自身），本值只用于 list 的 translateY，两者同源于 WHEEL_VIS_H。
+ */
 const WHEEL_VIS_TOP = (WHEEL_VIS_H - WHEEL_ROW_H) / 2
 
 /**
@@ -209,7 +226,6 @@ function FocusWheel(props: {
         e.preventDefault()
       }}
     >
-      <div className="wg-wheel-band" />
       <div
         className={`wg-wheel-list${dragging ? ' dragging' : ''}`}
         style={{ transform: `translateY(${WHEEL_VIS_TOP - index * WHEEL_ROW_H}px)` }}
@@ -220,7 +236,21 @@ function FocusWheel(props: {
             className={`wg-wheel-row${i === index ? ' sel' : ''}`}
             onClick={() => onIndexChange(i)}
           >
-            {v}
+            {/* 隔离带作为**选中行自己的子元素**，而不是 list 的独立 sibling ━━
+                三轮失败教训（均为离屏探针实测，不是推理）：
+                  ① 作为 list 的 sibling → list 的 transform 创建层叠上下文，
+                     band 压不住 sel 行的 z-index:3（hitTest="wg-wheel-band"，
+                     蓝条把自己的数字盖住，截图表现为「空蓝条」）。
+                  ② 作为 list 的 sibling 但 top:0 → band 永远落在 list 内容第 0 行，
+                     而选中行是第 `index` 行（25 分钟 = index 4），
+                     实测 bandVsSelTop = -107px，band 飞到列表上方。
+                  ③ 作为 .sel 的子元素、铺满整行（left:0;right:0）→ band 成了行内
+                     最宽的盒子，**把同行的数字一起盖住**（截图仍是空蓝条）。
+                  ④ 修正（本版）：band 保持铺满整行形成完整色带，
+                     数字用 <b> 包裹并以 z-index:1 浮在 band 之上。
+                   —— band 既隔离上下邻行，又不遮挡自身数字。 */}
+            {i === index ? <span className="wg-wheel-band" /> : null}
+            <b className="wg-wheel-num">{v}</b>
           </div>
         ))}
       </div>
@@ -295,6 +325,26 @@ function App(): JSX.Element {
 
   /** 本轮专注的总秒数 —— 由用户选定的分钟数换算，不再是硬编码 25 分钟 */
   const focusTotalSec = focusMinutes * 60
+
+  // ★ V4.16：专注 session 落盘（2026-10-18 定稿语义）
+  //   一次 session = 点「开始专注」→ 自然走完或点「重置」。
+  //   只在两个终点记录：① 重置（记已专注秒数，含暂停期间的累积）；
+  //   ② 倒计时归零自然走完（记 focusTotalSec）。
+  //   ⚠️ 「走完后再点重置」和「走完后再点继续」都不得重复记录 —— 前者靠
+  //      focusLeft > 0 || focusActive 守卫，后者靠 focusPrevLeft > 0 判据。
+  //   ⚠️ 改时长档位会冲掉当前进度且不记录（既有行为，见上方 effect）。
+  //   ⚠️ 记录失败必须静默 catch：IPC 失败不能影响计时器。
+  const focusPrevActive = useRef(false)
+  const focusPrevLeft = useRef(focusTotalSec)
+  useEffect(() => {
+    const completed =
+      focusPrevActive.current && !focusActive && focusPrevLeft.current > 0 && focusLeft === 0
+    focusPrevActive.current = focusActive
+    focusPrevLeft.current = focusLeft
+    if (completed && focusTotalSec > 0) {
+      void focusAdd(focusTotalSec).catch(() => {})
+    }
+  }, [focusActive, focusLeft, focusTotalSec])
   /** 轮盘全部可选值 [5,10,…,120]：纯派生且固定，故只算一次 */
   const wheelValues = useMemo(() => focusDurationOptions(), [])
 
@@ -345,6 +395,33 @@ function App(): JSX.Element {
         nowHm: now
       })
 
+      // ★★ V4.10：注入当前院校品牌色（用户实拍「倒计时颜色要和当前院校一致」）━━━━
+      //   此前挂件是**唯一不换肤的窗口**：它是独立 BrowserWindow + 独立文档，
+      //   拿不到主界面的 applyBrandTheme，而 widget.tsx 只调了 applyUiPrefs
+      //   （那份只管--widget-alpha / --glass-* / fixed 模式色卡，不管 follow 院校）。
+      //   后果：主界面跟着院校变，挂件恒定中性蓝 + 计时绿，两边不同色。
+      //
+      //   ★ 为什么单独 try/catch 而不是塞进上面的 Promise.all：
+      //   Promise.all 任一失败会整体抛 → 走catch → 整个挂件空态（现有约定
+      //   「挂件是信息窗，不该因一条通道挂掉而全白」）。院校色只影响观感，
+      //   失败时退回 DEFAULT_RESOLVED_BRAND 即可，绝不能拖累数据。
+      //   ★ 与 applyUiPrefs 的正交性（uiPrefs.ts 顶部的硬约束）：
+      //     colorMode==='fixed' 时 applyUiPrefs 自己会调 applyBrandTheme(色卡) 接管品牌变量，
+      //     此时若再注入院校色就**互相覆盖**。判据与 App.tsx:262 完全同源：
+      //     fixed → 跳过院校注入（色卡优先）；follow → 注入院校色。
+      //     顺序上本段在 applyUiPrefs(prefs) 之后，恰好是「fixed 先落、院校不抢」。
+      try {
+        if (prefs.colorMode !== 'fixed') {
+          const t = await uniToday(today)
+          applyBrandTheme(t?.brand ?? DEFAULT_RESOLVED_BRAND)
+        }
+        // fixed模式：applyUiPrefs(prefs) 已在上面写入色卡品牌，这里**什么都不做**。
+        // 不显式回落是有意的 —— 一旦在这里写默认色就会把色卡顶掉（正是要避免的互相覆盖）。
+      } catch {
+        // 院校库待录入 / 通道异常：显式落默认品牌色，不沿用上一帧的院校色
+        applyBrandTheme(DEFAULT_RESOLVED_BRAND)
+      }
+
       setData({
         next,
         countdown: pickCountdown(days, today),
@@ -367,6 +444,16 @@ function App(): JSX.Element {
       void load()
     })
   }, [load])
+
+  // ★★ V4.10：订阅院校变更 → 立即重新注入品牌色 ━━━━━━━━━━━━━━━━━━━━━━━━━
+  //   widget:refresh 只在设置页改动时发，**院校切换走的是 uni:updated**
+  //   （主界面 App.tsx:274正是订阅它来换肤）。挂件不订阅的话，
+  //   点「院校」按钮切学校后挂件要等下一次 30 秒兜底刷新才换色 ——
+  //   表现为「主界面已经变了，挂件还是上一个学校的颜色」。
+  //   直接复用 load()：它内部会重新取 todayUni 并注入，不另开一条数据链。
+  useEffect(() => onUniUpdated(() => {
+    void load()
+  }), [load])
 
   // 「还有 N 分钟」每30 秒自刷新一次（仅重算派生，不重新拉数据 —— 零 IPC 开销）
   useEffect(() => {
@@ -571,19 +658,49 @@ function App(): JSX.Element {
 
   const { next, countdown, weekText, sections } = data
 
+  /** 已开始（计时中 / 暂停过）：细进度条、日程区降级判据、focusLabel、倒计时渲染共用这一个判据。
+   *  ★ V4.9：必须声明在 scheduleBlock / focusLabel / JSX **之前** —— const 有 TDZ，
+   *    写在用到它的表达式之后是 ReferenceError 硬错误（运行时白屏，tsc抓不到）。
+   *    V4.8 已在文件后段声明过一次，本次因scheduleBlock 提前用到而上移至此。 */
+  const started = focusLeft < focusTotalSec
+
+  /** 专注已开始（含暂停）—— 日程区是否降级用它，而不是裸 focusActive。
+   *  裸 focusActive 会让「暂停」把日程区弹回完整卡片，与 V4.8 修掉的
+   *  「暂停=结束」是同一类分叉点错误。 */
+  const focusDegrade = focusActive || started
+
   // 「专注中」时把日程区降为次要：视觉稿 :456-458 的极简单行样式
   const scheduleBlock = useMemo(() => {
-    if (focusActive) {
+    // ★★ V4.9 修复：「开始专注后整个日程区变样」（用户实拍并要求「不改变」）━━━━
+    //   CDP 实测（真实挂件窗口，量 getBoundingClientRect）：
+    //     空闲   .wg-empty 空态卡  h=102px
+    //     运行中 降级单行.m       飘在 92px 恒高盒正中 → 视觉上「日程区整块塌了」
+    //   截图表现为：原本的图标 + 「今日暂无安排」+ 引导语整块消失，
+    //   换成一行居中的小字「下一节 · 今日暂无安排」，周围一大片空白。
+    //
+    //   两个独立缺陷，必须分别修：
+    //   ① **空态时根本不该降级**。今天没安排，「下一节」这个句式本身就不成立
+    //   （旧代码拼出「下一节  · 今日暂无安排」，中间那个空档就是它）。
+    //      空态卡已经是一块完整、自洽的视觉单元，语义上也更准确。
+    //      → 空态直接原样返回 .wg-empty，focusActive 变化对它零影响。
+    //   ② **有课时才降级**，且降级前后高度必须能对上恒高盒。
+    //      .wg-sched 是 height:92px 恒高盒（护栏qa-widget-height-budget 钉死），
+    //      空态卡实测 102px > 92px —— 这 10px 差是「卡片态装不下」的既有欠账，
+    //      本轮不动它（动了要重算整个高度预算）；只要空态走原样渲染就不会被触发。
+    //   ★ 判据用 `(focusActive || started)` 而非裸 focusActive —— 与 V4.8「暂停」
+    //     的修法同源。裸 focusActive 会让「暂停」把日程区弹回完整卡片，
+    //     而暂停只是同一段专注的延续，布局不该跟着变（用户要求「不改变」）。
+    if (focusDegrade && next) {
       // 稿子 :456-458：日程区降为次要 —— 无底色、无内边距，只剩一行小字
-      const startHm = next ? next.timeRange.split(' - ')[0] : ''
+      const startHm = next.timeRange.split(' - ')[0]
       return (
         <div className="m">
-          下一节 {startHm} · {next?.title ?? '今日暂无安排'}
+          下一节 {startHm} · {next.title}
         </div>
       )
     }
     // 空态（稿子 :508-512）：今日无安排时**占据「下一节」模块的位置**，
-// 不显示空白卡片，直接给「＋ 添加」引导，避免挂件显得空荡。
+    // 不显示空白卡片，直接给「＋ 添加」引导，避免挂件显得空荡。
     if (!next) {
       return (
         <div className="wg-empty">
@@ -619,7 +736,7 @@ function App(): JSX.Element {
         </div>
       </div>
     )
-  }, [focusActive, next])
+  }, [focusDegrade, next])
 
   /**
    * 折叠态内容 —— **三级降级链**：今日日程 → 倒计日 → 专注计时。
@@ -662,8 +779,13 @@ function App(): JSX.Element {
           mode: '',
           up: '今日无课 · 距离',
           name: c.day.name,
-          num: String(Math.max(0, c.remain)),
-          unit: '天'
+          // ★ remain === 0 → 数字位显示「就是今天」、单位位留空（用户：「倒计时0天时，
+          //   修改为今日」）。「就是今天」是四个汉字而非数字，.n 位虽按 --fs-2xl(28px)
+          //   排版，但该位 flex:none + 无定宽，容器又靠 .nm 的 min-width:0/ellipsis
+          //   吸收富余宽度，故不会溢出（实测见交付报告）。判据用原值 c.remain。
+          //   remain > 0 的分支逐字保持原样。
+          num: c.remain === 0 ? '就是今天' : String(Math.max(0, c.remain)),
+          unit: c.remain === 0 ? '' : '天'
         }
       }
       case 'focus':
@@ -777,107 +899,174 @@ function App(): JSX.Element {
   }
 
   // ---------- 计时中（稿子 :426-461）----------
-  // 与常驻态共用同一套骨架，只把焦点切给计时器：环形转绿 + 日程降为次要 + 按钮变「暂停/结束」
-  // ★ 选择态要把「怎么确定」写在标签上：确认入口是进度环（变✓），没有独立按钮，
-  //   不说清楚的话用户会以为轮盘转完就自动生效，然后困惑为什么不生效。
-  const focusLabel = focusActive ? '专注中' : picking ? '待确认 · 点✓保存' : '专注时长 · 滚轮可调'
+  // 与常驻态共用同一套骨架，只把焦点切给计时器：进度条转绿 + 日程降为次要 + 按钮变「暂停/结束」
+  // ★ started / focusDegrade 已在上方（scheduleBlock 之前）声明，此处直接复用，
+  //   避免同一事实有两份声明（V4.8 曾因TDZ 把声明写在使用点之后，运行时白屏）。
   const elapsed = focusTotalSec - focusLeft
   const pct = focusPercent(elapsed, focusTotalSec)
-  const dashOffset = RING_CIRCUMFERENCE * (1 - pct / 100)
+  // ★ 选择态要把「怎么确定」写在标签上：V4.5 环已移除，确认入口只剩主按钮
+  //   （picking 时主按钮就是「确定时长」）+ 点空白处落盘，所以标签不能再写「点✓保存」。
+  //
+  // ★★ V4.8：新增「已暂停」态。原表达式在暂停（focusActive=false 且 picking=false）时
+  //   会落到 '专注时长 · 滚轮可调' —— 但那一刻屏幕上**根本没有轮盘**
+  //   （V4.8 已让暂停态继续显示冻住的倒计时），标签在撒谎。
+  //   判据与渲染条件同源，保证「有进度 ⇒ 显示剩余时间 + 说已暂停」，两者不会各说各话。
+  const focusLabel =
+    focusActive ? '专注中' : started ? '已暂停' : picking ? '待确认 · 点确定保存' : '专注时长 · 滚轮可调'
 
   return (
     <div className="wg-root" ref={rootRef} style={{ opacity: alpha }}>
-      {/* 头部：教学周 + 三个 22px 图标按钮 */}
+      {/* 头部：教学周 + 两个 22px 图标按钮
+        ★ V4.6：原第三个「✕ 关闭」按钮已应用户要求移除 —— 它与「▾ 折叠」
+          调用的是同一个 toggleCollapsed(true)，纯冗余；折叠入口保留在 ▾。 */}
       <div className="wg-hd">
         <span className="wk">{weekText}</span>
         <span className="sp" />
         <button type="button" className="wg-icobtn" title="折叠" onClick={() => toggleCollapsed(true)}>
           ▾
         </button>
-        <button type="button" className="wg-icobtn" title="设置" onClick={() => void widgetOpenSettings()}>
+        {/*
+          ★★ V4.11：直达设置页的「桌面挂件」分区 ━━━━━━━━━━━━━━━━━━━━━
+            用户实拍要求「点设置按钮跳到设置界面的桌面挂件相关的」。
+            section='widget' → 主进程把它放进 app:openSettings 的 payload →
+            App.tsx 透传给 SettingsView 的 focusSection → 落在常规页并
+            scrollIntoView(#sec-widget)。
+            ★ 底栏「主界面」是 (target='main')，语义相反，**绝不能**也传 section。
+          */}
+        <button
+          type="button"
+          className="wg-icobtn"
+          title="设置"
+          onClick={() => void widgetOpenSettings('settings', 'widget')}
+        >
           ⚙
-        </button>
-        <button type="button" className="wg-icobtn" title="关闭" onClick={() => toggleCollapsed(true)}>
-          ✕
         </button>
       </div>
 
       <div className="wg-bd">
-        {/* 模块1：下一节（勾选关闭则整块不渲染）*/}
-        {sections.schedule && scheduleBlock}
+        {/*
+          ★ 模块1：下一节（勾选关闭则整块不渲染）
+          ★★ V4.5-D：套恒高盒 —— 这是「开始计时后卡片变矮」的**真正元凶**。
 
-        {sections.schedule && sections.countdown && <div className="wg-divider" />}
+          上一轮只给专注模块做了恒高盒（.wg-focus 84px），以为解决了。
+          实测发现仍差 67px，根因是**日程模块在计时中会整体降级**：
+            空闲   → .wg-next 卡片（底色 + 12px×2 内边距 + .wg-cd-row 倒计时行 28px 数字）
+            计时中 → 一行 14px 小字（<div className="m">，无底色无内边距）
+          这一处落差 67px，比专注模块那 45px 还大。
+          —— 我上一次的自查失误：探针骨架里**根本没渲染 .wg-next 的倒计时行**，
+          于是亲手把真凶排除在测量之外。教训：**审计脚本的骨架必须逐行对照真实 JSX**，
+          手写简化版会把真正的问题藏起来。
 
-        {/* 模块2：倒计日 */}
+          恒高盒取「.wg-next 卡片」的实测高度（两态取大值），降级态在盒内居中。
+        */}
+        {sections.schedule && <div className="wg-sched">{scheduleBlock}</div>}
+
+        {/* 日程与倒计日之间的分隔线：只在两者都存在时渲染。
+            倒计日可能因无数据而不渲染（见下），此时若仍按旧条件画线，
+            会出现一条「上邻模块已消失」的孤立横线。 */}
+        {(sections.schedule && countdown) && <div className="wg-divider" />}
+
+        {/* 模块2：倒计日
+            ★ 无倒计日时**整个模块不渲染**（原先渲染「暂无倒计日 —」占一整行）：
+              ① 那是纯信息量为零的占位，左一个 4px 竖条 + 右一个破折号；
+              ② 同屏上方已有「今日暂无安排 / 点下方按钮快速添加一条」空态说明，
+                 连续两个空态互相抢注意力，实拍里这块的视觉重量甚至盖过文字本身；
+              ③ 分隔线也必须跟着消失，否则会留下两条无上下文的孤立横线。
+            这个模块同时也是唯一**没有恒高盒**的模块（.wg-sched / .wg-focus 都有），
+            是V4.5-D 同根因的尚未触发版 —— 改为「无数据不渲染」后该风险一并消失。 */}
         {sections.countdown &&
-          (countdown ? (
+          countdown && (
             <div className="wg-day">
               <span className="n">{countdown.day.name}</span>
+              {/* ★ remain === 0 → 「就是今天」（用户：「倒计时0天时，修改为今日」）
+                  中文「还有 0 天」不成句。判据用**夹取前的原值** countdown.remain ——
+                  Math.max(0, ·) 只是防御性夹取，语义上的「是否今天」应判原值；
+                  且 pickCountdown 已保证 remain >= 0（widgetData.ts:156）。
+                  ★「就是今天」包在<b> 里而非纯文本：挂件窗口高由内容 autoFit 贴合，
+                  实测（headless Edge / Blink，320px 窗口）纯文本态 .wg-day 盒高
+                  39px、remain>0 基线 41px —— 模块矮 2px 等于整个窗口矮 2px，
+                  正是 V4.5-C 注释里「卡片忽然塌下去」那条同根因。
+                  包<b> 后盒高回到与 remain>0 一致，且命中 .wg-day .d b 规则
+                  （本轮已从 --fs-lg/16px 提到 --fs-xl/20px），不新增任何 CSS。
+                  remain > 0 的分支逐字保持原样。 */}
               <span className="d">
-                还有 <b>{Math.max(0, countdown.remain)}</b> 天
+                {countdown.remain === 0 ? (
+                  <b>就是今天</b>
+                ) : (
+                  <>
+                    还有 <b>{Math.max(0, countdown.remain)}</b> 天
+                  </>
+                )}
               </span>
             </div>
-          ) : (
-            <div className="wg-day">
-              <span className="n">暂无倒计日</span>
-              <span className="d">—</span>
-            </div>
-          ))}
+          )}
 
-        {sections.focus && sections.schedule && <div className="wg-divider" />}
+        {/* 分隔线只在两侧模块都存在时渲染 */}
+        {sections.focus && (sections.schedule || countdown) && <div className="wg-divider" />}
 
         {/* 模块3：专注计时 */}
         {sections.focus && (
           <div>
             <div className="wg-label">{focusLabel}</div>
+            {/*
+              ★★ V4.5：进度环整块移除（用户实拍「去掉」）—— 环在空闲态只剩一圈弧、
+                无任何文字，却占掉 56px 宽，是卡片里第二处视觉噪音。
+                连带职能一并移交，不留坏功能：
+                  ① 「确定」入口 → 主按钮（picking 时已是「确定时长」）+ 点空白处落盘
+                     （FocusWheel 的 window mousedown），标签同步改为「点确定保存」，
+                     不再指向已被删掉的 ✓。
+                  ② 计时进度 → 下方 3px 细进度条（.wg-focus-track，仅 started 时出现，
+                     空闲态不渲染，高度归还给卡片）。
+            */}
             <div className="wg-focus">
               {/*
-                ★ V4.3.3：进度环是「确定」按钮 —— picking 现在表示**有未落盘的改动**
-                  （草稿值 ≠ 生效值），而不是「选择态开着」。
-                  轮盘常驻后没有独立的确认按钮（那会多占一行 28px，撞 490 上限），
-                  复用进度环最省高度。落盘的另一条路径是「点空白处」，见 FocusWheel。
-                ★ 必须显式 no-drag：.wg-hd 是 drag 区，但 .wg-ring 在 .wg-bd 里，
-                  理论上是安全的；仍写明是为了不依赖「当前祖先链恰好没有 drag」这种巧合。
-              */}
-              <div
-                className={`wg-ring${picking ? ' picking' : ''}`}
-                role={picking ? 'button' : undefined}
-                title={picking ? '确定时长' : undefined}
-                onClick={picking ? () => void commitPicking() : undefined}
-              >
-                {picking ? (
-                  // 选择态下环心显示 ✓ 而不是 0%：此时环已经不是进度指示器了
-                  <div className="txt ok">✓</div>
-                ) : (
-                  <>
-                    <svg width="64" height="64" viewBox="0 0 64 64">
-                      <circle className="rbg" cx="32" cy="32" r="27" />
-                      <circle
-                        className={`rf${focusActive ? ' running' : ''}`}
-                        cx="32"
-                        cy="32"
-                        r="27"
-                        strokeDasharray={RING_CIRCUMFERENCE}
-                        strokeDashoffset={dashOffset}
-                      />
-                    </svg>
-                    <div className="txt" style={focusActive ? { color: 'var(--ok)' } : undefined}>
-                      {pct}%
-                    </div>
-                  </>
-                )}
-              </div>
-              <div className={`wg-focus-mid${focusActive ? ' timing' : ''}`}>
+                ★★ timing 类判据必须是 focusDegrade（= focusActive || started），**不能是裸 focusActive**
+                  —— 这是 V4.8 → V4.11 同一处连续踩坑的根：
+                    V4.8 已把倒计时渲染条件改成「focusActive ‖ started」（暂停态继续显示冻住的
+                    剩余时间），但这个类的判据当时**没跟着改**。结果暂停时数字还在屏幕上，
+                    却因为 timing 类掉了而退回 `.wg-focus-mid .tm{color:var(--text)}` ——
+                    用户实拍「暂停后数字又变成黑色」。
+                  判据错位（本该「已开始」却写成「在运行」）在这一轮已出现**四次**：
+                    ① 倒计时渲染条件（V4.8）② 日程区降级（V4.9）③ timing 类（本轮）
+                  所以这里只允许出现 focusDegrade，不允许再写 focusActive。
+                */}
+              <div className={`wg-focus-mid${focusDegrade ? ' timing' : ''}`}>
                 {/*
-                  ★★ V4.3.3 轮盘**常驻**，倒计时数字只在计时中出现 ━━━━━━━━━━━━━
+                  ★★ 轮盘**常驻**，倒计时数字只在计时中出现 ━━━━━━━━━━━━━
                     上一版是「点数字→ 浮层轮盘盖住数字」，用户反馈「位置还是改变了」。
                     根因（复盘）：浮层保住了 .tm 的**元素盒**，但用户看到的是**墨迹** ——
                     「25:00」被「25」替换本身就是内容变化，观感上位置必然变。
                     「点开/收起」与「位置不变」本质上互斥，所以现在：
                       - 未计时：卡片里**一直是轮盘**（不用点），改时长靠滚轮/拖动
                       - 计时中：轮盘换成倒计时数字（此时改时长会冲掉进度，故不给入口）
+
+                  ★★ V4.5-C：外层 .wg-focus 恒高 84px（=轮盘可视高），数字在其中垂直居中 ━━
+                    高度差实测：轮盘 84px → .tm 单行 28px，净差 45px；
+                    挂件窗口是内容自动贴合（autoFit 求和子元素高度 → setContentSize），
+                    所以模块矮 45px = 整个窗口矮 45px。恒高后 autoFit 值不变，窗口纹丝不动。
                 */}
-                {focusActive ? (
+                {/*
+                  ★★ V4.8 修复：「点暂停却变成结束」━━━━━━━━━━━━━━━━━━━━━━
+                    用户实拍「点暂停却是结束」。真机复现（CDP，每秒采样）拿到铁证：
+                      运行中tm="24:56" 按钮=["暂停","结束"]
+                      点暂停  tm=null    按钮=["继续","重置"]   ← 轮盘回来了
+                      再等8 秒 仍是 tm=null / ["继续","重置"]
+                    内部状态其实**完全正确**：focusLeft 仍是 24:56，
+                    「继续」按钮也确实能接着跑（探针点它，tm 立刻回到 24:56）。
+                    坏的是**渲染条件**：`focusActive ? 倒计时 : 轮盘`，
+                    暂停把 focusActive 打成 false → 立刻回退到轮盘，
+                    而轮盘显示的是**满档「25」**（pickingMinutes 的初值）。
+                    于是用户看到「25:00 满格 + 按钮变「重置」」——
+                    视觉上就是一个被重置/结束的计时器，而实际上进度还在。
+                    ★ 这也解释了为什么「继续」是对的：数据没丢，丢的是呈现。
+                    修法：渲染条件从 focusActive 改成「focusActive || 已开始」，
+                    即用下面已有的 `started`（focusLeft < focusTotalSec）。
+                    这样暂停态显示的是**冻住的剩余时间**（24:56），
+                    与「运行中」同一个元素、同一字号、同一居中位置 —— 视觉连续。
+                    结束/重置会把 focusLeft 拨回满档，started 随之变 false，
+                    轮盘才回来 —— 那才是「回到空闲态」的正确时机。
+                */}
+                {focusActive || started ? (
                   <div className="tm">{formatCountdown(focusLeft)}</div>
                 ) : (
                   <FocusWheel
@@ -892,38 +1081,87 @@ function App(): JSX.Element {
                   />
                 )}
               </div>
+              {/*
+                ★ 进度条**搬进恒高盒内**并绝对定位贴底 —— 这是「严格零高度差」的关键。
+                  放在盒外时它是 3px + 8px 上边距 = 11px 的额外高度，
+                  即使轮盘→数字被恒高盒抵消，总高仍会差 11px（方案稿标的第二层问题）。
+                  绝对定位后它不再参与流式高度，两态总高完全相等。
+                */}
+              {started ? (
+                <div className="wg-focus-track" aria-hidden="true">
+                  {/* ★ 判据是 focusActive 而非 focusDegrade —— 与上方 focusDegrade 的用法相反，
+                      这不是笔误，是两个变量问的是两个不同问题：
+                        focusDegrade（= focusActive ‖ started）回答「这段专注还算不算在占用日程区」
+                          → 暂停时日程仍该降级（V4.8 的修复意图）；
+                        focusActive 回答「计时器此刻有没有在走」
+                          → 暂停时必须为false，否则进度条会以满格品牌色显示，
+                            视觉上等同于「还在跑」，与数字语义冲突。
+                      原代码用 focusDegrade 判.progress，导致 .pause 这个类名**永远不可达**
+                      （暂停时 focusDegrade 仍为 true）—— CSS 里没人写 .pause 不是忘了写，
+                      而是写了也永远不会命中。此处改回 focusActive 后，
+                      widget.css 里补的 .pause 规则才真正生效，两态才区分得开。 */}
+                  <i style={{ width: `${pct}%` }} className={focusActive ? 'run' : 'pause'} />
+                </div>
+              ) : null}
             </div>
             <div className="wg-focus-btns">
               {/*
-                ★ 选择态下主按钮**变成确认按钮**，而不是「先落盘再开始」━━━━━━
-                  试过「点开始专注 = commit + start」，但 commit 是异步的：
-                  写盘回来后 setFocusMinutes 触发归零 effect（.wg-focus 上方那条），
-                  会把刚 setFocusActive(true) 起来的计时又打回 false ——
-                  表现为「点开始，计时闪一下就没了」。竞态，不是 UI 问题。
+                ★★★ V4.11 按钮区重做（用户实拍要求）━━━━━━━━━━━━━━━━━━━━
+                  原布局：空闲态也是「开始专注(2份宽) + 重置(1份宽)」两个按钮。
+                  用户要求：
+                    ① 去除重置
+                    ② 开始专注按钮宽度铺满
+                    ③ 点开始后出现「暂停、重置」两个**大小相同**的按钮，
+                       颜色随当前院校
+                  已与用户确认的语义（2026-10-06）：
+                    - 空闲态（!focusDegrade）：只有「开始专注」铺满整行
+                    - 运行/暂停态（focusDegrade）：「暂停 | 重置」两个等宽按钮
+                    - 重置 = 停止并把剩余时间拨回满档（下方实现即是）
+                  ★ 判据用 focusDegrade 而非 focusActive —— 暂停时也要能重置，
+                    否则又回到 V4.8/V4.9/V4.11 连续三次的「判据错位」坑。
+                  ★ picking 优先级最高：正在选时长时只显示「确定时长」，
+                    此时不该出现暂停/重置（时长都没定）。
                 */}
               {picking ? (
                 <button type="button" className="wg-btn primary" onClick={() => void commitPicking()}>
                   确定时长
                 </button>
-              ) : (
+              ) : !focusDegrade ? (
+                /* 空闲态：单按钮铺满整行（.wg-btn 的 flex:1 在此即「铺满」，
+                   因为容器里只有它一个 flex item）。无重置 —— 没什么可重置的。 */
                 <button
                   type="button"
                   className="wg-btn primary"
-                  onClick={() => setFocusActive((v) => !v)}
+                  onClick={() => setFocusActive(true)}
                 >
-                  {focusActive ? '暂停' : focusLeft < focusTotalSec ? '继续' : '开始专注'}
+                  开始专注
                 </button>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    className="wg-btn primary"
+                    onClick={() => setFocusActive((v) => !v)}
+                  >
+                    {focusActive ? '暂停' : '继续'}
+                  </button>
+                  <button
+                    type="button"
+                    className="wg-btn bordered"
+                    onClick={() => {
+                      const elapsed = focusTotalSec - focusLeft
+                      // 已走完（停着且剩余 0）时点重置只是清显示，不得把同一 session 再记一遍
+                      if ((focusActive || focusLeft > 0) && elapsed > 0) {
+                        void focusAdd(elapsed).catch(() => {})
+                      }
+                      setFocusActive(false)
+                      setFocusLeft(focusTotalSec)
+                    }}
+                  >
+                    重置
+                  </button>
+                </>
               )}
-              <button
-                type="button"
-                className="wg-btn"
-                onClick={() => {
-                  setFocusActive(false)
-                  setFocusLeft(focusTotalSec)
-                }}
-              >
-                {focusActive ? '结束' : '重置'}
-              </button>
             </div>
           </div>
         )}

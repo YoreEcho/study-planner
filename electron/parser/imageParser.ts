@@ -25,8 +25,21 @@ export interface OcrRuntimeOptions {
 
 /** tesseract.js Worker 的最小类型面（避免在类型层引入整包依赖树） */
 interface TesseractWorkerLike {
-  recognize(image: string | Buffer | Uint8Array): Promise<{ data: { text: string } }>
+  recognize(image: string | Buffer | Uint8Array): Promise<{ data: TesseractData }>
   terminate(): Promise<unknown>
+}
+
+/** tesseract 识别结果的最小类型面（只声明本模块实际读取的字段） */
+export interface TesseractBox { x0: number; y0: number; x1: number; y1: number }
+export interface TesseractWord {
+  text: string
+  bbox: TesseractBox
+  confidence: number
+}
+export interface TesseractData {
+  text: string
+  /** ★ v5 才有 words；缺失时降级为纯文本行（表格重建不可用） */
+  words?: TesseractWord[]
 }
 
 interface LoggerMessageLike {
@@ -140,13 +153,20 @@ export async function cancelOcr(): Promise<void> {
   }
 }
 
+/** OCR 一张图片的结果：文本行 +（若可得）带坐标的词元 */
+export interface OcrImageResult {
+  textLines: string[]
+  /** ★ 带bbox 的词元；tesseract 无 words 字段时为 undefined（调用方须降级） */
+  words?: TesseractWord[]
+}
+
 /**
- * OCR 一张图片 → 文本行（只出 textLines，不做业务解析）
+ * OCR 一张图片 → 文本行（+ 带坐标的词元）
  * @param filePath jpg/jpeg/png 绝对路径
  * @param opts langPath 必填（禁 CDN）；taskId 用于取消语义
  * @throws Error('图片文件不存在：…') / Error('不支持的图片格式 …') / Error('已取消') / Error('已有图片识别任务进行中…')
  */
-export async function ocrImage(filePath: string, opts: OcrRuntimeOptions): Promise<string[]> {
+export async function ocrImage (filePath: string, opts: OcrRuntimeOptions): Promise<OcrImageResult> {
   if (busy) throw new Error('已有图片识别任务进行中，请稍后再试')
   const ext = filePath.toLowerCase().split('.').pop() ?? ''
   if (!['jpg', 'jpeg', 'png'].includes(ext)) {
@@ -162,21 +182,26 @@ export async function ocrImage(filePath: string, opts: OcrRuntimeOptions): Promi
   try {
     const w = await ensureWorker(opts)
     if (cancelled) throw new Error('已取消')
-    let text: string
+    let data: TesseractData
     try {
       // 读取为 Buffer 再识别：tesseract 的 loadImage 对 Buffer 直接走内存分支，
       // 不会因 is-url 把本地路径 / file:// URL 误判为 URL 再交给 node-fetch
       // （否则会抛 "Only absolute URLs are supported"，Electron 端实际触发过的崩溃）。
       const imgBuf = fs.readFileSync(filePath)
-      const { data } = await w.recognize(imgBuf)
-      text = data.text
+      const r = await w.recognize(imgBuf)
+      data = r.data
     } catch (err) {
       // 取消导致的 recognize 失败统一为『已取消』（预期流程）
       if (cancelled) throw new Error('已取消')
       throw err
     }
     if (cancelled) throw new Error('已取消')
-    return splitTextLines(text)
+    // ★ 只保留有坐标的词元：置信度过低的（表格线、边框被当成字）留在这里只会
+    //   污染列聚类。阈值 30 与 tesseract 默认可用下限一致。
+    const words = (data.words ?? [])
+      .filter((x) => x.text.trim() !== '' && typeof x.bbox?.x0 === 'number')
+      .map((x) => ({ text: x.text, bbox: x.bbox, confidence: x.confidence }))
+    return { textLines: splitTextLines(data.text), words }
   } finally {
     activeOnProgress = null
     busy = false

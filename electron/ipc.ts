@@ -15,6 +15,8 @@ import type {
   DisciplineCatalog,
   DisciplineSnapshot,
   DisciplineSwitchResult,
+  ExtractedSchedule,
+  FocusDayLog,
   HolidayKind,
   HolidaySnapshot,
   ImageImportResult,
@@ -37,7 +39,7 @@ import type {
   Weekday
 } from '../src/types'
 import type { StoreService } from './store'
-import { MAX_TERM_WEEKS, MIN_TERM_WEEKS, isDeletable, normalizeTheme, readSeedUniversityIds } from './store'
+import { MAX_TERM_WEEKS, MIN_TERM_WEEKS, isDeletable, normalizePeriodTimes, normalizeTheme, readSeedUniversityIds } from './store'
 import { isValidDateStr, todayStr } from '../src/lib/dateUtils'
 import { parseByExt, type OcrRouteOptions } from './parser'
 import type { TesseractRuntimePaths } from './main'
@@ -109,6 +111,26 @@ export interface IpcDeps {
    */
   ensureWidgetWindow: (show: boolean) => BrowserWindow | null
   /**
+   * ★★ V4.12：只读获取挂件窗口（不存在返回 null，**绝不创建**）。
+   *
+   * 与 ensureWidgetWindow(false) 的区别就是「不建」：
+   * 后者会凭空创建窗口。只读用途（发事件、查状态）必须用这个，
+   * 否则「用户关了挂件，切个院校又被悄悄建出来」。
+   */
+  peekWidgetWindow: () => BrowserWindow | null
+  /**
+   * ★★ V4.12：重建托盘右键菜单。
+   *
+   * 为什么要注入：托盘菜单里「打开/关闭桌面挂件」的文案取决于
+   * **窗口此刻是否真的存在**（widgetWindow 是不是活着的 BrowserWindow）。
+   * 而那个状态只有 main.ts 知道；ipc.ts 里改完 widgetEnabled 后
+   * 若不通知，用户要等到下次右键才看到变化。
+   *
+   * 不抛错、不阻塞：托盘不存在（trayEnabled=false）时应当静默跳过 ——
+   * 挂件开关与托盘开关是两条独立的设置，不能互相牵连。
+   */
+  refreshTrayMenu: () => void
+  /**
    * V4.1 阶段 4：挂件窗口操作（位置记忆/ 折叠 / 输入态 focusable / 重置位置 / 打开设置页）。
    * 窗口机制一律留在 main.ts，本文件只做通道转发，避免 ipc ↔ main 循环依赖。
    */
@@ -117,12 +139,21 @@ export interface IpcDeps {
     setCollapsed: (collapsed: boolean) => void
     setInputMode: (enabled: boolean) => void
     resetPos: () => void
+    /** ★★ V4.12：真正销毁挂件窗口（不是 hide）——托盘「关闭」与设置开关共用 */
+    close: () => void
+    /** ★★ V4.12：设置开关从false→true 时创建并显示挂件 */
+    openFromSettings: () => void
     /**
      * 唤起主窗口。`target` 决定落点：
      *  - `'settings'` 打开设置页（挂件头部 ⚙ 按钮）
      *  - `'main'` 关掉设置页并回到今日主页（挂件底栏「主界面」按钮）
+     *
+     * ★ V4.11 新增 section：传 'widget' 时设置页额外滚动到「桌面挂件」分区。
+     * ★★ 注意：本文件是**第二份** WidgetOps 接口副本（第一份在 main.ts:509），
+     *   两处签名必须同步 —— 改了一处忘了另一处，tsc 会报
+     *   「Expected 0-1 arguments, but got 2」（本轮踩过）。
      */
-    openSettings: (target?: 'settings' | 'main') => void
+    openSettings: (target?: 'settings' | 'main', section?: 'widget') => void
     /**
      * 把窗口高度贴合渲染层实测的内容高度。
      * @param contentH 实测内容自然高度（CSS px，未乘 zoom）；缺省时主进程沿用上次实测值
@@ -136,7 +167,7 @@ export interface IpcDeps {
 }
 
 export function registerIpcHandlers(deps: IpcDeps): void {
-  const { store, getMainWindow, getReminderWindow, ensureWidgetWindow, widgetOps } = deps
+  const { store, getMainWindow, getReminderWindow, ensureWidgetWindow, peekWidgetWindow, widgetOps } = deps
 
   // ===== V2 OCR 进度事件（M→R：ocr:progress，主进程节流 ≤10 次/秒）=====
   const OCR_THROTTLE_MS = 100
@@ -147,6 +178,46 @@ export function registerIpcHandlers(deps: IpcDeps): void {
     const win = getMainWindow()
     if (win && !win.isDestroyed()) {
       win.webContents.send('uni:updated', { reason })
+    }
+    // ★★ V4.12：挂件窗口也要收—— 用户反馈「主界面切换院校，挂件颜色没变」。
+    //   根因：uni:updated **只发主窗口**，而 src/widget.tsx 早就 subscribe 了
+    //   onUniUpdated（在等一个永不来的事件）—— 典型的「订阅了但没人发」。
+    //   挂件是独立 BrowserWindow，必须单独 send，不能靠主窗口转发。
+    //★ 用 peekWidgetWindow（只读）而不是 ensureWidgetWindow(false)：
+    //   后者是「确保存在」，挂件没开时会**凭空建一个隐藏窗口** ——
+    //   切个院校就把用户关掉的挂件悄悄变出来，比原bug 更难解释。
+    const widget = peekWidgetWindow()
+    if (widget && !widget.isDestroyed()) {
+      widget.webContents.send('uni:updated', { reason })
+    }
+  }
+
+  /**
+   * V4.14：计划/重要日子数据变更 → 通知**主窗口**重拉。
+   *
+   * ★★ 为什么需要：写入侧原本是单向的 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   *   主→挂件早就通了（App.tsx 的 useEffect([plans,courses,days]) → widgetNotifyRefresh
+   *   → 主进程发 widget:refresh → 挂件 load()）；但**挂件→主这一侧完全缺失**：
+   *   7 个写入 handler 只落盘、不通知任何人。而主窗口的 plans/days 是 React state、
+   *   只在挂载时由 refreshAll() 拉一次，之后仅由显式调用方更新。
+   *   → 用户在挂件上快捷添加一条，主界面停在旧数据，直到手动重载才同步。
+   *
+   * ★ 只发主窗口，**不发给挂件**：挂件自己写完已经 void load()（widget.tsx 的
+   *   saveQuickAdd 末尾），再发一份会让挂件每次快捷添加都 double load。
+   *   主→挂件方向仍由既有的 widget:refresh 负责，两个方向不重叠。
+   *
+   * ★ 调用时机：每个 handler 里 store.writeX(...) **成功之后**。handler 抛错时
+   *   handle 包装会转成 Error 往外扔，自然走不到这里 —— 失败不广播正是想要的
+   *   （否则主窗口会为一个没有发生的变更重拉）。
+   *
+   * ★ 不会形成环：主窗口收到后 refreshAll() → setPlans/setDays 换新数组引用
+   *   → 触发 App.tsx 那个 useEffect → notifyWidget() → 挂件 load()。
+   *   这条链上没有任何一步再产生 data:updated，故无回环。
+   */
+  function sendDataUpdated(): void {
+    const win = getMainWindow()
+    if (win && !win.isDestroyed()) {
+      win.webContents.send('data:updated')
     }
   }
 
@@ -205,6 +276,7 @@ export function registerIpcHandlers(deps: IpcDeps): void {
     const plans = store.readPlans()
     plans.push(entry)
     store.writePlans(plans)
+    sendDataUpdated()
     return entry
   })
 
@@ -218,6 +290,7 @@ export function registerIpcHandlers(deps: IpcDeps): void {
     const updated: PlanEntry = { ...entry, updatedAt: new Date().toISOString() }
     plans[idx] = updated
     store.writePlans(plans)
+    sendDataUpdated()
     return updated
   })
 
@@ -228,6 +301,7 @@ export function registerIpcHandlers(deps: IpcDeps): void {
     if (idx < 0) throw new Error(`条目不存在（id=${id}）`)
     plans.splice(idx, 1)
     store.writePlans(plans)
+    sendDataUpdated()
     return { ok: true }
   })
 
@@ -250,6 +324,7 @@ export function registerIpcHandlers(deps: IpcDeps): void {
       created.push(entry)
     }
     store.writePlans(plans)
+    sendDataUpdated()
     return created
   })
 
@@ -297,6 +372,7 @@ export function registerIpcHandlers(deps: IpcDeps): void {
     const days = store.readDays()
     days.push(day)
     store.writeDays(days)
+    sendDataUpdated()
     return day
   })
 
@@ -310,6 +386,7 @@ export function registerIpcHandlers(deps: IpcDeps): void {
     if (idx < 0) throw new Error(`重要日子不存在（id=${day.id}）`)
     days[idx] = { ...day }
     store.writeDays(days)
+    sendDataUpdated()
     return day
   })
 
@@ -320,8 +397,30 @@ export function registerIpcHandlers(deps: IpcDeps): void {
     if (idx < 0) throw new Error(`重要日子不存在（id=${id}）`)
     days.splice(idx, 1)
     store.writeDays(days)
+    sendDataUpdated()
     return { ok: true }
   })
+
+  // ===== V4.16 专注时长 focus:*（2 个）=====
+  // 数据源：挂件专注计时器（widget.tsx），一次 session = 点「开始专注」→ 自然走完或点「重置」。
+  // 日期键用主进程本地当天（todayStr，与挂件/主界面同源），落 userData/data/focus-days.json。
+  handle('focus:add', (raw: unknown): number => {
+    const input = requireObject<{ seconds: number }>(raw, 'FocusAddInput')
+    // IPC 边界校验（风格同 holiday:setOverride）：Math.floor 后须为有限整数且 0 < seconds <= 86400。
+    // 上限 86400 = 一天的总秒数：单次 session 不可能超过一天，超出即调用方 Bug。
+    const seconds =
+      typeof input.seconds === 'number' && Number.isFinite(input.seconds)
+        ? Math.floor(input.seconds)
+        : NaN
+    if (!Number.isInteger(seconds) || seconds <= 0 || seconds > 86400) {
+      throw new Error('专注秒数必须为 1-86400 之间的整数')
+    }
+    const log = store.addFocusSeconds(todayStr(), seconds)
+    sendDataUpdated()
+    return log[todayStr()] ?? 0
+  })
+
+  handle('focus:list', (): FocusDayLog => store.readFocusLog())
 
   // ===== settings（2 个）=====
   handle('settings:get', (): Settings => store.readSettings())
@@ -348,7 +447,18 @@ export function registerIpcHandlers(deps: IpcDeps): void {
           ? partial.soundId
           : current.soundId,
       trayEnabled: typeof partial.trayEnabled === 'boolean' ? partial.trayEnabled : current.trayEnabled,
-      periodTimes: Array.isArray(partial.periodTimes) ? partial.periodTimes : current.periodTimes,
+      // ★ V4.13：periodTimes 必须过 normalizePeriodTimes。
+      //   原实现是 `Array.isArray(...) ? partial.periodTimes : current.periodTimes` ——
+      //   只查了「是不是数组」，没查**元素**是否合法。而 writeSettings 是裸原子写
+      //   （不做归一化），readSettings 才归一化，于是：
+      //     ① 脏元素（null / 缺 start|end / periods 非整数）被原样写进 settings.json；
+      //     ② 本 handler 的**返回值**就是 merged，渲染层直接拿去用，
+      //        完全绕过 readSettings 的归一化 —— 脏数据直达界面。
+      //   Array.isArray 仍作「是否传入」的判据：非数组（含 undefined）一律视为没传，
+      //   沿用 current，保持既有「部分更新」语义不变。
+      periodTimes: Array.isArray(partial.periodTimes)
+        ? normalizePeriodTimes(partial.periodTimes)
+        : current.periodTimes,
       theme: partial.theme !== undefined ? normalizeTheme(partial.theme) : current.theme
     }
     store.writeSettings(merged)
@@ -371,6 +481,55 @@ export function registerIpcHandlers(deps: IpcDeps): void {
     // 图片 OCR 无文字 → 明确提示
     if (content.kind === 'image' && content.textLines.length === 0) {
       throw new Error('未能从图片中识别出文字（可能为空白图片或清晰度不足），请更换更清晰的截图')
+    }
+    // ★ V4.3.4：图片网格重建成功 → 走课表结构化解析，而不是把网格行拼接成文本行。
+    //   第二处根因：本通道（导入向导「提取时间安排」实际调用的是 extractDoc）此前把
+    //   tables 逐行 join(' ') 后丢给规则引擎 —— 课表的星期在列头、拼接行内没有星期，
+    //   三种模式全灭 → 0 条。修复必须与 import:parseCourseTable 同等对待 image 的 tables。
+    if (content.kind === 'image' && content.tables.length > 0) {
+      const settings = store.readSettings()
+      let bestEntries: CourseEntry[] = []
+      // ★ 同时留住该表的 warnings：网格结构化解析并非无条件可靠，
+      //   「这行没课程名」「这行缺起止时间」等提示正是判断要不要人工核对的关键信号。
+      let bestWarnings: string[] = []
+      for (const table of content.tables) {
+        const r = parseCourseTable(table, settings.periodTimes, sourceFile)
+        if (r.layout !== 'unknown' && r.entries.length > bestEntries.length) {
+          bestEntries = r.entries
+          bestWarnings = r.warnings
+        }
+      }
+      if (bestEntries.length > 0) {
+        // ★★ 置信度按解析质量折算，而非硬编码 0.9。
+        //   原实现给所有网格结果一律 0.9 → 导入向导「低置信度默认不勾选」的承诺
+        //   对课表截图**完全失效**（每行都自动勾选），而这恰恰是最需要人工核对的一路。
+        //   折算规则：每条 warning 扣 0.05，下限 0.5（低于 0.6 阈值即不被默认勾选）。
+        //   注意 warnings 是**整表级**的，这里按每行平均摊派，避免个别脏行把全表压太低。
+        const perRowPenalty = bestEntries.length > 0 ? bestWarnings.length / bestEntries.length : 0
+        const confidence = Math.max(0.5, Math.round((0.9 - perRowPenalty * 0.05) * 100) / 100)
+        // warnings 要透出到导入向导的「未识别/提示」区，否则解析质量问题对用户不可见
+        const unrecognized = bestWarnings.map((reason) => ({ sourceLine: '[网格解析提示]', reason }))
+        const items: ExtractedSchedule[] = bestEntries.map((e) => ({
+          tempId: crypto.randomUUID(),
+          kind: 'weekly',
+          title: e.courseName,
+          weekday: e.weekday,
+          startTime: e.startTime,
+          endTime: e.endTime,
+          location: e.location,
+          type: 'course',
+          // 网格结构化解析的基准置信度高于逐行匹配的 0.7 上限，
+          // 再按上表的 warning 密度向下修正 —— 基准 0.9 不是常量，是「无警告时」的值。
+          confidence,
+          sourceLine: [e.courseName, e.startTime && e.endTime ? `${e.startTime}-${e.endTime}` : '', e.location ?? '', e.weeksRaw ?? '']
+            .filter(Boolean)
+            .join(' · '),
+          sourceFile,
+          weeksRaw: e.weeksRaw
+        }))
+        return { items, unrecognized, sourceFile }
+      }
+      // 网格解析不出条目（非课表截图等）→ 落回下方原有的逐行规则匹配
     }
     // docx：段落行 + 表格行（拼接）都参与规则引擎
     const lines: string[] = [...content.textLines]
@@ -422,19 +581,18 @@ export function registerIpcHandlers(deps: IpcDeps): void {
       return { entries, warnings, sourceFile }
     }
 
-    // V2：图片 OCR 文本无网格结构 → 自动降级规则引擎行匹配（P1/P3）并附固定 warning
-    const isImageContent = content.kind === 'image'
-
-    // docx：全部表格逐一尝试；xlsx：全部 sheet 逐一尝试；image：无表格
-    const tables: string[][][] = content.kind === 'docx' ? content.tables : content.tables
+    // ★ V4.3.4：图片不再是「无表格结构」。
+    //   parseByExt 已用 OCR 词元坐标重建出二维网格（ocrGrid.ts），
+    //   所以 image 与其它来源一样走 tables 路径。
+    //   ★ 旧代码这里是 `content.kind === 'docx' ? content.tables : content.tables`
+    //     —— 恒等表达式，写的人本意是「按类型区分」，实际没区分；
+    //     加上 image恒返回 tables: []，于是课表截图必然掉进下面的降级分支。
+    const tables: string[][][] = content.tables
     const warnings: string[] = []
     const entries: CourseEntry[] = []
-    if (isImageContent) {
-      warnings.push('图片课表按文本行解析，无表格结构')
-    }
 
     if (tables.length === 0) {
-      // docx 无表格 / 图片 OCR → 文本行降级规则引擎
+      //无表格（PDF / 非课表截图 / OCR 无 words）→ 文本行降级规则引擎
       const result = extract(content.textLines, settings.periodTimes, sourceFile)
       const now = new Date().toISOString()
       for (const item of result.items) {
@@ -453,7 +611,7 @@ export function registerIpcHandlers(deps: IpcDeps): void {
           updatedAt: now
         })
       }
-      warnings.push('未识别到表格，已按文本行规则匹配（低置信），请仔细校对')
+      warnings.push('未识别到表格结构，已按文本行规则匹配（低置信），请仔细校对')
       return { entries, warnings, sourceFile }
     }
 
@@ -719,10 +877,32 @@ export function registerIpcHandlers(deps: IpcDeps): void {
    *
    * ★ V4.3 新增 'main'：原先底栏那个「主界面」按钮调的就是本通道且不带参，
    *   于是打开的是设置页 —— 用户反馈「主界面打开是设置界面，不是主界面」。
+   *
+   * ★ V4.11 新增 section：挂件 ⚙ 要求「直达桌面挂件设置」，
+   *   传 section='widget' 让设置页落在常规页并滚动到 #sec-widget。
    */
-  handle('widget:openSettings', (_e, raw): void => {
-    const { target } = requireObject<{ target?: string }>(raw, 'target')
-    widgetOps.openSettings(target === 'main' ? 'main' : 'settings')
+  handle('widget:openSettings', (raw: unknown): void => {
+    // ★ 必须 `raw ?? {}` 兜底：target 语义上是**可选**的 ——
+    //   渲染层 widgetOpenSettings() 的默认值就是 'settings'，头部 ⚙ 不带参调用
+    //   时 raw 为 undefined，requireObject 直接抛「参数 target 必须为对象」，
+    //   handler 整体失败 → 点设置毫无反应（V4.5-F）。
+    //   本文件既有惯例见 app:selectFile：`requireObject(raw ?? {}, ...)`。
+    // ★★ V4.6 真修「点主界面进设置页」━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    //   本文件 handle 包装器（:177）签名是 `(_event, ...args) => handler(...args)`，
+    //   **event 已被剥掉**，handler 收到的第一个实参就是 payload。
+    //   本 handler 曾按 ipcMain.handle 原生风格写成 `(_e, raw)`，导致
+    //   _e = payload、raw 恒 undefined → target 恒 undefined → 恒走 'settings'。
+    //   ⚙ 按钮默认值恰好也是 'settings' 才一直没暴露。真机 CDP 实测抓出
+    //   raw=undefined 后定位。全仓仅此一处签名错（已 grep 核对）。
+    //★ section 同样可选（底栏「主界面」不传），故与 target 同走 `raw ?? {}`。
+    const { target, section } = requireObject<{ target?: string; section?: string }>(
+      raw ?? {},
+      'target'
+    )
+    widgetOps.openSettings(
+      target === 'main' ? 'main' : 'settings',
+      section === 'widget' ? 'widget' : undefined
+    )
   })
 
   /** 设置页「重置位置」→ 清空持久化坐标并回落到视觉稿默认位置 */
@@ -892,8 +1072,16 @@ export function registerIpcHandlers(deps: IpcDeps): void {
     const params = (raw && typeof raw === 'object' ? raw : {}) as { dateStr?: string }
     const dateStr =
       typeof params.dateStr === 'string' && isValidDateStr(params.dateStr) ? params.dateStr : undefined
-    // 不广播 uni:updated —— 返回值已是最新 TodayUniversity，渲染层直接换肤，避免重复取图
-    return await switchToNextUniversity(store, dateStr, code)
+    const result = await switchToNextUniversity(store, dateStr, code)
+    // ★★ V4.12 补广播：原注释写「不广播，返回值已是最新 TodayUniversity」——
+    //   这条理由**只对主窗口成立**：主窗口是调用方，拿到返回值就能换肤。
+    //   但挂件是**另一个 BrowserWindow**，它拿不到这里的返回值，
+    //   只能等 uni:updated —— 于是用户实拍「主界面切换院校，挂件颜色没变」。
+    //   不广播省掉的是主窗口重复取图，代价是挂件完全不更新；后者不可接受。
+    //   ✅ sendUniUpdated 已同时发给主窗口与挂件（V4.12 扩展），
+    //   主窗口多一次 uni:today 是幂等的（不会重复切图，photoIndex 已由上面写过）。
+    sendUniUpdated('library')
+    return result
   })
 
   /**
@@ -1081,6 +1269,31 @@ export function registerIpcHandlers(deps: IpcDeps): void {
       raw,
       'HolidayOverride'
     )
+    // ★ V4.13：kind / asWeekday / name 在此前是**零校验**的 ——
+    //   `kind: input.kind` 与 `asWeekday: input.asWeekday as Weekday` 都是裸转换，
+    //   任意值都会被写进 userData/data/holidays.json。
+    //   读侧 composeHolidaySnapshot → normalizeHolidayDay 会把非法值丢掉（自愈），
+    //   但「写脏数据再靠读侧兜底」不是校验：磁盘上会留下 origin:'user' 的垃圾条目，
+    //   且 asWeekday 传 1.5 / NaN 时 typeof === 'number' 也成立，会被原样落盘。
+    //   校验放在 IPC 边界（不可信数据的入口），store 保持只管落盘。
+    if (input.kind !== 'holiday' && input.kind !== 'workday') {
+      throw new Error('kind 必须为 holiday 或 workday')
+    }
+    if (input.name !== undefined) {
+      if (typeof input.name !== 'string') throw new Error('节假日名称必须为字符串')
+      // 名称只用于界面展示，超长没有任何业务意义，且会被原样写盘
+      if (input.name.length > 50) throw new Error('节假日名称不能超过 50 个字符')
+    }
+    if (input.asWeekday !== undefined) {
+      if (
+        typeof input.asWeekday !== 'number' ||
+        !Number.isInteger(input.asWeekday) ||
+        input.asWeekday < 1 ||
+        input.asWeekday > 7
+      ) {
+        throw new Error('asWeekday 必须为 1-7 的整数')
+      }
+    }
     return store.setHolidayOverride({
       date: input.date,
       kind: input.kind,
@@ -1136,7 +1349,28 @@ export function registerIpcHandlers(deps: IpcDeps): void {
     const current = readUiPrefs()
     // 浅合并：仅覆盖传入字段，未传字段沿用当前值（与 settings:set 一致的「部分更新」语义）
     const merged: UiPrefs = { ...current, ...partial, version: 1 }
-    return writeUiPrefs(merged)
+    const result = writeUiPrefs(merged)
+
+    // ★★ V4.12：「启用桌面挂件」开关必须**真正关窗** ━━━━━━━━━━━━━━━━━━━━━━
+    //   用户实拍：设置里关掉开关，挂件仍在桌面上。
+    //   根因：widgetEnabled 此前只被 buildTrayMenu 读去置灰菜单项，
+    //   **全项目没有任何代码据此关闭窗口** —— 偏好写了，行为没跟。
+    //   判据用「本次合并结果」而不是 partial.widgetEnabled：
+    //   前者对「传 false」「传 true」「不传」三种情况都正确，
+    //   后者在「不传」时是 undefined 会误判成关闭。
+    //   ★ 用 writeUiPrefs 的**返回值**（已归一化）而不是 merged，避免脏数据。
+    if (result.widgetEnabled !== current.widgetEnabled) {
+      if (result.widgetEnabled) {
+        // 开→ 打开（此前被关掉的场景）
+        widgetOps.openFromSettings()
+      } else {
+        // 关 → 销毁窗口（不是 hide）
+        widgetOps.close()
+      }
+      // 托盘菜单的「打开/关闭」文案要立刻跟着变
+      deps.refreshTrayMenu()
+    }
+    return result
   })
 
   // ===== M→R 事件（V2：3 个 + V3：1 个）：reminder:show 由 scheduler 调用 webContents.send，不在此注册 =====

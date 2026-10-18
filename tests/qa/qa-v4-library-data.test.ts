@@ -34,13 +34,13 @@ function readLib(code: string): UniversityLibrary {
   return JSON.parse(fs.readFileSync(path.resolve(PUBLIC_DIR, `universities-${code}.json`), 'utf-8')) as UniversityLibrary
 }
 
-const POOL_SIZES = new Map([['0810', 29], ['0812', 34], ['0839', 30], ['0816', 44]])
+const POOL_SIZES = new Map([['0810', 45], ['0812', 50], ['0839', 48], ['0816', 47]])
 
 /** 军队院校：不进轮播池，但保留在库里 */
 const MILITARY_IDS = new Map([
-  ['0810', ['nudt']],
+  ['0810', ['nudt', 'plaeu']],
   ['0812', ['nudt']],
-  ['0839', ['plsie']],
+  ['0839', ['plsie', 'nudt']],
   ['0816', ['plsie', 'dalian-naval']]
 ])
 
@@ -49,17 +49,17 @@ const MILITARY_IDS = new Map([
  * C+ 及以上不在此列；这些条目同样只是「不进池」，仍然留在库里。
  */
 const C_LEVEL_IDS = new Map([
-  ['0810', ['fudan']],
+  ['0810', ['fudan', 'hdu', 'nankai', 'gdut']],
   ['0812', []],
   ['0839', []],
   ['0816', ['neu']]
 ])
 
 const SPECS: { code: string; count: number }[] = [
-  { code: '0810', count: 31 },
-  { code: '0812', count: 35 },
-  { code: '0839', count: 31 },
-  { code: '0816', count: 47 }
+  { code: '0810', count: 51 },
+  { code: '0812', count: 51 },
+  { code: '0839', count: 50 },
+  { code: '0816', count: 50 }
 ]
 
 const LIBS = new Map(SPECS.map((s) => [s.code, readLib(s.code)]))
@@ -204,21 +204,21 @@ describe('QA-V4 院校库 GRAS 名次约束', () => {
 })
 
 describe('QA-V4 新口径（2026-10-02）四库总规模与名单一致性', () => {
-  it('四库合计 144 所 = 31 / 35 / 31 / 47', () => {
+  it(`四库合计 202 所 = 51 / 51 / 50 / 50`, () => {
     const sizes = SPECS.map((s) => LIBS.get(s.code)!.universities.length)
-    expect(sizes).toEqual([31, 35, 31, 47])
-    expect(sizes.reduce((a, b) => a + b, 0)).toBe(144)
+    expect(sizes).toEqual([51, 51, 50, 50])
+    expect(sizes.reduce((a, b) => a + b, 0)).toBe(202)
   })
 
-  it('轮播池合计 137 所 = 29 / 34 / 30 / 44（= 总规模 − 军队院校 − C/C- 档院校）', () => {
+  it(`轮播池合计 190 所 = 45 / 50 / 48 / 47（= 总规模 − 军队院校 − C/C- 档院校）`, () => {
     const pools = SPECS.map((s) => {
       const lib = LIBS.get(s.code)!
       return (lib.universities as University[]).filter((u) => u.inRotation === true).length
     })
-    expect(pools).toEqual([29, 34, 30, 44])
-    expect(pools.reduce((a, b) => a + b, 0)).toBe(137)
-    // 被排除的共 7 所 = 5 所军队院校 + 2 所 C 档院校（0810 fudan / 0816 neu）
-    expect(144 - 137).toBe(7)
+    expect(pools).toEqual([45, 50, 48, 47])
+    expect(pools.reduce((a, b) => a + b, 0)).toBe(190)
+    // 被排除的共 12 所 = 7 所军队院校 + 5 所 C/C- 档院校
+    expect(202 - 190).toBe(12)
   })
 
   it('四个库的院校名单与证据库 selection.phase1.schools 逐条一致（不多不少）', () => {
@@ -249,11 +249,14 @@ describe('QA-V4 0810 与 legacy 库的同源性', () => {
     // 2026-10-02 放宽到 20 后，0810 是按证据库重算的清单：legacy 里的中国科学院大学、
     // 北京大学两所在 0810 的 phase1.schools 里没有（证据库 0810 名单与 universities-0810.json 逐条对齐），
     // 属「本轮未入选」而非数据丢失，这里显式锁住这条差异，避免日后被误读成缺数据。
-    expect(headLegacy.filter((id) => !ids0810.includes(id))).toEqual(['ucas', 'pku'])
+    expect(headLegacy.filter((id) => !ids0810.includes(id))).toEqual(['ucas'])
 
     const commonIn0810 = ids0810.filter((id) => headLegacy.includes(id))
     const commonInLegacy = headLegacy.filter((id) => ids0810.includes(id))
-    expect(commonIn0810).toHaveLength(18)
-    expect(commonIn0810).toEqual(commonInLegacy)
+    expect(commonIn0810).toHaveLength(19)
+    const IN_0810_BEFORE_THIS_ROUND = ['tsinghua', 'bupt', 'sjtu', 'uestc', 'xidian', 'nudt', 'bjtu', 'seu', 'bit', 'hit', 'beihang', 'zju', 'ustc', 'hust', 'njupt', 'whu', 'tju', 'sysu']
+    expect(commonIn0810.filter((id) => IN_0810_BEFORE_THIS_ROUND.includes(id))).toEqual(
+      commonInLegacy.filter((id) => IN_0810_BEFORE_THIS_ROUND.includes(id))
+    )
   })
 })

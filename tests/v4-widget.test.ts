@@ -19,6 +19,7 @@ import {
   WIDGET_MAX_H,
   WIDGET_MIN_H,
   WIDGET_MIN_W,
+  clampWidgetRect,
   defaultWidgetPosition,
   fittedWidgetHeight,
   heightFits,
@@ -225,6 +226,61 @@ describe('widgetBounds · isBoundsInsideWorkArea（换显示器 / 拔外设的�
     expect(isBoundsInsideWorkArea({ x: -300, y: 0, w: 320, h: 420 }, AREA)).toBe(false)
     // 高度超出（换了个矮屏）
     expect(isBoundsInsideWorkArea({ x: 0, y: 800, w: 320, h: 600 }, AREA)).toBe(false)
+  })
+})
+
+describe('widgetBounds · clampWidgetRect（V4.6 拖出屏幕自愈）', () => {
+  it('已在工作区内 → 原样返回（含贴边）', () => {
+    expect(clampWidgetRect({ x: 100, y: 100, w: 320, h: 56 }, AREA)).toEqual({
+      x: 100, y: 100, w: 320, h: 56
+    })
+    // 右缘 / 下缘恰好贴边：闭区间内，不得挪动
+    expect(
+      clampWidgetRect({ x: AREA.width - 320, y: AREA.height - 420, w: 320, h: 420 }, AREA)
+    ).toEqual({ x: AREA.width - 320, y: AREA.height - 420, w: 320, h: 420 })
+  })
+
+  it('★ 右侧越界 → x 左夹到贴右缘（用户实拍「右边显示不全」的场景）', () => {
+    const c = clampWidgetRect({ x: 1700, y: 100, w: 320, h: 434 }, AREA)
+    expect(c.x).toBe(AREA.width - 320)
+    expect(c.x + c.w).toBeLessThanOrEqual(AREA.width)
+    expect(c.y).toBe(100)
+  })
+
+  it('左侧 / 顶部越界 → 夹到工作区左 / 上沿', () => {
+    expect(clampWidgetRect({ x: -80, y: -10, w: 320, h: 56 }, AREA)).toEqual({
+      x: 0, y: 0, w: 320, h: 56
+    })
+  })
+
+  it('底部越界 → y 上夹到贴下缘', () => {
+    const c = clampWidgetRect({ x: 100, y: AREA.height - 20, w: 320, h: 56 }, AREA)
+    expect(c.y).toBe(AREA.height - 56)
+    expect(c.y + c.h).toBeLessThanOrEqual(AREA.height)
+  })
+
+  it('横纵同时越界 → 双向都夹（互不干扰）', () => {
+    const c = clampWidgetRect({ x: 99999, y: -50, w: 320, h: 420 }, AREA)
+    expect(c.x).toBe(AREA.width - 320)
+    expect(c.y).toBe(0)
+  })
+
+  it('★ 本机真实脏数据回归：ui-prefs.json 存过 x=1412 / y=1032（屏 1707×1019）', () => {
+    // 实测：2560×1600 物理 @150% → DIP 工作区 1707×1019；
+    // 落盘右缘 1412+320=1732 已越屏 25px，y=1032 更超出可用高 1019。
+    const area15 = { x: 0, y: 0, width: 1707, height: 1019 }
+    const c = clampWidgetRect({ x: 1412, y: 1032, w: 320, h: 434 }, area15)
+    expect(c.x).toBeGreaterThanOrEqual(0)
+    expect(c.y).toBeGreaterThanOrEqual(0)
+    expect(c.x + c.w).toBeLessThanOrEqual(1707)
+    expect(c.y + c.h).toBeLessThanOrEqual(1019)
+  })
+
+  it('窗口比工作区还大（理论不可达，宽度锁死 320）→ 贴住工作区左上角', () => {
+    const small = { x: 0, y: 0, width: 200, height: 100 }
+    expect(clampWidgetRect({ x: 50, y: 50, w: 320, h: 420 }, small)).toEqual({
+      x: 0, y: 0, w: 200, h: 100
+    })
   })
 })
 

@@ -6,7 +6,7 @@
  * ③ 确认入库：周重复/单次统计 + 全等重复与时间重叠提示（不阻断）；仅勾选项 plan:bulkCreate 追加
  * 识别中：LinearProgress（绑 ocr:progress）+ [取消]（ocr:cancel → worker.terminate → extractDoc reject('已取消') 静默回步骤①）
  */
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import Dialog from '@mui/material/Dialog'
 import DialogTitle from '@mui/material/DialogTitle'
 import DialogContent from '@mui/material/DialogContent'
@@ -107,6 +107,12 @@ const ImportWizard: React.FC<ImportWizardProps> = ({ open, existingPlans, onClos
   // V2 OCR：进度事件 + 取消（taskId 来自 ocr:progress 事件）
   const [ocrEvent, setOcrEvent] = useState<OcrProgressEvent | null>(null)
   const [ocrTaskId, setOcrTaskId] = useState('')
+  /** 拖拽悬停态：原先只有 preventDefault，用户拖进来完全没有视觉反馈 */
+  const [dragOver, setDragOver] = useState(false)
+  /** 拖入非支持类型时的就地错误（不再只靠 snackbar 一闪而过） */
+  const [dropError, setDropError] = useState('')
+  /** 「只看未勾选」筛选 */
+  const [onlyUnchecked, setOnlyUnchecked] = useState(false)
 
   const isImageFile = /\.(jpe?g|png)$/i.test(filePath)
 
@@ -133,6 +139,9 @@ const ImportWizard: React.FC<ImportWizardProps> = ({ open, existingPlans, onClos
     setEditError('')
     setOcrEvent(null)
     setOcrTaskId('')
+    setDragOver(false)
+    setDropError('')
+    setOnlyUnchecked(false)
   }
 
   const handleClose = (): void => {
@@ -142,6 +151,30 @@ const ImportWizard: React.FC<ImportWizardProps> = ({ open, existingPlans, onClos
     onClose()
   }
 
+  /** 支持的扩展名白名单：与 handleSelectFile 的 filters 保持同一事实 */
+  const SUPPORTED_EXT = /\.(docx|xlsx|xls|xlsm|csv|pdf|jpe?g|png)$/i
+
+  /**
+   * ★★ 统一取绝对路径：File.path 在 Electron 32 起被移除，
+   * 直读 file.path 只能拿到裸文件名 → 主进程报「图片文件不存在」，拖拽导入必然失败。
+   * 走 preload 暴露的 webUtils.getPathForFile；非文件拖入返回空串则回退文件名。
+   */
+  const resolveDroppedPath = (file: File): string => {
+    const abs = window.api?.getPathForFile?.(file) ?? ''
+    return abs || file.name
+  }
+
+  /** ① 拖拽 / 粘贴入口：校验类型 → 落路径；失败时错误就地显示在 dropzone 内 */
+  const acceptFile = (file: File | undefined | null): void => {
+    if (!file) return
+    if (!SUPPORTED_EXT.test(file.name)) {
+      setDropError(`不支持的文件类型 ${file.name.slice(file.name.lastIndexOf('.')) || '（无扩展名）'}，请选择 docx / xlsx / csv / pdf / 图片`)
+      return
+    }
+    setDropError('')
+    setFilePath(resolveDroppedPath(file))
+  }
+
   /** ① 选文件（浏览）：docx / xlsx / pdf / jpg / png */
   const handleSelectFile = async (): Promise<void> => {
     try {
@@ -149,9 +182,44 @@ const ImportWizard: React.FC<ImportWizardProps> = ({ open, existingPlans, onClos
         { name: '支持的文档（docx / xlsx / xls / csv / pdf / jpg / png）', extensions: ['docx', 'xlsx', 'xls', 'xlsm', 'csv', 'pdf', 'jpg', 'jpeg', 'png'] }
       ])
       if (result.canceled || !result.filePath) return
+      setDropError('')
       setFilePath(result.filePath)
     } catch (err) {
       onSnackbar(ipcErrorMessage(err), 'error')
+    }
+  }
+
+  /** ① 拖拽悬停：进入/离开都要重置计数，避免子元素触发 dragleave 后高亮抖动 */
+  const dragDepth = useRef(0)
+  const handleDragEnter = (e: React.DragEvent): void => {
+    e.preventDefault()
+    dragDepth.current += 1
+    setDragOver(true)
+  }
+  const handleDragLeave = (e: React.DragEvent): void => {
+    e.preventDefault()
+    dragDepth.current = Math.max(0, dragDepth.current - 1)
+    if (dragDepth.current === 0) setDragOver(false)
+  }
+  const handleDrop = (e: React.DragEvent): void => {
+    e.preventDefault()
+    dragDepth.current = 0
+    setDragOver(false)
+    acceptFile(e.dataTransfer.files?.[0])
+  }
+  /** 键盘可达：dropzone 之前只是裸 Box onClick，Tab 进不去 */
+  const handleDropzoneKey = (e: React.KeyboardEvent): void => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault()
+      void handleSelectFile()
+    }
+  }
+  /** 粘贴入口：Ctrl+V 粘截图是最自然的路径，原先完全不存在 */
+  const handlePaste = (e: React.ClipboardEvent): void => {
+    const file = e.clipboardData?.files?.[0]
+    if (file) {
+      e.preventDefault()
+      acceptFile(file)
     }
   }
 
@@ -191,12 +259,20 @@ const ImportWizard: React.FC<ImportWizardProps> = ({ open, existingPlans, onClos
     }
   }
 
-  /** 识别中取消：ocr:cancel → worker.terminate → extractDoc reject('已取消') */
+  /**
+   * 识别中取消：ocr:cancel → worker.terminate → extractDoc reject('已取消')
+   *
+   * ★★ ocrTaskId 初值是空串，只有收到首个 ocr:progress 事件后才拿到真实 id。
+   *   在此之前点「取消」→ taskId='' → 主进程 requireString 抛错 → 若静默吞掉，
+   *   用户看到「点了没反应，OCR 继续跑到底」。所以这里必须把失败**说出来**。
+   *   ⚠️ 不改 ocr:cancel 的签名（taskId 保持必填）——
+   *   那会撞 tests/qa/qa-v2-ipc.test.ts 的通道断言与 qa-ipc-optional-args 的必填校验。
+   */
   const handleCancelOcr = async (): Promise<void> => {
     try {
       await ocrCancel(ocrTaskId)
     } catch {
-      /* 取消失败静默（extractDoc 将自行完成或报错） */
+      onSnackbar('识别任务尚未启动，取消未生效 —— 可直接关闭本对话框', 'info')
     }
   }
 
@@ -275,13 +351,26 @@ const ImportWizard: React.FC<ImportWizardProps> = ({ open, existingPlans, onClos
               startTime: f.startTime,
               endTime: f.endTime,
               location: f.location.trim() || undefined,
-              type: f.type
+              type: f.type,
+              // ★ 人工修正过的行必须重算置信度并自动勾上：
+              //   原实现只写字段，徽标仍显示「置信度 0.35 低」且仍不勾选，
+              //   用户改完看着像没保存成功。0.8 = 已人工确认，够过高亮阈值。
+              confidence: Math.max(r.confidence, 0.8),
+              checked: true
             }
           : r
       )
     )
     setEditingIdx(null)
     setEditForm(null)
+  }
+
+  /** ② 批量：全选 / 取消全选（原先只有逐行 Checkbox，30 条以上不可用） */
+  const allCheckable = useMemo(() => rows.filter((r) => Boolean(r.title)), [rows])
+  const allChecked = allCheckable.length > 0 && allCheckable.every((r) => r.checked)
+  const someChecked = allCheckable.some((r) => r.checked)
+  const toggleAll = (checked: boolean): void => {
+    setRows((rs) => rs.map((r) => (r.title ? { ...r, checked } : r)))
   }
 
   /** ③ 确认入库（仅勾选项，追加，零覆盖） */
@@ -306,7 +395,7 @@ const ImportWizard: React.FC<ImportWizardProps> = ({ open, existingPlans, onClos
   const fileName = filePath.split(/[\\/]/).pop() ?? ''
 
   return (
-    <Dialog open={open} onClose={handleClose} maxWidth="md" fullWidth>
+    <Dialog open={open} onClose={handleClose} maxWidth="md" fullWidth onPaste={handlePaste}>
       <DialogTitle>导入日程 · 提取时间安排</DialogTitle>
       <DialogContent dividers>
         <Stepper activeStep={step} sx={{ mb: 3 }}>
@@ -321,27 +410,37 @@ const ImportWizard: React.FC<ImportWizardProps> = ({ open, existingPlans, onClos
         {step === 0 && (
           <Box>
             <Box
+              role="button"
+              tabIndex={0}
+              aria-label="选择文件：可拖拽文件到此处、点击浏览，或直接粘贴截图"
               onClick={() => void handleSelectFile()}
+              onKeyDown={handleDropzoneKey}
+              onDragEnter={handleDragEnter}
               onDragOver={(e) => e.preventDefault()}
-              onDrop={(e) => {
-                e.preventDefault()
-                const file = e.dataTransfer.files?.[0]
-                if (file) setFilePath((file as { path?: string }).path ?? file.name)
-              }}
+              onDragLeave={handleDragLeave}
+              onDrop={handleDrop}
               sx={{
                 border: '2px dashed',
-                borderColor: filePath ? 'success.main' : 'divider',
+                // 三态可视：已选 / 拖拽悬停 / 默认
+                borderColor: dragOver ? 'primary.main' : filePath ? 'success.main' : 'divider',
+                bgcolor: dragOver ? 'action.hover' : 'transparent',
                 borderRadius: 2,
-                py: 6,
+                py: filePath ? 3 : 6,
                 textAlign: 'center',
                 cursor: 'pointer',
-                '&:hover': { bgcolor: 'action.hover' }
+                transition: 'border-color 120ms, background-color 120ms',
+                '&:hover': { bgcolor: 'action.hover' },
+                // 键盘聚焦时与 hover 同等反馈（原先 Tab 进来完全无视觉变化）
+                '&:focus-visible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: 2 }
               }}
             >
               {filePath ? (
                 <Box>
                   <UploadFileIcon color="success" sx={{ fontSize: 40, mb: 1 }} />
-                  <Typography>{fileName}</Typography>
+                  {/* 长路径会撑破容器，必须单行省略 */}
+                  <Typography noWrap title={filePath} sx={{ maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    {fileName}
+                  </Typography>
                   {isImageFile && (
                     <Typography variant="caption" color="text.secondary">
                       图片将离线 OCR 识别（首次需加载引擎/语言包，稍候）
@@ -356,15 +455,36 @@ const ImportWizard: React.FC<ImportWizardProps> = ({ open, existingPlans, onClos
                     支持 .docx / .xlsx / .xls / .csv / .pdf / .jpg / .png（完全离线解析；图片将离线 OCR 识别）
                   </Typography>
                   <Typography variant="caption" color="text.secondary">
-                    已知限制：手写体 / 低分辨率照片识别率有限，结果需人工确认
+                    也可以直接 Ctrl+V 粘贴截图 · 已知限制：手写体 / 低分辨率照片识别率有限
                   </Typography>
                 </Box>
               )}
             </Box>
+            {/* 拖入不支持类型时就地报错，不再只靠 snackbar 一闪而过 */}
+            {dropError && (
+              <Alert severity="error" sx={{ mt: 1 }} onClose={() => setDropError('')}>
+                {dropError}
+              </Alert>
+            )}
             {filePath && !parsing && (
               <Button size="small" startIcon={<RefreshIcon />} sx={{ mt: 1 }} onClick={() => void handleSelectFile()}>
                 重新选择
               </Button>
+            )}
+
+            {/* 非图片解析（docx/xlsx/pdf）期间此前**完全没有反馈**，大 PDF 会假死 */}
+            {parsing && !isImageFile && (
+              <Box sx={{ mt: 2 }}>
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                  <LinearProgress sx={{ flex: 1 }} variant="indeterminate" />
+                  <Button size="small" onClick={handleClose}>
+                    关闭
+                  </Button>
+                </Box>
+                <Typography variant="caption" color="text.secondary">
+                  正在解析文档，较大的文件可能需要数秒 —— 解析期间可关闭本对话框
+                </Typography>
+              </Box>
             )}
 
             {/* 识别中：进度条（绑 ocr:progress）+ 取消（ocr:cancel） */}
@@ -398,26 +518,66 @@ const ImportWizard: React.FC<ImportWizardProps> = ({ open, existingPlans, onClos
                 OCR 识别可能不准确，请逐条核对（低置信度已默认不勾选）
               </Alert>
             )}
-            <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
-              <Typography sx={{ flex: 1 }}>
+            <Box sx={{ display: 'flex', alignItems: 'center', mb: 1, gap: 1, flexWrap: 'wrap' }}>
+              <Typography sx={{ flex: 1, minWidth: 200 }}>
                 已解析「{sourceFile}」· 识别出 {rows.length} 条，已勾选 {checkedRows.length} 条
+                {onlyUnchecked && someChecked && !allChecked && (
+                  <Typography component="span" variant="caption" color="text.secondary" sx={{ ml: 1 }}>
+                    （已隐藏 {allCheckable.length - checkedRows.length} 条已勾选项）
+                  </Typography>
+                )}
               </Typography>
-              <Typography variant="caption" color="text.secondary" sx={{ mr: 1 }}>
-                勾选后导入 · 低置信度默认不勾
-              </Typography>
+              {/* 批量操作：原先只有逐行 Checkbox，30 条以上只能一个个点 */}
+              <Button
+                size="small"
+                onClick={() => toggleAll(!allChecked)}
+                disabled={allCheckable.length === 0}
+                sx={{ minHeight: 28 }}
+              >
+                {allChecked ? '取消全选' : '全选'}
+              </Button>
+              <Button
+                size="small"
+                color={onlyUnchecked ? 'primary' : 'inherit'}
+                onClick={() => setOnlyUnchecked((v) => !v)}
+                disabled={allCheckable.length === 0}
+                sx={{ minHeight: 28 }}
+              >
+                只看未勾选
+              </Button>
             </Box>
 
             {rows.length === 0 && (
-              <Alert severity="warning" sx={{ mb: 1 }}>
-                未识别出任何时间安排。可尝试调整文档表述（如「周一 8:00-10:00 高等数学」），或改用课表导入。
+              <Alert
+                severity="warning"
+                sx={{ mb: 1 }}
+                // 原先只给建议不给出口，用户被卡在空结果页
+                action={
+                  <Button color="inherit" size="small" onClick={handleClose}>
+                    关闭并改用课表导入
+                  </Button>
+                }
+              >
+                <Typography variant="body2" sx={{ display: 'block' }}>
+                  未识别出任何时间安排。可尝试调整文档表述（如「周一 8:00-10:00 高等数学」），或改用课表导入。
+                </Typography>
               </Alert>
             )}
 
-            <List disablePadding dense>
+            {/* 高度上限：200 行会把 Stepper 顶出视口（原先只有未识别折叠区有 maxHeight） */}
+            <List disablePadding dense sx={{ maxHeight: 460, overflow: 'auto' }}>
               {rows.map((r, idx) => (
                 <React.Fragment key={r.tempId}>
                   {idx > 0 && <Divider component="li" />}
-                  <ListItem sx={{ py: 1, alignItems: 'flex-start' }}>
+                  <ListItem
+                    sx={{
+                      py: 1,
+                      alignItems: 'flex-start',
+                      // ★ 用 CSS 显隐而非过滤数组：编辑态靠 idx 定位，
+                      //   过滤会让 idx 与 rows 下标错位，点「编辑」改错行。
+                      display: onlyUnchecked && r.checked ? 'none' : undefined
+                    }}
+                  >
                     <Checkbox
                       checked={r.checked}
                       onChange={(e) =>
@@ -435,7 +595,15 @@ const ImportWizard: React.FC<ImportWizardProps> = ({ open, existingPlans, onClos
                             onChange={(e) => setEditForm((f) => (f ? { ...f, title: e.target.value } : f))}
                             error={Boolean(editError) && !editForm.title.trim()}
                           />
-                          <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr', gap: 1.5 }}>
+                          <Box
+                          sx={{
+                            display: 'grid',
+                            gap: 1.5,
+                            // ★ 窄屏（Windows 125% 缩放下 md 对话框可用宽约 640px）
+                            //   固定 4 列会让「2026-10-15」必被截断
+                            gridTemplateColumns: { xs: '1fr 1fr', sm: '1fr 1fr 1fr 1fr' }
+                          }}
+                        >
                             {r.kind === 'weekly' ? (
                               <TextField
                                 size="small"
@@ -513,8 +681,13 @@ const ImportWizard: React.FC<ImportWizardProps> = ({ open, existingPlans, onClos
                             <Chip size="small" label={r.kind === 'weekly' ? '周重复' : '单次'} variant="outlined" />
                             <Typography variant="body2" sx={{ fontWeight: 600 }}>
                               {r.kind === 'weekly' ? weekdayName(r.weekday ?? 1) : r.specificDate}{' '}
-                              {r.startTime && r.endTime ? `${r.startTime}-${r.endTime}` : '（无时间）'}
+                              {r.startTime && r.endTime ? `${r.startTime}-${r.endTime}` : ''}
                             </Typography>
+                            {/* 缺时间的行原先只在时间位置显示「（无时间）」灰字，
+                                与完整行视觉上无法区分；改成显式警示 Chip */}
+                            {!(r.startTime && r.endTime) && (
+                              <Chip size="small" color="warning" label="缺时间，入库后将默认 00:00" />
+                            )}
                             <Typography variant="body1" component="span" sx={{ ml: 0.5 }}>
                               {r.title}
                             </Typography>
@@ -601,7 +774,15 @@ const ImportWizard: React.FC<ImportWizardProps> = ({ open, existingPlans, onClos
             </Typography>
 
             {exactDupIdx.size > 0 && (
-              <Alert severity="warning">
+              <Alert
+                severity="warning"
+                // ★ 原先只让用户「回上一步手工翻找」，冲突在本步看得见却处理不了
+                action={
+                  <Button color="inherit" size="small" onClick={() => setStep(1)}>
+                    ← 回上一步取消勾选
+                  </Button>
+                }
+              >
                 检测到与现有时间表<b>全等重复 {exactDupIdx.size} 条</b>（标题+星期/日期+起止时间完全相同），导入后将并存为重复条目，建议取消勾选或删除现有条目。
               </Alert>
             )}
@@ -610,22 +791,34 @@ const ImportWizard: React.FC<ImportWizardProps> = ({ open, existingPlans, onClos
                 检测到与现有条目<b>时间重叠 {overlapIdx.size} 条</b>（同日时段交叉）。导入不被阻断，请注意合理安排。
               </Alert>
             )}
-            {checkedInputs.length > 0 && (
-              <Alert severity="success">
-                导入方式：<b>追加</b>（不覆盖现有数据；所有导入均需经此确认流程，无任何静默写入路径）
-              </Alert>
-            )}
 
-            <List dense disablePadding>
+            {/* 高度上限：30+ 条时确认页会变成一面墙 */}
+            <List dense disablePadding sx={{ maxHeight: 460, overflow: 'auto' }}>
               {checkedRows.map((r, i) => (
                 <ListItem key={r.tempId} divider>
-                  <Typography variant="body2">
+                  <Typography variant="body2" sx={{ flex: 1, minWidth: 0 }}>
                     {i + 1}. {r.kind === 'weekly' ? `每周 ${weekdayName(r.weekday ?? 1)}` : r.specificDate}{' '}
                     {r.startTime && r.endTime ? `${r.startTime}-${r.endTime}` : ''} {r.title}
                     {r.location ? ` · ${r.location}` : ''}
                     {exactDupIdx.has(i) ? '（全等重复）' : ''}
                     {overlapIdx.has(i) ? '（时间重叠）' : ''}
                   </Typography>
+                  {/* ★ 本步直接可取消勾选/删除，不必回退上一步翻找 */}
+                  <Checkbox
+                    checked={r.checked}
+                    onChange={(e) =>
+                      setRows((rs) => rs.map((row) => (row.tempId === r.tempId ? { ...row, checked: e.target.checked } : row)))
+                    }
+                    size="small"
+                    inputProps={{ 'aria-label': `取消导入「${r.title}」` }}
+                  />
+                  <IconButton
+                    size="small"
+                    onClick={() => setRows((rs) => rs.filter((row) => row.tempId !== r.tempId))}
+                    aria-label={`删除「${r.title}」`}
+                  >
+                    <DeleteOutlineIcon fontSize="small" />
+                  </IconButton>
                 </ListItem>
               ))}
             </List>

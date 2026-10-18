@@ -301,6 +301,109 @@ describe('T04 CSS 消费点静态校验（防注入变量无人消费）', () =>
   })
 })
 
+/**
+ * T04 回归 ·「空壳滑块」防护
+ * ---------------------------------------------------------------
+ * 真实缺陷：`--glass-bg-alpha` / `--glass-blur` 两个变量的**声明与派生链路
+ * 全部齐备**（glass.css 派生正确、JS 注入正确），但全仓**没有任何元素消费它们**
+ * ——唯一消费类 `.glass-card` 在src 里零使用；真正渲染卡片的是 `.card`，其底色
+ * 是写死的 `var(--card)` = `#FFFFFF`，且不带 backdrop-filter。
+ * 结果：「卡片不透明度」「毛玻璃模糊强度」两个滑块拖动零反馈，且**测试全绿**。
+ *
+ * 这组断言锁死「消费点真实存在」这一层：既有变量链路测试覆盖不到此处。
+ */
+describe('T04 回归 · 卡片不透明度/ 模糊强度滑块的真实消费点', () => {
+  it('.card 消费 --glass-bg（而非写死的 --card / #fff），否则不透明度滑块空转', () => {
+    const card = v3Css.match(/\.card\s*\{[^}]*\}/)![0]
+    expect(card).toContain('var(--glass-bg)')
+    expect(card).not.toContain('var(--card)')
+  })
+
+  it('.card 挂 backdrop-filter: blur(var(--glass-blur))，否则模糊强度滑块空转', () => {
+    const card = v3Css.match(/\.card\s*\{[^}]*\}/)![0]
+    expect(card).toContain('backdrop-filter')
+    expect(card).toContain('blur(var(--glass-blur))')
+  })
+
+  it('.cd-card 消费 --glass-bg（倒计日卡原为写死 #fff，会盖住外层毛玻璃）', () => {
+    const cd = v3Css.match(/\.cd-card\s*\{[^}]*\}/)![0]
+    expect(cd).toContain('var(--glass-bg)')
+  })
+
+  /**
+   * 第二层原因：光有 backdrop-filter 不够 —— 背后若无内容，模糊纯色在数学上
+   * 等于原地不动。故必须存在 .body-bg 底衬，且 .main-body 自身背景透明。
+   */
+  it('.main-body 背景透明 + 存在 .body-bg 底衬（为 blur 提供可模糊内容）', () => {
+    expect(v3Css).toContain('.body-bg')
+    const mainBody = v3Css.match(/\.main-body\s*\{[^}]*\}/)![0]
+    expect(mainBody).toContain('background: transparent')
+  })
+
+  it('两栏容器抬到 .body-bg 之上（z-index 分层，否则卡片被底衬遮住）', () => {
+    for (const cls of ['.col-left', '.col-right']) {
+      const block = v3Css.match(new RegExp(`\\${cls}\\s*\\{[^}]*\\}`))![0]
+      expect(block).toContain('z-index: 1')
+    }
+  })
+
+  it('App.tsx 挂载 BodyBackdrop 且传入背景图（接线到渲染层）', () => {
+    const app = fs.readFileSync(path.resolve(here, '../src/App.tsx'), 'utf-8')
+    expect(app).toContain('<BodyBackdrop src={bodyBackdropSrc} />')
+    // 背景图来源须复用 hero 的优先级口径，避免两处观感分裂
+    expect(app).toContain('customBgPath')
+    expect(app).toContain('bgImageEnabled')
+    expect(app).toContain('todayUni?.image?.url')
+  })
+})
+
+/**
+ * Bug（2026-10-04，用户报「右栏前沿方向卡片太小」）：
+ * 右栏是 flex column，依次放「倒计时卡」+「前沿方向卡」。
+ * 倒计时卡原为 `flex:'0 0 auto'`（不可收缩）+ 卡内 5 条 × 101px ≈ 693px，
+ * 在 760px 高窗口下把右栏 709px 占满 → 前沿方向卡被压成 **1px**，
+ * 6 个方向只能看到第 1 条。
+ *
+ * 该缺陷的隐蔽之处：卡片「存在」且「有内容」，DOM 层面完全正常，
+ * 只有量高度才能发现 —— 所以此处对 flex 契约做静态断言。
+ */
+describe('右栏高度分配（倒计时卡不得挤扁前沿方向卡）', () => {
+  const app = fs.readFileSync(path.resolve(here, '../src/App.tsx'), 'utf-8')
+
+  it('倒计时卡可收缩且限高（不再是 flex:0 0 auto 的刚性 auto 高度）', () => {
+    // 定位倒计时卡：右栏内第一个 .card
+    const cdCard = app.match(/<Box\s+className="card"\s+sx=\{\{[^}]*\}\}\s*>\s*<Box className="card-hd">\s*<Box component="h3"[^>]*>\s*⏳/)
+    expect(cdCard).not.toBeNull()
+    const sx = cdCard![0]
+    // ★ 断言由 `flex:'0 1 auto'` + `maxHeight` 改为 `flex:'1 1 0'` + `minHeight`（2026-10-06）。
+    //   改动原因：46% 是「按右栏总高」而非「按剩余空间」，
+    //   在 640 最小窗口下 46%×285=131 与前沿卡 min-height:150 相加 = 293 > 285，必然溢出 8px。
+    //   flex-basis:0 的纯分配才是正解：两卡严格等分，谁也不挤谁。
+    //   ⚠️ 判据从「有没有 maxHeight」改成「flex 是否为可分配的 1」——
+    //   maxHeight 与 flex-basis 是两套互斥的限高思路，前者与下限打架、后者不打架。
+    expect(sx).toContain("flex: '1 1 0'") // 可分配剩余空间
+    expect(sx).not.toContain("flex: '0 0 auto'") // 不得刚性占位
+    expect(sx).not.toContain('maxHeight') // 不得再与 min-height 下限打架
+    // ★ 2026-10-06 实机取证后再次修正：下限不能写死数字。
+    //   scripts/shot-ui.cjs 在最小窗（1024×640）量到右栏溢出 97px、
+    //   两卡停在 120/132 ——正是各自写死的下限，flex-shrink 突破不了 min-height。
+    //   必须用 clamp 让下限随视口收缩。
+    expect(sx).toContain('clamp(52px, 7vh, 120px)') // 下限随视口收缩，非固定值
+    expect(sx).not.toMatch(/minHeight:\s*120\b(?!\s*')/) // 不得再写死 120
+  })
+
+  it('倒计时卡内部可滚动（限高后内容不外溢）', () => {
+    const cdBody = app.match(/<Box className="card-bd scroll" sx=\{\{ flex: 1, minHeight: 0, overflow: 'auto' \}\}>[\s\S]{0,200}?CountdownSection/)
+    expect(cdBody).not.toBeNull()
+  })
+
+  it('倒计时容器自身可滚动（.cd-wrap 需能承载内部滚动）', () => {
+    const wrap = v3Css.match(/\.cd-wrap\s*\{[^}]*\}/)![0]
+    // 限高只是兜底；真正的溢出处理依赖卡内 .card-bd 的 overflow:auto
+    expect(wrap).toContain('display: flex')
+  })
+})
+
 describe('T04 回归 · 继承陷阱防护（作用域内不得直接声明成品变量）', () => {
   /**
    * Bug（Chromium 实测）：`.glass-light` 自身直接声明 `--glass-blur: 14px`，

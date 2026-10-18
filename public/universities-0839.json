@@ -1,8 +1,8 @@
 {
   "version": "2026.10-0839 r2",
-  "updatedAt": "2026-10-02",
-  "libRevision": "1",
-  "revision": "2026.10 rev.1 — 2026-10-02：复用 public/universities-0812.json 中已存在的 16 所院校（sjtu / ustc / hit / zju / hust / beihang / nwpu / bupt / xidian / whu / ruc / bit / tsinghua / uestc / xjtu / hnu）的身份类字段 enName、motto、location、qsRank、qsRankBand、brand、colorSource、colorCalibrated、links（一字不改沿用），并按 0839 网络空间安全学科重构 intro、strengths、disciplineLevel、ruanke、inRotation；新建 fudan（复旦大学）、nankai（南开大学）、csu（中南大学）、gzhu（广州大学）、sdu（山东大学）、jnu（暨南大学）、scu（四川大学）7 所，共 23 所。院校名单与数组顺序取自 public/discipline-rankings.json 的 disciplines[2]（0839）selection.phase1.schools（共 23 所：core 3 / standard 12 / extended 8），逐条照抄。轮播池 15 所：extended 档 8 所（bit / gzhu / tsinghua / sdu / uestc / jnu / xjtu / scu）不入池，仅保留在院校库供用户手动「设为当前」。本学科不在软科世界一流学科排名（GRAS）的 57 个学科之列，全库无 GRAS 名次。档位由证据库运行时推导，本文件不写 tier。2026.10 rev.2 — 2026-10-02：按需求方 2026-10-02 拍板的新口径修订 —— ① 入选口径的名次线由 15 放宽到 20（四专业统一）；② 新增 B+ 门槛（BCMR2026 评级须 ≥ B+，无评级者保留）；③ 0839 由 23 所扩到 31 所，补录同济大学（tongji，BCMR 16）、华南理工大学（scut，BCMR 17）、重庆大学（cqu，BCMR 18）、杭州电子科技大学（hdu，BCMR 19）、南京航空航天大学（nuaa，BCMR 20）、北京交通大学（bjtu，BCSR 20）、东南大学（seu，BCSR 16）、信息工程大学（plsie，BCSR 18，军队院校）；④ 轮播池规则改为「凡入选都进池、只排除军队院校」，故 bit / gzhu / tsinghua / sdu / uestc / jnu / xjtu / scu 八所原 inRotation = false 全部翻转为 true，轮播池由 15 所扩到 30 所，libraryOnly 由 8 降为 1（仅 plsie）。既有 23 所条目除 inRotation 外未作任何改动（intro / strengths / brand / links / ruanke / notes 一律保留原文）。",
+  "updatedAt": "2026-10-05",
+  "libRevision": "2",
+  "revision": "2026.10 rev.1 — 2026-10-02：复用 public/universities-0812.json 中已存在的 16 所院校（sjtu / ustc / hit / zju / hust / beihang / nwpu / bupt / xidian / whu / ruc / bit / tsinghua / uestc / xjtu / hnu）的身份类字段 enName、motto、location、qsRank、qsRankBand、brand、colorSource、colorCalibrated、links（一字不改沿用），并按 0839 网络空间安全学科重构 intro、strengths、disciplineLevel、ruanke、inRotation；新建 fudan（复旦大学）、nankai（南开大学）、csu（中南大学）、gzhu（广州大学）、sdu（山东大学）、jnu（暨南大学）、scu（四川大学）7 所，共 23 所。院校名单与数组顺序取自 public/discipline-rankings.json 的 disciplines[2]（0839）selection.phase1.schools（共 23 所：core 3 / standard 12 / extended 8），逐条照抄。轮播池 15 所：extended 档 8 所（bit / gzhu / tsinghua / sdu / uestc / jnu / xjtu / scu）不入池，仅保留在院校库供用户手动「设为当前」。本学科不在软科世界一流学科排名（GRAS）的 57 个学科之列，全库无 GRAS 名次。档位由证据库运行时推导，本文件不写 tier。2026.10 rev.2 — 2026-10-02：按需求方 2026-10-02 拍板的新口径修订 —— ① 入选口径的名次线由 15 放宽到 20（四专业统一）；② 新增 B+ 门槛（BCMR2026 评级须 ≥ B+，无评级者保留）；③ 0839 由 23 所扩到 31 所，补录同济大学（tongji，BCMR 16）、华南理工大学（scut，BCMR 17）、重庆大学（cqu，BCMR 18）、杭州电子科技大学（hdu，BCMR 19）、南京航空航天大学（nuaa，BCMR 20）、北京交通大学（bjtu，BCSR 20）、东南大学（seu，BCSR 16）、信息工程大学（plsie，BCSR 18，军队院校）；④ 轮播池规则改为「凡入选都进池、只排除军队院校」，故 bit / gzhu / tsinghua / sdu / uestc / jnu / xjtu / scu 八所原 inRotation = false 全部翻转为 true，轮播池由 15 所扩到 30 所，libraryOnly 由 8 降为 1（仅 plsie）。既有 23 所条目除 inRotation 外未作任何改动（intro / strengths / brand / links / ruanke / notes 一律保留原文）。 【2026-10-05 rev.4】院校库扩容：入选名次线由 N=20 放宽到 N=33（四专业各自取达到 ≥50 所所需的最小名次线），本库由 31 所扩到 50 所，新增 19 所。档位仍由 public/discipline-rankings.json 运行时推导，本文件不写 tier。新增条目的软科名次取自 evidence（BCMR2026 / BCSR2025 榜单原文）；第四轮学科评估档位按官方名单逐条核对，官方名单未收录者置 null。",
   "source": {
     "discipline": {
       "name": "教育部第四轮学科评估 · 0839 网络空间安全",
@@ -39,10 +39,11 @@
     "tier": "档位（core = BCMR2026 评级 A+、standard = A、basic = B+、extended = 无 BCMR 评级但被 BCSR 收录）由 public/discipline-rankings.json 在运行时按 rankingPolicy.tier 推导，本文件不写 tier 字段，避免与证据库产生第二处真值来源。rev.2 起名次线由 15 放宽到 20 并新增 B+ 门槛（BCMR2026 评级须 ≥ B+，无评级者保留），故新增 basic（B+）一档。本学科无 GRAS，界面在每个院校卡片上并列显示「专业排名」（BCMR）与「学科排名」（BCSR）两个数字，不合成综合名次、不择一覆盖。"
   },
   "rotation": {
-    "poolSize": 30,
-    "libraryOnly": 1,
+    "poolSize": 48,
+    "libraryOnly": 2,
     "excluded": [
-      "plsie"
+      "plsie",
+      "nudt"
     ],
     "fallbackBrand": "#2e5aac"
   },
@@ -1413,6 +1414,783 @@
       "ruanke": {
         "rank": 20,
         "percentile": null,
+        "year": 2025
+      }
+    },
+    {
+      "id": "neu",
+      "name": "东北大学",
+      "enName": "Northeastern University",
+      "motto": "自强不息，知行合一",
+      "location": "辽宁·沈阳",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "BCMR2026 网络空间安全全国第 22（B+ 档）；BCSR2025 未收录，置 notRanked。该方向由软件学院信息安全系承载（sc.neu.edu.cn，已核实），信息安全本科专业为国家一流本科专业建设点，研究侧重网络与信息安全、软件安全、人工智能安全与隐私保护。",
+      "strengths": [
+        "网络与信息安全",
+        "软件安全与代码审计",
+        "人工智能安全与隐私保护"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.neu.edu.cn/"
+        },
+        {
+          "label": "软件学院",
+          "url": "https://sc.neu.edu.cn/"
+        }
+      ],
+      "notes": "本所为 0839 库补录。disciplineLevel 置 null：第四轮未公布 0839 可核查档位，置 null（见库 source.discipline.note）。名次来源：BCMR2026 全国第 22（B+ 档）；BCSR2025 未收录，故 ruanke 置 notRanked。身份类字段（enName / motto / qsRank / qsRankBand / brand / colorSource / colorCalibrated）沿用 universities-0816.json 同校条目，未改动；links 第二条已按 0839 口径替换为网络空间安全 / 计算机类承载学院：东北大学软件学院（sc.neu.edu.cn，站点标题「软件学院」，与 intro 所述信息安全系承载单位一致），links[0] 学校官网未动。intro 中「信息安全系」「国家一流本科专业建设点」出处：sc.neu.edu.cn/2423/list.htm；研究方向出处：sc.neu.edu.cn/2423/list.htm 与 sc.neu.edu.cn/rjaqyjs/list.htm。strengths 为方向性归纳，未逐条比对学院官方方向列表。无 GRAS 名次字段（本学科不在 GRAS 57 个学科之列）。未核实项：配色四色、QS 名次、该学科是否有独立学位授权点。",
+      "ruanke": {
+        "rank": null,
+        "percentile": null,
+        "year": 2025,
+        "notRanked": true
+      }
+    },
+    {
+      "id": "bjut",
+      "name": "北京工业大学",
+      "enName": "Beijing University of Technology",
+      "motto": "不息为体，日新为道",
+      "location": "北京",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#00E6CC",
+        "secondary": "#00A18F",
+        "tint": "#E6FAF7",
+        "deep": "#008A7A"
+      },
+      "colorSource": "北京工业大学视觉形象识别系统「工大蓝」：官方公布色值为 CMYK（C100 M10 Y20 K0），出处见学校官网「工大标识」页 www.bjut.edu.cn/dxwh/gdbs1.htm（该页亦载明校徽基本色命名为「工大蓝」、定义来自印刷色定量）。primary 由该 CMYK 换算，secondary / tint / deep 按主色推衍；官方未公布 HEX，本轮亦未做视觉比对，属近似值。",
+      "colorCalibrated": false,
+      "intro": "BCMR2026 网络空间安全全国第 23（B+ 档）；BCSR2025 第 36、前 40%。设有网络空间安全学院（cst.bjut.edu.cn，已核实），2018 年获网络空间安全一级学科硕士学位授权点，重点布局密码学及应用、系统安全、网络安全、信息内容安全四方向。",
+      "strengths": [
+        "密码学及应用",
+        "系统安全与可信计算",
+        "信息内容安全"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.bjut.edu.cn/"
+        },
+        {
+          "label": "网络空间安全学院",
+          "url": "https://cst.bjut.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yanzhao.bjut.edu.cn/"
+        }
+      ],
+      "notes": "本所为 0839 库新建条目（四库内首次出现）。disciplineLevel 置 null：第四轮未公布 0839 可核查档位，置 null（见库 source.discipline.note）。名次来源：BCMR2026 全国第 23（B+ 档）；BCSR2025 第 36、前 40%。校训出处：学校官网「工大校训」页 www.bjut.edu.cn/dxwh/gdxx1.htm 及《北京工业大学章程》第七条。intro 中「网络空间安全学院」已核实（cst.bjut.edu.cn）；「2018 年获批一级学科硕士学位授权点」「信息安全 2006 年设立二级学科」「四个研究方向」出处：yanzhao.bjut.edu.cn/info/1884/18100.htm；「沈昌祥院士团队为领军」出处：cst.bjut.edu.cn/xkky/xkgk.htm。strengths 为方向性归纳。无 GRAS 名次字段。未核实项：QS 2027 名次（置 null）；配色为 CMYK 换算近似值，待人工视觉复核；未采用 intro 中出现的任何科研平台名称与获奖数量。",
+      "ruanke": {
+        "rank": 36,
+        "percentile": "前40%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "heu",
+      "name": "哈尔滨工程大学",
+      "enName": "Harbin Engineering University",
+      "motto": "大工至善，大学至真",
+      "location": "黑龙江·哈尔滨",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": "1001-1200",
+      "brand": {
+        "primary": "#0051A3",
+        "secondary": "#0A3F79",
+        "tint": "#E1E9F4",
+        "deep": "#002F5E"
+      },
+      "colorSource": "哈尔滨工程大学官网 www.hrbeu.edu.cn 主视觉与样式表（css/style.css）实际用色：主色 #0051A3、深色 #0A3F79、浅色 #E1E9F4；官网标识图片实测同源色 #00429B。官方未公布标准色 HEX，《哈尔滨工程大学章程》第七十四条仅公布校旗蓝色色谱 C100 M98 Y17 K0，故本文件所填为近似值。",
+      "colorCalibrated": false,
+      "intro": "BCMR2026 网络空间安全全国第 24（B+ 档）；BCSR2025 未收录，置 notRanked。学科由计算机科学与技术学院承载，设网络安全技术与工程二级学科（cstc.hrbeu.edu.cn，已核实）；信息安全为国家级一流本科专业建设点、国防特色紧缺专业。",
+      "strengths": [
+        "网络内容安全与舆情监管",
+        "网络安全监测与攻防对抗",
+        "泛在网与新型网络安全"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.hrbeu.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yzb.hrbeu.edu.cn/"
+        }
+      ],
+      "notes": "本所为 0839 库补录。disciplineLevel 置 null：第四轮未公布 0839 可核查档位，置 null（见库 source.discipline.note）。名次来源：BCMR2026 全国第 24（B+ 档）；BCSR2025 未收录，故 ruanke 置 notRanked。身份类字段（enName / motto / qsRank / qsRankBand / brand / colorSource / colorCalibrated / links）沿用 universities-0810.json 同校条目，未改动。intro 中「网络安全技术与工程目录外二级学科」「信息安全为国家级一流本科专业建设点、国防特色紧缺专业」出处：news.hrbeu.edu.cn/info/3631/81930.htm；三个科研方向出处：cstc.hrbeu.edu.cn/kxyj/list.htm（网络安全领域）。strengths 为方向性归纳。无 GRAS 名次字段。未核实项：该学院是否在 0839 下有独立学位授权点；intro 未引用任何实验室/平台名称。",
+      "ruanke": {
+        "rank": null,
+        "percentile": null,
+        "year": 2025,
+        "notRanked": true
+      }
+    },
+    {
+      "id": "cqupt",
+      "name": "重庆邮电大学",
+      "enName": "Chongqing University of Posts and Telecommunications",
+      "motto": "修德 博学 求实 创新",
+      "location": "重庆",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
+      "colorCalibrated": false,
+      "intro": "BCMR2026 网络空间安全全国第 25（B+ 档）；BCSR2025 第 30、前 40%。学科由网络空间安全与信息法学院承载（sl.cqupt.edu.cn，已核实），2019 年起招收一级学科学术硕士，为重庆市「十三五」「十四五」重点学科。",
+      "strengths": [
+        "网络空间安全监测与治理",
+        "网络与信息安全工程",
+        "网络空间安全法学与治理"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.cqupt.edu.cn/"
+        },
+        {
+          "label": "网络空间安全与信息法学院",
+          "url": "https://sl.cqupt.edu.cn/"
+        }
+      ],
+      "notes": "本所为 0839 库补录。disciplineLevel 置 null：第四轮未公布 0839 可核查档位，置 null（见库 source.discipline.note）。名次来源：BCMR2026 全国第 25（B+ 档）；BCSR2025 第 30、前 40%。身份类字段（enName / motto / qsRank / qsRankBand / brand / colorSource / colorCalibrated）沿用 universities-0810.json 同校条目，未改动；links 第二条已按 0839 口径替换为网络空间安全 / 计算机类承载学院：重庆邮电大学网络空间安全与信息法学院（sl.cqupt.edu.cn，站点标题即为该院名，与 intro 所述承载单位一致），links[0] 学校官网未动。intro 中「网络空间安全与信息法学院」「2019 年起招收一级学科学术硕士」「重庆市十三五/十四五重点学科」「网安与法学两个一级学科同院」出处：sl.cqupt.edu.cn/xygk.htm 与 sl.cqupt.edu.cn/info/1801/13426.htm；0839 一级学科硕士点亦见 zcc.cqupt.edu.cn/xkjs/sshbsxwsqxk.htm。strengths 为方向性归纳。无 GRAS 名次字段。未核实项：配色四色、QS 名次。",
+      "ruanke": {
+        "rank": 30,
+        "percentile": "前40%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "njupt",
+      "name": "南京邮电大学",
+      "enName": "Nanjing University of Posts and Telecommunications",
+      "motto": "厚德 弘毅 求是 笃行",
+      "location": "江苏·南京",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#00713C",
+        "secondary": "#023C20",
+        "tint": "#E0EEE8",
+        "deep": "#004223"
+      },
+      "colorSource": "南京邮电大学视觉识别系统（南邮绿），官方未公布标准色值，此处为近似取值。",
+      "colorCalibrated": false,
+      "intro": "BCMR2026 网络空间安全全国第 26（B+ 档）；BCSR2025 第 35、前 40%。学科由计算机学院、软件学院、网络空间安全学院承载（cs.njupt.edu.cn，已核实），2021 年获一级学科博士点、2023 年设博士后流动站。",
+      "strengths": [
+        "网络安全与软件安全",
+        "密码学与数据安全",
+        "物联网感知与计算安全"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.njupt.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yzb.njupt.edu.cn/"
+        }
+      ],
+      "notes": "本所为 0839 库补录。disciplineLevel 置 null：第四轮未公布 0839 可核查档位，置 null（见库 source.discipline.note）。名次来源：BCMR2026 全国第 26（B+ 档）；BCSR2025 第 35、前 40%。身份类字段（enName / motto / qsRank / qsRankBand / brand / colorSource / colorCalibrated / links）沿用 universities-0810.json 同校条目，未改动。intro 中「2015 年成立网络空间安全学院」「2021 年获批网安一级学科博士点」「2023 年获批博士后流动站」「江苏省优势学科/重点学科」「网络安全与软件安全研究方向」出处：cs.njupt.edu.cn/xygk 与 cs.njupt.edu.cn/18778/list.htm；0839 博士点挂靠学院亦见 xkb.njupt.edu.cn/10451。strengths 为方向性归纳。无 GRAS 名次字段。未核实项：配色四色、QS 名次。",
+      "ruanke": {
+        "rank": 35,
+        "percentile": "前40%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "ahu",
+      "name": "安徽大学",
+      "enName": "Anhui University",
+      "motto": null,
+      "location": "安徽·合肥",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "seed",
+      "colorCalibrated": false,
+      "intro": "BCMR2026 网络空间安全全国第 27（B+ 档）；BCSR2025 未收录，置 notRanked。计算机科学与技术学院同时挂牌网络安全学院（cs.ahu.edu.cn，已核实）；网络空间安全本科专业核心方向为网络通信安全、网络安全协议、嵌入式与数据库安全。",
+      "strengths": [
+        "网络通信安全与网络安全协议",
+        "嵌入式系统安全",
+        "数据库安全"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.ahu.edu.cn/"
+        }
+      ],
+      "notes": "本所为 0839 库补录。disciplineLevel 置 null：第四轮未公布 0839 可核查档位，置 null（见库 source.discipline.note）。名次来源：BCMR2026 全国第 27（B+ 档）；BCSR2025 未收录，故 ruanke 置 notRanked。身份类字段（enName / motto / location / qsRank / qsRankBand / brand / colorSource / colorCalibrated / links）沿用 universities-0816.json 同校条目，未改动。intro 中「计算机科学与技术学院（网络安全学院）」出处：cs.ahu.edu.cn/2026/0920/c10987a401125/page.htm；「信息安全专业在计算机科学与技术学院、网络空间安全专业在互联网学院」出处：xxgk.ahu.edu.cn/2022/1020/c9405a295710/page.htm；四个核心方向出处：zsb.ahu.edu.cn/yxjj/list.htm。strengths 为方向性归纳。无 GRAS 名次字段。未核实项：motto（沿用 null）、配色四色、QS 名次、0839 下是否有独立学位授权点。",
+      "ruanke": {
+        "rank": null,
+        "percentile": null,
+        "year": 2025,
+        "notRanked": true
+      }
+    },
+    {
+      "id": "lzu",
+      "name": "兰州大学",
+      "enName": "Lanzhou University",
+      "motto": "自强不息，独树一帜",
+      "location": "甘肃·兰州",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#25506B",
+        "secondary": "#FFCC00",
+        "tint": "#E3E9EE",
+        "deep": "#16324A"
+      },
+      "colorSource": "《兰州大学视觉识别系统手册》（2009 年颁布）规定的标准色为蓝（C100 M50 Y0 K0）、黑（C0 M0 Y0 K100），辅助色为黄（C0 M20 Y100 K0）；网络转载同时给出「标准色 #25506B / rgb(37,80,107)」，与 CMYK 换算值不一致。本条 primary 取转载的 HEX #25506B，secondary 由辅助色黄换算，tint / deep 按主色推衍；未取得手册原文页，属近似值。",
+      "colorCalibrated": false,
+      "intro": "BCMR2026 网络空间安全全国第 27（B+ 档）；BCSR2025 未收录，置 notRanked。2018 年成立网络空间安全研究院并挂牌甘肃省网络空间安全人才培养基地，依托信息科学与工程学院（xxxy.lzu.edu.cn，已核实）。",
+      "strengths": [
+        "数据交易安全",
+        "工业控制系统网络安全",
+        "电磁空间安全"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.lzu.edu.cn/"
+        },
+        {
+          "label": "信息科学与工程学院",
+          "url": "https://xxxy.lzu.edu.cn/"
+        }
+      ],
+      "notes": "本所为 0839 库新建条目（四库内首次出现）。disciplineLevel 置 null：第四轮未公布 0839 可核查档位，置 null（见库 source.discipline.note）。名次来源：BCMR2026 全国第 27（B+ 档，与安徽大学并列）；BCSR2025 未收录，故 ruanke 置 notRanked。校训出处：教育部《高等学校章程核准书第 17 号》（兰州大学章程）第七十八条「学校校训为『自强不息 独树一帜』」。英文校名出处：同章程第七十九条。intro 中「网络空间安全研究院」「甘肃省网络空间安全人才培养基地」「依托信息科学与工程学院」及九个研究方向出处：xxxy.lzu.edu.cn/yuanneilianjie/wlkjyjy/index.html 与 xxxyen.lzu.edu.cn/internallinks/cyberspaceinstitute/；研究院 2018-01-18 揭牌另见 gansu.gscn.com.cn/system/2018/01/18/011892697.shtml。strengths 取自学院官网公开研究方向表述。无 GRAS 名次字段。未核实项：QS 2027 名次（置 null）；配色为二手转载 + 换算，与 CMYK 官方值存在冲突，待人工复核；0839 学位授权点层级未核实。",
+      "ruanke": {
+        "rank": null,
+        "percentile": null,
+        "year": 2025,
+        "notRanked": true
+      }
+    },
+    {
+      "id": "cumt",
+      "name": "中国矿业大学",
+      "enName": "China University of Mining and Technology",
+      "motto": "好学力行，求是创新",
+      "location": "江苏·徐州",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "BCMR2026 网络空间安全全国第 29（B+ 档）；BCSR2025 未收录，置 notRanked。学科由计算机科学与技术学院网络空间安全系承载（is.cumt.edu.cn，已核实）；信息安全专业 2004 年设立、2022 年入选国家级一流本科专业建设点。",
+      "strengths": [
+        "密码学",
+        "网络安全",
+        "系统安全"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.cumt.edu.cn/"
+        },
+        {
+          "label": "计算机科学与技术学院/人工智能学院",
+          "url": "https://cs.cumt.edu.cn/"
+        }
+      ],
+      "notes": "本所为 0839 库补录。disciplineLevel 置 null：第四轮未公布 0839 可核查档位，置 null（见库 source.discipline.note）。名次来源：BCMR2026 全国第 29（B+ 档）；BCSR2025 未收录，故 ruanke 置 notRanked。身份类字段（enName / motto / qsRank / qsRankBand / brand / colorSource / colorCalibrated）沿用 universities-0816.json 同校条目，未改动；links 第二条已按 0839 口径替换为网络空间安全 / 计算机类承载学院：中国矿业大学计算机科学与技术学院/人工智能学院（cs.cumt.edu.cn，站点标题即为该院名；网络空间安全系为其下设系，见 cs.cumt.edu.cn/szdw/xyj1/wlkjaqx.htm），links[0] 学校官网未动。intro 中「网络空间安全系」「信息安全专业 2004 年成立、2012 年设硕士点、2022 年国家级一流本科专业建设点」「主要研究方向为密码学、网络安全、系统安全」出处：is.cumt.edu.cn/8d/92/c12959a429458/page.htm 与 is.cumt.edu.cn/。strengths 取自该系公布的主要研究方向。无 GRAS 名次字段。未核实项：配色四色、QS 名次。",
+      "ruanke": {
+        "rank": null,
+        "percentile": null,
+        "year": 2025,
+        "notRanked": true
+      }
+    },
+    {
+      "id": "cug",
+      "name": "中国地质大学（武汉）",
+      "enName": "China University of Geosciences (Wuhan)",
+      "motto": "艰苦朴素，求真务实",
+      "location": "湖北·武汉",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "BCMR2026 网络空间安全全国第 30（B+ 档）；BCSR2025 未收录，置 notRanked。信息安全本科专业始建于 2002 年、2014 年获批硕士点，由计算机学院承载（cs.cug.edu.cn，已核实），研究侧重物联网安全、大数据与人工智能安全、应用密码学。",
+      "strengths": [
+        "物联网安全",
+        "大数据与人工智能安全",
+        "应用密码学与隐私保护"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.cug.edu.cn/"
+        },
+        {
+          "label": "计算机学院、软件学院",
+          "url": "https://cs.cug.edu.cn/"
+        }
+      ],
+      "notes": "本所为 0839 库补录。disciplineLevel 置 null：第四轮未公布 0839 可核查档位，置 null（见库 source.discipline.note）。名次来源：BCMR2026 全国第 30（B+ 档）；BCSR2025 未收录，故 ruanke 置 notRanked。身份类字段（enName / motto / qsRank / qsRankBand / brand / colorSource / colorCalibrated）沿用 universities-0816.json 同校条目，未改动；links 第二条已按 0839 口径替换为网络空间安全 / 计算机类承载学院：中国地质大学（武汉）计算机学院、软件学院（cs.cug.edu.cn，站点标题「中国地质大学计算机学院、软件学院」，与 intro 所述信息安全专业承载单位一致），links[0] 学校官网未动。intro 中「信息安全专业 2002 年始建、2014 年获批硕士点、2022 年省级一流本科专业建设点」出处：cs.cug.edu.cn/bkspy/xxaq.htm；六个研究方向出处：cs.cug.edu.cn/info/1049/2714.htm。strengths 为方向性归纳。无 GRAS 名次字段。未核实项：配色四色、QS 名次、0839 下是否有独立学位授权点。",
+      "ruanke": {
+        "rank": null,
+        "percentile": null,
+        "year": 2025,
+        "notRanked": true
+      }
+    },
+    {
+      "id": "ustb",
+      "name": "北京科技大学",
+      "enName": "University of Science and Technology Beijing",
+      "motto": "求实鼎新",
+      "location": "北京",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#004DCC",
+        "secondary": "#A10000",
+        "tint": "#E5EDFA",
+        "deep": "#003A99"
+      },
+      "colorSource": "《北京科技大学视觉形象识别系统管理办法（试行）》（校发〔2024〕38 号，vi.ustb.edu.cn/wzgg/index.htm）第八条公布学校标准色：「科技蓝」C100 M70 Y20 K0、「钢铁红」C10 M100 Y100 K30、「金属灰」C0 M0 Y0 K30。官方仅公布 CMYK、未公布 HEX，primary（#004DCC）与 secondary 为由官方 CMYK 换算所得，tint / deep 按主色推衍，属近似值。同办法第七条亦载明校训为「求实鼎新」。",
+      "colorCalibrated": false,
+      "intro": "BCMR2026 网络空间安全全国第 31（B+ 档）；BCSR2025 未收录，置 notRanked。计算机与通信工程学院下设网络空间安全系（scce.ustb.edu.cn，已核实），信息安全本科专业自 2004 年设立，方向含工业互联网安全、信息内容安全、密码学与区块链。",
+      "strengths": [
+        "工业互联网与工控网络安全",
+        "信息内容安全",
+        "密码学与区块链安全"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.ustb.edu.cn/"
+        },
+        {
+          "label": "计算机与通信工程学院",
+          "url": "https://scce.ustb.edu.cn/"
+        }
+      ],
+      "notes": "本所为 0839 库新建条目（四库内首次出现）。disciplineLevel 置 null：第四轮未公布 0839 可核查档位，置 null（见库 source.discipline.note）。名次来源：BCMR2026 全国第 31（B+ 档，与合肥工业大学并列）；BCSR2025 未收录，故 ruanke 置 notRanked。校训「求实鼎新」出处：《北京科技大学视觉形象识别系统管理办法（试行）》（校发〔2024〕38 号）第七条。intro 中「网络空间安全系」及师资科研方向出处：scce.ustb.edu.cn/szll/sssz/wlkjaqx.htm 与 scce.ustb.edu.cn/info/1110/1088.htm；「信息安全专业自 2004 年设立」出处：ty8.ustb.edu.cn/pub/bkzsw/xkzy/zyjs/jsjl_zyjs/4ce482a2c7c04c0b9b482069b3d06e3a.htm。strengths 为方向性归纳。无 GRAS 名次字段。未核实项：QS 2027 名次（置 null）；配色为官方 CMYK 换算、未做视觉比对，建议人工复核；0839 学位授权点层级未核实。",
+      "ruanke": {
+        "rank": null,
+        "percentile": null,
+        "year": 2025,
+        "notRanked": true
+      }
+    },
+    {
+      "id": "hfut",
+      "name": "合肥工业大学",
+      "enName": "Hefei University of Technology",
+      "motto": null,
+      "location": "安徽·合肥",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "seed",
+      "colorCalibrated": false,
+      "intro": "BCMR2026 网络空间安全全国第 31（B+ 档）；BCSR2025 未收录，置 notRanked。信息安全本科专业依托计算机科学与技术一级学科建设，由计算机与信息学院承载（ci.hfut.edu.cn，已核实），覆盖系统与软件安全、数据安全与隐私保护、工控安全等方向。",
+      "strengths": [
+        "系统与软件安全",
+        "数据安全与隐私保护",
+        "工业控制系统安全"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.hfut.edu.cn/"
+        }
+      ],
+      "notes": "本所为 0839 库补录。disciplineLevel 置 null：第四轮未公布 0839 可核查档位，置 null（见库 source.discipline.note）。名次来源：BCMR2026 全国第 31（B+ 档，与北京科技大学并列）；BCSR2025 未收录，故 ruanke 置 notRanked。身份类字段（enName / motto / location / qsRank / qsRankBand / brand / colorSource / colorCalibrated / links）沿用 universities-0816.json 同校条目，未改动。intro 中「信息安全专业依托计算机科学与技术一级学科建设」「计算机与信息学院（人工智能学院）承载」及九个专业方向出处：ci.hfut.edu.cn/info/1019/15433.htm。strengths 为方向性归纳。无 GRAS 名次字段。未核实项：motto（沿用 null）、配色四色、QS 名次；intro 未引用该页出现的科研平台名称。",
+      "ruanke": {
+        "rank": null,
+        "percentile": null,
+        "year": 2025,
+        "notRanked": true
+      }
+    },
+    {
+      "id": "xju",
+      "name": "新疆大学",
+      "enName": "Xinjiang University",
+      "motto": "团结、紧张、质朴、活泼",
+      "location": "新疆·乌鲁木齐",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#961E19",
+        "secondary": "#6B1512",
+        "tint": "#F3E3E2",
+        "deep": "#4A0E0B"
+      },
+      "colorSource": "新疆大学官网「新大标识」页（www.xju.edu.cn/xxgk/xdbs.htm）公布校徽标准色「新大红」：标准色号 R150 G30 B25（即 #961E19），印制色号 C45 M97 Y100 K15。primary 取官方 RGB 原值，secondary / tint / deep 按主色推衍。",
+      "colorCalibrated": true,
+      "intro": "BCMR2026 网络空间安全全国第 33（B+ 档）；BCSR2025 未收录，置 notRanked。2018 年成立网络空间安全学院，与计算机科学与技术学院一体化运行（it.xju.edu.cn，已核实），在多语种内容安全、网络舆情分析、等保测评方向形成特色。",
+      "strengths": [
+        "多语种信息内容安全",
+        "网络舆情分析",
+        "信息安全等级保护测评"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.xju.edu.cn/"
+        },
+        {
+          "label": "计算机科学与技术学院",
+          "url": "https://it.xju.edu.cn/"
+        }
+      ],
+      "notes": "本所为 0839 库新建条目（四库内首次出现）。disciplineLevel 置 null：第四轮未公布 0839 可核查档位，置 null（见库 source.discipline.note）。名次来源：BCMR2026 全国第 33（B+ 档）；BCSR2025 未收录，故 ruanke 置 notRanked。校训出处：《新疆大学章程（2023 年 12 月修订）》第六十七条「学校的校训是『团结、紧张、质朴、活泼』」。intro 中「2018 年网络空间安全学院成立」「设信息安全系」「信息安全为国家一流本科专业建设点」出处：it.xju.edu.cn/xygk/lsyg.htm 与 it.xju.edu.cn/xygk/xyjj.htm；「多语种内容安全、网络舆情分析、等级保护测评」出处：welcome.xju.edu.cn 学院介绍页。strengths 为方向性归纳。无 GRAS 名次字段。未核实项：QS 2027 名次（置 null）；primary 为官方 RGB 原值，其余三色按主色推衍、待人工复核；0839 学位授权点层级未核实。",
+      "ruanke": {
+        "rank": null,
+        "percentile": null,
+        "year": 2025,
+        "notRanked": true
+      }
+    },
+    {
+      "id": "nudt",
+      "name": "国防科技大学",
+      "enName": "National University of Defense Technology",
+      "motto": "厚德博学，强军兴国",
+      "location": "湖南·长沙",
+      "inRotation": false,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#C8102E",
+        "secondary": "#700C1C",
+        "tint": "#F8E2E6",
+        "deep": "#74091B"
+      },
+      "colorSource": "国防科技大学官网「五色文化」体系（政治红、军事绿、科技蓝、文化紫、幸福橙）。官方仅公布色名、未公布任何色值，此处取值为按色彩语义近似方案，非官方色值。",
+      "colorCalibrated": false,
+      "intro": "BCMR2026 未收录该校；本库 BCSR2025 未记录该校名次，置 notRanked。计算机学院是网络空间安全一级学科的核心发起单位、全国首批博士学位授权点（www.nudt.edu.cn，已核实），本科设网络空间安全专业。",
+      "strengths": [
+        "密码分析与应用",
+        "网络与信息系统安全",
+        "软件逆向与安全分析"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.nudt.edu.cn/"
+        }
+      ],
+      "notes": "本所为 0839 库补录。disciplineLevel 置 null：第四轮未公布 0839 可核查档位，置 null（见库 source.discipline.note）。名次来源：输入档 BCMR2026 与 BCSR2025 均记为 null，故 ruanke 置 notRanked（本轮未就「软科两榜是否收录军队院校」作断言）。另注：该校名列国务院学位委员会 2016 年首批 29 所网络空间安全一级学科博士学位授权点（官方名单中的「国防科学技术大学」，出处 www.cac.gov.cn/2016-04/24/c_1118718009.htm），该名单为学位授权资格、非名次。身份类字段（enName / motto / qsRank / qsRankBand / brand / colorSource / colorCalibrated / links）沿用 universities-0810.json 同校条目，未改动。intro 中「核心发起单位、全国首批博士学位授权点」出处：www.nudt.edu.cn/yssz/jsjxy/ 与 www.nudt.edu.cn/bkzs/yxzy/jsjxy2/index.htm；本科专业课程方向出处：www.nudt.edu.cn/bkzs/yxzy/jsjxy2/scjgbkxyjsjxy/417bbd76318645f1b7449ab89f86c9db.htm。inRotation 暂填 true，合并时请按本库「排除军队院校」的轮播池规则重算。无 GRAS 名次字段。未核实项：配色为近似取值；研究生招生入口未核实。",
+      "ruanke": {
+        "rank": null,
+        "percentile": null,
+        "year": 2025,
+        "notRanked": true
+      }
+    },
+    {
+      "id": "njust",
+      "name": "南京理工大学",
+      "enName": "Nanjing University of Science and Technology",
+      "motto": "团结 献身 求是 创新",
+      "location": "江苏·南京",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
+      "colorCalibrated": false,
+      "intro": "BCSR2025 全国第 24、前 30%；BCMR2026 未收录该校。2016 年 2 月获首批网络空间安全一级学科博士学位授权点，2019 年成立网络空间安全学院（scs.njust.edu.cn，已核实），已形成本硕博全链条培养体系。",
+      "strengths": [
+        "密码技术与数据安全",
+        "软件与智能安全",
+        "网络与系统安全"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.njust.edu.cn/"
+        }
+      ],
+      "notes": "本所为 0839 库补录。disciplineLevel 置 null：第四轮未公布 0839 可核查档位，置 null（见库 source.discipline.note）。名次来源：BCSR2025 全国第 24、层次前 30%；BCMR2026 本科专业榜未收录该校，故本条无 BCMR 名次可写。身份类字段（enName / motto / qsRank / qsRankBand / brand / colorSource / colorCalibrated / links）沿用 universities-0810.json 同校条目，未改动。intro 中「2016 年 2 月获首批一级学科博士点」「2019 年成立网络空间安全学院」「本硕博全链条」「四个重点方向」出处：scs.njust.edu.cn/zyjs/list.htm 与 zsb.njust.edu.cn/detail?id=1145；首批 29 所博士点名单另见 www.cac.gov.cn/2016-04/24/c_1118718009.htm。strengths 为方向性归纳。无 GRAS 名次字段。未核实项：配色四色、QS 名次；学院位于江阴校区的事实本轮未写入 intro。",
+      "ruanke": {
+        "rank": 24,
+        "percentile": "前30%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "sysu",
+      "name": "中山大学",
+      "enName": "Sun Yat-sen University",
+      "motto": "博学 审问 慎思 明辨 笃行",
+      "location": "广东·广州（另有珠海、深圳校区）",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": 258,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "BCSR2025 全国第 25、前 30%；BCMR2026 未收录该校。该校为首批 29 个网络空间安全一级学科博士点培养单位，2021 年组建网络空间安全学院（scst.sysu.edu.cn，已核实），布局密码学及应用、网络与系统安全、信息内容安全等方向。",
+      "strengths": [
+        "密码学及应用",
+        "网络与系统安全",
+        "信息内容安全"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.sysu.edu.cn/"
+        },
+        {
+          "label": "研究生院",
+          "url": "https://graduate.sysu.edu.cn/"
+        }
+      ],
+      "notes": "本所为 0839 库补录。disciplineLevel 置 null：第四轮未公布 0839 可核查档位，置 null（见库 source.discipline.note）。名次来源：BCSR2025 全国第 25、层次前 30%；BCMR2026 本科专业榜未收录该校，故本条无 BCMR 名次可写。身份类字段（enName / motto / location / qsRank / qsRankBand / brand / colorSource / colorCalibrated / links）沿用 universities-0810.json 同校条目，未改动。intro 中「首批 29 个网安一级学科博士点培养单位」「2017 年成立网络安全学院、2021 年升级组建网络空间安全学院（深圳校区整建制办学）」「五个研究方向」出处：scst.sysu.edu.cn/node/104（中山大学网络空间安全学院 2025 年博士研究生招生简章）。strengths 为方向性归纳。无 GRAS 名次字段。未核实项：配色四色；intro 未引用招生简章中出现的大型科研平台与经费表述。",
+      "ruanke": {
+        "rank": 25,
+        "percentile": "前30%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "fjnu",
+      "name": "福建师范大学",
+      "enName": "Fujian Normal University",
+      "motto": "知明行笃，立诚致广",
+      "location": "福建·福州",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "未取得可核查的官方配色，渲染时使用 #003690 兜底色",
+      "colorCalibrated": false,
+      "intro": "BCSR2025 全国第 26、前 30%；BCMR2026 未收录该校。2018 年获批网络空间安全一级学科博士点，为全国师范院校和福建省高校中唯一，2023 年设博士后流动站；学科由计算机与网络空间安全学院承载（ccs.fjnu.edu.cn）。",
+      "strengths": [
+        "网络与通信安全",
+        "密码学及应用",
+        "数据安全与隐私保护"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.fjnu.edu.cn/"
+        },
+        {
+          "label": "计算机与网络空间安全学院",
+          "url": "https://ccs.fjnu.edu.cn/"
+        }
+      ],
+      "notes": "本所为 0839 库新建条目（四库内首次出现）。disciplineLevel 置 null：第四轮未公布 0839 可核查档位，置 null（见库 source.discipline.note）。名次来源：BCSR2025 全国第 26、层次前 30%；BCMR2026 本科专业榜未收录该校。校训与英文校名出处：《福建师范大学章程（2023 年修订）》序言与第二、三条（www.fjnu.edu.cn/xxzc/list.htm；福建省教育厅核准 jyt.fj.gov.cn/xxgk/zywj/202301/t20230119_6097417.htm）。intro 中「2018 年获批一级学科博士点与硕士点」「全国师范院校和福建省高校双唯一」「网络与通信安全、密码学、应用安全三个方向」出处：cse.fjnu.edu.cn/17482/list.htm；「2023 年 11 月设立博士后科研流动站」「计算机与网络空间安全学院（软件学院）」出处：postdoctor.fjnu.edu.cn/17715/list.htm 与 ccs.fjnu.edu.cn/xygk/list.htm。strengths 为方向性归纳（第三项为数据安全，依据该站合作导师研究方向列表）。无 GRAS 名次字段。未核实项：QS 2027 名次（置 null）；配色四色（未找到官方色值）；intro 未引用任何省级科研平台名称与获奖数量。",
+      "ruanke": {
+        "rank": 26,
+        "percentile": "前30%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "hainu",
+      "name": "海南大学",
+      "enName": "Hainan University",
+      "motto": "海纳百川，大道致远",
+      "location": "海南·海口",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "未取得可核查的官方配色：海南大学章程与官网「海大VI」页仅公布校色名为「海大蓝」，未公布 CMYK / RGB / HEX 任何色值，故四色留空，渲染时使用 #003690 兜底色",
+      "colorCalibrated": false,
+      "intro": "BCMR2026 全国第 41（B+ 档）；BCSR2025 第 27、前 30%。2018 年获网络空间安全一级学科博士点，2021 年组建网络空间安全学院（密码学院）（scs.hainanu.edu.cn，已核实），为海南省特色优势重点学科。",
+      "strengths": [
+        "密码学及应用",
+        "网络与系统安全",
+        "数据安全与隐私保护"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.hainanu.edu.cn/"
+        },
+        {
+          "label": "网络空间安全学院（密码学院）",
+          "url": "https://scs.hainanu.edu.cn/"
+        }
+      ],
+      "notes": "本所为 0839 库新建条目（四库内首次出现）。disciplineLevel 置 null：第四轮未公布 0839 可核查档位，置 null（见库 source.discipline.note）。名次来源：BCMR2026 全国第 41（B+ 档）；BCSR2025 全国第 27、层次前 30%。校训与英文校名出处：《海南大学章程》序言、第二条（www.hainanu.edu.cn/zjhd/hdzc.htm）。intro 中「2008 年设信息安全本科专业、2014 年设通信与网络安全二级学科博士点方向、2018 年获批网安一级学科博士点、2019 年成立计算机与网络空间安全学院并挂牌密码学院、2021 年组建网络空间安全学院（密码学院）」「海南省特色优势重点学科」出处：scs.hainanu.edu.cn/xygklink/xyjj.htm 与 bkzs.hainanu.edu.cn/info/1122/3387.htm；「密码学及应用、网络与系统安全、应用与数据安全及新兴信息技术安全」三个研究生方向出处：scs.hainanu.edu.cn/info/1017/8672.htm。strengths 为方向性归纳。无 GRAS 名次字段。未核实项：QS 2027 名次（置 null）；配色四色（官方仅公布色名「海大蓝」）；intro 未引用任何国家重大科技基础设施名称与获奖数量。",
+      "ruanke": {
+        "rank": 27,
+        "percentile": "前30%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "hlju",
+      "name": "黑龙江大学",
+      "enName": "Heilongjiang University",
+      "motto": "博学慎思，参天尽物",
+      "location": "黑龙江·哈尔滨",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "未取得可核查的官方配色：《黑龙江大学章程》第九十七条仅载明校旗颜色为学校标识色（海蓝色）、色标数值 C100 M40、辅助色为白色，未公布完整四色规范与 HEX 值，故四色留空，渲染时使用 #003690 兜底色",
+      "colorCalibrated": false,
+      "intro": "BCSR2025 全国第 32、前 40%；BCMR2026 未收录该校。学科由计算机与大数据学院（网络安全学院）承载（jsj.hlju.edu.cn，已核实），2018 年获网络空间安全一级学科硕士点，为黑龙江省属院校中唯一。",
+      "strengths": [
+        "信息内容安全与舆情分析",
+        "密码学应用与密码协议测评",
+        "网络与系统安全"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.hlju.edu.cn/"
+        },
+        {
+          "label": "计算机与大数据学院（网络安全学院）",
+          "url": "https://jsj.hlju.edu.cn/"
+        }
+      ],
+      "notes": "本所为 0839 库新建条目（四库内首次出现）。disciplineLevel 置 null：第四轮未公布 0839 可核查档位，置 null（见库 source.discipline.note）。名次来源：BCSR2025 全国第 32、层次前 40%；BCMR2026 本科专业榜未收录该校。校训出处：《黑龙江大学章程修正案》序言（黑龙江省教育厅 2025-01-17 核准，jyt.hlj.gov.cn/jyt/c110588/202505/c00_31840195.shtml；另见 hljuzc.hlju.edu.cn 章程第九十五条）。intro 中「计算机与大数据学院（网络安全学院）」「2022 年成立网络安全学院」「网络空间安全一级学科硕士学位授权点」「网络与信息安全硕士专业学位授权点」出处：zsb.hlju.edu.cn/xyzl/jsjydsjxy.htm 与 jsj.hlju.edu.cn/info/1046/3235.htm；「2018 年获批全国首批网络空间安全硕士学科、黑龙江省属院校唯一一级硕士学科授权单位、2019 年招收首届硕士生」及三个研究方向出处：jsj.hlju.edu.cn/info/1064/1013.htm。strengths 为方向性归纳。无 GRAS 名次字段。未核实项：QS 2027 名次（置 null）；配色四色（章程仅给校旗色标 C100 M40，非完整 VI）；intro 未引用省级重点实验室名称与获奖数量。",
+      "ruanke": {
+        "rank": 32,
+        "percentile": "前40%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "gdufs",
+      "name": "广东外语外贸大学",
+      "enName": "Guangdong University of Foreign Studies",
+      "motto": "明德尚行，学贯中西",
+      "location": "广东·广州",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "未取得可核查的官方配色：广东外语外贸大学校史馆官网仅描述校徽「主体以中蓝色为基调、中英文校名为红色」，未公布 CMYK / RGB / HEX 任何色值，故四色留空，渲染时使用 #003690 兜底色",
+      "colorCalibrated": false,
+      "intro": "BCSR2025 全国第 33、前 40%；BCMR2026 未收录该校。2017 年成立网络空间安全学院并与信息科学与技术学院合署（sist.gdufs.edu.cn，已核实），同年获批一级学科硕士点，形成内容安全、数据安全与隐私计算等特色方向。",
+      "strengths": [
+        "网络空间内容安全",
+        "数据安全治理与隐私计算",
+        "跨文化网络空间安全"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.gdufs.edu.cn/"
+        },
+        {
+          "label": "信息科学与技术学院、网络空间安全学院",
+          "url": "https://sist.gdufs.edu.cn/"
+        }
+      ],
+      "notes": "本所为 0839 库新建条目（四库内首次出现）。disciplineLevel 置 null：第四轮未公布 0839 可核查档位，置 null（见库 source.discipline.note）。名次来源：BCSR2025 全国第 33、层次前 40%；BCMR2026 本科专业榜未收录该校。校训与英文校名出处：《广东外语外贸大学章程》序言、第二条（xxgk.gdufs.edu.cn/info/1203/1811.htm）；校训释义出处：校史馆官网 history.gdufs.edu.cn/qy.htm。intro 中「2017 年成立网络空间安全学院、与信息科学与技术学院合署办公」「同年获批网络空间安全一级学科硕士学位授权点」「跨文化网络空间安全、多模态大数据分析等特色方向」出处：sist.gdufs.edu.cn/xygk/xyjj.htm；「数据安全治理与隐私计算广东省工程研究中心」「广东省网络空间内容安全工程技术研究中心」为该院公开科研平台，本条仅在 strengths 中作方向性表述，未写入 intro 具体平台名称。无 GRAS 名次字段。未核实项：QS 2027 名次（置 null）；配色四色；该学科本科专业「网络空间安全」为省级一流本科专业建设点（zs.gdufs.edu.cn/info/1012/4432.htm），本轮未写入 intro。",
+      "ruanke": {
+        "rank": 33,
+        "percentile": "前40%",
         "year": 2025
       }
     }

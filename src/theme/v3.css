@@ -38,6 +38,26 @@
   --ok: #2E9E6B;
   --warn: #E0852B;
   --info: #2F6FBF;
+  /* ★ 补 --danger：语义色三元组本应齐全（成功/警告/信息/危险），
+   *   此前只有 ok/warn/info 三元，倒计时「紧急 ≤7 天」只能裸写 #D93025。
+   *   两套红并存（--warn #E0852B 是橙，#D93025 是红）本身不冲突，
+   *   但同文件里同为「语义警示」的两个概念用两种写法，后续改主题时必漏。
+   *   取值沿用倒计时原有 #D93025，视觉零变化，纯收敛。 */
+  --danger: #D93025;
+  /* 危险/警告的浅色底：徽章与渐变端点需要，比 color-mix 更可控（可单独调浓度） */
+  --danger-wash: #FDECEC;
+  --warn-wash: #FEF5E7;
+  /* 徽章文字色：#D93025 在 #FDECEC 上对比度约 4.9:1，未达 WCAG AA 4.5 的
+   *   边缘；深一档的 #C5221F 达到 6.3:1，与原实现一致。 */
+  --danger-fg: #C5221F;
+  /* 警告色原先在三处取了三个不同的值，这里按「角色」拆开命名，值一律沿用原样：
+   *   --warn      #E0852B全局警告（课表格子考试色、--type-exam）
+   *   --warn-edge #E8940A  倒计时 warn 卡左侧色条（比文字色浅一档，原设计如此）
+   *   --warn-fg   #B9770E  倒计时 warn 数字与徽章文字（比色条深一档，保证数字对比度）
+   * 拆成三个令牌不是「制造冗余」，而是把「同属警告但明度不同」这件事显式化 ——
+   *   原先三处裸值并列时，读代码只会以为其中一处是笔误。 */
+  --warn-edge: #E8940A;
+  --warn-fg:   #B9770E;
 
   /* —— 形状与阴影 —— */
   /* 圆角令牌 --r-xs/sm/md/lg/full 由 tokens.css 统一定义，本文件不再重复声明 */
@@ -49,7 +69,12 @@
           "Noto Sans SC", -apple-system, "Segoe UI", sans-serif;
   --font-serif: "Songti SC", "SimSun", "Noto Serif SC", Georgia, serif;
 
-  /* —— 玻璃变量兜底（保证 CountdownSection 等卡片在无 glass-light 作用域时仍可渲染） —— */
+  /* —— 玻璃变量兜底（保证 CountdownSection 等卡片在无 glass-light 作用域时仍可渲染） ——
+   * --glass-bg-rgb 补在此处的原因：无 .glass-light 作用域的元素（如 Dialog portal 出的
+   * 设置页，MUI 把它挂在 body 下而非 App 根 Box 内）若消费 rgba(var(--glass-bg-rgb), …)
+   * 会因该变量缺失而整条 background 失效回退到 initial（透明）。此处给浅色兜底值。
+   * 有 .glass-light 作用域时由 glass.css 的同名声明直接覆盖（值一致，无冲突）。 */
+  --glass-bg-rgb: 255, 255, 255;
   --glass-bg: #FFFFFF;
   --glass-text: #1F2430;
   --glass-border: rgba(31, 36, 48, 0.10);
@@ -76,9 +101,36 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* ============================ 通用卡片 ============================ */
+/* ---------- 仅供读屏器使用的文本 ----------
+ * 视觉上隐藏但保留在无障碍树中：不能用 display:none（那会一并移出无障碍树，
+ * 读屏器就读不到），也不能只靠 opacity:0（元素仍占位、仍可能被鼠标命中）。
+ * 1px + overflow:hidden + clip-path 是目前各读屏器实测最稳的组合。 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ============================ 通用卡片 ============================
+ * V3 T04 补链：`--card` 原本是写死的 #FFFFFF（v3.css:35），导致
+ * 「卡片不透明度」（--glass-bg-alpha）与「毛玻璃模糊强度」（--glass-blur）
+ * 两个滑块写入了 CSS 变量却**没有任何消费点** —— 滑块拖动零反馈。
+ *
+ * 修法：卡片底色改消费 --glass-bg（由 glass.css 按 --glass-bg-alpha 拼出），
+ * 并挂 backdrop-filter。两点必须同时具备，缺一仍不可见：
+ *   ① 半透明底色 —— 不然不透明卡片会完全遮住背后的内容；
+ *   ② 有内容可模糊 —— 背后若是纯色，blur 数学上等于无操作（见 .main-body 的背景层）。
+ */
 .card {
-  background: var(--card);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
   box-shadow: var(--shadow-card);
@@ -89,9 +141,17 @@ html, body {
   gap: var(--sp-2);
   padding: var(--sp-3) var(--sp-4) var(--sp-2);
   border-bottom: 1px solid var(--line-2);
+  /* 允许换行：窄栏下「标题 + 副标题」并排会互相挤压，标题被迫折行吃掉两行高度。
+     允许换行后标题始终独占整行，副标题退到第二行，标题不再断字。 */
+  flex-wrap: wrap;
+  row-gap: 2px;
 }
 .card-hd h3 {
   margin: 0;
+  /* nowrap：中文可在任意字符间断行，窄栏下标题会被拆成两行。
+     标题本身很短（最长「信息与通信工程领域前沿方向」14 字），
+     单行放不下时应让副标题换行，而不是让标题断字。 */
+  white-space: nowrap;
   /* 卡片标题 16px（方案 1）：需与 14px 正文拉开一级，
      否则整屏文字同质化，正是「信息杂乱 / 层次不清」的观感来源。 */
   font-size: var(--fs-lg);
@@ -359,8 +419,15 @@ html, body {
 /* ============================ 今日院校 hero（通栏） ============================ */
 .hero {
   position: relative;
-  flex: 0 0 268px;
-  height: 268px;
+  /* ★★ 高度改为 clamp 随视口收缩：原先写死 268px（flex:0 0 + height 双写）。
+   *   电子窗口 minHeight=640，减去标题栏 42 + 操作条 45 后主体只剩 285px，
+   *   而右栏两卡最少需 293px（倒计时 46% 上限 131 + 前沿卡 min-height 150 + gap 12）
+   *   → 必然溢出 8px，且 v3.css 零个 @media 断点，无任何兜底。
+   *   clamp(180px, 26vh, 268px)：640 高时降到 180px（主体得 373px，富余 80px），
+   *   760 高时 26vh=198px，1080 高时封顶 268px 保持大屏观感不变。
+   *   只改 flex-basis 不改 height 会失效 —— .hero 有 height 显式值兜底。 */
+  flex: 0 0 clamp(180px, 26vh, 268px);
+  height: clamp(180px, 26vh, 268px);
   overflow: hidden;
   background: linear-gradient(135deg, var(--brand-deep) 0%, var(--brand) 60%, var(--brand-2) 100%);
   color: #fff;
@@ -422,21 +489,82 @@ html, body {
 }
 .action-bar .btn { font-size: var(--fs-md); }
 
-.main-body { flex: 1; display: flex; min-height: 0; background: var(--bg); }
+.main-body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  /* 背景层改为由 .body-bg 承载（见下），此处必须透明 —— 若保留不透明
+     var(--bg)，卡片背后就是一块纯色，backdrop-filter 的结果与原色相同，
+     「毛玻璃模糊强度」滑块在任何取值下都看不出差别。 */
+  position: relative;
+  background: transparent;
+}
+
+/* =============================================================
+ * V3 T04 · 主体区毛玻璃底衬（.body-bg）
+ *
+ * 存在理由：backdrop-filter 模糊的是「元素背后的东西」。改造前 .main-body 是
+ * 不透明纯色 var(--bg)，卡片背后无任何内容 —— 这是「模糊强度滑块无效」的
+ * **第二层原因**（第一层是 .card 不消费 --glass-blur）。模糊一块纯色，
+ * 数学结果就是同一块纯色，故任何 blur 取值都不可见。
+ *
+ * 层级：position:absolute + inset:0 + z-index:0，作为 .main-body 的第一子元素；
+ * 两栏容器 .col-left / .col-right 需 z-index:1 抬到其上（见下）。
+ * 无背景图时退化为纯 --bg（此时滑块仍不可见，属预期—— 没有可模糊的内容）。
+ * ============================================================= */
+.body-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  /* 无背景图时的兜底底色 */
+  background: var(--bg);
+  pointer-events: none;
+}
+.body-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+}
+/* 可读性蒙版：背景图直接铺满会让正文对比度不足，用 --bg 色压一层。
+   强度 0.72 是可读性与「模糊可见度」的折中 —— 压得太实则卡片背后又趋于纯色。 */
+.body-bg-veil {
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  opacity: 0.72;
+}
+
 .col-left {
-  flex: 1 1 0; min-width: 0;
+  flex: 1 1 0;
+  min-width: 0;
+  position: relative;
+  z-index: 1;
   padding: 14px 8px 14px 14px;
   display: flex; flex-direction: column; gap: 12px;
 }
 .col-right {
-  flex: 0 0 336px;
+  /* 右栏宽度：原 336px 固定值装不下「📡 信息与通信工程领域前沿方向」(16px×14字)
+     与副标题「跨校通用 · 内置 6 个方向」(12px×13字) 并排，两者互相挤压导致各自折行、
+     标题区吃掉两行高度、列表可视区只剩 1 条。改为按视口比例分配并封顶，
+     保证 1180 默认窗与 960 最小窗下标题都能单行放下。 */
+  flex: 0 0 clamp(320px, 32%, 396px);
+  position: relative;
+  z-index: 1;
   padding: 14px 14px 14px 8px;
   display: flex; flex-direction: column; gap: 12px;
   overflow-y: auto;
   scrollbar-width: none;
 }
 .col-right::-webkit-scrollbar { display: none; }
-.col-right > .card:last-child { min-height: 150px; }
+/* ★ 原`.col-right > .card:last-child { min-height:150px }` 已移除。
+ *   该min-height 会与 App.tsx 里两卡的 flex:1 1 0 打架：flex-basis:0 的等分结果
+ *   可能小于 150px，min-height 就会把卡片撑破右栏并挤出滚动条。
+ *   两卡的尺寸下限现由 App.tsx 的 minHeight（120 / 132）就近声明，与 flex 值同源，
+ *   避免「CSS 一处下限、JSX 另一处下限」两套真相。 */
 
 .scroll::-webkit-scrollbar { width: 6px; }
 .scroll::-webkit-scrollbar-thumb { background: var(--line-4); border-radius: var(--r-xs); }
@@ -454,8 +582,22 @@ html, body {
   font-size: var(--fs-sm);
   border-radius: var(--r-xs);
   color: var(--ink-2);
-  cursor: default;
+  /* ★ 原cursor: default —— 这是个可点击的分段控件（onClick 已绑定），
+   *   指针却显示为「不可选」的默认箭头。控件的 onClick 与 cursor 不一致时，
+   *   用户会先怀疑自己没点到。改为 pointer。 */
+  cursor: pointer;
   user-select: none;
+}
+/* hover 反馈：原先完全没有 —— 分段控件无任何悬停态，
+   用户只能靠「点了才知道选中谁」来试探每个选项的位置。 */
+.seg > span:hover:not(.on) { background: color-mix(in srgb, var(--brand) 10%, transparent); }
+/* 键盘焦点环：Roving Tabindex 落地后，键盘用户靠←→ 在控件内移动，
+ *   必须有可见焦点指示，否则无法判断当前焦点在哪一项。
+ *   用 outline 而非 box-shadow —— box-shadow 会被 .on 的白色底 + 投影覆盖。 */
+.seg > span:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
+  border-radius: var(--r-xs);
 }
 .seg > span.on {
   background: #fff;
@@ -743,13 +885,15 @@ html, body {
 /* ============================ 通信领域前沿方向（T04 占位结构，沿用） ============================ */
 .field-item { border-left: 3px solid var(--brand); padding: 1px 0 1px 9px; }
 .field-item:hover { border-left-color: var(--brand-accent); }
-.fi-name { display: flex; align-items: center; gap: 6px; font-size: var(--fs-sm); font-weight: 700; color: var(--ink); }
+/* 字号提升一档（2026-10-04）：原 fi-name=12px / fi-desc=11px 比正文基准 14px 小两级，
+   右栏窄且列表项信息量大（标题+课程号+描述三行），小字在 336px 栏宽下明显发虚。 */
+.fi-name { display: flex; align-items: center; gap: 6px; font-size: var(--fs-md); font-weight: 700; color: var(--ink); }
 .fi-name .idx {
-  font-size: var(--fs-micro); font-weight: 700; color: #fff;
+  font-size: var(--fs-sm); font-weight: 700; color: #fff;
   background: var(--brand); border-radius: var(--r-xs); padding: 1px 4px; line-height: 1.3;
 }
-.fi-name .src { margin-left: auto; font-size: var(--fs-micro); font-weight: 500; color: var(--brand); white-space: nowrap; }
-.fi-desc { font-size: var(--fs-micro); color: var(--muted); line-height: 1.55; margin-top: 3px; }
+.fi-name .src { margin-left: auto; font-size: var(--fs-sm); font-weight: 500; color: var(--brand); white-space: nowrap; }
+.fi-desc { font-size: var(--fs-sm); color: var(--muted); line-height: 1.6; margin-top: 3px; }
 
 /* ============================ 右栏占位（T04 填充） ============================ */
 .placeholder-note {
@@ -887,6 +1031,25 @@ html, body {
   border: 1px solid rgba(255, 255, 255, 0.32);
   color: #fff; backdrop-filter: blur(2px);
 }
+
+/* ---- V4.15：优势学科词条可点 → 跳搜索引擎检索 ----
+   ★ 只加「可点」的反馈，不动 .chip 的基础观感（.chip 在 .skin-demo 里也用，不能改）。
+   ★ cursor/hover/active/focus 四件套齐全，键盘可达性不落下。
+   ★ hero 区域是深色底图 + 白字，focus 环不能用深色，用纯白。 */
+button.strength-chip {
+  /* 与 .hero-link 同一惯例：显式声明 font-family，不靠 inherit（button 默认走 UA 字体） */
+  cursor: pointer; font-family: var(--font);
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+button.strength-chip:hover {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.52);
+}
+button.strength-chip:active { transform: translateY(1px); }
+button.strength-chip:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
 .hero-links { display: flex; flex-wrap: wrap; gap: 6px; }
 .hero-link {
   display: inline-flex; align-items: center;
@@ -905,11 +1068,26 @@ html, body {
   font: inherit; font-size: var(--fs-sm); font-weight: 700; color: var(--ink); cursor: pointer;
 }
 .fi-title:hover { color: var(--brand); text-decoration: underline; }
+.fi-title:hover { color: var(--brand); text-decoration: underline; }
 /* 列表底部说明（由原 .nx-note 归入，见 T06） */
 .field-note {
   font-size: var(--fs-micro); line-height: 1.6; color: var(--muted);
   background: var(--hover-wash); border: 1px dashed var(--line); border-radius: var(--r-sm); padding: 7px 10px;
 }
+
+/* =============================================================
+ * V4.14 P1（需求 R1）· 点击查看 —— 最终交互口径（2026-10-06 用户拍板，勿改回）
+ *
+ *   ① 方向卡点击 = 直接 uniOpenLink(f.url) 跳浏览器（权威来源页），不弹层。
+ *      FieldDirectionDetailDialog 与整套 .fd-* 样式已删除；
+ *   ② hero 院校名 = 纯文本 <Box className="cn">，不弹详情
+ *      （hero 本身已展示简介 / 优势学科 / 官方入口，再弹一层是重复）；
+ *   ③ 设置页院校库表格行院校名 = 纯文本 <Box>，不开弹层。
+ *
+ * ⇒ UniversityDetailDialog 至此已无任何入口，组件本身随之删除；
+ *   .uls-uni-name 与整套 .ud-* 样式一并清掉 —— 不留死代码、不留孤儿 CSS。
+ *   改回去会被 tests/qa/qa-v414-detail-dialogs.test.ts 抓。
+ * ============================================================= */
 
 /* ============================ hero 白字格言（T06 · §(e) E-2） ============================ */
 .hero-motto {
@@ -960,8 +1138,19 @@ html, body {
 .v3-settings {
   display: flex;
   flex-direction: column;
-  height: min(720px, calc(100vh - 160px));
-  min-height: 460px;
+  /* ★★ 原`height: min(720px, calc(100vh - 160px))` 与父 Dialog 的 `height:88vh`
+   *   是两套彼此不知情的算高，各自定义了一个视口高度基准：
+   *     768px 窗口 → Paper 676px − 标题栏/操作栏约 116px = 内容区约 560px，
+   *     而 .v3-settings 自算min(720, 608) = 608px > 560px，
+   *     差48px 由 DialogContent 的 overflow:auto 消化 → 底部状态栏被推出视口，
+   *     出现「弹窗内套着第二根滚动条」的现象。
+   *   改为纯弹性：高度完全由父级flex 链（MUI Paper → DialogContent → 本元素）传导，
+   *   本元素只声明 flex:1 + min-height:0，不做任何视口算术 ——
+   *   这样任何窗口高度下都不可能再与父级打架。
+   *   ⚠️ 配套要求：父 DialogContent 必须 display:flex + flexDirection:column（见 App.tsx），
+   *     否则 flex:1 无参照系，等于没约束。 */
+  flex: 1;
+  min-height: 0;
   overflow: hidden;
   background: #fff;
 }
@@ -1090,10 +1279,16 @@ html, body {
   border: 1.5px solid var(--line);
   border-radius: var(--r-md);
   padding: 8px;
-  background: #fff;
+  /* 裸 #fff → var(--card)：--card 与玻璃变量同族，主题层改一次即可生效 */
+  background: var(--card);
   cursor: pointer;
 }
-.sw-card.sel { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-tint); }
+/* 选中态外圈：色条颜色由内联 style 写入（数据驱动，见 SettingsView 的 colorCards.map），
+   外圈也必须跟着**该色卡自身**的颜色，而不是全局 --brand。
+   原实现 box-shadow 写死 var(--brand-tint)：在fixed 模式下 --brand 尚未切到用户所选色，
+   会出现「选中清华紫，外圈却是默认蓝」的错配 —— 色卡是三张里唯一有悬空态的组件。
+   --sw-sel 由 JSX 按 data-hex 注入（color-mix 与院校色板同源，不新增令牌）。 */
+.sw-card.sel { border-color: var(--sw-sel, var(--brand)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--sw-sel, var(--brand)) 22%, transparent); }
 .sw-card .bar { height: 34px; border-radius: var(--r-sm); display: flex; overflow: hidden; }
 .sw-card .bar i { flex: 1; }
 .sw-card .nm { font-size: var(--fs-sm); font-weight: 700; margin-top: 7px; }
@@ -1663,7 +1858,9 @@ select.sel:disabled, input.inp:disabled { color: var(--muted); background: var(-
   align-items: stretch;
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
-  background: #fff;
+  /* V3 T04：原为写死 #fff，会把外层 .card 的毛玻璃完全盖住 —— 卡片不透明度 /
+     模糊强度滑块在此处失效。改为消费 --glass-bg，随外层同步。 */
+  background: var(--glass-bg);
   overflow: hidden;
   cursor: pointer;
   transition: border-color var(--dur-fast) var(--ease),
@@ -1726,16 +1923,20 @@ select.sel:disabled, input.inp:disabled { color: var(--muted); background: var(-
 /* 日期脚注：11px 在 125% 缩放下偏小，提到 --fs-sm(12px) */
 .cd-info .dt { font-size: var(--fs-sm); color: var(--muted); }
 
-/* 左色条 + 数字色 + 徽章三重编码紧急度 */
-.cd-card.urgent { border-left: 4px solid #D93025; }
-.cd-card.warn   { border-left: 4px solid #E8940A; }
+/* 左色条 + 数字色 + 徽章三重编码紧急度
+ * ★ 全部改消费语义令牌（--danger / --warn-edge / --warn-fg 及各自 wash）。
+ *   原先这里是全项目裸色最密集的一段（8 处 6 色），且 urgent/warn 各有一套
+ *   「色条 / 数字 / 徽章」三色，改配色需同时改三处、极易漏一处造成
+ *   「数字红了但徽章还是橙的」这类不协调。现由令牌统一分发。 */
+.cd-card.urgent { border-left: 4px solid var(--danger); }
+.cd-card.warn   { border-left: 4px solid var(--warn-edge); }
 .cd-card.calm   { border-left: 4px solid var(--brand); }
 .cd-card.past   { border-left: 4px solid var(--line-4); }
-.cd-card.urgent .cd-num { background: linear-gradient(160deg, #FDECEC 0%, #fff 100%); }
-.cd-card.warn   .cd-num { background: linear-gradient(160deg, #FEF5E7 0%, #fff 100%); }
-.cd-card.past   .cd-num { background: linear-gradient(160deg, var(--line-3) 0%, #fff 100%); }
-.cd-card.urgent .cd-num .n { background: none; -webkit-text-fill-color: #D93025; color: #D93025; }
-.cd-card.warn   .cd-num .n { background: none; -webkit-text-fill-color: #B9770E; color: #B9770E; }
+.cd-card.urgent .cd-num { background: linear-gradient(160deg, var(--danger-wash) 0%, var(--card) 100%); }
+.cd-card.warn   .cd-num { background: linear-gradient(160deg, var(--warn-wash) 0%, var(--card) 100%); }
+.cd-card.past   .cd-num { background: linear-gradient(160deg, var(--line-3) 0%, var(--card) 100%); }
+.cd-card.urgent .cd-num .n { background: none; -webkit-text-fill-color: var(--danger); color: var(--danger); }
+.cd-card.warn   .cd-num .n { background: none; -webkit-text-fill-color: var(--warn-fg); color: var(--warn-fg); }
 .cd-card.past   .cd-num .n { background: none; -webkit-text-fill-color: var(--muted); color: var(--muted); }
 .cd-card.past   .cd-num .u { color: var(--muted); }
 .cd-card.today  .cd-num { background: linear-gradient(160deg, var(--brand) 0%, var(--brand-2) 100%); }
@@ -1745,8 +1946,8 @@ select.sel:disabled, input.inp:disabled { color: var(--muted); background: var(-
 .cd-card.today  .cd-num .u { color: rgba(255, 255, 255, .88); }
 
 .cd-badge { font-size: var(--fs-micro); font-weight: 800; padding: 1px 6px; border-radius: var(--r-xs); letter-spacing: .5px; }
-.cd-badge.urgent { background: #FDECEC; color: #C5221F; }
-.cd-badge.warn   { background: #FEF5E7; color: #B9770E; }
+.cd-badge.urgent { background: var(--danger-wash); color: var(--danger-fg); }
+.cd-badge.warn   { background: var(--warn-wash); color: var(--warn-fg); }
 .cd-badge.calm   { background: var(--brand-tint); color: var(--brand); }
 .cd-badge.past   { background: var(--line-3); color: var(--muted); }
 
@@ -1766,6 +1967,38 @@ select.sel:disabled, input.inp:disabled { color: var(--muted); background: var(-
 }
 .cd-add:hover { border-color: var(--brand); background: var(--brand-tint); }
 .cd-manage-title { font-size: var(--fs-base); font-weight: 800; margin-bottom: 8px; }
+
+/* ---------------- V4.16：主界面「专注时长」卡（柱 + 平均虚线的组合统计图） ----------------
+ * 数据源：挂件专注计时 session 落盘（focus:add → focus-days.json）。
+ * 配色全部走既有语义令牌，不新增语义色：柱 --brand（常态 fill-opacity .3、高亮 .9）、
+ * 平均折线 --warn 虚线、网格 --line-2、数值 --ink-2 / 轴标签 --muted、高亮轴标签 --warn。
+ * ⚠️ SVG 内的字号/填充一律走本段 CSS 类（组件禁内联）；字号下限 --fs-micro(11px)。 */
+.fc-wrap { display: flex; flex-direction: column; gap: var(--sp-2); }
+/* 分段控件（.seg）居中：卡片窄，两个选项居中比贴左更接近参考图 */
+.fc-seg { display: flex; justify-content: center; }
+.fc-chart { width: 100%; height: auto; display: block; }
+.fc-grid { stroke: var(--line-2); stroke-width: 1; }
+.fc-bar { fill: var(--brand); fill-opacity: .3; }
+.fc-bar.on { fill-opacity: .9; }
+.fc-avg { stroke: var(--warn); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.fc-avg-label { font-size: var(--fs-micro); fill: var(--muted); }
+.fc-val { font-size: var(--fs-micro); fill: var(--ink-2); }
+.fc-x { font-size: var(--fs-micro); fill: var(--muted); }
+.fc-x.on { fill: var(--warn); }
+.fc-stats { display: flex; justify-content: space-between; gap: var(--sp-3); }
+.fc-stat-label { font-size: var(--fs-sm); color: var(--muted); }
+.fc-stat-num b { font-size: var(--fs-xl); font-weight: 700; color: var(--ink); }
+.fc-stat-unit { font-size: var(--fs-sm); color: var(--muted); }
+.fc-empty {
+  border: 1px dashed var(--line-4);
+  border-radius: var(--r-md);
+  padding: var(--sp-4);
+  text-align: center;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+/* 空态第二行（引导文案）比第一行更弱：降到 --fs-micro 并留一行间距 */
+.fc-empty-sub { display: block; font-size: var(--fs-micro); margin-top: var(--sp-1); }
 
 /* =============================================================
  * V4 · 节假日与调休
@@ -1821,19 +2054,165 @@ select.sel:disabled, input.inp:disabled { color: var(--muted); background: var(-
   background: color-mix(in srgb, var(--type-exam) 16%, transparent);
 }
 
-/* 主界面右栏：兜底年份提示条 */
-.holiday-note {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 8px 10px;
-  border-radius: var(--r-sm);
-  font-size: var(--fs-sm);
-  line-height: 1.5;
-  border-left: 3px solid var(--type-exam);
-  background: color-mix(in srgb, var(--type-exam) 10%, transparent);
-}
-.holiday-note b { color: var(--type-exam); }
+/* 主界面右栏「兜底年份提示条」已下线（2026-10-04）：
+   该提示在主界面长期占位且信息量低，用户反馈干扰阅读。
+   兜底年份信息仍在设置页「节假日与校历」以 warn 徽标呈现（见 SettingsView），
+   节假日数据本身与fallbackYears 判定逻辑未做任何改动。 */
 
 /* 设置页：节假日表格横向滚动容器 */
 .lib-scroll { overflow-x: auto; }
+
+/* =============================================================
+ * 响应式断点层（2026-10-06 新增）
+ * ------------------------------------------------------------
+ * 背景：本文件此前**零个 @media**，而electron/main.ts 允许
+ *   minWidth 960 / minHeight 640，宽高比跨度极大
+ *   （960×640 = 3:2 窄扁 vs 1920×1200 = 16:10 宽扁）。
+ *   所有尺寸此前全靠固定 px 与 clamp 兜，窄扁窗口下会连锁出问题：
+ *   hero 占死268px → 主体被压到 285px → 右栏两卡溢出 8px。
+ *
+ * 分层原则（按「问题严重度」而非「设备名」切）：
+ *   ① max-height:820px  矮窗  → 压缩纵向固定件（hero / 标题栏 / 操作条）
+ *   ② max-height:600px  极矮窗 → 进一步压缩，并允许右栏内部滚动
+ *   ③ max-width:1080px  窄窗  → 三栏收为两栏，右栏落到左栏下方
+ *   ④ max-width: 860px超窄窗 → 两栏收为单栏
+ *   ⑤prefers-reduced-motion 动效降级（无障碍，与尺寸无关，单独一条）
+ *
+ * ⚠️ 断点值不要拍脑袋改：960/1180/1200 都是 main.ts 里的实际窗口尺寸，
+ *    1080/860 是 960 最小窗下方留余量的推导值。
+ * ============================================================= */
+
+/* ---------- ① 矮窗（≤820px）：纵向压缩 ---------- */
+@media (max-height: 820px) {
+  /* hero 已改clamp(180px,26vh,268px)，此处只收紧下限：
+   * 640 高时 26vh=166 < 180，会被下限 180 顶住 —— 对hero 内部
+   *  （徽章 / 强度胶囊 / 格言三段）已经偏挤，故窄窗再降一档到 156。
+   *
+   * ★★ 2026-10-06 实机取证修正：156 这档**会把内容裁掉**。
+   *   量到（scripts/shot-ui.cjs，探针 heroFit）：
+   *     1024×640  → clientH=156 / scrollH=168 → **裁掉 12px**（官网/研招胶囊只剩半截）
+   *     1180×760  → clientH=198 / scrollH=219 → **裁掉 21px**
+   *     1920×1080 → clientH=268 / scrollH=268 → 裁掉 0（clamp 上限够高）
+   *   根因：.hero 是 flex:0 0 + height **双写固定值** + overflow:hidden，
+   *   而 .hero-foot 靠 margin-top:auto 吸底，内容一旦超过固定高度就被裁。
+   *   抬高 clamp 会挤压主体（主体是右栏两卡的唯一空间来源），
+   *   所以正解是**继续压缩内容**而不是加高度：
+   *   ① 简介 .hero-intro 本已隐藏；
+   *   ② 徽章 82→68 已有；
+   *   ③ ★ 新增：优势学科胶囊最多留一行（nowrap + overflow hidden），
+   *      避免两行胶囊把外链挤出可视区 —— 实测 1024 下 strengths 折成两行，
+   *      正是那多出来的一行（约 21px）把外链接尾裁掉的。
+   *   ④ gap 由 8→6 再收1~2px，留出安全余量。 */
+  .hero { flex: 0 0 clamp(156px, 24vh, 268px); height: clamp(156px, 24vh, 268px); }
+  /* ★★ padding 是这一档裁切的**真正来源**（2026-10-06 实测定位）。
+   *   逐层量到的高度（探针 heroFit.parts，1024×640 档）：
+   *     hero-head 68（徽章 68 已是矮窗档）+ hero-badges 23 + hero-foot 57
+   *     = 148；而 .hero-inner 上下 padding 各12 → 合计 172 > hero 156。
+   *   也就是说：**被裁的12px 不是内容太高，而是内边距吃掉了预算。**
+   *   之前误判为「优势胶囊折行」，加了 flex-wrap:nowrap 却毫无变化
+   *   （clipped 恒为 12/21），正说明猜错了对象。
+   *   正解：压缩 padding 而非内容 —— padding 让位不损失任何信息。
+   *   1920 档量到 82+23+90=195 + padding 30 = 225 < 268，不裁，故只改矮窗档。 */
+  .hero-inner { padding: 6px 20px 6px; }
+  /* ★ 2026-10-06 实测：padding 8+8 时 1024×640 档仍差 5px
+   *  （hero-head 68 + badges 23 + foot 54 = 145，加 padding 16 = 161 > hero 156）。
+   *  padding 降到 6+6 后145 + 12 = 157 → 落回一毫。
+   *  保守取 6 而不是 0：hero 与标题栏之间需要略底留白，
+   *  否则校名下侧会紧贴到 hero 底那条横向信息带上。 */
+  .hero-foot { padding-top: 4px; gap: 5px; }
+  .hero-intro { display: none; }          /* 格言正文：矮窗下最先被牺牲的信息 */
+  /* ★ 实测：1024×640 档 padding 收到 6 后仍差 3px，来自本行的 margin-top:8。
+   *  改为 4（3+8-4=7 → 仍差 1）仍不够，直接归零：
+   *  档标（双一流/985）与 hero-head 之间的距离由hero-head 的
+   *  flex 安制 + badges 自身尺寸提供，归零后视觉上仍有自然间隔。 */
+  .hero-badges { margin-top: 0; }
+  /* ★ 优势学科胶囊在矮窗下强制单行：折行会让 hero-foot 变高，
+   *   而 .hero 高度固定 + overflow:hidden，多出来的一行直接被裁。 */
+  .hero-strengths { flex-wrap: nowrap; overflow: hidden; }
+  .hero-strengths .chip { flex: 0 0 auto; }
+  /* 校徽底盘 82→68：注意尺寸声明在 .emblem-plate 本身（见上方），
+     .hero-emblem 是盘内的img，只有 object-fit，没有 width/height。
+     ⚠️ 这里必须同时收padding 与 border，否则内圈留白比例会走形。 */
+  .emblem-plate { width: 68px; height: 68px; padding: 1px; }
+  .emblem-badge { width: 68px; height: 68px; }
+
+  /* 标题栏 42→36、操作条 ~45→38：这两条是纯固定件，压缩它们的收益直接进主体
+   * ★★ 2026-10-18 修复取证：选择器原写 .titlebar（项目里不存在该类），真实类是
+   *    .v3-titlebar（基础规则见上方 286 行，使用处 App.tsx:563）——类名写错导致
+   *    36px 从未生效，四档实测标题栏恒 42px。 */
+  .v3-titlebar { height: 36px; flex: 0 0 36px; }
+  .action-bar { padding: var(--sp-2) var(--sp-4); gap: var(--sp-2); }
+
+  /* 右栏三卡下限同步下调，否则 App.tsx 里三张卡的 clamp 下限在矮窗反而成为
+     新溢出源（focus clamp(96px,12vh,168px) / cd clamp(52px,7vh,120px) /
+     field clamp(64px,9vh,132px)，见 App.tsx:701/733/770） */
+  .col-right { gap: 8px; padding: 10px 14px 10px 8px; }
+}
+
+/* ---------- ② 极矮窗（≤600px）：保底不崩 ---------- */
+@media (max-height: 600px) {
+  .hero { flex: 0 0 132px; height: 132px; }
+  .hero-head { gap: 10px; }
+  .hero-links { display: none; }         /* 外链胶囊：第三个被牺牲层级 */
+  .action-bar .btn { font-size: var(--fs-sm); }
+  /* 极矮窗下三卡等分已无意义（各剩 ~70px），改为整栏内部滚动，
+     至少保证每张卡能完整显示头部与 1~2 条内容 */
+  .col-right { overflow-y: auto; }
+}
+
+/* ---------- ③ 窄窗（≤1080px）：三栏 → 两栏 ---------- */
+@media (max-width: 1080px) {
+  /* 窄窗下三栏各自被压到不足 300px，标题与副标题互相折行。
+   * 策略：右栏从「与左栏并列」改为「并列但更窄」—— 保留信息同屏可见，
+   * 因为右栏是倒计日 + 前沿方向，属于「看一眼就够」的低频区。
+   * 若真放不下再叠加断点 ④。 */
+  .col-right { flex: 0 0 clamp(280px, 30%, 340px); }
+  .col-left { padding-left: 10px; }
+  /* 左栏内的日程卡横条在此宽度下容易折行，收紧内部间距 */
+  .sched-row { padding-left: var(--sp-2); padding-right: var(--sp-2); }
+}
+
+/* ---------- ④ 超窄窗（≤860px）：两栏 → 单栏 ---------- */
+@media (max-width: 860px) {
+  /* .main-body 是 flex 行容器，此处改纵向堆叠。
+   * ⚠️ 改 flex-direction 后，.col-left / .col-right 的 flex-basis 全部失效，
+   *    宽度交给 width:100%，高度交给内容 —— 必须同时给 main-body 加 overflow-y。 */
+  .main-body { flex-direction: column; overflow-y: auto; }
+  .col-left,
+  .col-right {
+    flex: 0 0 auto;
+    width: 100%;
+    overflow: visible;
+  }
+  .col-right { padding-left: 14px; }    /* 恢复内边距：纵向堆叠后不需要为左栏让位 */
+  .col-right > .card { min-height: 0; } /* 单栏时不再需要「两卡挤进一屏」，取消下限强制 */
+
+  /* 设置页：左导航 208px + 右内容在窄窗下必然崩，改为顶部横向标签条 */
+  .v3-settings .set-body { flex-direction: column; }
+  .set-nav {
+    flex: 0 0 auto;
+    flex-direction: row;
+    overflow-x: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    padding: 8px 10px;
+  }
+  .set-nav .grp { display: none; }      /* 分组标题在横向条下无意义 */
+}
+
+/* ---------- ⑤ 动效降级（无障碍） ---------- */
+@media (prefers-reduced-motion: reduce) {
+  /* 尊重系统「减少动态效果」：关掉所有过渡与动画。
+   * 全局选择器是这里唯一合理的用法 —— 无法逐个组件标注，
+   * 且未声明 transition 的元素本就不会动，不受影响。 */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* 倒计时/进度类依赖动画表达「进行中」，降级后补一个静态标记 */
+  .seg .ind { transition: none !important; }
+}

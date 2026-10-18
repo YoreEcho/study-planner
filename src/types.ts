@@ -70,6 +70,12 @@ export interface ImportantDay {
   createdAt: string
 }
 
+/**
+ * 专注时长按天累计（秒）。键 'YYYY-MM-DD'，稀疏表（无记录的日期不出现在表里）。
+ * 范式同 HolidaySnapshot.days。落 userData/data/focus-days.json。
+ */
+export type FocusDayLog = Record<string, number>
+
 // ===== 节次映射与设置 =====
 export interface PeriodMapping {
   periods: [number, number] // [1,2]='第1-2节'
@@ -294,9 +300,18 @@ export interface CourseParseResult {
 export interface ReminderLine {
   entryId: string
   title: string
-  timeText: string // '14:00-16:00（10 分钟后开始）' / '14:00-16:00（现在开始）'
+  timeText: string // '14:00-16:00（10 分钟后开始）' / '14:00-16:00（现在开始）' ← 格式冻结，系统通知与测试依赖
   location?: string
   kind: 'advance' | 'start'
+  // ===== V4.14 方案 C（提醒小窗时间轴卡片）新增：结构化字段 =====
+  // 为什么不复用 timeText：卡片左栏要把「14:10」（21px 大字）与「10 分钟后」（11px 小字）
+  // 拆成两处独立文本，而 timeText 是给系统通知用的冻结字符串，不能拆也不能改。
+  /** 开始时间 'HH:MM'，供卡片左栏大字显示。 */
+  startTime?: string
+  /** 结束时间 'HH:MM'，供卡片左栏大字下方/次要信息使用。 */
+  endTime?: string
+  /** 相对时间短文案：'10 分钟后' / '现在'，供卡片左栏第二行。 */
+  leadText?: string
 }
 export interface ReminderPayload {
   id: string
@@ -926,6 +941,17 @@ export interface DisciplineSnapshot {
   fieldDirections: FieldDirection[]
   /** universityId → 档位；null = 未入选（界面显示「未入选」，绝不猜档） */
   tierByUniversity: Record<string, DisciplineTier | null>
+  /**
+   * ★ V4.13：当前专业**实际加载到的**院校库版本（人读标签，如 `2026.10-0810 r2`）。
+   *
+   * 用途：设置页「院校数据版本」展示。⚠️ 此前该处是写死的 `'2026.09'`，
+   * 与种子早已脱节。**新增字段、可选**，故不破坏既有解构与断言。
+   *
+   * ⚠️ 与 `libRevision` 语义不同，不可混用：
+   *   - `version` 是人读标签（含专业码与修订号），**不可比较**，只用于显示；
+   *   - `libRevision` 是纯 token，用于「种子是否比用户库新」的比较。
+   */
+  libraryVersion?: string
 }
 
 export interface DisciplineSwitchResult extends DisciplineSnapshot {

@@ -146,13 +146,22 @@ export function widgetTermWeekText(term: TermSettings | null, today: string): st
 /**
  * 倒计日：复用 buildCountdownItems() 取**最近一条未来/今天**的条目。
  *
- * buildCountdownItems 的排序是「今天置顶→ 未来按天数升序 → 已过期排最后」，
- * 所以第一条若已过期（remain < 0）说明全部过期 → 返回 null（不渲染该模块）。
+ * ★ 语义变更（历史）：buildCountdownItems 早年把已过条目排最后再 slice，所以
+ *   「第一条若已过期」曾等价于「全部过期」。现在 buildCountdownItems 已在入口
+ *   过滤 remain < 0，items 里不可能有已过条目 → 第一条必然是今天或未来。
+ *   于是 `if (first.remain < 0) return null` 变成不可达分支，**保留作防御**：
+ *   它与 buildCountdownItems 里的过滤是同一判据的两处实现，万一将来其中一处
+ *   被改动（例如给 buildCountdownItems 加「含已过」的参数），这里仍能兜住，
+ *   不会把一条已过期目送到挂件上渲染成「还有 -3 天」。
+ *
+ * 全部已过期（或全部非法日期）时 items 为空 → first 为 undefined → 返回 null
+ * （不渲染该模块）。
  */
 export function pickCountdown(days: ImportantDay[], today: string): CountdownItem | null {
   const items = buildCountdownItems(days, today, 5)
   const first = items[0]
   if (!first) return null
+  // 防御性保留：buildCountdownItems 已过滤 remain < 0，正常不可达（见上方 docstring）
   if (first.remain < 0) return null
   return first
 }

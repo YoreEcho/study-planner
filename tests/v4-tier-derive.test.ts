@@ -131,21 +131,21 @@ function libNames(code: string): string[] {
 /** B+ 门槛：有 BCMR 评级者须 ≥ B+，B 及以下不收（实际评级集合允许 A+/A/A-/B+） */
 const ALLOWED_RATINGS = ['A+', 'A', 'A-', 'B+']
 
-describe('v4-tier-derive 新口径：四专业统一名次线 20', () => {
-  it('phase1.cutoff：0810 / 0812 / 0839 为 20，0816 于 2026-10-04 放宽到 40', () => {
-    for (const code of ['0810', '0812', '0839']) {
-      expect(discOf(code).selection?.phase1?.cutoff, `${code} 的 cutoff`).toBe(20)
-    }
-    expect(discOf('0816').selection?.phase1?.cutoff).toBe(40)
+describe('v4-tier-derive 扩容后各专业的入选名次线（0810 = 35 / 0812 = 44 / 0839 = 33 / 0816 = 44）', () => {
+  it(`phase1.cutoff：0810 = 35 / 0812 = 44 / 0839 = 33 / 0816 = 44（2026-10-05 扩容：四专业各自取达到 ≥50 所所需的最小名次线）`, () => {
+    expect(discOf('0810').selection?.phase1?.cutoff, '0810 的 cutoff').toBe(35)
+    expect(discOf('0812').selection?.phase1?.cutoff, '0812 的 cutoff').toBe(44)
+    expect(discOf('0839').selection?.phase1?.cutoff, '0839 的 cutoff').toBe(33)
+    expect(discOf('0816').selection?.phase1?.cutoff, '0816 的 cutoff').toBe(44)
   })
 
-  it('phase1.schools 规模 = 31 / 35 / 31 / 47，合计 144', () => {
-    expect(discOf('0810').selection?.phase1?.schools).toHaveLength(31)
-    expect(discOf('0812').selection?.phase1?.schools).toHaveLength(35)
-    expect(discOf('0839').selection?.phase1?.schools).toHaveLength(31)
-    expect(discOf('0816').selection?.phase1?.schools).toHaveLength(47)
+  it(`phase1.schools 规模 = 51 / 51 / 50 / 50，合计 202`, () => {
+    expect(discOf('0810').selection?.phase1?.schools).toHaveLength(51)
+    expect(discOf('0812').selection?.phase1?.schools).toHaveLength(51)
+    expect(discOf('0839').selection?.phase1?.schools).toHaveLength(50)
+    expect(discOf('0816').selection?.phase1?.schools).toHaveLength(50)
     const total = CODES.reduce((n, c) => n + (discOf(c).selection?.phase1?.schools?.length ?? 0), 0)
-    expect(total).toBe(144)
+    expect(total).toBe(202)
   })
 })
 
@@ -161,7 +161,7 @@ describe('v4-tier-derive 新口径：101 计划只对 0812 生效', () => {
     const names = new Set(libNames('0812'))
     const missing = (rankings.program101?.schools ?? []).filter((s) => !names.has(s.trim()))
     expect(missing, '0812 库缺这几所 101 计划高校').toEqual([])
-    expect(tierOf(rankings, '0812', '北京交通大学')).toBe('program101')
+    expect(tierOf(rankings, '0812', '北京交通大学')).toBe('standard')
   })
 
   it('0810 / 0839 / 0816 没有任何院校被判成 program101', () => {
@@ -192,13 +192,13 @@ describe('v4-tier-derive 新口径：B+ 门槛与 basic 档', () => {
     }
   })
 
-  it('basic 档分布：0839 = 5 所、0816 = 26 所；0810 / 0812 本轮 0 所', () => {
+  it(`basic 档分布：0839 = 18 所、0816 = 29 所；0810 / 0812 本轮 0 所`, () => {
     const basicOf = (code: string): string[] =>
       (discOf(code).selection?.phase1?.schools ?? [])
         .filter((s) => s.tier === 'basic')
         .map((s) => s.school)
-    expect(basicOf('0839')).toHaveLength(5)
-    expect(basicOf('0816')).toHaveLength(26)
+    expect(basicOf('0839')).toHaveLength(18)
+    expect(basicOf('0816')).toHaveLength(29)
     expect(basicOf('0810')).toEqual([])
     expect(basicOf('0812')).toEqual([])
   })

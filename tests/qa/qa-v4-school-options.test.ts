@@ -55,7 +55,7 @@ describe('QA 所在学校选项：与专业库解耦（0816 场景）', () => {
 
   it('★ 0816 库确实不含该校的 bug 前提成立（否则本测试无意义）', () => {
     const n0816 = namesOf('0816')
-    expect(n0816).toHaveLength(47)
+    expect(n0816).toHaveLength(50)
     expect(n0816).not.toContain(SCHOOL_LAYER_SCHOOL)
     // 对照：0810 / 0812 / 0839 三库都含 → 测绘用户是唯一的受害者
     expect(namesOf('0810')).toContain(SCHOOL_LAYER_SCHOOL)
@@ -70,7 +70,7 @@ describe('QA 所在学校选项：与专业库解耦（0816 场景）', () => {
     // ★ 写成「库内数量 + 1」而非硬编码 48：0816 库规模已由 25 放宽到 47，
     //   硬编码会让每次调整库规模都要改这里，且漏改时表现为「选项少了 1 所」的假象。
     expect(options).toHaveLength(n0816.length + 1)
-    expect(options).toHaveLength(48)
+    expect(options).toHaveLength(51)
     expect(options).toContain('武汉大学')
     // ★ 关键断言：不在 0816 库里的该校也必须出现
     expect(options).toContain(SCHOOL_LAYER_SCHOOL)
@@ -160,7 +160,7 @@ describe('QA 所在学校选项：四专业并集 + 拼音序', () => {
 
   it('★ 并集规模 = 85 所，且四库校名都进得来', () => {
     const union = unionNames()
-    expect(union).toHaveLength(85)
+    expect(union).toHaveLength(106)
     for (const code of ALL_CODES) {
       for (const n of namesOf(code)) expect(union, `${code} 的 ${n} 应在并集里`).toContain(n)
     }
@@ -185,9 +185,9 @@ describe('QA 所在学校选项：四专业并集 + 拼音序', () => {
     const union = unionNames()
     // 已知跨专业重名 34 个：北京邮电大学 同时在 0810 / 0839 …
     const dupes = union.filter((n) => ALL_CODES.filter((c) => namesOf(c).includes(n)).length > 1)
-    expect(dupes.length).toBe(34)
+    expect(dupes.length).toBe(52)
     const opts = buildSchoolOptions(union, undefined, undefined)
-    expect(opts).toHaveLength(85)
+    expect(opts).toHaveLength(106)
     for (const n of dupes) {
       expect(opts.filter((x) => x === n), `${n} 应只出现一次`).toHaveLength(1)
     }
@@ -203,17 +203,18 @@ describe('QA 所在学校选项：四专业并集 + 拼音序', () => {
     }
   })
 
-  it('★ 拼音序前若干项确实是「安徽大学 … 北京邮电大学」这一串（证明不是原名次序）', () => {
+  it('★ 拼音序前若干项确实是「安徽大学 … 北京科技大学」这一串（证明不是原名次序）', () => {
     const opts = buildSchoolOptions(unionNames(), undefined, undefined)
+    // 2026-10-05 扩容后并集新增了北京工业大学 / 北京科技大学，前 8 项随之改变
     expect(opts.slice(0, 8)).toEqual([
       '安徽大学',
       '安徽理工大学',
       '北京大学',
+      '北京工业大学',
       '北京航空航天大学',
       '北京建筑大学',
       '北京交通大学',
-      '北京理工大学',
-      '北京邮电大学'
+      '北京科技大学'
     ])
     // ★ 反证：种子里的原始次序不是这样（原来是证据库名次，清华在第一位）
     expect(namesOf('0810')[0]).not.toBe(opts[0])
@@ -225,7 +226,7 @@ describe('QA 所在学校选项：四专业并集 + 拼音序', () => {
     expect(union).not.toContain(手填)
     const opts = buildSchoolOptions(union, 手填, undefined)
     expect(opts).toContain(手填)
-    expect(opts).toHaveLength(86)
+    expect(opts).toHaveLength(107)
     // 且整体依然有序（它被排到拼音位，不在第一位）
     expect(opts).toEqual([...opts].sort(collator.compare))
     expect(opts[0]).not.toBe(手填)

@@ -213,7 +213,7 @@ describe('V4.2 迁移行为 · 种子版本更高时覆盖并保留用户数据'
 
     // ③ libRevision 升到种子的值
     expect(before.libRevision).toBeUndefined()
-    expect(after.libRevision).toBe('1')
+    expect(after.libRevision).toBe(seedLib().libRevision)
 
     // ④ rotation 被重算（不再是旧库里那个poolSize: 999 的过期快照）
     const expectedPool = after.universities.filter((u) => u.inRotation === true).length
@@ -224,7 +224,7 @@ describe('V4.2 迁移行为 · 种子版本更高时覆盖并保留用户数据'
 
     // ⑤ 落盘内容与返回值一致（不是只在内存里换了对象）
     const disk = diskLib()
-    expect(disk.libRevision).toBe('1')
+    expect(disk.libRevision).toBe(seedLib().libRevision)
     expect(disk.universities.map((u) => u.id)).toEqual(after.universities.map((u) => u.id))
     expect(disk.rotation?.poolSize).toBe(expectedPool)
   })
@@ -308,7 +308,7 @@ describe('V4.2 迁移行为 · 种子版本更高时覆盖并保留用户数据'
   it('真实入口（不传 code，默认专业 0810）同样走通迁移', () => {
     writeOldUserLib()
     const lib = store.readUniversityLibrary()
-    expect(lib.libRevision).toBe('1')
+    expect(lib.libRevision).toBe(seedLib().libRevision)
     expect(lib.universities.some((u) => u.id === 'my-own-school')).toBe(true)
   })
 })

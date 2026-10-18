@@ -3,7 +3,7 @@
  * contextBridge 暴露 window.api：invoke(通道白名单校验) + on 事件订阅
  * 安全基线：contextIsolation:true + nodeIntegration:false + sandbox:false
  */
-import { contextBridge, ipcRenderer } from 'electron'
+import { contextBridge, ipcRenderer, webUtils } from 'electron'
 
 /**
  * R→M invoke 通道白名单（V2：20 → 25 个）
@@ -39,10 +39,10 @@ const INVOKE_CHANNELS = [
 ] as const
 
 /**
- * V3 新增 invoke 通道（共 47 项：院校 uni:* 14 + 学期 term:* 2 + 开机自启 app:* 2
+ * V3 新增 invoke 通道（共 49 项：院校 uni:* 14 + 学期 term:* 2 + 开机自启 app:* 2
  * + 窗口控制 4 + UI 偏好 2 + 自定义图片目录 app:* 1 + 节假日 holiday:* 3
  * + 专业 disc:* 3 + 新增院校 uni:* 1 +裁切工具 cropper:* 3 + 院校管理 uni:* 2
- * + 桌面挂件 widget:* 10）。
+ * + 桌面挂件 widget:* 10 + 专注统计 focus:* 2）。
  * ⚠️ 本数组无长度冻结断言，可安全追加；上方 INVOKE_CHANNELS（25 项）才是冻结契约。
  */
 const V3_INVOKE_CHANNELS = [
@@ -115,7 +115,11 @@ const V3_INVOKE_CHANNELS = [
   // 主界面数据变更→ 广播 widget:refresh 让挂件重拉（阶段 3 刷新机制）
   'widget:notifyRefresh',
   // 模块勾选变化后请求窗口贴合内容高度（三模块全关时不留一大块空白）
-  'widget:autoFit'
+  'widget:autoFit',
+  // V4.16：专注时长统计（挂件专注计时 session 落盘 / 主界面拉全表）。
+  // focus:add 落盘成功后广播 data:updated，主界面 refreshAll 重拉即刷新图表。
+  'focus:add',
+  'focus:list'
 ] as const
 
 /** M→R 事件通道白名单（V2：2 → 3 个；冻结契约，同上） */
@@ -126,8 +130,24 @@ const EVENT_CHANNELS = ['reminder:show', 'app:activateEntry', 'ocr:progress'] as
  * V4.1 阶段 3 新增 widget:refresh（课程/计划变更 → 挂件重拉；唯一的新增通道，无高频轮询）
  * V4.1 阶段 4 新增 app:openSettings（挂件「设置」按钮 → 主窗口打开设置页）
  * V4.3 新增 app:openHome（挂件底栏「主界面」→ 主窗口关设置页并回到今日）
+ * V4.14 新增 data:updated（挂件快捷添加落盘后 → 主窗口重拉，补上「挂件→主」这一侧）
  */
-const V3_EVENT_CHANNELS = ['uni:updated', 'win:maximizedChanged', 'widget:refresh', 'app:openSettings', 'app:openHome'] as const
+const V3_EVENT_CHANNELS = [
+  'uni:updated',
+  'win:maximizedChanged',
+  'widget:refresh',
+  'app:openSettings',
+  'app:openHome',
+  // ★ 与 widget:refresh 是**相反方向**、不可互换的一对：
+  //   widget:refresh = 主→挂件（主窗口写完数据通知挂件重拉）；
+  //   data:updated   = 挂件→主（挂件写完数据通知主窗口重拉）。
+  //   根因：7 个写入 handler（plan:create/update/delete/bulkCreate + days:create/update/delete）
+  //   原先只落盘不通知，而主窗口的 plans/days 是 React state、只在挂载时拉一次，
+  //   于是挂件快捷添加后主界面停在旧数据，直到用户手动重载才同步。
+  //   ⚠️ 只发主窗口，**不发挂件**：挂件自己写完已经 void load()，再发一份会 double load。
+  //   ⚠️ 不得并入冻结的 EVENT_CHANNELS（恒 3 项，qa-v4-ipc-disc 硬断言）。
+  'data:updated'
+] as const
 
 /** 运行时实际生效的全量白名单 */
 const ALL_INVOKE_CHANNELS: readonly string[] = [...INVOKE_CHANNELS, ...V3_INVOKE_CHANNELS]
@@ -143,6 +163,21 @@ const api = {
       return Promise.reject(new Error(`非法 IPC 通道：${channel}`))
     }
     return ipcRenderer.invoke(channel as InvokeChannel, ...args)
+  },
+  /**
+   * ★★ File.path 在 Electron 32 起被移除，渲染层拖拽拿不到绝对路径 =导入必然失败。
+   *webUtils.getPathForFile 是官方替代：它把拖入的 File 对象换回磁盘绝对路径，
+   * 且**同步**执行、不经 IPC 通道。
+   * ⚠️ 刻意**不**加入 INVOKE_CHANNELS：那数组是 25 项冻结契约，
+   *   任何增删都会撞 tests/qa/qa-v2-ipc.test.ts 的全量断言。
+   * ⚠️ 必须 try/catch 包裹：非文件拖入（纯文本/URL）会抛，调用方据此回退到 file.name。
+   */
+  getPathForFile(file: File): string {
+    try {
+      return webUtils.getPathForFile(file)
+    } catch {
+      return ''
+    }
   },
   /** 订阅 M→R 事件（白名单校验，返回取消订阅函数） */
   on(channel: string, callback: (payload: unknown) => void): () => void {

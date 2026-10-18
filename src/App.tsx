@@ -29,10 +29,11 @@ import type {
   CourseEntry,
   Discipline,
   FieldDirection,
+  FocusDayLog,
   HolidaySnapshot,
   ImportantDay,
-  PlanEntry,
   PeriodMapping,
+  PlanEntry,
   Settings,
   TermSettings,
   TodayUniversity,
@@ -45,9 +46,11 @@ import {
   favAdd,
   favList,
   favRemove,
+  focusList,
   holidayGet,
   ipcErrorMessage,
   onAppActivateEntry,
+  onDataUpdated,
   onOpenHome,
   onOpenSettings,
   onUniUpdated,
@@ -60,6 +63,7 @@ import {
   uniListAllNames,
   uniNext,
   uniNextBackground,
+  themeImageUrl,
   winClose,
   winMinimize,
   winToggleMaximize
@@ -87,7 +91,9 @@ import TodaySchedulePane from './components/v3/TodaySchedulePane'
 import TimetableGrid from './components/v3/TimetableGrid'
 import TimetableZoomDialog from './components/v3/TimetableZoomDialog'
 import UniversityHeroCard from './components/v3/UniversityHeroCard'
+import BodyBackdrop from './components/v3/BodyBackdrop'
 import FieldDirectionCard from './components/v3/FieldDirectionCard'
+import FocusSection from './components/v3/FocusSection'
 import WindowControls from './components/v3/WindowControls'
 import { useWindowState } from './hooks/useWindowState'
 
@@ -144,11 +150,24 @@ const App: React.FC = () => {
   // ===== Dialog 挂载 =====
   const [entryDialog, setEntryDialog] = useState<EntryDialogState>({ open: false, initial: null })
   const [settingsOpen, setSettingsOpen] = useState(false)
+  // ★ V4.11：设置页要滚动到的分区锚点（'widget' = 桌面挂件分区；null = 只开页不滚动）
+  const [settingsSection, setSettingsSection] = useState<'widget' | null>(null)
   const [importDocOpen, setImportDocOpen] = useState(false)
   const [importScheduleOpen, setImportScheduleOpen] = useState(false)
 
   // ===== V3 T05：课表放大浮层（周次状态与主课表共享，点开即定位到当前查看周） =====
   const [timetableZoomOpen, setTimetableZoomOpen] = useState(false)
+
+  // ===== V4.14 P1（需求 R1）：点击查看 =====
+  /**
+   * ⚠️ 交互口径（2026-10-06 用户拍板，当晚两轮回调后的最终版）：
+   *   ① **方向卡点击 = 直接跳浏览器**（`uniOpenLink(f.url)`），不弹应用内详情；
+   *      `FieldDirectionDetailDialog` 已删除。
+   *   ② **hero 院校名 = 纯文本**，不弹详情（hero 本身已展示简介/优势学科/官方入口）。
+   *   ③ **设置页院校库表格行 = 纯文本**，不开弹层（用户第二轮指示删除）。
+   *   ⇒ 至此 `UniversityDetailDialog` 已无任何入口，组件随之删除（不留死代码）。
+   *   护栏 `tests/qa/qa-v414-detail-dialogs.test.ts` 钉死上述三条，改回去会被抓。
+   */
   const [timetableWeek, setTimetableWeek] = useState(1)
 
   // ===== P1-⑦：首次启动院校引导（school 为空且尚未处理引导时弹出） =====
@@ -165,14 +184,18 @@ const App: React.FC = () => {
 
   const today = todayStr()
 
+  // ===== V4.16：专注时长全表（挂件计时 session 落盘，键 'YYYY-MM-DD' → 秒）=====
+  const [focusLog, setFocusLog] = useState<FocusDayLog>({})
+
   // ===== 数据刷新（计划/课程/日子/设置） =====
   const refreshAll = useCallback(async (): Promise<void> => {
     try {
-      const [p, c, d, s] = await Promise.all([planList(), courseList(), daysList(), settingsGet()])
+      const [p, c, d, s, f] = await Promise.all([planList(), courseList(), daysList(), settingsGet(), focusList()])
       setPlans(p)
       setCourses(c)
       setDays(d)
       setSettings(s)
+      setFocusLog(f)
     } catch (err) {
       setSnackbar({ open: true, message: ipcErrorMessage(err), severity: 'error' })
     }
@@ -275,9 +298,30 @@ const App: React.FC = () => {
     return off
   }, [refreshUni])
 
-  // ===== V4.1 阶段 4：挂件「设置」按钮 → 唤起本窗口并打开设置页 =====
+  // ===== V4.14 M→R：数据变更（挂件快捷添加等写入侧）→ 重拉 =====
+  // ★ 补上「挂件→主」这一侧：主→挂件早就通了（下方 notifyWidget 那个 effect），
+  //   但反方向缺失 —— 挂件快捷添加落盘后主窗口 state 是旧的，直到重载才同步。
+  //   注意只重拉**数据**（refreshAll），不碰 refreshUni：院校与这是两条独立的链。
+  //
+  // ★ 已核实的级联（无害，故不额外加防重入）：
+  //   refreshAll → setPlans/setDays 新数组引用 → 下方 useEffect([plans,courses,days])
+  //   → notifyWidget() → 挂件多一次 load()。挂件自己写完本就已 load() 一次，
+  //   本次只是从一次变两次；load() 里的 focusRunning:false 会被其同步 effect
+  //   立刻按 focusActive 纠正，不会打断专注计时。
   useEffect(() => {
-    return onOpenSettings(() => {
+    const off = onDataUpdated(() => {
+      void refreshAll()
+    })
+    return off
+  }, [refreshAll])
+
+  // ===== V4.1 阶段 4：挂件「设置」按钮 → 唤起本窗口并打开设置页 =====
+  // ★ V4.11：带 section —— 挂件 ⚙ 要求直达「常规」页的「桌面挂件」分区。
+  //   section 是「一次性意图」而非持久状态：每次收到事件都覆盖，
+  //   用户随后自己切页不会被下一次无关的 openSettings 拽回去。
+  useEffect(() => {
+    return onOpenSettings((payload) => {
+      setSettingsSection(payload?.section === 'widget' ? 'widget' : null)
       setSettingsOpen(true)
     })
   }, [])
@@ -362,6 +406,17 @@ const App: React.FC = () => {
       showSnackbar(ipcErrorMessage(err), 'error')
     }
   }
+
+  // ===== V3 T04：主体区毛玻璃底衬的图片来源 =====
+  //优先级与 hero 通栏（UniversityHeroCard.tsx:163-166）逐字一致，避免两处观感分裂：
+  //   自定义背景图（不受 bgImageEnabled 约束） > 今日院校校园图（需开关开启） > 无图
+  // 空串而非 null：BodyBackdrop 以 src === '' 判定「无图」。
+  const bodyBackdropSrc = useMemo((): string => {
+    const custom = uiPrefs?.customBgPath ?? null
+    if (custom) return themeImageUrl(custom)
+    const uniImg = (uiPrefs?.bgImageEnabled ?? true) ? todayUni?.image?.url ?? null : null
+    return uniImg ?? ''
+  }, [uiPrefs?.customBgPath, uiPrefs?.bgImageEnabled, todayUni?.image?.url])
 
   const handleNextQuote = (): void => {
     setOverrideQuote(pickRandomExcept(displayQuote.id))
@@ -573,6 +628,8 @@ const App: React.FC = () => {
 
         {/* ===== 主体两栏 ===== */}
         <Box className="main-body">
+          {/*毛玻璃底衬：卡片背后必须有可模糊的内容，否则「模糊强度」滑块无任何可见反馈 */}
+          <BodyBackdrop src={bodyBackdropSrc} />
           {/* ---------- 左栏 ---------- */}
           <Box className="col-left">
             <Box className="card sched" sx={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
@@ -623,29 +680,98 @@ const App: React.FC = () => {
 
           {/* ---------- 右栏 ---------- */}
           <Box className="col-right">
-            <Box className="card" sx={{ flex: '0 0 auto' }}>
+            {/* V4.16：专注时长卡（挂件计时 session 落盘 → 周/月统计图）。
+                ★ 三卡分配策略：专注 2.3 / 倒计日 1 / 前沿 1，flex-basis 均为 0
+                  （「先按 0 起点按比例瓜分剩余空间」）。专注卡占比最高是因为
+                  它的图表 + 统计位是**不可内部滚动**的整块内容，而另两卡是
+                  滚动列表（card-bd overflow:auto），压缩它们不丢信息。
+                ★ minHeight 用 clamp 的原因同倒计日卡：矮窗下三卡下限之和不得超出
+                  右栏可用高度 —— min-height 在 flex 容器里是刚性下限，flex-shrink
+                  突破不了（2026-10-06 实机取证：两卡写死 120/132 时右栏溢出 97px）。
+                ★ 2026-10-18 headless Edge 四档实测（scripts/probe-focus-card.cjs）：
+                  右栏溢出四档全部 0px，三卡均处 flex 分配区、无一被下限顶住；
+                  专注卡内容实测 233px（卡头 37 + 卡身 196）——flex 取 1.8 时
+                  640/760/860 三档卡内滚动 63/41/31px（统计位被切出可视区），
+                  提到 2.3 后 760/860/1080 三档装入（余量约 10/33/127px），
+                  640 档滚动收窄至 40px；≤600px 时右栏整栏滚动（v3.css media），本就接受。 */}
+            <Box
+              className="card"
+              sx={{
+                flex: '2.3 1 0',
+                minHeight: 'clamp(96px, 12vh, 168px)',
+                display: 'flex',
+                flexDirection: 'column'
+              }}
+            >
+              <Box className="card-hd">
+                <Box component="h3" sx={{ mr: 1 }}>
+                  ⏱ 专注时长
+                </Box>
+                <Box className="hd-sub">挂件专注 · 自动记录</Box>
+              </Box>
+              <Box className="card-bd scroll" sx={{ flex: 1, minHeight: 0, overflow: 'auto' }}>
+                <FocusSection log={focusLog} today={today} />
+              </Box>
+            </Box>
+
+            {/* 倒计时卡限高：原本 flex:0 0 auto + 内部 5 条 × 101px ≈ 693px，
+                在 760px 高窗口下把右栏占满，下方「前沿方向」卡被压成 1px（实测）。
+                改为 flex 收缩 + 卡内滚动：倒计时多时自身内部滚动，
+                保证下方卡始终拿到可用高度。
+                ★★ 第二批修正：原flex 值为 0 1 auto + maxHeight:46%，
+                  46% 是「按右栏总高」而非「按剩余空间」，在 640 最小窗口下
+                  46%×285=131 与前沿卡 min-height:150 相加仍超出可用高度 8px。
+                  改为两卡都用 flex:1 1 0 + 各自 min-height 的纯分配：
+                  flex-basis:0 表示「先按0 起点瓜分剩余空间」，两卡严格等分，
+                  min-height 作为各自内容下限兜底（120+132+12=264 < 285）。 */}
+            <Box
+              className="card"
+              sx={{
+                flex: '1 1 0',
+                // ★ 与前沿卡同理：下限必须随视口收缩，否则两卡下限之和 > 可用高度时必溢出。
+                //   取 52px（略小于前沿卡的 64）：倒计时列表可滚动，头部完整即可。
+                minHeight: 'clamp(52px, 7vh, 120px)',
+                display: 'flex',
+                flexDirection: 'column'
+              }}
+            >
               <Box className="card-hd">
                 <Box component="h3" sx={{ mr: 1 }}>
                   ⏳ 倒计日
                 </Box>
               </Box>
-              <Box className="card-bd">
+              <Box className="card-bd scroll" sx={{ flex: 1, minHeight: 0, overflow: 'auto' }}>
                 <CountdownSection days={days} onRefresh={refreshAll} onSnackbar={showSnackbar} />
               </Box>
             </Box>
 
-            {/* V4：兜底年份提示（该年放假安排未发布 → 仅按公历固定假日兜底显示） */}
-            {holiday && holiday.fallbackYears.length > 0 ? (
-              <Box className="holiday-note">
-                <b>{holiday.fallbackYears.join('、')} 年放假安排未发布</b>
-                <span>
-                  已按兜底规则显示：仅含公历固定假日（1 月 1 日、5 月 1-2 日、10 月 1-3 日），不含调休；正式安排发布后可在设置页「节假日与校历」手动调整。
-                </span>
-              </Box>
-            ) : null}
-
-            {/* V4：{专业名}领域前沿方向（T06 布局保持：常驻展示，取消分段切换） */}
-            <Box className="card" sx={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
+            {/* V4：{专业名}领域前沿方向（T06 布局保持：常驻展示，取消分段切换）
+                ★ 与倒计时卡对称改为 flex:1 1 0 + clamp 下限（修正见下方 @media）。 */}
+            {/* ★★★ 2026-10-06 实机取证后修正 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+                原写死 minHeight: 132，配套倒计时卡 minHeight: 120。
+                静态推算以为「120+132+gap 12=264 < 主体285」够用，
+                但实机截图量到（scripts/shot-ui.cjs，最小窗 1024×640）：
+                  右栏 clientHeight=377 / scrollHeight=474 → **溢出 97px**；
+                  两卡实际停在 120 / 132 —— 正是各自的下限，谁也降不下去。
+                根因：**min-height 在 flex 容器里是刚性下限，flex-shrink 不能突破**。
+                「flex:1 1 0 + 小 min-height」并不等于「可任意压缩」，
+                容器高度低于两者下限之和时必然溢出 —— 我此前把这一点想当然了。
+                正解：下限必须**随视口高度一同收缩**，即改用 clamp：
+                  clamp(72px, 9vh, 132px) → 640 高时= 57.6→被下限 72 顶住，
+                  1080 高时 = 97px，仍高于 72，两档都留出可读空间。
+                配合 CSS 侧 @media (max-height:720px) 把下限进一步压到 56/64px。
+                ⚠️ 这次的教训比修复本身更重要：此前「overflowY=0」的结论来自
+                  **骨架类名写错**的截图（.hero-card，项目里不存在），
+                  hero 只占63px 才让溢出被掩盖。实机取证的骨架必须逐字对齐真实组件。 */}
+            <Box
+              className="card"
+              sx={{
+                flex: '1 1 0',
+                minHeight: 'clamp(64px, 9vh, 132px)',
+                display: 'flex',
+                flexDirection: 'column'
+              }}
+            >
               <Box className="card-hd">
                 <Box component="h3" sx={{ mr: 1 }}>
                   📡 {fieldTitle}
@@ -656,8 +782,11 @@ const App: React.FC = () => {
                 {fieldDirections.length > 0 ? (
                   <FieldDirectionCard fields={fieldDirections} note={fieldNote} />
                 ) : (
-                  // 该专业尚无前沿方向数据：显示空态，**不回退**内置 6 条（那是通信方向，跨专业显示属错误数据）
-                  <Box sx={{ color: 'var(--muted)', fontSize: 12.5, py: 1 }}>本专业前沿方向待录入</Box>
+                  // 该专业尚无前沿方向数据：显示空态，**不回退**内置 6 条（那是通信方向，跨专业显示属错误数据）。
+                  // ★ 字号原为 12.5，属阶梯外的私货档位：与 --fs-sm 只差 0.5px，
+                  //   却让「全站字号只有 11/12/13/14/16 等几档」这个约束形同虚设。
+                  //   空态提示本就是弱信息，降到 12px 无视觉损失。
+                  <Box sx={{ color: 'var(--muted)', fontSize: 'var(--fs-sm)', py: 1 }}>本专业前沿方向待录入</Box>
                 )}
               </Box>
             </Box>
@@ -697,8 +826,19 @@ const App: React.FC = () => {
           PaperProps={{ sx: { height: '88vh' } }}
         >
           <DialogTitle>设置</DialogTitle>
-          <DialogContent dividers sx={{ p: 0 }}>
-            <SettingsView settings={settings} onRefresh={refreshAll} onSnackbar={showSnackbar} />
+          {/* ★★ Paper 高度只给到 Dialog 一层，DialogContent 内还有一层内容区。
+              这层必须 display:flex + flexDirection:column，否则子元素 .v3-settings
+              的 flex:1 没有参照系，高度约束落空（这正是 v3-settings 双重算高的根因）。
+              同时关掉 DialogContent 自带的 overflow:auto —— 滚动已由
+              .v3-settings 内部各页签负责，外层再滚会出现双滚动条。 */}
+          <DialogContent dividers sx={{ p: 0, display: 'flex', flexDirection: 'column', minHeight: 0, overflow: 'hidden' }}>
+            <SettingsView
+              settings={settings}
+              onRefresh={refreshAll}
+              onSnackbar={showSnackbar}
+              initialTab={settingsSection === 'widget' ? 'gen' : 'skin'}
+              focusSection={settingsSection}
+            />
           </DialogContent>
           <DialogActions>
             <Button onClick={() => setSettingsOpen(false)}>关闭</Button>

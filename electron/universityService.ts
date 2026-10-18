@@ -387,7 +387,10 @@ export async function getDisciplineSnapshot(
     current,
     today,
     fieldDirections: Array.isArray(library.fieldDirections) ? library.fieldDirections : [],
-    tierByUniversity
+    tierByUniversity,
+    // ★ V4.13：把「实际加载到的库版本」如实回传，供设置页显示。
+    //   取 library.version（人读标签）而非 libRevision（纯 token，不可读）。
+    libraryVersion: typeof library.version === 'string' ? library.version : undefined
   }
 }
 

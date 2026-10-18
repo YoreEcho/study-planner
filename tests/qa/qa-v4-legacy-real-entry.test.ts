@@ -295,8 +295,8 @@ describe('QA-V4 专业隔离未被回归：非默认专业不得读 legacy', () 
       expect(ids).not.toContain('legacy-pinned')
       expect(ids).not.toContain('legacy-beta')
       expect(ids).not.toContain('legacy-mine')
-      // 读到的必须是 0812 种子（35 所）
-      expect(ids).toHaveLength(35)
+      // 读到的必须是 0812 种子（51 所）
+      expect(ids).toHaveLength(51)
       // 且 0812 的状态 / 配色也不该被 legacy 污染
       expect(store.readUniversityState().pin.universityId).toBeNull()
       expect(store.readBrandOverrides()['legacy-pinned']).toBeUndefined()
@@ -311,7 +311,7 @@ describe('QA-V4 专业隔离未被回归：非默认专业不得读 legacy', () 
     try {
       const ids = store.readUniversities().map((u) => u.id)
       expect(ids).not.toContain('legacy-pinned')
-      expect(ids).toHaveLength(47) // 0816 种子
+      expect(ids).toHaveLength(50) // 0816 种子
     } finally {
       fs.rmSync(CODE_FILE(), { force: true })
     }

@@ -1,8 +1,8 @@
 {
   "version": "2026.10-0816 r3",
-  "updatedAt": "2026-10-04",
-  "libRevision": "2",
-  "revision": "2026.10 rev.2 — 2026-10-04：0816 测绘库由 N=20 放宽到 N=40，新增 22 所（22 所），规模 25 → 47。新增依据为 BCMR2026 测绘工程专业榜 rank 21-40 的 B+ 档院校（证据见 docs/survey-bcmr-2026.json）。新增条目 inRotation 按现行口径（轮播池 = 入选 − 军队院校）处理，军队院校 2 所不进池。",
+  "updatedAt": "2026-10-05",
+  "libRevision": "3",
+  "revision": "2026.10 rev.2 — 2026-10-04：0816 测绘库由 N=20 放宽到 N=40，新增 22 所（22 所），规模 25 → 47。新增依据为 BCMR2026 测绘工程专业榜 rank 21-40 的 B+ 档院校（证据见 docs/survey-bcmr-2026.json）。新增条目 inRotation 按现行口径（轮播池 = 入选 − 军队院校）处理，军队院校 2 所不进池。 【2026-10-05 rev.4】院校库扩容：入选名次线由 N=40 放宽到 N=44（四专业各自取达到 ≥50 所所需的最小名次线），本库由 47 所扩到 50 所，新增 3 所。档位仍由 public/discipline-rankings.json 运行时推导，本文件不写 tier。新增条目的软科名次取自 evidence（BCMR2026 / BCSR2025 榜单原文）；第四轮学科评估档位按官方名单逐条核对，官方名单未收录者置 null。",
   "source": {
     "discipline": {
       "name": "教育部第四轮学科评估 · 0816 测绘科学与技术",
@@ -39,7 +39,7 @@
     "tier": "档位（core = BCMR2026 评级 A+、standard = A、extended = 无 BCMR 评级但被 GRAS/BCSR 收录）由 public/discipline-rankings.json 在运行时按 rankingPolicy.tier 推导，本文件不写 tier 字段，避免与证据库产生第二处真值来源。界面在每个院校卡片上并列显示「专业排名」（BCMR2026）与「学科排名」（BCSR2025）两个数字，不合成综合名次、不择一覆盖；其中兰州交通大学无 BCMR 名次、信息工程大学/中山大学/北京大学无 BCMR 名次，对应一侧留空并注明。"
   },
   "rotation": {
-    "poolSize": 44,
+    "poolSize": 47,
     "libraryOnly": 3,
     "excluded": [
       "neu",
@@ -1807,6 +1807,132 @@
         "rank": 24,
         "percentile": null,
         "year": 2025
+      }
+    },
+    {
+      "id": "jou",
+      "name": "江苏海洋大学",
+      "enName": "Jiangsu Ocean University",
+      "motto": "严师尊道、明德至善",
+      "location": "江苏·连云港",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "未取得可核查的官方配色，渲染时使用 #003690 兜底色",
+      "colorCalibrated": false,
+      "intro": "测绘学科由海洋技术与测绘学院承载（sgg.jou.edu.cn，已核实），前身可追溯至 1958 年的矿山测量专业教学。测绘科学与技术为江苏省重点建设学科，设测绘工程、地理信息科学、遥感科学与技术等本科专业，拥有测绘工程专业硕士学位授予权，以海洋测绘为特色。第四轮学科评估未进入 0816 公布名单。",
+      "strengths": [
+        "海洋测绘与海域空间信息",
+        "遥感科学与技术（含海洋遥感）",
+        "地理信息科学"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.jou.edu.cn/"
+        },
+        {
+          "label": "海洋技术与测绘学院",
+          "url": "https://sgg.jou.edu.cn/"
+        }
+      ],
+      "notes": "入选依据为 BCMR2026 测绘工程全国第 42（B+ 档，30.7 分）。第四轮 0816 公布的前 70%（23 所）名单无该校，disciplineLevel 置 null（三源转载的官方表格一致核对）。motto「严师尊道、明德至善」取自学校信息公开网 xxgk.jou.edu.cn 高质量发展大会通告；enName 取自校名通行官方译名 Jiangsu Ocean University。intro 与 strengths 依据学院官网简介 sgg.jou.edu.cn/xygk/xyjj.htm（江苏省重点建设学科、专业与学位点设置、海洋特色导向）。未核实：QS 名次、官方 VI 配色、BCSR2025 名次（无则 notRanked）。无 GRAS 名次字段。",
+      "ruanke": {
+        "rank": null,
+        "percentile": null,
+        "year": 2025,
+        "notRanked": true
+      }
+    },
+    {
+      "id": "usts",
+      "name": "苏州科技大学",
+      "enName": "Suzhou University of Science and Technology",
+      "motto": "致远至恒、务学悟真",
+      "location": "江苏·苏州",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "未取得可核查的官方配色，渲染时使用 #003690 兜底色",
+      "colorCalibrated": false,
+      "intro": "测绘学科由地理科学与测绘工程学院承载（gsge.usts.edu.cn，已核实）。测绘工程专业已通过国际工程教育认证，2025 年通过省一流建设专业评审；学院负责资源与环境（测绘工程）专业硕士培养，设资源环境遥感、地理信息智能服务与地图制图、智慧导航与三维建模三个方向。第四轮学科评估未进入 0816 公布名单。",
+      "strengths": [
+        "资源环境遥感技术与应用",
+        "地理信息智能服务与地图制图",
+        "智慧导航与三维建模技术"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.usts.edu.cn/"
+        },
+        {
+          "label": "地理科学与测绘工程学院",
+          "url": "https://gsge.usts.edu.cn/"
+        }
+      ],
+      "notes": "入选依据为 BCMR2026 测绘工程全国第 42（B+ 档，30.7 分）。第四轮 0816 公布的前 70%（23 所）名单无该校，disciplineLevel 置 null（三源转载的官方表格一致核对）。motto「致远至恒、务学悟真」与 enName「Suzhou University of Science and Technology」取自学校信息公开网章程页 xxgk.usts.edu.cn/info/1035/1006.htm（官方出处）。intro 依据学院官网简介 gsge.usts.edu.cn/xygk/xyjj.htm；strengths 三项直接取自学院官网资源与环境（测绘工程）学科简介 gsge.usts.edu.cn/info/1169/3417.htm 公布的三个研究方向。未核实：QS 名次、官方 VI 配色、BCSR2025 名次（无则 notRanked）。无 GRAS 名次字段。",
+      "ruanke": {
+        "rank": null,
+        "percentile": null,
+        "year": 2025,
+        "notRanked": true
+      }
+    },
+    {
+      "id": "ecjtu",
+      "name": "华东交通大学",
+      "enName": "East China Jiaotong University",
+      "motto": "日新其德、止于至善",
+      "location": "江西·南昌",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "未取得可核查的官方配色，渲染时使用 #003690 兜底色",
+      "colorCalibrated": false,
+      "intro": "测绘学科现由交通运输工程学院承载（ysxy.ecjtu.edu.cn，已核实），测绘工程专业 2005 年创办、2014 年起招收硕士研究生，2021 年转入资源与环境（测绘工程）专业学位点。培养方案设卫星大地测量和遥感、交通地理信息两个方向，依托学校交通特色面向交通基础设施监测与交通地理信息应用。第四轮学科评估未进入 0816 公布名单。",
+      "strengths": [
+        "卫星大地测量和遥感",
+        "交通地理信息",
+        "摄影测量与遥感技术"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.ecjtu.edu.cn/"
+        },
+        {
+          "label": "交通运输工程学院",
+          "url": "https://ysxy.ecjtu.edu.cn/"
+        }
+      ],
+      "notes": "入选依据为 BCMR2026 测绘工程全国第 44（B+ 档，30.3 分）。第四轮 0816 公布的前 70%（23 所）名单无该校，disciplineLevel 置 null（三源转载的官方表格一致核对）。motto「日新其德、止于至善」与 enName「East China Jiaotong University」取自学校官网学校简介页 ecjtu.edu.cn/gyjd/xxjj1.htm 及《华东交通大学章程》（官方出处）。intro 与 strengths 依据交通运输工程学院官网测绘工程专业学位硕士研究生培养方案 ysxy.ecjtu.edu.cn/info/1044/4218.htm（2014 年首次招硕、2021 年转资源与环境测绘工程方向、两个研究方向、实验室与设备）。未核实：QS 名次、官方 VI 配色、BCSR2025 名次（无则 notRanked）。无 GRAS 名次字段。",
+      "ruanke": {
+        "rank": null,
+        "percentile": null,
+        "year": 2025,
+        "notRanked": true
       }
     }
   ]

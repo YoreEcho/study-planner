@@ -26,7 +26,7 @@ const PUBLIC_DIR = path.resolve(process.cwd(), 'public')
 const libPath = (code: string): string => path.join(DATA, `universities-${code}.json`)
 
 /** 0812 种子规模：2026-10-02 放宽到 20 后为 35 所（口径变更 → 需同步更新 public/universities-0812.json） */
-const SEED_0812_COUNT = 35
+const SEED_0812_COUNT = 51
 const statePath = (code: string): string => path.join(DATA, `university-state-${code}.json`)
 const overridePath = (code: string): string => path.join(DATA, `university-brand-overrides-${code}.json`)
 const LIB_LEGACY = path.join(DATA, 'universities.json')

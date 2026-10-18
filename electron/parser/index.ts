@@ -4,7 +4,9 @@
  * 纯核心模块，禁止 import electron
  * V2：jpg/jpeg/png → imageParser（tesseract OCR，只出文本行；langPath 等经 ocrOpts 注入）
  */
+import fs from 'node:fs'
 import type { DocxParseResult, OcrProgressEvent, XlsxParseResult } from '../../src/types'
+import { rebuildTimetableGrid } from '../ocrGrid'
 import { parseDocx } from './docxParser'
 import { parseXlsx } from './xlsxParser'
 import { parseCsv } from './csvParser'
@@ -13,7 +15,7 @@ import type { OcrRuntimeOptions } from './imageParser'
 
 export interface ParsedContent {
   textLines: string[] // 全部文本行（docx 段落 / xlsx 行拼接 / pdf 聚合行 / OCR 文本行）
-  tables: string[][][] // 全部表格（docx <table> / xlsx sheets 展开为表；pdf/image 为空）
+  tables: string[][][] // 全部表格（docx <table> / xlsx sheets 展开；**image 由 OCR 坐标重建**）
   sheets: { name: string; rows: string[][] }[] // xlsx 原始 sheet 结构（课表 grid 解析用）
   kind: 'docx' | 'xlsx' | 'pdf' | 'image'
 }
@@ -54,16 +56,28 @@ export async function parseByExt(filePath: string, ocrOpts?: OcrRouteOptions): P
     if (!ocrOpts || !ocrOpts.langPath) {
       throw new Error('图片解析缺少 OCR 配置（langPath），请通过导入向导重新发起')
     }
-    // 动态 import：非 OCR 路径（含全部既有单测）不加载 tesseract.js
+    // 动态 import：非OCR 路径（含全部既有单测）不加载 tesseract.js
     const { ocrImage } = await import('./imageParser')
-    const textLines = await ocrImage(filePath, {
+    const ocr = await ocrImage(filePath, {
       langPath: ocrOpts.langPath,
       workerPath: ocrOpts.workerPath,
       corePath: ocrOpts.corePath,
       onProgress: (stage, progress, message) =>
         ocrOpts.onOcrProgress?.({ taskId: ocrOpts.taskId ?? '', stage, progress, message })
     })
-    return { textLines, tables: [], sheets: [], kind: 'image' }
+
+    // ★★ V4.3.4：图片路径必须把**坐标**还原成二维表 ★★
+    //旧实现恒返回 { tables: [], sheets: [] }，导致 ipc.ts 的
+    // `if (tables.length === 0)` 命中→ 降级 ruleEngine 逐行匹配，
+    // 而课表截图的星期在**表头列**上、单元格文本里没有星期 → 三模式全灭 → 0 条。
+    // 现改为：用词元 bbox 重建网格，喂给早已存在的 parseCourseTable。
+    // 重建失败（非课表截图 / OCR 无 words）时才回落到 textLines。
+    const tables: string[][][] = []
+    if (ocr.words && ocr.words.length > 0) {
+      const { table } = rebuildTimetableGrid(ocr.words, fs.readFileSync(filePath))
+      if (table) tables.push(table)
+    }
+    return { textLines: ocr.textLines, tables, sheets: [], kind: 'image' }
   }
 
   throw new Error(`不支持的文件类型 .${ext}（仅支持 .docx / .xlsx / .xls / .xlsm / .csv / .pdf / .jpg / .png）`)

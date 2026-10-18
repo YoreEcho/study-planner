@@ -56,6 +56,9 @@ const CountdownSection: React.FC<CountdownSectionProps> = ({ days, onRefresh, on
   const [editing, setEditing] = useState<ImportantDay | null>(null)
   const [form, setForm] = useState<DayForm>(emptyForm)
   const [formError, setFormError] = useState<string>('')
+  /** 管理弹窗里「已过期 N 项」区的展开态。**默认 false = 收起**：
+      已过条目不应默认占据列表，但也绝不能彻底消失（见下方 pastDays 注释）。 */
+  const [pastOpen, setPastOpen] = useState<boolean>(false)
 
   /** 排序 + 分档：今天置顶 → 剩余天数升序（已过期排最后）→ 取前 5 */
   const upcoming = useMemo(() => buildCountdownItems(days, today, 5), [days, today])
@@ -64,6 +67,7 @@ const CountdownSection: React.FC<CountdownSectionProps> = ({ days, onRefresh, on
     setEditing(null)
     setForm(emptyForm)
     setFormError('')
+    setPastOpen(false)
     setManageOpen(true)
   }
 
@@ -71,6 +75,7 @@ const CountdownSection: React.FC<CountdownSectionProps> = ({ days, onRefresh, on
     setEditing(day)
     setForm({ name: day.name, date: day.date, repeatYearly: day.repeatYearly })
     setFormError('')
+    setPastOpen(false)
     setManageOpen(true)
   }
 
@@ -104,14 +109,92 @@ const CountdownSection: React.FC<CountdownSectionProps> = ({ days, onRefresh, on
     }
   }
 
-  const handleDelete = async (day: ImportantDay): Promise<void> => {
-    try {
-      await daysDelete(day.id)
-      onSnackbar('已删除', 'success')
-      await onRefresh()
-    } catch (err) {
-      onSnackbar(ipcErrorMessage(err), 'error')
-    }
+  /** ★ 待确认删除的目标；null = 未打开确认框。
+ *  原实现点删除图标直接 daysDelete，无任何二次确认 —— 而倒计日是用户手写的
+ *  「高考 / 复试 / 报名截止」类不可再生信息，误点一次数据就没了，
+ *  且删除后 snackbar 只说「已删除」，用户连删的是哪条都来不及看清。
+ *  改为显式确认，并在文案里回显「名称 + 日期」，让用户能确认删的是哪条。 */
+const [pendingDelete, setPendingDelete] = useState<ImportantDay | null>(null)
+
+const handleDelete = async (): Promise<void> => {
+  if (pendingDelete === null) return
+  const target = pendingDelete
+  try {
+    await daysDelete(target.id)
+    onSnackbar(`已删除「${target.name}」`, 'success')
+    setPendingDelete(null)
+    await onRefresh()
+  } catch (err) {
+    onSnackbar(ipcErrorMessage(err), 'error')
+  }
+}
+
+  /** ★ 管理弹窗列表的 remain 计算 —— 与原先内联在 map 里的实现**逐字同源**，
+   *   抽成函数只为让「未过期 / 已过期」两个列表复用同一判据，不改语义。
+   *
+   *   ⚠️ repeatYearly 条目的 t 取 null → remain 为 NaN → 按下面的判据**永远不会
+   *      被判为已过**，会一直留在未过期列表里。这是刻意保留的正确行为：年度重复
+   *      条目过期后会自动滚到未来最近的周年日，不存在"已过"一说。不要"顺手修"它。
+   *
+   *   ⚠️ 非法的 date 字符串同样得 NaN，同样不算已过 —— 与上同源。 */
+  const remainOf = (d: ImportantDay): number => {
+    const t = d.repeatYearly ? null : d.date
+    if (!t || !isValidDateStr(t)) return Number.NaN
+    const diff = Math.round(
+      (new Date(`${t}T00:00:00`).getTime() - new Date(`${today}T00:00:00`).getTime()) / 86400000
+    )
+    return diff
+  }
+
+  /** 未过期 / 已过期拆分，保持 days 原顺序（push 天然保序，与原先直接 map days 一致）。
+   *  已过 = remain 为有限数且 < 0；NaN（repeatYearly / 非法日期）归入未过期侧。 */
+  const activeDays: ImportantDay[] = []
+  const pastDays: ImportantDay[] = []
+  for (const d of days) {
+    const r = remainOf(d)
+    if (Number.isFinite(r) && r < 0) pastDays.push(d)
+    else activeDays.push(d)
+  }
+
+  /** 单行渲染（未过期 / 已过期两个列表共用，样式与原先完全一致：徽章 + 编辑/删除照旧）。 */
+  const renderDayRow = (d: ImportantDay): React.ReactElement => {
+    const remain = remainOf(d)
+    const tier = resolveCountdownTier(remain)
+    return (
+      <ListItem key={d.id} divider sx={{ pr: 10 }}>
+        <ListItemText
+          primary={
+            <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5 }}>
+              {d.name}
+              {Number.isFinite(remain) && (
+                <span className={`cd-badge ${tier}`}>{countdownTierLabel(tier)}</span>
+              )}
+            </Box>
+          }
+          secondary={`${d.date}${d.repeatYearly ? ' · 每年重复' : ''}`}
+        />
+        <ListItemSecondaryAction>
+          <Tooltip title="编辑">
+            <IconButton size="small" onClick={() => openEdit(d)}>
+              <EditIcon fontSize="small" />
+            </IconButton>
+          </Tooltip>
+          <Tooltip title="删除">
+            {/* ★ 图标改危险色：删除按钮与其余「编辑」并排同色时，
+                用户的直觉是「两个同级操作」，手滑的概率显著高于
+                按钮本身有破坏性暗示时。color="error" 是最低成本的区分。 */}
+            <IconButton
+              size="small"
+              color="error"
+              aria-label={`删除${d.name}`}
+              onClick={() => setPendingDelete(d)}
+            >
+              <DeleteIcon fontSize="small" />
+            </IconButton>
+          </Tooltip>
+        </ListItemSecondaryAction>
+      </ListItem>
+    )
   }
 
   return (
@@ -203,47 +286,48 @@ const CountdownSection: React.FC<CountdownSectionProps> = ({ days, onRefresh, on
             />
             {days.length > 0 && (
               <Box>
-                <Box className="cd-manage-title">全部重要日子（{days.length}）</Box>
-                <List dense disablePadding sx={{ maxHeight: 240, overflow: 'auto' }}>
-                  {days.map((d) => {
-                    const remain = (() => {
-                      const t = d.repeatYearly ? null : d.date
-                      if (!t || !isValidDateStr(t)) return Number.NaN
-                      const diff = Math.round(
-                        (new Date(`${t}T00:00:00`).getTime() - new Date(`${today}T00:00:00`).getTime()) / 86400000
-                      )
-                      return diff
-                    })()
-                    const tier = resolveCountdownTier(remain)
-                    return (
-                      <ListItem key={d.id} divider sx={{ pr: 10 }}>
-                        <ListItemText
-                          primary={
-                            <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5 }}>
-                              {d.name}
-                              {Number.isFinite(remain) && (
-                                <span className={`cd-badge ${tier}`}>{countdownTierLabel(tier)}</span>
-                              )}
-                            </Box>
-                          }
-                          secondary={`${d.date}${d.repeatYearly ? ' · 每年重复' : ''}`}
-                        />
-                        <ListItemSecondaryAction>
-                          <Tooltip title="编辑">
-                            <IconButton size="small" onClick={() => openEdit(d)}>
-                              <EditIcon fontSize="small" />
-                            </IconButton>
-                          </Tooltip>
-                          <Tooltip title="删除">
-                            <IconButton size="small" onClick={() => void handleDelete(d)}>
-                              <DeleteIcon fontSize="small" />
-                            </IconButton>
-                          </Tooltip>
-                        </ListItemSecondaryAction>
-                      </ListItem>
-                    )
-                  })}
-                </List>
+                {activeDays.length > 0 && (
+                  <>
+                    <Box className="cd-manage-title">全部重要日子（{activeDays.length}）</Box>
+                    <List dense disablePadding sx={{ maxHeight: 240, overflow: 'auto' }}>
+                      {activeDays.map(renderDayRow)}
+                    </List>
+                  </>
+                )}
+
+                {/* ★★ 已过期条目默认收起，而非彻底消失 ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+                    这个弹窗是删除/编辑倒计日的**唯一入口**。若直接把已过条目过滤掉、
+                    不给任何查看途径，用户将再也无法删除它们，且它们会随每个过去的
+                    考试/生日无限累积、永久不可见。所以「不显示」必须做成默认收起。
+
+                    ★ 行内文案用「已过期 N 项」而不是「已过 N 项」：与卡片徽章的
+                      「已过」保持口径差，避免用户以为这里是另一个过滤条件。 */}
+                {pastDays.length > 0 && (
+                  <Box sx={{ mt: activeDays.length > 0 ? 1 : 0 }}>
+                    <Button
+                      size="small"
+                      color="inherit"
+                      aria-expanded={pastOpen}
+                      onClick={() => setPastOpen((v) => !v)}
+                      sx={{
+                        textTransform: 'none',
+                        color: 'var(--muted)',
+                        fontSize: 'var(--fs-sm)',
+                        fontWeight: 500,
+                        pl: 0,
+                        minWidth: 0
+                      }}
+                    >
+                      {pastOpen ? '▾' : '▸'} 已过期 {pastDays.length} 项 ·{' '}
+                      {pastOpen ? '点击收起' : '点击查看'}
+                    </Button>
+                    {pastOpen && (
+                      <List dense disablePadding sx={{ maxHeight: 240, overflow: 'auto' }}>
+                        {pastDays.map(renderDayRow)}
+                      </List>
+                    )}
+                  </Box>
+                )}
               </Box>
             )}
           </Box>
@@ -252,6 +336,40 @@ const CountdownSection: React.FC<CountdownSectionProps> = ({ days, onRefresh, on
           <Button onClick={() => setManageOpen(false)}>取消</Button>
           <Button variant="contained" onClick={() => void handleSave()}>
             保存
+          </Button>
+        </DialogActions>
+      </Dialog>
+
+      {/* ★ 删除二次确认（2026-10-06 新增）。
+          文案必须回显「名称 + 日期」：倒计日列表里同名条目可能有多条
+          （如「报名截止」每年一条），只说「确定删除吗」用户无法判断删的是哪条。
+          错误按钮：MUI 约定破坏性操作的确认按钮用 color="error"，
+          不用 contained 蓝色主按钮 —— 蓝色在中文语境里读作「确定/进行」，
+          与「不可撤销」这个语义相反。 */}
+      <Dialog
+        open={pendingDelete !== null}
+        onClose={() => setPendingDelete(null)}
+        maxWidth="xs"
+        fullWidth
+        aria-labelledby="cd-delete-title"
+      >
+        <DialogTitle id="cd-delete-title">删除倒计日？</DialogTitle>
+        <DialogContent>
+          <Box sx={{ mt: 1 }}>
+            <Box sx={{ fontWeight: 700, color: 'var(--ink)' }}>
+              {pendingDelete?.name}
+            </Box>
+            <Box sx={{ mt: 0.5, color: 'var(--muted)' }}>
+              {pendingDelete ? formatChineseDate(pendingDelete.date) : ''}
+              {pendingDelete?.repeatYearly ? '（每年重复）' : ''}
+            </Box>
+            <Box sx={{ mt: 1.5, color: 'var(--danger)' }}>删除后不可恢复。</Box>
+          </Box>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setPendingDelete(null)}>取消</Button>
+          <Button variant="contained" color="error" onClick={() => void handleDelete()}>
+            删除
           </Button>
         </DialogActions>
       </Dialog>

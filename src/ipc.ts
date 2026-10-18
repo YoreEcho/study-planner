@@ -10,6 +10,7 @@ import type {
   DisciplineCatalog,
   DisciplineSnapshot,
   DisciplineSwitchResult,
+  FocusDayLog,
   HolidayKind,
   HolidaySnapshot,
   ImageImportResult,
@@ -36,6 +37,13 @@ import type {
 /** preload 暴露的 window.api 形状 */
 export interface ElectronApi {
   invoke(channel: string, ...args: unknown[]): Promise<unknown>
+  /**
+   * File 对象 → 磁盘绝对路径。
+   * ★ File.path 自 Electron 32 起被移除，拖拽取路径必须走这个；
+   *   非文件拖入会返回空串，调用方据此回退。
+   * ⚠️ 同步方法，不经 invoke 通道白名单。
+   */
+  getPathForFile?(file: File): string
   on(channel: string, callback: (payload: unknown) => void): () => void
 }
 
@@ -76,6 +84,13 @@ export const daysCreate = (input: Omit<ImportantDay, 'id' | 'createdAt'>): Promi
   invokeTyped<ImportantDay>('days:create', input)
 export const daysUpdate = (day: ImportantDay): Promise<ImportantDay> => invokeTyped<ImportantDay>('days:update', day)
 export const daysDelete = (id: string): Promise<{ ok: true }> => invokeTyped<{ ok: true }>('days:delete', { id })
+
+// ===== V4.16 专注时长 focus:*（2 个）=====
+/** 累加一段专注 session 的秒数（主进程取本地当天为键）；返回当日新的累计秒数 */
+export const focusAdd = (seconds: number): Promise<number> => invokeTyped<number>('focus:add', { seconds })
+
+/** 读取专注时长全表（按天累计秒数的稀疏表，键 YYYY-MM-DD） */
+export const focusList = (): Promise<FocusDayLog> => invokeTyped<FocusDayLog>('focus:list')
 
 // ===== settings =====
 export const settingsGet = (): Promise<Settings> => invokeTyped<Settings>('settings:get')
@@ -338,9 +353,14 @@ export const widgetSetInputMode = (enabled: boolean): Promise<void> =>
  *
  * ★ V4.3：底栏「主界面」此前调的是本函数且不带参，打开的是设置页 ——
  *   用户反馈「主界面打开是设置界面，不是主界面」。根因就是漏了这个参数。
+ *
+ * @param section V4.11：`'widget'` 让设置页额外滚动到「桌面挂件」分区
+ *   （挂件头部 ⚙ 用）。只对 target==='settings' 有意义。
  */
-export const widgetOpenSettings = (target: 'settings' | 'main' = 'settings'): Promise<void> =>
-  invokeTyped<void>('widget:openSettings', { target })
+export const widgetOpenSettings = (
+  target: 'settings' | 'main' = 'settings',
+  section?: 'widget'
+): Promise<void> => invokeTyped<void>('widget:openSettings', { target, section })
 
 /** 重置挂件位置到视觉稿默认值（设置页「重置位置」） */
 export const widgetResetPos = (): Promise<void> => invokeTyped<void>('widget:resetPos')
@@ -366,9 +386,39 @@ export function onWidgetRefresh(callback: () => void): () => void {
   return api().on('widget:refresh', () => callback())
 }
 
-/** 订阅「打开设置页」（M→R：app:openSettings；挂件「设置」按钮触发） */
-export function onOpenSettings(callback: () => void): () => void {
-  return api().on('app:openSettings', () => callback())
+/**
+ * 订阅「数据变更 → 重拉」（M→R：data:updated；**挂件→主** 方向）
+ *
+ * ★ 与 onWidgetRefresh 是相反方向、不可互换的一对 ━━━━━━━━━━━━━━━━━━━━━━━━━━
+ *   onWidgetRefresh 收 widget:refresh —— 主窗口写完数据后通知挂件重拉；
+ *   本函数收 data:updated —— 挂件写完数据后通知主窗口重拉。
+ *
+ *   根因：7 个写入 handler（plan:create/update/delete/bulkCreate +
+ *   days:create/update/delete）原先只落盘不通知，而主窗口的 plans/days 是
+ *   React state、只在挂载时拉一次。用户在挂件上快捷添加一条，主界面就停在
+ *   旧数据，直到手动重载才同步。
+ *
+ *   无 payload：主窗口的处理是「无脑重拉」（refreshAll()），不需要知道
+ *   是哪张表、哪一行变了 —— 四张表一起拉的代价远小于维护差量逻辑。
+ */
+export function onDataUpdated(callback: () => void): () => void {
+  return api().on('data:updated', () => callback())
+}
+
+/**
+ * 订阅「打开设置页」（M→R：app:openSettings；挂件「设置」按钮触发）
+ *
+ * ★ V4.11：payload 带 section，挂件 ⚙ 要求直达「常规」页的桌面挂件分区。
+ *   保持可选参数（`payload?`）而不是必填：老调用方与「不带 section 的 ⚙」
+ *   都还能正常工作，不至于因为主进程改了 emit 形状就白屏。
+ */
+export function onOpenSettings(
+  callback: (payload?: { section?: string | null }) => void
+): () => void {
+  return api().on('app:openSettings', (payload) => {
+    const p = payload as { section?: string | null } | null | undefined
+    callback({ section: p?.section ?? null })
+  })
 }
 
 /**

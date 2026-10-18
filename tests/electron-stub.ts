@@ -25,8 +25,26 @@ export const app = {
     if (name === 'userData') return `${testRoot()}/userData`
     return testRoot()
   },
+  /**
+   * ★★ 2026-10-06 修正：原为**硬编码** `/tmp/study-planner-test`（与 testRoot() 无关）。
+   *
+   * 后果是并发测试的真实竞态：种子院校库路径由 `getSeedPath` 拼出，
+   * 主选 = `${getAppPath()}/public/...`，备选 = `${cwd}/public/...`。
+   * 硬编码 getAppPath 让**所有 worker 的主选路径完全相同**，
+   * 而 `readUniversityLibrary` 命中种子时会把它**物化**（写盘）到用户库 ——
+   * 于是 N 个 worker 同时读同一份种子、同时往同一目标写，
+   * 谁先写完谁赢，后来者读到的是别人写下的库，断言随即随机失败。
+   *
+   * 这正是 tests/v4-rotation-gate.test.ts 的「C+ 及以上全部放行」用例
+   * 在全量并发下偶发失败、重跑即恢复的根因（该用例耗时 300ms+，恰好最容易被并发压到）。
+   *
+   * 修法：getAppPath 跟随 testRoot()，使 appPath 与 userData 落在**同一隔离根**下——
+   * 种子物化写入各worker 自己的目录，跨文件互不干扰。
+   * ⚠️ 必须保持向后兼容：未设 STUDY_PLANNER_TEST_ROOT 时返回值与改前逐字相同
+   *   （都是 /tmp/study-planner-test），不改变默认行为。
+   */
   getAppPath(): string {
-    return '/tmp/study-planner-test'
+    return testRoot()
   },
   getName(): string {
     return 'study-planner-test'

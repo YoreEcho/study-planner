@@ -107,16 +107,54 @@ interface SettingsViewProps {
   settings: Settings | null
   onRefresh: () => Promise<void>
   onSnackbar: (msg: string, severity?: 'success' | 'error' | 'info') => void
+  /**
+   * ★ V4.11：初始页签（挂件 ⚙ 直达「常规」页用）。
+   *
+   * 为什么用「初始值」而不是把 tab 完全受控：
+   *   受控意味着页签状态的所有权从组件内部转移到 App.tsx，而设置页里
+   *   `setTab` 有多处调用（导航点击等）。全受控要把这些全改成
+   *   `setTab(parentSetTab)`，收益仅是「能强制回弹」，代价是父子耦合。
+   *   本项目是**单窗口桌面应用**，设置页开合即销毁重建，
+   *   「初始值」已经能完整表达「这次要落在这一页」。
+   */
+  initialTab?: SettingsTab
+  /**
+   * ★ V4.11：需要滚动定位的分区锚点（目前只有 'widget' → #sec-widget）。
+   * 空/未给 → 只切页不滚动。分区 id 见各 .sec 上的 id 属性。
+   */
+  focusSection?: 'widget' | null
 }
 
 /** 页签标识 */
 type SettingsTab = 'skin' | 'lib' | 'gen'
 
-/** 应用版本（导航底部 / 状态栏展示） */
-const APP_VERSION_LABEL = '学习计划助手 v3.0-preview'
-const APP_VERSION_SHORT = 'v3.0-preview'
-/** 院校数据版本（与院校库文件版本一致） */
-const UNI_DATA_VERSION = '2026.09'
+/** focusSection → 分区 DOM id 的唯一映射（新增分区只改这里，别散落成硬编码字符串） */
+const SECTION_ANCHOR: Record<'widget', string> = { widget: 'sec-widget' }
+
+/**
+ * ★ V4.13（修 U1）：应用版本改为**编译期从 package.json 注入**，不再硬编码。
+ *
+ * 为什么必须改：此前写死 `'学习计划助手 v3.0-preview'`，而打包版本一路走到 4.3.4，
+ * 用户装的是 4.3.4、界面却显示 v3.0-preview —— 这类「自己骗自己」的文案会持续误导
+ * （包括我自己在写文档时都不敢直接引用界面上的版本号）。
+ *
+ * 注入方式见 `vite.config.ts` 的 `define` 与 `src/globals.d.ts` 的类型声明。
+ * 为什么不用 IPC：版本是构建期常量，且 `V3_INVOKE_CHANNELS` 的项数是被断言的冻结契约，
+ * 不该为一处展示文本新增通道。
+ */
+const APP_VERSION = __APP_VERSION__
+const APP_VERSION_LABEL = `学习计划助手 v${APP_VERSION}`
+const APP_VERSION_SHORT = `v${APP_VERSION}`
+
+/**
+ * 院校数据版本。
+ *
+ * ⚠️ 此前同样写死 `'2026.09'`，而四库种子早已是 `2026.10-08xx rN`（0816 更是 r3）。
+ * 现在改为**从当前专业实际加载到的库读**（`libraryVersion` state，随 `discGet` 一起更新），
+ * 读不到时显示 `UNI_DATA_VERSION_FALLBACK`（「未知（库未加载）」）
+ * —— 宁可承认不知道，也不显示一个与实际加载数据无关的串。
+ */
+const UNI_DATA_VERSION_FALLBACK = '未知（库未加载）'
 
 const SOUND_OPTIONS: { value: SoundId; label: string }[] = [
   { value: 'ding', label: '叮咚（清脆）' },
@@ -250,9 +288,35 @@ const NativeSelect: React.FC<{
   </select>
 )
 
-const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnackbar }) => {
+const SettingsView: React.FC<SettingsViewProps> = ({
+  settings,
+  onRefresh,
+  onSnackbar,
+  initialTab = 'skin',
+  focusSection = null
+}) => {
   // ===== 当前页签 =====
-  const [tab, setTab] = useState<SettingsTab>('skin')
+  // ★ V4.11：初值取 initialTab（挂件 ⚙ 用它落在「常规」页）
+  const [tab, setTab] = useState<SettingsTab>(initialTab)
+
+  /**
+   * ★ V4.11：滚动定位到指定分区（挂件 ⚙ → 常规页「桌面挂件」分区）。
+   *
+   * ★ 为什么必须依赖 [tab, focusSection] 而不是只在挂载时跑一次：
+   *   分区是**条件渲染**的（tab !== 'gen' 时整个常规页都不在 DOM 里）。
+   *   若在挂载同一 tick 内 scrollIntoView，getElementById 返回 null → 静默失败，
+   *   症状是「跳到常规页了但没滚过去」，且不报错、极难定位。
+   *   所以要等 tab 变成目标页之后再滚。
+   * ★ 滚动容器是 .content（v3.css 的 overflow:auto），scrollIntoView 会滚它。
+   */
+  useEffect(() => {
+    if (!focusSection) return
+    const anchor = SECTION_ANCHOR[focusSection]
+    if (!anchor) return
+    const el = document.getElementById(anchor)
+    if (!el) return
+    el.scrollIntoView({ block: 'start' })
+  }, [tab, focusSection])
 
   // ===== 提醒 / 节次（settings.json，6 字段内）=====
   const [advance, setAdvance] = useState<number>(10)
@@ -278,6 +342,12 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
   const [qsRefreshDue, setQsRefreshDue] = useState<boolean>(false)
   const [termSettings, setTermSettings] = useState<TermSettings | null>(null)
   const [todayUniversity, setTodayUniversity] = useState<University | null>(null)
+  /**
+   * ★ V4.13：当前专业实际加载到的院校库版本（`discGet().libraryVersion`）。
+   * null = 尚未加载 / 库无版本字段 → 界面显示 `UNI_DATA_VERSION_FALLBACK`，
+   * **绝不回落到某个写死的常量**（那正是本次要修的 U1 病根）。
+   */
+  const [libraryVersion, setLibraryVersion] = useState<string | null>(null)
 
   // ===== V3 第二批：开机自启（系统级）=====
   const [autoLaunch, setAutoLaunch] = useState<boolean>(false)
@@ -405,6 +475,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
       setUniversities(list)
       setCurrentDiscipline(snap.current)
       setTierMap(snap.tierByUniversity ?? {})
+      setLibraryVersion(snap.libraryVersion ?? null)
       const today = snap.today
       // today === null = 该专业院校库尚无数据（空库降级），属预期状态，不提示错误
       setTodayUniversity(today ? today.university : null)
@@ -1140,7 +1211,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
             <br />
             纯本地离线运行 · 数据存于本机
             <br />
-            院校数据版本 {UNI_DATA_VERSION}
+            院校数据版本 {libraryVersion ?? UNI_DATA_VERSION_FALLBACK}
           </div>
         </nav>
 
@@ -1225,7 +1296,12 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
                         <b style={{ color: 'var(--brand)' }}>90 天</b>
                         <span style={{ color: 'var(--brand-2)' }}>链接色 ↗</span>
                       </div>
-                      <div className="row" style={{ color: 'var(--muted)', fontSize: 11.5 }}>
+                      {/* 11.5 → var(--fs-micro)(11px)：色卡说明行的字号。
+                          11.5 同属阶梯外私货（比下限 11 大 0.5px），
+                          而这段文字是「解释 tint 色用途」的辅助说明，11px 足够。
+                          ⚠️ 不改小反而不合规的原因很实际：--fs-micro 是全站下限，
+                          再造一个 11.5 等于承认下限可以被随意突破。 */}
+                      <div className="row" style={{ color: 'var(--muted)', fontSize: 'var(--fs-micro)' }}>
                         卡片浅底用 tint 色，保证深色主色下文字仍可读
                       </div>
                     </div>
@@ -1255,15 +1331,29 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
                     锁定后不再随院校轮换变化。适合某些院校深色在浅色界面上偏暗、或需要统一视觉的场景。
                   </div>
                   <div className="swatches">
-                    {colorCards.map((card) => (
+                    {colorCards.map((card) => {
+                      // ★ 选中判定提到 map 回调内：原先内联在模板字符串里，
+                      //   下方的 style / aria-pressed 都要复用它，抽出来避免三处各判一次。
+                      const isSel =
+                        uiPrefs?.colorMode === 'fixed' && uiPrefs?.fixedColor?.hex === card.hex
+                      return (
                       <div
                         key={`${card.hex}-${card.name}`}
-                        className={`sw-card${
-                          uiPrefs?.colorMode === 'fixed' && uiPrefs?.fixedColor?.hex === card.hex ? ' sel' : ''
-                        }`}
+                        className={`sw-card${isSel ? ' sel' : ''}`}
                         role="button"
                         tabIndex={0}
+                        aria-pressed={isSel}
                         data-hex={card.hex}
+                        // ★ 选中态外圈注入 --sw-sel = 该色卡自身主色。
+                        //   原实现 .sw-card.sel 的 box-shadow 固定 var(--brand-tint)，
+                        //   而 fixed 模式下 --brand 要等保存成功后才切换 ——
+                        //   选中瞬间会出现「选中清华紫 / 外圈是默认蓝」的错配。
+                        //   在 JSX 侧用 color-mix 派生，不新增全局令牌：
+                        //   这三张色卡是**数据**（用户可选方案），不是主题令牌，
+                        //   若把它们收进 :root 反而会与「手填任意 hex」的能力冲突。
+                        style={
+                          isSel ? ({ '--sw-sel': card.hex } as React.CSSProperties) : undefined
+                        }
                         onClick={() => void handlePickColorCard(card)}
                         onKeyDown={(e) => {
                           if (e.key === 'Enter' || e.key === ' ') {
@@ -1280,7 +1370,8 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
                         <div className="hex">{card.hex}</div>
                         {card.src && <div className="src">{card.src}</div>}
                       </div>
-                    ))}
+                      )
+                    })}
                     <button className="btn-add" type="button" onClick={() => void handleAddCurrentColor()}>
                       ＋ 添加当前院校标准色
                     </button>
@@ -1295,6 +1386,16 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
                 <span>卡片与背景</span>
               </div>
               <div className="panel">
+                {/* ★ 加载期（uiPrefs 为 null）不得把滑块伪装成 meta.min：
+                    真实默认是 92/ 10 / 78 / 92，而 meta.min 是 60 / 0 / 40 / 50。
+                    原实现在 IPC 返回前就显示 min 值，用户若此时触碰滑块，
+                    onChange 会直接把错误值落盘 —— 且界面上看不出任何异常。
+                    未就绪时禁用并显示「--」，加载完成后自动恢复。 */}
+                {!uiPrefs && (
+                  <div className="tip" style={{ marginBottom: 8 }}>
+                    正在读取外观设置…
+                  </div>
+                )}
                 {SLIDER_META.map((meta) => {
                   const value = uiPrefs ? uiPrefs[meta.key] : (undefined as unknown as number)
                   return (
@@ -1306,16 +1407,30 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
                         max={meta.max}
                         step={meta.step}
                         value={value ?? meta.min}
+                        disabled={!uiPrefs}
                         aria-label={meta.label}
+                        // 读屏播报裸数字不够，补「百分号 / 像素」单位
+                        aria-valuetext={
+                          value == null
+                            ? '读取中'
+                            : meta.unit === '%'
+                              ? `${value}%`
+                              : `${value} 像素`
+                        }
                         onChange={(e) => void saveUiPrefs({ [meta.key]: Number(e.target.value) } as Partial<UiPrefs>)}
                       />
-                      <span className="vl">{formatSliderValue(value ?? meta.min, meta.unit)}</span>
+                      <span className="vl">{uiPrefs ? formatSliderValue(value ?? meta.min, meta.unit) : '--'}</span>
                     </div>
                   )
                 })}
               </div>
               <div className="tip">
-                <b>说明：</b>背景之上所有卡片采用半透明 + 毛玻璃，遮罩深度越高则校名/校训可读性越强，但校园图细节越弱。
+                <b>说明：</b>
+                「卡片不透明度」「毛玻璃模糊强度」作用于<b>主体区卡片</b>（今日日程 / 倒计日 / 前沿方向等），
+                视觉前提是<b>卡片背后有背景图</b> —— 毛玻璃本质是「把背后的图糊掉」，
+                若当前无任何背景图（未上传 / 已关闭上方开关），卡片背后是纯色，
+                此时模糊强度在任何数值下都看不出差别，属正常现象而非失效。
+                「背景图遮罩深度」只作用于顶部院校通栏。
               </div>
             </div>
 
@@ -1594,7 +1709,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
             {/* 表脚：数据版本 + 当前显示数（重复的「导入院校数据文件…」入口已删除，导入统一收敛到「常规」页） */}
             <div className="lib-foot">
               <span>
-                数据版本 {UNI_DATA_VERSION} · 共 <b>{universities.length}</b> 所（当前显示{' '}
+                数据版本 {libraryVersion ?? UNI_DATA_VERSION_FALLBACK} · 共 <b>{universities.length}</b> 所（当前显示{' '}
                 <b>{visibleUniversities.length}</b> 所）
               </span>
             </div>
@@ -1633,7 +1748,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
                   <span className="lb">
                     <span className="t">关闭窗口时最小化到托盘</span>
                     <span className="d">
-                      关闭主窗口不退出进程；托盘右键可「打开主界面 / 打开桌面挂件 / 暂停提醒 1 小时 / 设置 / 退出」。
+                      关闭主窗口不退出进程；托盘右键可「显示主窗口 / 打开或关闭桌面挂件 / 退出」。
                     </span>
                   </span>
                   <span className="ctl">
@@ -1644,7 +1759,10 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
             </div>
 
             {/* ---------- 桌面挂件（V4.1 阶段 4） ---------- */}
-            <div className="sec">
+            {/* ★ id="sec-widget"：挂件头部 ⚙ 跳转的滚动锚点（V4.11）。
+               做法照抄下方 #sec-discipline 的既有约定，不另立一套机制。
+               滚动容器是 .content（v3.css 的 overflow:auto），见 tab/section 的 useEffect。 */}
+            <div className="sec" id="sec-widget">
               <div className="sec-t">
                 <span>桌面挂件</span>
                 <span className="sp" />
@@ -1744,7 +1862,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
                   <span className="lb">
                     <span className="t">数据版本</span>
                     <span className="d">
-                      当前院校数据版本 {UNI_DATA_VERSION}
+                      当前院校数据版本 {libraryVersion ?? UNI_DATA_VERSION_FALLBACK}
                       {qsRefreshDue ? '　（QS / 软科可能已过期，建议导入最新院校库 JSON）' : '　（数据有效）'}
                     </span>
                   </span>
@@ -2262,7 +2380,13 @@ const SettingsView: React.FC<SettingsViewProps> = ({ settings, onRefresh, onSnac
       {/* ===================== 底部状态栏 ===================== */}
       <div className="statusbar">
         <span className="dot" />
-        <span>设置已自动保存至本地</span>
+        {/*
+          ★ 文案不能说「已自动保存」：本页存在**显式提交**控件 ——
+          节次映射的增删行、节假日单日覆盖、学期设置都要点「保存」才落盘。
+          原文案让用户改完不点保存也以为存上了，属信息误导。
+          改为中性描述：说明「即时生效」的与「需点保存」的各是什么。
+        */}
+        <span>外观与开关即时生效；节次 / 节假日 / 学期等表格类改动需点各自「保存」</span>
         <span className="sb-right">
           {APP_VERSION_LABEL} · 纯本地离线运行
         </span>

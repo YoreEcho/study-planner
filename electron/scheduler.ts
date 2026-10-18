@@ -51,7 +51,11 @@ function buildLine(entry: PlanEntry, kind: 'advance' | 'start', advanceMinutes: 
     title: entry.title,
     timeText: `${range}${suffix}`,
     location: entry.location,
-    kind
+    kind,
+    // V4.14 方案 C：结构化字段供提醒小窗左栏大字/小字分排（timeText 格式保持不变）
+    startTime: entry.startTime,
+    endTime: entry.endTime,
+    leadText: kind === 'advance' ? `${advanceMinutes} 分钟后` : '现在'
   }
 }
 

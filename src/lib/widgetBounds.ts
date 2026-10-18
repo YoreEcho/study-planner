@@ -213,6 +213,31 @@ export function isBoundsInsideWorkArea(b: WidgetBounds, area: WorkArea): boolean
 }
 
 /**
+ * 把窗口矩形**夹回工作区内**（「拖出屏幕」的自愈）。
+ *
+ * ★★ 为什么需要它（用户实拍「挂件右边显示不全」）━━━━━━━━━━━━━━━━━━━━━━
+ *   Windows 允许把可拖动窗口拖出屏幕边缘；此前拖动结束(moved)只落盘不夹紧，
+ *   autoFit / setCollapsed 又只夹 Y 不夹 X —— 挂件一旦停在屏幕右缘外，
+ *   整个会话期都不会自愈。落盘坐标同样可能是脏的：
+ *   本机实测 ui-prefs.json 存过 x=1412（右缘 1412+320=1732 > 屏幕 DIP 宽 1707）。
+ *
+ * 规则：
+ *  - x 夹到 [area.x, area.x + area.width - w]，y 同理 —— 四边全部回到工作区内。
+ *  - 窗口比工作区还大（理论不可达：宽度锁死 320）→ 贴住工作区左上角，保证可见。
+ *  - 返回值取整：setPosition 消费 DIP，避免小数坐标在 Windows 上取整方向不一致。
+ *
+ * @param rect 待夹紧的窗口矩形
+ * @param area 目标显示器工作区（调用方决定用哪块屏 —— 窗口大部分所在的那块）
+ */
+export function clampWidgetRect(rect: WidgetBounds, area: WorkArea): WidgetBounds {
+  const w = Math.min(rect.w, area.width)
+  const h = Math.min(rect.h, area.height)
+  const x = Math.min(Math.max(rect.x, area.x), area.x + area.width - w)
+  const y = Math.min(Math.max(rect.y, area.y), area.y + area.height - h)
+  return { x: Math.round(x), y: Math.round(y), w, h }
+}
+
+/**
  * 默认位置：右下角，距边缘 WIDGET_EDGE_MARGIN（稿子 :325 的 `.widget-slot`）。
  *
  * 越界时（窗口比工作区还大）退化为贴住工作区左上角，保证窗口一定可见。

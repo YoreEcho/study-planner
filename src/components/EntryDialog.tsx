@@ -199,6 +199,23 @@ const EntryDialog: React.FC<EntryDialogProps> = ({ open, initial, settings, pref
 
   return (
     <>
+      {/* ★★ 表单包裹：Enter 提交（2026-10-06 新增）。
+          原实现整个对话框没有一个 <form>，Enter 键无任何作用 ——
+          用户在「标题」里打完字、按习惯按 Enter，什么都不会发生。
+          这是表单可用性的基本预期，不是增强功能。
+          用原生 form + onSubmit 而非给每个 TextField 挂 onKeyDown：
+            ① 一次绑定对所有输入框生效，新增字段时不会漏；
+            ② 顺带修好「浏览器原生的表单提交语义」（例如 autofill 后按 Enter）。
+          ⚠️ 副作用：表单内<button> 默认 type=submit，
+            所以「取消」「删除」两个按钮都必须显式写 type="button"（见下）。
+            当前表单内无 multiline 字段，故不需要「Enter 在多行框内换行」的额外豁免；
+            若日后加入备注/详情类多行框，须在那个 TextField 上单独处理。 */}
+      <form
+        onSubmit={(e) => {
+          e.preventDefault()
+          void handleSave()
+        }}
+      >
       <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
         <DialogTitle>{initial ? '编辑条目' : '新建条目'}</DialogTitle>
       <DialogContent dividers>
@@ -349,16 +366,28 @@ const EntryDialog: React.FC<EntryDialogProps> = ({ open, initial, settings, pref
       </DialogContent>
       <DialogActions>
         {initial && (
-          <Button color="error" sx={{ mr: 'auto' }} onClick={() => setConfirmDeleteOpen(true)}>
+          <Button
+            color="error"
+            sx={{ mr: 'auto' }}
+            type="button"
+            onClick={() => setConfirmDeleteOpen(true)}
+          >
             删除
           </Button>
         )}
-        <Button onClick={onClose}>取消</Button>
-        <Button variant="contained" onClick={() => void handleSave()}>
+        {/* ⚠️ 取消必须显式 type="button"：<button> 在 form 内的默认 type 是 submit，
+            不写就会变成「点取消反而保存并关闭」。这类 bug 在
+            「聚焦标题框→点取消」的路径下才会暴露，测试很容易漏。 */}
+        <Button type="button" onClick={onClose}>取消</Button>
+        {/* ★ type="submit" 让 Enter 与点击走同一条 handleSave 路径 ——
+            两者若各写一份onClick/onSubmit，日后加校验时极易只改一处。
+            MUI Button 渲染原生 <button>，type 属性直通，无需额外配置。 */}
+        <Button variant="contained" type="submit">
           保存
         </Button>
       </DialogActions>
       </Dialog>
+      </form>
 
       {/* ===== 删除确认（仅编辑态可见的「删除」按钮触发）===== */}
       <Dialog open={confirmDeleteOpen} onClose={() => setConfirmDeleteOpen(false)} maxWidth="xs" fullWidth>

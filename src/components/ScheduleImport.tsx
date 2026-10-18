@@ -78,6 +78,18 @@ export const ScheduleImportWizard: React.FC<ScheduleImportWizardProps> = ({
   const [sourceFile, setSourceFile] = useState('')
   const [confirming, setConfirming] = useState(false)
   const [importMode, setImportMode] = useState<'replace' | 'append'>('replace')
+  /**
+   * ★ 现有课表条数：整表替换是**破坏性**操作（主进程 courseReplaceAll 直接
+   *   writeCourses，无备份无软删），原先标题只说「将以整表替换方式导入 N 条」，
+   *   不告知用户会丢多少 —— 必须把条数摆出来。
+   *   只在进入第3 步时读一次，不做实时订阅。
+   */
+  const [existingCount, setExistingCount] = useState<number | null>(null)
+  /** 拖入的文件类型提示（课表截图应走「导入日程」，此处只收表格/文档） */
+  const [dropHint, setDropHint] = useState('')
+
+  /** 课表导入只接受表格/文档；图片走OCR 通道但本组件未订阅进度，会变成数十秒黑箱等待 */
+  const SCHEDULE_EXT = /\.(xlsx|xls|xlsm|csv|docx|pdf)$/i
 
   /** 草稿逐条行内编辑：局部更新某条目的字段 */
   const handleEntryChange = (id: string, patch: Partial<CourseEntry>): void => {
@@ -115,6 +127,8 @@ export const ScheduleImportWizard: React.FC<ScheduleImportWizardProps> = ({
     setSourceFile('')
     setConfirming(false)
     setImportMode('replace')
+    setExistingCount(null)
+    setDropHint('')
   }
 
   const handleClose = (): void => {
@@ -181,7 +195,24 @@ export const ScheduleImportWizard: React.FC<ScheduleImportWizardProps> = ({
   const fileName = filePath.split(/[\\/]/).pop() ?? ''
 
   return (
-    <Dialog open={open} onClose={handleClose} maxWidth="lg" fullWidth>
+    <Dialog
+      open={open}
+      onClose={handleClose}
+      maxWidth="lg"
+      fullWidth
+      onPaste={(e) => {
+        // 粘贴入口：与拖拽同一条校验，避免粘进来的是图片却在黑箱里等数十秒
+        const file = e.clipboardData?.files?.[0]
+        if (!file) return
+        if (!SCHEDULE_EXT.test(file.name)) {
+          setDropHint('课表截图请用「导入日程」（带识别进度与取消）；此处只接受表格 / 文档 / PDF。')
+          return
+        }
+        setDropHint('')
+        const abs = window.api?.getPathForFile?.(file) ?? ''
+        setFilePath(abs || file.name)
+      }}
+    >
       <DialogTitle>导入课表 · 结构化解析</DialogTitle>
       <DialogContent dividers>
         <Stepper activeStep={step} sx={{ mb: 3 }}>
@@ -195,27 +226,50 @@ export const ScheduleImportWizard: React.FC<ScheduleImportWizardProps> = ({
         {/* ① 选文件 */}
         {step === 0 && (
           <Box
+            role="button"
+            tabIndex={0}
+            aria-label="选择课表文件：可拖拽、点击浏览，或粘贴表格文件"
             onClick={() => void handleSelectFile()}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault()
+                void handleSelectFile()
+              }
+            }}
             onDragOver={(e) => e.preventDefault()}
             onDrop={(e) => {
               e.preventDefault()
               const file = e.dataTransfer.files?.[0]
-              if (file) setFilePath((file as { path?: string }).path ?? file.name)
+              if (!file) return
+              // ★ 课表截图（图片）走OCR 会进入数十秒黑箱等待 —— 本组件**没有订阅
+              //   ocr:progress**（见文件头 import 列表），用户既看不到进度也取消不了。
+              //   与其让用户踩进去，不如就地拦下并指向正确入口。
+              if (!SCHEDULE_EXT.test(file.name)) {
+                setDropHint('课表截图请用「导入日程」（带识别进度与取消）；此处只接受表格 / 文档 / PDF。')
+                return
+              }
+              setDropHint('')
+              // File.path 自 Electron 32 起移除，必须走 preload 的 webUtils
+              const abs = window.api?.getPathForFile?.(file) ?? ''
+              setFilePath(abs || file.name)
             }}
             sx={{
               border: '2px dashed',
               borderColor: filePath ? 'success.main' : 'divider',
               borderRadius: 2,
-              py: 6,
+              py: filePath ? 3 : 6,
               textAlign: 'center',
               cursor: 'pointer',
-              '&:hover': { bgcolor: 'action.hover' }
+              '&:hover': { bgcolor: 'action.hover' },
+              '&:focus-visible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: 2 }
             }}
           >
             {filePath ? (
               <Box>
                 <UploadFileIcon color="success" sx={{ fontSize: 40, mb: 1 }} />
-                <Typography>{fileName}</Typography>
+                <Typography noWrap title={filePath} sx={{ maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  {fileName}
+                </Typography>
               </Box>
             ) : (
               <Box>
@@ -224,9 +278,18 @@ export const ScheduleImportWizard: React.FC<ScheduleImportWizardProps> = ({
                 <Typography variant="body2" color="text.secondary">
                   兼容教务系统 Excel / 普通课表模板 / docx 表格 / pdf 文本（仅支持含文本层的文件）
                 </Typography>
+                <Typography variant="caption" color="text.secondary">
+                  也可以直接 Ctrl+V 粘贴表格文件 · 课表截图请用「导入日程」
+                </Typography>
               </Box>
             )}
           </Box>
+        )}
+        {/* 拖入图片时就地说明，不用等解析失败后才弹 snackbar */}
+        {step === 0 && dropHint && (
+          <Alert severity="info" sx={{ mt: 1 }} onClose={() => setDropHint('')}>
+            {dropHint}
+          </Alert>
         )}
 
         {/* ② 预览（可逐条行内编辑 / 删行 / 加行） */}
@@ -235,19 +298,25 @@ export const ScheduleImportWizard: React.FC<ScheduleImportWizardProps> = ({
             <Typography sx={{ mb: 1 }}>
               已解析「{sourceFile}」· 识别出 {entries.length} 条课表条目（可直接在下方单元格内修改，或删除 / 新增）
             </Typography>
+            {/* warnings 截断到 8 条后原本**永久不可见**，而这些恰是必须人工处理的行 */}
             {warnings.length > 0 && (
               <Alert severity="warning" sx={{ mb: 1.5 }}>
                 <Typography variant="body2" sx={{ fontWeight: 600 }}>
                   {warnings.length} 条提示（请校对后导入）：
                 </Typography>
-                {warnings.slice(0, 8).map((w, i) => (
-                  <Typography key={i} variant="caption" sx={{ display: 'block' }}>
-                    · {w}
-                  </Typography>
-                ))}
-                {warnings.length > 8 && (
-                  <Typography variant="caption">… 等共 {warnings.length} 条</Typography>
-                )}
+                <Box component="details" sx={{ mt: 0.5 }}>
+                  <Box
+                    component="summary"
+                    sx={{ cursor: 'pointer', fontSize: 12, color: 'text.secondary', userSelect: 'none' }}
+                  >
+                    {warnings.length > 8 ? `展开全部 ${warnings.length} 条提示` : '展开提示明细'}
+                  </Box>
+                  {warnings.map((w, i) => (
+                    <Typography key={i} variant="caption" sx={{ display: 'block' }}>
+                      · {w}
+                    </Typography>
+                  ))}
+                </Box>
               </Alert>
             )}
             <EditableCourseList
@@ -269,6 +338,25 @@ export const ScheduleImportWizard: React.FC<ScheduleImportWizardProps> = ({
             <Typography variant="h6">
               将以「{importMode === 'replace' ? '整表替换' : '追加'}」方式导入 {entries.length} 条课表条目
             </Typography>
+            {/* ★ 整表替换是破坏性操作（主进程 courseReplaceAll 直接 writeCourses，
+                无备份无软删）。原标题只说导入几条、不说会丢几条，
+                而 existingPlans/settings 两个 prop 传了却从未被解构 —— 整个组件
+                一次都没读过现有数据。必须把条数摆出来。 */}
+            {importMode === 'replace' && existingCount != null && existingCount > 0 && (
+              <Alert severity="error">
+                <Typography variant="body2" sx={{ display: 'block' }}>
+                  <b>整表替换将清除现有 {existingCount} 条课表条目</b>，替换后仅保留本次导入的 {entries.length} 条。
+                  该操作<b>无备份、不可撤销</b>。若只是想补充新课表，请改用「追加」。
+                </Typography>
+              </Alert>
+            )}
+            {importMode === 'append' && existingCount != null && (
+              <Alert severity="info">
+                <Typography variant="body2" sx={{ display: 'block' }}>
+                  追加模式：现有 {existingCount} 条将全部保留，导入后共 {existingCount + entries.length} 条。
+                </Typography>
+              </Alert>
+            )}
             <Alert severity="info">
               <Typography variant="body2" sx={{ mb: 1 }}>
                 请选择导入方式（不影响已有学习计划条目）：
@@ -290,16 +378,16 @@ export const ScheduleImportWizard: React.FC<ScheduleImportWizardProps> = ({
                 </Button>
               </Box>
             </Alert>
-            <EditableCourseList
-              courses={entries}
-              onChange={handleEntryChange}
-              onDelete={handleEntryDelete}
-            />
-            <Box sx={{ mt: 1 }}>
-              <Button size="small" startIcon={<AddIcon />} onClick={handleAddRow}>
-                添加一行
-              </Button>
+            {/* ★ Step ③ 原先又是一份可编辑表格 + 「添加一行」，
+                在确认页改数据没有任何生效提示、标题数字还会跳变。
+                编辑统一留在 Step ②；此处 onToggle/onDelete 都不传 → 天然只读，
+                也顺带省掉一整份可编辑表格的重复实现。 */}
+            <Box sx={{ maxHeight: 420, overflow: 'auto' }}>
+              <CoursePreviewList courses={entries} />
             </Box>
+            <Typography variant="caption" color="text.secondary">
+              如需修改，请在「上一步」的表格中编辑。
+            </Typography>
           </Box>
         )}
       </DialogContent>
@@ -313,7 +401,18 @@ export const ScheduleImportWizard: React.FC<ScheduleImportWizardProps> = ({
         {step === 1 && (
           <>
             <Button onClick={() => setStep(0)}>← 重新选择</Button>
-            <Button variant="contained" disabled={entries.length === 0} onClick={() => setStep(2)}>
+            <Button
+              variant="contained"
+              disabled={entries.length === 0}
+              onClick={() => {
+                // ★ 进入确认页时读一次现有课表条数：整表替换会清空它们，
+                //   必须在选择模式之前就把「会丢多少」摆出来。
+                void courseList()
+                  .then((list) => setExistingCount(list.length))
+                  .catch(() => setExistingCount(null))
+                setStep(2)
+              }}
+            >
               下一步 →
             </Button>
           </>
@@ -348,7 +447,10 @@ const ScheduleImport: React.FC<ScheduleImportProps> = ({ courses, plans, onRefre
   const [deleteTarget, setDeleteTarget] = useState<CourseEntry | null>(null)
 
   const allIds = useMemo(() => courses.map((c) => c.id), [courses])
-  const allSelected = courses.length > 0 && selected.size === courses.length
+  // ★ 原为 selected.size === courses.length：若selected 里残留了不在 courses 中的
+  //   id（转换后清理、逐条删除都可能留下），会误判为「全选」而实际漏选。
+  //   逐项校验才是真全选。
+  const allSelected = courses.length > 0 && courses.every((c) => selected.has(c.id))
 
   const toggleAll = (): void => {
     setSelected(allSelected ? new Set() : new Set(allIds))
@@ -530,7 +632,10 @@ const EditableCourseList: React.FC<EditableCourseListProps> = ({ courses, onChan
   return (
     <TableContainer component={Paper} variant="outlined" sx={{ maxHeight: 460, overflow: 'auto' }}>
       <Table size="small">
-        <TableHead>
+        <TableHead sx={{ position: 'sticky', top: 0, zIndex: 1, bgcolor: 'background.paper' }}>
+        {/* ★ sticky 表头：表格横向溢出可滚动时，
+            没有它则滚远后表头与数据列无法对齐 */}
+
           <TableRow>
             <TableCell sx={{ fontWeight: 700, minWidth: 150 }}>课程</TableCell>
             <TableCell sx={{ fontWeight: 700 }}>星期</TableCell>
@@ -648,7 +753,10 @@ const CoursePreviewList: React.FC<CoursePreviewListProps> = ({ courses, selected
   return (
     <TableContainer component={Paper} variant="outlined">
       <Table size="small">
-        <TableHead>
+        <TableHead sx={{ position: 'sticky', top: 0, zIndex: 1, bgcolor: 'background.paper' }}>
+        {/* ★ sticky 表头：表格横向溢出可滚动时，
+            没有它则滚远后表头与数据列无法对齐 */}
+
           <TableRow>
             {onToggle && (
               <TableCell sx={{ width: 40, fontWeight: 700 }} />

@@ -1,0 +1,2118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>院校库扩容核对表（2026-10-05）</title>
+<style>
+  :root { --ink:#1f2430; --sub:#5b6472; --line:#e3e7ee; --bg:#f7f8fa; --acc:#1f5fbf; --new:#fff6e0; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:32px 28px 64px; background:var(--bg); color:var(--ink);
+         font:14px/1.6 "Microsoft YaHei","PingFang SC",system-ui,sans-serif; }
+  h1 { font-size:22px; margin:0 0 6px; }
+  h2 { font-size:17px; margin:34px 0 8px; padding-left:9px; border-left:4px solid var(--acc); }
+  .lead { color:var(--sub); margin:0 0 4px; }
+  .meta { color:var(--sub); margin:0 0 10px; font-size:13px; }
+  table { width:100%; border-collapse:collapse; background:#fff; font-size:13px; }
+  th, td { border:1px solid var(--line); padding:5px 8px; text-align:left; }
+  th { background:#eef2f8; font-weight:600; white-space:nowrap; }
+  td.idx { color:var(--sub); text-align:right; width:36px; }
+  td.abbr { font-family:Consolas,Menlo,monospace; color:var(--sub); }
+  td.src { color:var(--sub); }
+  tr.new { background:var(--new); }
+  .yes { color:#1a7f37; } .no { color:#b45309; }
+  .tag { background:#fde68a; border-radius:3px; padding:1px 5px; font-size:11px; }
+  .note { margin-top:28px; padding:14px 16px; background:#fff; border:1px solid var(--line); border-radius:6px; color:var(--sub); }
+  .note b { color:var(--ink); }
+  @media print { body { background:#fff; padding:0; } tr.new { background:#f3f3f3 !important; } }
+</style>
+</head>
+<body>
+<h1>院校库扩容核对表</h1>
+<p class="lead">四个专业共 <b>202</b> 所（跨专业去重后 106 所不同学校），本轮新增 <b>58</b> 条。生成于 2026-10-05，数据源：public/universities-&lt;code&gt;.json 与 public/discipline-rankings.json。</p>
+
+  <section>
+    <h2>0810 · 信息与通信工程</h2>
+    <p class="meta">共 <b>51</b> 所（本轮新增 <b>20</b> 所）·
+      轮播池 <b>45</b> 所 · 库内可见 <b>6</b> 所 ·
+      入选名次线 N = <b>35</b> ·
+      档位分布 核心 11 / 主干 25 / 基础 0 / 101 计划 0 / 扩展 15</p>
+    <table>
+      <thead><tr>
+        <th>#</th><th>学校</th><th>id</th><th>档位</th><th>入选依据（名次）</th><th>第四轮评估</th><th>轮播</th><th></th>
+      </tr></thead>
+      <tbody>
+    <tr class="">
+      <td class="idx">1</td>
+      <td>清华大学</td>
+      <td class="abbr">tsinghua</td>
+      <td>扩展</td>
+      <td class="src">BCSR 6 · GRAS 3</td>
+      <td>A</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">2</td>
+      <td>北京邮电大学</td>
+      <td class="abbr">bupt</td>
+      <td>核心</td>
+      <td class="src">BCMR 2 · BCSR 3 · GRAS 6</td>
+      <td>A+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">3</td>
+      <td>上海交通大学</td>
+      <td class="abbr">sjtu</td>
+      <td>扩展</td>
+      <td class="src">BCSR 7 · GRAS 7</td>
+      <td>A</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">4</td>
+      <td>电子科技大学</td>
+      <td class="abbr">uestc</td>
+      <td>核心</td>
+      <td class="src">BCMR 4 · BCSR 2 · GRAS 2</td>
+      <td>A+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">5</td>
+      <td>西安电子科技大学</td>
+      <td class="abbr">xidian</td>
+      <td>核心</td>
+      <td class="src">BCMR 1 · BCSR 1 · GRAS 4</td>
+      <td>A</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">6</td>
+      <td>国防科技大学</td>
+      <td class="abbr">nudt</td>
+      <td>扩展</td>
+      <td class="src">BCSR 10</td>
+      <td>A</td>
+      <td><span class="no">仅库内</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">7</td>
+      <td>北京交通大学</td>
+      <td class="abbr">bjtu</td>
+      <td>核心</td>
+      <td class="src">BCMR 11 · BCSR 9 · GRAS 28</td>
+      <td>A-</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">8</td>
+      <td>东南大学</td>
+      <td class="abbr">seu</td>
+      <td>扩展</td>
+      <td class="src">BCSR 5 · GRAS 1</td>
+      <td>A-</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">9</td>
+      <td>北京理工大学</td>
+      <td class="abbr">bit</td>
+      <td>核心</td>
+      <td class="src">BCMR 5 · BCSR 4 · GRAS 13</td>
+      <td>A-</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">10</td>
+      <td>哈尔滨工业大学</td>
+      <td class="abbr">hit</td>
+      <td>核心</td>
+      <td class="src">BCMR 3 · BCSR 11 · GRAS 30</td>
+      <td>A-</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">11</td>
+      <td>北京航空航天大学</td>
+      <td class="abbr">beihang</td>
+      <td>核心</td>
+      <td class="src">BCMR 7 · BCSR 8 · GRAS 27</td>
+      <td>A-</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">12</td>
+      <td>浙江大学</td>
+      <td class="abbr">zju</td>
+      <td>扩展</td>
+      <td class="src">BCSR 16 · GRAS 10</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">13</td>
+      <td>中国科学技术大学</td>
+      <td class="abbr">ustc</td>
+      <td>扩展</td>
+      <td class="src">BCSR 15</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">14</td>
+      <td>华中科技大学</td>
+      <td class="abbr">hust</td>
+      <td>核心</td>
+      <td class="src">BCMR 9 · BCSR 14</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">15</td>
+      <td>南京邮电大学</td>
+      <td class="abbr">njupt</td>
+      <td>核心</td>
+      <td class="src">BCMR 6 · BCSR 12 · GRAS 20</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">16</td>
+      <td>武汉大学</td>
+      <td class="abbr">whu</td>
+      <td>主干</td>
+      <td class="src">BCMR 18 · BCSR 28</td>
+      <td>B</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">17</td>
+      <td>天津大学</td>
+      <td class="abbr">tju</td>
+      <td>主干</td>
+      <td class="src">BCMR 17</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">18</td>
+      <td>中山大学</td>
+      <td class="abbr">sysu</td>
+      <td>主干</td>
+      <td class="src">BCMR 26 · BCSR 27 · GRAS 26</td>
+      <td>B-</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">19</td>
+      <td>哈尔滨工程大学</td>
+      <td class="abbr">heu</td>
+      <td>核心</td>
+      <td class="src">BCMR 8 · BCSR 26</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">20</td>
+      <td>西北工业大学</td>
+      <td class="abbr">nwpu</td>
+      <td>核心</td>
+      <td class="src">BCMR 10 · BCSR 19</td>
+      <td>B</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">21</td>
+      <td>重庆邮电大学</td>
+      <td class="abbr">cqupt</td>
+      <td>主干</td>
+      <td class="src">BCMR 12 · BCSR 20</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">22</td>
+      <td>武汉理工大学</td>
+      <td class="abbr">whut</td>
+      <td>主干</td>
+      <td class="src">BCMR 13 · BCSR 24</td>
+      <td>B</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">23</td>
+      <td>上海大学</td>
+      <td class="abbr">shu</td>
+      <td>主干</td>
+      <td class="src">BCMR 14 · BCSR 23</td>
+      <td>B</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">24</td>
+      <td>南京理工大学</td>
+      <td class="abbr">njust</td>
+      <td>主干</td>
+      <td class="src">BCMR 15 · BCSR 29</td>
+      <td>B</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">25</td>
+      <td>复旦大学</td>
+      <td class="abbr">fudan</td>
+      <td>主干</td>
+      <td class="src">BCMR 16</td>
+      <td>C</td>
+      <td><span class="no">仅库内</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">26</td>
+      <td>西南交通大学</td>
+      <td class="abbr">swjtu</td>
+      <td>主干</td>
+      <td class="src">BCMR 19 · BCSR 21</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">27</td>
+      <td>重庆大学</td>
+      <td class="abbr">cqu</td>
+      <td>主干</td>
+      <td class="src">BCMR 20 · BCSR 32</td>
+      <td>B-</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">28</td>
+      <td>华南理工大学</td>
+      <td class="abbr">scut</td>
+      <td>扩展</td>
+      <td class="src">BCSR 18 · GRAS 29</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">29</td>
+      <td>南京航空航天大学</td>
+      <td class="abbr">nuaa</td>
+      <td>扩展</td>
+      <td class="src">BCSR 13</td>
+      <td>B</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">30</td>
+      <td>深圳大学</td>
+      <td class="abbr">szu</td>
+      <td>主干</td>
+      <td class="src">BCMR 27 · BCSR 17</td>
+      <td>B</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">31</td>
+      <td>香港中文大学（深圳）</td>
+      <td class="abbr">cuhksz</td>
+      <td>扩展</td>
+      <td class="src">GRAS 25</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">32</td>
+      <td>吉林大学</td>
+      <td class="abbr">jlu</td>
+      <td>主干</td>
+      <td class="src">BCMR 21</td>
+      <td>B-</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">33</td>
+      <td>南京大学</td>
+      <td class="abbr">nju</td>
+      <td>主干</td>
+      <td class="src">BCMR 21</td>
+      <td>B</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">34</td>
+      <td>西安邮电大学</td>
+      <td class="abbr">xupt</td>
+      <td>主干</td>
+      <td class="src">BCMR 23</td>
+      <td>B-</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">35</td>
+      <td>山东大学</td>
+      <td class="abbr">sdu</td>
+      <td>主干</td>
+      <td class="src">BCMR 24</td>
+      <td>B</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">36</td>
+      <td>杭州电子科技大学</td>
+      <td class="abbr">hdu</td>
+      <td>主干</td>
+      <td class="src">BCMR 25</td>
+      <td>C</td>
+      <td><span class="no">仅库内</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">37</td>
+      <td>中国传媒大学</td>
+      <td class="abbr">cuc</td>
+      <td>主干</td>
+      <td class="src">BCMR 28 · BCSR 31</td>
+      <td>B</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">38</td>
+      <td>湖南大学</td>
+      <td class="abbr">hnu</td>
+      <td>主干</td>
+      <td class="src">BCMR 29</td>
+      <td>C+</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">39</td>
+      <td>北京科技大学</td>
+      <td class="abbr">ustb</td>
+      <td>主干</td>
+      <td class="src">BCMR 30</td>
+      <td>C+</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">40</td>
+      <td>桂林电子科技大学</td>
+      <td class="abbr">guet</td>
+      <td>主干</td>
+      <td class="src">BCMR 30</td>
+      <td>B-</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">41</td>
+      <td>河海大学</td>
+      <td class="abbr">hhu</td>
+      <td>主干</td>
+      <td class="src">BCMR 32</td>
+      <td>B-</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">42</td>
+      <td>苏州大学</td>
+      <td class="abbr">suda</td>
+      <td>主干</td>
+      <td class="src">BCMR 32</td>
+      <td>B-</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">43</td>
+      <td>南京信息工程大学</td>
+      <td class="abbr">nuist</td>
+      <td>主干</td>
+      <td class="src">BCMR 34</td>
+      <td>C+</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">44</td>
+      <td>北京信息科技大学</td>
+      <td class="abbr">bistu</td>
+      <td>主干</td>
+      <td class="src">BCMR 35</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">45</td>
+      <td>南开大学</td>
+      <td class="abbr">nankai</td>
+      <td>主干</td>
+      <td class="src">BCMR 35</td>
+      <td>C</td>
+      <td><span class="no">仅库内</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">46</td>
+      <td>北京大学</td>
+      <td class="abbr">pku</td>
+      <td>扩展</td>
+      <td class="src">BCSR 22</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">47</td>
+      <td>西安交通大学</td>
+      <td class="abbr">xjtu</td>
+      <td>扩展</td>
+      <td class="src">BCSR 25</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">48</td>
+      <td>广东工业大学</td>
+      <td class="abbr">gdut</td>
+      <td>扩展</td>
+      <td class="src">BCSR 30</td>
+      <td>C-</td>
+      <td><span class="no">仅库内</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">49</td>
+      <td>宁波大学</td>
+      <td class="abbr">nbu</td>
+      <td>扩展</td>
+      <td class="src">BCSR 33</td>
+      <td>B-</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">50</td>
+      <td>陆军工程大学</td>
+      <td class="abbr">plaeu</td>
+      <td>扩展</td>
+      <td class="src">BCSR 34</td>
+      <td>—</td>
+      <td><span class="no">仅库内</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">51</td>
+      <td>大连理工大学</td>
+      <td class="abbr">dlut</td>
+      <td>扩展</td>
+      <td class="src">BCSR 35</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+      </tbody>
+    </table>
+  </section>
+  <section>
+    <h2>0812 · 计算机科学与技术</h2>
+    <p class="meta">共 <b>51</b> 所（本轮新增 <b>16</b> 所）·
+      轮播池 <b>50</b> 所 · 库内可见 <b>1</b> 所 ·
+      入选名次线 N = <b>44</b> ·
+      档位分布 核心 19 / 主干 25 / 基础 0 / 101 计划 2 / 扩展 5</p>
+    <table>
+      <thead><tr>
+        <th>#</th><th>学校</th><th>id</th><th>档位</th><th>入选依据（名次）</th><th>第四轮评估</th><th>轮播</th><th></th>
+      </tr></thead>
+      <tbody>
+    <tr class="">
+      <td class="idx">1</td>
+      <td>清华大学</td>
+      <td class="abbr">tsinghua</td>
+      <td>核心</td>
+      <td class="src">BCMR 1 · BCSR 1 · GRAS 1</td>
+      <td>A+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">2</td>
+      <td>浙江大学</td>
+      <td class="abbr">zju</td>
+      <td>核心</td>
+      <td class="src">BCMR 2 · BCSR 2 · GRAS 3</td>
+      <td>A+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">3</td>
+      <td>哈尔滨工业大学</td>
+      <td class="abbr">hit</td>
+      <td>核心</td>
+      <td class="src">BCMR 3 · BCSR 7 · GRAS 9</td>
+      <td>A</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">4</td>
+      <td>北京航空航天大学</td>
+      <td class="abbr">beihang</td>
+      <td>核心</td>
+      <td class="src">BCMR 4 · BCSR 5 · GRAS 11</td>
+      <td>A</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">5</td>
+      <td>上海交通大学</td>
+      <td class="abbr">sjtu</td>
+      <td>核心</td>
+      <td class="src">BCMR 5 · BCSR 4 · GRAS 2</td>
+      <td>A</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">6</td>
+      <td>北京大学</td>
+      <td class="abbr">pku</td>
+      <td>核心</td>
+      <td class="src">BCMR 6 · BCSR 3 · GRAS 6</td>
+      <td>A+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">7</td>
+      <td>华中科技大学</td>
+      <td class="abbr">hust</td>
+      <td>核心</td>
+      <td class="src">BCMR 7 · BCSR 8 · GRAS 4</td>
+      <td>A</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">8</td>
+      <td>中国科学技术大学</td>
+      <td class="abbr">ustc</td>
+      <td>核心</td>
+      <td class="src">BCMR 8 · BCSR 11 · GRAS 12</td>
+      <td>A-</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">9</td>
+      <td>南京大学</td>
+      <td class="abbr">nju</td>
+      <td>核心</td>
+      <td class="src">BCMR 8 · BCSR 10 · GRAS 15</td>
+      <td>A</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">10</td>
+      <td>北京理工大学</td>
+      <td class="abbr">bit</td>
+      <td>核心</td>
+      <td class="src">BCMR 10 · BCSR 13 · GRAS 14</td>
+      <td>A-</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">11</td>
+      <td>西安电子科技大学</td>
+      <td class="abbr">xidian</td>
+      <td>核心</td>
+      <td class="src">BCMR 10 · BCSR 14 · GRAS 5</td>
+      <td>A-</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">12</td>
+      <td>西北工业大学</td>
+      <td class="abbr">nwpu</td>
+      <td>核心</td>
+      <td class="src">BCMR 12 · BCSR 6 · GRAS 32</td>
+      <td>A-</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">13</td>
+      <td>东南大学</td>
+      <td class="abbr">seu</td>
+      <td>核心</td>
+      <td class="src">BCMR 13 · BCSR 20 · GRAS 8</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">14</td>
+      <td>同济大学</td>
+      <td class="abbr">tongji</td>
+      <td>核心</td>
+      <td class="src">BCMR 14 · BCSR 22 · GRAS 17</td>
+      <td>A-</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">15</td>
+      <td>电子科技大学</td>
+      <td class="abbr">uestc</td>
+      <td>核心</td>
+      <td class="src">BCMR 15 · BCSR 12 · GRAS 16</td>
+      <td>A</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">16</td>
+      <td>西安交通大学</td>
+      <td class="abbr">xjtu</td>
+      <td>核心</td>
+      <td class="src">BCMR 16 · BCSR 24 · GRAS 24</td>
+      <td>A-</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">17</td>
+      <td>华南理工大学</td>
+      <td class="abbr">scut</td>
+      <td>核心</td>
+      <td class="src">BCMR 17 · BCSR 29 · GRAS 17</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">18</td>
+      <td>湖南大学</td>
+      <td class="abbr">hnu</td>
+      <td>核心</td>
+      <td class="src">BCMR 18 · BCSR 18 · GRAS 32</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">19</td>
+      <td>中国人民大学</td>
+      <td class="abbr">ruc</td>
+      <td>核心</td>
+      <td class="src">BCMR 19 · BCSR 34 · GRAS 32</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">20</td>
+      <td>武汉大学</td>
+      <td class="abbr">whu</td>
+      <td>主干</td>
+      <td class="src">BCMR 20 · BCSR 21 · GRAS 7</td>
+      <td>A-</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">21</td>
+      <td>中山大学</td>
+      <td class="abbr">sysu</td>
+      <td>主干</td>
+      <td class="src">BCMR 24 · BCSR 17 · GRAS 10</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">22</td>
+      <td>北京邮电大学</td>
+      <td class="abbr">bupt</td>
+      <td>主干</td>
+      <td class="src">BCMR 23 · BCSR 15 · GRAS 13</td>
+      <td>A</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">23</td>
+      <td>国防科技大学</td>
+      <td class="abbr">nudt</td>
+      <td>101 计划</td>
+      <td class="src">BCSR 9 · GRAS 32</td>
+      <td>A+</td>
+      <td><span class="no">仅库内</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">24</td>
+      <td>复旦大学</td>
+      <td class="abbr">fudan</td>
+      <td>主干</td>
+      <td class="src">BCMR 20 · BCSR 19 · GRAS 17</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">25</td>
+      <td>北京交通大学</td>
+      <td class="abbr">bjtu</td>
+      <td>主干</td>
+      <td class="src">BCMR 29 · BCSR 36 · GRAS 32</td>
+      <td>A-</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">26</td>
+      <td>重庆大学</td>
+      <td class="abbr">cqu</td>
+      <td>主干</td>
+      <td class="src">BCMR 35 · BCSR 41 · GRAS 24</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">27</td>
+      <td>大连理工大学</td>
+      <td class="abbr">dlut</td>
+      <td>主干</td>
+      <td class="src">BCMR 34 · BCSR 38 · GRAS 24</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">28</td>
+      <td>华东师范大学</td>
+      <td class="abbr">ecnu</td>
+      <td>主干</td>
+      <td class="src">BCMR 37 · GRAS 32</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">29</td>
+      <td>吉林大学</td>
+      <td class="abbr">jlu</td>
+      <td>主干</td>
+      <td class="src">BCMR 22 · BCSR 31</td>
+      <td>A-</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">30</td>
+      <td>山东大学</td>
+      <td class="abbr">sdu</td>
+      <td>主干</td>
+      <td class="src">BCMR 30 · BCSR 35 · GRAS 17</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">31</td>
+      <td>天津大学</td>
+      <td class="abbr">tju</td>
+      <td>主干</td>
+      <td class="src">BCMR 31 · BCSR 37 · GRAS 24</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">32</td>
+      <td>中国科学院大学</td>
+      <td class="abbr">ucas</td>
+      <td>101 计划</td>
+      <td class="src">—</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">33</td>
+      <td>中南大学</td>
+      <td class="abbr">csu</td>
+      <td>主干</td>
+      <td class="src">BCMR 28 · BCSR 23 · GRAS 17</td>
+      <td>A-</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">34</td>
+      <td>南京航空航天大学</td>
+      <td class="abbr">nuaa</td>
+      <td>主干</td>
+      <td class="src">BCMR 33 · BCSR 31 · GRAS 17</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">35</td>
+      <td>深圳大学</td>
+      <td class="abbr">szu</td>
+      <td>主干</td>
+      <td class="src">BCMR 26 · BCSR 16 · GRAS 17</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">36</td>
+      <td>东北大学</td>
+      <td class="abbr">neu</td>
+      <td>主干</td>
+      <td class="src">BCMR 25 · BCSR 27 · GRAS 24</td>
+      <td>A-</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">37</td>
+      <td>南开大学</td>
+      <td class="abbr">nankai</td>
+      <td>主干</td>
+      <td class="src">BCMR 27</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">38</td>
+      <td>南京理工大学</td>
+      <td class="abbr">njust</td>
+      <td>主干</td>
+      <td class="src">BCMR 32 · BCSR 29 · GRAS 32</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">39</td>
+      <td>厦门大学</td>
+      <td class="abbr">xmu</td>
+      <td>主干</td>
+      <td class="src">BCMR 35 · BCSR 43</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">40</td>
+      <td>杭州电子科技大学</td>
+      <td class="abbr">hdu</td>
+      <td>主干</td>
+      <td class="src">BCMR 37 · BCSR 26</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">41</td>
+      <td>合肥工业大学</td>
+      <td class="abbr">hfut</td>
+      <td>主干</td>
+      <td class="src">BCMR 39 · BCSR 28</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">42</td>
+      <td>哈尔滨工程大学</td>
+      <td class="abbr">heu</td>
+      <td>主干</td>
+      <td class="src">BCMR 40</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">43</td>
+      <td>四川大学</td>
+      <td class="abbr">scu</td>
+      <td>主干</td>
+      <td class="src">BCMR 41 · BCSR 39 · GRAS 32</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">44</td>
+      <td>桂林电子科技大学</td>
+      <td class="abbr">guet</td>
+      <td>主干</td>
+      <td class="src">BCMR 42</td>
+      <td>B-</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">45</td>
+      <td>河海大学</td>
+      <td class="abbr">hhu</td>
+      <td>主干</td>
+      <td class="src">BCMR 43</td>
+      <td>B</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">46</td>
+      <td>西北大学</td>
+      <td class="abbr">nwu</td>
+      <td>主干</td>
+      <td class="src">BCMR 44</td>
+      <td>B-</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">47</td>
+      <td>齐鲁工业大学</td>
+      <td class="abbr">qlu</td>
+      <td>扩展</td>
+      <td class="src">BCSR 25</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">48</td>
+      <td>重庆邮电大学</td>
+      <td class="abbr">cqupt</td>
+      <td>扩展</td>
+      <td class="src">BCSR 31 · GRAS 24</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">49</td>
+      <td>安徽大学</td>
+      <td class="abbr">ahu</td>
+      <td>扩展</td>
+      <td class="src">BCSR 40</td>
+      <td>B</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">50</td>
+      <td>南京邮电大学</td>
+      <td class="abbr">njupt</td>
+      <td>扩展</td>
+      <td class="src">BCSR 41</td>
+      <td>B-</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">51</td>
+      <td>南京信息工程大学</td>
+      <td class="abbr">nuist</td>
+      <td>扩展</td>
+      <td class="src">BCSR 44 · GRAS 24</td>
+      <td>B</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+      </tbody>
+    </table>
+  </section>
+  <section>
+    <h2>0816 · 测绘科学与技术</h2>
+    <p class="meta">共 <b>50</b> 所（本轮新增 <b>3</b> 所）·
+      轮播池 <b>47</b> 所 · 库内可见 <b>3</b> 所 ·
+      入选名次线 N = <b>44</b> ·
+      档位分布 核心 3 / 主干 12 / 基础 29 / 101 计划 0 / 扩展 6</p>
+    <table>
+      <thead><tr>
+        <th>#</th><th>学校</th><th>id</th><th>档位</th><th>入选依据（名次）</th><th>第四轮评估</th><th>轮播</th><th></th>
+      </tr></thead>
+      <tbody>
+    <tr class="">
+      <td class="idx">1</td>
+      <td>武汉大学</td>
+      <td class="abbr">whu</td>
+      <td>核心</td>
+      <td class="src">BCMR 1 · BCSR 1</td>
+      <td>A+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">2</td>
+      <td>中国矿业大学</td>
+      <td class="abbr">cumt</td>
+      <td>核心</td>
+      <td class="src">BCMR 2 · BCSR 2</td>
+      <td>A-</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">3</td>
+      <td>同济大学</td>
+      <td class="abbr">tongji</td>
+      <td>核心</td>
+      <td class="src">BCMR 3 · BCSR 4</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">4</td>
+      <td>中南大学</td>
+      <td class="abbr">csu</td>
+      <td>主干</td>
+      <td class="src">BCMR 4 · BCSR 3</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">5</td>
+      <td>西南交通大学</td>
+      <td class="abbr">swjtu</td>
+      <td>主干</td>
+      <td class="src">BCMR 5 · BCSR 6</td>
+      <td>B</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">6</td>
+      <td>中国地质大学（武汉）</td>
+      <td class="abbr">cug</td>
+      <td>主干</td>
+      <td class="src">BCMR 6 · BCSR 8</td>
+      <td>B</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">7</td>
+      <td>中国地质大学（北京）</td>
+      <td class="abbr">cugb</td>
+      <td>主干</td>
+      <td class="src">BCMR 7 · BCSR 16</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">8</td>
+      <td>长安大学</td>
+      <td class="abbr">chd</td>
+      <td>主干</td>
+      <td class="src">BCMR 7 · BCSR 7</td>
+      <td>B</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">9</td>
+      <td>中国矿业大学（北京）</td>
+      <td class="abbr">cumtb</td>
+      <td>主干</td>
+      <td class="src">BCMR 9 · BCSR 13</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">10</td>
+      <td>山东科技大学</td>
+      <td class="abbr">sdust</td>
+      <td>主干</td>
+      <td class="src">BCMR 10 · BCSR 9</td>
+      <td>B</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">11</td>
+      <td>南京信息工程大学</td>
+      <td class="abbr">nuist</td>
+      <td>主干</td>
+      <td class="src">BCMR 11 · BCSR 10</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">12</td>
+      <td>河海大学</td>
+      <td class="abbr">hhu</td>
+      <td>主干</td>
+      <td class="src">BCMR 12 · BCSR 19</td>
+      <td>B-</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">13</td>
+      <td>中国石油大学（华东）</td>
+      <td class="abbr">upc</td>
+      <td>主干</td>
+      <td class="src">BCMR 13 · BCSR 22</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">14</td>
+      <td>兰州交通大学</td>
+      <td class="abbr">lzjtu</td>
+      <td>基础</td>
+      <td class="src">BCMR 20 · BCSR 14</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">15</td>
+      <td>吉林大学</td>
+      <td class="abbr">jlu</td>
+      <td>主干</td>
+      <td class="src">BCMR 14 · BCSR 23</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">16</td>
+      <td>河南理工大学</td>
+      <td class="abbr">hpu</td>
+      <td>主干</td>
+      <td class="src">BCMR 15 · BCSR 14</td>
+      <td>B-</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">17</td>
+      <td>南京师范大学</td>
+      <td class="abbr">nnu</td>
+      <td>基础</td>
+      <td class="src">BCMR 16 · BCSR 24</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">18</td>
+      <td>西安科技大学</td>
+      <td class="abbr">xust</td>
+      <td>基础</td>
+      <td class="src">BCMR 16 · BCSR 20</td>
+      <td>C+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">19</td>
+      <td>东北大学</td>
+      <td class="abbr">neu</td>
+      <td>基础</td>
+      <td class="src">BCMR 18</td>
+      <td>C</td>
+      <td><span class="no">仅库内</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">20</td>
+      <td>北京建筑大学</td>
+      <td class="abbr">bucea</td>
+      <td>基础</td>
+      <td class="src">BCMR 19 · BCSR 18</td>
+      <td>C+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">21</td>
+      <td>信息工程大学</td>
+      <td class="abbr">plsie</td>
+      <td>扩展</td>
+      <td class="src">BCSR 5</td>
+      <td>A+</td>
+      <td><span class="no">仅库内</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">22</td>
+      <td>中山大学</td>
+      <td class="abbr">sysu</td>
+      <td>扩展</td>
+      <td class="src">BCSR 11</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">23</td>
+      <td>北京大学</td>
+      <td class="abbr">pku</td>
+      <td>扩展</td>
+      <td class="src">BCSR 12</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">24</td>
+      <td>电子科技大学</td>
+      <td class="abbr">uestc</td>
+      <td>扩展</td>
+      <td class="src">BCSR 16</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">25</td>
+      <td>湖南科技大学</td>
+      <td class="abbr">hnust</td>
+      <td>扩展</td>
+      <td class="src">BCSR 20</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">26</td>
+      <td>南京工业大学</td>
+      <td class="abbr">nanjing-tech</td>
+      <td>基础</td>
+      <td class="src">BCMR 20</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">27</td>
+      <td>成都理工大学</td>
+      <td class="abbr">cdut</td>
+      <td>基础</td>
+      <td class="src">BCMR 22 · BCSR 27</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">28</td>
+      <td>安徽大学</td>
+      <td class="abbr">ahu</td>
+      <td>基础</td>
+      <td class="src">BCMR 23</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">29</td>
+      <td>合肥工业大学</td>
+      <td class="abbr">hfut</td>
+      <td>基础</td>
+      <td class="src">BCMR 24</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">30</td>
+      <td>贵州大学</td>
+      <td class="abbr">gzu</td>
+      <td>基础</td>
+      <td class="src">BCMR 25</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">31</td>
+      <td>重庆大学</td>
+      <td class="abbr">cqu</td>
+      <td>基础</td>
+      <td class="src">BCMR 26</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">32</td>
+      <td>南京邮电大学</td>
+      <td class="abbr">njupt</td>
+      <td>基础</td>
+      <td class="src">BCMR 27</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">33</td>
+      <td>西南石油大学</td>
+      <td class="abbr">swpu</td>
+      <td>基础</td>
+      <td class="src">BCMR 27</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">34</td>
+      <td>东华理工大学</td>
+      <td class="abbr">ecust</td>
+      <td>基础</td>
+      <td class="src">BCMR 29 · BCSR 24</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">35</td>
+      <td>太原理工大学</td>
+      <td class="abbr">tyut</td>
+      <td>基础</td>
+      <td class="src">BCMR 29</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">36</td>
+      <td>昆明理工大学</td>
+      <td class="abbr">kmust</td>
+      <td>基础</td>
+      <td class="src">BCMR 31</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">37</td>
+      <td>南京林业大学</td>
+      <td class="abbr">njfu</td>
+      <td>基础</td>
+      <td class="src">BCMR 32</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">38</td>
+      <td>辽宁工程技术大学</td>
+      <td class="abbr">lntu</td>
+      <td>基础</td>
+      <td class="src">BCMR 33</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">39</td>
+      <td>长沙理工大学</td>
+      <td class="abbr">csust</td>
+      <td>基础</td>
+      <td class="src">BCMR 34</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">40</td>
+      <td>江西理工大学</td>
+      <td class="abbr">jxust</td>
+      <td>基础</td>
+      <td class="src">BCMR 35</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">41</td>
+      <td>安徽理工大学</td>
+      <td class="abbr">aust</td>
+      <td>基础</td>
+      <td class="src">BCMR 36</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">42</td>
+      <td>山东建筑大学</td>
+      <td class="abbr">sdau</td>
+      <td>基础</td>
+      <td class="src">BCMR 37 · BCSR 28</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">43</td>
+      <td>重庆交通大学</td>
+      <td class="abbr">cqjtu</td>
+      <td>基础</td>
+      <td class="src">BCMR 37</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">44</td>
+      <td>广东工业大学</td>
+      <td class="abbr">gdut</td>
+      <td>基础</td>
+      <td class="src">BCMR 39</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">45</td>
+      <td>桂林理工大学</td>
+      <td class="abbr">glut</td>
+      <td>基础</td>
+      <td class="src">BCMR 40</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">46</td>
+      <td>青海大学</td>
+      <td class="abbr">qhu</td>
+      <td>基础</td>
+      <td class="src">BCMR 40</td>
+      <td>B+</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">47</td>
+      <td>海军大连舰艇学院</td>
+      <td class="abbr">dalian-naval</td>
+      <td>扩展</td>
+      <td class="src">BCSR 24</td>
+      <td>—</td>
+      <td><span class="no">仅库内</span></td>
+      <td></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">48</td>
+      <td>江苏海洋大学</td>
+      <td class="abbr">jou</td>
+      <td>基础</td>
+      <td class="src">BCMR 42</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">49</td>
+      <td>苏州科技大学</td>
+      <td class="abbr">usts</td>
+      <td>基础</td>
+      <td class="src">BCMR 42</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">50</td>
+      <td>华东交通大学</td>
+      <td class="abbr">ecjtu</td>
+      <td>基础</td>
+      <td class="src">BCMR 44</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+      </tbody>
+    </table>
+  </section>
+  <section>
+    <h2>0839 · 网络空间安全</h2>
+    <p class="meta">共 <b>50</b> 所（本轮新增 <b>19</b> 所）·
+      轮播池 <b>48</b> 所 · 库内可见 <b>2</b> 所 ·
+      入选名次线 N = <b>33</b> ·
+      档位分布 核心 3 / 主干 12 / 基础 18 / 101 计划 0 / 扩展 17</p>
+    <table>
+      <thead><tr>
+        <th>#</th><th>学校</th><th>id</th><th>档位</th><th>入选依据（名次）</th><th>第四轮评估</th><th>轮播</th><th></th>
+      </tr></thead>
+      <tbody>
+    <tr class="">
+      <td class="idx">1</td>
+      <td>上海交通大学</td>
+      <td class="abbr">sjtu</td>
+      <td>核心</td>
+      <td class="src">BCMR 1 · BCSR 8</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">2</td>
+      <td>中国科学技术大学</td>
+      <td class="abbr">ustc</td>
+      <td>核心</td>
+      <td class="src">BCMR 2 · BCSR 17</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">3</td>
+      <td>哈尔滨工业大学</td>
+      <td class="abbr">hit</td>
+      <td>核心</td>
+      <td class="src">BCMR 3 · BCSR 23</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">4</td>
+      <td>浙江大学</td>
+      <td class="abbr">zju</td>
+      <td>主干</td>
+      <td class="src">BCMR 4 · BCSR 9</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">5</td>
+      <td>华中科技大学</td>
+      <td class="abbr">hust</td>
+      <td>主干</td>
+      <td class="src">BCMR 5 · BCSR 21</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">6</td>
+      <td>复旦大学</td>
+      <td class="abbr">fudan</td>
+      <td>主干</td>
+      <td class="src">BCMR 5 · BCSR 14</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">7</td>
+      <td>北京航空航天大学</td>
+      <td class="abbr">beihang</td>
+      <td>主干</td>
+      <td class="src">BCMR 7 · BCSR 11</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">8</td>
+      <td>西北工业大学</td>
+      <td class="abbr">nwpu</td>
+      <td>主干</td>
+      <td class="src">BCMR 8</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">9</td>
+      <td>北京邮电大学</td>
+      <td class="abbr">bupt</td>
+      <td>主干</td>
+      <td class="src">BCMR 9 · BCSR 12</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">10</td>
+      <td>西安电子科技大学</td>
+      <td class="abbr">xidian</td>
+      <td>主干</td>
+      <td class="src">BCMR 10 · BCSR 1</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">11</td>
+      <td>南开大学</td>
+      <td class="abbr">nankai</td>
+      <td>主干</td>
+      <td class="src">BCMR 11 · BCSR 19</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">12</td>
+      <td>武汉大学</td>
+      <td class="abbr">whu</td>
+      <td>主干</td>
+      <td class="src">BCMR 12 · BCSR 13</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">13</td>
+      <td>中国人民大学</td>
+      <td class="abbr">ruc</td>
+      <td>主干</td>
+      <td class="src">BCMR 13</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">14</td>
+      <td>中南大学</td>
+      <td class="abbr">csu</td>
+      <td>主干</td>
+      <td class="src">BCMR 14</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">15</td>
+      <td>湖南大学</td>
+      <td class="abbr">hnu</td>
+      <td>主干</td>
+      <td class="src">BCMR 15</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">16</td>
+      <td>同济大学</td>
+      <td class="abbr">tongji</td>
+      <td>基础</td>
+      <td class="src">BCMR 16</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">17</td>
+      <td>华南理工大学</td>
+      <td class="abbr">scut</td>
+      <td>基础</td>
+      <td class="src">BCMR 17</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">18</td>
+      <td>重庆大学</td>
+      <td class="abbr">cqu</td>
+      <td>基础</td>
+      <td class="src">BCMR 18</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">19</td>
+      <td>杭州电子科技大学</td>
+      <td class="abbr">hdu</td>
+      <td>基础</td>
+      <td class="src">BCMR 19 · BCSR 31</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">20</td>
+      <td>南京航空航天大学</td>
+      <td class="abbr">nuaa</td>
+      <td>基础</td>
+      <td class="src">BCMR 20 · BCSR 29</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">21</td>
+      <td>北京理工大学</td>
+      <td class="abbr">bit</td>
+      <td>扩展</td>
+      <td class="src">BCSR 2</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">22</td>
+      <td>广州大学</td>
+      <td class="abbr">gzhu</td>
+      <td>扩展</td>
+      <td class="src">BCSR 3</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">23</td>
+      <td>清华大学</td>
+      <td class="abbr">tsinghua</td>
+      <td>扩展</td>
+      <td class="src">BCSR 4</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">24</td>
+      <td>山东大学</td>
+      <td class="abbr">sdu</td>
+      <td>扩展</td>
+      <td class="src">BCSR 5</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">25</td>
+      <td>电子科技大学</td>
+      <td class="abbr">uestc</td>
+      <td>扩展</td>
+      <td class="src">BCSR 6</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">26</td>
+      <td>暨南大学</td>
+      <td class="abbr">jnu</td>
+      <td>扩展</td>
+      <td class="src">BCSR 7</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">27</td>
+      <td>西安交通大学</td>
+      <td class="abbr">xjtu</td>
+      <td>扩展</td>
+      <td class="src">BCSR 10</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">28</td>
+      <td>四川大学</td>
+      <td class="abbr">scu</td>
+      <td>扩展</td>
+      <td class="src">BCSR 15</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">29</td>
+      <td>东南大学</td>
+      <td class="abbr">seu</td>
+      <td>扩展</td>
+      <td class="src">BCSR 16</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">30</td>
+      <td>信息工程大学</td>
+      <td class="abbr">plsie</td>
+      <td>扩展</td>
+      <td class="src">BCSR 18</td>
+      <td>—</td>
+      <td><span class="no">仅库内</span></td>
+      <td></td>
+    </tr>
+    <tr class="">
+      <td class="idx">31</td>
+      <td>北京交通大学</td>
+      <td class="abbr">bjtu</td>
+      <td>基础</td>
+      <td class="src">BCMR 21 · BCSR 20</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">32</td>
+      <td>东北大学</td>
+      <td class="abbr">neu</td>
+      <td>基础</td>
+      <td class="src">BCMR 22</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">33</td>
+      <td>北京工业大学</td>
+      <td class="abbr">bjut</td>
+      <td>基础</td>
+      <td class="src">BCMR 23</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">34</td>
+      <td>哈尔滨工程大学</td>
+      <td class="abbr">heu</td>
+      <td>基础</td>
+      <td class="src">BCMR 24</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">35</td>
+      <td>重庆邮电大学</td>
+      <td class="abbr">cqupt</td>
+      <td>基础</td>
+      <td class="src">BCMR 25 · BCSR 30</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">36</td>
+      <td>南京邮电大学</td>
+      <td class="abbr">njupt</td>
+      <td>基础</td>
+      <td class="src">BCMR 26</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">37</td>
+      <td>安徽大学</td>
+      <td class="abbr">ahu</td>
+      <td>基础</td>
+      <td class="src">BCMR 27</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">38</td>
+      <td>兰州大学</td>
+      <td class="abbr">lzu</td>
+      <td>基础</td>
+      <td class="src">BCMR 27</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">39</td>
+      <td>中国矿业大学</td>
+      <td class="abbr">cumt</td>
+      <td>基础</td>
+      <td class="src">BCMR 29</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">40</td>
+      <td>中国地质大学（武汉）</td>
+      <td class="abbr">cug</td>
+      <td>基础</td>
+      <td class="src">BCMR 30</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">41</td>
+      <td>北京科技大学</td>
+      <td class="abbr">ustb</td>
+      <td>基础</td>
+      <td class="src">BCMR 31</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">42</td>
+      <td>合肥工业大学</td>
+      <td class="abbr">hfut</td>
+      <td>基础</td>
+      <td class="src">BCMR 31</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">43</td>
+      <td>新疆大学</td>
+      <td class="abbr">xju</td>
+      <td>基础</td>
+      <td class="src">BCMR 33</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">44</td>
+      <td>国防科技大学</td>
+      <td class="abbr">nudt</td>
+      <td>扩展</td>
+      <td class="src">BCSR 22</td>
+      <td>—</td>
+      <td><span class="no">仅库内</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">45</td>
+      <td>南京理工大学</td>
+      <td class="abbr">njust</td>
+      <td>扩展</td>
+      <td class="src">BCSR 24</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">46</td>
+      <td>中山大学</td>
+      <td class="abbr">sysu</td>
+      <td>扩展</td>
+      <td class="src">BCSR 25</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">47</td>
+      <td>福建师范大学</td>
+      <td class="abbr">fjnu</td>
+      <td>扩展</td>
+      <td class="src">BCSR 26</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">48</td>
+      <td>海南大学</td>
+      <td class="abbr">hainu</td>
+      <td>扩展</td>
+      <td class="src">BCSR 27</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">49</td>
+      <td>黑龙江大学</td>
+      <td class="abbr">hlju</td>
+      <td>扩展</td>
+      <td class="src">BCSR 32</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+    <tr class="new">
+      <td class="idx">50</td>
+      <td>广东外语外贸大学</td>
+      <td class="abbr">gdufs</td>
+      <td>扩展</td>
+      <td class="src">BCSR 33</td>
+      <td>—</td>
+      <td><span class="yes">在池</span></td>
+      <td><span class="tag">新增</span></td>
+    </tr>
+      </tbody>
+    </table>
+  </section>
+
+<div class="note">
+  <p><b>怎么看这张表</b></p>
+  <p><b>档位</b>是运行时派生值，唯一真值来源是 public/discipline-rankings.json 的 selection.phase1：名次在 BCMR 前 N 名内者按评级分核心(A+)／主干(A)／基础(A-·B+)；无 BCMR 名次但命中 101 计划（仅 0812）记「101 计划」；靠软科最好学科排名(BCSR)或世界一流学科排名(GRAS)入选者记「扩展」。</p>
+  <p><b>第四轮评估</b>是教育部 2017 年公布的学科评估档位，与上面的软科档位是两套体系。0810/0812 有官方页面可逐条核对；0816 只公布前 70% 共 23 所；0839 未公布可核查结果，故全库为「—」。标「—」不等于该校没有评估结果，而是「无可核查的公开口径」。</p>
+  <p><b>轮播</b>为「仅库内」的两类原因：军队院校，或第四轮评估为 C／C- 档。它们仍完整保留在库中、可手动「设为当前」。</p>
+  <p><b>本轮未做（已知待办）</b>：新增院校的背景图与校徽尚未采集（本轮只补名单）；0816 约有 20 条既有院校的「第四轮评估」填的是软科档位而非官方名单，需另开一轮统一。</p>
+</div>
+</body>
+</html>

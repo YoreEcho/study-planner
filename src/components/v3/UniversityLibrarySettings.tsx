@@ -92,6 +92,12 @@ interface UniversityLibrarySettingsProps {
   onSetBrandOverride: (universityId: string, primary: string | null, secondary: string | null) => Promise<void>
   /** 清除该校手填配色（回落到官方库值） */
   onClearBrandOverride: (universityId: string) => Promise<void>
+  /**
+   * ⚠️ 交互口径（2026-10-06 用户拍板）：院校名**不弹详情**，恢复为纯文本。
+   *   曾短暂做成 `.uls-uni-name` 按钮入口，当晚与 hero 入口一并否决后撤回。
+   *   至此 **UniversityDetailDialog 已无任何入口，组件随之删除**（不留死代码）。
+   *   护栏 qa-v414-detail-dialogs.test.ts 断言此处必须是纯文本 Box，勿再加按钮。
+   */
 }
 
 /**
@@ -209,7 +215,9 @@ const BrandFieldEditor: React.FC<{
           flex: '0 0 auto',
           '& .MuiInputBase-root': { height: 24 },
           '& .MuiInputBase-input': { py: 0.25, px: 0.5 },
-          '& .MuiFormHelperText-root': { mx: 0, mt: 0.25, fontSize: 10, lineHeight: 1.2 }
+          // ★ 原 fontSize:10 低于 --fs-micro(11px) 硬下限 → 统一提到 11。
+          //   10px 在Windows 100% DPI 下已属可读性边缘，125%缩放虽放大但 100% 下中文会糊。
+          '& .MuiFormHelperText-root': { mx: 0, mt: 0.25, fontSize: 11, lineHeight: 1.2 }
         }}
       />
       <Tooltip title={override ? '清除手填，回落到官方色' : '暂无手填色'}>
@@ -875,19 +883,27 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
                   >
                     {/* 院校：中文名 + 英文简称 + 校训 + 自定义图文件名（4 行视觉层级） */}
                     <TableCell>
+                      {/* ⚠️ 院校名是**纯文本**，不可点击（2026-10-06 用户拍板）。
+                          曾短暂做成 `.uls-uni-name` 按钮入口（弹院校详情弹层），当晚被否决后撤回；
+                          随入口一并删除的还有 UniversityDetailDialog 组件本身（不留死代码）。
+                          护栏 qa-v414-detail-dialogs.test.ts 断言此处必须是 Box，勿再加按钮。 */}
                       <Box sx={{ fontWeight: 600, fontSize: 13 }}>{uni.name}</Box>
-                      {/* 英文简称：按 id 查表（见 data/universityAbbr.ts，不写回数据文件），等宽字体单列一行 */}
-                      <Box sx={{ fontFamily: 'monospace', fontSize: 10.5, color: 'var(--muted)', letterSpacing: 0.6 }}>
+                      {/* 英文简称：按id 查表（见 data/universityAbbr.ts，不写回数据文件），等宽字体单列一行
+                          ★ 10.5 → 11：10.5 是 10 与 11 之间的「不存在的字号」，
+                            既不在 --fs阶梯上，也会因小数舍入在部分 DPI 下退化成 10。
+                            letterSpacing 0.6 保留 —— 它承担英文缩写与中文对齐的补偿作用，
+                            不能靠放大字号替代（会挤破 96px 的固定列宽）。 */}
+                      <Box sx={{ fontFamily: 'monospace', fontSize: 11, color: 'var(--muted)', letterSpacing: 0.6 }}>
                         {universityAbbr(uni.id)}
                       </Box>
                       {/* 校训：motto 可为 null（北京大学即为 null），必须防护 */}
                       {uni.motto && (
-                        <Box sx={{ fontFamily: 'var(--font-serif)', fontSize: 10.5, color: 'var(--muted)' }}>
+                        <Box sx={{ fontFamily: 'var(--font-serif)', fontSize: 11, color: 'var(--muted)' }}>
                           {uni.motto}
                         </Box>
                       )}
                       {/* V3.3：该校自定义图片应使用的文件名；用户已提供时以品牌色高亮实际文件名 */}
-                      <Box sx={{ mt: 0.25, fontFamily: 'monospace', fontSize: 10, color: 'var(--muted)' }}>
+                      <Box sx={{ mt: 0.25, fontFamily: 'monospace', fontSize: 11, color: 'var(--muted)' }}>
                         <Box
                           component="span"
                           title={customImages[uni.id]?.emblem ? '已使用自定义校徽' : '未提供自定义校徽'}
@@ -951,7 +967,10 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
                               <Box
                                 component="span"
                                 sx={{
-                                  fontSize: 10,
+                                  // ★ 原 10 → 11（--fs-micro硬下限）。
+                                  //   这是「已手工覆盖官方色」徽标，属于需要被看清的状态标记，
+                                  //   比校训更不该缩到 11px 以下。
+                                  fontSize: 11,
                                   px: 0.5,
                                   py: '1px',
                                   borderRadius: '3px',

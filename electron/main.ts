@@ -12,6 +12,7 @@ import { pathToFileURL } from 'node:url'
 import { app, BrowserWindow, Menu, net, Notification, protocol, screen, Tray } from 'electron'
 import type { ReminderPayload } from '../src/types'
 import { todayStr } from '../src/lib/dateUtils'
+import { REMINDER_WIDTH, reminderHeightFor } from '../src/lib/reminderLayout'
 import { StoreService } from './store'
 import { SchedulerService } from './scheduler'
 import { registerIpcHandlers, sendReminderShow } from './ipc'
@@ -19,6 +20,7 @@ import { readUiPrefs, writeUiPrefs } from './uiPrefs'
 import { runDailyJobs } from './universityUpdater'
 import { getAutoLaunch } from './autoLaunch'
 import {
+  clampWidgetRect,
   resolveWidgetBounds,
   fittedWidgetHeight,
   heightFits,
@@ -85,19 +87,139 @@ protocol.registerSchemesAsPrivileged([
   { scheme: 'themeimg', privileges: { secure: true, supportFetchAPI: true, stream: true, bypassCSP: false } }
 ])
 
-/** 解析 themeimg://local?path=<encodeURIComponent(绝对路径)> → 真实文件 URL */
+/**
+ * 解析 themeimg://local?path=<encodeURIComponent(绝对路径)> → 真实文件 URL。
+ *
+ * ★★ V4.13 安全加固：themeimg 从「无白名单的本地文件服务器」收敛为「userData 内的图片」
+ * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ * 原实现只有两步：`searchParams.get('path')` → `fs.existsSync` → `net.fetch(pathToFileURL(path))`。
+ * 也就是说**任何**能被拼进 URL 的本地路径都会被主进程读出并回给渲染层。
+ * 渲染层 CSP 虽只有 `img-src themeimg:` 放行（index.html），但：
+ *   ① `<img>` 本身即是「本地任意文件存在性 / 大小 / 可读性」的信息通道；
+ *   ② widget.html 与 reminder.html 的 CSP 是 `default-src 'self'`，
+ *      themeimg 在那些窗口连图都加载不了 —— 三个窗口对同一协议的放行口径不一致；
+ *   ③ 该协议注册时带 `stream: true`，无体积上限等于把任意大文件读进内存。
+ *
+ * 收敛后的四道闸（顺序即优先级，任意一道不过即拒）：
+ *   ① 扩展名白名单 —— 与 electron/universityImage.ts 的 USER_IMAGE_EXTS 同口径，
+ *      顺带杜绝「把 settings.json / holidays.json / ui-prefs.json 当图片读走」；
+ *   ② 根目录白名单 —— 只服务 userData 子树（data/theme、uni-images、uni-cache）。
+ *      全应用写进 ui-prefs.customBgPath 的图一律来自 app:importImage 的 savedPath
+ *      （userData/data/theme 内），院校图来自 userData/uni-images，
+ *      故这个白名单不会挡掉任何合法图片；
+ *   ③ 体积上限 16 MB；
+ *   ④ 显式 Content-Type + X-Content-Type-Options: nosniff ——
+ *      .svg 是 XML、可内嵌 script，声明成 image/svg+xml 并禁嗅探后，
+ *      即便被非 <img> 上下文取到也不会被当 HTML 执行。
+ *
+ * ⚠️ 前缀比对必须走 realpath：`path.resolve` 只归一化 `..` 段，
+ *   挡不住「userData 内放一个指向 C:\ 的符号链接」这种逃逸。
+ */
+const THEME_IMG_MIME: Record<string, string> = {
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.gif': 'image/gif',
+  '.bmp': 'image/bmp',
+  '.svg': 'image/svg+xml'
+}
+
+/** 单张图片体积上限：本地图片超过 16 MB 一律视为异常输入（原实现无上限 + stream:true） */
+const THEME_IMG_MAX_BYTES = 16 * 1024 * 1024
+
+/** themeimg 允许服务的根目录集合（userData 全子树） */
+function themeImgAllowedRoots(): string[] {
+  return [path.resolve(app.getPath('userData'))]
+}
+
+/** realpath 归一化（不存在时退化为 path.resolve，仅用于前缀比对） */
+function realOrResolve(p: string): string {
+  try {
+    return fs.realpathSync(p)
+  } catch {
+    return path.resolve(p)
+  }
+}
+
+/** 判定 filePath 是否落在允许根目录之内（realpath 后做整段前缀比对，防部分命中） */
+function isPathInsideRoots(filePath: string, roots: string[]): boolean {
+  const target = realOrResolve(filePath)
+  return roots.some((root) => {
+    const r = realOrResolve(root)
+    return target === r || target.startsWith(r + path.sep)
+  })
+}
+
 async function handleThemeImgRequest(request: Request): Promise<Response> {
   const url = new URL(request.url)
   const filePath = url.searchParams.get('path')
   if (!filePath) return new Response('missing path', { status: 400 })
-  if (!fs.existsSync(filePath)) return new Response('not found', { status: 404 })
-  return await net.fetch(pathToFileURL(filePath).toString())
+  // 闸①：扩展名白名单
+  const ext = path.extname(filePath).toLowerCase()
+  if (!Object.prototype.hasOwnProperty.call(THEME_IMG_MIME, ext)) {
+    return new Response('forbidden extension', { status: 403 })
+  }
+  // 闸②：根目录白名单（realpath 前缀比对）
+  if (!isPathInsideRoots(filePath, themeImgAllowedRoots())) {
+    return new Response('forbidden path', { status: 403 })
+  }
+  // 闸③：体积上限
+  let size = 0
+  try {
+    const st = fs.statSync(filePath)
+    if (!st.isFile()) return new Response('not found', { status: 404 })
+    size = st.size
+  } catch {
+    return new Response('not found', { status: 404 })
+  }
+  if (size > THEME_IMG_MAX_BYTES) return new Response('image too large', { status: 413 })
+  try {
+    const upstream = await net.fetch(pathToFileURL(filePath).toString())
+    if (!upstream.ok) return new Response('not found', { status: 404 })
+    // 闸④：显式类型 + 禁嗅探（拷贝而非原地改，避免 Headers 被冻结时抛错）
+    const headers = new Headers(upstream.headers)
+    headers.set('Content-Type', THEME_IMG_MIME[ext]!)
+    headers.set('X-Content-Type-Options', 'nosniff')
+    return new Response(upstream.body, { status: 200, headers })
+  } catch {
+    return new Response('not found', { status: 404 })
+  }
 }
 
 /** 资源路径（架构 §8.8）：dev=app.getAppPath()/public；prod=dist（vite 复制 public → dist） */
 export function getResourcePath(rel: string): string {
   const base = isDev ? path.join(app.getAppPath(), 'public') : path.join(app.getAppPath(), 'dist')
   return path.join(base, rel)
+}
+
+/**
+ * ★★ V4.13 安全加固：三窗口统一装「导航护栏」。
+ *
+ * 为什么必须有：渲染层一旦执行 `window.open(url)` 或点击 `<a target="_blank">`，
+ * Electron 会新建一个 **webPreferences 与父窗口完全相同**的 BrowserWindow
+ * —— 也就是说新窗口**带着同一份 preload**，因而拿得到全部 IPC 白名单。
+ * 而那个窗口是能被导航到任意远程地址的（`loadURL` 由页面自己发起，
+ * 不受我们 CSP 的 `default-src 'self'` 约束，CSP 只拦资源不拦顶层导航目标）。
+ * 链条凑齐就是「远程页面 + 本机全部 IPC」，属于 Electron 最经典的提权路径。
+ *
+ * 本应用**零远程内容**（全仓唯一网络调用是 themeimg 的本地 file:// 读取；
+ * 外链一律走 uni:openLink → shell.openExternal 交给系统浏览器），
+ * 所以这里可以、也应当一律拒绝：
+ *   - `setWindowOpenHandler` 一律 deny（应用内没有任何需要新窗口的场景）；
+ *   - `will-navigate` 只放行「同 URL 重载」（dev 态 vite HMR 会触发 reload）。
+ *
+ * ⚠️ 三个窗口都要装：主窗 / 提醒窗 / 挂件窗各自是独立 BrowserWindow，
+ *    漏掉任何一个都会留下一个可被导航的特权窗口。
+ */
+function hardenWindowNavigation(win: BrowserWindow): void {
+  win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }))
+  win.webContents.on('will-navigate', (event, url) => {
+    // 同 URL 重载放行（vite HMR / 用户手动刷新）；换成其它地址一律拦掉
+    if (url === win.webContents.getURL()) return
+    event.preventDefault()
+    console.warn('[main] 已拦截跨源导航:', url)
+  })
 }
 
 /** 主窗口 */
@@ -126,6 +248,7 @@ function createMainWindow(): BrowserWindow {
   } else {
     void win.loadFile(path.join(app.getAppPath(), 'dist', 'index.html'))
   }
+  hardenWindowNavigation(win)
 
   win.on('ready-to-show', () => {
     // 开机自启（--hidden）时不弹窗，直接进托盘常驻
@@ -162,8 +285,9 @@ function createMainWindow(): BrowserWindow {
 /** 提醒小窗：常驻只 hide 不销毁（架构 §8.10） */
 function createReminderWindow(): BrowserWindow {
   const win = new BrowserWindow({
-    width: 420,
-    height: 260,
+    width: REMINDER_WIDTH,
+    // V4.14方案 C：初始高度=单条卡片高度（80），避免启动瞬间沿用旧版260 高度闪现
+    height: reminderHeightFor(1),
     show: false,
     frame: false,
     resizable: false,
@@ -186,6 +310,7 @@ function createReminderWindow(): BrowserWindow {
   } else {
     void win.loadFile(path.join(app.getAppPath(), 'dist', 'reminder.html'))
   }
+  hardenWindowNavigation(win)
 
   // 小窗只 hide 不销毁；position 由 show 时移到右下角
   win.on('close', (e) => {
@@ -198,15 +323,44 @@ function createReminderWindow(): BrowserWindow {
   return win
 }
 
-/** 提醒小窗显示于右下角（主显示器工作区坐标） */
+/**
+ * 提醒小窗显示于右下角（主显示器工作区坐标）
+ *
+ * ★ V4.14：用 `getContentSize()` 而非 `getSize()` ━━━━━━━━━━━━━━━━━━━━━
+ *   设置尺寸时用的是 `setContentSize()`（内容区），定位就必须按内容区量，
+ *   否则「设置什么尺寸就按什么尺寸定位」不自洽（挂件曾踩过透明窗每边差 1px 导致回读单调发散的坑）。
+ */
 function showReminderWindowAtBottomRight(win: BrowserWindow): void {
   const { workArea } = screen.getPrimaryDisplay()
-  const [w, h] = win.getSize()
+  const [w, h] = win.getContentSize()
   const x = Math.max(workArea.x, workArea.x + workArea.width - w - 16)
   const y = Math.max(workArea.y, workArea.y + workArea.height - h - 16)
   win.setPosition(x, y, false)
   win.showInactive() // 不抢焦点
   win.setAlwaysOnTop(true, 'screen-saver')
+}
+
+/**
+ * ★ V4.6 拖出屏幕自愈：把窗口位置夹回「窗口大部分所在显示器」的工作区。
+ *
+ * ★★ 为什么按窗口当前所在屏夹、而不是恒主屏 ━━━━━━━━━━━━━━━━━━━━━━━━━━
+ *   外接显示器场景下，恒夹主屏会把停在副屏边缘的挂件整个拽回主屏。
+ *   getDisplayMatching(窗口外框) 返回与该矩形重叠面积最大的显示器
+ *   （窗口完全在屏幕外时返回最近的一块），两种情形都落到正确的工作区。
+ *
+ * 只在夹动真正发生时 setPosition：程序性定位不会触发 moved（不会造成回环）。
+ *
+ * 背景（用户实拍「挂件右边显示不全」）：Windows 允许把可拖动窗口拖出屏幕边缘，
+ * 此前 moved 只落盘不夹紧，autoFit / setCollapsed 又只夹 Y 不夹 X ——
+ * 挂件一旦停在屏幕右缘外，整个会话期都不会自愈。
+ */
+function snapWidgetIntoWorkArea(win: BrowserWindow): void {
+  if (win.isDestroyed()) return
+  const [x, y] = win.getPosition()
+  const [, h] = win.getContentSize()
+  const { workArea } = screen.getDisplayMatching(win.getBounds())
+  const c = clampWidgetRect({ x, y, w: WIDGET_DEFAULT_W, h }, workArea)
+  if (c.x !== x || c.y !== y) win.setPosition(c.x, c.y)
 }
 
 /**
@@ -268,6 +422,7 @@ function createWidgetWindow(): BrowserWindow {
   } else {
     void win.loadFile(path.join(app.getAppPath(), 'dist', 'widget.html'))
   }
+  hardenWindowNavigation(win)
 
   // 就绪后再显示，避免透明窗先闪一帧白底
   win.once('ready-to-show', () => {
@@ -298,7 +453,12 @@ function createWidgetWindow(): BrowserWindow {
   //   该断言过强且已被实测证伪，不要再依赖它。
   // ★ 程序性定位（applyWidgetBounds / setCollapsed / autoFit / resetPos）不会触发 moved，
   //   故这些函数各自显式调 persistWidgetBounds（见下）。
-  win.on('moved', () => persistWidgetBounds(win))
+  win.on('moved', () => {
+    // ★ V4.6 拖出屏幕自愈：拖动结束先把窗口夹回工作区，再落盘。
+    //   只落盘不夹紧的话窗口本身仍停在屏幕外（snapWidgetIntoWorkArea 注释）。
+    snapWidgetIntoWorkArea(win)
+    persistWidgetBounds(win)
+  })
 
   // 隐藏前也落盘一次：程序性移动后若直接隐藏（无moved 事件），位置会丢。
   win.on('hide', () => persistWidgetBounds(win))
@@ -361,6 +521,17 @@ function applyWidgetBounds(win: BrowserWindow): void {
  * 而 contentSize 通道严格互逆，天然收敛 —— 这不是打补丁，是让反馈环在数学上不存在。
  */
 function applyWidgetRect(win: BrowserWindow, target: WidgetBounds): void {
+  // ★★ V4.6 最终防线：任何来源的目标矩形都先夹回「目标所在显示器」的工作区 ━━
+  //   resolveWidgetBounds 已对恢复位做了主屏校验，但 autoFit / setCollapsed 传来的
+  //   x 是窗口当前位置（可能已被拖到屏外），这里统一兜底「落窗必可见」。
+  //   按目标矩形匹配显示器：resetPos 这类主动换位的定位也能落到正确的屏。
+  const { workArea } = screen.getDisplayMatching({
+    x: target.x,
+    y: target.y,
+    width: target.w,
+    height: target.h
+  })
+  const t = clampWidgetRect(target, workArea)
   // ★ minHeight 必须跟着目标高度一起降：模块全关时内容仅约 101px，
   //   若把 minHeight 固定在 WIDGET_MIN_H(180)，setContentSize 会被弹回 180，
   //   「三个都关掉时不留一大块空白」就落空了（WIDGET_BARE_H 的存在意义）。
@@ -368,13 +539,13 @@ function applyWidgetRect(win: BrowserWindow, target: WidgetBounds): void {
   //   +8 是「折叠尺寸容差」：56 与最矮展开态 101 之间没有别的合法值，
   //   判据与 normalizeWidgetHeight / reconcileWidgetCollapsed 保持同一套口径
   //   （见 widgetBounds.ts 的 COLLAPSED_TOLERANCE）。
-  const minH = target.h <= WIDGET_COLLAPSED_H + 8
+  const minH = t.h <= WIDGET_COLLAPSED_H + 8
     ? WIDGET_COLLAPSED_H
-    : Math.min(WIDGET_MIN_H, target.h)
+    : Math.min(WIDGET_MIN_H, t.h)
   win.setMinimumSize(WIDGET_MIN_W, minH)
   // 尺寸走 contentSize（与落盘回读同坐标系）；位置走 setPosition（与 getPosition 同坐标系）
-  win.setContentSize(target.w, target.h)
-  win.setPosition(target.x, target.y)
+  win.setContentSize(t.w, t.h)
+  win.setPosition(t.x, t.y)
 }
 
 /**
@@ -403,12 +574,19 @@ function persistWidgetBounds(win: BrowserWindow): void {
     // ★ contentSize 通道严格互逆（实测 4 轮往返零漂移），外框通道每轮 +2
     const [, h] = win.getContentSize()
     const [x, y] = win.getPosition()
+    // ★★ V4.6：落盘前先夹回「窗口所在显示器」的工作区（与 snapWidgetIntoWorkArea
+    //   同一口径）—— 磁盘坐标必须是屏内的。否则脏值（拖出屏后落的盘、换缩放后
+    //   失效的坐标）即使下次启动被 resolveWidgetBounds 判越界丢弃，
+    //   也只能整体回落默认位，白白丢掉用户的摆放位置。
+    //   本机实测过的脏值：x=1412（右缘 1732 > 屏幕 DIP 宽 1707）。
+    const { workArea } = screen.getDisplayMatching(win.getBounds())
+    const c = clampWidgetRect({ x, y, w: WIDGET_DEFAULT_W, h }, workArea)
     const prefs = readUiPrefs()
     // 宽度恒定：即便回读出 321 的初始化瞬态也不采信（resizable:false 下用户改不了宽度）
     writeUiPrefs({
       ...prefs,
       // h 仍然落盘：它是 reconcileWidgetCollapsed 纠正折叠态 flag 的唯一依据
-      widgetPos: { x, y, w: WIDGET_DEFAULT_W, h }
+      widgetPos: { x: c.x, y: c.y, w: WIDGET_DEFAULT_W, h }
     })
   } catch (err) {
     console.error('[main] persistWidgetBounds failed:', err instanceof Error ? err.message : String(err))
@@ -435,6 +613,20 @@ function ensureWidgetWindow(show: boolean): BrowserWindow | null {
 }
 
 /**
+ * ★★ V4.12 新增：**只读**获取挂件窗口，绝不创建。
+ *
+ * 为什么需要它：ensureWidgetWindow(false) 的语义是「确保存在」——
+ * 挂件窗口不存在时它会**凭空建一个**（懒建策略）。
+ * 于是「给挂件发个事件」这种只读用途绝不能走它：
+ * 用户关了挂件，却因为别人切院校而被悄悄建出一个隐藏窗口。
+ * （这正是 V4.12 修「关掉开关挂件还在」时要一并守住的不变量。）
+ */
+function peekWidgetWindow(): BrowserWindow | null {
+  if (!widgetWindow || widgetWindow.isDestroyed()) return null
+  return widgetWindow
+}
+
+/**
  * V4.1 阶段 4 ·挂件窗口操作（由 ipc.ts 调用，窗口机制一律留在 main.ts，
  * 避免 ipc↔main 循环依赖 —— 与 ensureWidgetWindow 同一注入模式）。
  */
@@ -451,12 +643,37 @@ export interface WidgetOps {
   /** 清空持久化坐标并回落到稿子默认位置（设置页「重置位置」） */
   resetPos: () => void
   /**
+   * ★★ V4.12 新增：真正**销毁**挂件窗口（不是隐藏）。
+   *
+   * 为什么必须 destroy 而不能 hide：`hide` 只是不可见，窗口对象仍在、
+   * 仍在跑渲染进程、仍占着位置。用户抱怨的「关掉开关后挂件还在」就是
+   * 只做了 hide（或干脆什么都没做）。
+   *
+   * ★ 不落盘 widgetEnabled —— 开关状态由设置页的 uiSetPrefs 负责，
+   *   这里只管窗口。两者分开才不会出现「托盘关窗把用户的开关偏好也改了」。
+   */
+  close: () => void
+  /**
+   * ★★ V4.12 新增：设置里把「启用桌面挂件」打开时**创建并显示**挂件。
+   *
+   * 与托盘「打开桌面挂件」的区别：托盘那项只是用户的临时入口，
+   * 而这是「偏好从 false 变 true」的补偿动作 —— 语义上是「恢复」。
+   * 之所以不直接复用 ensureWidgetWindow(true)：
+   *   后者在 prefs 写入**之前**调用会读到旧的 widgetEnabled，
+   *   将来若给它加「开关关闭就不建」的守卫就会死锁。
+   *   这里显式表达「已经确认过开关是开的」，不依赖读 prefs 的时序。
+   */
+  openFromSettings: () => void
+  /**
    * 唤起主窗口：`settings` 打开设置页（挂件头部 ⚙），`main` 回到今日主页（底栏「主界面」）。
    *
    * ★ 参数化而非两个独立函数：唤起样板（restore / show / focus）完全相同，
    *   拆成两个必然有一份忘记 restore，症状是「点了没反应」且极难定位。
+   *
+   * @param section V4.11：'widget' 时让设置页额外滚动到「桌面挂件」分区。
+   *   只对 target==='settings' 有意义；传 'main' 时忽略。
    */
-  openSettings: (target?: 'settings' | 'main') => void
+  openSettings: (target?: 'settings' | 'main', section?: 'widget') => void
   /**
    * 把窗口高度贴合**渲染层实测的内容高度**。
    * @param contentH 渲染层量到的内容自然高度（CSS px，未乘 zoom）；缺省时用上次实测值
@@ -509,6 +726,19 @@ function createWidgetOps(): WidgetOps {
         win.setFocusable(false)
       }
     },
+    // ★★ V4.12：托盘「关闭桌面挂件」与设置开关关闭共用这一个入口。
+    //   置空 widgetWindow 由 createWidgetWindow 里的 'closed' 事件统一负责，
+    //   这里**不要**再手动置 null —— 重复赋值会在 destroy 触发前留下野引用。
+    close: () => {
+      const win = widgetWindow
+      if (!win || win.isDestroyed()) return
+      // 先落盘位置/折叠态再销毁：destroy 之后就读不到窗口了。
+      persistWidgetBounds(win)
+      win.destroy()
+    },
+    openFromSettings: () => {
+      ensureWidgetWindow(true)
+    },
     resetPos: () => {
       const prefs = readUiPrefs()
       // 先清空持久化值 → resolveWidgetBounds 必然走「默认位置」分支
@@ -540,15 +770,25 @@ function createWidgetOps(): WidgetOps {
      *   结果用户点「主界面」被丢进设置页 —— 用户反馈「主界面打开是设置界面」。
      *   事件也必须是独立的 app:openHome：主窗口需要的是「**关掉**设置页」，
      *   与 app:openSettings 的「打开设置页」方向相反，不可能靠参数复用同一条事件。
+     *
+     * ★ V4.11：section='widget' 时带 payload，让设置页落在「常规」页并滚动到挂件分区。
+     *   payload 形状刻意做成 `{ section }` 可选对象而非裸字符串：
+     *   后续要加别的锚点时只需往对象里加字段，**不必改事件名或新增通道**
+     *   （V3_EVENT_CHANNELS 恒为 5 项，单测冻结，加通道要连带改多处数字）。
+     *   target==='main' 时忽略 section —— 回主页没有「分区」概念。
      */
-    openSettings: (target: 'settings' | 'main' = 'settings') => {
+    openSettings: (target: 'settings' | 'main' = 'settings', section?: 'widget') => {
       const main = mainWindow
       if (main && !main.isDestroyed()) {
         // 已最小化时 show() 不会还原 —— 少了 restore 就变成「点了没反应」
         if (main.isMinimized()) main.restore()
         main.show()
         main.focus()
-        main.webContents.send(target === 'main' ? 'app:openHome' : 'app:openSettings')
+        if (target === 'main') {
+          main.webContents.send('app:openHome')
+          return
+        }
+        main.webContents.send('app:openSettings', { section: section ?? null })
       }
     },
     autoFit: (contentH?: number) => {
@@ -610,18 +850,64 @@ function buildTrayMenu(): Menu {
   }
 
   const widgetOn = readUiPrefs().widgetEnabled
+  // ★★ V4.12：菜单项按「窗口此刻是否真的存在」在**打开/关闭**之间切换。
+  //   之前只有「打开」且 enabled:widgetOn，于是用户反馈两个问题：
+  //     ① 想关掉挂件却找不到任何入口；
+  //     ② 设置里把「启用桌面挂件」关掉，挂件却还在——
+  //        因为 widgetEnabled 只被用来置灰菜单，**没有任何代码据此关窗**。
+  //   现在：enabled 只表达「用户是否允许挂件存在」，
+  //   label 表达「当前实际状态」，两者语义正交，不再混用。
+  const widgetAlive = !!widgetWindow && !widgetWindow.isDestroyed()
+  const widgetItem = widgetOn
+    ? widgetAlive
+      ? {
+          label: '关闭桌面挂件',
+          click: () => {
+            // ★ 这里不能调 widgetOps.close() —— buildTrayMenu 在 createWidgetOps()
+            //   之前定义，拿不到那个实例（tsc 会报「Cannot find name 'widgetOps'」）。
+            //   托盘与 widgetOps 是同一个窗口的两种入口，直接用 peek + destroy 等价，
+            //   且落盘顺序与 widgetOps.close 一致（先存位置再销毁）。
+            const win = peekWidgetWindow()
+            if (win) {
+              persistWidgetBounds(win)
+              win.destroy()
+            }
+            // 立刻重建菜单，让用户马上看到「打开/关闭」翻转
+            refreshTrayMenu()
+          }
+        }
+      : {
+          label: '打开桌面挂件',
+          click: () => {
+            ensureWidgetWindow(true)
+            refreshTrayMenu()
+          }
+        }
+    : { label: '桌面挂件（已在设置中关闭）', enabled: false }
+
   return Menu.buildFromTemplate([
     { label: '显示主窗口', click: () => { mainWindow?.show(); mainWindow?.focus() } },
-    {
-      label: '打开桌面挂件',
-      enabled: widgetOn,
-      click: () => { ensureWidgetWindow(true) }
-    },
+    widgetItem,
     { type: 'separator' },
     { label: todayCount > 0 ? `今日计划 ${todayCount} 项` : '今日暂无计划', enabled: false },
     { type: 'separator' },
     { label: '退出', click: () => { quitting = true; app.quit() } }
   ])
+}
+
+/**
+ * ★★ V4.12：重建托盘右键菜单（供 ipc.ts 在改完 widgetEnabled 后调用）。
+ *
+ * 菜单里的「打开/关闭桌面挂件」文案取决于窗口当前是否存在，
+ * 而挂件开关是设置页改的 —— 两者分属不同 UI，必须显式同步，
+ * 否则用户关掉开关后托盘还写着「打开桌面挂件」。
+ *
+ * tray 为 null（trayEnabled=false 或图标缺失）时静默返回：
+ * 挂件开关与托盘开关是两条独立设置，不能互相牵连。
+ */
+function refreshTrayMenu(): void {
+  if (!tray || tray.isDestroyed()) return
+  tray.setContextMenu(buildTrayMenu())
 }
 
 /** 托盘（图标缺失时跳过并记录，不阻断启动） */
@@ -712,6 +998,10 @@ if (!app.requestSingleInstanceLock()) {
       // V4.1 阶段 1：挂件单例（懒建 —— 只有真正 show/toggle 时才创建窗口，
       // 避免本阶段就改变 window-all-closed 的存活语义；该语义留到阶段 4 决定）
       ensureWidgetWindow,
+      // V4.12：只读访问挂件（发事件用，绝不凭空建窗）
+      peekWidgetWindow,
+      // V4.12：设置页改「启用桌面挂件」后要立刻同步托盘菜单文案
+      refreshTrayMenu,
       // V4.1 阶段 4：位置记忆/折叠/输入态/入口的窗口操作
       widgetOps: createWidgetOps(),
       getTessdataPath,
@@ -737,7 +1027,10 @@ if (!app.requestSingleInstanceLock()) {
       readUiPrefs,
       showReminder: (payload: ReminderPayload) => {
         if (reminderWindow && !reminderWindow.isDestroyed()) {
-          showReminderWindowAtBottomRight(reminderWindow)
+          // ★ 必须用 setContentSize（渲染层 resizeTo 在 resizable:false 下会被静默忽略）
+          // ★ 顺序不能反：先定尺寸，再按新尺寸算右下角坐标
+          reminderWindow.setContentSize(REMINDER_WIDTH, reminderHeightFor(payload.lines.length))
+          showReminderWindowAtBottomRight(reminderWindow) // 内部 getContentSize() 此时已是新尺寸
           sendReminderShow(reminderWindow, payload)
         }
       },

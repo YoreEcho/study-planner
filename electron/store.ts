@@ -15,6 +15,7 @@ import type {
   DisciplineRankings,
   DisciplineTier,
   FavoriteRecord,
+  FocusDayLog,
   HolidayDay,
   HolidayFile,
   HolidayKind,
@@ -1281,6 +1282,30 @@ export class StoreService {
   }
   writeDays(days: ImportantDay[]): void {
     writeJsonAtomic(this.daysPath(), { version: DATA_VERSION, days })
+  }
+
+  // ===== V4.16 专注时长（focus-days.json，按天累计秒数的稀疏表）=====
+  private focusDaysPath(): string {
+    return path.join(this.dir, 'focus-days.json')
+  }
+  /** 读取专注时长全表；文件缺失 / 解析失败 / 结构非法一律返回 {}（范本同 readDays） */
+  readFocusLog(): FocusDayLog {
+    const wrapper = readJson<{ version: number; log: FocusDayLog }>(this.focusDaysPath(), {
+      version: DATA_VERSION,
+      log: {}
+    })
+    if (!wrapper.log || typeof wrapper.log !== 'object' || Array.isArray(wrapper.log)) return {}
+    return wrapper.log
+  }
+  writeFocusLog(log: FocusDayLog): void {
+    writeJsonAtomic(this.focusDaysPath(), { version: DATA_VERSION, log })
+  }
+  /** 累加某日专注秒数：读全表 → 累加 → 原子写盘 → 返回全表（调用方拿当日新累计值） */
+  addFocusSeconds(dateKey: string, seconds: number): FocusDayLog {
+    const log = this.readFocusLog()
+    log[dateKey] = (log[dateKey] ?? 0) + seconds
+    this.writeFocusLog(log)
+    return log
   }
 
   // ===== settings =====

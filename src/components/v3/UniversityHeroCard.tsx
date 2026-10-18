@@ -26,6 +26,7 @@ import type { TodayUniversity } from '../../types'
 import type { EmblemMetrics } from '../../lib/emblemFit'
 import { themeImageUrl, uniOpenLink } from '../../ipc'
 import { emblemFitClass, resolveEmblemRatio, resolveMeasuredRatio } from '../../lib/emblemFit'
+import { buildStrengthSearchUrl } from '../../lib/strengthSearch'
 
 interface UniversityHeroCardProps {
   today: TodayUniversity | null
@@ -229,6 +230,12 @@ const UniversityHeroCard: React.FC<UniversityHeroCardProps> = ({
             )}
 
             <Box className="uni-name">
+              {/*
+                ⚠️ 交互口径（2026-10-06 用户拍板）：院校名**不弹详情** ——
+                hero 已展示简介/优势学科/官方链接，再弹一层全是重复信息。
+                曾短暂做过 .uni-name-btn 点击入口，当晚被否决后撤回；
+                护栏 qa-v414-detail-dialogs.test.ts 断言此处必须是纯文本 Box，勿再加按钮。
+              */}
               <Box className="cn">{uni.name}</Box>
               {uni.enName && <Box className="en">{uni.enName}</Box>}
               {uni.motto && (
@@ -266,11 +273,30 @@ const UniversityHeroCard: React.FC<UniversityHeroCardProps> = ({
             {uni.intro && <Box className="hero-intro">{uni.intro}</Box>}
             {uni.strengths.length > 0 && (
               <Box className="hero-strengths">
-                {uni.strengths.map((s, i) => (
-                  <span key={i} className="chip">
-                    {s}
-                  </span>
-                ))}
+                {uni.strengths.map((s, i) => {
+                  /**
+                   * V4.15（2026-10-07 用户拍板「方案 B」）：优势学科词条**可点 → 跳搜索引擎检索**。
+                   *
+                   * 为什么不是跳官网：343 个词条里只有 59 所院校有对口学院链接（29%），
+                   * 而那些链接 hero 下方「官方入口」**本来就已经是按钮**了 —— 这里再跳是纯重复。
+                   * 统一走检索才能保证「所有胶囊行为一致」，且零编造（不声称任何权威性）。
+                   *
+                   * ⚠️ title 必须写明「非官方」—— 落到哪些页面由搜索引擎决定，
+                   *    绝不能让用户以为点开的是院校官网。护栏 qa-v415-strength-search.test.ts 会查。
+                   */
+                  const searchUrl = buildStrengthSearchUrl(uni.name, s)
+                  return (
+                    <button
+                      key={i}
+                      type="button"
+                      className="chip strength-chip"
+                      title={`在浏览器搜索「${s} · ${uni.name}」（打开搜索引擎结果，非官方页面）`}
+                      onClick={() => void uniOpenLink(searchUrl)}
+                    >
+                      {s}
+                    </button>
+                  )
+                })}
               </Box>
             )}
             {uni.links.length > 0 && (

@@ -15,6 +15,9 @@ qa-*.txt
 _weeks_entry.ts
 _target-lists.json
 _tmp-*/
+# ★ vitest 全量跑必须单独隔离 os.tmpdir()（多实例争用会造成约 40 个用例假红），
+#   隔离目录由 mkdir -p .vtmp 建立，测试完即删。别让它出现在 git status 里。
+.vtmp/
 
 # 阶段性验证留档（png 截图 + 调研取证，共约 7.7MB）
 # ★ 为什么要忽略：这些是「当时验证过」的证据，不是构建依赖也不是设计文档。

@@ -101,6 +101,46 @@
    ★ V4.2 只删了「下一节」那一处节点（用户反馈措辞奇怪），
      专注模块的「专注计时 / 专注中」标签仍在用本类，故规则必须保留。
      误删会让专注模块标题退回 14px 正文大小、与视觉稿不符。 */
+/* ★★ V4.5-D：日程模块恒高盒 —— 「开始计时后卡片变矮」的真正元凶 ━━━━━━━━━
+   计时中日程区会整体降级：.wg-next 卡片（底色 + 12px×2 内边距 + 倒计时行 28px 数字）
+   → 一行 14px 小字。离屏实测落差 67px，比专注模块那 45px 还大。
+
+   92px 的来源：离屏探针实测「两行标题(line-clamp:2 上限) + 倒计时行」的 .wg-next
+   卡片 = 90.3px，取 92 留 2px 容差。**必须 ≥ 卡片实测值**，否则卡片会被裁；
+   一旦标题只占一行，卡片更矮，盒内会留白 —— 这是刻意的：恒高优先于紧凑。
+   ⚠️ 护栏 tests/qa/qa-widget-height-budget.test.ts 断言此值 = 92。 */
+.wg-sched {
+  height: 92px;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+/* 卡片态：撑满恒高盒（盒内已居中，卡片自身不必再 flex） */
+.wg-sched > .wg-next { width: 100%; }
+/* 降级态（计时中）：一行小字在 92px 盒里居中。
+   ★ 不能用 .wg-bd 的 align-items 统一处理 —— 卡片态与降级态的容器不同，
+   必须在 .wg-sched 内各自处理。 */
+.wg-sched > .m {
+  width: 100%;
+  font-size: var(--fs-md);
+  color: var(--muted);
+  text-align: center;
+}
+/* ★ 空态（今日暂无安排）：必须 width:100%，否则整块偏左 72px ━━━━━━━━━━━━━
+   离屏实测（V4.5-E）：.wg-empty 自身有 text-align:center，但它作为 .wg-sched 的
+   flex item 会**按内容宽度收缩并靠左**（默认 justify-content:flex-start）——
+   里面的文字只相对这个 176px 的窄盒子居中，而不是相对 320px 的卡片：
+     空态内容宽 176px，中心 x=88；卡片中心 x=160 → 偏左 72px（用户实拍反馈）。
+   flex item 的宽度收缩是默认行为，所以必须显式拉满，再由 .wg-empty 自带的
+   text-align:center 完成真正的居中。
+   ★ 顺带把 padding 从 sp-5(20px) 收到 sp-3(12px)：实测内容高 87.3px、
+     盒高仅 92px，20px padding 已被盒沿吃掉一半，图标上缘几乎贴边。 */
+.wg-sched > .wg-empty {
+  width: 100%;
+  padding: var(--sp-3) var(--sp-4);
+  box-sizing: border-box;
+}
+
 .wg-label {
   font-size: var(--fs-micro);
   color: var(--muted);
@@ -179,62 +219,156 @@
   border-radius: var(--r-md);
   padding: 10px var(--sp-3);
 }
-.wg-day .n { font-size: var(--fs-md); font-weight: 500; }
-.wg-day .d { font-size: var(--fs-sm); color: var(--brand); }
-.wg-day .d b { font-size: var(--fs-lg); font-weight: 700; }
+.wg-day .n {
+  font-size: var(--fs-md);
+  font-weight: 500;
+  /* ★ 与 .wg-cd-stack .dn .nm 同源的一套（该处注释解释了为什么必须
+     flex:0 1 auto + min-width:0 才真的能 ellipsis）：.wg-day 是
+     justify-content:space-between，右侧 .d 的字号从 --fs-lg 提到 --fs-xl 后
+     宽出约 16px。flex 子项默认 min-width:auto 不会收缩，长倒计日名会把
+     .n 顶出容器（overflow:hidden 的 .wg-root 直接裁掉）—— 补上这套规则后，
+     富余宽度改由 .n 自身 ellipsis 吸收，容器盒宽不变。 */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+/* ★ nowrap + flex:none：.d 自己绝不换行、也绝不收缩，把所有收缩量让给 .n。
+   为什么需要：.d 不含这两条时，超长倒计日名会把 .d 挤到换行（两行），
+   盒高随之变化 —— 而挂件窗口高由内容 autoFit 贴合，等于窗口跳高。
+   A/B 实测（headless Edge / Blink，320px 窗口，13/22 字两种名长）：
+     仅加 .n 三件套：22 字时 remain=0 → 72px、remain>0 → 62px（差 10px）
+     再加本条：      22 字时 remain=0 → 46px、remain>0 → 46px（差 0px）
+   ★ 这是「本轮新增、超出原始规格」的一处，已在交付报告中标注待 main 确认；
+     若不采纳，删掉 nowrap/flex:none 两个声明即可，其余不受影响。 */
+.wg-day .d { font-size: var(--fs-sm); color: var(--brand); white-space: nowrap; flex: none; }
+/* 用户反馈「有点小」：16 → 20（--fs-lg → --fs-xl），只升一档，不跳到 --fs-2xl。
+   ★ 「就是今天」与「还有 N 天」两态都命中本规则（数字位同样是 <b>），
+     故盒高同步变化、不会在跨过 0 点时跳高（已实测）。 */
+.wg-day .d b { font-size: var(--fs-xl); font-weight: 700; }
 
 /* ---------- 模块3：专注计时 ---------- */
 /* ★ V4.3.3：align-items 用 flex-start 而非 center —— 右侧常驻轮盘 72px 比左侧
    进度环 56px 高，center 会把环压到轮盘垂直中间、上下都不齐。 */
+/* ★★ V4.5-C：恒高盒 —— 高度与内容无关，空闲/计时两态总高完全相等 ━━━━━━━━━━
+   高度差实测（V4.5 基线）：轮盘可视高 84px → .tm 单行 28px = −56px；
+   计时态另有进度条 3px + 8px 边距 = +11px；净差 45px。
+   挂件窗口是**内容自动贴合**的（autoFit 求和 .wg-hd/.wg-bd/.wg-ft 高度 → setContentSize），
+   模块矮 45px 就等于整个窗口矮 45px —— 用户看到的是「卡片忽然塌下去」。
+   写死 84px 后：autoFit 的值两态相同 → 主进程不再调 setContentSize → 窗口纹丝不动。
+   ★ 84 必须等于 .wg-wheel 的 height（护栏断言），否则底衬/邻行裁切几何会错位。 */
 .wg-focus {
   display: flex;
   align-items: flex-start;
-  gap: var(--sp-3);
+  position: relative; /* 进度条贴底的定位上下文 */
+  height: 84px;
 }
-/* 56px：V4.3.3 从 64px 回收 8px（环是装饰，尺寸不影响信息量） */
-.wg-ring { width: 56px; height: 56px; flex: none; position: relative; }
-/* 选择态：进度环兼任「确定」按钮 */
-.wg-ring.picking { cursor: pointer; -webkit-app-region: no-drag; }
-.wg-ring.picking .rbg { stroke: var(--brand); }
-.wg-ring svg { transform: rotate(-90deg); }
-.wg-ring .rbg { fill: none; stroke: var(--line-2); stroke-width: 6; }
-.wg-ring .rf { fill: none; stroke: var(--brand); stroke-width: 6; stroke-linecap: round; }
-/* 计时中：环形转--ok 绿（稿子 :175 .rl） */
-.wg-ring .rf.running { stroke: var(--ok); }
-.wg-ring .txt {
+/* 内容层：撑满恒高盒并居中，使 28px 的 .tm 与 84px 的轮盘视觉中心对齐 */
+.wg-focus-mid {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* ★★ V4.5：进度环（.wg-ring）整块移除 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   用户实拍「去掉」：环在空闲态只剩一圈弧、没有任何文字，却占掉 56px 宽，
+   是专注卡片里第二处视觉噪音。相关职能已移交：
+     ① 确认入口 → 主按钮（picking 时即「确定时长」）+ 点空白处落盘
+     ② 进度指示 → 下方 .wg-focus-track 细进度条（仅 started 时渲染）
+   轮盘因此独占整行，色带居中，视觉重心唯一。 */
+/* 计时进度条：3px 细条，**绝对定位贴恒高盒底边**（V4.5-C）——
+   放在流式里是 3px + 8px 上边距 = 11px 额外高度，即使轮盘→数字被恒高盒抵消，
+   总高仍会差 11px；绝对定位后不参与流式高度，两态总高严格相等。 */
+.wg-focus-track {
   position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  font-size: var(--fs-sm);
-  font-weight: 700;
-  color: var(--brand);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  border-radius: var(--r-full);
+  background: var(--line-2);
+  overflow: hidden;
 }
-/* 选择态环心是 ✓ 而非百分比：此刻环已不是进度指示器。
-   .rbg 同时转品牌色（见上），所以 ✓ 必须是白字才有对比。16px 在 64px 环里不挤。 */
-.wg-ring .txt.ok { font-size: var(--fs-lg); color: #ffffff; }
+.wg-focus-track i { display: block; height: 100%; background: var(--line-4); }
+/* ★★ V4.10：进度条与计时数字同用 var(--brand)（院校色），不再用 --ok 绿 ━━━━━
+   两者是同一段专注的同一个视觉信号，必须同色；
+   留一处 --ok 一处 --brand 就是给下一轮「为什么进度条和数字不一样」埋雷。
+   暂停态保持中性灰，宽度定格表示「进度已保留」。 */
+.wg-focus-track i.run { background: var(--brand); }
+/* ★★★ 暂停态：这里曾有一个**从未生效**的 .pause 规则（2026-10-06 修） ━━━━━━
+ * 起因：JSX 写的是 className={focusDegrade ? 'run' : 'pause'}，
+ * 而 focusDegrade = focusActive || started，暂停时 started=true ⇒ focusDegrade=true
+ * ⇒ 永远走 .run，**`.pause` 是不可达的死类名**（CSS 里没写它不是漏写，是写了也不命中）。
+ * 于是暂停态显示为满格品牌色进度条 + 品牌色数字，两个具体问题：
+ *   ① 违反上方原始设计注释「暂停态保持中性灰，宽度定格表示『进度已保留』」；
+ *   ② 更实际：暂停与运行**视觉上完全一致**，用户无法分辨计时是否在走——
+ *      而这正是暂停态最需要传达的唯一信息。
+ * 修法：判据改为裸 focusActive（问「计时器此刻有没有在走」），
+ *   而非 focusDegrade（问「这段专注还算不算占用日程区」）—— 两者答的不是同一问题。
+ *   注意 timing 类（.wg-focus-mid 的数字配色）**必须仍用 focusDegrade**，
+ *   那里问的是「这段专注是否进行到需要降级日程」；两处判据不同是有意的，不是漏改。
+ * 取值沿用中性灰 --line-4：与上方原始意图一致，
+ *   且保证「灰 = 停住」这个映射在挂件里唯一 —— 数字用品牌色表达「属于哪所学校」，
+ *   进度条用灰表达「停住了」，两套语义不混。 */
+.wg-focus-track i.pause { background: var(--line-4); }
 /* ★ V4.3.3：不再需要 position:relative —— 上一版 .tm 要当浮层轮盘的定位上下文，
    常驻后轮盘自己就是 relative，且它与 .tm 是**互斥渲染**（计时中出数字，否则出轮盘），
    两者永不共存。 */
-.wg-focus-mid { flex: 1; min-width: 0; }
-/* 倒计时数字：28px/700，与焦点数字同层，不制造第二视觉重心。
-   ★ 计时中才出现（V4.3.3），所以不再需要 [role='button'] 那套可点态样式，
-     也不需要 fit-content —— 空闲位被轮盘占着，数字的宽度由内容自然决定。 */
+/* 注：.wg-focus-mid 的 flex/高度规则已上移到 .wg-focus 恒高盒那段统一声明，
+   此处不再重复定义 —— 覆盖式补丁会让读 CSS 时看到两个矛盾值（V4.2 的技术债）。 */
+/* 倒计时数字：V4.5-C 由 28px 提到 40px（--fs-4xl），把恒高盒的上下留白吃掉。
+   ★ 为什么放大：28px 的数字悬在 84px 盒里上下各空 28px，视觉上「显空」；
+     40px 后上下各留 22px，接近「居中大数字」，与空闲态 28px 选中行重量相当。
+   ★ 字号不再与轮盘行高同号是**刻意的**层级差：空闲=设置值(28)、计时=剩余值(40)，
+     不是同一类信息，不该用同一号字。
+   ⚠️ 行高契约已随之作废：原护栏钉「.tm 与 .wg-wheel-row 行高都是 28px」
+     （为互斥渲染同盒不错位）；现在两者在**各自恒高盒内垂直居中**，
+     不再共享同一行的基线，行高相等已无意义 → 护栏已改断言。 */
 .wg-focus-mid .tm {
-  font-size: var(--fs-2xl);
+  font-size: var(--fs-4xl);
   font-weight: 700;
-  /* ★ 与 .wg-wheel-row 的 28px 行高一致：两者互斥出现在同一个盒子里，
-     行高不等时父容器 align-items:flex-start 会让数字 y 与轮盘选中行差半个行高。 */
-  line-height: 28px;
-  letter-spacing: -0.5px;
+  line-height: 44px;
+  letter-spacing: -1px;
+  /* ★★ 必须与 .wg-wheel-row 同为居中 + 等宽数字 ——
+     这正是 V4.3.3「数字位置还是改变了」那个 bug 的原始根因：
+     两态的数字必须落在同一水平位置，否则切换时观感跳动。 */
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
 }
+/* ★★ V4.10：计时中数字改用**院校品牌色** var(--brand)，不再用 --ok 绿 ━━━━━━
+   用户实拍「颜色和当前院校一致」。原为 var(--ok)（#2E9E6B 固定绿）：
+     --ok 是**语义色**（表示「进行中/成功」），恒定不随院校变；
+     而这个数字是挂件的**焦点数字**，用户明确要求它体现当前院校配色。
+   ★ 由 widget.tsx 的 load() 调 applyBrandTheme(uniToday(today).brand) 注入 --brand，
+     与主界面 App.tsx:262走同一条链路、同一纯函数（resolveBrand 已在主进程算好），
+     挂件侧零硬编码色值。
+   ★ --brand-primary 在浅色主题下可能偏浅（如西电 #AF2125 尚可，但部分院校主色
+     亮度较高），故文字用 var(--brand) 而非 brand-tint，保持足够对比度。 */
+.wg-focus-mid.timing .tm { color: var(--brand); }
 .wg-focus-btns { display: flex; gap: var(--sp-2); margin-top: 6px; }
 
+/* ★★★ V4.11：主次按钮不再 2:1，改回**等宽** ━━━━━━━━━━━━━━━━━━━━━━━━━
+   旧版（方案 B）刻意写 `flex: 2` 让「重置/结束」比主按钮窄，理由是
+   「低频动作不该与主操作等宽以免误导点击」。用户实拍否决了这个判断：
+   起始态要「开始专注」铺满整行、开始后「暂停 | 重置」两个一样大。
+   ⇒ flex:2 删除，两个按钮都靠 .wg-btn 的 flex:1 实现「大小相同」。
+   ★ .wg-btn 的 flex:1 与 min-height:var(--hit-min) **一个都不能删**：
+     挂件窗口窄（320px）且 .wg-bd 是 overflow:hidden，
+     按钮被静默裁掉就不可点 —— V4.2「展开后显示不全」、
+     V4.3.3「超 WIDGET_MAX_H 导致底部按钮不可见」都踩过这个坑。 */
 .wg-btn {
   flex: 1;
   min-height: var(--hit-min);
   border-radius: var(--r-sm);
-  border: 1px solid var(--line-2);
+  /* ★ V4.11：基类描边改transparent，实际描边由各变体自己给。
+     原因是「等宽」约束：flex:1 均分时border 宽度会算进基准，
+     两按钮描边宽度必须一致，否则宽度不等（实测差 1.34px）。
+     .wg-btn.bordered 会覆盖成 var(--brand)。 */
+  border: 1px solid transparent;
   background: var(--card);
   color: var(--text);
   font-size: var(--fs-sm);
@@ -246,15 +380,42 @@
 .wg-btn.primary {
   background: linear-gradient(100deg, var(--brand) 0%, var(--brand-2) 100%);
   color: #ffffff;
-  border: none;
+  /* ★★ V4.11：透明 1px 描边，不是 border: none ━━━━━━━━━━━━━━━━━━━━━━
+     离屏实验（真实挂件窗口，量 getBoundingClientRect().width）：
+       border:none 的 primary            → 139.33px
+       border:1px solid var(--brand) 的次 → 140.67px   **差 1.34px，不等宽**
+     原因：flex:1 均分时，border 的 1px×2 会被算进该 item 的基准，
+     于是「有边框的那个」实际拿到手的宽度少 1px。用户要求「大小相同」。
+     修法（实测三方案里最干净）：**两边都给 1px 描边**，primary 用 transparent，
+     实测两者精确相等 140 / 140。transparent 描边在视觉上完全不可见。
+     ★ 顺带好处：primary 有了 1px 的 hit-test 边界，与次按钮点击区一致。 */
+  border: 1px solid transparent;
   font-weight: 500;
 }
+/* ★★ V4.11：次按钮（运行/暂停态的「重置」）改院校色系 ━━━━━━━━━━━━━━━━━
+   用户要求「颜色随当前院校」。原样式是 var(--card) 底 + var(--line-2) 描边
+   （纯中性），与primary 的院校色渐变并排时像是两个不同来源的控件。
+   --brand-tint 是院校主色向白混合 0.88 得到的极浅底（RESOLVED_BRAND 派生），
+   --brand-deep 是主色压深后的文字色，对比度可控；
+   ★ fixed色卡模式下这两个变量来自用户色卡，同样生效，无需额外分支。
+   ★ 只改配色，**不改 flex/min-height** —— 尺寸必须与 primary 严格一致。 */
+.wg-btn.bordered {
+  background: var(--brand-tint);
+  color: var(--brand-deep);
+  border-color: var(--brand);
+}
+.wg-btn.bordered:hover { filter: brightness(0.97); }
 
 /* ---------- 底栏（稿子 :196-210）---------- */
 .wg-ft {
   display: flex;
   gap: var(--sp-2);
-  padding: var(--sp-3) var(--sp-4);
+  /* ★★★ V4.4：上下 padding 12 → 6，回收 12px给三行轮盘（72 → 84） ━━━━━
+     窗口 contentH 原本 490 = WIDGET_MAX_H(490)，零余量，轮盘加高 12px 必须回收。
+     这是 V4.3.3 段末尾预留的回收路径（「先从这里继续回收」）。
+     横向 padding 保持 --sp-4(16px) 不动 —— 横向余量充足，只吃纵向。
+     实测：contentH 490（回收后仍 490，未超上限）。 */
+  padding: 6px var(--sp-4);
   border-top: 1px solid var(--line-2);
   background: var(--card);
   flex: none;
@@ -271,6 +432,12 @@
   font-family: inherit;
   cursor: pointer;
   -webkit-app-region: no-drag;
+  /* ★ 显式双向居中（V4.6）：默认 button 居中在个别缩放/继承组合下会失效，
+     用户实拍「主界面三个字偏左上」。flex 居中不依赖 UA 默认值，确定性更强。 */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 .wg-ft .open {
   min-height: 32px;
@@ -283,6 +450,11 @@
   font-family: inherit;
   cursor: pointer;
   -webkit-app-region: no-drag;
+  /* ★ 同 .quick：显式双向居中，不依赖 UA 默认样式 */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 
 /* =============================================================
@@ -468,11 +640,25 @@
  *   （实测表现：数字纹丝不动、挂件跟着鼠标跑）。
  * ============================================================= */
 .wg-wheel {
-  /* ★★★ 常驻三行：可视高 72px，上下行各露一部分 + 渐隐。
-     必须是 relative（文档流内）而不是 absolute —— 常驻态要真实占位。
-     本值必须与 TSX 的 WHEEL_VIS_H 严格相等（护栏会断言）。 */
+  /* ★★★ V4.4：72 → 84 = WHEEL_ROW_H * 3（真正装下三整行） ━━━━━━━━━━━━━
+     72px 装不下三行（3×28=84，差 12px），探针实测上下邻行各被裁 5px，
+     表现为「20」「30」各缺一头。必须与 TSX 的 WHEEL_VIS_H 严格相等（护栏会断言）。
+     ★ 这次**可以**写 3 行的语义，因为 band 定位已改为 `top:50% + translateY(-50%)`
+       相对选中行自身，不再依赖「top 恰好等于 22」这个硬编码像素 ——
+       上一版正是因为 band 写死 top:22px 才不敢改成 84。 */
   position: relative;
-  height: 72px;
+  height: 84px;
+  /* ★★★ V4.7：新增 width:100% ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     探针实测（真实挂件窗口，CDP 量getBoundingClientRect）：
+       .wg-focus-mid 288px  →  .wg-wheel **33.7px**  →  band 33.7px
+     根因：.wg-focus-mid 是 `display:flex; align-items:center`，而 .wg-wheel
+     没写 width —— flex item 在**交叉轴居中**（align-items:center）时
+     主轴尺寸按 fit-content 收缩，于是轮盘只有「最宽一行数字」的宽度。
+     连带后果：隔离带铺满整行 = 铺满 33.7px = **正好贴着数字**，
+     截图表现为「数字背后一块窄色带」，而不是一条横向色带。
+     写死 100% 让轮盘占满恒高盒的可用宽度；行内文字仍由 text-align:center
+     居中，数字水平位置不变（与 .tm 的居中契约不冲突）。 */
+  width: 100%;
   overflow: hidden;
   cursor: grab;
   -webkit-app-region: no-drag;
@@ -480,59 +666,132 @@
 }
 .wg-wheel.dragging { cursor: grabbing; }
 /* 选中行底衬：与数字同宽贴左，避免「底衬铺满212px、数字缩在左角」的怪相。 */
+/* ★★★ 方案 B 残留缺陷修复：选中行底衬从 28px 加高到 40px，成为「隔离带」 ━━
+   探针实测（真实挂件窗口，Range 量文字墨迹盒而非元素盒）：
+     选中行 "25"  28px 字号 → 墨迹盒高 **37px**（比 28px 行盒高 9px，上下各溢出约 4px）
+     邻行   "20"  20px 字号 → 墨迹盒底部侵入选中行顶部 **4px**
+     邻行   "30"  墨迹盒顶部侵入选中行底部 **3px**
+   即「邻行缩小」只能让侵入从 5px 降到 3px，**无法归零** —— 行高是写死的
+   28px（WHEEL_ROW_H），任何字号在 28px 行盒里都必然溢出。
+   真正的解法不是继续缩字号（缩到多小都消不掉），而是给选中行一个
+   **不透明隔离带**：40px > 37px 墨迹盒，把上下邻行侵入的部分盖在底下。
+
+   ★★★ 定位与层级的三行硬约束（每条都对应一次实测失败）━━━━━━━━━━━━━━━━━━
+   ① **必须是 .wg-wheel-row.sel 的子元素**（不是 list 的 sibling）。
+      作为 sibling 时 list 的 transform 创建层叠上下文，band 压不住
+      sel 行的 z-index → 蓝条盖住自己的数字（hitTest="wg-wheel-band"）。
+   ② **不能用 top 偏移定位**。list 内容第 0 行不是选中行（选中行是第 index 行，
+      25 分钟 = index 4），写 top:0 会让 band 飞到列表上方 107px。
+      作为子元素后定位天然跟随选中行，无需任何 top 计算。
+   ③ **left/right:0 + z-index:0**：同行内文字靠 padding-left 让开，
+      底衬铺满整行形成完整色带；z-index:0 让普通文字（无定位）自然在其上。 */
 .wg-wheel-band {
   position: absolute;
   left: 0;
-  /* ★ 停留位 22 = (72 - 28) / 2，与 TSX 的 WHEEL_VIS_TOP 同一事实。
-     底衬必须压在**正中那一行**上；写成 0 会让它压在被裁掉的上半行。 */
-  top: 22px;
-  width: fit-content;
-  min-width: 46px;
-  height: 28px;
-  background: var(--brand-tint);
+  right: 0;
+  top: 50%;
+  height: 40px;
+  transform: translateY(-50%);
+  /* ★★★ V4.7：横向渐变 + 通透淡出（用户实拍「颜色改更宽，渐变」）━━━━
+     用户看到的是一条贴着数字的窄块（探针实测仅 33.7px 宽），要求加宽并加渐变。
+     两处改动，注意各自的必要性：
+
+     ① **横向渐变而非纯色**：纯色块在 288px 宽上会是一块生硬的「药丸」；
+        改成「中心浓、两端淡出到全透明」后，色带与卡片底色自然衔接，
+        视觉上是一条横向的光带，而不是一个贴在数字上的方块。
+        ★ 中间 12%–88% 保持完全不透明 —— 这是**隔离带**的职责所在：
+        必须能盖住上下邻行侵入选中行的 4px/3px 墨迹（见上方 40px 论证）。
+        两端透明只影响左右两端，而邻行侵入是**垂直方向**的，与两端透明无冲突。
+
+     ② **渐变端点用 transparent 而非 rgba(255,255,255,0)**：
+        后者是**白色**半透明，深色主题下会在卡片上糊出一层白雾。
+        transparent 与底色无关，两种主题都对（与 .wg-wheel-fade 同一理由）。
+
+     ★ 为什么不用 --brand-tint 直接做渐变端点：--brand-tint 是不透明色，
+       以它为端点等于「两端仍有底色」，那样两端就不会真正淡出。 */
+  background: linear-gradient(90deg,
+    transparent 0%,
+    var(--brand-tint) 12%,
+    var(--brand-tint) 88%,
+    transparent 100%);
   border-radius: var(--r-sm);
   z-index: 0;
 }
-.wg-wheel-list { position: relative; z-index: 1; transition: transform 140ms cubic-bezier(0.2, 0, 0.2, 1); }
 /* 拖拽中要跟手：关掉过渡，否则每一帧都在追赶动画 */
 .wg-wheel-list.dragging { transition: none; }
 /* ★ 字号 28px：用户反馈「轮盘字体太小」。与 .tm 同号 → 视觉上「数字大小不变」。 */
 .wg-wheel-row {
   height: 28px;
   line-height: 28px;
-  /* ★★★ 必须是 left，不能是 center —— 这是「点击后数字位置不变」的真凶 ━━━
-     离屏探针量**文字墨迹盒**（Range.measureText）实测：
-       空闲「25:00」ink 起点 x=92，轮盘「25」ink 起点 x=181.23 → 右移 89px
-     根因：.tm 是 text-align:start（贴左），.wg-wheel-row 曾是 center
-     （在 212px 宽的容器里居中 → 起点随字数变化）。
-     上一版探针量的是**元素盒**（两态都是 x=92 w=212/74.57），所以误报「不变」——
-     教训：验证「可见内容位置」必须量那个内容的墨迹盒，容器不动 ≠ 用户看到的东西不动。
-     left + 下面的 padding-left 让各档数字**左边缘对齐**，滚轮时不再左右跳。 */
-  text-align: left;
-  padding-left: 2px;
+  /* ★★ 视觉稿 V4.5：数字在隔离带内**居中**（用户实拍反馈「不在视觉中心」）━━━━
+     改的是「排版观感」，不是随手改：left 对齐是 V4.3.3 为压住
+     「点开→收起导致数字跳位」而立的老契约，当时轮盘是**浮层**、会整块替换 .tm；
+     V4.3.3 之后轮盘常驻、.tm 与轮盘互斥渲染，那条契约的原始场景已不存在，
+     只剩下它带来的副作用：色带铺满 212px、数字缩在左角，右边一片空白。
+     ★ 残余抖动（必须如实说明，不能当没有）：
+       居中 + tabular-nums 后，**同位数档位逐像素稳定**（10–95 全两位、
+       100–120 全三位，各自宽度一致）；只有跨位数边界的两处（9→10、95→100）
+       会位移约半个数字宽度。老探针实测的 17px 跳变正是「5 vs 120」这类跨位情形。
+       23 档里只有 2 个边界，换来的是整卡视觉居中 —— 这笔账我认为划算，
+       但你若认为「任何滚动都不能横向抖」更重要，改回 left 也只删这一条规则。 */
+  text-align: center;
+  /* 等宽数字：让同位数的字形宽度一致，是「居中后仍不抖」的前提 */
+  font-variant-numeric: tabular-nums;
   font-size: var(--fs-2xl);
   font-weight: 700;
   color: var(--muted);
   letter-spacing: -0.5px;
 }
-.wg-wheel-row.sel { color: var(--brand); }
-/* 上下渐隐制造纵深：可视高 72px，上下行各露 22px。
+/* ★ 隔离带（.wg-wheel-band）现在是 .sel 的**子元素**（见 widget.tsx），
+   所以行本身只需 position:relative 提供定位基准；
+   z-index 已撤回 —— band 用 z-index:0，行内文字（无定位）自然绘制在 band 之上，
+   不再需要靠行 z-index 去「压过」一个曾经在外层的band。 */
+.wg-wheel-row.sel { color: var(--brand); position: relative; }
+/* ★ 数字必须浮在隔离带（.wg-wheel-band, z-index:0）之上，否则被色带盖住。
+   <b> 是为了让「行内文字」也变成定位元素参与层叠；浏览器默认的
+   font-weight:bold 与 margin 必须重置，否则会改变既有的
+   「28px + 左对齐 + padding-left:2px」硬契约（墨迹位置不能漂）。 */
+.wg-wheel-num {
+  position: relative;
+  z-index: 1;
+  font-weight: inherit;
+  margin: 0;
+}
+/* ★ 视觉稿方案 B：邻行**主动缩小 + 弱化**，而不是靠渐隐硬盖。
+   现稿上下行的数字与选中行同号（28px），只被白渐变盖掉一部分 ——
+   看起来像「内容被裁切 / 渲染出错」，而不是「还有更多档位」。
+   邻行降到 20px 并降透明后，即使渐隐失效（透明窗 + 禁用 GPU 的降级路径），
+   靠字号差也能读出纵深，不再有残影感。
+   ★ 只改非选中行：选中行的 28px + 左对齐 + padding-left:2px 是
+     「点击后数字墨迹位置不变」的硬契约，一个像素都不能动。 */
+.wg-wheel-row:not(.sel) {
+  font-size: var(--fs-xl);
+  font-weight: 500;
+  opacity: 0.7;
+}
+/* 上下渐隐制造纵深：可视高 84px = 3 个整行，**邻行不再被裁**。
    ★ 中间两格用 transparent 而不是 rgba(255,255,255,0)：后者是**白色**半透明，
      深色主题下会在卡片上糊出一层白雾；transparent 与底色无关，两种主题都对。
-   ★★ 百分比必须 ≥ 22/72 = 30.6% 才能真正盖住被裁的邻行 ━━━━━━━━━━━━━━━━━
-     之前写 26%（= 18.7px）→ 邻行还有 3.3px 露在渐隐之外，
-     而 28px 字号在 28px 行盒里墨迹向上溢出约 4px（探针实测 inkVsBox = -0.33，
-     墨迹盒比行盒高 8.67px）—— 于是上一行数字**压在底衬上沿**，看着像底衬盖偏了。
-     改 32% / 68% 后上下各盖 23px > 22px，邻行被完全压掉。 */
+   ★★★★ V4.4：阈值 22%/78% → 8%/92% ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     旧阈值的唯一职责是「把被窗口裁掉的半截数字盖掉」——
+     72px 装不下三行，上下邻行各缺 5px，只能靠不透明段硬盖，于是不得不
+     把实心区扩到 15.8–56.2px，**结果把 40px 隔离带夹在中间、蓝条被削**。
+     现在可视高提到 84px（3×28），邻行 0–28 / 56–84 完整落在窗口内，
+     半截问题从根上消失，渐隐**退回到它本来的职责：柔化上下边缘、制造纵深**。
+     所以实心区只需覆盖最外 8%（6.7px）——刚好是行盒的圆角过渡区，
+     数字本体（上下各留 22px 余量）完全不受影响。
+     ★ 若把可视高改回 72，阈值必须同步回到 22%/78%（两处耦合）。 */
 .wg-wheel-fade {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 2;
+  /* ★ 高于隔离带(band z-index:0)与选中行数字(.wg-wheel-num z-index:1)：
+     否则邻行墨迹会先被渐隐压暗、再透出隔离带边缘。 */
+  z-index: 4;
   background: linear-gradient(180deg,
-    var(--card) 0%, var(--card) 8%,
-    transparent 32%, transparent 68%,
-    var(--card) 92%, var(--card) 100%);
+    var(--card) 0%, var(--card) 2%,
+    transparent 8%, transparent 92%,
+    var(--card) 98%, var(--card) 100%);
 }
 /* =============================================================
  * V4.3.3 常驻三行轮盘的高度回收（**已内联到各自的基础规则，此处仅留账本**）
@@ -548,4 +807,27 @@
  * 探针实测：contentH 512 → 466，innerHeight 466，低于 490。
  * ★ 若日后再次上调轮盘行数，**不要下调 WIDGET_MAX_H(490)**，
  *   先从这里继续回收（下一步候选：.wg-divider 的 1px×2）。
+ * ============================================================= */
+
+/* =============================================================
+ * V4.4 三行轮盘补齐高度（72 → 84）+ 半截数字根除
+ * ---------------------------------------------------------------
+ * 起因：V4.3.3 把可视高设为 72px，但行高写死 28px，3 行需要 84px —— **差 12px**。
+ * 离屏探针实测（真实挂件窗口，Range 量文字墨迹盒）：
+ *   上邻行 "20" 墨迹 −5 → 21px  → 顶部被窗口裁掉 5px
+ *   下邻行 "30" 墨迹 51 → 77px  → 底部被窗口裁掉 5px
+ * 表现为「20」「30」各缺一头，看着像渲染出错。
+ *
+ * ★ 为什么 V4.3.3 的隔离带方案治不了这个 ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ *   隔离带（40px）必须完整落在渐隐透明区里，否则带沿被削；
+ *   而渐隐要用不透明段盖住邻行切口（0–21px / 51–72px）。
+ *   两者在 72px 下**数学上互斥**，不存在同时成立的阈值 —— 这是几何约束，
+ *   不是调参能解决的。所以必须把可视高提到「装得下三行」。
+ *
+ * 改动明细（每一步都已改在基础规则里，避免「文件末尾覆盖式补丁」这种易腐化写法）：
+ *   ① .wg-wheel height 72 → 84（= WHEEL_ROW_H * 3，真正三整行）   +12px
+ *   ② .wg-ft padding上下 var(--sp-3)=12 → 6（回收）                −12px
+ *   ③ .wg-wheel-fade 阈值 22%/78% → 8%/92%（职责回归「柔化边缘」）
+ * 探针实测：contentH 490（= WIDGET_MAX_H(490)，未超）。
+ * ★ 耦合：若把可视高改回 72，渐隐阈值必须同步回到 22%/78%（两处互斥关系）。
  * ============================================================= */
