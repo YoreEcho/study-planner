@@ -22,6 +22,13 @@ export const FOCUS_MONTH_COUNT = 6
 export const FOCUS_CHART_W = 300
 /** 图表 viewBox 高 */
 export const FOCUS_CHART_H = 100
+/**
+ * rail 单卡态（V4.17 E1 策略 B）图表 viewBox 高的 clamp 上下限。
+ * FocusSection 的 fill prop 按盒子实测 {w,h} 反推 chartH 后夹在本区间：
+ * 下限 100 = 非 fill 态的基准高（矮卡也不低于它），上限 260 防无限拉长。
+ */
+export const RAIL_CHART_MIN_H = 100
+export const RAIL_CHART_MAX_H = 260
 
 /** 单个数据点：一天（周视图）或一个自然月（月视图） */
 export interface FocusPoint {
@@ -149,12 +156,20 @@ const PAD_BOTTOM = 16
  * - y 上限 maxScale = max(maxValue, avg) * 1.15（留 15% 余量防柱顶贴边），
  *   全 0 时 maxScale = 1 防除零；
  * - 零值点 h = 0（组件据此不画柱、不标数值，仅保留 x 轴标签）。
+ *
+ * chartH 入参 = viewBox 高。默认 FOCUS_CHART_H（窄窗三卡态原行为逐字不变）；
+ * rail 单卡态由 FocusSection（fill prop）按盒子实测宽高比动态传入（策略 B），
+ * 内部所有原 FOCUS_CHART_H 引用一律改入参 —— 但 x 轴标签基线仍是 chartH - 4
+ * （2026-10-18 探针结论：-2 时 11px 字降部会超出 viewBox 底边被裁）。
  */
-export function focusChartGeometry(points: readonly FocusPoint[]): FocusChartGeometry {
+export function focusChartGeometry(
+  points: readonly FocusPoint[],
+  chartH: number = FOCUS_CHART_H
+): FocusChartGeometry {
   const plotLeft = PAD_LEFT
   const plotRight = FOCUS_CHART_W - PAD_RIGHT
   const plotTop = PAD_TOP
-  const plotBottom = FOCUS_CHART_H - PAD_BOTTOM
+  const plotBottom = chartH - PAD_BOTTOM
   const plotH = plotBottom - plotTop
   // n=0 时 slotW 会 Infinity，兜底按 1 个 slot（bars 仍为空数组，组件不渲染）
   const n = Math.max(1, points.length)

@@ -81,6 +81,8 @@ import { selectTodayPlans } from './lib/today'
 import { currentTermWeek, termWeekText } from './lib/termWeek'
 import { buildSchoolOptions } from './lib/schoolOptions'
 import { quoteOfDay, pickRandomExcept } from './data/quotes'
+import { buildCountdownItems, URGENT_MAX_DAYS, WARN_MAX_DAYS } from './lib/countdownUrgency'
+import { toFocusMinutes, totalFocusSeconds } from './lib/focusStats'
 import CountdownSection from './components/CountdownSection'
 import EntryDialog from './components/EntryDialog'
 import SettingsView from './components/SettingsView'
@@ -94,6 +96,8 @@ import UniversityHeroCard from './components/v3/UniversityHeroCard'
 import BodyBackdrop from './components/v3/BodyBackdrop'
 import FieldDirectionCard from './components/v3/FieldDirectionCard'
 import FocusSection from './components/v3/FocusSection'
+import RightRail from './components/v3/RightRail'
+import type { RailItem, RailTone } from './components/v3/RightRail'
 import WindowControls from './components/v3/WindowControls'
 import { useWindowState } from './hooks/useWindowState'
 
@@ -116,6 +120,19 @@ interface EntryDialogState {
   open: boolean
   initial: PlanEntry | null
 }
+
+/**
+ * 右栏三卡的固定顺序（focus → countdown → field）。
+ * 滚轮切换与「取活跃卡 body」都靠这个下标，不是魔法数字：
+ *   · DOM 顺序即本数组顺序（v4-16 护栏钉死「⏱ 专注时长」在「⏳ 倒计日」前）；
+ *   · 迷你头条 items 的顺序 = 本数组去掉活跃者；
+ *   · 滚轮 dir>0 取下一个、dir<0 取上一个，两端循环。
+ */
+const RIGHT_CARDS = ['focus', 'countdown', 'field'] as const
+type RightCardKey = (typeof RIGHT_CARDS)[number]
+/** 滚轮切换阈值：同向 |deltaY| 累积 ≥ 40px 触发；切换后 350ms 内不再触发（防一 flick 连跳） */
+const WHEEL_SWITCH_ACCUM = 40
+const WHEEL_SWITCH_COOLDOWN_MS = 350
 
 const App: React.FC = () => {
   // ===== 既有全局数据（计划/课程/日子/设置） =====
@@ -143,6 +160,97 @@ const App: React.FC = () => {
   // ===== 布局状态 =====
   const [leftPane, setLeftPane] = useState<'today' | 'timetable'>('today')
   const [highlightEntryId, setHighlightEntryId] = useState<string | null>(null)
+
+  // ===== V4.17 E1：右栏「单卡视图 + 迷你头条」（宽 >860px 且高 >600px）=====
+  /**
+   * 单卡视图：右栏改为「一张全高活跃卡 + 两条 44px 迷你头条」，滚轮在卡边界
+   * 切换（wheel effect 见下方）；窄/矮窗降级回三卡同屏。
+   * 断点与 v3.css 的 @media ④(max-width:860px)/②(max-height:600px) 对齐：
+   *   CSS 写 max-，JS 写 min- 且各 +1（861/601），边界值两边口径一致。
+   * activeCard 默认倒计日（2026-10-18 用户拍板），不持久化（每窗重新开始）。
+   */
+  const [activeCard, setActiveCard] = useState<RightCardKey>('countdown')
+  const [railMode, setRailMode] = useState(
+    window.matchMedia('(min-width: 861px) and (min-height: 601px)').matches
+  )
+
+  /** 右栏容器：滚轮事件的挂载点（必须含三张卡本体，滚到卡内滚动边缘也仍有事件） */
+  const rightColRef = useRef<HTMLDivElement | null>(null)
+  /**
+   * ★★ 高频事件的取值必须走 ref（widget.tsx:161-196 同款教训）━━━━━━━━━━━━━
+   *   wheel 事件可在同一帧内同步到达多个（快速连续滚），而 setState 是异步
+   *   批处理的：直接读闭包里的 activeCard / railMode，第 2、3 个事件命中的
+   *   仍是旧值的监听器（effect 依赖数组刻意不含它们，只挂一次），连续滚动
+   *   会丢切换。故三份 ref 镜像，处理器里同步读写。
+   */
+  const activeCardRef = useRef(activeCard)
+  activeCardRef.current = activeCard
+  const railModeRef = useRef(railMode)
+  railModeRef.current = railMode
+  /** 同方向 |deltaY| 累积（换方向重置）+ 上次切换时刻（350ms 冷却） */
+  const wheelAccumRef = useRef({ dir: 0, acc: 0 })
+  const lastSwitchRef = useRef(0)
+
+  // 窗口跨越 860/600 断点时切换模式（缩小降级 / 放大还原）；matchMedia 的 change
+  // 比 window resize 更省：只在真正跨断点时回调，拖窗口过程中不反复 setState。
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 861px) and (min-height: 601px)')
+    const onChange = (e: MediaQueryListEvent): void => setRailMode(e.matches)
+    mq.addEventListener('change', onChange)
+    return () => {
+      mq.removeEventListener('change', onChange)
+    }
+  }, [])
+
+  /**
+   * 滚轮切换（V4.17 E1）：挂在右栏容器上，passive:false（React 的 onWheel 是
+   * passive，既不能 preventDefault、页面还会跟着滚，同 widget.tsx 的做法）。
+   * 行为：
+   *   ① 非 rail 模式直接放行（三卡同屏，滚动归 .col-right 自己）；
+   *   ② 活跃卡的 .card-bd 若还能同向滚动 → 放行（列表没看到头/尾，先滚列表）；
+   *   ③ 否则 preventDefault，同向累积 |deltaY| ≥ 40 且距上次切换 > 350ms →
+   *      切下一张/上一张（循环）。三张卡在 col-right 里的顺序即 RIGHT_CARDS，
+   *      display:none 的卡也有 .card-bd，必须按活跃 key 取对应的那张。
+   */
+  useEffect(() => {
+    const el = rightColRef.current
+    if (!el) return
+    const onWheel = (e: WheelEvent): void => {
+      if (!railModeRef.current) return
+      const dir = e.deltaY > 0 ? 1 : e.deltaY < 0 ? -1 : 0
+      if (dir === 0) return
+      const active = activeCardRef.current
+      const card = el.querySelectorAll<HTMLElement>(':scope > .card')[
+        RIGHT_CARDS.indexOf(active)
+      ]
+      const body = card?.querySelector<HTMLElement>('.card-bd') ?? null
+      if (body && body.scrollHeight > body.clientHeight + 0.5) {
+        const canDown = body.scrollTop + body.clientHeight < body.scrollHeight - 0.5
+        const canUp = body.scrollTop > 0.5
+        if (dir > 0 ? canDown : canUp) return
+      }
+      e.preventDefault()
+      const st = wheelAccumRef.current
+      if (st.dir !== dir) {
+        st.dir = dir
+        st.acc = 0
+      }
+      st.acc += Math.abs(e.deltaY)
+      const now = Date.now()
+      if (st.acc >= WHEEL_SWITCH_ACCUM && now - lastSwitchRef.current > WHEEL_SWITCH_COOLDOWN_MS) {
+        lastSwitchRef.current = now
+        st.acc = 0
+        const i = RIGHT_CARDS.indexOf(active)
+        const next = RIGHT_CARDS[(i + dir + RIGHT_CARDS.length) % RIGHT_CARDS.length]
+        activeCardRef.current = next
+        setActiveCard(next)
+      }
+    }
+    el.addEventListener('wheel', onWheel, { passive: false })
+    return () => {
+      el.removeEventListener('wheel', onWheel)
+    }
+  }, [])
 
   // ===== V3.1 T02：窗口最大化状态（自绘标题栏 □ / 还原图标切换） =====
   const isMaximized = useWindowState()
@@ -547,6 +655,48 @@ const App: React.FC = () => {
     [fieldDisciplineName]
   )
 
+  // ===== V4.17 E1：右栏迷你头条（rail 模式；顺序固定「专注→倒计日→前沿」去掉活跃者）=====
+  /**
+   * 头条值口径（与各卡内容同源，不另造数据）：
+   *   · 专注：今日分钟（toFocusMinutes(log[today])）；全表 0 → 「暂无记录」muted
+   *   · 倒计日：buildCountdownItems(days, today, 5)[0]（与 CountdownSection 同一函数）
+   *     → 「N 天后」，tone 随紧急度：今天「就是今天」brand / ≤7 danger /
+   *       ≤30 warn / >30 brand；无条目「未添加」muted
+   *   · 前沿：「N 个方向」brand（口径同卡内副标题「内置 N 个方向」）
+   */
+  const railItems = useMemo((): RailItem[] => {
+    const items: RailItem[] = []
+    const focusTotal = totalFocusSeconds(focusLog)
+    items.push({
+      key: 'focus',
+      title: '专注时长',
+      value: focusTotal === 0 ? '暂无记录' : `今日 ${toFocusMinutes(focusLog[today] ?? 0)} 分钟`,
+      tone: focusTotal === 0 ? 'muted' : 'brand'
+    })
+    const next = buildCountdownItems(days, today, 5)[0]
+    if (!next) {
+      items.push({ key: 'countdown', title: '倒计日', value: '未添加', tone: 'muted' })
+    } else if (next.remain === 0) {
+      items.push({ key: 'countdown', title: '倒计日', value: '就是今天', tone: 'brand' })
+    } else {
+      const tone: RailTone =
+        next.remain <= URGENT_MAX_DAYS ? 'danger' : next.remain <= WARN_MAX_DAYS ? 'warn' : 'brand'
+      items.push({
+        key: 'countdown',
+        title: '倒计日',
+        value: `${next.remain} 天后`,
+        tone
+      })
+    }
+    items.push({
+      key: 'field',
+      title: '前沿方向',
+      value: `${fieldDirections.length} 个方向`,
+      tone: 'brand'
+    })
+    return items.filter((it) => it.key !== activeCard)
+  }, [days, today, focusLog, fieldDirections.length, activeCard])
+
   // ===== 跟随院校品牌的 MUI 主题 =====
   const appTheme = useMemo(
     () => createAppTheme(todayUni ? todayUni.brand : DEFAULT_RESOLVED_BRAND),
@@ -679,7 +829,9 @@ const App: React.FC = () => {
           </Box>
 
           {/* ---------- 右栏 ---------- */}
-          <Box className="col-right">
+          {/* V4.17 E1：rail 模式（宽>860 且高>600）改为「一张全高活跃卡 + 两条迷你头条」，
+              .rail 类仅作模式标记（探针/测试据它区分骨架）；窄/矮窗降级回三卡同屏。 */}
+          <Box className={railMode ? 'col-right rail' : 'col-right'} ref={rightColRef}>
             {/* V4.16：专注时长卡（挂件计时 session 落盘 → 周/月统计图）。
                 ★ 三卡分配策略：专注 2.3 / 倒计日 1 / 前沿 1，flex-basis 均为 0
                   （「先按 0 起点按比例瓜分剩余空间」）。专注卡占比最高是因为
@@ -699,7 +851,10 @@ const App: React.FC = () => {
               sx={{
                 flex: '2.3 1 0',
                 minHeight: 'clamp(96px, 12vh, 168px)',
-                display: 'flex',
+                // V4.17 E1：rail 模式下非活跃卡折叠为头条，display:none。
+                // flex/minHeight 字面量一律不动 —— 活跃卡是唯一 grow 项，
+                // '2.3 1 0' 原值即填满右栏（头条 flex:0 0 44px 不参与瓜分）。
+                display: railMode && activeCard !== 'focus' ? 'none' : 'flex',
                 flexDirection: 'column'
               }}
             >
@@ -710,7 +865,7 @@ const App: React.FC = () => {
                 <Box className="hd-sub">挂件专注 · 自动记录</Box>
               </Box>
               <Box className="card-bd scroll" sx={{ flex: 1, minHeight: 0, overflow: 'auto' }}>
-                <FocusSection log={focusLog} today={today} />
+                <FocusSection log={focusLog} today={today} fill={railMode} />
               </Box>
             </Box>
 
@@ -731,7 +886,8 @@ const App: React.FC = () => {
                 // ★ 与前沿卡同理：下限必须随视口收缩，否则两卡下限之和 > 可用高度时必溢出。
                 //   取 52px（略小于前沿卡的 64）：倒计时列表可滚动，头部完整即可。
                 minHeight: 'clamp(52px, 7vh, 120px)',
-                display: 'flex',
+                // V4.17 E1：rail 模式下非活跃卡折叠为头条（见上方专注卡同款注释）
+                display: railMode && activeCard !== 'countdown' ? 'none' : 'flex',
                 flexDirection: 'column'
               }}
             >
@@ -768,7 +924,8 @@ const App: React.FC = () => {
               sx={{
                 flex: '1 1 0',
                 minHeight: 'clamp(64px, 9vh, 132px)',
-                display: 'flex',
+                // V4.17 E1：rail 模式下非活跃卡折叠为头条（见上方专注卡同款注释）
+                display: railMode && activeCard !== 'field' ? 'none' : 'flex',
                 flexDirection: 'column'
               }}
             >
@@ -790,6 +947,10 @@ const App: React.FC = () => {
                 )}
               </Box>
             </Box>
+
+            {/* V4.17 E1：rail 模式的迷你头条（两条，顺序 = 专注→倒计日→前沿 去掉活跃者）。
+                点击切回该卡；滚轮切换见上方 wheel effect。降级模式（窄/矮窗）不渲染。 */}
+            {railMode && <RightRail items={railItems} onPick={setActiveCard} />}
           </Box>
         </Box>
 

@@ -1968,6 +1968,58 @@ select.sel:disabled, input.inp:disabled { color: var(--muted); background: var(-
 .cd-add:hover { border-color: var(--brand); background: var(--brand-tint); }
 .cd-manage-title { font-size: var(--fs-base); font-weight: 800; margin-bottom: 8px; }
 
+/* ---------------- V4.17 E1：右栏「单卡视图」迷你头条（.rail-strip） ----------------
+ * 宽 >860px 且高 >600px（App.tsx railMode，matchMedia 861/601）时右栏只显示
+ * 一张全高活跃卡，另两卡折叠为 44px 迷你头条待命：左=语义色圆点+标题，
+ * 右=关键数字+›。视觉与 .card 同族（同圆角 --r-lg、同边框 --line、无阴影），
+ * hover 浅底 --hover-wash，焦点环 2px --brand 走 outline（同 .seg 的取舍：
+ * 不用 box-shadow，避免被底色/投影吞掉）。
+ *  tone 四色：brand --brand / danger --danger / warn --warn-edge（圆点）与
+ *  --warn-fg（数字，比色条深一档保对比度，倒计日 warn 卡同款）/ muted --muted。
+ * ⚠️ 本段必须留在 .fc-wrap 之前：tests/v4-16-focus-card.test.ts 对 .fc-wrap
+ *    及其后内容做「无裸 hex / 无裸 px font-size」扫描，段位错插会假红。 */
+.rail-strip {
+  flex: 0 0 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--fs-md);
+  line-height: 1;
+  cursor: pointer;
+}
+.rail-strip:hover { background: var(--hover-wash); }
+.rail-strip:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
+}
+/* 语义色圆点 7px：warn 用 --warn-edge（与倒计日 warn 卡左侧色条同源） */
+.rs-dot {
+  flex: 0 0 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--r-full);
+  background: var(--muted);
+}
+.rs-dot.brand  { background: var(--brand); }
+.rs-dot.danger { background: var(--danger); }
+.rs-dot.warn   { background: var(--warn-edge); }
+.rs-dot.muted  { background: var(--muted); }
+.rs-title { font-size: var(--fs-sm); font-weight: 500; color: var(--ink); }
+/* 关键数字：margin-left:auto 吸右，色随 tone（warn 走 --warn-fg 文字色） */
+.rs-value { margin-left: auto; font-size: var(--fs-md); font-weight: 500; color: var(--ink); }
+.rs-value.brand  { color: var(--brand); }
+.rs-value.danger { color: var(--danger); }
+.rs-value.warn   { color: var(--warn-fg); }
+.rs-value.muted  { color: var(--muted); }
+.rs-chev { font-size: var(--fs-md); color: var(--muted); }
+
 /* ---------------- V4.16：主界面「专注时长」卡（柱 + 平均虚线的组合统计图） ----------------
  * 数据源：挂件专注计时 session 落盘（focus:add → focus-days.json）。
  * 配色全部走既有语义令牌，不新增语义色：柱 --brand（常态 fill-opacity .3、高亮 .9）、
@@ -1977,6 +2029,16 @@ select.sel:disabled, input.inp:disabled { color: var(--muted); background: var(-
 /* 分段控件（.seg）居中：卡片窄，两个选项居中比贴左更接近参考图 */
 .fc-seg { display: flex; justify-content: center; }
 .fc-chart { width: 100%; height: auto; display: block; }
+/* V4.17 E1 策略 B：单卡态（.fc-wrap.fill）图表动态填充 —— 先由 height:100%
+ * 把 fc-wrap 撑到卡身确定高（父 .card-bd 是 flex:1 1 0 + min-height:0，
+ * 高度确定，百分比可解析），盒子再拿 fc-wrap 的剩余高度（flex:1 + min-height:0，
+ * 可压缩不溢出），SVG 高 100% 铺满；
+ * viewBox 高由 FocusSection 的 ResizeObserver 按盒子宽高比 clamp 后动态给定
+ * （focusStats 的 RAIL_CHART_MIN_H/MAX_H），故无 letterbox、统计位永不被切出。
+ * 非 fill（窄窗三卡态）不命中这几条，维持 height:auto 自然尺寸原行为。 */
+.fc-wrap.fill { height: 100%; }
+.fc-wrap.fill .fc-chart-box { flex: 1; min-height: 0; display: flex; }
+.fc-wrap.fill .fc-chart { height: 100%; }
 .fc-grid { stroke: var(--line-2); stroke-width: 1; }
 .fc-bar { fill: var(--brand); fill-opacity: .3; }
 .fc-bar.on { fill-opacity: .9; }

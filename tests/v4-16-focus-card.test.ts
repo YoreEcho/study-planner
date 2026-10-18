@@ -300,8 +300,11 @@ describe('源码静态断言：FocusSection 组件', () => {
     )
   })
 
-  it('★ I1 viewBox 数字必须来自常量，组件禁出现字面量 300/100', () => {
-    expect(focusSectionSrc).toMatch(/viewBox=\{`0 0 \$\{FOCUS_CHART_W\} \$\{FOCUS_CHART_H\}`\}/)
+  it('★ I1 viewBox 数字必须来自常量/变量，组件禁出现字面量 300/100', () => {
+    // V4.17 E1：viewBox 高从常量 FOCUS_CHART_H 改为动态变量 chartH（单卡态按
+    // 盒子实测高填充，策略 B；非 fill 时 chartH 恒等于 FOCUS_CHART_H，几何不变）。
+    // 禁字面量的纪律原样保留，只是把「必须来自常量」放宽为「必须来自变量」。
+    expect(focusSectionSrc).toMatch(/viewBox=\{`0 0 \$\{FOCUS_CHART_W\} \$\{chartH\}`\}/)
     expect(focusSectionSrc, 'viewBox 不得写死 300').not.toMatch(/viewBox[^\n]*\b300\b/)
     expect(focusSectionSrc, 'viewBox 不得写死 100').not.toMatch(/viewBox[^\n]*\b100\b/)
   })
@@ -358,7 +361,8 @@ describe('源码静态断言：App.tsx 右栏插卡', () => {
     expect(atFocus, '专注卡应存在').toBeGreaterThan(-1)
     expect(atCountdown, '倒计日卡应存在').toBeGreaterThan(-1)
     expect(atFocus, '专注卡必须在倒计日卡之前（右栏顶部）').toBeLessThan(atCountdown)
-    expect(appSrc).toContain('<FocusSection log={focusLog} today={today} />')
+    // V4.17 E1：新增 fill={railMode}（单卡态图表动态填充；窄窗三卡态 fill=false 行为不变）
+    expect(appSrc).toContain('<FocusSection log={focusLog} today={today} fill={railMode} />')
   })
 
   it('focus 卡 flex 2.3 1 0 + minHeight 用 clamp；倒计日/前沿卡 flex 保持 1 1 0', () => {
