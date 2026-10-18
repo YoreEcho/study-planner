@@ -2,7 +2,7 @@
  * 主界面右栏「单卡视图 + 迷你头条」（V4.17 E1）布局实测探针（headless Edge + CDP）
  * ============================================================================
  * 目的：实测右栏在「宽>860px 且高>600px」时的新布局（一张全高活跃卡 + 两条
- * 44px 迷你头条，滚轮边界式切换）在四档视口下的真实几何：
+ * 44px 迷你头条，滚轮边界式切换）在五档视口下的真实几何：
  *        ① .col-right 是否溢出（scrollHeight − clientHeight，核心指标）
  *        ② 活跃卡是否按 offsetParent !== null 唯一可见（其余两卡 display:none）
  *        ③ 头条是否恰好 2 条且各高 44px（flex:0 0 44px + height:44px）
@@ -10,10 +10,15 @@
  *           svg 渲染高 ≈ 盒子高、chartH 由 clamp(round(h*300/w),100,260)
  *           动态算出且随视口变化；raw≤260 时宽高比与 viewBox 一致（无
  *           letterbox），raw>260（大屏极高卡）时夹子咬合、以宽为限缩放
- *           垂直居中留带（MAX_H 既定行为，见总结论段口径注释）
+ *           垂直居中留带（MAX_H 既定行为，见总结论段口径注释）；
+ *           1024×640 为最紧 rail 档（窗口最小 → 卡身最矮 → chartH 贴近
+ *           下限 100），该档重点验 ResizeObserver 联动：chartH 必须恒等于
+ *           clamp(raw)（量到盒子才算数，不是粘在默认值 100 上）
  *        ⑤ x 轴标签不被裁（基线 viewBox y = chartH − 4，11px 字降部）、
  *           .seg 两个 tab 同行、相邻 x 标签中心距 ≥ 半字宽和（不重叠）
- *        ⑥ 降级档（1024×640）：无头条、三卡同屏、布局不回退破裂
+ *        ⑥ 降级档（1024×560 极矮窗）：无头条、三卡同屏、专注卡非 fill、
+ *           各卡不低于自身 min-height 地板、col-right 无溢出（整栏滚动兜底；
+ *           该档溢出容差 1.5px —— 1/64px 取整累积的刀刃现象，见总结论段注释）
  *      静态推算不可信 —— 本项目 2026-10-06 有前车之鉴（shot-ui 量到右栏溢出
  *      97px）。必须实测。
  *
@@ -37,7 +42,7 @@
  * 用例矩阵（rail 模式两个场景 + 降级档一个场景）：
  *      A = 倒计日活跃（默认态 activeCard='countdown'）：focus 卡 display:none
  *      B = 专注活跃（fill 态）：图表动态填充，chartH 随视口变化
- *      D = 降级（1024×640 档）：三卡同屏、无头条、专注卡非 fill（viewBox 100）
+ *      D = 降级（1024×560 极矮窗档）：三卡同屏、无头条、专注卡非 fill（viewBox 100）
  *
  * 用法：
  *   node scripts/probe-focus-card.cjs
@@ -68,12 +73,22 @@ const PORT = 9466 // 避开范本探针的 9455，防止并行跑时端口互撞
 const USER_DATA = path.join(os.tmpdir(), 'probe-focus-card-edge-' + Date.now())
 const PROBE_HTML = path.join(ROOT, '.probe-focus-card.html')
 
-/** 四档视口：≥1180×760 走 rail 骨架；1024×640 走降级骨架（断言无头条/三卡可见） */
+/**
+ * 五档视口。分档口径与 App.tsx 的 railMode 判定逐字同源：
+ *   window.matchMedia('(min-width: 861px) and (min-height: 601px)')
+ * （CSS 写 max-width:860px / max-height:600px 降级，JS 写 min- 且各 +1 对齐边界）
+ *   · 1024×640：宽高均过线 → **rail**（不是降级！窗口最小 → 卡身最矮 →
+ *     chartH 贴近下限 100 的最紧 rail 档，验 RO 联动与下限）；
+ *   · 1180×760 / 1280×860 / 1920×1080：rail（A+B）；
+ *   · 1024×560：高 560 ≤ 600 → 降级（极矮窗，整栏滚动兜底）：三卡同屏、
+ *     无头条、专注卡非 fill、各卡不低于自身 min-height 地板、col-right 无溢出。
+ */
 const VIEWPORTS = [
-  { w: 1024, h: 640, note: '最小窗', mode: 'degrade' },
+  { w: 1024, h: 640, note: '最小窗', mode: 'rail' },
   { w: 1180, h: 760, note: '默认窗', mode: 'rail' },
   { w: 1280, h: 860, note: '', mode: 'rail' },
-  { w: 1920, h: 1080, note: '大屏', mode: 'rail' }
+  { w: 1920, h: 1080, note: '大屏', mode: 'rail' },
+  { w: 1024, h: 560, note: '极矮窗', mode: 'degrade' }
 ]
 
 /** rail 模式的两个场景（降级档只有 D 一个场景） */
@@ -469,6 +484,9 @@ const measureScript = `
     const tabs = seg ? seg.querySelectorAll('span[role="tab"]') : []
     const fcBox = focusCard.querySelector('.fc-chart-box')
     const cardBd = focusCard.querySelector('.card-bd')
+    // fill 态标记：降级档必须为 false（FocusSection fill={railMode}，railMode=false 时不带 fill 类）
+    const fcWrap = focusCard.querySelector('.fc-wrap')
+    const isFill = fcWrap ? fcWrap.classList.contains('fill') : false
     if (!svg) throw new Error('专注卡可见但未渲染 .fc-chart')
     let maxTextBottom = -Infinity, maxTextRight = -Infinity
     const texts = svg.querySelectorAll('text')
@@ -495,6 +513,7 @@ const measureScript = `
     const vb = (svg.getAttribute('viewBox') || '').split(/\\s+/)
     out.focus = {
       hasBox: Boolean(fcBox),
+      hasFill: isFill,
       boxH: fcBox ? f2(box(fcBox).height) : null,
       boxW: fcBox ? f2(box(fcBox).width) : null,
       cardBdClientH: cardBd.clientHeight,
@@ -845,7 +864,7 @@ ${css}
         log(`  ${key} / ${caseId}：测量完成`)
       }
     }
-    log('四档测量全部完成，开始输出')
+    log('五档测量全部完成，开始输出')
 
     /* ---------- 汇总表：每档每场景 ---------- */
     const pad = (s, n) => String(s).padEnd(n)
@@ -926,7 +945,15 @@ ${css}
       for (const caseId of caseIds) {
         const r = rows[key][caseId]
         const c = []
-        c.push([`col-right 溢出 ${r.colRight.overflowPx.toFixed(2)}px`, r.colRight.overflowPx <= 0.5])
+        // 溢出容差分档：rail 档 ≤0.5px（四档实测全 0.00，严格口径不动）；
+        // 降级极矮窗 1024×560 是刀刃位置 —— ≤820px 的 media（v3.css:2211）把
+        // .col-right 改成 gap:8px + padding:10px，三卡 flex 分配后内容总高
+        // 346.999…，每张卡按 1/64px 取整累积 +0.016px，把底边推过 padding 盒，
+        // scrollHeight 整数化成 348（实测 1.00px）。该档滚动条被 CSS 隐藏
+        // （scrollbar-width:none + ::-webkit-scrollbar{display:none}），
+        // 取整溢出零视觉影响；容差放到 1.5px，实测值原样打在标签里。
+        const overflowTol = vp.mode === 'rail' ? 0.5 : 1.5
+        c.push([`col-right 溢出 ${r.colRight.overflowPx.toFixed(2)}px（容差 ${overflowTol}）`, r.colRight.overflowPx <= overflowTol])
         if (vp.mode === 'rail') {
           const wantIdx = ['focus', 'countdown', 'field'].indexOf(SCENARIOS[caseId].active)
           c.push([`活跃卡唯一可见（期望卡${wantIdx}）`, r.visibleIdx.length === 1 && r.visibleIdx[0] === wantIdx])
@@ -934,6 +961,16 @@ ${css}
         } else {
           c.push(['降级：无头条', r.strips.length === 0])
           c.push(['降级：三卡同屏可见', r.visibleIdx.length === 3])
+          c.push(['降级：专注卡非 fill（.fc-wrap 无 fill 类）', Boolean(r.focus) && r.focus.hasFill === false])
+          // 各卡不低于自身 min-height 地板（getComputedStyle 已把 clamp 解成 px）。
+          // ⚠️ 不是「三卡都 ≥100」：三卡 min-height 是 clamp(96/52/64,…)（V4.16
+          //   既有值，本轮未动），1024×560 下 flex 分配后卡1/卡2 本就不到 100；
+          //   真正的不变量是「flex 容器不把卡压到自己的地板以下」，整栏滚动兜底。
+          const floorDesc = r.cards.map((cd, i) => `卡${i}=${cd.on ? cd.h.toFixed(1) : '隐藏'}≥${cd.minH}`).join(' ')
+          const floorsOk = r.cards.every((cd) => (cd.on ? cd.h >= parseFloat(cd.minH) - 0.5 : true))
+          c.push([`降级：各卡 ≥ 自身 min-height 地板（${floorDesc}）`, floorsOk])
+          // 专注卡另按 ≥100 验（卡0 拿 2.3 flex 全高，该档实测应成立）
+          c.push([`降级：专注卡高 ≥100（实测 ${r.cards[0].on ? r.cards[0].h.toFixed(1) : '隐藏'}）`, r.cards[0].on && r.cards[0].h >= 100])
         }
         if (caseId === 'A') {
           c.push(['活跃倒计日卡有内容（.cd-card≥2）', r.cd.on && r.cd.cdCards >= 2])
@@ -942,19 +979,31 @@ ${css}
           const f = r.focus
           c.push([`chartH∈[100,260]（实测 ${r.mount.chartH}）`, r.mount.chartH >= 100 && r.mount.chartH <= 260])
           c.push([`clamp 收敛（rawAfter=${r.mount.rawAfter}≈raw=${r.mount.raw}）`, Math.abs(r.mount.rawAfter - r.mount.raw) <= 1])
+          // ★ RO 联动：chartH 必须恒等于 clamp(raw) —— 量到盒子才算数，
+          //   不是粘在默认值 100 上（1024×640 最紧档重点验这条）
+          const expectChartH = Math.min(260, Math.max(100, r.mount.raw))
+          c.push([`★ RO 联动：chartH===clamp(raw)（${r.mount.chartH}===${expectChartH}）`, r.mount.chartH === expectChartH])
           c.push([`svg 渲染高≈盒高（差 ${(f.svgH - f.boxH).toFixed(2)}px）`, Math.abs(f.svgH - f.boxH) <= 1.5])
-          // 宽高比判据分两种口径（规格 §5：策略 B 填满 + 验 chartH clamp 生效）：
-          //  ① raw≤260（夹子未咬合）：viewBox 精确跟随盒子宽高比 → 无 letterbox；
-          //  ② raw>260（夹子咬合，大屏极高卡）：按设计夹到 260，preserveAspectRatio
-          //     以宽为限缩放、垂直居中，上下留带 —— 这是 MAX_H 夹子的既定行为
-          //     （规格要求「clamp 上下限生效」），改验「咬合 + 宽为限 + 居中留带」。
-          const clamped = r.mount.raw > 260
-          if (clamped) {
+          // 宽高比判据分三种口径（规格 §5：策略 B 填满 + 验 chartH clamp 生效）：
+          //  ① raw∈(100,260)（夹子未咬合）：viewBox 精确跟随盒子宽高比 → 无 letterbox；
+          //  ② raw>260（夹子上限咬合，大屏极高卡）：夹到 260，preserveAspectRatio
+          //     以宽为限缩放、垂直居中，上下留带 —— MAX_H 既定行为；
+          //  ③ raw<100（夹子下限咬合，极矮/极窄卡）：夹到 100，以高为限缩放、
+          //     水平居中，左右留带 —— MIN_H 既定行为（镜像对称）。
+          const clampedLo = r.mount.raw < 100
+          const clampedHi = r.mount.raw > 260
+          if (clampedHi) {
             const contentH = (260 * f.svgW) / 300
             const band = (f.boxH - contentH) / 2
-            c.push([`★ clamp 咬合（raw=${r.mount.raw}>260 → chartH=260，上限生效）`, r.mount.chartH === 260])
+            c.push([`★ clamp 咬合上限（raw=${r.mount.raw}>260 → chartH=260）`, r.mount.chartH === 260])
             c.push([`夹子态宽为限（内容高 ${contentH.toFixed(1)}px ≤ 盒高 ${f.boxH.toFixed(1)}px，横向填满）`, f.svgW / 300 <= f.boxH / 260 + 1e-9])
             c.push([`垂直居中留带（上下各 ${band.toFixed(1)}px，xMidYMid 既定行为）`, band > 0])
+          } else if (clampedLo) {
+            const contentW = (300 * f.svgH) / 100
+            const band = (f.boxW - contentW) / 2
+            c.push([`★ clamp 咬合下限（raw=${r.mount.raw}<100 → chartH=100）`, r.mount.chartH === 100])
+            c.push([`下限态高为限（内容宽 ${contentW.toFixed(1)}px ≤ 盒宽 ${f.boxW.toFixed(1)}px，纵向填满）`, f.svgH / 100 <= f.boxW / 300 + 1e-9])
+            c.push([`水平居中留带（左右各 ${band.toFixed(1)}px，xMidYMid 既定行为）`, band > 0])
           } else {
             c.push([`svg 宽高比≈viewBox 比（无 letterbox，差 ${Math.abs(f.aspectSvg - f.aspectVb).toFixed(4)}）`, Math.abs(f.aspectSvg - f.aspectVb) <= 0.01])
           }

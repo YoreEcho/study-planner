@@ -83,6 +83,18 @@ import { buildSchoolOptions } from './lib/schoolOptions'
 import { quoteOfDay, pickRandomExcept } from './data/quotes'
 import { buildCountdownItems, URGENT_MAX_DAYS, WARN_MAX_DAYS } from './lib/countdownUrgency'
 import { toFocusMinutes, totalFocusSeconds } from './lib/focusStats'
+// V4.17 E1：滚轮切换的纯函数层（RIGHT_CARDS 顺序 + 四个判据函数；阈值常量
+// WHEEL_SWITCH_ACCUM/COOLDOWN_MS 封装在 shouldSwitch 内，随函数层单测覆盖）。
+// 从本文件抽出到 src/lib/rightRail.ts：高频多分支算术需单测真跑覆盖，
+// 行为与抽出前逐字等价（对照见 rightRail.ts 各函数 docstring）。
+import {
+  RIGHT_CARDS,
+  bodyScrollAllows,
+  nextRailIndex,
+  shouldSwitch,
+  wheelAccumStep
+} from './lib/rightRail'
+import type { RightCardKey } from './lib/rightRail'
 import CountdownSection from './components/CountdownSection'
 import EntryDialog from './components/EntryDialog'
 import SettingsView from './components/SettingsView'
@@ -122,17 +134,9 @@ interface EntryDialogState {
 }
 
 /**
- * 右栏三卡的固定顺序（focus → countdown → field）。
- * 滚轮切换与「取活跃卡 body」都靠这个下标，不是魔法数字：
- *   · DOM 顺序即本数组顺序（v4-16 护栏钉死「⏱ 专注时长」在「⏳ 倒计日」前）；
- *   · 迷你头条 items 的顺序 = 本数组去掉活跃者；
- *   · 滚轮 dir>0 取下一个、dir<0 取上一个，两端循环。
+ * 右栏三卡的固定顺序与滚轮阈值：已移至 src/lib/rightRail.ts（纯函数层，
+ * 单测覆盖），此处仅 import 使用。顺序口径见该文件 docstring。
  */
-const RIGHT_CARDS = ['focus', 'countdown', 'field'] as const
-type RightCardKey = (typeof RIGHT_CARDS)[number]
-/** 滚轮切换阈值：同向 |deltaY| 累积 ≥ 40px 触发；切换后 350ms 内不再触发（防一 flick 连跳） */
-const WHEEL_SWITCH_ACCUM = 40
-const WHEEL_SWITCH_COOLDOWN_MS = 350
 
 const App: React.FC = () => {
   // ===== 既有全局数据（计划/课程/日子/设置） =====
@@ -220,30 +224,25 @@ const App: React.FC = () => {
       const dir = e.deltaY > 0 ? 1 : e.deltaY < 0 ? -1 : 0
       if (dir === 0) return
       const active = activeCardRef.current
-      const card = el.querySelectorAll<HTMLElement>(':scope > .card')[
-        RIGHT_CARDS.indexOf(active)
-      ]
+      const idx = RIGHT_CARDS.indexOf(active)
+      const card = el.querySelectorAll<HTMLElement>(':scope > .card')[idx]
       const body = card?.querySelector<HTMLElement>('.card-bd') ?? null
-      if (body && body.scrollHeight > body.clientHeight + 0.5) {
-        const canDown = body.scrollTop + body.clientHeight < body.scrollHeight - 0.5
-        const canUp = body.scrollTop > 0.5
-        if (dir > 0 ? canDown : canUp) return
-      }
+      // 边界放行判据抽成了纯函数 bodyScrollAllows（0.5px 容差原样，等价对照见其 docstring）
+      if (body && bodyScrollAllows(body.scrollTop, body.clientHeight, body.scrollHeight, dir)) return
       e.preventDefault()
-      const st = wheelAccumRef.current
-      if (st.dir !== dir) {
-        st.dir = dir
-        st.acc = 0
-      }
-      st.acc += Math.abs(e.deltaY)
+      // 累积/切换判据同样是纯函数：wheelAccumStep 只读旧累积、返回新状态（不 mutate）；
+      // shouldSwitch 管「累积 ≥40 且冷却 >350ms」。未切换时才把新累积写回 ref，
+      // 切换时 ref 重置为 { dir, acc: 0 }（与抽函数前的 st.acc = 0 等价）。
+      const st = wheelAccumStep(wheelAccumRef.current, dir, e.deltaY)
       const now = Date.now()
-      if (st.acc >= WHEEL_SWITCH_ACCUM && now - lastSwitchRef.current > WHEEL_SWITCH_COOLDOWN_MS) {
+      if (shouldSwitch(st.acc, now, lastSwitchRef.current)) {
         lastSwitchRef.current = now
-        st.acc = 0
-        const i = RIGHT_CARDS.indexOf(active)
-        const next = RIGHT_CARDS[(i + dir + RIGHT_CARDS.length) % RIGHT_CARDS.length]
+        wheelAccumRef.current = { dir: st.dir, acc: 0 }
+        const next = RIGHT_CARDS[nextRailIndex(idx, dir, RIGHT_CARDS.length)]
         activeCardRef.current = next
         setActiveCard(next)
+      } else {
+        wheelAccumRef.current = st
       }
     }
     el.addEventListener('wheel', onWheel, { passive: false })

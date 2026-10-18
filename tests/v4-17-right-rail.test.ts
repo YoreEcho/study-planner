@@ -1,9 +1,10 @@
 /**
  * V4.17 右栏「单卡视图 + 迷你头条」（E1）单元测试
  * ============================================================
- * 改动横跨五处：App.tsx（activeCard/railMode/三卡 display/滚轮 effect/头条值）、
+ * 改动横跨六处：App.tsx（activeCard/railMode/三卡 display/滚轮 effect/头条值）、
  * 新组件 RightRail.tsx、FocusSection.tsx（fill prop + ResizeObserver 动态 chartH）、
- * focusStats.ts（chartH 入参 + RAIL_CHART_* 常量）、v3.css（.rail-strip 段 +
+ * focusStats.ts（chartH 入参 + RAIL_CHART_* 常量）、src/lib/rightRail.ts（滚轮
+ * 切换纯函数层，V4.17 修复轮从 App.tsx 抽出）、v3.css（.rail-strip 段 +
  * .fc-wrap.fill 填充规则）。
  *
  * ★ 为什么是「纯函数真跑 + 源码正则静态断言」两层 ━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -13,7 +14,7 @@
  *     ② 渲染层与接线的**显式契约**（import、display 条件、ref 模式、
  *        clamp 调用、CSS 段位）→ 静态断言。
  *   真实排版（滚轮切换、图表填充、头条 44px）由 scripts/probe-focus-card.cjs
- *   headless Edge 四档实测兜底 —— 静态断言管「代码这么写」，探针管「真的如此」。
+ *   headless Edge 五档实测兜底 —— 静态断言管「代码这么写」，探针管「真的如此」。
  *
  * ★ 防回归的关键不变量（都在下面钉住）：
  *   I1 单卡/降级模式由同一处 matchMedia 断点驱动，与 v3.css 的 860/600 对齐；
@@ -32,6 +33,18 @@ import {
   buildWeekSeries,
   focusChartGeometry
 } from '../src/lib/focusStats'
+// V4.17 修复轮：滚轮判据纯函数层（真跑单测见第八节）
+import {
+  RIGHT_CARDS,
+  WHEEL_SWITCH_ACCUM,
+  WHEEL_SWITCH_COOLDOWN_MS,
+  bodyScrollAllows,
+  nextRailIndex,
+  shouldSwitch,
+  wheelAccumStep
+} from '../src/lib/rightRail'
+// tone 一致性核实（第九节）：分档阈值唯一来源
+import { URGENT_MAX_DAYS, WARN_MAX_DAYS, resolveCountdownTier } from '../src/lib/countdownUrgency'
 
 const ROOT = path.resolve(__dirname, '..')
 const read = (rel: string): string => readFileSync(path.join(ROOT, rel), 'utf-8')
@@ -47,6 +60,7 @@ const appSrc = stripComments(read('src/App.tsx'))
 const railSrc = stripComments(read('src/components/v3/RightRail.tsx'))
 const focusSectionSrc = stripComments(read('src/components/v3/FocusSection.tsx'))
 const focusStatsSrc = stripComments(read('src/lib/focusStats.ts'))
+const railLibSrc = stripComments(read('src/lib/rightRail.ts'))
 const v3Css = stripComments(read('src/theme/v3.css'))
 
 // ============================================================
@@ -135,15 +149,17 @@ describe('源码静态断言：App.tsx railMode 与三卡 display', () => {
     expect(appSrc).toContain('railModeRef.current = railMode')
     expect(appSrc).toContain('wheelAccumRef')
     expect(appSrc).toContain('lastSwitchRef')
-    // 阈值常量（不在处理器里写魔法数字）
-    expect(appSrc).toMatch(/WHEEL_SWITCH_ACCUM = 40/)
-    expect(appSrc).toMatch(/WHEEL_SWITCH_COOLDOWN_MS = 350/)
-    // 边界放行判据：活跃卡 body 可同向滚动则不拦截
-    expect(appSrc).toMatch(/body\.scrollHeight > body\.clientHeight/)
-    expect(appSrc).toMatch(/body\.scrollTop \+ body\.clientHeight < body\.scrollHeight/)
-    expect(appSrc).toMatch(/body\.scrollTop > 0\.5/)
-    // 循环切换：(i + dir + len) % len
-    expect(appSrc).toMatch(/\(i \+ dir \+ RIGHT_CARDS\.length\) % RIGHT_CARDS\.length/)
+    // 阈值常量已随纯函数化搬去 rightRail.ts（不在处理器里写魔法数字，纪律原样）
+    expect(railLibSrc).toMatch(/WHEEL_SWITCH_ACCUM = 40/)
+    expect(railLibSrc).toMatch(/WHEEL_SWITCH_COOLDOWN_MS = 350/)
+    // 边界放行判据：App.tsx 调纯函数、参数逐个对；容差算术本身在函数层（第八节真跑）
+    expect(appSrc).toContain('bodyScrollAllows(body.scrollTop, body.clientHeight, body.scrollHeight, dir)')
+    expect(railLibSrc).toMatch(/scrollHeight <= clientHeight \+ 0\.5/)
+    expect(railLibSrc).toMatch(/scrollTop \+ clientHeight < scrollHeight - 0\.5/)
+    expect(railLibSrc).toMatch(/scrollTop > 0\.5/)
+    // 循环切换：App.tsx 传 (idx, dir, len)，算式在纯函数层
+    expect(appSrc).toContain('nextRailIndex(idx, dir, RIGHT_CARDS.length)')
+    expect(railLibSrc).toMatch(/\(current \+ dir \+ len\) % len/)
     // 监听挂右栏容器，清理移除
     expect(appSrc).toMatch(/el\.addEventListener\('wheel', onWheel, \{ passive: false \}\)/)
     expect(appSrc).toMatch(/el\.removeEventListener\('wheel', onWheel\)/)
@@ -153,7 +169,11 @@ describe('源码静态断言：App.tsx railMode 与三卡 display', () => {
     expect(appSrc).toMatch(/RIGHT_CARDS\.indexOf\(active\)/)
     expect(appSrc).toMatch(/querySelectorAll<HTMLElement>\(':scope > \.card'\)/)
     expect(appSrc).toMatch(/querySelector<HTMLElement>\('\.card-bd'\)/)
-    expect(appSrc).toContain("const RIGHT_CARDS = ['focus', 'countdown', 'field'] as const")
+    // RIGHT_CARDS 定义已搬去 rightRail.ts（导出数组，顺序 focus→countdown→field 不变）
+    expect(railLibSrc).toContain("export const RIGHT_CARDS: readonly RightCardKey[] = ['focus', 'countdown', 'field']")
+    // 导入侧：App.tsx 从纯函数层拿 RIGHT_CARDS 与类型（不再本地定义）
+    expect(appSrc).toMatch(/import\s*\{[^}]*RIGHT_CARDS[^}]*\}\s*from\s+'\.\/lib\/rightRail'/)
+    expect(appSrc).toMatch(/import type \{ RightCardKey \} from '\.\/lib\/rightRail'/)
   })
 })
 
@@ -285,5 +305,134 @@ describe('源码静态断言：focusStats 入参默认值', () => {
     // 几何函数内部 FOCUS_CHART_H 只应出现在默认参处（内部一律用入参 chartH）
     const body = focusStatsSrc.slice(focusStatsSrc.indexOf('export function focusChartGeometry'))
     expect(body.match(/FOCUS_CHART_H/g) ?? []).toHaveLength(1)
+  })
+})
+
+// ============================================================
+// 八、rightRail.ts 纯函数：滚轮判据真跑（V4.17 修复轮新增）
+//     —— 抽函数前这些算术只有正则护栏（管「这么写」不管「算得对」），
+//        现在四个判据全部运行时覆盖，边界值逐个钉死。
+// ============================================================
+describe('rightRail：RIGHT_CARDS 与阈值常量', () => {
+  it('顺序 focus→countdown→field（与三卡 DOM 顺序同源）；阈值 40px / 350ms', () => {
+    expect(RIGHT_CARDS).toEqual(['focus', 'countdown', 'field'])
+    expect(WHEEL_SWITCH_ACCUM).toBe(40)
+    expect(WHEEL_SWITCH_COOLDOWN_MS).toBe(350)
+  })
+})
+
+describe('rightRail：nextRailIndex 循环边界', () => {
+  it('dir=1 到尾回 0；dir=-1 到头回 len-1（两端循环）', () => {
+    expect(nextRailIndex(2, 1, 3)).toBe(0)
+    expect(nextRailIndex(0, -1, 3)).toBe(2)
+    expect(nextRailIndex(0, 1, 3)).toBe(1)
+    expect(nextRailIndex(1, -1, 3)).toBe(0)
+  })
+
+  it('len=1 时任何方向恒当前；len<=0 原样返回 current（完备性兜底，防被当死代码删后漂移）', () => {
+    expect(nextRailIndex(0, 1, 1)).toBe(0)
+    expect(nextRailIndex(0, -1, 1)).toBe(0)
+    expect(nextRailIndex(0, 1, 0)).toBe(0)
+    expect(nextRailIndex(7, -1, 0)).toBe(7)
+    expect(nextRailIndex(7, 1, -3)).toBe(7)
+  })
+
+  it('★ 与 App.tsx 原内联算式 (i + dir + len) % len 逐值等价（多 len 全组合）', () => {
+    for (const len of [1, 2, 3, 5]) {
+      for (const cur of [0, 1, len - 1]) {
+        for (const dir of [1, -1] as const) {
+          expect(nextRailIndex(cur, dir, len)).toBe((cur + dir + len) % len)
+        }
+      }
+    }
+  })
+})
+
+describe('rightRail：bodyScrollAllows 边界放行', () => {
+  it('内容不溢出（scrollHeight==clientHeight）两个方向均 false（无滚动空间，放行切卡）', () => {
+    expect(bodyScrollAllows(0, 200, 200, 1)).toBe(false)
+    expect(bodyScrollAllows(0, 200, 200, -1)).toBe(false)
+  })
+
+  it('贴底（scrollTop+clientHeight==scrollHeight）：dir=1 false、dir=-1 true', () => {
+    expect(bodyScrollAllows(100, 200, 300, 1)).toBe(false)
+    expect(bodyScrollAllows(100, 200, 300, -1)).toBe(true)
+  })
+
+  it('0.5px 容差边界：须严格大于 0.5 才放行（剩 0.6 可滚 / 剩 0.4 到底）', () => {
+    // 下滚剩余量 = scrollHeight − (scrollTop + clientHeight)
+    expect(bodyScrollAllows(0, 200, 200.6, 1)).toBe(true)
+    expect(bodyScrollAllows(0, 200, 200.4, 1)).toBe(false)
+    // 上滚看 scrollTop
+    expect(bodyScrollAllows(0.6, 200, 300, -1)).toBe(true)
+    expect(bodyScrollAllows(0.4, 200, 300, -1)).toBe(false)
+  })
+
+  it('scrollTop=0 时 dir=-1 false（顶无可滚）', () => {
+    expect(bodyScrollAllows(0, 200, 300, -1)).toBe(false)
+  })
+
+  it('★ 与原内联判据逐字等价：亚像素溢出（≤0.5px）时整体 false，不进滚动分支', () => {
+    // 原代码外层 `scrollHeight > clientHeight + 0.5` 不过 → 直接 preventDefault 切卡。
+    // 若把外层退化成「scrollHeight <= clientHeight」才 false，下面两例会误放行 —— 钉死。
+    expect(bodyScrollAllows(0, 200, 200.4, -1)).toBe(false)
+    expect(bodyScrollAllows(0.6, 200, 200.4, -1)).toBe(false)
+  })
+})
+
+describe('rightRail：wheelAccumStep 同向累积 / 换向重置', () => {
+  it('同向累加 |delta|；换向重置为 { dir, acc: |delta| }；负 delta 取绝对值', () => {
+    expect(wheelAccumStep({ dir: 1, acc: 10 }, 1, 5)).toEqual({ dir: 1, acc: 15 })
+    expect(wheelAccumStep({ dir: 1, acc: 10 }, 1, -5)).toEqual({ dir: 1, acc: 15 })
+    expect(wheelAccumStep({ dir: 1, acc: 10 }, -1, 5)).toEqual({ dir: -1, acc: 5 })
+    expect(wheelAccumStep({ dir: 1, acc: 10 }, -1, -5)).toEqual({ dir: -1, acc: 5 })
+  })
+
+  it('首帧（dir=0 空状态）任何方向都从 |delta| 起算', () => {
+    expect(wheelAccumStep({ dir: 0, acc: 0 }, 1, 12)).toEqual({ dir: 1, acc: 12 })
+    expect(wheelAccumStep({ dir: 0, acc: 0 }, -1, -12)).toEqual({ dir: -1, acc: 12 })
+  })
+
+  it('不 mutate 传入的旧状态（纯函数；App.tsx 侧自行决定何时写回 ref）', () => {
+    const prev = { dir: 1, acc: 10 }
+    wheelAccumStep(prev, -1, 5)
+    expect(prev).toEqual({ dir: 1, acc: 10 })
+  })
+})
+
+describe('rightRail：shouldSwitch 累积阈值与冷却', () => {
+  it('累积恰好 40 触发、39 不触发（>= 非严格）', () => {
+    expect(shouldSwitch(40, 1000, 0)).toBe(true)
+    expect(shouldSwitch(39, 1000, 0)).toBe(false)
+  })
+
+  it('冷却边界：恰好 350ms 不触发、351ms 触发（> 严格）', () => {
+    expect(shouldSwitch(40, 350, 0)).toBe(false)
+    expect(shouldSwitch(40, 351, 0)).toBe(true)
+  })
+
+  it('累积够但冷却内不触发；冷却过了但累积不够也不触发（两个条件 AND）', () => {
+    expect(shouldSwitch(100, 200, 0)).toBe(false)
+    expect(shouldSwitch(10, 100000, 0)).toBe(false)
+  })
+})
+
+// ============================================================
+// 九、tone 一致性：头条倒计日 tone 阈值与 countdownUrgency 分档同源
+//     —— App.tsx railItems 的 tone 映射直接 import URGENT_MAX_DAYS /
+//        WARN_MAX_DAYS（第三节静态护栏已钉「用常量而非字面量」），此处真跑
+//        分档边界，证明两处口径不会各自漂移。
+// ============================================================
+describe('tone 一致性：头条 tone 阈值与 countdownUrgency 分档', () => {
+  it('分档边界值即头条 tone 映射用的常量（≤7 urgent / ≤30 warn / >30 calm）', () => {
+    expect(URGENT_MAX_DAYS).toBe(7)
+    expect(WARN_MAX_DAYS).toBe(30)
+    expect(resolveCountdownTier(0)).toBe('today') // → tone brand（「就是今天」）
+    expect(resolveCountdownTier(7)).toBe('urgent') // → tone danger
+    expect(resolveCountdownTier(8)).toBe('warn') // → tone warn
+    expect(resolveCountdownTier(30)).toBe('warn') // → tone warn
+    expect(resolveCountdownTier(31)).toBe('calm') // → tone brand
+    // past 档到不了头条：buildCountdownItems 已滤掉 remain<0（该文件 docstring 钉死）
+    expect(resolveCountdownTier(-1)).toBe('past')
   })
 })
