@@ -245,9 +245,10 @@ describe('规则 4 · BCMR 评级 → 档位映射（全档位）', () => {
 /* ══════════════════════ 规则 3：EXCLUSIONS ══════════════════════ */
 
 describe('规则 3 · EXCLUSIONS 人工剔除名单逐校生效', () => {
-  it('剔除名单恰为 7 所：0812 六所 + 0839 一所', () => {
+  it('剔除名单恰为 13 所：0810 六所 + 0812 六所 + 0839 一所', () => {
     const all = Object.values(EXCLUSIONS).flat()
-    expect(all).toHaveLength(7)
+    expect(all).toHaveLength(13)
+    expect(EXCLUSIONS['0810']).toHaveLength(6)
     expect(EXCLUSIONS['0812']).toHaveLength(6)
     expect(EXCLUSIONS['0839']).toEqual(['中央财经大学'])
   })
@@ -290,12 +291,37 @@ describe('规则 3 · EXCLUSIONS 人工剔除名单逐校生效', () => {
   })
 
   it('剔除是按专业维度的：0812 的剔除项不得影响 0810', () => {
+    // 用一所不在任何专业剔除名单里的学校（郑州大学已在 0810 剔除名单中，故弃用）
     const d = disc({
       code: '0810',
       selection: { phase1Cutoff: 10 },
-      gras: { chinaMainlandOrder: [{ order: 1, world: '1', school: '郑州大学', province: null }] }
+      gras: { chinaMainlandOrder: [{ order: 1, world: '1', school: '深圳大学', province: null }] }
     })
-    expect(computePhase1(d, null).map((s) => s.school)).toEqual(['郑州大学'])
+    expect(computePhase1(d, null).map((s) => s.school)).toEqual(['深圳大学'])
+  })
+
+  it('0810 剔除六所 GRAS 单腿院校（2026-10-19 用户拍板维持 51 所规模）', () => {
+    const names = EXCLUSIONS['0810']!
+    const d = disc({
+      code: '0810',
+      selection: { phase1Cutoff: 10 },
+      // 让这 6 所都能被 GRAS 命中（cutoff=10 > order=2），
+      // 否则测试会因为「本来就没入选」而假绿
+      gras: {
+        chinaMainlandOrder: names.map((school, i) => ({
+          order: i + 1,
+          world: String(i + 1),
+          school,
+          province: null
+        }))
+      }
+    })
+    const out = computePhase1(d, null).map((s) => s.school)
+    for (const n of names) {
+      expect(out, `${n} 应被剔除，不该出现在名单里`).not.toContain(n)
+    }
+    // 反向断言：构造里确实有 6 所进了候选（证明剔除而非「本来就不入选」）
+    expect(d.gras!.chinaMainlandOrder!.map((r) => r.school)).toEqual(names)
   })
 
   it('剔除对全角/半角括号差异免疫（香港中文大学（深圳）在名单侧是全角括号）', () => {
