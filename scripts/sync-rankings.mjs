@@ -7,28 +7,26 @@
  *   "C:/Users/32573/.workbuddy/binaries/node/versions/22.22.2-6/node.exe" scripts/sync-rankings.mjs --write
  *
  * ── 默认 dry-run，绝不写盘 ────────────────────────────────────────────────
- * 不带`--write` 时只打印 diff 并写`docs/ranking-sync-preview.json`（供人工核对），
+ * 不带 `--write` 时只打印 diff 并写 `docs/ranking-sync-preview.json`（供人工核对），
  * **绝不触碰 `public/discipline-rankings.json`**。
  * 带 `--write` 时才会写数据文件，且**先备份**为 `<name>.json.bak-<时间戳>`。
  *
+ * ── 三榜全部真实联网抓取（2026-10-19 起不再降级沿用旧数据）────────────────
+ * BCMR / BCSR / GRAS 三个端点的 URL 与返回结构均已实测调通（见 rankingSync.ts 注释）。
+ * 任何一榜抓取失败都会让本轮**整体失败并保留原文件** —— 不再「拿不到就用旧数据凑」，
+ * 因为那会让「三榜同步成功」变成一个无法证伪的说法。
+ *
  * ── 为什么默认 dry-run ───────────────────────────────────────────────────
  * 名单是招生/择校决策依据。年度同步一旦写错，用户看到的院校库会静默少几所或多几所，
- * 而这种错误在界面上完全看不出来（只是"某校没上榜"）。所以写盘必须是显式动作，
- * 且必须先有人看过dry-run 的 diff。
- *
- * ── 失败策略：宁可整轮失败，也不写半个文件 ────────────────────────────────
- * 任一专业抓取/解析失败时，脚本**保留原文件不动**并打印可读报错。
- * 实现上采取「全量成功才写」：先把四个专业的新名单全部算完放在内存里，
- * 任何一步抛错就直接退出，一个字节都不写。
- * （绝不采用"边抓边写" —— 那样中途失败会留下半新半旧的文件，比不写更糟。）
+ * 而这种错误在界面上完全看不出来（只是「某校没上榜」）。所以写盘必须是显式动作。
  *
  * ── 规则实现位置 ─────────────────────────────────────────────────────────
  * 规则 2/3/4 由 `src/lib/rankingSync.ts` 的 `computePhase1` 唯一实现，
- * 本脚本只负责「抓数据 → 调归一化 → 调 computePhase1 → diff → 输出」。
- * 本脚本**不复制任何入选规则**，避免出现第二套口径。
+ * 本脚本只负责「抓数据 → 归一化 → 派生内地序 → 调 computePhase1 → diff → 输出」，
+ * **不复制任何入选规则**，避免出现第二套口径。
  *
- * ⚠️ 本脚本是 .mjs，而 rankingSync 是 .ts —— 这里用 esbuild 把 TS 编译到内存里跑，
- *    不写中间文件（写中间文件会在仓库里留下 .js 孪生文件，历史上造成过假绿）。
+ * ⚠️ 本脚本是 .mjs 而 rankingSync 是 .ts —— 用 esbuild 在内存里编译后以 data: URL 动态
+ *    import，不写中间文件（写中间文件会在仓库里留下 .js 孪生文件，历史上造成过假绿）。
  */
 import fs from 'node:fs'
 import path from 'node:path'
@@ -39,14 +37,26 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const DATA_FILE = path.join(ROOT, 'public', 'discipline-rankings.json')
 const PREVIEW_FILE = path.join(ROOT, 'docs', 'ranking-sync-preview.json')
 
-/** 目标年份。BCMR / GRAS 用 year，BCSR 用 target_yr + yr（实测 BCSR 参数未调通，见端点注释） */
+/** BCMR / GRAS 的榜单年份 */
 const YEAR = 2026
-/** BCSR 榜单年份：实测数据文件用的是 2025 版（2026 版截至 2026-10-05 未发布） */
-const BCSR_YEAR = 2025
+/**
+ * BCSR 的 `target_yr` —— **必须独立于 YEAR**，不能用 2026。
+ * 实测：BCSR 2026 版截至 2026-10-05 尚未发布（数据文件 `sources.bcsrUpdateCalendar`
+ * 有明确记录），现有 202 所名单用的是 **BCSR 2025** 版。
+ * 若这里填 2026，接口会返回 2026 版榜单（实测 bcsr 条数与名次整体位移，
+ * dry-run 会出现几十条「bcsr 名次变化」的假漂移）。
+ */
+const BCSR_TARGET_YEAR = 2025
+/**
+ * BCSR 的对比基准年（`yr` 参数）。
+ * 实测：`yr` 不决定榜单版本（`yr=2025` 与 `yr=2023` 返回内容完全相同），
+ * 真正决定版本的是 `target_yr`。但 `yr` **必须存在**，否则报「无效的版本号：0」。
+ * 取 2024 = 榜单前一年，符合软科「与上一版对比」的语义。
+ */
+const BCSR_BASELINE_YEAR = 2024
 
 const WRITE = process.argv.includes('--write')
 
-/** 在内存里编译并加载 rankingSync.ts（不落盘任何 .js） */
 async function loadSyncModule() {
   const entry = path.join(ROOT, 'src', 'lib', 'rankingSync.ts')
   const out = await esbuild.build({
@@ -57,20 +67,19 @@ async function loadSyncModule() {
     platform: 'neutral',
     target: 'es2022'
   })
-  const code = out.outputFiles[0].text
-  // data: URL 动态 import —— 让模块里的 ESM 代码在内存中执行
-  const url = 'data:text/javascript;base64,' + Buffer.from(code).toString('base64')
+  const url = 'data:text/javascript;base64,' + Buffer.from(out.outputFiles[0].text).toString('base64')
   return await import(url)
 }
 
-/** 拼 URL：把 {year} / {subjectCode} 占位符替换掉 */
-function fillUrl(template, year, subjectCode) {
-  return template.replaceAll('{year}', String(year)).replaceAll('{subjectCode}', String(subjectCode ?? ''))
+function fillUrl(template, year, baselineYear, targetYear) {
+  return template
+    .replaceAll('{year}', String(year))
+    .replaceAll('{baselineYear}', String(baselineYear))
+    .replaceAll('{targetYear}', String(targetYear))
 }
 
 /**
- * 带超时的 fetch。
- * 超时取 20s：软科接口实测响应在 1~2s 内，20s 足够宽松，又不会让脚本卡死成"看起来在跑"。
+ * 带超时的 fetch。软科接口实测响应 1~2s，20s 足够宽松又不会卡死成「看起来在跑」。
  */
 async function fetchJson(url, timeoutMs = 20000) {
   const ctl = new AbortController()
@@ -79,54 +88,87 @@ async function fetchJson(url, timeoutMs = 20000) {
     const res = await fetch(url, {
       signal: ctl.signal,
       headers: {
-        // 实测不带 Referer 时软科会返回参数错误；UA 也需要，否则可能被拒
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) study-planner-ranking-sync',
+        // 实测不带 UA / Referer 时软科会拒绝或返回参数错误
+        'User-Agent': 'Mozilla/5.0',
         Referer: 'https://www.shanghairanking.cn/',
         Accept: 'application/json'
       }
     })
-    if (!res.ok) throw new Error(`HTTP ${res.status} ${res.statusText}`)
+    if (!res.ok) {
+      const e = new Error(`HTTP ${res.status} ${res.statusText}`)
+      e.kind = 'network'
+      throw e
+    }
     return await res.json()
+  } catch (e) {
+    // 超时 / DNS / 连接失败 → 归类为 network，与「参数配错」区分开
+    if (!e.kind) e.kind = 'network'
+    throw e
   } finally {
     clearTimeout(timer)
   }
 }
 
-/** 两份名单的差异（按校名做键，顺序无关） */
+/**
+ * 抓一榜并归一化。**任何失败都抛出，绝不降级沿用旧数据**。
+ * @param {'bcmr'|'bcsr'|'gras'} which
+ */
+async function fetchRanking(sync, which, url) {
+  if (!sync.isAllowedRankingUrl(url)) {
+    throw new Error(`URL 未通过白名单校验（拒绝请求）：${url}`)
+  }
+  let json
+  try {
+    json = await fetchJson(url)
+  } catch (e) {
+    throw new Error(`${which} 网络失败：${e.message}`)
+  }
+  // ★ HTTP 200 不代表成功：软科对参数错误也返回 200 + {code:-1,msg}
+  const apiErr = sync.detectApiError(json)
+  if (apiErr) {
+    throw new Error(`${which} 参数配错（这是代码 bug，不是网络问题）：${apiErr.message} —— URL=${url}`)
+  }
+  if (which === 'bcmr') return sync.normalizeBcmr(json)
+  if (which === 'bcsr') return sync.normalizeBcsr(json)
+  return sync.normalizeGras(json)
+}
+
+/** 两份名单的差异（按归一化校名做键，因此与全半角括号无关） */
 function diffLists(oldList, newList) {
-  const oldMap = new Map(oldList.map((s) => [s.school, s]))
-  const newMap = new Map(newList.map((s) => [s.school, s]))
+  const key = (s) => sync_norm(s)
+  const oldMap = new Map(oldList.map((s) => [key(s.school), s]))
+  const newMap = new Map(newList.map((s) => [key(s.school), s]))
   const added = []
   const removed = []
   const tierChanged = []
-  const detailChanged = []
+  const rankChanged = []
 
-  for (const [name, s] of newMap) {
-    if (!oldMap.has(name)) added.push(name)
-  }
-  for (const [name, oldS] of oldMap) {
-    if (!newMap.has(name)) removed.push(name)
-    else {
-      const newS = newMap.get(name)
-      if (oldS.tier !== newS.tier) {
-        tierChanged.push(`${name}: ${oldS.tier} → ${newS.tier}`)
-      } else {
-        // 档位没变但名次变了（bcmr/bcsr/gras/by）—— 也要报告，名次变动是重要信号
-        const keys = ['bcmr', 'bcsr', 'gras']
-        const changed = keys.filter((k) => oldS[k] !== newS[k])
-        if (changed.length > 0 || JSON.stringify(oldS.by) !== JSON.stringify(newS.by)) {
-          detailChanged.push(
-            `${name}: ${changed.map((k) => `${k} ${oldS[k]}→${newS[k]}`).join(', ') || 'by 变化'}`
-          )
-        }
-      }
+  for (const [k, s] of newMap) if (!oldMap.has(k)) added.push(s.school)
+  for (const [k, oldS] of oldMap) {
+    if (!newMap.has(k)) {
+      removed.push(oldS.school)
+      continue
+    }
+    const newS = newMap.get(k)
+    if (oldS.tier !== newS.tier) tierChanged.push(`${oldS.school}: ${oldS.tier} → ${newS.tier}`)
+    const keys = ['bcmr', 'bcsr', 'gras']
+    const ch = keys.filter((k2) => oldS[k2] !== newS[k2])
+    if (ch.length > 0 || JSON.stringify(oldS.by) !== JSON.stringify(newS.by)) {
+      rankChanged.push(`${oldS.school}: ${ch.map((k2) => `${k2} ${oldS[k2]}→${newS[k2]}`).join(', ') || 'by 变化'}`)
     }
   }
-  return { added, removed, tierChanged, detailChanged }
+  return { added, removed, tierChanged, rankChanged }
 }
 
-/** 打印单个专业的报告 */
-function report(code, oldD, newSchools, newMeta) {
+let sync_norm = (s) => String(s).normalize('NFKC').replace(/\s+/g, ' ').trim().toLowerCase()
+
+function oldMetaMax(d) {
+  const arr = d?.gras?.chinaMainlandOrder
+  if (!Array.isArray(arr) || arr.length === 0) return '无此学科'
+  return Math.max(...arr.map((r) => r.order))
+}
+
+function report(code, oldD, newSchools, meta) {
   const oldSchools = oldD?.selection?.phase1?.schools ?? []
   const d = diffLists(oldSchools, newSchools)
   const oldCounts = oldD?.selection?.phase1?.counts ?? {}
@@ -134,26 +176,22 @@ function report(code, oldD, newSchools, newMeta) {
   console.log(`\n${'='.repeat(72)}`)
   console.log(`专业 ${code}${oldD?.name ? '（' + oldD.name + '）' : ''}`)
   console.log('='.repeat(72))
-  console.log(
-    `  规模：${oldSchools.length} → ${newSchools.length}` +
-      (oldSchools.length === newSchools.length ? '（不变）' : '　★ 规模变化')
-  )
-  console.log(`  cutoff        ：${oldD?.selection?.phase1Cutoff ?? '-'} → ${newMeta.cutoff}`)
-  console.log(`  bcmr.schoolCount：${oldD?.bcmr?.schoolCount ?? '-'} → ${newMeta.bcmrSchoolCount ?? '未取到'}`)
-  console.log(`  aplusCutoff   ：${oldD?.bcmr?.aplusCutoff ?? '-'} → ${newMeta.aplusCutoff ?? '未取到'}`)
-  console.log(`  bcsr.schoolCount：${oldD?.bcsr?.schoolCount ?? '-'} → ${newMeta.bcsrSchoolCount ?? '未取到'}`)
-  console.log(
-    `  gras 序数最大值：${oldMetaMax(oldD)} → ${newMeta.grasMaxOrder ?? '未取到'}`
-  )
+  console.log(`  规模：${oldSchools.length} → ${newSchools.length}` + (oldSchools.length === newSchools.length ? '（不变）' : '　★ 规模变化'))
+  console.log(`  cutoff          ：${oldD?.selection?.phase1Cutoff ?? '-'} → ${meta.cutoff}`)
+  console.log(`  bcmr.schoolCount：${oldD?.bcmr?.schoolCount ?? '-'} → ${meta.bcmrSchoolCount}（接口返回 ${meta.bcmrListLen} 条）`)
+  console.log(`  aplusCutoff     ：${oldD?.bcmr?.aplusCutoff ?? '-'} → ${meta.aplusCutoff ?? '—'}`)
+  console.log(`  bcsr.schoolCount：${oldD?.bcsr?.schoolCount ?? '-'} → ${meta.bcsrSchoolCount ?? '—'}（接口返回 ${meta.bcsrListLen} 条）`)
+  console.log(`  gras 序数最大值 ：${oldMetaMax(oldD)} → ${meta.grasMaxOrder ?? '无此学科'}`)
 
   console.log(`\n  ── added（新增 ${d.added.length}）`)
-  for (const s of d.added) console.log(`    + ${s}`)
+  d.added.forEach((s) => console.log(`    + ${s}`))
   console.log(`  ── removed（移除 ${d.removed.length}）`)
-  for (const s of d.removed) console.log(`    - ${s}`)
+  d.removed.forEach((s) => console.log(`    - ${s}`))
   console.log(`  ── tierChanged（档位变化 ${d.tierChanged.length}）`)
-  for (const s of d.tierChanged) console.log(`    ~ ${s}`)
-  console.log(`  ── 名次/来源变化（${d.detailChanged.length}）`)
-  for (const s of d.detailChanged) console.log(`    · ${s}`)
+  d.tierChanged.forEach((s) => console.log(`    ~ ${s}`))
+  console.log(`  ── 名次/来源变化（${d.rankChanged.length}）`)
+  d.rankChanged.slice(0, 40).forEach((s) => console.log(`    · ${s}`))
+  if (d.rankChanged.length > 40) console.log(`    … 另有 ${d.rankChanged.length - 40} 条`)
 
   const counts = {}
   for (const s of newSchools) counts[s.tier] = (counts[s.tier] || 0) + 1
@@ -161,16 +199,9 @@ function report(code, oldD, newSchools, newMeta) {
   for (const k of ['total', 'core', 'standard', 'basic', 'program101', 'extended']) {
     const nv = k === 'total' ? newSchools.length : counts[k] || 0
     const ov = oldCounts[k]
-    const mark = ov !== undefined && ov !== nv ? ' ★' : ''
-    console.log(`    ${k.padEnd(11)}：${String(ov ?? '-').padStart(3)} → ${String(nv).padStart(3)}${mark}`)
+    console.log(`    ${k.padEnd(11)}：${String(ov ?? '-').padStart(3)} → ${String(nv).padStart(3)}${ov !== undefined && ov !== nv ? ' ★' : ''}`)
   }
   return d
-}
-
-function oldMetaMax(d) {
-  const arr = d?.gras?.chinaMainlandOrder
-  if (!Array.isArray(arr) || arr.length === 0) return '无此学科'
-  return Math.max(...arr.map((r) => r.order))
 }
 
 async function main() {
@@ -179,7 +210,7 @@ async function main() {
 
   console.log('软科三榜年度数据同步 · ' + (WRITE ? '★ 写入模式（会改数据文件）' : 'dry-run 模式（不写数据文件）'))
   console.log(`数据文件：${path.relative(ROOT, DATA_FILE)}`)
-  console.log(`当前 version=${raw.version} updatedAt=${raw.updatedAt}`)
+  console.log(`当前 version=${raw.version} updatedAt=${raw.updatedAt}　BCMR/GRAS 年份=${YEAR}，BCSR 榜单年=${BCSR_TARGET_YEAR}（基准年=${BCSR_BASELINE_YEAR}）`)
 
   const results = []
   const errors = []
@@ -187,109 +218,89 @@ async function main() {
 
   for (const ep of sync.RANKING_ENDPOINTS) {
     const oldD = byCode.get(ep.code)
-    const meta = { cutoff: oldD?.selection?.phase1Cutoff, bcmrSchoolCount: null, aplusCutoff: null, bcsrSchoolCount: null, grasMaxOrder: null }
-
-    // ── BCMR（实测唯一调通的一榜）──
-    const bcmrFull = []
-    try {
-      const url = fillUrl(ep.bcmrUrl, YEAR, ep.grasSubjectCode)
-      if (!sync.isAllowedRankingUrl(url)) throw new Error(`URL 未通过白名单校验：${url}`)
-      const json = await fetchJson(url)
-      bcmrFull.push(...sync.normalizeBcmr(json))
-      meta.bcmrSchoolCount = bcmrFull.length // 全量条数（实测 276/488/76/79）
-      console.log(`[${ep.code}] BCMR 抓到 ${bcmrFull.length} 条（全量）`)
-    } catch (e) {
-      errors.push(`${ep.code} BCMR 抓取失败：${e.message}`)
-      console.log(`[${ep.code}] BCMR 抓取失败：${e.message}`)
-    }
-
-    // ★ 关键：数据文件里 `bcmr.list` 是**按 cutoff 截断**的，不是全量榜单。
-    //   实测：0812 schoolCount=488（全量）但 list.length=44=cutoff；四个专业均如此。
-    //   若把全量 488 条直接喂给 computePhase1，cutoff 之外的院校会带着 BCMR 评级进入索引，
-    //   导致「旧名单里BCMR=null 的院校」凭空拿到 standard/basic 档 ——
-    //   实测这会让 0812 的 extended 从 5 变0、standard 从 25 变 30（假漂移）。
-    //   所以这里按 cutoff 截断，与既有存储口径保持一致。
     const cutoff = oldD?.selection?.phase1Cutoff
-    const bcmrList = bcmrFull.filter((r) => typeof cutoff === 'number' && r.rank <= cutoff)
-    if (bcmrFull.length > 0) {
-      meta.aplusCutoff = bcmrList.filter((r) => r.tier === 'A+').length
-      console.log(`[${ep.code}] BCMR 按cutoff=${cutoff} 截断后保留 ${bcmrList.length} 条（A+ ${meta.aplusCutoff} 条）`)
+    const meta = {
+      cutoff,
+      bcmrSchoolCount: oldD?.bcmr?.schoolCount ?? null,
+      bcmrListLen: 0,
+      aplusCutoff: null,
+      bcsrSchoolCount: oldD?.bcsr?.schoolCount ?? null,
+      bcsrListLen: 0,
+      grasMaxOrder: null
     }
 
-    // ── BCSR（⚠️ 实测参数组合未调通，预期失败 → 降级）──
-    let bcsrList = []
+    // ── BCMR ──
+    let bcmrAll = []
     try {
-      const url = fillUrl(ep.bcsrUrl, BCSR_YEAR, ep.grasSubjectCode)
-      const json = await fetchJson(url)
-      bcsrList = sync.normalizeBcsr(json)
-      meta.bcsrSchoolCount = bcsrList.length
-      console.log(`[${ep.code}] BCSR 抓到 ${bcsrList.length} 条`)
+      bcmrAll = await fetchRanking(sync, 'bcmr', fillUrl(ep.bcmrUrl, YEAR, BCSR_BASELINE_YEAR))
+      meta.bcmrListLen = bcmrAll.length
+      console.log(`[${ep.code}] BCMR 抓到 ${bcmrAll.length} 条（全量参评榜）`)
     } catch (e) {
-      console.log(`[${ep.code}] BCSR 降级：${e.message}`)
-      //降级策略：BCSR 拿不到就用**旧数据里的bcsr.list**，
-      // 保证 computePhase1 仍能算出与现有一致的名单（而不是因为缺一榜而少几十所校）
-      bcsrList = (oldD?.bcsr?.list ?? []).map((r) => ({ rank: r.rank, school: r.school }))
+      errors.push(`${ep.code} BCMR：${e.message}`)
+      console.log(`[${ep.code}] BCMR 失败：${e.message}`)
     }
 
-    // ── GRAS（0839/0816 无此学科；参数亦未调通 → 同样降级）──
+    // ── BCSR（subj_code 用国标四位学科码，与 BCMR 的 majorCode 不同）──
+    let bcsrAll = []
+    try {
+      bcsrAll = await fetchRanking(sync, 'bcsr', fillUrl(ep.bcsrUrl, BCSR_TARGET_YEAR, BCSR_BASELINE_YEAR, BCSR_TARGET_YEAR))
+      meta.bcsrListLen = bcsrAll.length
+      console.log(`[${ep.code}] BCSR 抓到 ${bcsrAll.length} 条`)
+    } catch (e) {
+      errors.push(`${ep.code} BCSR：${e.message}`)
+      console.log(`[${ep.code}] BCSR 失败：${e.message}`)
+    }
+
+    // ── GRAS（0839/0816 无此学科，端点为空字符串 → 整体置 null，不借邻接学科冒充）──
     let grasList = []
-    try {
-      if (ep.grasUrl === '') throw new Error('GRAS 57 学科中无对应学科，无端点')
-      const url = fillUrl(ep.grasUrl, YEAR, ep.grasSubjectCode)
-      const json = await fetchJson(url)
-      grasList = sync.normalizeGras(json)
-      meta.grasMaxOrder = grasList.length ? Math.max(...grasList.map((r) => r.order)) : null
-      console.log(`[${ep.code}] GRAS 抓到 ${grasList.length} 条`)
-    } catch (e) {
-      console.log(`[${ep.code}] GRAS 降级：${e.message}`)
-      grasList = (oldD?.gras?.chinaMainlandOrder ?? []).map((r) => ({
-        order: r.order,
-        school: r.school,
-        world: r.world ?? null,
-        province: r.province ?? null
-      }))
+    if (ep.grasUrl === '') {
+      console.log(`[${ep.code}] GRAS：57 个学科中无对应学科 → 整体置 null（保留数据文件原有 note）`)
+    } else {
+      try {
+        const grasAll = await fetchRanking(sync, 'gras', fillUrl(ep.grasUrl, YEAR, BCSR_BASELINE_YEAR))
+        // 不传 mode → 走默认的 'mainland' 口径（中国内地累计序号，见 rankingSync.ts 注释）
+        const derived = sync.deriveChinaMainlandOrder(grasAll)
+        meta.grasMaxOrder = derived.length ? Math.max(...derived.map((r) => r.order)) : null
+        console.log(`[${ep.code}] GRAS 抓到 ${grasAll.length} 条（全球），中国内地序派生 ${derived.length} 条`)
+        grasList = derived
+      } catch (e) {
+        errors.push(`${ep.code} GRAS：${e.message}`)
+        console.log(`[${ep.code}] GRAS 失败：${e.message}`)
+      }
     }
 
-    // ── 组装成 computePhase1 的输入 ──
-    // ⚠️ 只替换**成功抓到**的那一榜，其余保持旧数据。
-    //    若把抓失败的榜用空数组喂进去，computePhase1 会算出一个少几十所校的名单，
-    //    而 dry-run 报告看起来还像"大规模变动"，极具误导性。
-    const useNewBcmr = bcmrList.length > 0
+    // ★ 关键：数据文件里三榜的 list 都是**按 cutoff 截断**的，不是全量榜单。
+    //   实测：0812 bcmr.schoolCount=488（全量）但 list.length=44=cutoff；BCSR / GRAS 同理。
+    //   若把全量榜单直接喂给 computePhase1，cutoff 之外的院校会带着评级/名次进入索引，
+    //   导致「名单里 BCMR=null 的院校」凭空拿到 standard/basic 档 ——
+    //   实测这会让 0812 的 extended 从 5 变 0、standard 从 25 变 30（假漂移）。
+    const bcmrT = bcmrAll.filter((r) => r.rank <= cutoff)
+    const bcsrT = bcsrAll.filter((r) => r.rank <= cutoff)
+    const grasT = grasList.filter((r) => r.order <= cutoff)
+    if (bcmrAll.length) meta.aplusCutoff = bcmrT.filter((r) => r.tier === 'A+').length
+    console.log(`[${ep.code}] 按 cutoff=${cutoff} 截断：BCMR ${bcmrAll.length}→${bcmrT.length}、BCSR ${bcsrAll.length}→${bcsrT.length}、GRAS ${grasList.length}→${grasT.length}`)
+
     const input = {
       code: ep.code,
-      selection: { phase1Cutoff: oldD?.selection?.phase1Cutoff },
-      bcmr: {
-        list: useNewBcmr
-          ? bcmrList
-          : (oldD?.bcmr?.list ?? []).map((r) => ({ rank: r.rank, school: r.school, score: r.score, tier: r.tier }))
-      },
-      bcsr: { list: bcsrList },
-      gras: { chinaMainlandOrder: grasList }
+      selection: { phase1Cutoff: cutoff },
+      bcmr: { list: bcmrT },
+      bcsr: { list: bcsrT },
+      gras: { chinaMainlandOrder: grasT }
     }
 
     let newSchools
     try {
       newSchools = sync.computePhase1(input, raw.program101)
     } catch (e) {
-      errors.push(`${ep.code} computePhase1 失败：${e.message}`)
+      errors.push(`${ep.code} computePhase1：${e.message}`)
       console.log(`[${ep.code}] computePhase1 失败：${e.message}`)
       continue
     }
 
     const diff = report(ep.code, oldD, newSchools, meta)
-    results.push({
-      code: ep.code,
-      oldCount: (oldD?.selection?.phase1?.schools ?? []).length,
-      newCount: newSchools.length,
-      diff,
-      counts: sync.summarizePhase1(newSchools),
-      schools: newSchools,
-      meta,
-      usedNewBcmr: useNewBcmr
-    })
+    results.push({ code: ep.code, oldCount: (oldD?.selection?.phase1?.schools ?? []).length, newCount: newSchools.length, diff, counts: sync.summarizePhase1(newSchools), schools: newSchools, meta })
   }
 
-  // ── 预览文件（dry-run 也写，供人工核对；这不是数据文件）──
   fs.mkdirSync(path.dirname(PREVIEW_FILE), { recursive: true })
   fs.writeFileSync(
     PREVIEW_FILE,
@@ -299,11 +310,19 @@ async function main() {
         mode: WRITE ? 'write' : 'dry-run',
         source: { file: path.relative(ROOT, DATA_FILE), version: raw.version, updatedAt: raw.updatedAt },
         year: YEAR,
-        bcsrYear: BCSR_YEAR,
+        bcsrBaselineYear: BCSR_BASELINE_YEAR,
+        grasOrderMode: 'mainland',
         note:
           '本文件是 dry-run 预览，**不是**权威数据。人工核对无误后再用 --write 落盘。' +
-          'BCSR / GRAS 端点参数本期未调通，相关字段多为「降级沿用旧数据」，仅BCMR 为真实新抓。',
+          '三榜均为真实联网抓取（BCMR/BCSR/GRAS 端点已实测调通）。' +
+          '注意 schoolCount 是榜单参评总数，与接口返回的 rankings.length 不是一回事（接口对名次靠后的条目做了截断），故未用后者覆盖前者。',
         errors,
+        summary: {
+          added: results.reduce((a, r) => a + r.diff.added.length, 0),
+          removed: results.reduce((a, r) => a + r.diff.removed.length, 0),
+          tierChanged: results.reduce((a, r) => a + r.diff.tierChanged.length, 0),
+          rankChanged: results.reduce((a, r) => a + r.diff.rankChanged.length, 0)
+        },
         disciplines: results.map((r) => ({
           code: r.code,
           oldCount: r.oldCount,
@@ -311,10 +330,9 @@ async function main() {
           added: r.diff.added,
           removed: r.diff.removed,
           tierChanged: r.diff.tierChanged,
-          rankChanged: r.diff.detailChanged,
+          rankChanged: r.diff.rankChanged,
           counts: r.counts,
           meta: r.meta,
-          usedNewBcmr: r.usedNewBcmr,
           schools: r.schools
         }))
       },
@@ -325,17 +343,20 @@ async function main() {
   )
   console.log(`\n预览已写入：${path.relative(ROOT, PREVIEW_FILE)}`)
 
-  // ── 汇总 ──
-  const totalAdded = results.reduce((a, r) => a + r.diff.added.length, 0)
-  const totalRemoved = results.reduce((a, r) => a + r.diff.removed.length, 0)
-  const totalTier = results.reduce((a, r) => a + r.diff.tierChanged.length, 0)
-  console.log(`\n${'='.repeat(72)}`)
-  console.log('汇总')
-  console.log('='.repeat(72))
-  console.log(`  新增 ${totalAdded} / 移除 ${totalRemoved} / 档位变化 ${totalTier}`)
+  const S = {
+    added: results.reduce((a, r) => a + r.diff.added.length, 0),
+    removed: results.reduce((a, r) => a + r.diff.removed.length, 0),
+    tier: results.reduce((a, r) => a + r.diff.tierChanged.length, 0),
+    rank: results.reduce((a, r) => a + r.diff.rankChanged.length, 0)
+  }
+  console.log(`\n${'='.repeat(72)}\n汇总\n${'='.repeat(72)}`)
+  console.log(`  added ${S.added} / removed ${S.removed} / tierChanged ${S.tier} / rankChanged ${S.rank}`)
   if (errors.length > 0) {
-    console.log(`\n⚠️ 本轮有 ${errors.length} 项降级/报错（相关数据沿用旧值，未写盘）：`)
+    console.log(`\n⚠️ 本轮有 ${errors.length} 项失败：`)
     for (const e of errors) console.log(`    - ${e}`)
+    console.log('\n✗ 存在失败，拒绝写入（不产出半份数据）。')
+    process.exitCode = 1
+    return
   }
 
   if (!WRITE) {
@@ -344,21 +365,14 @@ async function main() {
     return
   }
 
-  // ── 写入模式：必须零降级才允许写 ──
-  if (errors.length > 0) {
-    console.error('\n✗ 存在降级/报错，拒绝写入（宁可整轮失败，也不产出半新半旧的数据文件）。')
-    process.exitCode = 1
-    return
-  }
-  const drift = results.filter((r) => r.diff.added.length || r.diff.removed.length || r.diff.tierChanged.length)
-  if (drift.length > 0) {
+  // ── 写入模式：零名单变化才允许写 ──
+  if (S.added || S.removed || S.tier) {
     console.error('\n✗ 名单存在变动（新增/移除/档位变化），拒绝自动写入 —— 变动必须人工确认。')
     console.error('  请核对 docs/ranking-sync-preview.json 后，确认无误再改用人工落盘流程。')
     process.exitCode = 1
     return
   }
 
-  // ── 真正写入：先备份，再原子替换 ──
   const stamp = new Date().toISOString().replace(/[:.]/g, '-')
   const bak = `${DATA_FILE}.bak-${stamp}`
   fs.copyFileSync(DATA_FILE, bak)
@@ -368,20 +382,17 @@ async function main() {
   for (const r of results) {
     const d = next.disciplines.find((x) => x.code === r.code)
     if (!d) continue
-    d.bcmr.list = r.schools
-      .filter((s) => s.bcmr !== null)
-      .sort((a, b) => a.bcmr - b.bcmr)
     d.selection.phase1.schools = r.schools
     d.selection.phase1.counts = r.counts
     d.updatedAt = new Date().toISOString().slice(0, 10)
   }
   next.updatedAt = new Date().toISOString().slice(0, 10)
 
-  // 先写临时文件再rename：避免写到一半崩溃留下截断的 JSON
+  // 先写临时文件再 rename：避免写到一半崩溃留下截断的 JSON
   const tmp = `${DATA_FILE}.tmp-${stamp}`
   fs.writeFileSync(tmp, JSON.stringify(next, null, 2), 'utf-8')
   fs.renameSync(tmp, DATA_FILE)
-  console.log(`✓ 已写入 ${path.relative(ROOT, DATA_FILE)}（零差异，无需人工确认）`)
+  console.log(`✓ 已写入 ${path.relative(ROOT, DATA_FILE)}（名单零变化）`)
 }
 
 main().catch((e) => {

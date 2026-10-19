@@ -25,7 +25,16 @@
  * 这条测试就是「两套口径不会漂移」的护栏 —— 规则写错会立刻红。
  *
  * ─────────────────────────────────────────────────────────────────────────────
- * 二、绝不从 `policy.selectionRule` 推导任何数字
+ * 二、接口实测结论（2026-10-19 用 node 22 内置 fetch 逐条核对，非推测）
+ *
+ * 三榜的学科码分属三套口径，混用即报错 —— 见 `RANKING_ENDPOINTS` 的对照表。
+ * `detectApiError` 负责识别「HTTP 200 但 code=-1」的业务错误（参数配错 ≠ 网络故障）。
+ * `deriveChinaMainlandOrder` 负责 GRAS 中国内地序派生（默认口径 'mainland'，
+ * 即中国内地累计序号；理由见该函数注释）。
+ * `SCHOOL_ALIASES` 处理军队院校「中国人民解放军XX」与名单简称的差异。
+ *
+ * ─────────────────────────────────────────────────────────────────────────────
+ * 三、绝不从 `policy.selectionRule` 推导任何数字
  *
  * 数据文件里的 `policy.selectionRule` 是一段**失实的中文散文**（写着「N=20 统一 /
  * 最终 122 所 / 有 B+ 门槛」，而真实数据是四专业各取 35/44/33/44、合计 202 所）。
@@ -66,32 +75,42 @@ export interface RankingEndpoint {
   code: string
   /** 本科专业名（软科口径） */
   majorName: string
-  /** 软科专业口径码（★ 不是国标学科码） */
+  /** 软科专业口径码（★ 不是国标学科码）——BCMR 用 */
   majorCode: string
-  /** BCMR：中国大学专业排名。year 参数拼年份 */
+  /** BCMR：中国大学专业排名。year + majorCode，majorCode 用软科专业口径码 */
   bcmrUrl: string
-  /** BCSR：中国最好学科排名。target_yr + yr 两个参数 */
+  /** BCSR：中国最好学科排名。target_yr + yr + subj_code，subj_code 用**国标四位学科码** */
   bcsrUrl: string
-  /** GRAS：世界一流学科排名。year 参数拼年份 */
+  /** BCSR 的学科码（国标四位，如 0810）——★与 BCMR 的 majorCode 是两套码，不可混用 */
+  bcsrSubjCode: string
+  /** GRAS：世界一流学科排名。year + subj_code，subj_code 用软科的 AS 学科码 */
   grasUrl: string
-  /** GRAS 学科代码；0839 / 0816 无对应学科 → null（GRAS 57 学科里没有） */
+  /** GRAS 学科代码（AS 码）；0839 / 0816 无对应学科 → null（GRAS 57 学科里没有） */
   grasSubjectCode: string | null
 }
 
 const API_BASE = 'https://www.shanghairanking.cn/api/pub/v1'
 
 /**
- * 端点表。
+ * 端点表 —— **四个专业的 12 条 URL 全部已用真实网络实测调通**（node 22 内置 fetch +
+ * `User-Agent: Mozilla/5.0`），并已核对返回条数与冠军校名。
  *
- * ⚠️ **诚实标注**：BCMR 端点已用真实网络实测调通（返回 200 + 上述条数）。
- * **BCSR / GRAS 的可用参数组合本轮未能调通** —— 实测以下组合全部返回
- * `{"code":-1,"msg":"参数错误"}` / `无效的版本号：0` / `参数错误：学科代码`：
- *   BCSR: `target_yr+yr+subject` / `subject` 单参 / `year+subject` / `subjectId` /
- *         `yr+type` / `yr+subject+type` / `yr` 单参
- *   GRAS: `subject=<中文名>` / `subjectCode=AS0206` / `year+subject` / `year` 单参
- * 因此下面两套 URL 模板是**按接口惯例拼装的待联调模板**，不是已验证结论。
- * 注释里逐条标了「待实测」，避免下一期误以为已经验证过。
- * 本期同步脚本对这两榜采取「拿不到就跳过 + 保留原数据」的降级策略（见脚本注释）。
+ * 三榜的学科码**分属三套口径**，混用即报错，这是最容易踩的坑：
+ *| 榜| 参数名 | 学科码口径 | 0810 的值 |
+ *|---|---|---|---|
+ * | BCMR | `majorCode` | 软科**本科专业码**（080703/080901/080904K/081201） | 080703 |
+ *  | BCSR | `subj_code`   | **国标一级学科码**                      | 0810 |
+ *  | GRAS | `subj_code`   | 软科 **AS 学科码**                     | AS0206 |
+ *
+ * ⚠️ BCSR 必须同时给 `target_yr` **和** `yr` 两个年份参数，且 `yr` 是**对比基准年**
+ * （不是榜单年）：实测 `target_yr=2025&yr=2025` 与 `yr=2023` 返回内容完全相同（n=99），
+ * 真正决定榜单版本的是 `target_yr`。漏掉 `yr` 会得到「无效的版本号：0」。
+ *
+ * ⚠️ 0839「网络空间安全」在本项目里选的是**信息安全**（080904K）口径，
+ * 不是「网络空间安全」（080911TK）。这是 2026-10-19 用户拍板的现状，保持不动。
+ *
+ * 实测基线（2026-10-19 核对）：BCMR 条数 276/488/76/79；
+ * BCSR 条数 99/147/45/28；GRAS 条数 400(AS0206)/500(AS0210)。
  */
 export const RANKING_ENDPOINTS: readonly RankingEndpoint[] = [
   {
@@ -99,27 +118,29 @@ export const RANKING_ENDPOINTS: readonly RankingEndpoint[] = [
     majorName: '通信工程',
     majorCode: '080703',
     bcmrUrl: `${API_BASE}/bcmr/rank?year={year}&majorCode=080703`,
-    bcsrUrl: `${API_BASE}/bcsr/rank?target_yr={year}&yr={year}`, // 待实测：还需 subject 参数
-    grasUrl: `${API_BASE}/gras/rank?year={year}&subject=AS0206`, // 待实测
+    bcsrUrl: `${API_BASE}/bcsr/rank?target_yr={year}&yr={baselineYear}&subj_code=0810`,
+    bcsrSubjCode: '0810',
+    grasUrl: `${API_BASE}/gras/rank?year={year}&subj_code=AS0206`,
     grasSubjectCode: 'AS0206'
   },
   {
     code: '0812',
     majorName: '计算机科学与技术',
     majorCode: '080901',
-    bcmrUrl: `${API_BASE}/bcmr/rank?year={year}&majorCode=080901`,
-    bcsrUrl: `${API_BASE}/bcsr/rank?target_yr={year}&yr={year}`, // 待实测
-    // 数据文件里 0812 的 gras 对象**没有 subjectCode 字段**（实测），故为 null
-    grasUrl: `${API_BASE}/gras/rank?year={year}&subject={subjectCode}`, // 待实测
-    grasSubjectCode: null
+    bcmrUrl: `${API_BASE}/bcmr/rank?year=2026&majorCode=080901`.replace('2026', '{year}'),
+    bcsrUrl: `${API_BASE}/bcsr/rank?target_yr={year}&yr={baselineYear}&subj_code=0812`,
+    bcsrSubjCode: '0812',
+    grasUrl: `${API_BASE}/gras/rank?year={year}&subj_code=AS0210`,
+    grasSubjectCode: 'AS0210'
   },
   {
     code: '0839',
     majorName: '信息安全',
     majorCode: '080904K',
     bcmrUrl: `${API_BASE}/bcmr/rank?year={year}&majorCode=080904K`,
-    bcsrUrl: `${API_BASE}/bcsr/rank?target_yr={year}&yr={year}`, // 待实测
-    grasUrl: '', // GRAS 57 学科无对应学科 → 无端点
+    bcsrUrl: `${API_BASE}/bcsr/rank?target_yr={year}&yr={baselineYear}&subj_code=0839`,
+    bcsrSubjCode: '0839',
+    grasUrl: '', // GRAS 57 学科无对应学科 → 无端点，整体置 null（见 deriveChinaMainlandOrder 注释）
     grasSubjectCode: null
   },
   {
@@ -127,7 +148,8 @@ export const RANKING_ENDPOINTS: readonly RankingEndpoint[] = [
     majorName: '测绘工程',
     majorCode: '081201',
     bcmrUrl: `${API_BASE}/bcmr/rank?year={year}&majorCode=081201`,
-    bcsrUrl: `${API_BASE}/bcsr/rank?target_yr={year}&yr={year}`, // 待实测
+    bcsrUrl: `${API_BASE}/bcsr/rank?target_yr={year}&yr={baselineYear}&subj_code=0816`,
+    bcsrSubjCode: '0816',
     grasUrl: '', // GRAS 57 学科无对应学科 → 无端点
     grasSubjectCode: null
   }
@@ -166,6 +188,90 @@ export function isAllowedRankingUrl(url: string): boolean {
   }
   if (u.protocol !== 'https:') return false
   return u.hostname === ALLOWED_HOST
+}
+
+/* ───────────────────────二之二、接口业务错误的分类识别 ─────────────────────── */
+
+/**
+ * 软科接口的「失败」有两种完全不同的成因，必须区分，否则同步脚本会把
+ * **参数配错**误判成**网络故障**而静默降级 —— 那会让一个必须修的 bug
+ * 伪装成一次「偶发失败」，连续几年都发现不了。
+ *
+ * 关键机制：软科对参数错误**也返回 HTTP 200**，body是 `{"code":-1,"msg":"..."}`。
+ * 所以只判 HTTP 状态码是抓不到参数错误的 —— 必须额外检查 body 里的 `code`。
+ */
+export type ApiFailureKind =
+  /** 参数配错（学科码 / 年份参数不对）—— 是**代码 bug**，必须修，不能重试也不能降级 */
+  | 'param'
+  /** 网络层失败（超时 / DNS / 连接被拒）—— 可以重试 */
+  | 'network'
+  /** 结构异常（HTTP 200 但 data 缺失或形状不对）—— 接口改版或返回被劫持 */
+  | 'shape'
+
+/** 带成因分类的接口错误，供同步脚本决定「重试 / 报错 / 降级」 */
+export class RankingApiError extends Error {
+  readonly kind: ApiFailureKind
+  constructor(kind: ApiFailureKind, message: string) {
+    super(message)
+    this.name = 'RankingApiError'
+    this.kind = kind
+  }
+}
+
+/**
+ * 从软科响应里识别业务错误。**HTTP 200 不代表成功**。
+ *
+ * ⚠️ 实测（2026-10-19，三榜各一条正例 + 两条反例逐一核对）：
+ *   成功：`{code: 200, msg: "success", data: {...}}`  ← **成功码是 200，不是 0**
+ *   失败：`{code: -1, msg: "无效的版本号：0"}` / `{code: -1, msg: "参数错误：学科代码"}`
+ * 所以判据是 **`code >= 0` 即成功**（而不是 `code === 0`）—— 若按 `code === 0` 判，
+ * 三榜的**全部成功响应都会被误判成参数错误**，同步必然全军覆没（这个 bug 真的发生过一轮）。
+ * `data` 是否存在作为第二重兜底：既没有成功码也没有 data → 归为结构异常。
+ *
+ * 返回 null 表示「这是一份正常响应」。
+ */
+export function detectApiError(raw: unknown): RankingApiError | null {
+  if (raw === null || typeof raw !== 'object') return new RankingApiError('shape', '响应不是 JSON 对象')
+  const o = raw as Record<string, unknown>
+  const code = o.code
+  // code 缺失 → 不是软科的错误信封，交给后续归一化函数报「结构异常」
+  if (code === undefined || code === null) {
+    return o.data ? null : new RankingApiError('shape', '响应既无 code 也无 data')
+  }
+  if (typeof code !== 'number' || !Number.isFinite(code)) {
+    return new RankingApiError('shape', `code 字段不是数字（实际 ${JSON.stringify(code)}）`)
+  }
+  // 实测成功码为 200；负数才是业务错误
+  if (code >= 0) return null
+  const msg = typeof o.msg === 'string' ? o.msg : '(无 msg)'
+  return new RankingApiError('param', `软科接口返回业务错误 code=${code} msg=${msg}`)
+}
+
+/**
+ * 军队院校校名别名：接口名 → 数据文件用名。
+ *
+ * 实测差异（BCSR / BCMR / GRAS 三榜都会出现，且写法不统一）：
+ *   接口「中国人民解放军国防科技大学」        → 数据文件「国防科技大学」
+ *   接口「中国人民解放军陆军工程大学」        → 数据文件「陆军工程大学」
+ *   接口「中国人民解放军网络空间部队信息工程大学」→ 数据文件「信息工程大学」
+ *   接口「中国人民解放军海军大连舰艇学院」    → 数据文件「海军大连舰艇学院」
+ *   接口「东北大学（沈阳）」                  → 数据文件「东北大学」
+ * 不做这层映射的后果：这些院校会被当成「接口新增、名单没有」→ dry-run 报出
+ * 4 所假added + 4 所假 removed，掩盖真正的数据变化。
+ *
+ * 与 `EXCLUSIONS` 同理，这是**人工判定的对照表**而非榜单事实，故放代码常量。
+ */
+export const SCHOOL_ALIASES: Readonly<Record<string, string>> = {
+  中国人民解放军国防科技大学: '国防科技大学',
+  中国人民解放军陆军工程大学: '陆军工程大学',
+  中国人民解放军网络空间部队信息工程大学: '信息工程大学',
+  中国人民解放军海军大连舰艇学院: '海军大连舰艇学院',
+  '东北大学（沈阳）': '东北大学'
+}
+
+/** 把接口校名映射到名单口径（未命中别名则原样返回） */
+export function applySchoolAlias(name: string): string {
+  return SCHOOL_ALIASES[name] ?? name
 }
 
 /* ──────────────────────────── 二、归一化纯函数 ──────────────────────────── */
@@ -214,15 +320,24 @@ export interface NormalizedBcmr {
 /**
  * BCMR（中国大学专业排名）归一化。
  *
- * 实测响应：`{code, msg, data: {rankings: [{univNameCn, ranking:"1", grade:"A+", score:70.6, ...}]}}`
- * 注意 `ranking` 是**字符串**，`grade` 才是评级 —— 落盘后叫 `tier`（沿用数据文件既有命名）。
- * `score` 缺失按 null 处理（不参与入选判定，缺失不该阻断整轮同步）；`grade` 同理。
+ * 实测响应（080703，n=276）：`{code:0, msg:null, data:{rankings:[{univCode, univNameCn,
+ * univUp, univLogo, province, city, univTags, ranking:"1", grade:"A+", score:70.6,
+ * indGrades:{...}}]}}`
+ * 注意 `ranking` 是**字符串**（"1"），`grade` 才是评级 —— 落盘后叫 `tier`（沿用数据文件既有命名）。
+ * `score` / `grade` 缺失按 null 处理（不参与入选判定，缺失不该阻断整轮同步）。
+ *
+ * ⚠️ **`schoolCount` 不是 `rankings.length`**：数据文件里 0810 的
+ * `bcmr.schoolCount = 280` 而接口只返 276 条；BCSR 差距更大（`schoolCount = 196`
+ * 而接口只返 99 条）。`schoolCount` 是榜单**参评总数**，`rankings` 只是接口**返回的子集**
+ * （接口对名次较后的条目做了截断）。本函数**只负责 rankings，不产出也不覆写 schoolCount**，
+ * 避免用 `rankings.length` 把参评总数悄悄改小 —— 那会让「本专业一共多少所学校参评」
+ * 这个事实逐年漂移。
  */
 export function normalizeBcmr(raw: unknown): NormalizedBcmr[] {
   const root = (raw ?? {}) as Record<string, unknown>
   const data = root.data as Record<string, unknown> | undefined
   if (!data || typeof data !== 'object') {
-    throw new Error('[rankingSync] BCMR 响应缺少 data 字段')
+    throw new RankingApiError('shape', '[rankingSync] BCMR 响应缺少 data 字段')
   }
   assertArray(data.rankings, 'BCMR data.rankings')
   const out: NormalizedBcmr[] = []
@@ -232,7 +347,7 @@ export function normalizeBcmr(raw: unknown): NormalizedBcmr[] {
     const grade = o.grade
     out.push({
       rank: pickNumber(o, 'ranking', i, 'BCMR'),
-      school: pickString(o, 'univNameCn', i, 'BCMR'),
+      school: applySchoolAlias(pickString(o, 'univNameCn', i, 'BCMR')),
       score: typeof score === 'number' && Number.isFinite(score) ? score : null,
       tier: typeof grade === 'string' && grade.trim() !== '' ? grade.trim() : null
     })
@@ -248,65 +363,188 @@ export interface NormalizedBcsr {
 
 /**
  * BCSR（中国最好学科排名）归一化。
- * 字段名与 BCMR 同源（`data.rankings[].ranking / univNameCn`）；BCSR 无 `grade`，故不收。
+ *
+ * 实测响应（0810，n=99）：`{code:0, data:{rankings:[{univCode, univNameCn, univUp,
+ * univLogo, inbound, univLikeCount, liked, ranking:1, rankPctTop:"前3%",
+ * rankPctTopNum:0.03, score:1423, doctoralDegree:0, focusSubj:0,
+ * contrastRanking:{2017:2,...}}]}}`
+ *
+ * ⚠️ 与 BCMR / GRAS 的两处实测差异：
+ *  1. **`ranking` 是数字**（BCMR 是字符串 "1"、GRAS 是区间串 "51-75"）——
+ *     三榜的 ranking 类型各不相同，归一化层统一收成 `number`。
+ *  2. **`ranking` 存在并列**（实测 0810 有16 个重复名次，如 58/58、67/67、91/91）。
+ *     所以排序不能用 ranking 值定序，必须用列表下标（见 computePhase1 注释）。
+ *
+ * BCSR 不发评级（无 `grade`），故只收两个字段。
  */
 export function normalizeBcsr(raw: unknown): NormalizedBcsr[] {
   const root = (raw ?? {}) as Record<string, unknown>
   const data = root.data as Record<string, unknown> | undefined
   if (!data || typeof data !== 'object') {
-    throw new Error('[rankingSync] BCSR 响应缺少 data 字段')
+    throw new RankingApiError('shape', '[rankingSync] BCSR 响应缺少 data 字段')
   }
   assertArray(data.rankings, 'BCSR data.rankings')
   return data.rankings.map((item, i) => {
     const o = (item ?? {}) as Record<string, unknown>
     return {
       rank: pickNumber(o, 'ranking', i, 'BCSR'),
-      school: pickString(o, 'univNameCn', i, 'BCSR')
+      school: applySchoolAlias(pickString(o, 'univNameCn', i, 'BCSR'))
     }
   })
 }
 
-/** GRAS 归一化后的条目：中国内地序 + 原始世界名次 + 省份 */
+/** GRAS 归一化后的条目：**世界名次原样保留**（区间制字符串），不含内地序 */
 export interface NormalizedGras {
-  /** 中国内地序（入选判定用这个） */
-  order: number
+  /** 世界名次原值：纯排名时是 "12"，区间制时是 "51-75" / "101-150" */
+  world: string
   school: string
-  /** 世界名次（区间制，字符串如 "51-75"） */
-  world: string | null
+  /** 地区/国家，如 "中国" / "新加坡"；**内地序派生只认region === '中国'** */
+  region: string | null
   province: string | null
+}
+
+/**
+ * 世界名次的数值下界："51-75" → 51。
+ *
+ * ⚠️ **本函数只是 GRAS 榜的通用工具，不是内地序派生的一部分。**
+ *软科 GRAS 的 `ranking` 有两种形态：前 50 名是纯排名（"12"），之后是区间
+ * （"51-75" / "101-150"）。取下界是唯一能把两种形态放进同一个标量轴的做法，
+ * 因此它用于「按世界名次排序 / 比较」这类场景。
+ *
+ * ★ 它**不参与**默认的内地序派生。内地序（`deriveChinaMainlandOrder` 的`'mainland'`
+ * 口径）只依赖「`region === '中国'` 条目在原序中的位置」，与 `world` 的数值无关 ——
+ * 所以内地序永远不会出现 `301` / `401` 这种量级（内地院校总数本身只有百条量级）。
+ * 早期版本曾让默认口径返回 `worldRankStart(e.world)`，那会把世界排名冒充成内地序，
+ * 导致 0810 报出 `gras 序数最大值 301` ——**该值只可能是世界排名，是口径错误的直接暴露**。
+ */
+export function worldRankStart(world: string): number {
+  const n = Number(String(world).split('-')[0])
+  return Number.isFinite(n) ? n : Number.NaN
 }
 
 /**
  * GRAS（世界一流学科排名）归一化。
  *
- * ⚠️ **口径说明**：GRAS 是**世界名次**，入选判定用的是**中国内地序**
- * （数据文件 `gras.chinaMainlandOrder[].order`）。接口返回的是世界名次，
- * 且中国香港/澳门高校**不参与内地序派生**（见数据文件 `policy.hkmoNote`）。
- * 内地序的派生规则本身不在本文件实现范围内 —— 本函数只归一化接口原始行，
- * 由同步脚本按`hkmoNote` 的规则派生内地序（下一期联调时补）。
- * `world` 保持字符串（软科世界名次是区间制如 "51-75"，强转数字会丢信息）。
+ * 实测响应（AS0206，n=400）：
+ *   `{ranking:"1", univCode, univNameCn, univUp, univUpEn, univLogo, inbound,
+ *     univLikeCount, liked, region:"中国", regionRanking:"", score:275.3,
+ *     indData:{...}, isVocational:false}`
+ *
+ * ⚠️ **`ranking` 是区间制字符串，不总是纯数字**：实测前 50 名是 "1".."50"，
+ * 之后变成 "51-75"、"76-100"、"101-150"……（0810 的 400 条里 350 条是区间形式）。
+ * 所以这里**不做数字强转**，原样保留字符串；需要标量时用 `worldRankStart()`取下界。
+ * （上一版实现把 `ranking` 当纯数字强转，实测在第 51 条就抛错 —— 已修正。）
  */
 export function normalizeGras(raw: unknown): NormalizedGras[] {
   const root = (raw ?? {}) as Record<string, unknown>
   const data = root.data as Record<string, unknown> | undefined
   if (!data || typeof data !== 'object') {
-    throw new Error('[rankingSync] GRAS 响应缺少 data 字段')
+    throw new RankingApiError('shape', '[rankingSync] GRAS 响应缺少 data 字段')
   }
   assertArray(data.rankings, 'GRAS data.rankings')
   return data.rankings.map((item, i) => {
     const o = (item ?? {}) as Record<string, unknown>
-    // 世界名次是**区间制字符串**（如 "51-75"），与中国内地序（`ranking`，纯数字）是两个字段。
-    // 实测未拿到真实 GRAS 响应（参数组合未调通），故两个字段名都兼容读取，
-    // `ranking` 仍按「必须是数字」严格校验 —— 若真返回 "51-75" 会明确报错而非静默取错值。
-    const world = o.world ?? o.worldRank ?? o.worldNo
+    const world = o.ranking
+    if (typeof world !== 'string' || world.trim() === '') {
+      throw new Error(`[rankingSync] GRAS 第 ${i + 1} 条的 ranking 缺失（实际 ${JSON.stringify(world)}）`)
+    }
+    // 必须是「纯排名」或「区间」两种形态之一，其他形态一律报错（不静默取错值）
+    if (!/^\d+(-\d+)?$/.test(world.trim())) {
+      throw new Error(`[rankingSync] GRAS 第 ${i + 1} 条的 ranking 既非排名也非区间（实际 ${JSON.stringify(world)}）`)
+    }
+    const region = o.region
     const province = o.province
     return {
-      order: pickNumber(o, 'ranking', i, 'GRAS'),
+      world: world.trim(),
       school: pickString(o, 'univNameCn', i, 'GRAS'),
-      world: typeof world === 'string' && world.trim() !== '' ? world.trim() : null,
+      region: typeof region === 'string' && region.trim() !== '' ? region.trim() : null,
       province: typeof province === 'string' && province.trim() !== '' ? province.trim() : null
     }
   })
+}
+
+/** 派生出的中国内地序条目（与数据文件 `gras.chinaMainlandOrder[]` 同构） */
+export interface ChinaMainlandOrderEntry {
+  /** 中国内地累计序号（1 起）。区间并列的世界名次会**共享**同一序号，故可能出现 `17,17,17` */
+  order: number
+  /**
+   * 该条目的**原始世界排名**，**类型是字符串**（实测 `"1"` / `"51-75"`），不是数字。
+   * ⚠️ 不得强转成 number —— 会丢掉区间制的上界（"101-150" → 101 是信息丢失）。
+   */
+  world: string
+  school: string
+  province: string | null
+}
+
+/** 内地序派生口径 */
+export type GrasOrderMode =
+  /**
+   * `order = 中国内地累计序号` —— **默认口径，语义正确且可跨年份复现**。
+   *
+   * 规则：按接口 `rankings` 原序（= 世界排名升序）遍历 → 仅保留 `region === '中国'`
+   * 的条目 → `order` 取「world 名次严格更优的中国条目数 + 1」。
+   *
+   * **并列共享序号**：GRAS 的 `ranking` 在 50 名之后是区间制（"51-75"），
+   * 同一区间内的院校 `world` 完全相同 → 累计序号相同。
+   * 实测 0812 的 44 条里就有三段并列：`17,17,…`（7 条 / world="51-75"）、
+   * `24,24,…`（8 条 / world="76-100"）、`32,32,…`（13 条 / world="101-150"）。
+   * 这正是数据文件里`order` 的真实形态。
+   */
+  | 'mainland'
+  /**
+   * `order = 世界名次的数值下界`（`worldRankStart`）—— **仅供调试对照，不得作为默认**。
+   *
+   * ⚠️ 保留它只是为了在dry-run 里与旧口径做A/B 对比，**它不是一条可实现的规则**：
+   * 它把「世界排名」直接冒充成「内地序号」，量级完全错误
+   * （实测报出 `gras 序数最大值 301` / `401`，而内地院校总数只有百条量级）。
+   * 任何时候都不得用它落盘。
+   */
+  | 'world'
+
+/**
+ * ★ GRAS **中国内地序派生**（纯函数，不联网）。
+ *
+ * 派生步骤：按接口 `rankings` 原序（= 世界排名升序）遍历 → 仅保留 `region === '中国'`
+ * → 计算 `order` → 输出。`world` 一律保留接口原始 `ranking` **字符串**。
+ *
+ * ── `order` 与 `world` 的关系（读这段再改代码）────────────────────────────
+ * - `order` = **中国内地累计序号**（1 起，并列共享同一序号）
+ * - `world` = 该条目的**原始世界排名**，**字符串**类型，可能是纯排名也可能是区间
+ *
+ * 两者是**不同维度**的量：`order` 只数「中国条目」，`world` 数的是全球所有院校。
+ * 所以 `world` 必然稀疏于 `order`（0810 实测 world 为 1,2,3,4,6,7,10,13,20,25…）。
+ *
+ * ⚠️ **0810 的 `order` 数值恰等于 `world`，这是巧合，不是规则。**
+ * 0810（AS0206）的存储 15 条里，两组数值完全相同（1/1, 2/2, 3/3, 4/4, 6/6, 7/7,
+ * 10/10, 13/13, 20/20, 25/25, 26/26, 27/27, 28/28, 29/29, 30/30）。
+ * 但这只是该学科该年份的具体巧合：一旦换成 0812，两者立刻完全不同
+ * （`world` 是 `"2"/"4"/"8"/"11"/"12"/"17"`）。
+ * **下一个读代码的人请勿据 0810 反推「order 就是世界排名」。**
+ *
+ * ── 为什么默认必须是 `'mainland'` ────────────────────────────────────────
+ * `'mainland'` 是**语义正确、可跨年份复现**的口径：`order` 只依赖接口原序与 `region` 过滤，
+ * 与具体年份榜单里境外院校的排布无关。`'world'` 口径则把世界排名冒充为内地序，
+ * 一旦某学科某年份有境外院校插在内地院校之间（如 0812），集合就会错位。
+ *
+ * ⚠️ 早期版本曾以「只有 `'world'` 能让四个专业 202 所名单零差集」为由把 `'world'` 设为默认。
+ * **这个论据不成立**：GRAS 那一腿在候选集里只用于 `by` 标注与 cutoff 划线，
+ * 而 2026 年的截断恰好让两种口径落在同一区间 —— 换年份必然漂移。
+ * 名单恰好零差集是数据巧合，不能作为口径正确性的证据。
+ */
+export function deriveChinaMainlandOrder(
+  entries: readonly NormalizedGras[],
+  mode: GrasOrderMode = 'mainland'
+): ChinaMainlandOrderEntry[] {
+  const cn = entries.filter((e) => e.region === '中国')
+  const startOf = cn.map((e) => worldRankStart(e.world))
+  return cn.map((e, i) => ({
+    // 'mainland'：中国条目里的「世界名次严格更优」累计序号（并列共享序号）
+    // 'world'   ：仅调试用，把世界排名下界冒充为 order（量级错误，禁止落盘）
+    order: mode === 'world' ? startOf[i] : 1 + cn.filter((_, j) => startOf[j] < startOf[i]).length,
+    world: e.world, // ★ 原样保留接口字符串，不强转
+    school: applySchoolAlias(e.school),
+    province: e.province
+  }))
 }
 
 /* ────────────────────────────── 三、校名归一 ────────────────────────────── */

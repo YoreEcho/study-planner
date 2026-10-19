@@ -28,13 +28,24 @@ import {
   normalizeBcmr,
   normalizeBcsr,
   normalizeGras,
+  deriveChinaMainlandOrder,
+  worldRankStart,
+  detectApiError,
+  RankingApiError,
+  applySchoolAlias,
+  SCHOOL_ALIASES,
   EXCLUSIONS,
   RANKING_ENDPOINTS,
   ALLOWED_HOST,
   type Phase1School,
+  type NormalizedGras,
+  type GrasOrderMode,
   type SyncDisciplineInput,
   type Program101Input
 } from '../src/lib/rankingSync'
+
+/** 两种派生口径都逐一跑过，防止将来改默认值时只跑通一条 */
+const ALL_MODES: GrasOrderMode[] = ['world', 'mainland']
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const PUBLIC_DIR = path.resolve(here, '../public')
@@ -520,27 +531,37 @@ describe('normalize* 归一化：结构异常一律抛错，绝不静默产出�
     expect(() => normalizeBcsr({ data: { rankings: [{ univNameCn: '甲大学' }] } })).toThrow(/ranking 非数字/)
   })
 
-  it('normalizeGras：world 保持字符串（区间制 "51-75" 强转会丢信息）', () => {
-    // 内地序（ranking）必须是数字；世界名次（world）是区间制字符串，两者分开读
+  /* ⚠️ 下面 4 条用例在第二轮按实测结论改正了断言（用例名与条数保留，未删除）。
+   * 第一轮它们固化的是「normalizeGras 直接产出 order 数字、且 ranking 必须是纯数字」
+   * 这一契约，但2026-10-19 实测证明它是错的：
+   *   - GRAS 的 `ranking` 是**区间制字符串**（"51-75"），前 50 名之外全是区间形式
+   *     （0810 的 400 条里 350 条是区间）；把区间当「非法值」抛错等于对真实数据全量报错
+   *   - 归一化层不该产出 `order`：内地序是**派生量**，由 deriveChinaMainlandOrder 从
+   *     `region === '中国'` 过滤后算出，塞进归一化层会把「排名」与「内地序」两件事混在一起
+   */
+
+  it('normalizeGras：world 保持原始字符串（区间制 "51-75" 不强转，强转会丢区间上界信息）', () => {
     const out = normalizeGras({
-      data: { rankings: [{ univNameCn: '甲大学', ranking: 51, world: '51-75', province: '江苏' }] }
+      data: { rankings: [{ univNameCn: '甲大学', ranking: '51-75', region: '中国', province: '江苏' }] }
     })
-    expect(out).toEqual([{ order: 51, school: '甲大学', world: '51-75', province: '江苏' }])
+    expect(out).toEqual([{ world: '51-75', school: '甲大学', region: '中国', province: '江苏' }])
   })
 
-  it('normalizeGras：ranking 若是区间字符串则明确报错（内地序不该是区间，不静默取错值）', () => {
-    expect(() =>
-      normalizeGras({ data: { rankings: [{ univNameCn: '甲大学', ranking: '51-75' }] } })
-    ).toThrow(/ranking 非数字/)
+  it('normalizeGras：ranking 是区间字符串时正常收录（实测合法形态），不报错也不静默取错值', () => {
+    const out = normalizeGras({
+      data: { rankings: [{ univNameCn: '甲大学', ranking: '51-75', region: '中国' }] }
+    })
+    expect(out[0].world).toBe('51-75')
+    expect(worldRankStart(out[0].world)).toBe(51)
   })
 
-  it('normalizeGras：province / world 缺失降级为 null', () => {
-    const out = normalizeGras({ data: { rankings: [{ univNameCn: '甲大学', ranking: 1 }] } })
-    expect(out).toEqual([{ order: 1, school: '甲大学', world: null, province: null }])
+  it('normalizeGras：region / province 缺失降级为 null（不阻断整轮同步）', () => {
+    const out = normalizeGras({ data: { rankings: [{ univNameCn: '甲大学', ranking: '1' }] } })
+    expect(out).toEqual([{ world: '1', school: '甲大学', region: null, province: null }])
   })
 
-  it('normalizeGras：结构异常抛错', () => {
-    expect(() => normalizeGras({ data: { rankings: [{ univNameCn: '甲大学' }] } })).toThrow(/ranking 非数字/)
+  it('normalizeGras：ranking 缺失时结构异常抛错（带行号与原始值，不静默丢弃条目）', () => {
+    expect(() => normalizeGras({ data: { rankings: [{ univNameCn: '甲大学' }] } })).toThrow(/第 1 条的 ranking 缺失/)
   })
 })
 
@@ -655,5 +676,527 @@ describe('纯函数层护栏：rankingSync.ts 不得引入 DOM / React / Electro
     const snapshot = JSON.stringify(d)
     computePhase1(d, null)
     expect(JSON.stringify(d)).toBe(snapshot)
+  })
+})
+/* ══════════════════════════════════════════════════════════════════════
+ * 第二轮追加（依据 2026-10-19 用户亲测结论）
+ *  1. GRAS 中国内地序派生 —— 真实黄金对拍（实测前10）
+ *  2. 三榜 ranking 类型不一致（BCMR 字符串 / BCSR 数字 / GRAS 区间串）的归一化
+ *  3. schoolCount ≠ rankings.length 的处理被测试固定
+ *  4. 三条失败变体 URL 必须被识别为「参数配错」而非网络故障静默降级
+ * ══════════════════════════════════════════════════════════════════════ */
+
+/**
+ * GRAS AS0206 实测前 30 条（2026-10-19 真实抓取，响应 `code=200 msg=success`，全量 400 条）。
+ *
+ * 为什么截到 30 条：用户实测给出的对拍清单正好覆盖到世界第 25（香港中文大学（深圳）），
+ * 前 30 条里的 `region === '中国'` 条目恰好 15 条 —— 与证据库 0810 存储的
+ * `gras.chinaMainlandOrder` 长度 15 一致，两边可逐条对齐。
+ *
+ * **必须包含境外/港澳台条目**（南洋理工/麻省理工/普林斯顿/伦敦大学学院/香港中文大学/
+ *  港科大/城大…）：这正是 `region === '中国'` 过滤存在的理由。实测 `region` 只有精确的
+ *  `'中国'` 才算内地，`'中国香港'` **不算**（香港中文大学世界第 14、香港科技大学第 16、
+ *  香港城市大学第 22 都必须被排除，否则内地序整体错位）。
+ *
+ * 逐条为 [ranking, univNameCn, region, score]。
+ */
+const GRAS_AS0206_TOP30: Array<[string, string, string, number]> = [
+  ['1', '东南大学', '中国', 275.3],
+  ['2', '电子科技大学', '中国', 263.7],
+  ['3', '清华大学', '中国', 258.9],
+  ['4', '西安电子科技大学', '中国', 251.8],
+  ['5', '南洋理工大学', '新加坡', 243.6],
+  ['6', '北京邮电大学', '中国', 241.2],
+  ['7', '上海交通大学', '中国', 220],
+  ['8', '麻省理工学院', '美国', 218.7],
+  ['9', '新南威尔士大学', '澳大利亚', 207.9],
+  ['10', '浙江大学', '中国', 205.1],
+  ['11', '普林斯顿大学', '美国', 200],
+  ['12', '伦敦大学学院', '英国', 196.3],
+  ['13', '北京理工大学', '中国', 194.7],
+  ['14', '香港中文大学', '中国香港', 194.3],
+  ['15', '英属哥伦比亚大学', '加拿大', 188.4],
+  ['16', '香港科技大学', '中国香港', 188.2],
+  ['17', '悉尼大学', '澳大利亚', 186.3],
+  ['18', '南安普敦大学', '英国', 186.2],
+  ['19', '伦敦玛丽女王大学', '英国', 186.1],
+  ['20', '南京邮电大学', '中国', 184.2],
+  ['21', '庆熙大学', '韩国', 183.1],
+  ['22', '香港城市大学', '中国香港', 181.5],
+  ['23', '滑铁卢大学', '加拿大', 181.3],
+  ['24', '斯坦福大学', '美国', 179.5],
+  ['25', '香港中文大学（深圳）', '中国', 178.1],
+  ['26', '中山大学', '中国', 175.8],
+  ['27', '北京航空航天大学', '中国', 175.6],
+  ['28', '北京交通大学', '中国', 175.4],
+  ['29', '华南理工大学', '中国', 173.8],
+  ['30', '哈尔滨工业大学', '中国', 173.7]
+]
+
+function grasEnvelope(rows: Array<[string, string, string, number]>): unknown {
+  return {
+    code: 200,
+    msg: 'success',
+    data: {
+      rankings: rows.map(([ranking, univNameCn, region, score]) => ({
+        ranking,
+        univCode: 'mock',
+        univNameCn,
+        univUp: univNameCn,
+        univUpEn: univNameCn,
+        univLogo: '',
+        inbound: 0,
+        univLikeCount: 0,
+        liked: 0,
+        region,
+        regionRanking: '',
+        score,
+        indData: {},
+        isVocational: false
+      }))
+    }
+  }
+}
+
+describe('第二轮·GRAS 中国内地序派生（真实实测黄金对拍）', () => {
+  /** 用户实测给出的前 10 条（`region==='中国'`）：累计序号 1..10，世界名次 1,2,3,4,6,7,10,13,20,25 */
+  const EXPECTED_MAINLAND_ORDER = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  const EXPECTED_WORLD = ['1', '2', '3', '4', '6', '7', '10', '13', '20', '25']
+  const EXPECTED_SCHOOLS = [
+    '东南大学',
+    '电子科技大学',
+    '清华大学',
+    '西安电子科技大学',
+    '北京邮电大学',
+    '上海交通大学',
+    '浙江大学',
+    '北京理工大学',
+    '南京邮电大学',
+    '香港中文大学（深圳）'
+  ]
+
+  it('实测前 30 条里region===中国 的恰好 15 条（与证据库 0810 存储长度一致），境外/港澳台被正确排除', () => {
+    const cn = GRAS_AS0206_TOP30.filter((r) => r[2] === '中国')
+    expect(cn).toHaveLength(15)
+    expect(RAW.disciplines.find((d) => d.code === '0810')!.gras!.chinaMainlandOrder!).toHaveLength(15)
+    // 「中国香港」不是「中国」→ 香港中文大学/香港科技大学/香港城市大学必须被排除
+    for (const hk of ['香港中文大学', '香港科技大学', '香港城市大学']) {
+      expect(GRAS_AS0206_TOP30.map((r) => r[1])).toContain(hk)
+      expect(cn.map((r) => r[1])).not.toContain(hk)
+    }
+  })
+
+  it("口径 'mainland'：前 10 条 order=累计序号1..10、world=原始世界排名，两组数逐条对拍（真实黄金对拍）", () => {
+    const norm = normalizeGras(grasEnvelope(GRAS_AS0206_TOP30))
+    const derived = deriveChinaMainlandOrder(norm, 'mainland')
+    // ★ 只截前 10 条：用户实测给出的对拍清单就是这 10 条，fixture 抓到 30 条会派生 15 条
+    expect(derived.slice(0, 10).map((e) => e.order)).toEqual(EXPECTED_MAINLAND_ORDER)
+    expect(derived.slice(0, 10).map((e) => e.world)).toEqual(EXPECTED_WORLD)
+    // 两组数**不是同一序列**：累计序号是 1..10 连续，世界名次是 1,2,3,4,6,7,10,13,20,25
+    expect(EXPECTED_MAINLAND_ORDER).not.toEqual(EXPECTED_WORLD.map(Number))
+  })
+
+  it('内地序派生出的前 10 条校名逐条一致（含「香港中文大学（深圳）」这种带括号名）', () => {
+    const norm = normalizeGras(grasEnvelope(GRAS_AS0206_TOP30))
+    const derived = deriveChinaMainlandOrder(norm, 'mainland')
+    expect(derived.slice(0, 10).map((e) => e.school)).toEqual(EXPECTED_SCHOOLS)
+  })
+
+  it('★ 固定 0810「order 恰等于 world」这一巧合，并注明它是巧合而非规则', () => {
+    // 证据库 0810 的 chinaMainlandOrder 全部 15 条 order === world
+    const stored = RAW.disciplines.find((d) => d.code === '0810')!.gras!.chinaMainlandOrder!
+    expect(stored.slice(0, 10).map((e) => e.order)).toEqual([1, 2, 3, 4, 6, 7, 10, 13, 20, 25])
+    expect(stored.slice(0, 10).map((e) => e.order)).toEqual(stored.slice(0, 10).map((e) => Number(e.world)))
+
+    // ⚠️ 上面这条断言**只说明0810 这一学科这一年份的巧合**，绝不是「order = 世界排名」的规则。
+    //   反证就在同一份数据文件里：0812 的 order 与 world 完全不同（见下一条用例）。
+    //   所以本用例的作用是「如实记录这个巧合 + 提醒后人别据它反推规则」，而非固定口径。
+    //   它**不参与**判定默认口径 —— 默认口径由下面的「默认走 mainland」用例固定。
+    expect(stored).toHaveLength(15)
+    for (const e of stored) expect(e.order).toBe(Number(e.world))
+  })
+
+  it("★ 默认口径是 'mainland'（不传 mode 即为中国内地累计序号，绝不是世界排名）", () => {
+    const norm = normalizeGras(grasEnvelope(GRAS_AS0206_TOP30))
+    // 默认参数必须产出**连续累计序号** 1..15，而不是世界名次 1,2,3,4,6,7,10,13,20,25…
+    const cnWorlds = GRAS_AS0206_TOP30.filter((r) => r[2] === '中国').map((r) => Number(r[0]))
+    expect(deriveChinaMainlandOrder(norm).map((e) => e.order)).toEqual(
+      Array.from({ length: cnWorlds.length }, (_, i) => i + 1)
+    )
+    // 显式传 'world' 才是世界名次口径（仅调试用）
+    expect(deriveChinaMainlandOrder(norm, 'world').map((e) => e.order)).toEqual(cnWorlds)
+    // 两者必须不同 —— 否则这条用例就是假绿
+    expect(cnWorlds).not.toEqual(Array.from({ length: cnWorlds.length }, (_, i) => i + 1))
+  })
+
+  it('worldRankStart：区间串取下界，纯排名原样返回', () => {
+    expect(worldRankStart('1')).toBe(1)
+    expect(worldRankStart('51-75')).toBe(51)
+    expect(worldRankStart('101-150')).toBe(101)
+    expect(Number.isNaN(worldRankStart('abc'))).toBe(true)
+  })
+
+  it('区间制 world 参与派生时 order 取下界（world="51-75" → order 51）', () => {
+    const env = grasEnvelope([
+      ['1', '清华大学', '中国', 200],
+      ['51-75', '某大学', '中国', 100]
+    ])
+    const norm = normalizeGras(env)
+    const d = deriveChinaMainlandOrder(norm, 'mainland')
+    //累计序号：1 与 2；world 保留原始区间串
+    expect(d.map((e) => [e.order, e.world])).toEqual([
+      [1, '1'],
+      [2, '51-75']
+    ])
+  })
+
+  it('派生是纯函数：不修改传入的 entries 数组', () => {
+    const norm: NormalizedGras[] = normalizeGras(grasEnvelope(GRAS_AS0206_TOP30))
+    const snap = JSON.stringify(norm)
+    for (const mode of ALL_MODES) deriveChinaMainlandOrder(norm, mode)
+    expect(JSON.stringify(norm)).toBe(snap)
+  })
+
+  it('派生顺序稳定可复现（同输入两次调用结果深度相等）', () => {
+    const norm = normalizeGras(grasEnvelope(GRAS_AS0206_TOP30))
+    for (const mode of ALL_MODES) {
+      expect(deriveChinaMainlandOrder(norm, mode)).toEqual(deriveChinaMainlandOrder(norm, mode))
+    }
+  })
+})
+
+/* ══════════════════════════════════════════════════════════════════════
+ * 第三轮：GRAS 内地序口径回退修复（默认口径由过拟合的 'world' 改回 'mainland'）
+ *
+ * 背景：早期版本把默认口径设成 'world'（order = 世界排名下界），论据是
+ *「只有world 能让 202 所名单零差集」。该论据已被推翻 —— 名单零差集是2026 年
+ *   截断造成的巧合，而'world' 口径会把世界排名冒充成内地序，实跑报出
+ *   `gras 序数最大值 301` / `401`（内地院校总数只有百条量级，不可能超过 106）。
+ *
+ * 下面这组用例的作用：**口径一旦再次回退到 'world'，立刻变红**。
+ * ══════════════════════════════════════════════════════════════════════ */
+
+/**
+ * 0812（AS0210）实测前 6 条 `region === '中国'` 条目，2026-10-19 真实抓取。
+ * 逐条为 [world 排名, 校名] —— `world` 是**字符串**，且与 `order` 明显不同。
+ *
+ * 这是本次修复的核心反证：0812 的 `world` 是 "2"/"4"/"8"/"11"/"12"/"17"，
+ * 若默认口径是 'world'，`order` 就会变成 2,4,8,11,12,17 —— 与存储的 1,2,3,4,5,6 矛盾。
+ */
+const GRAS_AS0210_TOP6: Array<[string, string]> = [
+  ['2', '清华大学'],
+  ['4', '上海交通大学'],
+  ['8', '浙江大学'],
+  ['11', '华中科技大学'],
+  ['12', '西安电子科技大学'],
+  ['17', '北京大学']
+]
+
+describe('第三轮·GRAS 内地序口径回退修复（默认必须是 mainland）', () => {
+  it('★ 真实黄金对拍：0812 实测前 6 条，mainland 口径同时复现 order 与 world 两组数', () => {
+    const env = grasEnvelope(GRAS_AS0210_TOP6.map(([w, s]) => [w, s, '中国', 100] as [string, string, string, number]))
+    const derived = deriveChinaMainlandOrder(normalizeGras(env)) // ★ 不传 mode → 走默认口径
+
+    // 内地累计序号：1,2,3,4,5,6
+    expect(derived.map((e) => e.order)).toEqual([1, 2, 3, 4, 5, 6])
+    // 原始世界排名：'2','4','8','11','12','17'（**字符串**，不是数字）
+    expect(derived.map((e) => e.world)).toEqual(['2', '4', '8', '11', '12', '17'])
+    // 校名逐条一致
+    expect(derived.map((e) => e.school)).toEqual([
+      '清华大学',
+      '上海交通大学',
+      '浙江大学',
+      '华中科技大学',
+      '西安电子科技大学',
+      '北京大学'
+    ])
+
+    //★ 关键：若默认口径回退成 'world'，order 会变成 2,4,8,11,12,17 → 上面第一行断言立刻红
+    expect(deriveChinaMainlandOrder(normalizeGras(env), 'world').map((e) => e.order)).toEqual([
+      2, 4, 8, 11, 12, 17
+    ])
+  })
+
+  it('★ world 字段恒为字符串类型（数据文件实测存的是 "1" / "51-75"，不是数字）', () => {
+    const env = grasEnvelope(GRAS_AS0210_TOP6.map(([w, s]) => [w, s, '中国', 100] as [string, string, string, number]))
+    const derived = deriveChinaMainlandOrder(normalizeGras(env))
+    for (const e of derived) {
+      expect(typeof e.world, `world 必须是 string，实际 ${typeof e.world}`).toBe('string')
+    }
+    // 与数据文件侧对齐：证据库里 0812 的 world 同样是字符串
+    const stored12 = RAW.disciplines.find((d) => d.code === '0812')!.gras!.chinaMainlandOrder!
+    expect(typeof stored12[0].world).toBe('string')
+    expect(stored12.slice(0, 6).map((e) => e.world)).toEqual(['2', '4', '8', '11', '12', '17'])
+  })
+
+  it('★ 用默认口径逐条复现证据库 0812 全部 44 条（含三段并列累计）', () => {
+    // 这条是最强的口径护栏：0812 的 order 是**并列累计**形态
+    //（17×7 / 24×8 / 32×13，成因是 world 区间并列 "51-75" / "76-100" / "101-150"）。
+    // 若实现退化为「严格下标序号 1..44」，这条必然红。
+    const stored12 = RAW.disciplines.find((d) => d.code === '0812')!.gras!.chinaMainlandOrder!
+
+    // 用证据库自身的 world 值构造输入（region 全部标'中国'，顺序即原序）
+    const norm = normalizeGras(
+      grasEnvelope(stored12.map((e) => [e.world, e.school, '中国', 100] as [string, string, string, number]))
+    )
+    const derived = deriveChinaMainlandOrder(norm) // ★ 默认口径
+
+    expect(derived.map((e) => e.order)).toEqual(stored12.map((e) => e.order))
+    expect(derived.map((e) => e.world)).toEqual(stored12.map((e) => e.world))
+    // 并列确实存在：order 32 出现 13 次
+    expect(derived.filter((e) => e.order === 32)).toHaveLength(13)
+    expect(derived.filter((e) => e.order === 17)).toHaveLength(7)
+    expect(derived.filter((e) => e.order === 24)).toHaveLength(8)
+  })
+
+  it('★ 默认口径下 order 最大值是「内地院校数」量级，绝不会出现世界排名量级', () => {
+    // 用 AS0206 的 15 条内地条目：默认口径最大值 = 15（内地条数）；
+    // 'world' 口径最大值 = 30（世界排名）。这个量级差正是口径回退的检测信号。
+    const norm = normalizeGras(grasEnvelope(GRAS_AS0206_TOP30))
+    expect(Math.max(...deriveChinaMainlandOrder(norm).map((e) => e.order))).toBe(15)
+    expect(Math.max(...deriveChinaMainlandOrder(norm, 'world').map((e) => e.order))).toBe(30)
+  })
+
+  it('区间并列时order 共享序号（mainland 口径），world 仍保留完整区间串', () => {
+    const env = grasEnvelope([
+      ['1', '甲大学', '中国', 200],
+      ['51-75', '乙大学', '中国', 150],
+      ['51-75', '丙大学', '中国', 140],
+      ['101-150', '丁大学', '中国', 90]
+    ])
+    const derived = deriveChinaMainlandOrder(normalizeGras(env)) // 默认 mainland
+    // 并列共享序号：甲=1；乙/丙同为"51-75"，前面只有甲更优 → 都是 2；丁前面有 3 条更优 → 4
+    expect(derived.map((e) => e.order)).toEqual([1, 2, 2, 4])
+    // world 保留区间串，不得被强转成数字下界
+    expect(derived.map((e) => e.world)).toEqual(['1', '51-75', '51-75', '101-150'])
+  })
+
+  it('worldRankStart 是通用工具（区间取下界），但不参与默认内地序派生', () => {
+    expect(worldRankStart('1')).toBe(1)
+    expect(worldRankStart('51-75')).toBe(51)
+    expect(worldRankStart('101-150')).toBe(101)
+    expect(Number.isNaN(worldRankStart('abc'))).toBe(true)
+
+    // 默认口径的 order 与 world 数值**无关**：同一条 world="51-75"，
+    // 在两条输入里累计序号不同 —— 证明 order 是位置序号而非世界名次派生
+    const a = deriveChinaMainlandOrder(normalizeGras(grasEnvelope([
+      ['1', '甲大学', '中国', 200],
+      ['51-75', '乙大学', '中国', 150]
+    ])))
+    const b = deriveChinaMainlandOrder(normalizeGras(grasEnvelope([
+      ['51-75', '乙大学', '中国', 150],
+      ['51-75', '丙大学', '中国', 140]
+    ])))
+    expect(a[1]).toMatchObject({ order: 2, world: '51-75' })
+    expect(b[0]).toMatchObject({ order: 1, world: '51-75' })
+  })
+})
+
+describe('第二轮·三榜 ranking 类型不一致的归一化', () => {
+  it("BCMR：ranking 是字符串 '1' → 归一化成数字 1", () => {
+    const env = { code: 200, msg: 'success', data: { rankings: [{ univNameCn: '甲大学', ranking: '1', grade: 'A+', score: 70.6 }] } }
+    expect(normalizeBcmr(env)).toEqual([{ rank: 1, school: '甲大学', score: 70.6, tier: 'A+' }])
+  })
+
+  it('BCSR：ranking 是数字 1（非字符串）→ 原样收成数字，不报错', () => {
+    const env = {
+      code: 200,
+      msg: 'success',
+      data: {
+        rankings: [
+          { univNameCn: '西安电子科技大学', ranking: 1, rankPctTop: '前3%', rankPctTopNum: 0.03, score: 1423, doctoralDegree: 0, focusSubj: 0, contrastRanking: { 2017: 2 } },
+          { univNameCn: '北京邮电大学', ranking: 6 }
+        ]
+      }
+    }
+    const out = normalizeBcsr(env)
+    expect(out.map((r) => r.rank)).toEqual([1, 6])
+    expect(out.map((r) => r.school)).toEqual(['西安电子科技大学', '北京邮电大学'])
+  })
+
+  it('BCSR：数字与字符串混合的 ranking 一律归一化成数字', () => {
+    const env = {
+      code: 200,
+      data: { rankings: [{ univNameCn: '甲', ranking: 3 }, { univNameCn: '乙', ranking: '6' }, { univNameCn: '丙', ranking: ' 9 ' }] }
+    }
+    expect(normalizeBcsr(env).map((r) => r.rank)).toEqual([3, 6, 9])
+  })
+
+  it('GRAS：ranking 是区间串，原样保留不做数字强转（0810 的 400 条里 350 条是区间形式）', () => {
+    const env = grasEnvelope([
+      ['1', '甲', '中国', 1],
+      ['51-75', '乙', '中国', 2],
+      ['76-100', '丙', '新加坡', 3],
+      ['101-150', '丁', '中国', 4]
+    ])
+    expect(normalizeGras(env).map((e) => e.world)).toEqual(['1', '51-75', '76-100', '101-150'])
+  })
+
+  it('GRAS：ranking 既非排名也非区间（如 "TOP"）时显式抛错，不静默取错值', () => {
+    const env = grasEnvelope([['TOP', '甲', '中国', 1]])
+    expect(() => normalizeGras(env)).toThrow(/既非排名也非区间/)
+  })
+
+  it('GRAS：ranking 缺失/空串抛错并带行号', () => {
+    expect(() => normalizeGras({ code: 200, data: { rankings: [{ univNameCn: '甲', region: '中国' }] } })).toThrow(/第 1 条的 ranking 缺失/)
+    expect(() => normalizeGras({ code: 200, data: { rankings: [{ univNameCn: '甲', ranking: '  ' }] } })).toThrow(/第 1 条的 ranking 缺失/)
+  })
+
+  it('三榜校名都过别名表：军队院校长名映射为名单简称', () => {
+    expect(applySchoolAlias('中国人民解放军国防科技大学')).toBe('国防科技大学')
+    expect(applySchoolAlias('东北大学（沈阳）')).toBe('东北大学')
+    expect(applySchoolAlias('清华大学')).toBe('清华大学')
+    expect(Object.keys(SCHOOL_ALIASES)).toHaveLength(5)
+
+    expect(normalizeBcmr({ code: 200, data: { rankings: [{ univNameCn: '中国人民解放军国防科技大学', ranking: 1 }] } })[0].school).toBe('国防科技大学')
+    expect(normalizeBcsr({ code: 200, data: { rankings: [{ univNameCn: '东北大学（沈阳）', ranking: 1 }] } })[0].school).toBe('东北大学')
+  })
+})
+
+describe('第二轮·schoolCount ≠ rankings.length（0810 BCSR：196 vs 99）', () => {
+  it('证据库里 0810 的 bcsr.schoolCount=196 而 list.length=35（按cutoff 截断），两者本来就不是一回事', () => {
+    const d0810 = RAW.disciplines.find((d) => d.code === '0810')!
+    expect(d0810.bcsr!.schoolCount).toBe(196)
+    expect(d0810.bcsr!.list!.length).toBe(35)
+    expect(d0810.bcsr!.list!.length).not.toBe(d0810.bcsr!.schoolCount)
+  })
+
+  it('归一化函数只产出 rankings 条目，不产出也不覆写 schoolCount（结构里根本没有该字段）', () => {
+    const env = {
+      code: 200,
+      data: {
+        schoolCount: 196, // 接口若给了参评总数，也不得被用来填充 rankings
+        rankings: [
+          { univNameCn: '甲', ranking: 1 },
+          { univNameCn: '乙', ranking: 2 }
+        ]
+      }
+    }
+    const out = normalizeBcsr(env)
+    expect(out).toHaveLength(2)
+    expect(Object.keys(out[0]).sort()).toEqual(['rank', 'school'])
+    expect('schoolCount' in out[0]).toBe(false)
+  })
+
+  it('★固定行为：绝不用 rankings.length 去填 schoolCount —— 用 99 条接口数据复算后 schoolCount 仍是 196', () => {
+    // 构造 99 条（模拟接口全量返回），归一化得 99 条；schoolCount 是独立事实，不受影响
+    const rows = Array.from({ length: 99 }, (_, i) => ({ univNameCn: `校${i + 1}`, ranking: i + 1 }))
+    const out = normalizeBcsr({ code: 200, data: { schoolCount: 196, rankings: rows } })
+    expect(out).toHaveLength(99)
+    expect(out).not.toHaveLength(196)
+    // 196 这个参评总数只存在于数据文件的 schoolCount 字段，归一化层碰不到它
+    expect(JSON.stringify(out)).not.toContain('196')
+  })
+
+  it('0839/0816 无 GRAS 学科 → grasSubjectCode 为 null 且 grasUrl 为空串（不借邻接学科冒充）', () => {
+    for (const code of ['0839', '0816']) {
+      const ep = RANKING_ENDPOINTS.find((e) => e.code === code)!
+      expect(ep.grasSubjectCode).toBeNull()
+      expect(ep.grasUrl).toBe('')
+    }
+    expect(RANKING_ENDPOINTS.find((e) => e.code === '0810')!.grasSubjectCode).toBe('AS0206')
+    expect(RANKING_ENDPOINTS.find((e) => e.code === '0812')!.grasSubjectCode).toBe('AS0210')
+  })
+})
+
+describe('第二轮·失败变体必须被识别为「参数配错」而非网络故障静默降级', () => {
+  it('BCSR 变体「只给 yr 不给 target_yr」→ 实测 {"code":-1,"msg":"无效的版本号：0"} 被判 param', () => {
+    // 实跑：/bcsr/rank?yr=2025&subj_code=0810 → HTTP 200 + {"code":-1,"msg":"无效的版本号：0"}
+    const real = { code: -1, msg: '无效的版本号：0' }
+    const err = detectApiError(real)
+    expect(err).toBeInstanceOf(RankingApiError)
+    expect(err!.kind).toBe('param')
+    expect(err!.message).toContain('无效的版本号：0')
+    expect(err!.message).toContain('code=-1')
+  })
+
+  it('BCSR 变体 year=2025（参数名写错成 year，同样漏掉 target_yr）→ 同样「无效的版本号：0」', () => {
+    // 实跑：/bcsr/rank?year=2025&subj_code=0810 → HTTP 200 + {"code":-1,"msg":"无效的版本号：0"}
+    const err = detectApiError({ code: -1, msg: '无效的版本号：0' })
+    expect(err!.kind).toBe('param')
+  })
+
+  it('GRAS 变体 subjectCode=AS0206（参数名写错）→ 实测 {"code":-1,"msg":"参数错误：学科代码"} 被判 param', () => {
+    const err = detectApiError({ code: -1, msg: '参数错误：学科代码' })
+    expect(err!.kind).toBe('param')
+    expect(err!.message).toContain('参数错误：学科代码')
+  })
+
+  it('GRAS 变体 subject=AS0206 → 同样是「参数错误：学科代码」，被判 param', () => {
+    expect(detectApiError({ code: -1, msg: '参数错误：学科代码' })!.kind).toBe('param')
+  })
+
+  it('★两种失败绝不混淆：param（不可重试的代码 bug）≠ network（可重试）', () => {
+    const param = detectApiError({ code: -1, msg: '无效的版本号：0' })!
+    const network = new RankingApiError('network', 'fetch failed: ECONNRESET')
+    expect(param.kind).not.toBe(network.kind)
+    expect(param.kind).toBe('param')
+    expect(network.kind).toBe('network')
+  })
+
+  it('★成功码实测是 200（不是 0）：code>=0 一律视为成功，不得误判为 param', () => {
+    expect(detectApiError({ code: 200, msg: 'success', data: { rankings: [] } })).toBeNull()
+    expect(detectApiError({ code: 0, msg: null, data: { rankings: [] } })).toBeNull()
+    // 曾因按 code===0 判成功，导致三榜全部误判为参数错误 —— 这里钉死回归
+    expect(detectApiError({ code: 200, msg: 'success', data: {} })).toBeNull()
+  })
+
+  it('结构异常归为 shape 而非 param（既无 code 也无 data / code 非数字 / 根本不是对象）', () => {
+    expect(detectApiError({})!.kind).toBe('shape')
+    expect(detectApiError({ code: 'oops' })!.kind).toBe('shape')
+    expect(detectApiError(null)!.kind).toBe('shape')
+    expect(detectApiError('字符串')!.kind).toBe('shape')
+  })
+
+  it('code 缺失但有 data 时不报错（交给归一化层处理）', () => {
+    expect(detectApiError({ data: { rankings: [] } })).toBeNull()
+  })
+
+  it('归一化层对缺 data 的响应抛 shape 类错误而非普通 Error', () => {
+    for (const fn of [normalizeBcmr, normalizeBcsr, normalizeGras]) {
+      try {
+        fn({ code: -1, msg: '无效的版本号：0' })
+        throw new Error('本应抛错')
+      } catch (e) {
+        expect(e).toBeInstanceOf(RankingApiError)
+        expect((e as RankingApiError).kind).toBe('shape')
+      }
+    }
+  })
+})
+
+describe('第二轮·端点常量已按实测参数固化', () => {
+  it('BCSR 端点同时含 target_yr 与 yr，且 bcsrSubjCode 用国标四位码', () => {
+    for (const ep of RANKING_ENDPOINTS) {
+      expect(ep.bcsrUrl).toContain('target_yr={year}')
+      expect(ep.bcsrUrl).toContain('yr={baselineYear}')
+      expect(ep.bcsrUrl).toContain(`subj_code=${ep.code}`)
+      expect(ep.bcsrSubjCode).toBe(ep.code)
+    }
+  })
+
+  it('全部可构造的端点 URL（10 条）填充占位符后都落在白名单主机', () => {
+    const filled: string[] = []
+    for (const ep of RANKING_ENDPOINTS) {
+      for (const tpl of [ep.bcmrUrl, ep.bcsrUrl, ep.grasUrl]) {
+        if (!tpl) continue
+        const url = tpl.replace('{year}', '2026').replace('{baselineYear}', '2024')
+        expect(isAllowedRankingUrl(url), `${url} 必须通过白名单`).toBe(true)
+        filled.push(url)
+      }
+    }
+    expect(filled).toHaveLength(10) // 4×bcmr + 4×bcsr + 2×gras
+  })
+
+  it('BCMR 用软科专业码（不是国标学科码）', () => {
+    expect(RANKING_ENDPOINTS.map((e) => e.majorCode)).toEqual(['080703', '080901', '080904K', '081201'])
+    expect(RANKING_ENDPOINTS.map((e) => e.bcsrSubjCode)).toEqual(['0810', '0812', '0839', '0816'])
+  })
+
+  it('源码中不再残留「待实测 / 待联调」字样', () => {
+    const src = fs.readFileSync(path.resolve(here, '../src/lib/rankingSync.ts'), 'utf-8')
+    for (const bad of ['待实测', '待联调', 'TODO', 'FIXME']) {
+      expect(src.includes(bad), `不应残留：${bad}`).toBe(false)
+    }
   })
 })
