@@ -469,6 +469,14 @@
  *    白底 + 竖条在桌面上更低调，且不与展开态卡片（--brand-tint 底色）抢视觉；
  *    真正的「突出」来自**焦点层**：把数字从 14px 混排提到 28px 独立视觉重心，
  *    并把日子名从 11px 灰次级标签提到 16px/700 标题层 —— 是层级重分配，不是放大色块。
+ *
+ * ★★ V4.20 形态变更：单行 → 纵向两行 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ *    用户要求折叠态也有一句激励语「为了没有泪水的明天」。结构改为：
+ *      第一行 .wg-collapsed-top = 原信息骨架（.wg-cd-stack + .wg-exp），
+ *                56px 定高几何原样搬过来，**结构与样式一个字未动**；
+ *      第二行 .wg-motto         = 激励语艺术字（楷体 + 品牌渐变字，见下方专段）。
+ *    窗口高 56 → 74：与 src/lib/widgetBounds.ts 的 WIDGET_COLLAPSED_H 是
+ *    同一事实的两份字面量（主进程消费常量，本文件是渲染事实），改一边必须同步另一边。
  * ============================================================= */
 /* 竖直色条必须有定位参照：挂在根容器上，被 .wg-root 的 overflow:hidden 裁成圆角 */
 .wg-cb { position: relative; }
@@ -485,8 +493,25 @@
 /* 三模块全关：没有信息源可标，转中性灰（沿用 --line-2） */
 .wg-cb.mode-off::before { background: var(--line-2); }
 
+/* ★★ V4.20：单行 56px → 纵向两行 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ *   第一行 .wg-collapsed-top（原信息骨架，56px）+ 第二行 .wg-motto（18px）。
+ *   高度改为内容撑高（height:auto），实测合计 74px —— 与 WIDGET_COLLAPSED_H
+ *   严格相等。⚠️ 两者必须同步：主进程 setContentSize 消费的是常量，窗口比内容
+ *   矮就会被 .wg-root 的 overflow:hidden 静默裁掉第二行（N1 同款根因）。
+ *   gap 取消：两行高度都是显式定值，不需要 flex gap（原来的 gap:var(--sp-3)
+ *   是第一行内部「信息骨架 ↔ 展开按钮」的横向间距，已随行几何搬到 .wg-collapsed-top）。 */
 .wg-collapsed {
-  /* 折叠态就是这一行，高度固定 56（稿子 :536），不参与内容撑高 */
+  height: auto;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  -webkit-app-region: drag;
+  min-width: 0;
+}
+/* 第一行：原 .wg-collapsed 的单行几何**整体搬到这里** —— .wg-cd-stack 的 flex:1
+ *   与 .wg-exp 的右对齐都依赖「横向 flex 行」，套上行容器后这两个类的样式
+ *   一个字都不用动（这正是加容器的目的：不动既有骨架，只换它的父级）。 */
+.wg-collapsed-top {
   height: 56px;
   flex: none;
   display: flex;
@@ -494,7 +519,6 @@
   gap: var(--sp-3);
   /* 左侧给竖条让位：--sp-5 而不是 --sp-4 */
   padding: 0 var(--sp-4) 0 var(--sp-5);
-  -webkit-app-region: drag;
   min-width: 0;
 }
 /* 双行容器：flex 子项必须 min-width:0，否则长名字会撑破 320px（ellipsis 才生效） */
@@ -539,6 +563,78 @@
   font-family: inherit;
   flex: none;
   -webkit-app-region: no-drag;
+}
+
+/* =============================================================
+ * 激励语 · 「为了没有泪水的明天」艺术字（V4.20）
+ * ---------------------------------------------------------------
+ * 两个状态都渲染（src/widget.tsx 三处 JSX，文案是同一句硬编码）：
+ *   · 展开态：.wg-bd 与 .wg-ft 之间的独立条带（含快捷添加态）；
+ *   · 折叠态：.wg-collapsed 纵向两行的第二行。
+ *
+ * ★★ 零联网硬约束：widget.html 的 CSP 未声明 font-src → 回落
+ *   default-src 'self' → **禁止加载任何 web font**（引了也加载不进来）。
+ *   所以艺术字只能由「系统字体 + CSS 效果」构成，不引任何外部资源。
+ *
+ * ★ 为什么选楷体（而非黑体 / 衬线 / 找艺术字库）━━━━━━━━━━━━━━━━━━━━━
+ *   ① 项目既有先例：v3.css 的 .sched-empty 用的就是同一套楷体栈
+ *      （'KaiTi','STKaiti','楷体', --font-serif），主界面空态已实战过；
+ *   ② 跨平台都有合理回退，不需要为任何平台单独适配：
+ *      Windows 自带 KaiTi、macOS 有 STKaiti / Kaiti SC、Linux 落 serif；
+ *   ③ 气质分工：激励语是全挂件唯一一句「点睛」文案，楷体的书法感与主界面
+ *      hero 格言（--font-serif）同属衬线家族，而挂件其余 UI 全是黑体 ——
+ *      一句楷体正好构成「正文黑体 + 点睛楷体」的层级，不抢焦点又有存在感。
+ *
+ * ★ 颜色：background-clip:text 的品牌渐变字，渐变**复用头部那一条**
+ *   （.wg-hd 同款 linear-gradient(100deg, --brand-deep → --brand → --brand-2)），
+ *   挂件头尾视觉呼应；全部走既有令牌，不新增色值（项目铁律）。
+ *   ⚠️ 切院校 / fixed 色卡时渐变随 --brand* 一起换，无需额外分支。
+ * ============================================================= */
+.wg-motto {
+  flex: none;
+  text-align: center;
+  /* 楷体书法栈：Windows KaiTi → macOS STKaiti / Kaiti SC → 通用回退。
+     族名一律带引号：含空格的族名（Kaiti SC）不加引号会被拆成多个候选。 */
+  font-family: "KaiTi", "STKaiti", "Kaiti SC", "楷体", "PingFang SC", "Microsoft YaHei", serif;
+  /* 展开态字号/字距：15px + 2px。320px 宽去掉左右 --sp-4 后可用 288px，
+     9 个汉字 = 9×15 + 8×2 ≈ 151px，远小于可用宽 —— 不换行也不会触发 ellipsis
+     （探针实测 scrollWidth/clientWidth 与墨迹宽，见 probe-widget-motto.cjs）。 */
+  font-size: 15px;
+  letter-spacing: 2px;
+  /* 行高 = 盒高：文字在条带里垂直居中，且高度确定（autoFit 要的就是确定值） */
+  line-height: 26px;
+  height: 26px;
+  /* 盒子收拢到文字宽（fit-content）并居中：让渐变正好铺满这 9 个字，
+     深 → 主 → 深的渐变才看得见（铺满 320px 的话文字只取到中段，近乎纯色）。
+     ★ 不能加横向 padding：background-clip:text 下 padding 区域虽然不可见，
+       却会把渐变相对文字平移 —— 文字就采不到 0%~100% 的完整渐变了。
+     max-width:100% + ellipsis 三件套是窄屏/异常回退的兜底（正常不触发：
+     9 字 ≈151px（展开）/ ≈107px（折叠），远小于 320px 可用宽）。 */
+  width: fit-content;
+  max-width: 100%;
+  align-self: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  /* ★ 声明顺序（不能反）：先写 color 回退，再写 -webkit-text-fill-color:transparent。
+     渐变字依赖 background-clip:text + 透明填充；不支持该特性的引擎会忽略后两条，
+     文字停在 color（品牌深蓝）正常显示 —— 不会消失。反过来写（先透明填充）
+     在旧引擎里文字会被染成透明，直接看不见。 */
+  color: var(--brand-deep);
+  background: linear-gradient(100deg, var(--brand-deep) 0%, var(--brand) 58%, var(--brand-2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+/* 折叠态第二行：字号降一档、行高压到 18px —— 总高 = 56 + 18 = 74，
+   与 WIDGET_COLLAPSED_H 严格相等（见 .wg-collapsed 处注释）。
+   ★ 不加左右 padding（理由同基类：会平移渐变）；align-self:center 由基类继承，
+     文字在 320px 里居中，与展开态条带同一中心线。 */
+.wg-collapsed .wg-motto {
+  font-size: 11px;
+  letter-spacing: 1px;
+  line-height: 18px;
+  height: 18px;
 }
 
 /* ---------- 快捷添加态（稿子 :230-249）---------- */

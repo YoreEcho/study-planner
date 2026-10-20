@@ -1,0 +1,745 @@
+/**
+ * 挂件激励语「为了没有泪水的明天」艺术字几何实测探针（headless Edge + CDP）
+ * ============================================================================
+ * 目的：实测 V4.20 新增的 .wg-motto（楷体 + 品牌渐变字）在两个状态下的**真实
+ * 几何**，回答四个只能实测、不能看注释的问题：
+ *      ① 单行不换行：320px 宽下 9 个汉字是否一行装下（Range 墨迹只有一个
+ *         行盒 rect），且不触发 overflow 裁切（scrollWidth ≤ clientWidth）；
+ *      ② 折叠态两行不重叠、总高恰为 WIDGET_COLLAPSED_H(74)：
+ *         第一行 .wg-collapsed-top 56px + 第二行 .wg-motto 18px = 74，
+ *         与常量严格相等（窗口高由常量决定，不参与 autoFit，矮 1px 都会被
+ *         .wg-root 的 overflow:hidden 静默裁掉第二行）；
+ *      ③ 展开态条带位置：夹在 .wg-bd 与 .wg-ft 之间，不与任一重叠，
+ *         底栏仍是最后一个子元素且贴在根容器底部；总高不超 WIDGET_MAX_H(490)；
+ *      ④ 艺术字真的生效：解析出的平台字体命中楷体族（KaiTi/STKaiti/楷体…），
+ *         computed style 里 background-clip:text + 透明填充 + 品牌渐变
+ *         （--brand-deep/--brand/--brand-2 既有令牌，不新增色值）都在。
+ *
+ * 阴性对照（A/B，环境变量 MOTTO=0）：渲染**不带**激励语的骨架（V4.20 之前的
+ * 形态），验证「高度差恰为激励语行高」——折叠 74−56=18、展开 total−26。
+ * 没有这一组，前面的数字可能只是骨架自带的，证明不了激励语的贡献。
+ *
+ * 为什么用 Edge 而不是 Electron：本机 Electron 渲染进程必崩（RENDER_GONE，
+ * 与 probe-focus-card.cjs 注释记载同根因）。Edge 与 Electron 同为 Blink，
+ * 排版/换行/flex/盒模型行为一致，足以回答「会不会换行/裁切/重叠」。
+ *
+ * 骨架铁律（本项目铁律：骨架类名写错会量出假数据）：
+ *      类名/嵌套逐字对齐真实源码 src/widget.tsx：
+ *        · 折叠态：.wg-root.wg-cb > .wg-collapsed > .wg-collapsed-top
+ *          （.wg-cd-stack[.up+.dn[.nm+.n+.u]] + button.wg-exp）+ .wg-motto；
+ *        · 展开态（空闲最重态，镜像 widget.tsx 常驻分支 + audit 脚本同款
+ *          最重内容：两行标题 line-clamp:2 上限 + 倒计时行 + 轮盘 + 单按钮）：
+ *          .wg-root > .wg-hd + .wg-bd（.wg-sched/.wg-divider/.wg-day/
+ *          .wg-label/.wg-focus/.wg-focus-btns）+ .wg-motto + .wg-ft。
+ *      React 不执行，但挂的 CSS 是**真实构建产物**（见下方验货断言），
+ *      量的是真排版；内容取最重情形，因为要回答「最坏情况装不装得下」。
+ *
+ * 高度口径与 autoFit 完全同源：root 子元素高度之和 → Math.ceil
+ * （src/widget.tsx:542-547 的 report()）。
+ *
+ * 用法：
+ *   node scripts/probe-widget-motto.cjs                # 正常模式（带激励语）
+ *   MOTTO=0 node scripts/probe-widget-motto.cjs        # 阴性对照（不带激励语）
+ *   node 不在 PATH 时用绝对路径，例：
+ *     C:/Users/32573/.workbuddy/binaries/node/versions/22.22.2-6/node.exe scripts/probe-widget-motto.cjs
+ */
+const { spawn } = require('node:child_process')
+const fs = require('node:fs')
+const http = require('node:http')
+const os = require('node:os')
+const path = require('node:path')
+
+const ROOT = path.resolve(__dirname, '..')
+const DIST = path.join(ROOT, 'dist', 'assets')
+// Edge 定位方式与 scripts/probe-countdown-today.cjs / probe-focus-card.cjs 完全一致。
+// 找不到会在 spawn 前由 fs.existsSync 检查并直接抛错 —— 不静默换方案。
+const EDGE = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'
+// 避开范本探针的 9455 / 9466，防止并行跑时端口互撞
+const PORT = 9477
+// ★ 与 probe-focus-card.cjs 同款教训：user-data-dir 放系统临时目录、每次运行一个
+//   全新目录、运行后**不删**（本机 safe-delete 护栏会拦 Edge profile 的批量删除；
+//   复用 profile 会带上上一轮会话状态）。代价由使用者自行清理旧目录。
+const USER_DATA = path.join(os.tmpdir(), 'probe-widget-motto-edge-' + Date.now())
+const PROBE_HTML = path.join(ROOT, '.probe-widget-motto.html')
+
+/** 激励语文案（硬编码于 src/widget.tsx 三处，本探针只读不写） */
+const MOTTO = '为了没有泪水的明天'
+/** 阴性对照开关：MOTTO=0 → 骨架不含 .wg-motto（V4.20 之前的形态） */
+const AB_MODE = process.env.MOTTO === '0'
+
+/**
+ * 从 src/lib/widgetBounds.ts 读常量（单一事实源，探针不另抄字面量）。
+ * 读不到直接抛错 —— 宁可中止也不带一个猜的值去断言。
+ */
+function readConst(name) {
+  const src = fs.readFileSync(path.join(ROOT, 'src', 'lib', 'widgetBounds.ts'), 'utf8')
+  const m = src.match(new RegExp('export const ' + name + ' = (\\d+)'))
+  if (!m) throw new Error(`widgetBounds.ts 里读不到 ${name}`)
+  return Number(m[1])
+}
+const COLLAPSED_H = readConst('WIDGET_COLLAPSED_H')
+const MAX_H = readConst('WIDGET_MAX_H')
+
+function sleep(ms) {
+  return new Promise((r) => setTimeout(r, ms))
+}
+
+/** 逐点日志（带相对时间戳）：卡住时能看到最后停在哪一步 */
+const T0 = Date.now()
+function log(...a) {
+  console.log(`[+${((Date.now() - T0) / 1000).toFixed(1)}s]`, ...a)
+}
+
+/**
+ * 在 dist/assets 里按前缀找**最新**的那个文件（vite 产物带 hash）。
+ * ★ 必须按 mtime 取最新：`vite build --emptyOutDir false` 不清空 dist，
+ *   旧 hash 的 css 会留在目录里（本目录现在就躺着多代 v3 chunk）。
+ *   按 readdir 顺序取会量出假数据，故显式按 mtime 降序取第一个。
+ */
+function findAsset(prefix, ext) {
+  const hits = fs
+    .readdirSync(DIST)
+    .filter((f) => f.startsWith(prefix) && f.endsWith(ext))
+    .map((f) => ({ f, mtime: fs.statSync(path.join(DIST, f)).mtimeMs }))
+    .sort((a, b) => b.mtime - a.mtime)
+  if (hits.length === 0) throw new Error(`未找到 ${prefix}*.${ext}，请先构建 dist（npm run build）`)
+  return hits[0].f
+}
+
+/** 轮询 CDP /json/list 直到出现目标页面（范本同款，加每请求超时防静默挂起） */
+async function waitForPage(timeoutMs) {
+  const deadline = Date.now() + timeoutMs
+  let attempt = 0
+  while (Date.now() < deadline) {
+    attempt++
+    try {
+      const list = await new Promise((resolve, reject) => {
+        const req = http
+          .get({ host: '127.0.0.1', port: PORT, path: '/json/list' }, (res) => {
+            let body = ''
+            res.on('data', (c) => (body += c))
+            res.on('end', () => {
+              try {
+                resolve(JSON.parse(body))
+              } catch (e) {
+                reject(e)
+              }
+            })
+          })
+        // 连上但不响应的 socket 会让 promise 永悬 —— 必须显式超时
+        req.setTimeout(3000, () => req.destroy(new Error('http /json/list 3s 超时')))
+        req.on('error', reject)
+      })
+      const page = list.find((t) => t.type === 'page' && t.webSocketDebuggerUrl)
+      if (page) {
+        log('waitForPage：第', attempt, '次轮询命中目标页 →', page.url)
+        return page
+      }
+    } catch (e) {
+      if (attempt % 10 === 1) log(`waitForPage：第 ${attempt} 次轮询失败（${e.code || e.message}），继续`)
+    }
+    await sleep(200)
+  }
+  throw new Error('CDP 页面超时未就绪')
+}
+
+/** 极简 CDP 客户端（范本同款：握手 10s 超时、send 8s 超时 + 2 次重试） */
+function connectCdp(wsUrl) {
+  const url = new URL(wsUrl)
+  const key = Buffer.from(Math.random().toString(36) + Math.random().toString(36)).toString('base64')
+  const crypto = require('node:crypto')
+  const sock = new (require('node:net').Socket)()
+  return new Promise((resolve, reject) => {
+    let buf = Buffer.alloc(0)
+    let handshaked = false
+    const pending = new Map()
+    let seq = 0
+    const handshakeTimer = setTimeout(() => {
+      sock.destroy()
+      reject(new Error('CDP WebSocket 握手 10s 超时'))
+    }, 10000)
+
+    sock.connect({ host: url.hostname, port: Number(url.port) }, () => {
+      sock.write(
+        `GET ${url.pathname}${url.search} HTTP/1.1\r\n` +
+          `Host: ${url.host}\r\n` +
+          'Upgrade: websocket\r\nConnection: Upgrade\r\n' +
+          `Sec-WebSocket-Key: ${key}\r\nSec-WebSocket-Version: 13\r\n\r\n`
+      )
+    })
+    sock.on('error', (e) => {
+      clearTimeout(handshakeTimer)
+      reject(e)
+    })
+
+    sock.on('data', (chunk) => {
+      buf = Buffer.concat([buf, chunk])
+      if (!handshaked) {
+        const i = buf.indexOf('\r\n\r\n')
+        if (i < 0) return
+        buf = buf.subarray(i + 4)
+        handshaked = true
+        clearTimeout(handshakeTimer)
+        log('connectCdp：WebSocket 握手完成')
+        resolve(api)
+      }
+      for (;;) {
+        if (buf.length < 2) return
+        let off = 2
+        let len = buf[1] & 0x7f
+        if (len === 126) {
+          if (buf.length < 4) return
+          len = buf.readUInt16BE(2)
+          off = 4
+        } else if (len === 127) {
+          if (buf.length < 10) return
+          len = Number(buf.readBigUInt64BE(8))
+          off = 10
+        }
+        if (buf.length < off + len) return
+        const payload = buf.subarray(off, off + len).toString('utf8')
+        // ★ 范本踩过的致命坑：必须 subarray(off + len) 消费掉整帧，
+        //   写成 (off, off+len) 会把 buf 污染成 payload 本身，后续帧全部错位。
+        buf = buf.subarray(off + len)
+        try {
+          const msg = JSON.parse(payload)
+          if (msg.id && pending.has(msg.id)) {
+            pending.get(msg.id)(msg)
+            pending.delete(msg.id)
+          }
+        } catch (e) {
+          log('  JSON 解析失败：', e.message)
+        }
+      }
+    })
+
+    const api = {
+      send(method, params) {
+        const attempt = (triesLeft) => {
+          const id = ++seq
+          const json = JSON.stringify({ id, method, params: params || {} })
+          const data = Buffer.from(json, 'utf8')
+          const mask = crypto.randomBytes(4)
+          const masked = Buffer.alloc(data.length)
+          for (let i = 0; i < data.length; i++) masked[i] = data[i] ^ mask[i % 4]
+          let header
+          if (data.length < 126) {
+            header = Buffer.from([0x81, 0x80 | data.length])
+          } else if (data.length < 65536) {
+            header = Buffer.alloc(4)
+            header[0] = 0x81
+            header[1] = 0xfe
+            header.writeUInt16BE(data.length, 2)
+          } else {
+            header = Buffer.alloc(10)
+            header[0] = 0x81
+            header[1] = 0xff
+            header.writeBigUInt64BE(BigInt(data.length), 8)
+          }
+          sock.write(Buffer.concat([header, mask, masked]))
+          return new Promise((res, rej) => {
+            pending.set(id, res)
+            setTimeout(() => {
+              if (pending.has(id)) {
+                pending.delete(id)
+                if (triesLeft > 0) {
+                  log(`CDP #${id} ${method} 8s 无回应，重试（剩余 ${triesLeft} 次）`)
+                  res(attempt(triesLeft - 1))
+                } else {
+                  rej(new Error(`CDP ${method} 3 次尝试均无回应`))
+                }
+              }
+            }, 8000)
+          })
+        }
+        return attempt(2)
+      },
+      close() {
+        clearTimeout(handshakeTimer)
+        sock.destroy()
+      }
+    }
+  })
+}
+
+/* ==================== 骨架 HTML（逐字镜像 src/widget.tsx） ==================== */
+
+/**
+ * 折叠态骨架：.wg-root.wg-cb > .wg-collapsed > [.wg-collapsed-top > (.wg-cd-stack
+ * + button.wg-exp)] + [.wg-motto]。
+ * 内容取 schedule 信息源（mode 无后缀类，与 collapsedView 默认同形）。
+ * withMotto=false 时只留第一行（V4.20 之前的单行形态，阴性对照用）。
+ */
+function collapsedSkeleton(withMotto) {
+  return `<div class="wg-root wg-cb" id="root">
+      <div class="wg-collapsed">
+        <div class="wg-collapsed-top">
+          <div class="wg-cd-stack">
+            <span class="up">下一节 · 10:10</span>
+            <span class="dn"><span class="nm">高等数学 A（二）</span><span class="n">48</span><span class="u">分钟后</span></span>
+          </div>
+          <button type="button" class="wg-exp">展开 ▴</button>
+        </div>${withMotto ? `\n        <div class="wg-motto">${MOTTO}</div>` : ''}
+      </div>
+    </div>`
+}
+
+/**
+ * 展开态骨架（空闲最重态）：.wg-root > .wg-hd + .wg-bd + [.wg-motto] + .wg-ft。
+ *  .wg-bd 内容镜像 widget.tsx 常驻分支三模块全开的最重形态（与
+ *  scripts/audit-widget-height.cjs 的 idle 同口径：两行标题 line-clamp:2 上限
+ *  + .wg-cd-row 倒计时行 + 轮盘 + 单按钮）—— 审计要回答「最坏情况装不装得下」。
+ *  .wg-hd / .wg-ft 的按钮逐字对齐真实 JSX（wg-icobtn / wg-ft quick / wg-ft open）。
+ */
+function expandedSkeleton(withMotto) {
+  return `<div class="wg-root" id="root">
+      <div class="wg-hd"><span class="wk">第 5 教学周 · 周一</span><span class="sp"></span><button type="button" class="wg-icobtn" title="折叠">▾</button><button type="button" class="wg-icobtn" title="设置">⚙</button></div>
+      <div class="wg-bd">
+        <div class="wg-sched"><div class="wg-next">
+          <div class="t">高等数学A(2)（重修）与线性代数B的联合辅导课</div>
+          <div class="m">10:10-12:00 · DQ203 · 第1-2节</div>
+          <div class="wg-cd-row"><span class="wg-cd-pre">还有</span><span class="wg-cd-num">25</span><span class="wg-cd-unit">分钟</span></div>
+        </div></div>
+        <div class="wg-divider"></div>
+        <div class="wg-day"><span class="n">四六级</span><span class="d">还有 <b>42</b> 天</span></div>
+        <div class="wg-divider"></div>
+        <div>
+          <div class="wg-label">专注时长 · 滚轮可调</div>
+          <div class="wg-focus">
+            <div class="wg-focus-mid">
+              <div class="wg-wheel">
+                <div class="wg-wheel-list">
+                  <div class="wg-wheel-row">20</div>
+                  <div class="wg-wheel-row sel"><span class="wg-wheel-band"></span><b class="wg-wheel-num">25</b></div>
+                  <div class="wg-wheel-row">30</div>
+                </div>
+                <div class="wg-wheel-fade"></div>
+              </div>
+            </div>
+          </div>
+          <div class="wg-focus-btns"><button class="wg-btn primary">开始专注</button></div>
+        </div>
+      </div>${withMotto ? `\n      <div class="wg-motto">${MOTTO}</div>` : ''}
+      <div class="wg-ft"><button type="button" class="wg-ft quick">＋ 快捷添加</button><button type="button" class="wg-ft open">主界面</button></div>
+    </div>`
+}
+
+/** 页面内测量脚本：读当前 DOM，一次性返回全部指标（returnByValue JSON）。
+ *  高度口径与 src/widget.tsx:542-547 的 report() 同源：子元素高之和 → ceil。 */
+const measureScript = `
+(() => {
+  const root = document.getElementById('root')
+  const children = Array.from(root.children)
+  const parts = children.map((el) => ({ cls: el.className, h: +el.getBoundingClientRect().height.toFixed(2) }))
+  const natural = children.reduce((s, el) => s + el.getBoundingClientRect().height, 0)
+  const out = { parts, natural: +natural.toFixed(2), fitH: Math.ceil(natural), motto: null, collapsed: null, expanded: null }
+  const motto = root.querySelector('.wg-motto')
+  if (motto) {
+    const cs = getComputedStyle(motto)
+    const rng = document.createRange()
+    rng.selectNodeContents(motto)
+    const rects = rng.getClientRects()
+    const box = motto.getBoundingClientRect()
+    out.motto = {
+      text: motto.textContent,
+      boxH: +box.height.toFixed(2),
+      boxW: +box.width.toFixed(2),
+      lineRects: rects.length,
+      inkW: +rng.getBoundingClientRect().width.toFixed(2),
+      scrollW: motto.scrollWidth,
+      clientW: motto.clientWidth,
+      scrollH: motto.scrollHeight,
+      clientH: motto.clientHeight,
+      fontSize: cs.fontSize,
+      letterSpacing: cs.letterSpacing,
+      lineHeight: cs.lineHeight,
+      fontFamily: cs.fontFamily,
+      bgImage: cs.backgroundImage,
+      bgClip: cs.backgroundClip || cs.webkitBackgroundClip,
+      fillColor: cs.webkitTextFillColor,
+      color: cs.color,
+      top: +box.top.toFixed(2),
+      bottom: +box.bottom.toFixed(2),
+      left: +box.left.toFixed(2),
+      right: +box.right.toFixed(2)
+    }
+  }
+  const col = root.querySelector('.wg-collapsed')
+  if (col) {
+    const top = root.querySelector('.wg-collapsed-top')
+    const m = root.querySelector('.wg-motto')
+    const b = col.getBoundingClientRect()
+    out.collapsed = {
+      h: +b.height.toFixed(2),
+      scrollH: col.scrollHeight,
+      clientH: col.clientHeight,
+      childCount: col.children.length,
+      childHs: Array.from(col.children).map((el) => +el.getBoundingClientRect().height.toFixed(2)),
+      topH: top ? +top.getBoundingClientRect().height.toFixed(2) : null,
+      topBottom: top ? +top.getBoundingClientRect().bottom.toFixed(2) : null,
+      mottoTop: m ? +m.getBoundingClientRect().top.toFixed(2) : null,
+      mottoBottom: m ? +m.getBoundingClientRect().bottom.toFixed(2) : null
+    }
+  }
+  const bd = root.querySelector('.wg-bd')
+  const ft = root.querySelector('.wg-ft')
+  if (bd && ft) {
+    out.expanded = {
+      bdBottom: +bd.getBoundingClientRect().bottom.toFixed(2),
+      ftTop: +ft.getBoundingClientRect().top.toFixed(2),
+      ftBottom: +ft.getBoundingClientRect().bottom.toFixed(2),
+      ftIsLast: children[children.length - 1] === ft,
+      rootBottom: +root.getBoundingClientRect().bottom.toFixed(2),
+      mottoIdx: children.findIndex((el) => el.classList.contains('wg-motto')),
+      ftIdx: children.findIndex((el) => el === ft)
+    }
+  }
+  return JSON.stringify(out)
+})()
+`
+
+/* ==================== 主流程 ==================== */
+
+async function main() {
+  if (!fs.existsSync(EDGE)) {
+    throw new Error(`未找到 Edge 可执行文件：${EDGE} —— 与 probe-focus-card.cjs 同款定位，不静默换方案`)
+  }
+  const v3Css = findAsset('v3-', '.css')
+  const widgetCss = findAsset('widget-', '.css')
+  const v3Text = fs.readFileSync(path.join(DIST, v3Css), 'utf8')
+  const widgetText = fs.readFileSync(path.join(DIST, widgetCss), 'utf8')
+  // 顺序同 dist/widget.html 的 <link>：v3（含 tokens）→ widget
+  const css = v3Text + '\n' + widgetText
+
+  /** ★ 防假数据验货（硬性要求）：加载的 widget css 必须含 V4.20 的规则，
+   *  否则极可能又取到旧 hash 的样式表（本目录躺着多代产物），直接抛错中止，
+   *  绝不带着可疑数据往下算。 */
+  const hasMottoRule = /\.wg-motto\s*\{/.test(widgetText)
+  const hasCollapsedMottoRule = /\.wg-collapsed \.wg-motto\s*\{/.test(widgetText)
+  const hasTopRule = /\.wg-collapsed-top\s*\{/.test(widgetText)
+  const hasColumn = /\.wg-collapsed\s*\{[^}]*flex-direction:\s*column/.test(widgetText)
+  const hasGradient = /linear-gradient\(100deg/.test(widgetText)
+  const hasBrandDeep = /--brand-deep:\s*#19315F/.test(v3Text)
+  const mottoRule = widgetText.match(/\.wg-motto\s*\{[^}]*\}/)?.[0] ?? '(未找到 .wg-motto 规则)'
+  const collapsedMottoRule = widgetText.match(/\.wg-collapsed \.wg-motto\s*\{[^}]*\}/)?.[0] ?? '(未找到折叠态规则)'
+  const topRule = widgetText.match(/\.wg-collapsed-top\s*\{[^}]*\}/)?.[0] ?? '(未找到 .wg-collapsed-top 规则)'
+  console.log(`=== 加载的样式表：${v3Css} + ${widgetCss}${AB_MODE ? '（MOTTO=0 阴性对照模式）' : ''} ===`)
+  console.log(`  .wg-motto          → ${mottoRule}`)
+  console.log(`  .wg-collapsed .wg-motto → ${collapsedMottoRule}`)
+  console.log(`  .wg-collapsed-top  → ${topRule}`)
+  console.log(
+    `  含 .wg-motto 规则：${hasMottoRule ? '是' : '否'}｜折叠态覆盖规则：${hasCollapsedMottoRule ? '是' : '否'}｜行容器规则：${hasTopRule ? '是' : '否'}｜.wg-collapsed 纵向：${hasColumn ? '是' : '否'}｜品牌渐变：${hasGradient ? '是' : '否'}｜--brand-deep 令牌：${hasBrandDeep ? '是' : '否'}`
+  )
+  if (!hasMottoRule || !hasCollapsedMottoRule || !hasTopRule || !hasColumn || !hasGradient || !hasBrandDeep) {
+    throw new Error(
+      `widget/v3 css 缺少 V4.20 规则（motto=${hasMottoRule}, collapsedMotto=${hasCollapsedMottoRule}, top=${hasTopRule}, column=${hasColumn}, gradient=${hasGradient}, brandDeep=${hasBrandDeep}）—— 量的是旧样式，结论作废，中止`
+    )
+  }
+  log(`CSS 验货通过（WIDGET_COLLAPSED_H=${COLLAPSED_H}, WIDGET_MAX_H=${MAX_H}，读自 src/lib/widgetBounds.ts）`)
+
+  /* ---------- 探针页面：widget.html 的内联三件套原样搬来，容器钉 320px 宽 ---------- */
+  const html = `<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><style>
+${css}
+/* widget.html 内联三件套（原样）：透明窗口下的基础 reset */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  -webkit-user-select: none;
+  overflow: hidden;
+}
+/* 真实 #app 铺满 320px 窗口；探针把宽度钉成 320（窗口宽即挂件宽）。
+   不设 height：.wg-root 的 min-height:100% 遇不定高父级按 0 处理，
+  量与 autoFit 同口径的内容自然高。 */
+#app { width: 320px; }
+</style></head><body>
+<div id="app"></div>
+</body></html>`
+  fs.writeFileSync(PROBE_HTML, html, 'utf8')
+
+  // 启动前端口检查：已有 Edge 占着 9477 时新实例会走单例交接、直接退出且不监听
+  const portBusy = await new Promise((resolve) => {
+    const net = require('node:net')
+    const s = net.connect(PORT, '127.0.0.1')
+    s.on('connect', () => {
+      s.destroy()
+      resolve(true)
+    })
+    s.on('error', () => resolve(false))
+  })
+  if (portBusy) {
+    throw new Error(`CDP 端口 ${PORT} 已被占用 —— 疑似上一轮探针的 Edge 未退净，请先结束残留 msedge.exe 再重跑`)
+  }
+
+  // 清理兜底：沙箱若对整个进程树发 SIGTERM，也要把临时产物收走
+  let edgeChild = null
+  let cleaned = false
+  function cleanup() {
+    if (cleaned) return
+    cleaned = true
+    try {
+      if (edgeChild) edgeChild.kill('SIGKILL')
+    } catch {
+      /* 已退出 */
+    }
+    fs.rmSync(PROBE_HTML, { force: true })
+  }
+  process.on('SIGTERM', () => {
+    cleanup()
+    process.exit(1)
+  })
+  process.on('SIGINT', () => {
+    cleanup()
+    process.exit(1)
+  })
+
+  log(`启动 Edge：${EDGE}`)
+  const child = spawn(
+    EDGE,
+    [
+      '--headless=new',
+      `--remote-debugging-port=${PORT}`,
+      `--user-data-dir=${USER_DATA}`,
+      '--no-first-run',
+      '--no-default-browser-check',
+      '--disable-gpu',
+      // ★ 本机实测必需：Edge 自带渲染进程沙箱在这台机器上必崩，不加 --no-sandbox
+      //   时 msedge 起来即死、CDP 端口拒连（与范本同根因，勿删）。
+      '--no-sandbox',
+      '--force-device-scale-factor=1',
+      '--window-size=360,900',
+      'about:blank'
+    ],
+    { stdio: ['ignore', 'pipe', 'pipe'] }
+  )
+  edgeChild = child
+  child.stdout?.on('data', (d) => {
+    for (const line of String(d).split('\n')) if (line.trim()) log('[edge:out]', line.trim())
+  })
+  child.stderr?.on('data', (d) => {
+    for (const line of String(d).split('\n')) if (line.trim()) log('[edge:err]', line.trim())
+  })
+  child.on('exit', (code, signal) => log(`Edge 退出：code=${code} signal=${signal}`))
+
+  let cdp = null
+  try {
+    log('等待 CDP 目标页（waitForPage）…')
+    const page = await waitForPage(20000)
+    log('连接 CDP WebSocket…')
+    cdp = await connectCdp(page.webSocketDebuggerUrl)
+    await sleep(300)
+    await cdp.send('Page.enable')
+    await cdp.send('Runtime.enable')
+    log(`Page.navigate → file:///${PROBE_HTML.replace(/\\/g, '/')}`)
+    await cdp.send('Page.navigate', { url: `file:///${PROBE_HTML.replace(/\\/g, '/')}` })
+    await sleep(1000)
+    // 视口钉 320×900 DPR=1（挂件窗口宽 320；高给足，避免约束内容）
+    await cdp.send('Emulation.setDeviceMetricsOverride', {
+      width: 320,
+      height: 900,
+      deviceScaleFactor: 1,
+      mobile: false
+    })
+    await sleep(200)
+    const vres = await cdp.send('Runtime.evaluate', {
+      expression: 'JSON.stringify({ w: window.innerWidth, h: window.innerHeight, dpr: window.devicePixelRatio })',
+      returnByValue: true
+    })
+    const v = JSON.parse(vres.result.result.value)
+    if (v.w !== 320 || v.dpr !== 1) {
+      throw new Error(`视口设置未生效：期望 320 宽 @DPR1，实测 ${v.w} @${v.dpr} —— 中止，不静默降级`)
+    }
+    log(`视口就绪：${v.w}×${v.h} @${v.dpr}`)
+
+    /** 渲染指定骨架并测量 */
+    async function measureState(name, skeletonHtml) {
+      // ★ measureScript 首尾带换行：直接 'return ' + measureScript 会触发 ASI
+      //   （return 后跟 \n → 提前返回 undefined），必须 trim 后再拼。
+      const expr =
+        '(function(){' +
+        'document.getElementById("app").innerHTML = ' + JSON.stringify(skeletonHtml) + ';' +
+        'return ' + measureScript.trim() + ';' +
+        '})()'
+      const res = await cdp.send('Runtime.evaluate', { expression: expr, returnByValue: true })
+      if (res.result && res.result.exceptionDetails) {
+        throw new Error(`测量脚本异常（${name}）：${JSON.stringify(res.result.exceptionDetails)}`)
+      }
+      return JSON.parse(res.result.result.value)
+    }
+
+    /** CSS.getPlatformFontsForNode：直接证据「楷体真的被用上了」。
+     *  拿不到（协议/节点问题）时回退 document.fonts.check，再不行返回 null。 */
+    async function mottoFont() {
+      try {
+        await cdp.send('DOM.enable')
+        await cdp.send('CSS.enable')
+        const doc = await cdp.send('DOM.getDocument')
+        const q = await cdp.send('DOM.querySelector', { nodeId: doc.result.root.nodeId, selector: '.wg-motto' })
+        if (!q.result || !q.result.nodeId) return { via: 'querySelector', ok: false, why: '页面上没有 .wg-motto' }
+        const f = await cdp.send('CSS.getPlatformFontsForNode', { nodeId: q.result.nodeId })
+        return { via: 'getPlatformFontsForNode', ok: true, fonts: (f.result.fonts || []).map((x) => x.familyName) }
+      } catch (e) {
+        return { via: 'getPlatformFontsForNode', ok: false, why: e.message }
+      }
+    }
+
+    const rows = {}
+    for (const [name, skeleton] of [
+      ['collapsed', collapsedSkeleton],
+      ['expanded', expandedSkeleton]
+    ]) {
+      if (AB_MODE) {
+        // 阴性对照模式：只渲染 V4.20 之前的旧形态（无激励语）
+        rows[name] = { withoutMotto: await measureState(`${name}/不带激励语`, skeleton(false)) }
+        log(`${name} 测量完成（阴性对照）：fitH=${rows[name].withoutMotto.fitH}`)
+      } else {
+        rows[name] = { withMotto: await measureState(`${name}/带激励语`, skeleton(true)) }
+        // 同一页面换骨架（不带激励语），高度差即激励语贡献
+        rows[name].withoutMotto = await measureState(`${name}/不带激励语`, skeleton(false))
+        log(`${name} 测量完成：fitH(带)=${rows[name].withMotto.fitH} fitH(不带)=${rows[name].withoutMotto.fitH}`)
+      }
+    }
+
+    /* ---------- 明细输出 ---------- */
+    console.log('\n=== 各形态子元素高度（口径同 autoFit：子和 → ceil）===')
+    for (const name of ['collapsed', 'expanded']) {
+      const r = AB_MODE ? rows[name].withoutMotto : rows[name].withMotto
+      console.log(`[${name}]`)
+      for (const p of r.parts) console.log(`  ${String(p.h).padStart(7)}px  ${p.cls}`)
+      console.log(`  -------- 自然高 ${r.natural}px → fitH ${r.fitH}px`)
+      if (r.motto) {
+        console.log(
+          `  .wg-motto：盒 ${r.motto.boxW}×${r.motto.boxH}｜墨迹宽 ${r.motto.inkW}｜行盒 rect 数 ${r.motto.lineRects}｜scroll(${r.motto.scrollW}×${r.motto.scrollH}) vs client(${r.motto.clientW}×${r.motto.clientH})`
+        )
+      }
+    }
+
+    /* ---------- 总结论（逐条判据） ---------- */
+    console.log('\n=== 总结论（按判据逐条核对）===')
+    let allOk = true
+    const failLines = []
+    const ok = (b) => (b ? '✓' : '✗')
+    function check(label, pass) {
+      if (!pass) {
+        allOk = false
+        failLines.push(label)
+      }
+      console.log(`  ${ok(pass)} ${label}`)
+    }
+
+    if (AB_MODE) {
+      /* ===== 阴性对照模式：只验旧形态（V4.20 之前，无激励语）的基线 ===== */
+      const c0 = rows.collapsed.withoutMotto
+      const e0 = rows.expanded.withoutMotto
+      check(`阴性对照：折叠态没有 .wg-motto 元素`, c0.motto === null)
+      check(`阴性对照：折叠态为单行 56px（实测 fitH ${c0.fitH}）`, c0.fitH === 56)
+      check(`阴性对照：展开态没有 .wg-motto 元素`, e0.motto === null)
+      check(`阴性对照：展开态子块恰为 3 个（hd+bd+ft，实测 ${e0.parts.length}）`, e0.parts.length === 3)
+      console.log(
+        `  （基线值：折叠 56 / 展开 ${e0.fitH} —— 正常模式应量到 ${COLLAPSED_H} / ${e0.fitH + 26}，差即激励语行高）`
+      )
+    } else {
+      /* ===== 正常模式：验新形态（两态都有激励语） ===== */
+      // 字体证据：先重渲染「折叠态 + 激励语」骨架，保证 DOM 里有 .wg-motto 可查
+      //（上面最后一次测量是不带激励语的骨架，直接查会落空）
+      await measureState('collapsed/带激励语（字体查询用）', collapsedSkeleton(true))
+      const fontInfo = await mottoFont()
+      const fontCheck = await cdp.send('Runtime.evaluate', {
+        expression: `JSON.stringify({ kaiti: document.fonts.check('15px "KaiTi"'), stkaiti: document.fonts.check('15px "STKaiti"') })`,
+        returnByValue: true
+      })
+      const fontCheckParsed = JSON.parse(fontCheck.result.result.value)
+
+      const cm = rows.collapsed.withMotto.motto
+      console.log('\n=== 艺术字 computed style（.wg-motto，折叠态 11px 档）===')
+      console.log(`  font-family   : ${cm.fontFamily}`)
+      console.log(`  font-size     : ${cm.fontSize}｜letter-spacing: ${cm.letterSpacing}｜line-height: ${cm.lineHeight}`)
+      console.log(`  background    : ${cm.bgImage}`)
+      console.log(`  background-clip: ${cm.bgClip}｜-webkit-text-fill-color: ${cm.fillColor}｜color(回退): ${cm.color}`)
+      console.log(`  平台字体证据  : ${JSON.stringify(fontInfo)}`)
+      console.log(`  fonts.check   : KaiTi=${fontCheckParsed.kaiti} STKaiti=${fontCheckParsed.stkaiti}`)
+
+      for (const name of ['collapsed', 'expanded']) {
+        const r = rows[name].withMotto
+        const m = r.motto
+        const isCol = name === 'collapsed'
+        check(`${name}：激励语存在且文案精确`, Boolean(m) && m.text === MOTTO)
+        if (!m) continue
+        check(`${name}：单行不换行（Range 行盒 rect 数 = 1，实测 ${m.lineRects}）`, m.lineRects === 1)
+        check(
+          `${name}：无溢出裁切（scrollW ${m.scrollW} ≤ clientW ${m.clientW}，scrollH ${m.scrollH} ≤ clientH ${m.clientH}）`,
+          m.scrollW <= m.clientW + 0.01 && m.scrollH <= m.clientH + 0.01
+        )
+        check(`${name}：墨迹在盒内（inkW ${m.inkW} ≤ boxW ${m.boxW} + 0.5）`, m.inkW <= m.boxW + 0.5 && m.inkW > 0)
+        check(`${name}：320px 宽下不碰边（right ${m.right} ≤ 320）`, m.right <= 320.01)
+        // 艺术字生效证据
+        check(`${name}：楷体栈第一位 KaiTi`, /font-family:\s*"KaiTi"/.test(`font-family: ${m.fontFamily}`) || m.fontFamily.includes('KaiTi'))
+        check(`${name}：background-clip:text`, m.bgClip === 'text')
+        check(`${name}：-webkit-text-fill-color 透明`, m.fillColor === 'rgba(0, 0, 0, 0)')
+        check(`${name}：品牌渐变（--brand-deep/--brand/--brand-2 → rgb）`, /linear-gradient\(100deg/.test(m.bgImage) && m.bgImage.includes('rgb(25, 49, 95)') && m.bgImage.includes('rgb(46, 90, 172)'))
+        check(`${name}：color 回退为品牌深色 rgb(25, 49, 95)`, m.color === 'rgb(25, 49, 95)')
+        if (isCol) {
+          check(`collapsed：字号/字距/行高/盒高 = 11px / 1px / 18px / 18px（实测 ${m.fontSize}/${m.letterSpacing}/${m.lineHeight}/${m.boxH}）`, m.fontSize === '11px' && m.letterSpacing === '1px' && m.lineHeight === '18px' && m.boxH === 18)
+        } else {
+          check(`expanded：字号/字距/行高/盒高 = 15px / 2px / 26px / 26px（实测 ${m.fontSize}/${m.letterSpacing}/${m.lineHeight}/${m.boxH}）`, m.fontSize === '15px' && m.letterSpacing === '2px' && m.lineHeight === '26px' && m.boxH === 26)
+        }
+      }
+
+      // 折叠态结构判据
+      const c = rows.collapsed.withMotto
+      const cc = c.collapsed
+      check(`折叠态：.wg-collapsed 恰为两个子元素（信息骨架行 + 激励语行），实测 ${cc.childCount} 个 [${cc.childHs.join(' + ')}]`, cc.childCount === 2)
+      check(`折叠态：第一行 56px（实测 ${cc.topH}）`, cc.topH === 56)
+      check(`折叠态：两行不重叠（motto.top ${cc.mottoTop} ≥ top.bottom ${cc.topBottom}）`, cc.mottoTop >= cc.topBottom - 0.01)
+      check(`折叠态：.wg-collapsed 无隐藏溢出（scrollH ${cc.scrollH} ≤ clientH ${cc.clientH}）`, cc.scrollH <= cc.clientH + 0.01)
+      check(`折叠态：内容总高 = WIDGET_COLLAPSED_H(${COLLAPSED_H})，实测 fitH ${c.fitH}`, c.fitH === COLLAPSED_H)
+      check(`折叠态：56 + 18 = ${COLLAPSED_H} 恒等式成立`, cc.topH + c.motto.boxH === COLLAPSED_H)
+
+      // 展开态结构判据
+      const e = rows.expanded.withMotto
+      const ee = e.expanded
+      check(`展开态：激励语夹在 .wg-bd 与 .wg-ft 之间（下标 motto=${ee.mottoIdx}, ft=${ee.ftIdx}）`, ee.mottoIdx > 0 && ee.mottoIdx < ee.ftIdx)
+      check(`展开态：与 .wg-bd 不重叠（motto.top ${e.motto.top} ≥ bd.bottom ${ee.bdBottom}）`, e.motto.top >= ee.bdBottom - 0.01)
+      check(`展开态：与 .wg-ft 不重叠（motto.bottom ${e.motto.bottom} ≤ ft.top ${ee.ftTop}）`, e.motto.bottom <= ee.ftTop + 0.01)
+      check(`展开态：底栏是最后一个子元素且贴在根底（ft.bottom ${ee.ftBottom} ≈ root.bottom ${ee.rootBottom}）`, ee.ftIsLast && Math.abs(ee.ftBottom - ee.rootBottom) <= 0.01)
+      check(`展开态：内容总高 ${e.fitH} ≤ WIDGET_MAX_H(${MAX_H})，余 ${MAX_H - e.fitH}px`, e.fitH <= MAX_H)
+
+      // 阴性对照：高度差恰为激励语行高（证明数字是激励语带来的，不是骨架自带的）
+      const dc = rows.collapsed.withMotto.fitH - rows.collapsed.withoutMotto.fitH
+      check(`阴性对照：折叠态高度差 = 18（实测 ${dc}；不带激励语时 ${rows.collapsed.withoutMotto.fitH}）`, dc === 18)
+      const de = rows.expanded.withMotto.fitH - rows.expanded.withoutMotto.fitH
+      check(`阴性对照：展开态高度差 = 26（实测 ${de}）`, de === 26)
+      check(`阴性对照：不带激励语时折叠态回到 56（实测 ${rows.collapsed.withoutMotto.fitH}）`, rows.collapsed.withoutMotto.fitH === 56)
+
+      // 字体命中（楷体族）：平台字体证据优先，拿不到时用 fonts.check 兜底
+      const kaitiFamily = /kaiti|楷体/i
+      if (fontInfo.ok) {
+        const hit = fontInfo.fonts.some((f) => kaitiFamily.test(f))
+        check(`平台字体命中楷体族（${fontInfo.fonts.join(', ')}）`, hit)
+      } else {
+        check(
+          `平台字体接口不可用（${fontInfo.why}），回退 fonts.check：KaiTi=${fontCheckParsed.kaiti} STKaiti=${fontCheckParsed.stkaiti}`,
+          fontCheckParsed.kaiti || fontCheckParsed.stkaiti
+        )
+      }
+    }
+
+    console.log('\n=== 总体结论：' + (allOk ? '全部判据通过 ✓' : '存在未过判据 ✗') + ' ===')
+    if (!allOk) {
+      for (const l of failLines) console.log('  ✗ ' + l)
+      throw new Error(`探针存在未过判据（${failLines.length} 项）`)
+    }
+  } finally {
+    if (cdp) cdp.close()
+    child.kill('SIGKILL')
+    cleanup()
+  }
+}
+
+main().catch((e) => {
+  console.error('PROBE_ERROR', e)
+  process.exit(1)
+})

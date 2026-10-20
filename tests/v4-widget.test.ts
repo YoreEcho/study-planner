@@ -9,6 +9,9 @@
  * ★ 重点验证用户决策①的越界回落：换显示器/拔外设后磁盘坐标不能把窗口送出屏幕。
  */
 import { describe, expect, it } from 'vitest'
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import {
   WIDGET_BARE_H,
   WIDGET_COLLAPSED_H,
@@ -59,9 +62,11 @@ import type {
 const AREA = { x: 0, y: 0, width: 1920, height: 1032 }
 
 describe('widgetBounds · 视觉稿尺寸常量（:535-537）', () => {
-  it('综合态 320×420 / 折叠态 320×56 / 最小 260×180 / 边距 24', () => {
+  it('综合态 320×420 / 折叠态 320×74 / 最小 260×180 / 边距 24', () => {
     expect([WIDGET_DEFAULT_W, WIDGET_DEFAULT_H]).toEqual([320, 420])
-    expect(WIDGET_COLLAPSED_H).toBe(56)
+    // ★ V4.20：折叠态 56 → 74（新增激励语行，理由见 widgetBounds.ts 常量注释与
+    //   下方「V4.20 激励语」describe：两行内容实测 56+18=74，常量即窗口高）
+    expect(WIDGET_COLLAPSED_H).toBe(74)
     expect([WIDGET_MIN_W, WIDGET_MIN_H]).toEqual([260, 180])
     expect(WIDGET_EDGE_MARGIN).toBe(24)
   })
@@ -97,15 +102,17 @@ describe('widgetBounds · V4.2 尺寸锁死（用户决策：固定悬浮窗窗�
     expect(widgetMaxHeight({ x: 0, y: 0, width: 800, height: 120 })).toBe(WIDGET_BARE_H)
   })
 
-  it('normalizeWidgetHeight：折叠档（含 ±8 容差）→ 56', () => {
-    expect(normalizeWidgetHeight(56)).toBe(56)
-    expect(normalizeWidgetHeight(30)).toBe(56)
-    expect(normalizeWidgetHeight(64)).toBe(56)
+  it('normalizeWidgetHeight：折叠档（含 ±8 容差）→ 74', () => {
+    // ★ V4.20：折叠档上界随 WIDGET_COLLAPSED_H 从 64 涨到 82（74+8）
+    expect(normalizeWidgetHeight(74)).toBe(74)
+    expect(normalizeWidgetHeight(30)).toBe(74)
+    expect(normalizeWidgetHeight(82)).toBe(74)
   })
 
-  it('normalizeWidgetHeight：64~100 的非法中间地带 → 101（最矮展开态）', () => {
-    // 这段区间的唯一成因是旧版「用户拖动过窗口」，不纠正就会留下一条缝
-    expect(normalizeWidgetHeight(70)).toBe(101)
+  it('normalizeWidgetHeight：83~100 的非法中间地带 → 101（最矮展开态）', () => {
+    // 这段区间的唯一成因是旧版「用户拖动过窗口」，不纠正就会留下一条缝。
+    // ★ V4.20：折叠档上界从 64 涨到 82，中间地带随之从 64~100 变成 83~100
+    expect(normalizeWidgetHeight(83)).toBe(101)
     expect(normalizeWidgetHeight(100)).toBe(101)
   })
 
@@ -134,7 +141,9 @@ describe('widgetBounds · V4.2 尺寸锁死（用户决策：固定悬浮窗窗�
   })
 
   it('reconcileWidgetCollapsed：尺寸是权威，flag 只是线索', () => {
-    // 落盘 flag=false 但尺寸是折叠档 → 纠正为折叠（旧版反推的脏数据形态）
+    // 落盘 flag=false 但尺寸是折叠档 → 纠正为折叠（旧版反推的脏数据形态）。
+    // ★ h:56 是 V4.20 之前的旧折叠高：56 ≤ 74+8 仍落在折叠容差带内，
+    //   老用户落盘的脏坐标升级后照样被识别为折叠态（向后兼容由这条钉子）。
     expect(reconcileWidgetCollapsed(false, { x: 0, y: 0, w: 320, h: 56 })).toBe(true)
     // 落盘 flag=true 但尺寸是展开档 → 纠正为展开
     expect(reconcileWidgetCollapsed(true, { x: 0, y: 0, w: 320, h: 490 })).toBe(false)
@@ -173,15 +182,15 @@ describe('widgetBounds · normalizeWidgetBounds 非法值回落', () => {
     // ★ V4.2：宽度已锁死 320，w=100 这种旧值不再被夹到 WIDGET_MIN_W(260)，
     //   而是直接回320（宽度是常量，见normalizeWidgetBounds 的注释）。
     //   h=100 落在 64~100 的非法中间地带 → 归到最矮展开态 WIDGET_BARE_H(101)。
-    //   h 的下限仍是 WIDGET_COLLAPSED_H(56) 而**不是** WIDGET_MIN_H(180)：
-    //   折叠态本来就只有 56 高，若按 180 夹会让落盘的折叠坐标每次都被撑成 180。
+    //   h 的下限仍是 WIDGET_COLLAPSED_H(74) 而**不是** WIDGET_MIN_H(180)：
+    //   折叠态本来就只有 74 高，若按 180 夹会让落盘的折叠坐标每次都被撑成 180。
     expect(normalizeWidgetBounds({ x: 0, y: 0, w: 100, h: 100 })).toEqual({
       x: 0,
       y: 0,
       w: WIDGET_DEFAULT_W,
       h: WIDGET_BARE_H
     })
-    // h 低于折叠态下限时才夹到 56
+    // h 低于折叠态下限时才夹到 74
     expect(normalizeWidgetBounds({ x: 0, y: 0, w: 320, h: 10 })).toEqual({
       x: 0,
       y: 0,
@@ -190,12 +199,12 @@ describe('widgetBounds · normalizeWidgetBounds 非法值回落', () => {
     })
   })
 
-  it('★ 折叠态的 56px 高必须原样保留（回归：曾被错误夹成 180）', () => {
-    expect(normalizeWidgetBounds({ x: 692, y: 664, w: 320, h: 56 })).toEqual({
+  it('★ 折叠态的 74px 高必须原样保留（回归：曾被错误夹成 180）', () => {
+    expect(normalizeWidgetBounds({ x: 692, y: 664, w: 320, h: 74 })).toEqual({
       x: 692,
       y: 664,
       w: 320,
-      h: 56
+      h: 74
     })
   })
 
@@ -317,9 +326,9 @@ describe('widgetBounds · resolveWidgetBounds（位置记忆唯一决策点）',
     expect(r.x).toBe(AREA.width - 320 - 24)
   })
 
-  it('折叠态 → 高度 56 且宽度回到 320（位置沿用，底边不动由 main.ts 处理）', () => {
+  it('折叠态 → 高度 74 且宽度回到 320（位置沿用，底边不动由 main.ts 处理）', () => {
     const r = resolveWidgetBounds({ x: 700, y: 300, w: 400, h: 420 }, AREA, true)
-    expect([r.w, r.h]).toEqual([320, 56])
+    expect([r.w, r.h]).toEqual([320, 74])
     expect([r.x, r.y]).toEqual([700, 300])
   })
 
@@ -650,5 +659,188 @@ describe('widgetData · pickCollapsedSource（折叠态三级降级链）', () =
     expect(pickCollapsedSource(sec({ schedule: false, countdown: false, focus: false }), true, true)).toBe('none')
     // 关掉 focus 且其余两路无数据 → 同样 none
     expect(pickCollapsedSource(sec({ focus: false }), false, false)).toBe('none')
+  })
+})
+
+/* ══════════════════════ V4.20 · 激励语「为了没有泪水的明天」 ══════════════════════ */
+
+/**
+ * 取某个 CSS 选择器的规则体（第一个花括号对内的声明）。
+ * 先剥掉注释再匹配：规则之间只可能隔着空白，(?:^|\}) 前缀保证查 .wg-motto
+ * 不会误配后代选择器 .wg-collapsed .wg-motto（后者前面不是规则边界）。
+ */
+function cssRule(css: string, selector: string): string {
+  const bare = css.replace(/\/\*[\s\S]*?\*\//g, '')
+  const esc = selector
+    .trim()
+    .split(/\s+/)
+    .map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+    .join('\\s+')
+  const m = bare.match(new RegExp('(?:^|\\})\\s*' + esc + '\\s*\\{([^}]*)\\}'))
+  expect(m, `widget.css 里找不到规则：${selector}`).not.toBeNull()
+  return m![1]!
+}
+
+/**
+ * 挂件新增一句硬编码激励语（用户原话：「我想在小组件上加一句激励的话」），
+ * 展开态与折叠态都要有，折叠态因此从「单行 56px」改为「纵向两行」。
+ *
+ * 渲染层（widget.tsx）依赖 React/浏览器环境，而本项目**刻意没装** jsdom /
+ * @testing-library（离线桌面应用，测试全在 Node 环境跑）——故沿用项目既有的
+ * **QA 静态源码断言** 口径（见 tests/p2-1-modules.test.ts 的 useWindowState）：
+ * 断言源码确实具备需求点名的每一件事，而不是跑不起来却假装绿的渲染测试。
+ * 几何（单行不换行、无裁切、无重叠、总高 74）由 scripts/probe-widget-motto.cjs
+ * 用 headless Edge + CDP 实测，见该脚本的 PASS/FAIL 断言。
+ */
+describe('V4.20 · 挂件激励语「为了没有泪水的明天」（静态源码断言）', () => {
+  const MOTTO = '为了没有泪水的明天'
+  const MOTTO_JSX = `<div className="wg-motto">${MOTTO}</div>`
+  const widgetTsx = fs.readFileSync(
+    path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'src', 'widget.tsx'),
+    'utf-8'
+  )
+  const widgetCss = fs.readFileSync(
+    path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'src', 'widget.css'),
+    'utf-8'
+  )
+  const boundsSrc = fs.readFileSync(
+    path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'src', 'lib', 'widgetBounds.ts'),
+    'utf-8'
+  )
+  /** 折叠态分支 = `if (collapsed) {` 到「快捷添加态」注释之间 */
+  const collapsedBranch = widgetTsx.slice(
+    widgetTsx.indexOf('if (collapsed) {'),
+    widgetTsx.indexOf('// ---------- 快捷添加态')
+  )
+  /** 快捷添加态分支（属展开态家族）= 「快捷添加态」到「计时中」注释之间 */
+  const quickAddBranch = widgetTsx.slice(
+    widgetTsx.indexOf('// ---------- 快捷添加态'),
+    widgetTsx.indexOf('// ---------- 计时中')
+  )
+  /** 常驻展开态（含计时中）分支 = 「计时中」注释到文件尾 */
+  const persistentBranch = widgetTsx.slice(widgetTsx.indexOf('// ---------- 计时中'))
+
+  it('★ 文案铁律：恰好 9 个汉字，无标点 / 无引号 / 无省略号', () => {
+    expect(MOTTO).toBe('为了没有泪水的明天')
+    expect(MOTTO).toHaveLength(9)
+    expect(MOTTO).toMatch(/^[\u4e00-\u9fa5]{9}$/)
+  })
+
+  it('★ 两个状态都渲染：折叠态 1 处 + 展开态家族 2 处，且硬编码不做成配置', () => {
+    expect(collapsedBranch).toContain(MOTTO_JSX)
+    expect(quickAddBranch).toContain(MOTTO_JSX)
+    expect(persistentBranch).toContain(MOTTO_JSX)
+    // 全文恰好三处，不多不少（防复制粘贴式扩散）
+    expect(widgetTsx.split(MOTTO_JSX).length - 1).toBe(3)
+    // 三个渲染点都是字面量文本，不是从设置/配置读的变量
+    // （刻意不做可配置：Settings 恒 6 字段契约 C1 钉死字段数）
+    expect(widgetTsx).not.toMatch(/className="wg-motto">\{/)
+  })
+
+  it('★ WIDGET_COLLAPSED_H = 74：两行实测 56 + 18，常量与 CSS 严格相等', () => {
+    // 为什么从 56 涨到 74：折叠态新增第二行激励语（18px），第一行信息骨架
+    // 几何原样保留（56px）。折叠态窗口高**不参与** autoFit 贴合，完全由本常量
+    // 经 setCollapsed → setContentSize 决定；只改 CSS 不改常量 → 第二行会被
+    // .wg-root 的 overflow:hidden 静默裁掉。实测依据见 probe-widget-motto.cjs。
+    expect(WIDGET_COLLAPSED_H).toBe(74)
+    const topH = Number(cssRule(widgetCss, '.wg-collapsed-top').match(/height:\s*(\d+)px/)![1])
+    const mottoH = Number(cssRule(widgetCss, '.wg-collapsed .wg-motto').match(/height:\s*(\d+)px/)![1])
+    expect(topH).toBe(56)
+    expect(mottoH).toBe(18)
+    expect(topH + mottoH).toBe(WIDGET_COLLAPSED_H)
+    // 常量注释里写明了原因（可维护性：后人想改回 56 会先看到为什么是 74）
+    expect(boundsSrc).toContain('WIDGET_COLLAPSED_H = 74')
+    expect(boundsSrc).toContain('为了没有泪水的明天')
+  })
+
+  it('★ 折叠态不再是单行 flex：height:auto + 纵向两行，第一行是横向行容器', () => {
+    const collapsed = cssRule(widgetCss, '.wg-collapsed')
+    expect(collapsed).toMatch(/height:\s*auto/)
+    expect(collapsed).toMatch(/flex-direction:\s*column/)
+    // 第一行必须自带 display:flex（横向）—— .wg-cd-stack 的 flex:1 在列向上会变形
+    const top = cssRule(widgetCss, '.wg-collapsed-top')
+    expect(top).toMatch(/display:\s*flex/)
+    expect(top).toMatch(/height:\s*56px/)
+  })
+
+  it('★ 艺术字三件套：楷体栈 + 品牌渐变 + background-clip:text（不新增色值）', () => {
+    const motto = cssRule(widgetCss, '.wg-motto')
+    // 零联网硬约束：CSP 未声明 font-src → 禁 web font，只能系统字体栈
+    expect(motto).toMatch(/font-family:\s*"KaiTi"/)
+    expect(motto).toContain('"STKaiti"')
+    expect(motto).toContain('"Kaiti SC"')
+    expect(motto).toContain('"楷体"')
+    // 渐变字：复用头部既有品牌渐变，既有令牌一个不新增
+    expect(motto).toMatch(
+      /background:\s*linear-gradient\(100deg,\s*var\(--brand-deep\)\s*0%,\s*var\(--brand\)\s*58%,\s*var\(--brand-2\)\s*100%\)/
+    )
+    expect(motto).toMatch(/-webkit-background-clip:\s*text/)
+    expect(motto).toMatch(/background-clip:\s*text/)
+    expect(motto).toMatch(/-webkit-text-fill-color:\s*transparent/)
+    // 回退顺序（不能反）：color 必须写在 -webkit-text-fill-color 之前，
+    // 否则旧引擎把文字染成透明直接看不见
+    const colorIdx = motto.search(/(?:^|\n)\s*color:\s*/)
+    const fillIdx = motto.indexOf('-webkit-text-fill-color')
+    expect(colorIdx).toBeGreaterThanOrEqual(0)
+    expect(colorIdx).toBeLessThan(fillIdx)
+    expect(motto).toMatch(/color:\s*var\(--brand-deep\)/)
+    // 顺序的理由写成注释（后人不会手滑调换）
+    expect(widgetCss).toContain('先写 color 回退')
+  })
+
+  it('★ 单行兜底：nowrap + fit-content + ellipsis，且无横向 padding（不平移渐变）', () => {
+    const motto = cssRule(widgetCss, '.wg-motto')
+    expect(motto).toMatch(/white-space:\s*nowrap/)
+    expect(motto).toMatch(/width:\s*fit-content/)
+    expect(motto).toMatch(/max-width:\s*100%/)
+    expect(motto).toMatch(/text-overflow:\s*ellipsis/)
+    // background-clip:text 下横向 padding 会把渐变相对文字平移，一个都不能有
+    expect(motto).not.toMatch(/padding:/)
+  })
+
+  it('字号字距分档：展开 15px / 2px / 26px，折叠 11px / 1px / 18px', () => {
+    const motto = cssRule(widgetCss, '.wg-motto')
+    expect(motto).toMatch(/font-size:\s*15px/)
+    expect(motto).toMatch(/letter-spacing:\s*2px/)
+    expect(motto).toMatch(/line-height:\s*26px/)
+    const cm = cssRule(widgetCss, '.wg-collapsed .wg-motto')
+    expect(cm).toMatch(/font-size:\s*11px/)
+    expect(cm).toMatch(/letter-spacing:\s*1px/)
+    expect(cm).toMatch(/line-height:\s*18px/)
+  })
+
+  it('展开态位置：激励语夹在 .wg-bd 与 .wg-ft 之间（内容，不压按钮）', () => {
+    const branches: Array<[string, string]> = [
+      ['快捷添加态', quickAddBranch],
+      ['常驻展开态', persistentBranch]
+    ]
+    for (const [name, branch] of branches) {
+      const bd = branch.indexOf('<div className="wg-bd">')
+      const motto = branch.indexOf(MOTTO_JSX)
+      const ft = branch.indexOf('<div className="wg-ft">')
+      expect(bd, `${name} 应有 .wg-bd`).toBeGreaterThan(-1)
+      expect(motto, `${name} 应有激励语`).toBeGreaterThan(bd)
+      expect(motto).toBeLessThan(ft)
+    }
+  })
+
+  it('不破坏既有骨架：.wg-cd-stack / .wg-exp 规则与折叠态 JSX 原样保留', () => {
+    // .wg-cd-stack 的 flex:1 依赖横向 flex 行（这正是加 .wg-collapsed-top 的原因）
+    expect(cssRule(widgetCss, '.wg-cd-stack')).toMatch(/flex:\s*1/)
+    expect(cssRule(widgetCss, '.wg-collapsed .wg-exp')).toMatch(/cursor:\s*pointer/)
+    // 折叠态分支里信息骨架仍是老结构，只是外面多包了一层行容器
+    expect(collapsedBranch).toContain('<div className="wg-cd-stack">')
+    expect(collapsedBranch).toContain('className="wg-exp"')
+    expect(collapsedBranch).toContain('展开 ▴')
+  })
+
+  it('探针脚本就位：scripts/probe-widget-motto.cjs（几何实测 PASS/FAIL 由它断言）', () => {
+    const probe = path.resolve(
+      path.dirname(fileURLToPath(import.meta.url)),
+      '..',
+      'scripts',
+      'probe-widget-motto.cjs'
+    )
+    expect(fs.existsSync(probe)).toBe(true)
   })
 })

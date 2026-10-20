@@ -541,11 +541,14 @@ function App(): JSX.Element {
      */
     const report = (force = false): void => {
       const children = Array.from(root.children) as HTMLElement[]
-      // 内容自然高 = 各子块高度之和（.wg-hd + .wg-bd + .wg-ft）
+      // 内容自然高 = 各子块高度之和（.wg-hd + .wg-bd + [.wg-motto] + .wg-ft；
+      // V4.20 起展开态多一个激励语条带，折叠态只有一个 .wg-collapsed）
       const natural = children.reduce((sum, el) => sum + el.getBoundingClientRect().height, 0)
       const h = Math.ceil(natural)
-      // 折叠态由 setCollapsed 固定 56，不参与贴合；这里只在高度真的变了时才上报，
-      // 避免与主进程来回写 bounds（虽然主进程有容差，但少一次 IPC 更干净）
+      // 折叠态由 setCollapsed 固定 WIDGET_COLLAPSED_H（74，V4.20 起含激励语行），
+      // 不参与贴合；主进程 autoFit 对 widgetCollapsed 也直接 return，双保险。
+      // 这里只在高度真的变了时才上报，避免与主进程来回写 bounds
+      // （虽然主进程有容差，但少一次 IPC 更干净）
       if (h > 0 && (force || Math.abs(h - last) > 1)) {
         last = h
         void widgetAutoFit(h)
@@ -815,18 +818,27 @@ function App(): JSX.Element {
     return (
       <div className={`wg-root wg-cb${collapsedView.mode}`} ref={rootRef} style={{ opacity: alpha }}>
         <div className="wg-collapsed">
-          {/* 双行结构：上行交代语境、下行给焦点。名字再长也由 CSS ellipsis 兜住（min-width:0） */}
-          <div className="wg-cd-stack">
-            <span className="up">{collapsedView.up}</span>
-            <span className="dn">
-              {collapsedView.name !== '' && <span className="nm">{collapsedView.name}</span>}
-              {collapsedView.num !== '' && <span className="n">{collapsedView.num}</span>}
-              {collapsedView.unit !== '' && <span className="u">{collapsedView.unit}</span>}
-            </span>
+          {/* ★ V4.20：.wg-collapsed 从「单行」改为「纵向两行」，第一行必须是横向行容器 ——
+              否则 .wg-cd-stack 的 flex:1 会在列向上把信息骨架拉变形。
+              第一行整体搬进 .wg-collapsed-top，56px 定高几何原样不动（见 widget.css）。 */}
+          <div className="wg-collapsed-top">
+            {/* 双行结构：上行交代语境、下行给焦点。名字再长也由 CSS ellipsis 兜住（min-width:0） */}
+            <div className="wg-cd-stack">
+              <span className="up">{collapsedView.up}</span>
+              <span className="dn">
+                {collapsedView.name !== '' && <span className="nm">{collapsedView.name}</span>}
+                {collapsedView.num !== '' && <span className="n">{collapsedView.num}</span>}
+                {collapsedView.unit !== '' && <span className="u">{collapsedView.unit}</span>}
+              </span>
+            </div>
+            <button type="button" className="wg-exp" onClick={() => toggleCollapsed(false)}>
+              展开 ▴
+            </button>
           </div>
-          <button type="button" className="wg-exp" onClick={() => toggleCollapsed(false)}>
-            展开 ▴
-          </button>
+          {/* 第二行：激励语艺术字（样式见 .wg-motto）。
+              ★ 硬编码、刻意不做成可配置 —— Settings 恒 6 字段契约（C1）钉死字段数，
+                用户也没要求可配置；要改文案只改这一处字面量。 */}
+          <div className="wg-motto">为了没有泪水的明天</div>
         </div>
       </div>
     )
@@ -886,6 +898,9 @@ function App(): JSX.Element {
             {quick.error !== '' && <div className="wg-add-err">{quick.error}</div>}
           </div>
         </div>
+        {/* V4.20：激励语条带 —— 快捷添加也属于「展开态」家族，与常驻展开态同款同位置。
+            放在主体与底栏之间：激励语是内容不是 chrome，不该压在功能按钮下面。 */}
+        <div className="wg-motto">为了没有泪水的明天</div>
         <div className="wg-ft">
           <button type="button" className="wg-ft quick" onClick={() => void saveQuickAdd()}>
             保存
@@ -1166,6 +1181,14 @@ function App(): JSX.Element {
           </div>
         )}
       </div>
+
+      {/* V4.20：激励语艺术字条带 —— 放在主体（.wg-bd）与底栏（.wg-ft）之间。
+          ① 激励语是内容不是 chrome，不该压在功能按钮下面；
+          ② .wg-root 是 column flex，新增子元素自动参与 ResizeObserver 实测高度
+             （autoFit 上报 → 主进程 setContentSize 贴合），窗口自动长高，
+             不需要改主进程；探针 scripts/probe-widget-motto.cjs 实测总高不超
+             WIDGET_MAX_H(490)、底栏仍在最底。 */}
+      <div className="wg-motto">为了没有泪水的明天</div>
 
       {/* 底栏 */}
       <div className="wg-ft">
