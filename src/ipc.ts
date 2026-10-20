@@ -22,6 +22,8 @@ import type {
   PinState,
   PlanEntry,
   PlanInput,
+  RankingSyncResult,
+  RankingSyncStatus,
   ReminderPayload,
   SelectFileResult,
   Settings,
@@ -286,6 +288,23 @@ export const discGet = (dateStr?: string): Promise<DisciplineSnapshot> =>
  */
 export const discSwitch = (code: string): Promise<DisciplineSwitchResult> =>
   invokeTyped<DisciplineSwitchResult>('disc:switch', { code })
+
+// ===== V4.18 · 软科三榜年度同步 ranking:*（2 个；主进程唯一出网点）=====
+
+/**
+ * 触发一次软科三榜同步（**联网**，可能耗时数秒；主进程侧有 120s 总超时兜底，
+ * invoke 不会无超时挂着）。
+ *
+ * @param write `true` = 允许在「名单零变化」时落盘（设置页「同步院校数据」是用户的
+ *   显式动作，才传 true）；缺省 dry-run 只核对、绝不碰磁盘。
+ *   名单有变动时按第 1 期既定守卫**拒绝写入**，结果里 `blockedByDiff=true`。
+ * @returns 失败时 `ok=false` + `errors[]` 可读信息，原数据文件未被改动。
+ */
+export const rankingSync = (write: boolean): Promise<RankingSyncResult> =>
+  invokeTyped<RankingSyncResult>('ranking:sync', { write })
+
+/** 查询上次同步结果 / 状态（`running` + `last`；内存态，重启后清空） */
+export const rankingStatus = (): Promise<RankingSyncStatus> => invokeTyped<RankingSyncStatus>('ranking:status')
 
 // ===== V3 第二批 · 开机自启 app:*（2 个，系统级）=====
 

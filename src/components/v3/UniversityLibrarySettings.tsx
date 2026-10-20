@@ -4,7 +4,9 @@
  * - 行操作「设为当前」→ 档位菜单（1 日 / 3 日 / 一周 / 一月 / 永久）→ onPin
  * - 当前已 pin 的行显示「已锁定 · 到期 {expiresOn}」+「取消锁定」→ onUnpin
  * - 顶部「导入院校库 JSON」→ onImport；「打开数据目录」→ appOpenUserDataFolder
- * - qsRefreshDue 为真时顶部显示 Alert(severity="info") 提示条（§2.6 文案）
+ * - qsRefreshDue 为真时顶部显示可关闭的 Alert(severity="info") 提示条（V4.18 起改显真实
+ *   lastLibraryUpdatedAt，不再硬编码日期；文案见下方「文案铁律变更」注释）
+ * - V4.18 第 2 期新增「同步院校数据」按钮 → 主进程 ranking:sync（联网核对软科三榜）
  * - QS 列四种形态（number / band / 不参与 / —）均不得渲染出 undefined
  *
  * 铁律：组件层不硬编码品牌色；配色列消费 resolveBrand 派生值，回退色用 lib/brand 的 FALLBACK_BRAND。
@@ -39,6 +41,7 @@ import FileDownloadIcon from '@mui/icons-material/FileDownload'
 import FolderOpenIcon from '@mui/icons-material/FolderOpen'
 import ImageIcon from '@mui/icons-material/Image'
 import RefreshIcon from '@mui/icons-material/Refresh'
+import SyncIcon from '@mui/icons-material/Sync'
 import LockIcon from '@mui/icons-material/Lock'
 import AddIcon from '@mui/icons-material/Add'
 import CloseIcon from '@mui/icons-material/Close'
@@ -47,11 +50,12 @@ import type {
   DisciplineTier,
   NewUniversityInput,
   PinDuration,
+  RankingSyncStatus,
   University,
   UniversityBrandOverrides,
   UniversityCustomImages
 } from '../../types'
-import { appOpenUniImagesFolder, appOpenUserDataFolder, uniReloadImages } from '../../ipc'
+import { appOpenUniImagesFolder, appOpenUserDataFolder, rankingStatus, uniReloadImages } from '../../ipc'
 import { FALLBACK_BRAND, resolveBrand } from '../../lib/brand'
 import { tierMissingText, tierShort, tierText } from '../../lib/discipline'
 import { buildIdCandidate } from '../../lib/universityId'
@@ -66,6 +70,14 @@ interface UniversityLibrarySettingsProps {
   pinExpiresOn: string | null
   /** QS / 软科数据是否可能过期（来自 uniToday.qsRefreshDue） */
   qsRefreshDue: boolean
+  /**
+   * V4.18 第 2 期：院校数据上次更新日期（'YYYY-MM-DD'，来自 university-state 的
+   * lastLibraryUpdatedAt）；从未更新过为 null。提示条据此显示真实日期 ——
+   * 原实现里硬编码的「上次更新 2026-09-30」与任何字段都无关联，已删除。
+   */
+  lastLibraryUpdatedAt: string | null
+  /** V4.18 第 2 期：「同步院校数据」按钮 → 主进程 ranking:sync（联网核对三榜） */
+  onSyncRankings: () => Promise<void>
   /** V3 增量：手填配色覆盖层（universityId → { primary, secondary }） */
   brandOverrides: UniversityBrandOverrides
   /**
@@ -339,6 +351,8 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
   pinnedId,
   pinExpiresOn,
   qsRefreshDue,
+  lastLibraryUpdatedAt,
+  onSyncRankings,
   brandOverrides,
   tierMap,
   onPin,
@@ -371,6 +385,31 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
   // ===== V4.1：轮换开关 + 删除院校 =====
   /** 删除确认框的目标院校；null = 关闭 */
   const [delTarget, setDelTarget] = useState<University | null>(null)
+
+  // ===== V4.18 第 2 期：软科三榜同步 =====
+  /** 同步进行中（按钮置灰 + 文案切「同步中…」，防连点） */
+  const [syncBusy, setSyncBusy] = useState<boolean>(false)
+  /** 过期提示条是否被用户关掉（本次会话内不再弹出） */
+  const [dueDismissed, setDueDismissed] = useState<boolean>(false)
+  /** 上次同步结果的一句话（ranking:status 的 last；空 = 本次会话还没同步过） */
+  const [lastSyncNote, setLastSyncNote] = useState<string>('')
+
+  useEffect(() => {
+    let alive = true
+    void rankingStatus()
+      .then((st: RankingSyncStatus) => {
+        // 内存态：重启后 last 为 null，此时不显示任何同步记录（不留假数据）
+        if (!alive || !st.last) return
+        const at = st.last.finishedAt.slice(0, 16).replace('T', ' ')
+        setLastSyncNote(st.last.ok ? `上次同步 ${at}：${st.last.message}` : `上次同步 ${at} 失败：${st.last.message}`)
+      })
+      .catch(() => {
+        /* 状态查询失败不影响设置页主体 */
+      })
+    return () => {
+      alive = false
+    }
+  }, [])
 
   const openDurationMenu = (event: React.MouseEvent<HTMLElement>, universityId: string): void => {
     setMenuUniId(universityId)
@@ -640,15 +679,32 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
   return (
     <Card variant="outlined" sx={{ mt: 2 }}>
       <CardContent>
-        {qsRefreshDue && (
-          <Alert severity="info" sx={{ mb: 1.5 }}>
-            QS / 软科数据可能已过期（上次更新 2026-09-30），建议导入最新院校库 JSON
+        {qsRefreshDue && !dueDismissed && (
+          <Alert
+            severity="info"
+            sx={{ mb: 1.5 }}
+            onClose={() => setDueDismissed(true)}
+          >
+            院校数据可能已过期{lastLibraryUpdatedAt ? `（上次更新 ${lastLibraryUpdatedAt}）` : ''}，
+            可点「同步院校数据」联网核对，或直接导入最新院校库 JSON
           </Alert>
         )}
 
         <Box sx={{ display: 'flex', gap: 1, mb: 1.5, flexWrap: 'wrap' }}>
           <Button size="small" variant="outlined" startIcon={<FileDownloadIcon />} onClick={() => void onImport()}>
             导入院校库 JSON
+          </Button>
+          <Button
+            size="small"
+            variant="outlined"
+            startIcon={<SyncIcon />}
+            disabled={syncBusy}
+            onClick={() => {
+              setSyncBusy(true)
+              void onSyncRankings().finally(() => setSyncBusy(false))
+            }}
+          >
+            {syncBusy ? '同步中…' : '同步院校数据'}
           </Button>
           <Button
             size="small"
@@ -673,6 +729,18 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
           >
             重新读取图片
           </Button>
+        </Box>
+
+        {/*
+          ★ 文案铁律变更（2026-10-19 用户明确同意，旧铁律自此废止）：
+            旧约束「不得出现更新节奏 / 每月1号 / 自动更新」字样 —— 废止；
+            新文案 = 「本地优先 · 数据可离线可用 · 联网仅用于更新院校数据」。
+          联网入口只有一个：上面的「同步院校数据」（主进程 net.fetch，域名白名单 +
+          仅 https + 失败静默降级保留原文件）；不自动同步、不后台轮询。
+        */}
+        <Box sx={{ mb: 1.5, fontSize: 12, color: 'var(--muted)' }}>
+          本地优先 · 数据可离线可用 · 联网仅用于更新院校数据
+          {lastSyncNote !== '' ? `　·　${lastSyncNote}` : ''}
         </Box>
 
         {/* ---------- V3.4：新增院校（折叠表单） ---------- */}

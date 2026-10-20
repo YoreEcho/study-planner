@@ -27,6 +27,8 @@ import type {
   PinState,
   PlanEntry,
   PlanInput,
+  RankingSyncResult,
+  RankingSyncStatus,
   ReminderPayload,
   SelectFileResult,
   Settings,
@@ -60,6 +62,13 @@ import {
 import { scanUserImages } from './universityImage'
 import { advancePhotoIndex } from './photoCarousel'
 import { readUiPrefs, writeUiPrefs } from './uiPrefs'
+import {
+  RANKING_SYNC_TOTAL_TIMEOUT_MS,
+  getRankingSyncStatus,
+  isRankingSyncRunning,
+  runRankingSync
+} from './rankingSync'
+import { clearRefreshDue } from './universityUpdater'
 import {
   CROPPER_DIR_NAME,
   CROPPER_ENTRY,
@@ -1238,6 +1247,56 @@ export function registerIpcHandlers(deps: IpcDeps): void {
     sendUniUpdated('discipline')
     return result
   })
+
+  // ===== 软科三榜年度同步 ranking:*（2 个；主进程唯一出网点）=====
+  // ★ 为什么同步只能放主进程：三个 HTML 入口的 meta CSP 都是 default-src 'self'，
+  //   渲染层 fetch 会被拦；主进程 net.fetch 不受渲染层 CSP 约束（见 electron/rankingSync.ts）。
+  // ★ 出网边界：域名白名单 www.shanghairanking.cn + 仅 https + 单请求 20s 超时 +
+  //   detectApiError 业务错误识别，失败一律静默降级保留原文件，全部在 rankingSync.ts。
+
+  /**
+   * 触发一次软科三榜同步（联网，可能耗时数秒）。
+   *
+   * ★ 超时保护两层，绝不让 IPC 无超时挂着：
+   *   ① runRankingSync 内部单请求 20s 超时，且承诺绝不抛未捕获异常；
+   *   ② 这里再套 RANKING_SYNC_TOTAL_TIMEOUT_MS 总闸兜底。
+   * ★ 互斥：isRankingSyncRunning() 为真时直接报可读错误，不排队叠加。
+   *   busy 标志由底层 Promise 的 settle 释放（runRankingSync 的 finally），
+   *   **不是**由本 handler 的 await 释放 —— 否则总超时先返回、底层同步还在跑，
+   *   用户立刻再点一次就会起第二个同步。
+   * ★ write 语义：渲染层显式传 `{ write: true }` 才可能碰磁盘，且仅名单零变化时才写
+   *   （第 1 期既定守卫：名单变动必须人工确认）；缺省 dry-run 只核对不落盘。
+   */
+  handle('ranking:sync', async (raw: unknown): Promise<RankingSyncResult> => {
+    const params = (raw && typeof raw === 'object' ? raw : {}) as { write?: boolean }
+    if (isRankingSyncRunning()) throw new Error('院校数据同步正在进行中，请稍候')
+    let timer: ReturnType<typeof setTimeout> | undefined
+    try {
+      const result = await Promise.race([
+        runRankingSync({ write: params.write === true }),
+        new Promise<never>((_resolve, reject) => {
+          timer = setTimeout(
+            () => reject(new Error('院校数据同步超时（网络可能不可用），请稍后重试')),
+            RANKING_SYNC_TOTAL_TIMEOUT_MS
+          )
+        })
+      ])
+      // 核对成功且名单零变化 → 关闭「数据可能过期」提示条。
+      // clearRefreshDue 此前是**零调用点的死代码**，正是提示条会常驻到第二年的根因；本期接线。
+      // runDailyJobs 的 09-01 年度刷新判定逻辑保持不动（见 universityUpdater.ts）。
+      // blockedByDiff（名单有变动、按守卫未写入）时**不关**提示条：数据确实与线上榜单有差。
+      if (result.ok && !result.blockedByDiff) {
+        clearRefreshDue(store)
+        sendUniUpdated('library')
+      }
+      return result
+    } finally {
+      if (timer) clearTimeout(timer)
+    }
+  })
+
+  /** 查询上次同步结果 / 状态（内存态，重启后清空；无参） */
+  handle('ranking:status', (): RankingSyncStatus => getRankingSyncStatus())
 
   // ===== V3 · term:*（2 个）=====
 

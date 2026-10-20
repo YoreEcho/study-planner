@@ -39,11 +39,13 @@ const INVOKE_CHANNELS = [
 ] as const
 
 /**
- * V3 新增 invoke 通道（共 49 项：院校 uni:* 14 + 学期 term:* 2 + 开机自启 app:* 2
+ * V3 新增 invoke 通道（共 51 项：院校 uni:* 14 + 学期 term:* 2 + 开机自启 app:* 2
  * + 窗口控制 4 + UI 偏好 2 + 自定义图片目录 app:* 1 + 节假日 holiday:* 3
  * + 专业 disc:* 3 + 新增院校 uni:* 1 +裁切工具 cropper:* 3 + 院校管理 uni:* 2
- * + 桌面挂件 widget:* 10 + 专注统计 focus:* 2）。
- * ⚠️ 本数组无长度冻结断言，可安全追加；上方 INVOKE_CHANNELS（25 项）才是冻结契约。
+ * + 桌面挂件 widget:* 10 + 专注统计 focus:* 2 + 软科三榜同步 ranking:* 2）。
+ * ⚠️ 数量并非无人看守：tests/qa/qa-v4-ipc-disc.test.ts 与 tests/v4-16-focus-card.test.ts
+ *   都对它做硬断言（追加通道必须同步改这两处的期望数），本注释与实际数组要一起改。
+ *   上方 INVOKE_CHANNELS（25 项）仍是不可增删的冻结契约。
  */
 const V3_INVOKE_CHANNELS = [
   'uni:today',
@@ -119,7 +121,11 @@ const V3_INVOKE_CHANNELS = [
   // V4.16：专注时长统计（挂件专注计时 session 落盘 / 主界面拉全表）。
   // focus:add 落盘成功后广播 data:updated，主界面 refreshAll 重拉即刷新图表。
   'focus:add',
-  'focus:list'
+  'focus:list',
+  // V4.18 第 2 期：软科三榜年度同步（主进程唯一出网点）。渲染层 CSP 是 default-src
+  // self，fetch 会被拦，故同步只能放主进程用 net.fetch 跑；失败静默降级保留原文件。
+  'ranking:sync',
+  'ranking:status'
 ] as const
 
 /** M→R 事件通道白名单（V2：2 → 3 个；冻结契约，同上） */

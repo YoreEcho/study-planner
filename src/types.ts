@@ -688,6 +688,49 @@ export interface TodayUniversity {
   /** 轮播池规模，卡片副标题用，如 '18 所轮播' */
   poolSize: number
   qsRefreshDue: boolean
+  /**
+   * 院校数据上次更新日期（university-state 的 lastLibraryUpdatedAt，'YYYY-MM-DD'）；
+   * 从未更新过为 null。可选字段：老调用方不读它，缺省视为 null。
+   */
+  lastLibraryUpdatedAt?: string | null
+}
+
+// ===================== 软科三榜年度同步（主进程 net.fetch；IPC 结果契约）=====================
+
+/**
+ * 软科三榜（BCMR / BCSR / GRAS）一次同步的结果。
+ * 主进程 electron/rankingSync.ts 的 runRankingSync 返回，渲染层直出。
+ */
+export interface RankingSyncResult {
+  /** 全程无失败（抓取 / 归一化 / 名单重算 / 落盘） */
+  ok: boolean
+  /** 本次是否落盘（dry-run、拒绝写入或落盘失败均为 false） */
+  wrote: boolean
+  /** 名单 diff 计数；同步整体失败（未走完）时为 null —— 与「零变化」明确区分，不混淆 */
+  added: number | null
+  removed: number | null
+  tierChanged: number | null
+  /** 可读错误信息（网络失败 / 参数配错 / 结构异常 / 落盘失败；成功时为空数组） */
+  errors: string[]
+  /** 完成时间（ISO 8601） */
+  finishedAt: string
+  /** 给人看的一句话结论（snackbar 直出） */
+  message: string
+  /**
+   * true = 按守卫**拒绝写入**，原数据文件未动。两种成因：
+   *   ① 名单有变动（added/removed/tierChanged 非零）—— 变动必须人工确认（第 1 期纪律）；
+   *   ② 重算结果与本地数据不是逐字节一致（名次列有差异）—— 防止 gras 列被静默改写。
+   * 此时 ok 仍为 true（核对本身成功了），wrote 为 false；IPC 侧据此**不关**过期提示条。
+   */
+  blockedByDiff: boolean
+}
+
+/** ranking:status 的返回。内存态：重启后 last 清空 */
+export interface RankingSyncStatus {
+  /** 是否正在同步（并发守卫：同步进行中再次触发会得到失败结果） */
+  running: boolean
+  /** 上次同步结果；本次进程还没同步过为 null */
+  last: RankingSyncResult | null
 }
 
 // ===================== V3 · 通信前沿方向 =====================

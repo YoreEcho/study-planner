@@ -347,7 +347,10 @@ export async function buildTodayUniversity(
     emblem,
     badges: buildBadges(university, library.displayRules),
     poolSize: typeof library.rotation?.poolSize === 'number' ? library.rotation.poolSize : pool.length,
-    qsRefreshDue: latestState.qsRefreshDue
+    qsRefreshDue: latestState.qsRefreshDue,
+    // V4.18 第 2 期：院校数据上次更新日期（提示条此前硬编码 2026-09-30，现改真实字段）。
+    // 从未更新过为 null —— 调用方据此**删掉日期文字**，不留假数据。
+    lastLibraryUpdatedAt: latestState.lastLibraryUpdatedAt ?? null
   }
 }
 

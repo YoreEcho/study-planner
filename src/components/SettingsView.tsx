@@ -81,6 +81,7 @@ import {
   holidayGet,
   holidaySetOverride,
   ipcErrorMessage,
+  rankingSync,
   settingsSet,
   termGet,
   uiGetPrefs,
@@ -340,6 +341,12 @@ const SettingsView: React.FC<SettingsViewProps> = ({
   const [pinnedId, setPinnedId] = useState<string | null>(null)
   const [pinExpiresOn, setPinExpiresOn] = useState<string | null>(null)
   const [qsRefreshDue, setQsRefreshDue] = useState<boolean>(false)
+  /**
+   * V4.18 第 2 期：院校数据上次更新日期（TodayUniversity.lastLibraryUpdatedAt）。
+   * 提示条此前硬编码「2026-09-30」，与任何字段都无关联；现改真实字段，
+   * null（从未更新过）时提示条**删掉日期文字**，不留假数据。
+   */
+  const [lastLibraryUpdatedAt, setLastLibraryUpdatedAt] = useState<string | null>(null)
   const [termSettings, setTermSettings] = useState<TermSettings | null>(null)
   const [todayUniversity, setTodayUniversity] = useState<University | null>(null)
   /**
@@ -488,10 +495,12 @@ const SettingsView: React.FC<SettingsViewProps> = ({
         // 避免 dayPick 盖住 pin 的当天到期日被置空 → 页面误显示「永久锁定」。
         setPinExpiresOn(pid ? today.pinnedExpiresOn ?? today.pinExpiresOn : null)
         setQsRefreshDue(today.qsRefreshDue)
+        setLastLibraryUpdatedAt(today.lastLibraryUpdatedAt ?? null)
       } else {
         setPinnedId(null)
         setPinExpiresOn(null)
         setQsRefreshDue(false)
+        setLastLibraryUpdatedAt(null)
       }
       setTermSettings(term)
     } catch (err) {
@@ -728,6 +737,26 @@ const SettingsView: React.FC<SettingsViewProps> = ({
       if (r.canceled) return
       await refreshUniLibrary()
       onSnackbar(`已导入院校库（共 ${r.count} 所）`, 'success')
+    } catch (err) {
+      onSnackbar(ipcErrorMessage(err), 'error')
+    }
+  }, [onSnackbar, refreshUniLibrary])
+
+  /**
+   * V4.18 第 2 期：同步院校数据（联网核对软科三榜）。
+   *
+   * ★ 传 write=true：这是用户的**显式动作**，才允许在名单零变化时落盘；
+   *   名单有变动时主进程按第 1 期守卫拒绝写入（blockedByDiff），原文件不动。
+   * ★ 同步可能耗时数秒：主进程侧有 120s 总超时兜底，invoke 不会无超时挂着；
+   *   按钮自身也有「同步中…」置灰态防连点。
+   * ★ 同步成功后主进程会 clearRefreshDue + 广播 uni:updated，这里再 refresh 一次
+   *   让提示条与「上次更新」日期立即跟上（refreshUniLibrary 幂等，失败只弹错误）。
+   */
+  const handleRankingSync = useCallback(async (): Promise<void> => {
+    try {
+      const r = await rankingSync(true)
+      await refreshUniLibrary()
+      onSnackbar(r.message, r.ok ? 'success' : 'error')
     } catch (err) {
       onSnackbar(ipcErrorMessage(err), 'error')
     }
@@ -1686,6 +1715,8 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 pinnedId={pinnedId}
                 pinExpiresOn={pinExpiresOn}
                 qsRefreshDue={qsRefreshDue}
+                lastLibraryUpdatedAt={lastLibraryUpdatedAt}
+                onSyncRankings={handleRankingSync}
                 brandOverrides={brandOverrides}
                 onPin={handlePin}
                 onUnpin={handleUnpin}

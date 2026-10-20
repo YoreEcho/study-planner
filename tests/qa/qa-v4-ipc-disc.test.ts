@@ -3,7 +3,7 @@
  *
  * 1. `electron/preload.ts` 的 INVOKE_CHANNELS(25) / EVENT_CHANNELS(3) 是**冻结契约**，
  *    若实测不是这两个数，说明有人破坏了契约 —— 这里如实断言，绝不改数迁就。
- * 2. V3_INVOKE_CHANNELS 是无冻结的可追加清单，现为 49 项：
+ * 2. V3_INVOKE_CHANNELS 是无冻结的可追加清单，现为 51 项：
  *    disc:* 3 + uni:addUniversity 1 + cropper:* 3（V3.4 院校库联动与一键打开裁切工具）
  *    + uni:setRotation / uni:removeUniversity 2（V4.1 院校库管理，见 preload.ts 同款注释）
  *    + widget:* 10（V4.1 桌面挂件：阶段 1 的 show/hide/toggle + 阶段 2~4 的
@@ -11,6 +11,7 @@
  *    + uni:listAllNames1（V4.3「所在学校」下拉要覆盖四专业全部院校，
  *      而 uni:list 硬编码当前专业 → 单独开只读通道）。
  *    + focus:* 2（V4.16 专注时长统计：挂件计时 session 落盘 / 主界面拉全表）。
+ *    + ranking:* 2（V4.18 第 2 期软科三榜同步：ranking:sync 触发 / ranking:status 查询）。
  *    + V3_EVENT_CHANNELS 6 项（阶段 3 的 widget:refresh + 阶段 4 的 app:openSettings
  *      + V4.3 的 app:openHome + V4.14 的 data:updated）。
  *      ★ data:updated 与 widget:refresh 是**相反方向**的一对：前者挂件→主，
@@ -81,8 +82,18 @@ describe('QA-V4-ipc 冻结契约（V2 已冻结，禁止增删）', () => {
 })
 
 describe('QA-V4-ipc V3 可追加清单', () => {
-  it('V3_INVOKE_CHANNELS 现为 49 项（30 + uni:addUniversity + cropper:* 3 + 院校管理 uni:* 2 + 桌面挂件 widget:* 10 + uni:listAllNames 1 + 专注统计 focus:* 2）', () => {
-    expect(extractPreloadList('V3_INVOKE_CHANNELS')).toHaveLength(49)
+  it('V3_INVOKE_CHANNELS 现为 51 项（30 + uni:addUniversity + cropper:* 3 + 院校管理 uni:* 2 + 桌面挂件 widget:* 10 + uni:listAllNames 1 + 专注统计 focus:* 2 + 软科三榜同步 ranking:* 2）', () => {
+    expect(extractPreloadList('V3_INVOKE_CHANNELS')).toHaveLength(51)
+  })
+
+  it('★ ranking:sync / ranking:status 在可追加清单里，且**不在**冻结的 INVOKE_CHANNELS 中', () => {
+    // V4.18 第 2 期：软科三榜同步是主进程唯一出网点，两条通道只进可追加清单
+    const v3 = extractPreloadList('V3_INVOKE_CHANNELS')
+    const frozen = extractPreloadList('INVOKE_CHANNELS')
+    expect(v3).toContain('ranking:sync')
+    expect(v3).toContain('ranking:status')
+    expect(frozen, 'ranking:* 不应进入冻结契约').not.toContain('ranking:sync')
+    expect(frozen, 'ranking:* 不应进入冻结契约').not.toContain('ranking:status')
   })
 
   it('★ uni:listAllNames 在可追加清单里，且**不在**冻结的 INVOKE_CHANNELS 中', () => {

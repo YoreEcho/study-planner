@@ -2,7 +2,8 @@
  * 院校库年度更新调度（V3 §2.6 / §T02 N18）
  * 判定：today >= ${year}-09-01 且 lastQsRefreshedYear !== year → 置 qsRefreshDue = true + 打标
  * 幂等：lastQsRefreshedYear 保证一年只触发一次；启动后与 uni:today 各调用一次均无副作用叠加。
- * 不强依赖网络：本批无可靠免费在线院校库 → 只在设置页显示「数据可能已过期」提示条。
+ * V4.18 第 2 期起：提示条可由「软科三榜同步成功」关闭（见 clearRefreshDue），
+ * 不再是一年常驻 —— 本文件的年度判定逻辑本身未动。
  */
 import { isValidDateStr, todayStr } from '../src/lib/dateUtils'
 import type { UniversityState } from '../src/types'
@@ -41,7 +42,14 @@ export function runDailyJobs(
   return next
 }
 
-/** 关闭过期提示条（用户在设置页导入新库后调用） */
+/**
+ * 关闭过期提示条（用户在设置页导入新库、或软科三榜同步成功且名单零变化后调用）。
+ *
+ * ★ V4.18 第 2 期：本函数此前是**零调用点的死代码** —— qsRefreshDue 一旦被
+ *   runDailyJobs 置 true 就会常驻到第二年。现由 electron/ipc.ts 的 ranking:sync
+ *   handler 在同步成功（ok 且未被 blockedByDiff 拦截）时调用，提示条随之关闭。
+ *   年度刷新判定（runDailyJobs）本身未动，一年一次的「可能过期」提醒仍在。
+ */
 export function clearRefreshDue(store: StoreService, code?: string): UniversityState {
   const resolved = store.resolveDisciplineCode(code)
   const state = store.readUniversityState(resolved)

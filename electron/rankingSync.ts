@@ -1,0 +1,567 @@
+/**
+ * 软科三榜（BCMR / BCSR / GRAS）年度数据同步 · 主进程侧模块（第 2 期）
+ *
+ * 本期只做「把第 1 期已冻结的纯函数层（src/lib/rankingSync.ts）接进 Electron 主进程」，
+ * 入选规则 2/3/4 一律复用那边的导出，本文件不复制任何规则。
+ *
+ * ── 为什么同步逻辑必须在主进程（架构核心理由，勿试图改 CSP）────────────────
+ * 三个 HTML 入口（index / reminder / widget）的 meta CSP 都是 `default-src 'self'`，
+ * 渲染层 fetch 会被拦；主进程 `net.fetch` 不受渲染层 CSP 约束。所以「抓榜单」
+ * 只能放在这里，再由 IPC 把结果交给渲染层。
+ *
+ * ── 出网安全边界（沿用 main.ts handleThemeImgRequest 的风格：显式白名单 + 失败即拒）──
+ * ① 每个请求发出前过 `isAllowedRankingUrl`（第 1 期纯函数层）：域名白名单
+ *    www.shanghairanking.cn、只允许 https、真解析 URL 做全等比较（不用 includes，
+ *    挡 `https://evil.com/www.shanghairanking.cn` 这类子串混淆）。不过白名单
+ *    直接拒绝，绝不发请求。
+ * ② 单请求 20s 超时：AbortController + Promise.race 双保险 —— net.fetch 若忽略
+ *    signal 也不会把同步挂死。
+ * ③ 响应一律过 `detectApiError`：软科对参数错误**也返回 HTTP 200** + {code:-1}，
+ *    这类「代码 bug」必须作为可读错误上报，绝不静默降级成网络故障（那会让一个
+ *    必须修的 bug 伪装成偶发失败，连续几年发现不了）。
+ * ④ 失败即降级：任何一步失败都保留原数据文件不动，把可读信息装进 errors[] 返回，
+ *    不抛未捕获异常（IPC 的 handle 包装器只是最后一道兜底）。
+ *
+ * ── 写盘纪律（与 scripts/sync-rankings.mjs 的 --write 完全一致）──────────────
+ * - 先备份 `<file>.bak-<时间戳>`，再写临时文件、rename 原子替换，绝不让用户看到半个文件；
+ * - **两道守卫，任一不过就拒绝写入**：
+ *   a. 名单有变动（added/removed/tierChanged 非零）—— 名单是招生/择校决策依据，
+ *      变动必须人工确认（第 1 期既定纪律，本期沿用）；
+ *   b. 重算结果与本地数据不是逐字节一致 —— diff 只比校名与档位、不比名次列，
+ *      若 GRAS 内地序与文件所存序号有偏差，直接写会把 gras 列静默改写成一串新数字，
+ *      违反数据文件「不推算、不补位」的自身政策。宁可报差异让人工核对。
+ * - dry-run（默认）只算 diff，绝不碰磁盘。
+ *
+ * ⚠️ 已知局限（2026-10-19 如实记录）：写盘目标是 `getSeedPath('discipline-rankings.json')`
+ * （即应用实际读取的那一份）。dev 态它是仓库里的 public/ 文件、可写；**packaged 态
+ * dist/** 由 electron-builder.yml 打进 app.asar（未列 asarUnpack），asar 内不可写**，
+ * 此时写盘会以可读错误失败、数据文件保持不动，diff 报告仍然有效。
+ * 要在 prod 态真正落盘，需要后续单独一期做「userData 覆盖层 + 读取链优先」或
+ * asarUnpack，不在本期范围。
+ *
+ * 零凭据：软科接口是公开的，本模块不存、不传任何 token。
+ */
+import { net } from 'electron'
+import fs from 'node:fs'
+import {
+  RANKING_ENDPOINTS,
+  computePhase1,
+  deriveChinaMainlandOrder,
+  detectApiError,
+  isAllowedRankingUrl,
+  normalizeBcmr,
+  normalizeBcsr,
+  normalizeGras,
+  normalizeSchoolName,
+  summarizePhase1,
+  type NormalizedBcmr,
+  type NormalizedBcsr,
+  type NormalizedGras,
+  type Phase1School
+} from '../src/lib/rankingSync'
+import { getSeedPath } from './store'
+import type { RankingSyncResult, RankingSyncStatus } from '../src/types'
+
+/** BCMR / GRAS 的榜单年份（与 scripts/sync-rankings.mjs 同值同理由） */
+const YEAR = 2026
+/**
+ * BCSR 的 `target_yr` —— **必须独立于 YEAR**：实测 BCSR 2026 版截至 2026-10-05
+ * 尚未发布，现有 202 所名单用的是 BCSR 2025 版；填 2026 会出现几十条假漂移。
+ */
+const BCSR_TARGET_YEAR = 2025
+/** BCSR 的 `yr`（对比基准年）：必须存在否则报「无效的版本号：0」，但不决定榜单版本 */
+const BCSR_BASELINE_YEAR = 2024
+
+/** 单请求超时（软科实测响应 1~2s，20s 足够宽松又不会卡死成「看起来在跑」） */
+const REQUEST_TIMEOUT_MS = 20_000
+/**
+ * 同步总超时：三榜 × 四专业 = 10 个请求，单请求 20s 的最坏上限是 200s，
+ * 这里取 120s 总闸 —— IPC handler 用它兜底，保证 invoke 绝不可能无超时挂着。
+ */
+export const RANKING_SYNC_TOTAL_TIMEOUT_MS = 120_000
+
+/** 抓取函数形状（默认 Electron net.fetch；测试注入假数据，绝不联网） */
+type RankingFetch = (url: string, init?: RequestInit) => Promise<Response>
+
+/** 数据文件里的一个专业条目（只声明本模块真正读到的字段） */
+interface RawDiscipline {
+  code: string
+  name?: string
+  majorName?: string
+  updatedAt?: string
+  selection?: {
+    phase1Cutoff?: unknown
+    phase1?: { schools?: unknown; counts?: unknown }
+  }
+}
+
+/** 数据文件整体形状（只声明本模块真正读到的字段） */
+interface RawRankingsFile {
+  disciplines?: RawDiscipline[]
+  program101?: unknown
+  updatedAt?: string
+}
+
+/** 名单里一所学校的旧形态（diff 只用到 school / tier 两个字段） */
+interface OldSchool {
+  school: string
+  tier: string
+}
+
+/** 单个专业的 diff 明细 */
+interface DisciplineDiff {
+  code: string
+  name: string
+  added: string[]
+  removed: string[]
+  tierChanged: string[]
+}
+
+/** 依赖注入：落盘三件套 + 清理（默认 node:fs）。测试注入失败实现验证「失败不产生半文件」 */
+export interface RankingSyncIo {
+  copyFileSync: (src: string, dest: string) => void
+  /** 写临时文件（内容已是序列化后的字符串；默认走 node:fs，编码 utf-8） */
+  writeFileSync: (filePath: string, content: string) => void
+  renameSync: (from: string, to: string) => void
+  rmSync: (filePath: string) => void
+}
+
+export interface RankingSyncOptions {
+  /** 是否写盘。默认 false（dry-run：只算 diff，绝不碰数据文件） */
+  write?: boolean
+  /** 注入网络实现（默认 Electron net.fetch）。测试传假数据 */
+  fetchImpl?: RankingFetch
+  /** 数据文件路径（默认 getSeedPath('discipline-rankings.json')）。测试指向临时副本 */
+  dataFilePath?: string
+  /** 单请求超时 ms（默认 20000） */
+  timeoutMs?: number
+  /** 注入时钟（测试用来固定备份名时间戳） */
+  now?: () => Date
+  /** 注入落盘实现（测试用来制造写盘失败） */
+  io?: Partial<RankingSyncIo>
+}
+
+/* ────────────────────────────── 模块级状态（ranking:status 的数据源）───────────────────────────── */
+
+let rankingSyncRunning = false
+let lastRankingSyncResult: RankingSyncResult | null = null
+
+/** 是否正在同步（IPC 互斥锁 + 设置页态） */
+export function isRankingSyncRunning(): boolean {
+  return rankingSyncRunning
+}
+
+/** 上次同步结果 / 状态（内存态，重启后清空） */
+export function getRankingSyncStatus(): RankingSyncStatus {
+  return { running: rankingSyncRunning, last: lastRankingSyncResult }
+}
+
+/* ────────────────────────────── 内部工具 ────────────────────────────── */
+
+/** URL 模板填年份（{year} / {baselineYear} 与第 1 期 RANKING_ENDPOINTS 的占位符一致） */
+function fillUrl(template: string, year: number, baselineYear: number): string {
+  return template
+    .replaceAll('{year}', String(year))
+    .replaceAll('{baselineYear}', String(baselineYear))
+    .replaceAll('{targetYear}', String(year))
+}
+
+function errText(err: unknown): string {
+  return err instanceof Error ? err.message : String(err)
+}
+
+/**
+ * 出网前的最后一道闸：URL 不过白名单就直接抛，**绝不发请求**。
+ * 导出以便测试直接构造「非白名单域名 / 非 https」用例；生产路径一律经 runRankingSync。
+ */
+export function assertAllowedRankingUrl(url: string): void {
+  if (!isAllowedRankingUrl(url)) {
+    throw new Error(`URL 未通过白名单校验（已拒绝请求）：${url}`)
+  }
+}
+
+/** 带超时的 JSON 抓取：AbortController + Promise.race 双保险 */
+async function fetchJson(
+  fetchImpl: RankingFetch,
+  which: string,
+  url: string,
+  timeoutMs: number
+): Promise<unknown> {
+  const ctl = new AbortController()
+  const timer = setTimeout(() => ctl.abort(), timeoutMs)
+  try {
+    const inflight = fetchImpl(url, {
+      signal: ctl.signal,
+      headers: {
+        // 实测不带 UA / Referer 时软科会拒绝或返回参数错误（第 1 期结论）
+        'User-Agent': 'Mozilla/5.0',
+        Referer: 'https://www.shanghairanking.cn/',
+        Accept: 'application/json'
+      }
+    })
+    // 超时竞速先到者胜；晚到的 rejection 不能变成 unhandled rejection
+    inflight.catch(() => {})
+    const res = await Promise.race([
+      inflight,
+      new Promise<never>((_resolve, reject) => {
+        setTimeout(() => reject(new Error(`${which} 请求超时（>${Math.round(timeoutMs / 1000)}s）`)), timeoutMs)
+      })
+    ])
+    if (!res.ok) throw new Error(`HTTP ${res.status}${res.statusText ? ` ${res.statusText}` : ''}`)
+    return await res.json()
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+/**
+ * 抓一榜：白名单 → 抓取 → detectApiError 三道闸，失败抛**可读**错误。
+ * 参数配错（detectApiError 的 'param'）与网络失败在这里就分流，调用方原样收进 errors[]。
+ */
+export async function fetchRanking(
+  fetchImpl: RankingFetch,
+  which: 'BCMR' | 'BCSR' | 'GRAS',
+  url: string,
+  timeoutMs: number
+): Promise<unknown> {
+  assertAllowedRankingUrl(url)
+  let json: unknown
+  try {
+    json = await fetchJson(fetchImpl, which, url, timeoutMs)
+  } catch (err) {
+    throw new Error(`网络失败：${errText(err)}`)
+  }
+  // ★ HTTP 200 不代表成功：软科对参数错误也返回 200 + {code:-1,msg}
+  const apiErr = detectApiError(json)
+  if (apiErr) {
+    throw new Error(`参数配错（这是代码 bug，不是网络问题）：${apiErr.message} —— URL=${url}`)
+  }
+  return json
+}
+
+/** 两份名单的差异（按归一化校名做键，与全半角括号无关） */
+function diffSchools(
+  code: string,
+  name: string,
+  oldList: readonly OldSchool[],
+  newList: readonly Phase1School[]
+): DisciplineDiff {
+  const key = (s: string): string => normalizeSchoolName(s).toLowerCase()
+  const oldMap = new Map(oldList.map((s) => [key(s.school), s]))
+  const newMap = new Map(newList.map((s) => [key(s.school), s]))
+  const added: string[] = []
+  const removed: string[] = []
+  const tierChanged: string[] = []
+  for (const [k, s] of newMap) if (!oldMap.has(k)) added.push(s.school)
+  for (const [k, oldS] of oldMap) {
+    const newS = newMap.get(k)
+    if (!newS) {
+      removed.push(oldS.school)
+      continue
+    }
+    if (oldS.tier !== newS.tier) tierChanged.push(`${oldS.school}: ${oldS.tier} → ${newS.tier}`)
+  }
+  return { code, name, added, removed, tierChanged }
+}
+
+/**
+ * 备份 + 原子写盘。先备份再写临时文件再 rename；中途失败清理临时文件并上抛，
+ * 原数据文件始终保持完整（rename 未执行 = 原文件一个字节都没动）。
+ */
+function writeDataFile(
+  dataFilePath: string,
+  raw: RawRankingsFile,
+  outcomes: ReadonlyArray<{ code: string; schools: Phase1School[]; counts: Record<string, number> }>,
+  nowIso: string,
+  io: RankingSyncIo
+): void {
+  const stamp = nowIso.replace(/[:.]/g, '-')
+  const backupPath = `${dataFilePath}.bak-${stamp}`
+  const tmpPath = `${dataFilePath}.tmp-${stamp}`
+
+  // ① 先备份（写坏了好回滚）
+  io.copyFileSync(dataFilePath, backupPath)
+
+  const next = JSON.parse(JSON.stringify(raw)) as RawRankingsFile
+  const today = nowIso.slice(0, 10)
+  for (const outcome of outcomes) {
+    const d = next.disciplines?.find((x) => x.code === outcome.code)
+    if (!d) continue
+    if (!d.selection) d.selection = {}
+    if (!d.selection.phase1) d.selection.phase1 = {}
+    d.selection.phase1.schools = outcome.schools
+    d.selection.phase1.counts = outcome.counts
+    d.updatedAt = today
+  }
+  next.updatedAt = today
+
+  // ② 临时文件 → rename 原子替换
+  try {
+    io.writeFileSync(tmpPath, JSON.stringify(next, null, 2))
+    io.renameSync(tmpPath, dataFilePath)
+  } catch (err) {
+    // 清理残留临时文件；失败也无所谓——它本来就不是用户可见的那一份
+    try {
+      io.rmSync(tmpPath)
+    } catch {
+      /* 清理失败不影响原文件 */
+    }
+    throw err
+  }
+}
+
+/** 重算结果与本地数据是否**逐字节一致**（schools 数组的 JSON 序列化比较） */
+function schoolsIdentical(oldSchools: unknown, newSchools: readonly Phase1School[]): boolean {
+  return JSON.stringify(oldSchools ?? []) === JSON.stringify(newSchools)
+}
+
+/* ────────────────────────────── 主入口 ────────────────────────────── */
+
+/** 同步主体（互斥锁 / 状态记录 / 兜底 catch 都在外层 runRankingSync） */
+async function runRankingSyncInner(options: RankingSyncOptions): Promise<RankingSyncResult> {
+  const {
+    write = false,
+    fetchImpl = (url, init) => net.fetch(url, init),
+    dataFilePath = getSeedPath('discipline-rankings.json'),
+    timeoutMs = REQUEST_TIMEOUT_MS,
+    now = () => new Date()
+  } = options
+  const io: RankingSyncIo = {
+    copyFileSync: options.io?.copyFileSync ?? fs.copyFileSync,
+    writeFileSync: options.io?.writeFileSync ?? fs.writeFileSync,
+    renameSync: options.io?.renameSync ?? fs.renameSync,
+    // force：临时文件可能压根没写成功（写失败路径），不存在时不能抛
+    rmSync: options.io?.rmSync ?? ((p: string) => fs.rmSync(p, { force: true }))
+  }
+
+  const errors: string[] = []
+  const details: DisciplineDiff[] = []
+
+  // ① 读数据文件（失败 → 保留原文件，可读错误）
+  let raw: RawRankingsFile
+  try {
+    const text = fs.readFileSync(dataFilePath, 'utf-8')
+    const parsed = JSON.parse(text) as unknown
+    if (!parsed || typeof parsed !== 'object' || !Array.isArray((parsed as RawRankingsFile).disciplines)) {
+      return fail('数据文件结构异常（缺 disciplines 数组），已保留原文件', errors, now)
+    }
+    raw = parsed as RawRankingsFile
+  } catch (err) {
+    return fail(`数据文件读取失败：${errText(err)}`, errors, now)
+  }
+
+  const byCode = new Map<string, RawDiscipline>()
+  for (const d of raw.disciplines ?? []) {
+    if (d && typeof d.code === 'string') byCode.set(d.code, d)
+  }
+
+  // ② 逐专业：抓三榜 → 归一化 → 派生内地序 → 截断 → computePhase1 → diff
+  const outcomes: Array<{ code: string; schools: Phase1School[]; counts: Record<string, number> }> = []
+  for (const ep of RANKING_ENDPOINTS) {
+    const oldD = byCode.get(ep.code)
+    const cutoff = oldD?.selection?.phase1Cutoff
+    if (!oldD || typeof cutoff !== 'number' || !Number.isFinite(cutoff)) {
+      errors.push(`${ep.code}：数据文件缺少该专业或 selection.phase1Cutoff`)
+      continue
+    }
+
+    let bcmrAll: NormalizedBcmr[] = []
+    try {
+      bcmrAll = normalizeBcmr(
+        await fetchRanking(fetchImpl, 'BCMR', fillUrl(ep.bcmrUrl, YEAR, BCSR_BASELINE_YEAR), timeoutMs)
+      )
+    } catch (err) {
+      errors.push(`${ep.code} BCMR：${errText(err)}`)
+    }
+
+    let bcsrAll: NormalizedBcsr[] = []
+    try {
+      bcsrAll = normalizeBcsr(
+        await fetchRanking(fetchImpl, 'BCSR', fillUrl(ep.bcsrUrl, BCSR_TARGET_YEAR, BCSR_BASELINE_YEAR), timeoutMs)
+      )
+    } catch (err) {
+      errors.push(`${ep.code} BCSR：${errText(err)}`)
+    }
+
+    // GRAS：0839 / 0816 无对应学科（端点为空串）→ 整体置 null，不借邻接学科冒充
+    let grasList: Awaited<ReturnType<typeof deriveChinaMainlandOrder>> = []
+    if (ep.grasUrl !== '') {
+      try {
+        const grasAll: NormalizedGras[] = normalizeGras(
+          await fetchRanking(fetchImpl, 'GRAS', fillUrl(ep.grasUrl, YEAR, BCSR_BASELINE_YEAR), timeoutMs)
+        )
+        // 不传 mode → 走默认的 'mainland' 口径（中国内地累计序号，见第 1 期注释）
+        grasList = deriveChinaMainlandOrder(grasAll)
+      } catch (err) {
+        errors.push(`${ep.code} GRAS：${errText(err)}`)
+      }
+    }
+
+    // ★ 数据文件里三榜的 list 都是按 cutoff 截断的，不是全量榜单（第 1 期实测结论），
+    //   这里必须同样先截断再喂 computePhase1，否则 cutoff 外的院校会带着评级进索引。
+    const bcmrT = bcmrAll.filter((r) => r.rank <= cutoff)
+    const bcsrT = bcsrAll.filter((r) => r.rank <= cutoff)
+    const grasT = grasList.filter((r) => r.order <= cutoff)
+
+    let schools: Phase1School[]
+    try {
+      schools = computePhase1(
+        {
+          code: ep.code,
+          selection: { phase1Cutoff: cutoff },
+          bcmr: { list: bcmrT },
+          bcsr: { list: bcsrT },
+          gras: { chinaMainlandOrder: grasT }
+        },
+        raw.program101 ?? null
+      )
+    } catch (err) {
+      errors.push(`${ep.code} 名单重算失败：${errText(err)}`)
+      continue
+    }
+
+    outcomes.push({ code: ep.code, schools, counts: summarizePhase1(schools) })
+    const oldSchools = (oldD.selection?.phase1?.schools ?? []) as OldSchool[]
+    details.push(diffSchools(ep.code, ep.majorName ?? ep.code, oldSchools, schools))
+  }
+
+  const added = details.reduce((a, d) => a + d.added.length, 0)
+  const removed = details.reduce((a, d) => a + d.removed.length, 0)
+  const tierChanged = details.reduce((a, d) => a + d.tierChanged.length, 0)
+  const diffTotal = added + removed + tierChanged
+  const base = { added, removed, tierChanged, errors, finishedAt: now().toISOString() }
+
+  // ③ 有失败 → 绝不写盘（与第 1 期脚本一致：失败轮次不产出半份数据）
+  if (errors.length > 0) {
+    return {
+      ...base,
+      ok: false,
+      wrote: false,
+      blockedByDiff: false,
+      message: `同步失败（${errors.length} 项），数据文件未改动：${errors[0]}`
+    }
+  }
+
+  // ④ dry-run：只报 diff
+  if (!write) {
+    return {
+      ...base,
+      ok: true,
+      wrote: false,
+      blockedByDiff: false,
+      message:
+        diffTotal === 0
+          ? '核对完成：三榜名单与本地数据零差异'
+          : `核对完成：发现 ${added} 所新增 / ${removed} 所移除 / ${tierChanged} 所档位变化（dry-run 未写盘）`
+    }
+  }
+
+  // ⑤ 拒绝自动写入的两道守卫（第 1 期既定纪律 + 本期补的第二道）：
+  //    a. 名单有变动（校名集合 / 档位）→ 变动必须人工确认；
+  //    b. 重算结果与本地数据不是逐字节一致 → **同样不写**。
+  //       为什么加 b：diff 只比校名与档位、不比名次列。GRAS 内地序若与文件里存的
+  //       序号有偏差（口径 / 并列差异），直接写会把 `gras` 列静默改写成一串新数字 ——
+  //       数据文件的政策是「只登记可核查的原始榜单数据；不推算、不补位」，
+  //       静默改名次列正是它明令禁止的行为。宁可报差异让人工核对，不悄悄改数。
+  const rankShiftCodes: string[] = []
+  for (const outcome of outcomes) {
+    const oldD = byCode.get(outcome.code)
+    if (!schoolsIdentical(oldD?.selection?.phase1?.schools, outcome.schools)) {
+      rankShiftCodes.push(outcome.code)
+    }
+  }
+  if (diffTotal > 0 || rankShiftCodes.length > 0) {
+    const reason =
+      diffTotal > 0
+        ? `名单变动（${added} 新增 / ${removed} 移除 / ${tierChanged} 档位变化）`
+        : `重算结果与本地数据不一致（${rankShiftCodes.join('、')} 的名次列有差异）`
+    return {
+      ...base,
+      ok: true,
+      wrote: false,
+      blockedByDiff: true,
+      message: `${reason}，已保留原文件，请人工核对后再落盘`
+    }
+  }
+
+  // ⑥ 零差异且逐字节一致 → 备份 + 原子写
+  try {
+    writeDataFile(dataFilePath, raw, outcomes, base.finishedAt, io)
+  } catch (err) {
+    return {
+      ...base,
+      ok: false,
+      wrote: false,
+      blockedByDiff: false,
+      message: `写盘失败：${errText(err)}（数据文件未改动）`
+    }
+  }
+  return {
+    ...base,
+    ok: true,
+    wrote: true,
+    blockedByDiff: false,
+    message: '同步完成：三榜名单零差异，数据文件已核对并更新日期'
+  }
+}
+
+/** 快速失败结果（读盘阶段） */
+function fail(reason: string, errors: string[], now: () => Date): RankingSyncResult {
+  return {
+    ok: false,
+    wrote: false,
+    blockedByDiff: false,
+    added: 0,
+    removed: 0,
+    tierChanged: 0,
+    errors: [reason, ...errors],
+    finishedAt: now().toISOString(),
+    message: `同步失败：${reason}`
+  }
+}
+
+/**
+ * 跑一次软科三榜同步。**绝不抛出未捕获异常**：任何失败都转成 ok:false + errors[]。
+ * @param options write=true 才可能碰磁盘（且仅在名单零变化时）；默认 dry-run
+ */
+export async function runRankingSync(options: RankingSyncOptions = {}): Promise<RankingSyncResult> {
+  if (rankingSyncRunning) {
+    // 互斥：同步是重网络操作，绝不并发叠加（IPC handler 也会先查 isRankingSyncRunning）
+    const result: RankingSyncResult = {
+      ok: false,
+      wrote: false,
+      blockedByDiff: false,
+      added: 0,
+      removed: 0,
+      tierChanged: 0,
+      errors: ['同步正在进行中'],
+      finishedAt: new Date().toISOString(),
+      message: '院校数据同步正在进行中，请稍候'
+    }
+    lastRankingSyncResult = result
+    return result
+  }
+  rankingSyncRunning = true
+  try {
+    const result = await runRankingSyncInner(options)
+    lastRankingSyncResult = result
+    return result
+  } catch (err) {
+    // 最后一道兜底：inner 已经尽量自洽，这里防的是未预期异常逃逸到 IPC
+    const result: RankingSyncResult = {
+      ok: false,
+      wrote: false,
+      blockedByDiff: false,
+      added: 0,
+      removed: 0,
+      tierChanged: 0,
+      errors: [`同步异常：${errText(err)}`],
+      finishedAt: new Date().toISOString(),
+      message: `同步失败：${errText(err)}（数据文件未改动）`
+    }
+    lastRankingSyncResult = result
+    return result
+  } finally {
+    rankingSyncRunning = false
+  }
+}

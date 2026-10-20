@@ -203,8 +203,13 @@ export function getResourcePath(rel: string): string {
  * 不受我们 CSP 的 `default-src 'self'` 约束，CSP 只拦资源不拦顶层导航目标）。
  * 链条凑齐就是「远程页面 + 本机全部 IPC」，属于 Electron 最经典的提权路径。
  *
- * 本应用**零远程内容**（全仓唯一网络调用是 themeimg 的本地 file:// 读取；
- * 外链一律走 uni:openLink → shell.openExternal 交给系统浏览器），
+ * 本应用**近乎零远程内容**：主进程有且仅有一个出网点 —— V4.18 第 2 期的
+ * 「软科三榜年度同步」（electron/rankingSync.ts，net.fetch，域名白名单
+ * www.shanghairanking.cn + 仅 https + 20s 单请求超时 + 失败静默降级保留原文件，
+ * 由设置页「同步院校数据」手动触发）。它拉的是公开榜单 JSON、不存凭据，
+ * 且渲染层 CSP 是 default-src 'self'，同步逻辑因此只能放在主进程。
+ * 除此之外全仓零出网：themeimg 只是本地 file:// 读取，外链一律走
+ * uni:openLink → shell.openExternal 交给系统浏览器。
  * 所以这里可以、也应当一律拒绝：
  *   - `setWindowOpenHandler` 一律 deny（应用内没有任何需要新窗口的场景）；
  *   - `will-navigate` 只放行「同 URL 重载」（dev 态 vite HMR 会触发 reload）。
