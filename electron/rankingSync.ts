@@ -11,9 +11,10 @@
  *
  * ── 出网安全边界（沿用 main.ts handleThemeImgRequest 的风格：显式白名单 + 失败即拒）──
  * ① 每个请求发出前过 `isAllowedRankingUrl`（第 1 期纯函数层）：域名白名单
- *    www.shanghairanking.cn、只允许 https、真解析 URL 做全等比较（不用 includes，
- *    挡 `https://evil.com/www.shanghairanking.cn` 这类子串混淆）。不过白名单
- *    直接拒绝，绝不发请求。
+ *    www.shanghairanking.cn、只允许 https、只放行默认 443 端口、真解析 URL 做全等比较
+ *    （不用 includes，挡 `https://evil.com/www.shanghairanking.cn` 这类子串混淆）。
+ *    不过白名单直接拒绝，绝不发请求；且抓取显式 `redirect:'manual'`，3xx 按失败处理 ——
+ *    白名单只校验发出前的 URL，302 后的目标从未校验，绝不静默跟随（QA 条件 3）。
  * ② 单请求 20s 超时：AbortController + Promise.race 双保险 —— net.fetch 若忽略
  *    signal 也不会把同步挂死。
  * ③ 响应一律过 `detectApiError`：软科对参数错误**也返回 HTTP 200** + {code:-1}，
@@ -80,7 +81,9 @@ const REQUEST_TIMEOUT_MS = 20_000
  */
 export const RANKING_SYNC_TOTAL_TIMEOUT_MS = 120_000
 
-/** 抓取函数形状（默认 Electron net.fetch；测试注入假数据，绝不联网） */
+/** 抓取函数形状（默认 Electron net.fetch；测试注入假数据，绝不联网）。
+ *  init 收 signal / redirect / headers 三件（见 fetchJson）—— 测试可断言
+ *  `init.redirect === 'manual'`，锁住「禁止重定向」这条出网边界。 */
 type RankingFetch = (url: string, init?: RequestInit) => Promise<Response>
 
 /** 数据文件里的一个专业条目（只声明本模块真正读到的字段） */
@@ -180,7 +183,15 @@ export function assertAllowedRankingUrl(url: string): void {
   }
 }
 
-/** 带超时的 JSON 抓取：AbortController + Promise.race 双保险 */
+/**
+ * 带超时的 JSON 抓取：AbortController + Promise.race 双保险。
+ *
+ * ★ QA 条件 3 修：`redirect: 'manual'` —— 显式禁止重定向。
+ *   Chromium net.fetch 默认 `redirect: 'follow'`，而白名单只校验**发出前**的 URL：
+ *   一次 302 就能把请求带去从未过白名单的站点。选 (a) manual + 3xx 按失败处理，
+ *   而不是 (b) 事后复核 `res.url`：软科接口实测从不返回 3xx，(a) 零功能损失；
+ *   且 opaque 重定向响应的 `url` 是空串，(b) 在真实 net.fetch 下反而拿不到最终 URL。
+ */
 async function fetchJson(
   fetchImpl: RankingFetch,
   which: string,
@@ -192,6 +203,7 @@ async function fetchJson(
   try {
     const inflight = fetchImpl(url, {
       signal: ctl.signal,
+      redirect: 'manual',
       headers: {
         // 实测不带 UA / Referer 时软科会拒绝或返回参数错误（第 1 期结论）
         'User-Agent': 'Mozilla/5.0',
@@ -204,9 +216,20 @@ async function fetchJson(
     const res = await Promise.race([
       inflight,
       new Promise<never>((_resolve, reject) => {
-        setTimeout(() => reject(new Error(`${which} 请求超时（>${Math.round(timeoutMs / 1000)}s）`)), timeoutMs)
+        // 秒数至少显示 1（QA 条件 2）：Math.round(600/1000) === 0 会让文案变成「>0s」，
+        // 用户无法理解「超时了但显示 >0 秒」；默认生产值 20000ms 仍显示「>20s」不受影响。
+        setTimeout(
+          () => reject(new Error(`${which} 请求超时（>${Math.max(1, Math.round(timeoutMs / 1000))}s）`)),
+          timeoutMs
+        )
       })
     ])
+    // redirect:'manual' 下 3xx 不再被自动跟随：opaque 重定向响应
+    //（type='opaqueredirect'、status=0）与直接透出 3xx 状态码的实现都按失败处理 ——
+    // 白名单只校验发出前的 URL，跳转目标从未校验，绝不静默跟去未校验站点。
+    if (res.type === 'opaqueredirect' || (res.status >= 300 && res.status < 400)) {
+      throw new Error(`${which} 返回 3xx 重定向（已按白名单策略拒绝跟随）`)
+    }
     if (!res.ok) throw new Error(`HTTP ${res.status}${res.statusText ? ` ${res.statusText}` : ''}`)
     return await res.json()
   } finally {
@@ -234,7 +257,13 @@ export async function fetchRanking(
   // ★ HTTP 200 不代表成功：软科对参数错误也返回 200 + {code:-1,msg}
   const apiErr = detectApiError(json)
   if (apiErr) {
-    throw new Error(`参数配错（这是代码 bug，不是网络问题）：${apiErr.message} —— URL=${url}`)
+    // 按 kind 分流文案（QA 条件 5 附带项）：param 是「参数配错（代码 bug）」；
+    // shape 按 detectApiError（src/lib/rankingSync.ts）的定义是「接口改版或返回被劫持」——
+    // 旧文案把 shape 也说成「参数配错」会误导排查方向，这里按 kind 分开说。
+    if (apiErr.kind === 'param') {
+      throw new Error(`参数配错（这是代码 bug，不是网络问题）：${apiErr.message} —— URL=${url}`)
+    }
+    throw new Error(`接口结构异常（可能是接口改版或返回被劫持）：${apiErr.message} —— URL=${url}`)
   }
   return json
 }

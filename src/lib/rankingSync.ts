@@ -167,16 +167,23 @@ export const ALLOWED_HOST = 'www.shanghairanking.cn'
  * 「向任意站点发请求并解析其 JSON」的跳板。用 `new URL()` 解析出 `hostname`
  * 再全等比较，才是真正的 SSRF 护栏。
  *
- * 三条判定（全满足才返回 true）：
+ * 四条判定（全满足才返回 true）：
  *  1. 能被 `new URL()` 成功解析（相对路径、非法字符 → 抛错 → false）
  *  2. `protocol === 'https:'` —— 拒绝 http 明文
  *  3. `hostname === 'www.shanghairanking.cn'` —— **全等**，不做后缀/子域宽松匹配
+ *  4. 端口只放行 https 默认端口：`u.port` 为空串（无显式端口）或 `'443'`
  *
  * 关于第 3 条为什么不放行裸域 `shanghairanking.cn`：
  * 实测软科接口在 `www.` 下可用；裸域虽属同一主体，但放宽成「等于或以点结尾的后缀」
  * 会让`attacker-shanghairanking.cn` 这类**前缀混淆域名**通过（`endsWith` 判断
  * `'attacker-shanghairanking.cn'.endsWith('shanghairanking.cn')` 为真）。
  * 白名单宁可收紧 —— 少一条可用 URL只是多写一条常量，放宽则是一类真实漏洞。
+ *
+ * 关于第 4 条为什么拒绝非 443 端口（QA 条件 4，用户拍板）：
+ * `RANKING_ENDPOINTS` 的 10 个端点 URL 全都不带端口（即默认 443），拒绝非标端口
+ * 不影响任何真实请求，却挡掉「白名单主机 + 非标端口」这类从未被校验过的出网目标
+ * （如 `https://www.shanghairanking.cn:8443`）。注意 `u.port` 对无显式端口的 URL
+ * 返回**空字符串**、对显式 `:443` 返回 `'443'`，两者都必须放行。
  */
 export function isAllowedRankingUrl(url: string): boolean {
   if (typeof url !== 'string' || url === '') return false
@@ -187,7 +194,9 @@ export function isAllowedRankingUrl(url: string): boolean {
     return false // 非法 URL / 相对路径 → 直接拒
   }
   if (u.protocol !== 'https:') return false
-  return u.hostname === ALLOWED_HOST
+  if (u.hostname !== ALLOWED_HOST) return false
+  // 端口只放行 https 默认端口：无显式端口（空串）或显式 :443；:8443 等非标端口一律拒
+  return u.port === '' || u.port === '443'
 }
 
 /* ───────────────────────二之二、接口业务错误的分类识别 ─────────────────────── */

@@ -457,7 +457,9 @@ describe('isAllowedRankingUrl · 真解析 URL 的 SSRF 护栏', () => {
     `https://${ALLOWED_HOST}/api/pub/v1/bcmr/rank?year=2026&majorCode=080703`,
     `https://${ALLOWED_HOST}/rankings/bcsr/2025`,
     `https://${ALLOWED_HOST}`,
-    `https://${ALLOWED_HOST}/?x=1#frag`
+    `https://${ALLOWED_HOST}/?x=1#frag`,
+    // QA 条件 4：无显式端口与显式 :443 两种形态都放行（10 个端点全是不带端口的第一种形态）
+    `https://${ALLOWED_HOST}:443/api/pub/v1/bcmr/rank?year=2026&majorCode=080703`
   ])('放行合法 URL：%s', (url) => {
     expect(isAllowedRankingUrl(url)).toBe(true)
   })
@@ -492,6 +494,21 @@ describe('isAllowedRankingUrl · 真解析 URL 的 SSRF 护栏', () => {
     ['file:///C:/Windows/win.ini', 'file 协议']
   ])('拒绝非法输入：%s（%s）', (url) => {
     expect(isAllowedRankingUrl(url)).toBe(false)
+  })
+
+  it('★ 端口只放行 https 默认端口：无显式端口 / :443 放行，非标端口（:8443 等）拒绝', () => {
+    // QA 条件 4（用户拍板）：10 个端点 URL 全都不带端口（即默认 443），
+    // 拒绝非标端口是零成本加固。注意 u.port 对无显式端口返回空字符串、
+    // 对 :443 返回 '443' —— 两种形态都必须放行，这里同时锁住。
+    expect(isAllowedRankingUrl(`https://${ALLOWED_HOST}/api/pub/v1/bcmr/rank?year=2026`)).toBe(true)
+    expect(isAllowedRankingUrl(`https://${ALLOWED_HOST}:443/api/pub/v1/bcmr/rank?year=2026`)).toBe(true)
+    // 非标端口一律拒（含 QA 实测放行过的 :8443）
+    expect(isAllowedRankingUrl(`https://${ALLOWED_HOST}:8443/api/pub/v1/bcmr/rank?year=2026`)).toBe(false)
+    expect(isAllowedRankingUrl(`https://${ALLOWED_HOST}:80/api/pub/v1/bcmr/rank`)).toBe(false)
+    expect(isAllowedRankingUrl(`https://${ALLOWED_HOST}:44300/api/pub/v1/bcmr/rank`)).toBe(false)
+    // 非标端口 + 非 https / 非白名单主机的组合同样拒（判定相互独立，不互相放行）
+    expect(isAllowedRankingUrl(`http://${ALLOWED_HOST}:8443/api/pub/v1/bcmr/rank`)).toBe(false)
+    expect(isAllowedRankingUrl(`https://evil.com:8443/api/pub/v1/bcmr/rank`)).toBe(false)
   })
 
   it('RANKING_ENDPOINTS 里所有非空 URL 都必须通过白名单校验', () => {
@@ -1208,6 +1225,9 @@ describe('第二轮·端点常量已按实测参数固化', () => {
         if (!tpl) continue
         const url = tpl.replace('{year}', '2026').replace('{baselineYear}', '2024')
         expect(isAllowedRankingUrl(url), `${url} 必须通过白名单`).toBe(true)
+        // QA 条件 4：端口判定收紧后，10 个端点必须仍全部放行 —— 它们全都不带端口
+        //（即默认 443），这里显式钉死「无显式端口」这个形态，防止有人给端点加端口。
+        expect(new URL(url).port, `${url} 不应带端口`).toBe('')
         filled.push(url)
       }
     }
