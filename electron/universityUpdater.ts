@@ -7,7 +7,19 @@
  */
 import { isValidDateStr, todayStr } from '../src/lib/dateUtils'
 import type { UniversityState } from '../src/types'
-import type { StoreService } from './store'
+
+/**
+ * 本模块真正用到的存储能力（**结构化子集**）。
+ *
+ * 为什么不用完整的 `StoreService`：那是个 60+ 方法的大类，单测里造假实现要填 60 个方法，
+ * 于是「为了能测而写一堆无用代码」。这里只声明**实际用到的那三个**，
+ * 真实的 `StoreService` 天然满足（结构化类型），单测也能用三行假实现。
+ */
+export interface UniversityStateStore {
+  resolveDisciplineCode: (code?: string) => string
+  readUniversityState: (code?: string) => UniversityState
+  writeUniversityState: (state: UniversityState, code?: string) => void
+}
 
 /** 年度更新触发日：每年 9 月 1 日（QS 6 月发布、软科 10 月发布，9/1 起提示一次） */
 const REFRESH_MONTH_DAY = '09-01'
@@ -18,7 +30,7 @@ const REFRESH_MONTH_DAY = '09-01'
  * @param dateStr 本地日期 'YYYY-MM-DD'；缺省用今天
  */
 export function runDailyJobs(
-  store: StoreService,
+  store: UniversityStateStore,
   dateStr?: string,
   code?: string
 ): UniversityState {
@@ -50,7 +62,7 @@ export function runDailyJobs(
  *   handler 在同步成功（ok 且未被 blockedByDiff 拦截）时调用，提示条随之关闭。
  *   年度刷新判定（runDailyJobs）本身未动，一年一次的「可能过期」提醒仍在。
  */
-export function clearRefreshDue(store: StoreService, code?: string): UniversityState {
+export function clearRefreshDue(store: UniversityStateStore, code?: string): UniversityState {
   const resolved = store.resolveDisciplineCode(code)
   const state = store.readUniversityState(resolved)
   const next: UniversityState = { ...state, qsRefreshDue: false, lastLibraryUpdatedAt: new Date().toISOString().slice(0, 10) }

@@ -48,6 +48,7 @@ import type {
   PinDuration,
   Quote,
   QuoteTopic,
+  RankingSyncResult,
   Settings,
   SoundId,
   TermSettings,
@@ -747,20 +748,32 @@ const SettingsView: React.FC<SettingsViewProps> = ({
    *
    * ★ 传 write=true：这是用户的**显式动作**，才允许在名单零变化时落盘；
    *   名单有变动时主进程按第 1 期守卫拒绝写入（blockedByDiff），原文件不动。
+   * ★ V4.19 两步确认：`confirmed=false`（首次点击）= 只拿到 diff 清单，
+   *   由子组件展示给用户核对；用户点「确认写入」后以 `confirmed=true` 再调一次，
+   *   守卫才放行。守卫只认 confirmed —— 所以**必须先让用户看到 diff**。
    * ★ 同步可能耗时数秒：主进程侧有 120s 总超时兜底，invoke 不会无超时挂着；
    *   按钮自身也有「同步中…」置灰态防连点。
    * ★ 同步成功后主进程会 clearRefreshDue + 广播 uni:updated，这里再 refresh 一次
    *   让提示条与「上次更新」日期立即跟上（refreshUniLibrary 幂等，失败只弹错误）。
+   *
+   * @param confirmed 用户是否已在 UI 上核对过 diff 清单并显式确认。
+   * @returns 本次同步结果（含 `details` 逐专业 diff 清单），
+   *   供子组件决定是否展示「确认写入」面板。抛错时已弹 snackbar。
    */
-  const handleRankingSync = useCallback(async (): Promise<void> => {
-    try {
-      const r = await rankingSync(true)
-      await refreshUniLibrary()
-      onSnackbar(r.message, r.ok ? 'success' : 'error')
-    } catch (err) {
-      onSnackbar(ipcErrorMessage(err), 'error')
-    }
-  }, [onSnackbar, refreshUniLibrary])
+  const handleRankingSync = useCallback(
+    async (confirmed = false): Promise<RankingSyncResult> => {
+      try {
+        const r = await rankingSync(true, confirmed)
+        await refreshUniLibrary()
+        onSnackbar(r.message, r.ok ? 'success' : 'error')
+        return r
+      } catch (err) {
+        onSnackbar(ipcErrorMessage(err), 'error')
+        throw err
+      }
+    },
+    [onSnackbar, refreshUniLibrary]
+  )
 
   /**
    * V3.4：新增一所院校（写当前专业的用户库）。

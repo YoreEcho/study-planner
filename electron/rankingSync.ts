@@ -33,17 +33,28 @@
  *      违反数据文件「不推算、不补位」的自身政策。宁可报差异让人工核对。
  * - dry-run（默认）只算 diff，绝不碰磁盘。
  *
- * ⚠️ 已知局限（2026-10-19 如实记录）：写盘目标是 `getSeedPath('discipline-rankings.json')`
- * （即应用实际读取的那一份）。dev 态它是仓库里的 public/ 文件、可写；**packaged 态
- * dist/** 由 electron-builder.yml 打进 app.asar（未列 asarUnpack），asar 内不可写**，
- * 此时写盘会以可读错误失败、数据文件保持不动，diff 报告仍然有效。
- * 要在 prod 态真正落盘，需要后续单独一期做「userData 覆盖层 + 读取链优先」或
- * asarUnpack，不在本期范围。
+ * ── 落盘位置（V4.19 修正：asar 只读 → userData 覆盖层）────────────────────────
+ * 随包种子 `dist/discipline-rankings.json` 在 packaged 态位于 app.asar 内、**不可写**，
+ * 所以「写盘目标 = 应用实际读取的那一份」在 prod 态是做不到的（V4.18 期的已知局限）。
+ * 现改为**读写分离 + 覆盖层**：
+ *   - 读：`resolveReadablePath()` = userData 覆盖层优先 → 种子回退；
+ *   - 写：**只写 userData 覆盖层**（`getUserDataPath()`），种子文件一个字节都不碰。
+ * 于是「人工确认后落盘」在 prod 态真正可用，且应用升级换新种子不会覆盖用户已确认的数据。
+ *
+ * ── 两步确认写盘纪律（守卫从「绝不写」改为「默认不写」）──────────────────────
+ * - 第一步（默认）：`write=false` 只算 diff，绝不碰磁盘；UI 展示 diff 供人工核对。
+ * - 第二步：`write=true` **且** `confirmed=true` —— 用户在看过 diff 后显式确认，
+ *   才允许写入覆盖层；守卫（名单有变动 / 名次列不一致）在 confirmed 下不再拦截。
+ * - `write=true` 但 `confirmed=false`（缺省）→ 仍然按原守卫拒绝写入，
+ *   返回 blockedByDiff=true，**旧行为零变化**，老调用方与既有测试全部照常。
+ * - 无论哪条路径：先备份（仅当目标已存在）→ 临时文件 → rename 原子替换；
+ *   种子只读、备份落在覆盖层同目录（userData/data/*.bak-<时间戳>），用户可自行清理。
  *
  * 零凭据：软科接口是公开的，本模块不存、不传任何 token。
  */
 import { net } from 'electron'
 import fs from 'node:fs'
+import path from 'node:path'
 import {
   RANKING_ENDPOINTS,
   computePhase1,
@@ -60,8 +71,11 @@ import {
   type NormalizedGras,
   type Phase1School
 } from '../src/lib/rankingSync'
-import { getSeedPath } from './store'
-import type { RankingSyncResult, RankingSyncStatus } from '../src/types'
+import { getUserDataPath, resolveReadablePath } from './store'
+import type { DisciplineDiff, RankingSyncResult, RankingSyncStatus } from '../src/types'
+
+/** 证据库文件名（相对种子根/ 覆盖层根，同一相对路径两处共用） */
+const REL = 'discipline-rankings.json'
 
 /** BCMR / GRAS 的榜单年份（与 scripts/sync-rankings.mjs 同值同理由） */
 const YEAR = 2026
@@ -111,31 +125,39 @@ interface OldSchool {
   tier: string
 }
 
-/** 单个专业的 diff 明细 */
-interface DisciplineDiff {
-  code: string
-  name: string
-  added: string[]
-  removed: string[]
-  tierChanged: string[]
-}
+/* 单个专业的 diff 明细（DisciplineDiff）已改从 src/types.ts 导入：渲染层两步确认 UI 要用它展示核对清单 */
 
-/** 依赖注入：落盘三件套 + 清理（默认 node:fs）。测试注入失败实现验证「失败不产生半文件」 */
+/** 依赖注入：落盘三件套 + 清理 + 存在性判断（默认 node:fs）。测试注入失败实现验证「失败不产生半文件」 */
 export interface RankingSyncIo {
   copyFileSync: (src: string, dest: string) => void
   /** 写临时文件（内容已是序列化后的字符串；默认走 node:fs，编码 utf-8） */
   writeFileSync: (filePath: string, content: string) => void
   renameSync: (from: string, to: string) => void
   rmSync: (filePath: string) => void
+  /** 目标是否已存在（决定要不要先备份；首次落盘时种子未被改动，无需备份） */
+  existsSync: (filePath: string) => boolean
+  /** 确保目录存在（覆盖层首次落盘时 userData/data 可能尚未创建） */
+  mkdirSync: (dir: string) => void
 }
 
 export interface RankingSyncOptions {
-  /** 是否写盘。默认 false（dry-run：只算 diff，绝不碰数据文件） */
+  /** 是否进入写盘路径。默认 false（dry-run：只算 diff，绝不碰数据文件） */
   write?: boolean
+  /**
+   * 是否**人工确认过**（看过 diff 清单后由用户显式确认）。
+   * 只有 write && confirmed 同时为 true 才允许在「有差异」时落盘；
+   * 缺省 false = 旧行为（有差异一律 blockedByDiff 拒绝写入）。
+   */
+  confirmed?: boolean
   /** 注入网络实现（默认 Electron net.fetch）。测试传假数据 */
   fetchImpl?: RankingFetch
-  /** 数据文件路径（默认 getSeedPath('discipline-rankings.json')）。测试指向临时副本 */
+  /**
+   * 数据文件路径（测试注入用）。**读写同路径**——仅测试可用；
+   * 生产路径走「读=覆盖层优先/回退种子，写=覆盖层」，见 resolveReadablePath / getUserDataPath。
+   */
   dataFilePath?: string
+  /** 写盘目标路径（默认 getUserDataPath(REL)）。仅测试可注入 */
+  writeFilePath?: string
   /** 单请求超时 ms（默认 20000） */
   timeoutMs?: number
   /** 注入时钟（测试用来固定备份名时间戳） */
@@ -294,22 +316,26 @@ function diffSchools(
 }
 
 /**
- * 备份 + 原子写盘。先备份再写临时文件再 rename；中途失败清理临时文件并上抛，
- * 原数据文件始终保持完整（rename 未执行 = 原文件一个字节都没动）。
+ * 备份 + 原子写盘。**写目标与读来源可以不同**（生产：读种子/覆盖层 → 写覆盖层）。
+ *
+ * 备份纪律：仅当写目标**已存在**时才备份 —— 首次落盘时目标还不存在，
+ * 而种子文件自始至终未被触碰，没有可备份的对象；凭空造一个 `.bak` 只会误导用户。
+ *
+ * @param writePath 实际写盘目标（userData 覆盖层；测试可注入临时路径）
  */
 function writeDataFile(
-  dataFilePath: string,
+  writePath: string,
   raw: RawRankingsFile,
   outcomes: ReadonlyArray<{ code: string; schools: Phase1School[]; counts: Record<string, number> }>,
   nowIso: string,
   io: RankingSyncIo
 ): void {
   const stamp = nowIso.replace(/[:.]/g, '-')
-  const backupPath = `${dataFilePath}.bak-${stamp}`
-  const tmpPath = `${dataFilePath}.tmp-${stamp}`
 
-  // ① 先备份（写坏了好回滚）
-  io.copyFileSync(dataFilePath, backupPath)
+  // ① 备份（仅当写目标已存在；首次落盘时目标还不存在，且种子从未被触碰，没有可备份的对象）
+  if (io.existsSync(writePath)) {
+    io.copyFileSync(writePath, `${writePath}.bak-${stamp}`)
+  }
 
   const next = JSON.parse(JSON.stringify(raw)) as RawRankingsFile
   const today = nowIso.slice(0, 10)
@@ -326,12 +352,15 @@ function writeDataFile(
 
   // ② 临时文件 → rename 原子替换
   try {
+    // 覆盖层首次落盘时目录可能不存在（独立运行 / 测试直接调本模块）
+    io.mkdirSync(path.dirname(writePath))
+    const tmpPath = `${writePath}.tmp-${stamp}`
     io.writeFileSync(tmpPath, JSON.stringify(next, null, 2))
-    io.renameSync(tmpPath, dataFilePath)
+    io.renameSync(tmpPath, writePath)
   } catch (err) {
     // 清理残留临时文件；失败也无所谓——它本来就不是用户可见的那一份
     try {
-      io.rmSync(tmpPath)
+      io.rmSync(`${writePath}.tmp-${stamp}`)
     } catch {
       /* 清理失败不影响原文件 */
     }
@@ -350,17 +379,30 @@ function schoolsIdentical(oldSchools: unknown, newSchools: readonly Phase1School
 async function runRankingSyncInner(options: RankingSyncOptions): Promise<RankingSyncResult> {
   const {
     write = false,
+    confirmed = false,
     fetchImpl = (url, init) => net.fetch(url, init),
-    dataFilePath = getSeedPath('discipline-rankings.json'),
     timeoutMs = REQUEST_TIMEOUT_MS,
     now = () => new Date()
   } = options
+  /**
+   * ★ 读写分离（V4.19）：
+   *   - 测试注入 dataFilePath 时读写同路径（保持既有测试语义不变）；
+   *   - 生产读：覆盖层优先 → 种子回退；生产写：**只写覆盖层**，种子永不触碰。
+   */
+  const readPath = options.dataFilePath ?? resolveReadablePath(REL)
+  // ★ 写路径优先级：writeFilePath（显式写目标）> dataFilePath（测试「读写同路径」语义）> 覆盖层。
+  //   顺序不能反 —— 若 dataFilePath 优先，测试里显式指定的 writeFilePath 会被忽略，
+  //   写入落回种子文件，直接违反「种子只读」这条硬纪律。
+  const writePath = options.writeFilePath ?? options.dataFilePath ?? getUserDataPath(REL)
   const io: RankingSyncIo = {
     copyFileSync: options.io?.copyFileSync ?? fs.copyFileSync,
     writeFileSync: options.io?.writeFileSync ?? fs.writeFileSync,
     renameSync: options.io?.renameSync ?? fs.renameSync,
     // force：临时文件可能压根没写成功（写失败路径），不存在时不能抛
-    rmSync: options.io?.rmSync ?? ((p: string) => fs.rmSync(p, { force: true }))
+    rmSync: options.io?.rmSync ?? ((p: string) => fs.rmSync(p, { force: true })),
+    existsSync: options.io?.existsSync ?? fs.existsSync,
+    mkdirSync:
+      options.io?.mkdirSync ?? ((d: string) => fs.mkdirSync(d, { recursive: true }))
   }
 
   const errors: string[] = []
@@ -369,7 +411,7 @@ async function runRankingSyncInner(options: RankingSyncOptions): Promise<Ranking
   // ① 读数据文件（失败 → 保留原文件，可读错误）
   let raw: RawRankingsFile
   try {
-    const text = fs.readFileSync(dataFilePath, 'utf-8')
+    const text = fs.readFileSync(readPath, 'utf-8')
     const parsed = JSON.parse(text) as unknown
     if (!parsed || typeof parsed !== 'object' || !Array.isArray((parsed as RawRankingsFile).disciplines)) {
       return fail('数据文件结构异常（缺 disciplines 数组），已保留原文件', errors, now)
@@ -458,7 +500,7 @@ async function runRankingSyncInner(options: RankingSyncOptions): Promise<Ranking
   const removed = details.reduce((a, d) => a + d.removed.length, 0)
   const tierChanged = details.reduce((a, d) => a + d.tierChanged.length, 0)
   const diffTotal = added + removed + tierChanged
-  const base = { added, removed, tierChanged, errors, finishedAt: now().toISOString() }
+  const base = { added, removed, tierChanged, details, errors, finishedAt: now().toISOString() }
 
   // ③ 有失败 → 绝不写盘（与第 1 期脚本一致：失败轮次不产出半份数据）
   if (errors.length > 0) {
@@ -492,6 +534,10 @@ async function runRankingSyncInner(options: RankingSyncOptions): Promise<Ranking
   //       序号有偏差（口径 / 并列差异），直接写会把 `gras` 列静默改写成一串新数字 ——
   //       数据文件的政策是「只登记可核查的原始榜单数据；不推算、不补位」，
   //       静默改名次列正是它明令禁止的行为。宁可报差异让人工核对，不悄悄改数。
+  //
+  //★ V4.19：两道守卫从「绝不写」降级为「默认不写」——
+  //   用户在 UI 上看过 diff 清单并显式确认（confirmed=true）时，守卫放行。
+  //   未确认（缺省）时行为与V4.18 逐字一致：拒绝写入 + blockedByDiff=true。
   const rankShiftCodes: string[] = []
   for (const outcome of outcomes) {
     const oldD = byCode.get(outcome.code)
@@ -499,7 +545,7 @@ async function runRankingSyncInner(options: RankingSyncOptions): Promise<Ranking
       rankShiftCodes.push(outcome.code)
     }
   }
-  if (diffTotal > 0 || rankShiftCodes.length > 0) {
+  if ((diffTotal > 0 || rankShiftCodes.length > 0) && !confirmed) {
     const reason =
       diffTotal > 0
         ? `名单变动（${added} 新增 / ${removed} 移除 / ${tierChanged} 档位变化）`
@@ -513,9 +559,9 @@ async function runRankingSyncInner(options: RankingSyncOptions): Promise<Ranking
     }
   }
 
-  // ⑥ 零差异且逐字节一致 → 备份 + 原子写
+  // ⑥ 零差异或已人工确认 → 备份 + 原子写（写覆盖层，种子不触碰）
   try {
-    writeDataFile(dataFilePath, raw, outcomes, base.finishedAt, io)
+    writeDataFile(writePath, raw, outcomes, base.finishedAt, io)
   } catch (err) {
     return {
       ...base,
@@ -530,7 +576,10 @@ async function runRankingSyncInner(options: RankingSyncOptions): Promise<Ranking
     ok: true,
     wrote: true,
     blockedByDiff: false,
-    message: '同步完成：三榜名单零差异，数据文件已核对并更新日期'
+    message:
+      diffTotal > 0 || rankShiftCodes.length > 0
+        ? `已按人工确认写入用户数据目录（含 ${diffTotal} 项名单变动 / 名次列重算），原种子文件未改动`
+        : '同步完成：三榜名单零差异，用户数据目录中的证据库已更新日期'
   }
 }
 
@@ -543,6 +592,7 @@ function fail(reason: string, errors: string[], now: () => Date): RankingSyncRes
     added: 0,
     removed: 0,
     tierChanged: 0,
+    details: [],
     errors: [reason, ...errors],
     finishedAt: now().toISOString(),
     message: `同步失败：${reason}`
@@ -563,6 +613,7 @@ export async function runRankingSync(options: RankingSyncOptions = {}): Promise<
       added: 0,
       removed: 0,
       tierChanged: 0,
+      details: [],
       errors: ['同步正在进行中'],
       finishedAt: new Date().toISOString(),
       message: '院校数据同步正在进行中，请稍候'
@@ -584,6 +635,7 @@ export async function runRankingSync(options: RankingSyncOptions = {}): Promise<
       added: 0,
       removed: 0,
       tierChanged: 0,
+      details: [],
       errors: [`同步异常：${errText(err)}`],
       finishedAt: new Date().toISOString(),
       message: `同步失败：${errText(err)}（数据文件未改动）`

@@ -142,6 +142,32 @@ export function getSeedPath(rel: string): string {
 }
 
 /**
+ * V4.19：用户可写覆盖层路径 —— `userData/data/<rel>`（与 StoreService.dir 同址）。
+ *
+ * ★ 为什么需要它（packaged 态的硬约束）：
+ *   随包种子 `dist/**` 会被 electron-builder 打进 `app.asar`，**asar 内只读**。
+ *   任何「需要落盘」的数据文件都不可能写回种子路径 —— 只能写userData，
+ *   读取时按「覆盖层优先 → 种子回退」解析。这样应用升级换新种子后，
+ *   用户已确认写入的数据不会被新种子覆盖（种子只读政策，见 electron-builder.yml）。
+ *
+ * 覆盖层文件**不存在是正常状态**（用户还没确认写入过任何数据），
+ * 读链必须能干净回退到种子，不得报错。
+ */
+export function getUserDataPath(rel: string): string {
+  return path.join(app.getPath('userData'), 'data', rel)
+}
+
+/**
+ * 读取链解析：**userData 覆盖层优先 → 种子回退**。
+ * 只用于「用户可能确认写入过」的数据文件；纯只读种子（disciplines.json /
+ * holidays-cn.json / universities.json）继续走 getSeedPath，不进覆盖层。
+ */
+export function resolveReadablePath(rel: string): string {
+  const override = getUserDataPath(rel)
+  return fs.existsSync(override) ? override : getSeedPath(rel)
+}
+
+/**
  * V4.1 · 写盘前剥离**瞬态**字段。
  *
  * 为什么要「结构性剥离」而不是靠调用方自觉：
@@ -1106,10 +1132,14 @@ export class StoreService {
 
   /**
    * 证据库（public/discipline-rankings.json，只读）。按 mtimeMs 失效的内存缓存。
-   * 缺失 / 损坏 / 结构非法 → null（tierOf 对 null 一律返回 null，绝不猜档）。
+   *
+   * ★ V4.19：读取链改为 `resolveReadablePath` —— **userData 覆盖层优先**，
+   *   用户确认写入过的数据（软科榜单同步的落盘结果）优先于随包种子；
+   *   覆盖层不存在时干净回退种子。缓存键含 filePath，种子→覆盖层的切换会自动失效重解析。
+   *   缺失 / 损坏 / 结构非法 → null（tierOf 对 null 一律返回 null，绝不猜档）。
    */
   readDisciplineRankings(): DisciplineRankings | null {
-    const filePath = getSeedPath('discipline-rankings.json')
+    const filePath = resolveReadablePath('discipline-rankings.json')
     let mtimeMs = -1
     try {
       mtimeMs = fs.statSync(filePath).mtimeMs

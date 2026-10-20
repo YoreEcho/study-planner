@@ -298,10 +298,14 @@ export const discSwitch = (code: string): Promise<DisciplineSwitchResult> =>
  * @param write `true` = 允许在「名单零变化」时落盘（设置页「同步院校数据」是用户的
  *   显式动作，才传 true）；缺省 dry-run 只核对、绝不碰磁盘。
  *   名单有变动时按第 1 期既定守卫**拒绝写入**，结果里 `blockedByDiff=true`。
+ * @param confirmed V4.19：第二步「人工确认写入」的标记。**只有 `true` 才放行守卫**，
+ *   缺省（false）时行为与 V4.18 逐字一致：有名单变动一律 `blockedByDiff=true` 拒绝写入。
+ *   UI 语义：先 `rankingSync(true)` 拿 diff 清单给人看，确认无误后再
+ *   `rankingSync(true, true)`。**不要在没让用户看到 diff 的情况下传 true**。
  * @returns 失败时 `ok=false` + `errors[]` 可读信息，原数据文件未被改动。
  */
-export const rankingSync = (write: boolean): Promise<RankingSyncResult> =>
-  invokeTyped<RankingSyncResult>('ranking:sync', { write })
+export const rankingSync = (write: boolean, confirmed = false): Promise<RankingSyncResult> =>
+  invokeTyped<RankingSyncResult>('ranking:sync', { write, confirmed })
 
 /** 查询上次同步结果 / 状态（`running` + `last`；内存态，重启后清空） */
 export const rankingStatus = (): Promise<RankingSyncStatus> => invokeTyped<RankingSyncStatus>('ranking:status')

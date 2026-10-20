@@ -698,6 +698,23 @@ export interface TodayUniversity {
 // ===================== 软科三榜年度同步（主进程 net.fetch；IPC 结果契约）=====================
 
 /**
+ * 单个专业的 diff 明细（V4.19：随同步结果返回，供渲染层「人工确认」步骤展示核对清单）。
+ * 与主进程 electron/rankingSync.ts 的 diffSchools 输出逐字段对应。
+ */
+export interface DisciplineDiff {
+  /** 专业代码（如 0810 / 0839） */
+  code: string
+  /** 专业名称（用于 UI 展示） */
+  name: string
+  /** 新增院校（重算后有、旧数据没有） */
+  added: string[]
+  /** 移除院校（旧数据有、重算后没有） */
+  removed: string[]
+  /** 档位变化，形如「校名: 旧档 → 新档」 */
+  tierChanged: string[]
+}
+
+/**
  * 软科三榜（BCMR / BCSR / GRAS）一次同步的结果。
  * 主进程 electron/rankingSync.ts 的 runRankingSync 返回，渲染层直出。
  */
@@ -710,6 +727,11 @@ export interface RankingSyncResult {
   added: number | null
   removed: number | null
   tierChanged: number | null
+  /**
+   * V4.19：逐专业 diff 明细。**「人工确认写入」的第二步靠它展示核对清单**——
+   * 没有明细用户就是在盲写，守卫的意义（变动必须人工确认）也就落空了。
+   */
+  details: DisciplineDiff[]
   /** 可读错误信息（网络失败 / 参数配错 / 结构异常 / 落盘失败；成功时为空数组） */
   errors: string[]
   /** 完成时间（ISO 8601） */
@@ -721,6 +743,7 @@ export interface RankingSyncResult {
    *   ① 名单有变动（added/removed/tierChanged 非零）—— 变动必须人工确认（第 1 期纪律）；
    *   ② 重算结果与本地数据不是逐字节一致（名次列有差异）—— 防止 gras 列被静默改写。
    * 此时 ok 仍为 true（核对本身成功了），wrote 为 false；IPC 侧据此**不关**过期提示条。
+   * ★ V4.19：用户看过 details 并显式确认后会再发一次 `confirmed: true`，守卫放行。
    */
   blockedByDiff: boolean
 }

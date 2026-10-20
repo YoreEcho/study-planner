@@ -1268,12 +1268,15 @@ export function registerIpcHandlers(deps: IpcDeps): void {
    *   （第 1 期既定守卫：名单变动必须人工确认）；缺省 dry-run 只核对不落盘。
    */
   handle('ranking:sync', async (raw: unknown): Promise<RankingSyncResult> => {
-    const params = (raw && typeof raw === 'object' ? raw : {}) as { write?: boolean }
+    const params = (raw && typeof raw === 'object' ? raw : {}) as { write?: boolean; confirmed?: boolean }
     if (isRankingSyncRunning()) throw new Error('院校数据同步正在进行中，请稍候')
     let timer: ReturnType<typeof setTimeout> | undefined
     try {
       const result = await Promise.race([
-        runRankingSync({ write: params.write === true }),
+        // ★ 两步确认（V4.19）：write=true 只表示「进入写盘路径」，
+        //   confirmed=true 才表示用户已看过 diff 清单并确认 —— 守卫只认后者。
+        //   缺省（write=true / confirmed 缺省）行为与旧版逐字一致：有差异仍 blockedByDiff。
+        runRankingSync({ write: params.write === true, confirmed: params.confirmed === true }),
         new Promise<never>((_resolve, reject) => {
           timer = setTimeout(
             () => reject(new Error('院校数据同步超时（网络可能不可用），请稍后重试')),

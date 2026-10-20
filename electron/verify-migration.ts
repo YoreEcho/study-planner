@@ -10,6 +10,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { app } from 'electron'
 import { StoreService } from '../electron/store'
+import { evaluateScenarioA, evaluateScenarioB, evaluateScenarioC, evaluateScenarioD } from '../src/lib/migrationChecks'
 
 const CODE = '0810'
 
@@ -92,13 +93,18 @@ app.whenReady().then(() => {
   process.stdout.write(`pin 锁定仍在= ${pinAfter?.universityId === 'tsinghua'}（${String(pinAfter?.universityId)}）\n`)
   process.stdout.write(`首轮 pin= ${String(pinBefore?.universityId ?? '(写入前无)')}\n`)
 
-  const okA =
-    a.libRevision === seed.libRevision &&
-    aList.length === seedCount + 1 &&
-    [...seedIds].every((id) => aList.some((u) => u.id === id)) &&
-    aList.some((u) => u.id === 'my-own-school' && u.userAdded === true) &&
-    a.rotation?.poolSize === expectedPool &&
-    pinAfter?.universityId === 'tsinghua'
+  // ★ 判定规则本身在 src/lib/migrationChecks.ts（纯函数，可单测穷举真值表）；
+  //   本脚本只负责造场景与打印。改判定规则要同时改那两处。
+  const resA = evaluateScenarioA({
+    libRevision: a.libRevision,
+    seedRevision: typeof seed.libRevision === 'string' ? seed.libRevision : undefined,
+    list: aList,
+    seedIds: [...seedIds],
+    rotation: a.rotation,
+    pinUniversityId: pinAfter?.universityId,
+    userAddedCount: 1
+  })
+  const okA = resA.ok
 
   // ---------- 场景 B：再次启动 → 幂等，绝不重复覆盖 ----------
   line('场景 B · 再次启动（幂等性）')
@@ -109,7 +115,11 @@ app.whenReady().then(() => {
   process.stdout.write(`院校总数   = ${bList.length}（应仍为 ${seedCount + 1}）\n`)
   process.stdout.write(`libRevision= ${String(b.libRevision)}\n`)
   process.stdout.write(`磁盘字节完全一致（未重写） = ${bytesBefore === bytesAfter}\n`)
-  const okB = bList.length === seedCount + 1 && bytesBefore === bytesAfter
+  const okB = evaluateScenarioB({
+    listLength: bList.length,
+    expectedLength: seedCount + 1,
+    bytesUnchanged: bytesBefore === bytesAfter
+  }).ok
 
   // ---------- 场景 C：用户自写库（导入外来JSON）→ 闸门必须拒绝覆盖 ----------
   line('场景 C · 用户导入的库（含种子没有的院校）→ 必须拒绝覆盖')
@@ -138,7 +148,11 @@ app.whenReady().then(() => {
   process.stdout.write(`读回院校数   = ${cList.length}\n`)
   process.stdout.write(`导入的院校仍在 = ${cList.some((u) => u.id === 'imported-college')}\n`)
   process.stdout.write(`磁盘一字节未改 = ${fs.readFileSync(libPath, 'utf-8') === cBytes}\n`)
-  const okC = cList.some((u) => u.id === 'imported-college') && fs.readFileSync(libPath, 'utf-8') === cBytes
+  const okC = evaluateScenarioC({
+    list: cList,
+    importedId: 'imported-college',
+    bytesUnchanged: fs.readFileSync(libPath, 'utf-8') === cBytes
+  }).ok
 
   // ---------- 场景 D：种子版本更高（模拟下次扩充 +30 所）→ 应再次迁移 ----------
   line('场景 D · 种子升版（模拟「每专业 +30 所」）→ 应触发迁移并保留 userAdded')
@@ -167,7 +181,13 @@ app.whenReady().then(() => {
   process.stdout.write(`读回 libRevision = ${String(d.libRevision)}（期望 2）\n`)
   process.stdout.write(`院校数= ${dList.length}（期望 ${seedCount + 1}）\n`)
   process.stdout.write(`userAdded 仍在  = ${dList.some((u) => u.id === 'my-own-school' && u.userAdded === true)}\n`)
-  const okD = d.libRevision === '2' && dList.length === seedCount + 1 && dList.some((u) => u.userAdded === true)
+  const okD = evaluateScenarioD({
+    libRevision: d.libRevision,
+    seedRevision: '2',
+    list: dList,
+    seedIds: [...seedIds],
+    userAddedCount: 1
+  }).ok
 
   fs.writeFileSync(seedPath, seedRaw, 'utf-8') // 还原种子
 

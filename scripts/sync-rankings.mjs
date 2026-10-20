@@ -56,6 +56,13 @@ const BCSR_TARGET_YEAR = 2025
 const BCSR_BASELINE_YEAR = 2024
 
 const WRITE = process.argv.includes('--write')
+/**
+ * V4.19：`--force` = 人工已核对 diff 清单、确认名单变动可接受。
+ * 与 `--write` 的区别：`--write` 只是「允许落盘」，名单一变仍被守卫拦下；
+ * `--force` 才是守卫放行的第二把钥匙（对应 UI 上的「确认写入」按钮）。
+ * 两个开关都必须显式给出，缺一不可 —— 目的是让「写盘」永远是一次有意识的动作。
+ */
+const FORCE = process.argv.includes('--force')
 
 async function loadSyncModule() {
   const entry = path.join(ROOT, 'src', 'lib', 'rankingSync.ts')
@@ -365,12 +372,18 @@ async function main() {
     return
   }
 
-  // ── 写入模式：零名单变化才允许写 ──
-  if (S.added || S.removed || S.tier) {
+  // ── 写入模式：零名单变化才允许写；有名单变动须显式 --force（人工确认）──
+  // ★ V4.19：原来这里直接退出并提示「确认无误再改用人工落盘流程」——而那条流程**并不存在**，
+  //   守卫拒绝后无路可走，等于死路。现在补上 --force：把「人工确认」落成一个可执行开关。
+  if ((S.added || S.removed || S.tier) && !FORCE) {
     console.error('\n✗ 名单存在变动（新增/移除/档位变化），拒绝自动写入 —— 变动必须人工确认。')
-    console.error('  请核对 docs/ranking-sync-preview.json 后，确认无误再改用人工落盘流程。')
+    console.error('  请核对 docs/ranking-sync-preview.json 后，确认无误再带 --force 重跑：')
+    console.error('    node scripts/sync-rankings.mjs --write --force')
     process.exitCode = 1
     return
+  }
+  if (FORCE && (S.added || S.removed || S.tier)) {
+    console.log(`\n⚠ --force：已确认名单变动（${S.added} 新增 / ${S.removed} 移除 / ${S.tier} 档位变化），继续写入。`)
   }
 
   const stamp = new Date().toISOString().replace(/[:.]/g, '-')
@@ -392,7 +405,7 @@ async function main() {
   const tmp = `${DATA_FILE}.tmp-${stamp}`
   fs.writeFileSync(tmp, JSON.stringify(next, null, 2), 'utf-8')
   fs.renameSync(tmp, DATA_FILE)
-  console.log(`✓ 已写入 ${path.relative(ROOT, DATA_FILE)}（名单零变化）`)
+  console.log(`✓ 已写入 ${path.relative(ROOT, DATA_FILE)}（${S.added || S.removed || S.tier ? '含人工确认的名单变动' : '名单零变化'}）`)
 }
 
 main().catch((e) => {

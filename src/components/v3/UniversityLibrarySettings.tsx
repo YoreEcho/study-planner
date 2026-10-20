@@ -11,7 +11,7 @@
  *
  * 铁律：组件层不硬编码品牌色；配色列消费 resolveBrand 派生值，回退色用 lib/brand 的 FALLBACK_BRAND。
  */
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
 import Button from '@mui/material/Button'
@@ -50,6 +50,7 @@ import type {
   DisciplineTier,
   NewUniversityInput,
   PinDuration,
+  RankingSyncResult,
   RankingSyncStatus,
   University,
   UniversityBrandOverrides,
@@ -76,8 +77,17 @@ interface UniversityLibrarySettingsProps {
    * 原实现里硬编码的「上次更新 2026-09-30」与任何字段都无关联，已删除。
    */
   lastLibraryUpdatedAt: string | null
-  /** V4.18 第 2 期：「同步院校数据」按钮 → 主进程 ranking:sync（联网核对三榜） */
-  onSyncRankings: () => Promise<void>
+  /**
+   * V4.18 第 2 期：「同步院校数据」按钮 → 主进程 ranking:sync（联网核对三榜）。
+   *
+   * V4.19 两步确认：
+   *   - `onSyncRankings(false)` = 第一次点击，只取回 diff 清单（有名单变动时被守卫拦住，
+   *     `blockedByDiff=true`、`wrote=false`），由本组件展示核对清单；
+   *   - `onSyncRankings(true)` = 用户在清单上点「确认写入」，守卫才放行落盘。
+   *
+   * 组件层**不自己决定要不要写** —— 写不写由主进程守卫与用户的显式确认共同决定。
+   */
+  onSyncRankings: (confirmed?: boolean) => Promise<RankingSyncResult>
   /** V3 增量：手填配色覆盖层（universityId → { primary, secondary }） */
   brandOverrides: UniversityBrandOverrides
   /**
@@ -393,6 +403,13 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
   const [dueDismissed, setDueDismissed] = useState<boolean>(false)
   /** 上次同步结果的一句话（ranking:status 的 last；空 = 本次会话还没同步过） */
   const [lastSyncNote, setLastSyncNote] = useState<string>('')
+  /**
+   * V4.19：待用户确认的 diff 清单。
+   * 非 null = 第一次同步发现了名单变动、被主进程守卫拦住（blockedByDiff），
+   * 这里摆出逐专业清单，等用户点「确认写入」才以 confirmed=true 再发一次。
+   * null = 没有待确认的变更。
+   */
+  const [pendingDiff, setPendingDiff] = useState<RankingSyncResult | null>(null)
 
   useEffect(() => {
     let alive = true
@@ -676,6 +693,42 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
     return items
   }, [universities])
 
+  /**
+   * V4.19 第一步：点「同步院校数据」。
+   *
+   * 只发 `confirmed=false`：
+   *   - 若有名单变动 → 主进程守卫拦住（blockedByDiff=true、wrote=false），
+   *     把 diff 清单存进 pendingDiff，等用户核对；
+   *   - 若零差异 → 主进程直接落盘（wrote=true），无需确认，清空待确认面板。
+   */
+  const handleSyncClick = useCallback(async (): Promise<void> => {
+    try {
+      const r = await onSyncRankings(false)
+      setPendingDiff(r.blockedByDiff ? r : null)
+    } catch {
+      // 错误已由上层弹 snackbar；这里不重复处理，但也不能让 pendingDiff 残留旧清单
+      setPendingDiff(null)
+    }
+  }, [onSyncRankings])
+
+  /**
+   * V4.19 第二步：用户在 diff 清单上点「确认写入」。
+   *
+   * 这一步才发 `confirmed=true`，主进程守卫放行 → 写入 userData 覆盖层（种子文件不动）。
+   */
+  const handleConfirmWrite = useCallback(async (): Promise<void> => {
+    setSyncBusy(true)
+    try {
+      const r = await onSyncRankings(true)
+      // 写成功才清面板；失败时保留清单让用户能看到发生了什么
+      if (r.ok && r.wrote) setPendingDiff(null)
+    } catch {
+      setPendingDiff(null)
+    } finally {
+      setSyncBusy(false)
+    }
+  }, [onSyncRankings])
+
   return (
     <Card variant="outlined" sx={{ mt: 2 }}>
       <CardContent>
@@ -701,7 +754,7 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
             disabled={syncBusy}
             onClick={() => {
               setSyncBusy(true)
-              void onSyncRankings().finally(() => setSyncBusy(false))
+              void handleSyncClick().finally(() => setSyncBusy(false))
             }}
           >
             {syncBusy ? '同步中…' : '同步院校数据'}
@@ -730,6 +783,56 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
             重新读取图片
           </Button>
         </Box>
+
+        {/* ---------- V4.19：两步确认写入 · diff 核对清单 ---------- */}
+        {pendingDiff && (
+          <Alert
+            severity="warning"
+            sx={{ mb: 1.5 }}
+            onClose={() => setPendingDiff(null)}
+          >
+            <Typography variant="subtitle2" sx={{ fontWeight: 600, mb: 0.5 }}>
+              核对到名单变动，确认后才写入
+            </Typography>
+            <Typography variant="caption" component="div" sx={{ display: 'block', mb: 1 }}>
+              {pendingDiff.added ?? 0} 所新增 / {pendingDiff.removed ?? 0} 所移除 /{' '}
+              {pendingDiff.tierChanged ?? 0} 项档位变化。写入位置是「用户数据目录」，
+              应用内置的种子名单文件不会被改动。
+            </Typography>
+            {pendingDiff.details
+              .filter((d) => d.added.length + d.removed.length + d.tierChanged.length > 0)
+              .map((d) => (
+                <Box key={d.code} sx={{ mb: 0.75, fontSize: 12 }}>
+                  <Typography variant="caption" component="div" sx={{ fontWeight: 600 }}>
+                    {d.name}（{d.code}）
+                  </Typography>
+                  {d.added.length > 0 && (
+                    <Typography variant="caption" component="div" sx={{ color: 'var(--muted)' }}>
+                      新增：{d.added.join('、')}
+                    </Typography>
+                  )}
+                  {d.removed.length > 0 && (
+                    <Typography variant="caption" component="div" sx={{ color: 'var(--muted)' }}>
+                      移除：{d.removed.join('、')}
+                    </Typography>
+                  )}
+                  {d.tierChanged.length > 0 && (
+                    <Typography variant="caption" component="div" sx={{ color: 'var(--muted)' }}>
+                      档位变化：{d.tierChanged.join('；')}
+                    </Typography>
+                  )}
+                </Box>
+              ))}
+            <Box sx={{ display: 'flex', gap: 1, mt: 1 }}>
+              <Button size="small" variant="contained" disabled={syncBusy} onClick={() => void handleConfirmWrite()}>
+                {syncBusy ? '写入中…' : '确认写入'}
+              </Button>
+              <Button size="small" variant="text" disabled={syncBusy} onClick={() => setPendingDiff(null)}>
+                放弃本次变更
+              </Button>
+            </Box>
+          </Alert>
+        )}
 
         {/*
           ★ 文案铁律变更（2026-10-19 用户明确同意，旧铁律自此废止）：
