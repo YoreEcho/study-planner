@@ -49,10 +49,14 @@ export const WIDGET_DEFAULT_H = 420
  *   320px 窗口 DPR=1：两行分别量到 56 / 18，无裁切无重叠）。
  *
  *   ★ 为什么必须同步涨这个常量（而不是只改 CSS）：
- *     折叠态高度**不参与** autoFit 贴合（main.ts autoFit 对 widgetCollapsed
- *     直接 return），窗口高完全由本常量经 setCollapsed → setContentSize 决定。
+ *     折叠态窗口高的**常态**由本常量经 setCollapsed → setContentSize 决定；
+ *     主进程 autoFit 对折叠态另有一道自愈兜底（V4.21：窗口比内容矮就撑高，
+ *     只增不减），但兜底**不能当依赖** —— 它只在「窗口已经矮了、且渲染层
+ *     完成上报」之后才生效，不保证窗口初始就开对。
  *     只改 CSS 不改这里 → 窗口比内容矮 18px → 第二行被 .wg-root 的
  *     overflow:hidden 静默裁掉。这与 V4.4 轮盘加高是同一类「常量即窗口高」。
+ *     ★ 第二道防线：scripts/check-build-geometry.mjs 要求源码常量与 esbuild
+ *     产物内联字面量**逐字一致**，不一致就让构建失败（防「源码改了、产物没重打」）。
  */
 export const WIDGET_COLLAPSED_H = 74
 /**

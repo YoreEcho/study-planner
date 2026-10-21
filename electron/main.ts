@@ -393,7 +393,8 @@ function createWidgetWindow(): BrowserWindow {
     //   按视觉稿 :535-537 改为 320×420、最小 260×180。
     //   ⚠️ 420 只是首屏兜底；真实高度由渲染层实测内容后经 autoFit 贴合（N1）。
     // ★ V4.2：resizable:false —— 用户反馈「固定悬浮窗窗口大小」。实测过的两个后果：
-    //   ①折叠态被拖下边缘 → 窗口变巨大白框（内容仍只有 WIDGET_COLLAPSED_H 那一行骨架，.wg-root min-height:100%撑满）
+    //   ①折叠态被拖下边缘 → 窗口变巨大白框（内容仍只有 WIDGET_COLLAPSED_H 那么高：
+    //     V4.20 起是两行 = 骨架 56 + 激励语 18，.wg-root min-height:100%撑满）
     //   ② 展开态被拖高/拖矮 → 内容底部被裁且无法恢复
     //   两者都源于「用户能改尺寸」这一前提本身。锁死后该前提不成立，
     //   尺寸只在 [WIDGET_COLLAPSED_H] ∪ [WIDGET_BARE_H, widgetMaxHeight] 内由内容决定。

@@ -7,8 +7,9 @@
  *         行盒 rect），且不触发 overflow 裁切（scrollWidth ≤ clientWidth）；
  *      ② 折叠态两行不重叠、总高恰为 WIDGET_COLLAPSED_H(74)：
  *         第一行 .wg-collapsed-top 56px + 第二行 .wg-motto 18px = 74，
- *         与常量严格相等（窗口高由常量决定，不参与 autoFit，矮 1px 都会被
- *         .wg-root 的 overflow:hidden 静默裁掉第二行）；
+ *         与常量严格相等（常态窗口高由常量决定；矮 1px 都会被 .wg-root 的
+ *         overflow:hidden 静默裁掉第二行 —— V4.21 起主进程虽有一道
+ *         「撑高自愈」兜底，但兜底只在渲染层上报后才生效，不能当依赖）；
  *      ③ 展开态条带位置：夹在 .wg-bd 与 .wg-ft 之间，不与任一重叠，
  *         底栏仍是最后一个子元素且贴在根容器底部；总高不超 WIDGET_MAX_H(490)；
  *      ④ 艺术字真的生效：解析出的平台字体命中楷体族（KaiTi/STKaiti/楷体…），

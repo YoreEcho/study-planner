@@ -739,9 +739,10 @@ describe('V4.20 · 挂件激励语「为了没有泪水的明天」（静态源�
 
   it('★ WIDGET_COLLAPSED_H = 74：两行实测 56 + 18，常量与 CSS 严格相等', () => {
     // 为什么从 56 涨到 74：折叠态新增第二行激励语（18px），第一行信息骨架
-    // 几何原样保留（56px）。折叠态窗口高**不参与** autoFit 贴合，完全由本常量
-    // 经 setCollapsed → setContentSize 决定；只改 CSS 不改常量 → 第二行会被
-    // .wg-root 的 overflow:hidden 静默裁掉。实测依据见 probe-widget-motto.cjs。
+    // 几何原样保留（56px）。折叠态窗口高的**常态**由本常量经 setCollapsed →
+    // setContentSize 决定（autoFit 的折叠态分支只在「窗口已矮于内容」时兜底撑高，
+    // V4.21 新增）；只改 CSS 不改常量 → 第二行会被 .wg-root 的 overflow:hidden
+    // 静默裁掉。实测依据见 probe-widget-motto.cjs。
     expect(WIDGET_COLLAPSED_H).toBe(74)
     const topH = Number(cssRule(widgetCss, '.wg-collapsed-top').match(/height:\s*(\d+)px/)![1])
     const mottoH = Number(cssRule(widgetCss, '.wg-collapsed .wg-motto').match(/height:\s*(\d+)px/)![1])
@@ -869,5 +870,145 @@ describe('V4.20 · 挂件激励语「为了没有泪水的明天」（静态源�
       'probe-widget-motto.cjs'
     )
     expect(fs.existsSync(probe)).toBe(true)
+  })
+})
+
+/* ══════════════════════ V4.21 · 注释防漂移（autoFit 折叠态自愈） ══════════════════════ */
+
+/**
+ * 把一个源文件切成「注释块」序列。
+ *
+ * ★ 为什么按块切而不是整篇正则：一段注释常把一句话拆成多行
+ *   （V4.21 之前 widgetBounds.ts 那句失真描述就跨了两行：
+ *   「…autoFit 对 widgetCollapsed」与「直接 return」分属两行）。
+ *   整篇单行正则会漏掉跨行的那句；按块收集后压成一行再断句才抓得住。
+ *   连续的 // 行注释合并成一块，块注释（/** … *\/ 与 JSX {/* … *\/}）各自成块。
+ */
+function commentChunks(src: string): string[] {
+  const chunks: string[] = []
+  let buf: string[] = []
+  let inBlock = false
+  const flush = (): void => {
+    if (buf.length > 0) {
+      chunks.push(buf.join('\n'))
+      buf = []
+    }
+  }
+  for (const line of src.split(/\r?\n/)) {
+    const t = line.trim()
+    if (inBlock) {
+      buf.push(line)
+      if (t.includes('*/')) {
+        inBlock = false
+        flush()
+      }
+      continue
+    }
+    if (t.includes('/*')) {
+      flush()
+      buf.push(line)
+      if (!t.includes('*/')) inBlock = true
+      else flush()
+      continue
+    }
+    if (t.startsWith('//')) {
+      buf.push(line)
+      continue
+    }
+    flush()
+  }
+  flush()
+  return chunks
+}
+
+/** 否定词：出现在「直接 return」之前即表示该句在**否认**这层机制（合法的反例表述） */
+const NEGATION_TOKENS = ['不再', '不是', '并非', '不会', '不能', '不该', '未曾', '没有', '没被']
+
+/**
+ * 找出「注释声称 autoFit 对折叠态直接 return」这类失真表述。
+ *
+ * 判据（三条同时成立才算命中，故极窄）：
+ *  1. 句中含「直接 return」；
+ *  2. 同一句里出现折叠态主体（widgetCollapsed / 折叠）；
+ *  3. 「直接 return」前 8 字窗口内**没有**否定词（否则那是「不再直接 return」这类反例）。
+ *
+ * 为什么要第 3 条：V4.21 之后正确的新表述恰恰是「不再是无条件 return」这类
+ * 否定句式；若只做 1+2，新写的正确注释会被自己这条断言判红（假红）。
+ */
+function findStaleAutoFitClaims(src: string): string[] {
+  const out: string[] = []
+  for (const chunk of commentChunks(src)) {
+    const flat = chunk.replace(/\s+/g, ' ')
+    for (const piece of flat.split(/[。；]/)) {
+      const sentence = piece.trim()
+      if (sentence.length === 0) continue
+      const re = /直接\s*return/g
+      let m: RegExpExecArray | null
+      while ((m = re.exec(sentence)) !== null) {
+        const win = sentence.slice(Math.max(0, m.index - 8), m.index)
+        if (NEGATION_TOKENS.some((n) => win.includes(n))) continue
+        if (/widgetCollapsed|折叠/.test(sentence)) {
+          out.push(sentence)
+          break
+        }
+      }
+    }
+  }
+  return out
+}
+
+/**
+ * 注释即契约：V4.21 给 autoFit 加了折叠态自愈分支后，两处旧注释立刻失真；
+ * 本断言防止同类漂移复发。
+ *
+ * 背景：commit a619701 给 electron/main.ts 的 widgetOps.autoFit 加了折叠态自愈分支
+ * ——折叠态下若渲染层上报的 contentH 大于当前窗口内容高，就把窗口撑到 contentH
+ * （只增不减），然后才 return。于是「主进程 autoFit 对 widgetCollapsed 直接 return」
+ * 这句描述从「事实」变成了「失真」：后人会据此以为折叠态根本不上报/不参与 autoFit，
+ * 进而把渲染层那次上报删掉，把自愈通道掐断。
+ *
+ * ★ 为什么不用宽泛的 /直接 return/ 全文否定：
+ *   展开态分支等合法场景可能合理出现类似措辞。断言只针对**这两处文件**里的
+ *   **特定旧句式**（同句同时含「直接 return」与折叠态主体），宁可窄而准，
+ *   不要宽而脆 —— 宽了会误伤合法表述，让这条护栏自己变成噪声。
+ */
+describe('V4.21 · 注释防漂移：不再声称「autoFit 对折叠态直接 return」', () => {
+  const SRC_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'src')
+  const TARGETS: Array<[string, string]> = [
+    ['src/widget.tsx', path.join(SRC_ROOT, 'widget.tsx')],
+    ['src/lib/widgetBounds.ts', path.join(SRC_ROOT, 'lib', 'widgetBounds.ts')]
+  ]
+
+  for (const [label, file] of TARGETS) {
+    it(`${label}：注释里不得出现「autoFit 对折叠态直接 return」的失真描述`, () => {
+      const claims = findStaleAutoFitClaims(fs.readFileSync(file, 'utf-8'))
+      expect(
+        claims,
+        `${label} 仍把「折叠态 autoFit 直接 return」写成事实：` +
+          `\n${claims.map((c) => `  · ${c}`).join('\n')}` +
+          `\n  V4.21 起 autoFit 对折叠态有一道「窗口矮于内容就撑高（只增不减）」的自愈兜底，` +
+          `\n  注释须改成「不再是直接 return / 有自愈兜底」这类现状描述。`
+      ).toEqual([])
+    })
+  }
+
+  it('判据自检：注入 V4.21 之前的旧句式必须被抓到（防断言自身失效）', () => {
+    // ★ 这条自检是本护栏的「有效性证明」：若 findStaleAutoFitClaims 因任何
+    //   改动而恒返回空，上面两条断言会永远绿 —— 那就是一条空断言。
+    //   故这里用 V4.21 之前的**原句**做阳性对照，必须命中。
+    const OLD_WORDING = [
+      '// 折叠态由 setCollapsed 固定 WIDGET_COLLAPSED_H（74，V4.20 起含激励语行），',
+      '// 不参与贴合；主进程 autoFit 对 widgetCollapsed 也直接 return，双保险。'
+    ].join('\n')
+    expect(findStaleAutoFitClaims(OLD_WORDING).length).toBeGreaterThan(0)
+
+    // 反向对照：V4.21 之后的**正确**新句式（否定式）不得被判红，
+    // 否则这条护栏会把刚改对的注释判成漂移。
+    const NEW_WORDING = [
+      '// 折叠态窗口高的**常态**仍由 WIDGET_COLLAPSED_H（74）经 setCollapsed 决定，',
+      '// 不参与常规贴合。但主进程 autoFit 对折叠态**已不是直接 return**（V4.21）：',
+      '// 它先做一道「窗口比内容矮就撑高、只增不减」的自愈兜底。'
+    ].join('\n')
+    expect(findStaleAutoFitClaims(NEW_WORDING)).toEqual([])
   })
 })
