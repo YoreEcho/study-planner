@@ -7,7 +7,7 @@
   "scripts": {
     "build:electron": "esbuild electron/main.ts electron/preload.ts --bundle --platform=node --format=cjs --external:electron --packages=external --outdir=dist-electron",
     "dev": "concurrently -k \"vite\" \"npm run build:electron && wait-on tcp:5173 && electron . --dev\"",
-    "build": "npm run build:electron && vite build",
+    "build": "npm run build:electron && node scripts/check-build-geometry.mjs && vite build --emptyOutDir false",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "audit:height": "electron scripts/audit-widget-height.cjs",

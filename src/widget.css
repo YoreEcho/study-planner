@@ -596,20 +596,23 @@
   /* 楷体书法栈：Windows KaiTi → macOS STKaiti / Kaiti SC → 通用回退。
      族名一律带引号：含空格的族名（Kaiti SC）不加引号会被拆成多个候选。 */
   font-family: "KaiTi", "STKaiti", "Kaiti SC", "楷体", "PingFang SC", "Microsoft YaHei", serif;
-  /* 展开态字号/字距：15px + 2px。320px 宽去掉左右 --sp-4 后可用 288px，
-     9 个汉字 = 9×15 + 8×2 ≈ 151px，远小于可用宽 —— 不换行也不会触发 ellipsis
-     （探针实测 scrollWidth/clientWidth 与墨迹宽，见 probe-widget-motto.cjs）。 */
-  font-size: 15px;
-  letter-spacing: 2px;
+  /* 展开态字号/字距：18px + 2.5px（V4.21 放大，原 15px + 2px）。
+     320px 宽去掉左右 --sp-4 后可用 288px，9 个汉字 = 9×18 + 8×2.5 ≈ 182px，
+     仍远小于可用宽 —— 不换行也不会触发 ellipsis
+     （探针实测 scrollWidth/clientWidth 与墨迹宽，见 probe-widget-motto.cjs）。
+     ★ 放大后展开态总高 465 → 469（36 头 + 358 体 + 30 激励语 + 45 底），
+       仍 ≤ WIDGET_MAX_H(490)，余 21px。 */
+  font-size: 18px;
+  letter-spacing: 2.5px;
   /* 行高 = 盒高：文字在条带里垂直居中，且高度确定（autoFit 要的就是确定值） */
-  line-height: 26px;
-  height: 26px;
+  line-height: 30px;
+  height: 30px;
   /* 盒子收拢到文字宽（fit-content）并居中：让渐变正好铺满这 9 个字，
      深 → 主 → 深的渐变才看得见（铺满 320px 的话文字只取到中段，近乎纯色）。
      ★ 不能加横向 padding：background-clip:text 下 padding 区域虽然不可见，
        却会把渐变相对文字平移 —— 文字就采不到 0%~100% 的完整渐变了。
      max-width:100% + ellipsis 三件套是窄屏/异常回退的兜底（正常不触发：
-     9 字 ≈151px（展开）/ ≈107px（折叠），远小于 320px 可用宽）。 */
+     9 字 ≈182px（展开）/ ≈107px（折叠），远小于 320px 可用宽）。 */
   width: fit-content;
   max-width: 100%;
   align-self: center;
@@ -628,6 +631,10 @@
 }
 /* 折叠态第二行：字号降一档、行高压到 18px —— 总高 = 56 + 18 = 74，
    与 WIDGET_COLLAPSED_H 严格相等（见 .wg-collapsed 处注释）。
+   ★ V4.21：基类字号放大到 18px/30px 后，这四条**必须继续写死** ——
+     折叠态总高 74 是硬约束（= 56 + 18，改它会连带 widgetBounds.ts 的
+     折叠容差带 74+8=82、非法中间地带 83~100、normalizeWidgetHeight /
+     normalizeWidgetBounds / 落盘坐标判定等一大片字面量），与展开态放大互不相干。
    ★ 不加左右 padding（理由同基类：会平移渐变）；align-self:center 由基类继承，
      文字在 320px 里居中，与展开态条带同一中心线。 */
 .wg-collapsed .wg-motto {

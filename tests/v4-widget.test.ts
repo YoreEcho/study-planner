@@ -798,15 +798,42 @@ describe('V4.20 · 挂件激励语「为了没有泪水的明天」（静态源�
     expect(motto).not.toMatch(/padding:/)
   })
 
-  it('字号字距分档：展开 15px / 2px / 26px，折叠 11px / 1px / 18px', () => {
+  it('字号字距分档：展开 18px / 2.5px / 30px，折叠 11px / 1px / 18px', () => {
+    // V4.21：展开态激励语放大（原 15px / 2px / 26px）—— 用户实机反馈「展开态字号偏小」。
+    // 折叠态**保持 11px / 1px / 18px 不变**：折叠态总高 74 = 56 + 18 是硬约束
+    // （= WIDGET_COLLAPSED_H），改它会连带折叠容差带/非法中间地带/落盘判定一大片字面量。
     const motto = cssRule(widgetCss, '.wg-motto')
-    expect(motto).toMatch(/font-size:\s*15px/)
-    expect(motto).toMatch(/letter-spacing:\s*2px/)
-    expect(motto).toMatch(/line-height:\s*26px/)
+    expect(motto).toMatch(/font-size:\s*18px/)
+    expect(motto).toMatch(/letter-spacing:\s*2\.5px/)
+    expect(motto).toMatch(/line-height:\s*30px/)
     const cm = cssRule(widgetCss, '.wg-collapsed .wg-motto')
     expect(cm).toMatch(/font-size:\s*11px/)
     expect(cm).toMatch(/letter-spacing:\s*1px/)
     expect(cm).toMatch(/line-height:\s*18px/)
+  })
+
+  it('★ 展开态激励语不得被悄悄改回小字（基类 18px / 行高 30px）', () => {
+    // ★ 这条断言存在的理由：V4.21 之前的 15px 档在 320px 挂件里偏小，
+    //   用户实机反馈「展开态激励语字号偏小」后才放大。放大很容易，
+    //   改回去（某次「统一字号」的重构）却不会有任何报错 —— 探针虽会红，
+    //   但探针量的是**构建产物**、不随源码改动自动跑；这条单测钉住**源码**，
+    //   两者合起来才不留死角。
+    //   判据写成对 CSS 规则体的正则匹配（沿用 cssRule 辅助函数：先剥注释再匹配，
+    //   规则边界用 (?:^|\}) 前缀，避免误配后代选择器 .wg-collapsed .wg-motto）。
+    const motto = cssRule(widgetCss, '.wg-motto')
+    expect(motto, '.wg-motto 基类字号必须是 18px（V4.21 放大，勿改回 15px）').toMatch(
+      /font-size:\s*18px/
+    )
+    expect(motto, '.wg-motto 基类行高必须是 30px（与字号同步，勿改回 26px）').toMatch(
+      /line-height:\s*30px/
+    )
+    // 行高 = 盒高：文字在条带里垂直居中，且高度确定（autoFit 要的就是确定值）
+    // ★ 正则必须带前边界：/height:\s*30px/ 会连 `line-height: 30px` 一起匹配上，
+    //   那这条断言就变成了「行高对就行」的空断言 —— 盒高写错也照样绿。
+    //   故用 (?:^|[\s;{]) 锚住属性名前的空白/分号/花括号，确保匹配的是独立的 height 声明。
+    expect(motto, '.wg-motto 盒高必须与行高一致（30px）').toMatch(
+      /(?:^|[\s;{])height:\s*30px/
+    )
   })
 
   it('展开态位置：激励语夹在 .wg-bd 与 .wg-ft 之间（内容，不压按钮）', () => {

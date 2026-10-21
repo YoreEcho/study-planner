@@ -393,10 +393,10 @@ function createWidgetWindow(): BrowserWindow {
     //   按视觉稿 :535-537 改为 320×420、最小 260×180。
     //   ⚠️ 420 只是首屏兜底；真实高度由渲染层实测内容后经 autoFit 贴合（N1）。
     // ★ V4.2：resizable:false —— 用户反馈「固定悬浮窗窗口大小」。实测过的两个后果：
-    //   ①折叠态被拖下边缘 → 窗口变巨大白框（内容仍56px，.wg-root min-height:100%撑满）
+    //   ①折叠态被拖下边缘 → 窗口变巨大白框（内容仍只有 WIDGET_COLLAPSED_H 那一行骨架，.wg-root min-height:100%撑满）
     //   ② 展开态被拖高/拖矮 → 内容底部被裁且无法恢复
     //   两者都源于「用户能改尺寸」这一前提本身。锁死后该前提不成立，
-    //   尺寸只在 [56] ∪ [WIDGET_BARE_H, widgetMaxHeight] 内由内容决定。
+    //   尺寸只在 [WIDGET_COLLAPSED_H] ∪ [WIDGET_BARE_H, widgetMaxHeight] 内由内容决定。
     //   minWidth/minHeight 保留：resizable:false 下它们不生效，但 setMinimumSize
     //   与 QA 静态断言都依赖这两个常量，去掉反而会让下限保护失去依托。
     width: WIDGET_DEFAULT_W,
@@ -540,8 +540,8 @@ function applyWidgetRect(win: BrowserWindow, target: WidgetBounds): void {
   // ★ minHeight 必须跟着目标高度一起降：模块全关时内容仅约 101px，
   //   若把 minHeight 固定在 WIDGET_MIN_H(180)，setContentSize 会被弹回 180，
   //   「三个都关掉时不留一大块空白」就落空了（WIDGET_BARE_H 的存在意义）。
-  //   折叠态同理要放开到 56。
-  //   +8 是「折叠尺寸容差」：56 与最矮展开态 101 之间没有别的合法值，
+  //   折叠态同理要放开到 WIDGET_COLLAPSED_H。
+  //   +8 是「折叠尺寸容差」：WIDGET_COLLAPSED_H 与最矮展开态 101 之间没有别的合法值，
   //   判据与 normalizeWidgetHeight / reconcileWidgetCollapsed 保持同一套口径
   //   （见 widgetBounds.ts 的 COLLAPSED_TOLERANCE）。
   const minH = t.h <= WIDGET_COLLAPSED_H + 8
@@ -700,7 +700,7 @@ function createWidgetOps(): WidgetOps {
       //   会让窗口从下往上收，视觉上像往屏幕下滑进去，不是用户要的「向上折叠」。
       const [curX, curY] = win.getPosition()
       const { workArea } = screen.getPrimaryDisplay()
-      // 折叠固定 56；展开用实测内容高度（无实测值时由 fittedWidgetHeight 回落 420兜底）。
+      // 折叠固定 WIDGET_COLLAPSED_H；展开用实测内容高度（无实测值时由 fittedWidgetHeight 回落 420兜底）。
       // 上限走 widgetMaxHeight：min(490, 屏幕可用高 - 48)——与 autoFit 同一口径，
       // 且矮屏会自动降档。旧代码写死「屏幕高 - 48」，笔记本外接小屏时窗口会长到 700+。
       const nextH = collapsed
@@ -800,8 +800,41 @@ function createWidgetOps(): WidgetOps {
       const win = ensureWidgetWindow(false)
       if (!win || win.isDestroyed()) return
       const prefs = readUiPrefs()
-      // 折叠态高度固定 56，不参与贴合
-      if (prefs.widgetCollapsed) return
+      // ★★ V4.21 折叠态「裁切自愈」：窗口比内容矮时只增不减地撑开 ━━━━━━━━━━━━━
+      //   为什么要自愈：折叠态窗口高由 WIDGET_COLLAPSED_H 独裁（setCollapsed →
+      //   applyWidgetRect → setContentSize），内容高却由 CSS 决定（两行 56+18=74）。
+      //   这两个数分居两个文件、跨渲染层与主进程，一旦不同步 —— 典型是 esbuild 把
+      //   常量**内联**成旧值、或改了 CSS 忘了改常量 —— 窗口就会比内容矮，
+      //   而 .wg-root 的 overflow:hidden 会把多出来的那一行**静默裁掉**：
+      //   不报错、不留痕，用户只看到「折叠态激励语没有出现」。
+      //   ★ 为什么探针救不了：probe-widget-motto.cjs 只量 DOM，不启主进程，
+      //     量不到真实窗口高度 —— 探针全绿 ≠ 实机可见。这道防线只能落在主进程。
+      //   ★ 只增不减：窗口已经比内容高就绝不缩小（缩小等于主动裁内容）。
+      //   高度仍由 WIDGET_COLLAPSED_H 独裁：常态下 contentH ≡ 74 ≡ 常量，
+      //   本段是**空转**（不碰窗口）；它只在「窗口矮于内容」时才兜底，
+      //   不是把折叠态高度改成「完全由实测决定」。
+      if (prefs.widgetCollapsed) {
+        if (typeof contentH === 'number' && Number.isFinite(contentH) && contentH > 0) {
+          const zoom = win.webContents.getZoomFactor()
+          // CSS px → 窗口 DIP：与展开态同一口径（否则 150% 缩放下判反方向）
+          const target = Math.round(contentH * zoom)
+          const [, curH] = win.getContentSize()
+          if (target > curH) {
+            const [curX, curY] = win.getPosition()
+            const { workArea } = screen.getPrimaryDisplay()
+            // 顶边锚定 + 夹下沿：与展开态 autoFit 同一套（见下方展开分支的注释）
+            const maxY = workArea.y + workArea.height - target
+            const nextY = Math.max(workArea.y, Math.min(curY, maxY))
+            applyWidgetRect(win, { x: curX, y: nextY, w: WIDGET_DEFAULT_W, h: target })
+            // 落盘只在撑高后仍落在「折叠档」内时才做：落盘 h 是 reconcileWidgetCollapsed
+            // 判折叠/展开的唯一线索（> WIDGET_COLLAPSED_H + 8 会被判成展开档，
+            // 下次启动折叠态被误开）；而折叠态窗口高每次启动都由常量重新推导，
+            // 落盘对尺寸本身毫无作用 —— 撑出折叠档时宁可不落盘。
+            if (target <= WIDGET_COLLAPSED_H + 8) persistWidgetBounds(win)
+          }
+        }
+        return
+      }
       // 渲染层没量到（首帧 / 测量失败）→ 沿用上次实测值
       if (typeof contentH === 'number' && Number.isFinite(contentH) && contentH > 0) {
         widgetContentH = contentH

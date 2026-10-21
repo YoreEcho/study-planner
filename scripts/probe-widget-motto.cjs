@@ -16,8 +16,25 @@
  *         （--brand-deep/--brand/--brand-2 既有令牌，不新增色值）都在。
  *
  * 阴性对照（A/B，环境变量 MOTTO=0）：渲染**不带**激励语的骨架（V4.20 之前的
- * 形态），验证「高度差恰为激励语行高」——折叠 74−56=18、展开 total−26。
+ * 形态），验证「高度差恰为激励语行高」——折叠 74−56=18、展开 total−30。
  * 没有这一组，前面的数字可能只是骨架自带的，证明不了激励语的贡献。
+ *
+ * ★★★★★ V4.21 血泪教训：本探针**只量 DOM**，不启主进程、不量真实窗口高度 ━━
+ *   2026-10-21 用户实机反馈「折叠态激励语完全没有出现」。本探针当时**全绿**，
+ *   因为它测的是「内容 74px 排得对不对」，而事故是「**窗口只有 56px**」——
+ *   两者根本不在同一个维度，探针再准也看不见。
+ *   事故根因：src/lib/widgetBounds.ts 已把 WIDGET_COLLAPSED_H 改成 74，
+ *   但 dist-electron/main.js 还是旧产物，esbuild 把常量**内联**成字面量 56，
+ *   主进程于是按 56 开窗；渲染层内容实为 74，多出的 18px 被 .wg-root 的
+ *   overflow:hidden **静默裁掉** —— 不报错、不留痕。
+ *   ★ 由此确立本探针的判据边界（别再越界解读它的结论）：
+ *     - 本探针能证明：内容排版对不对（换行/裁切/重叠/字体/渐变）。
+ *     - 本探针**不能**证明：实机上看得见（窗口有没有开够高）。
+ *     - 因此「折叠态真实窗口高必须 ≥ DOM 实测 74」是一条**独立于本探针**的判据，
+ *       由两道防线守住：① electron/main.ts 的 autoFit 折叠态自愈
+ *       （窗口矮于内容就撑开，只增不减）；② scripts/check-build-geometry.mjs
+ *       （源码常量与 esbuild 产物内联值不一致就让构建失败）。
+ *   ★ 结论要连着这句一起读：「探针全绿」≠「实机可见」。
  *
  * 为什么用 Edge 而不是 Electron：本机 Electron 渲染进程必崩（RENDER_GONE，
  * 与 probe-focus-card.cjs 注释记载同根因）。Edge 与 Electron 同为 Blink，
@@ -79,6 +96,17 @@ function readConst(name) {
 }
 const COLLAPSED_H = readConst('WIDGET_COLLAPSED_H')
 const MAX_H = readConst('WIDGET_MAX_H')
+/**
+ * 展开态总高必须给 WIDGET_MAX_H 留出的余量（px）。
+ *
+ * ★ 为什么不直接写死「总高 = 469」：469 是「当前骨架 + 当前激励语字号」的
+ *   快照，内容自然长高/长矮都得回来改探针 —— 久而久之就没人改了。
+ *   真正要守住的不变量是「离上限还有一截余量」，那个量与骨架无关。
+ * ★ 为什么不能松成「≤ WIDGET_MAX_H 就算过」：撞上上限的那一刻，
+ *   autoFit 会被 widgetMaxHeight 夹住，而被裁掉的正是底栏 —— 用户看到的是
+ *   「按钮点不到」。留 15px 提前报警：涨到 475 就该有人回头看内容了。
+ */
+const EXPANDED_HEADROOM = 15
 
 function sleep(ms) {
   return new Promise((r) => setTimeout(r, ms))
@@ -639,7 +667,7 @@ html, body {
       check(`阴性对照：展开态没有 .wg-motto 元素`, e0.motto === null)
       check(`阴性对照：展开态子块恰为 3 个（hd+bd+ft，实测 ${e0.parts.length}）`, e0.parts.length === 3)
       console.log(
-        `  （基线值：折叠 56 / 展开 ${e0.fitH} —— 正常模式应量到 ${COLLAPSED_H} / ${e0.fitH + 26}，差即激励语行高）`
+        `  （基线值：折叠 56 / 展开 ${e0.fitH} —— 正常模式应量到 ${COLLAPSED_H} / ${e0.fitH + 30}，差即激励语行高）`
       )
     } else {
       /* ===== 正常模式：验新形态（两态都有激励语） ===== */
@@ -682,9 +710,12 @@ html, body {
         check(`${name}：品牌渐变（--brand-deep/--brand/--brand-2 → rgb）`, /linear-gradient\(100deg/.test(m.bgImage) && m.bgImage.includes('rgb(25, 49, 95)') && m.bgImage.includes('rgb(46, 90, 172)'))
         check(`${name}：color 回退为品牌深色 rgb(25, 49, 95)`, m.color === 'rgb(25, 49, 95)')
         if (isCol) {
+          // 折叠态字号是**独立的一档**（11px/1px/18px/18px），不随展开态放大而变：
+          // 折叠态总高 74 = 56 骨架 + 18 激励语 是硬约束（= WIDGET_COLLAPSED_H）。
           check(`collapsed：字号/字距/行高/盒高 = 11px / 1px / 18px / 18px（实测 ${m.fontSize}/${m.letterSpacing}/${m.lineHeight}/${m.boxH}）`, m.fontSize === '11px' && m.letterSpacing === '1px' && m.lineHeight === '18px' && m.boxH === 18)
         } else {
-          check(`expanded：字号/字距/行高/盒高 = 15px / 2px / 26px / 26px（实测 ${m.fontSize}/${m.letterSpacing}/${m.lineHeight}/${m.boxH}）`, m.fontSize === '15px' && m.letterSpacing === '2px' && m.lineHeight === '26px' && m.boxH === 26)
+          // V4.21：展开态激励语放大 15px/2px/26px → 18px/2.5px/30px/30px
+          check(`expanded：字号/字距/行高/盒高 = 18px / 2.5px / 30px / 30px（实测 ${m.fontSize}/${m.letterSpacing}/${m.lineHeight}/${m.boxH}）`, m.fontSize === '18px' && m.letterSpacing === '2.5px' && m.lineHeight === '30px' && m.boxH === 30)
         }
       }
 
@@ -705,13 +736,21 @@ html, body {
       check(`展开态：与 .wg-bd 不重叠（motto.top ${e.motto.top} ≥ bd.bottom ${ee.bdBottom}）`, e.motto.top >= ee.bdBottom - 0.01)
       check(`展开态：与 .wg-ft 不重叠（motto.bottom ${e.motto.bottom} ≤ ft.top ${ee.ftTop}）`, e.motto.bottom <= ee.ftTop + 0.01)
       check(`展开态：底栏是最后一个子元素且贴在根底（ft.bottom ${ee.ftBottom} ≈ root.bottom ${ee.rootBottom}）`, ee.ftIsLast && Math.abs(ee.ftBottom - ee.rootBottom) <= 0.01)
-      check(`展开态：内容总高 ${e.fitH} ≤ WIDGET_MAX_H(${MAX_H})，余 ${MAX_H - e.fitH}px`, e.fitH <= MAX_H)
+      // 展开态总高上限：按「WIDGET_MAX_H 减余量」判定，而不是写死 465/469 这种字面量 ——
+      // 判据要能扛住「内容自然长高/长矮」而不必每次改探针，但也不能松成
+      // 「≤ 490 就算过」（那等于没有护栏：撞上上限的瞬间底栏就被裁掉了）。
+      // EXPANDED_HEADROOM 留出 15px：V4.21 放大后实测总高 469，余 21px，
+      // 仍在这条线以内；哪天涨到 475 以上，说明该减内容或重新评估 WIDGET_MAX_H。
+      check(
+        `展开态：内容总高 ${e.fitH} ≤ WIDGET_MAX_H(${MAX_H}) − 余量 ${EXPANDED_HEADROOM}px（实余 ${MAX_H - e.fitH}px）`,
+        e.fitH <= MAX_H - EXPANDED_HEADROOM
+      )
 
       // 阴性对照：高度差恰为激励语行高（证明数字是激励语带来的，不是骨架自带的）
       const dc = rows.collapsed.withMotto.fitH - rows.collapsed.withoutMotto.fitH
       check(`阴性对照：折叠态高度差 = 18（实测 ${dc}；不带激励语时 ${rows.collapsed.withoutMotto.fitH}）`, dc === 18)
       const de = rows.expanded.withMotto.fitH - rows.expanded.withoutMotto.fitH
-      check(`阴性对照：展开态高度差 = 26（实测 ${de}）`, de === 26)
+      check(`阴性对照：展开态高度差 = 30（实测 ${de}；V4.21 展开态激励语盒高由 26px 放大到 30px）`, de === 30)
       check(`阴性对照：不带激励语时折叠态回到 56（实测 ${rows.collapsed.withoutMotto.fitH}）`, rows.collapsed.withoutMotto.fitH === 56)
 
       // 字体命中（楷体族）：平台字体证据优先，拿不到时用 fonts.check 兜底
