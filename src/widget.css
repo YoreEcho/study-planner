@@ -477,6 +477,7 @@
  *      第二行 .wg-motto         = 激励语艺术字（楷体 + 品牌渐变字，见下方专段）。
  *    窗口高 56 → 74：与 src/lib/widgetBounds.ts 的 WIDGET_COLLAPSED_H 是
  *    同一事实的两份字面量（主进程消费常量，本文件是渲染事实），改一边必须同步另一边。
+ *    ★ V4.23：74 → 82（激励语字号放大到 22px，行盒随之涨到 26px）。
  * ============================================================= */
 /* 竖直色条必须有定位参照：挂在根容器上，被 .wg-root 的 overflow:hidden 裁成圆角 */
 .wg-cb { position: relative; }
@@ -494,8 +495,8 @@
 .wg-cb.mode-off::before { background: var(--line-2); }
 
 /* ★★ V4.20：单行 56px → 纵向两行 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
- *   第一行 .wg-collapsed-top（原信息骨架，56px）+ 第二行 .wg-motto（18px）。
- *   高度改为内容撑高（height:auto），实测合计 74px —— 与 WIDGET_COLLAPSED_H
+ *   第一行 .wg-collapsed-top（原信息骨架，56px）+ 第二行 .wg-motto（26px，V4.23）。
+ *   高度改为内容撑高（height:auto），实测合计 82px —— 与 WIDGET_COLLAPSED_H
  *   严格相等。⚠️ 两者必须同步：主进程 setContentSize 消费的是常量，窗口比内容
  *   矮就会被 .wg-root 的 overflow:hidden 静默裁掉第二行（N1 同款根因）。
  *   gap 取消：两行高度都是显式定值，不需要 flex gap（原来的 gap:var(--sp-3)
@@ -629,19 +630,38 @@
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-/* 折叠态第二行：字号降一档、行高压到 18px —— 总高 = 56 + 18 = 74，
+/* 折叠态第二行：字号降一档、行高压到 26px —— 总高 = 56 + 26 = 82，
    与 WIDGET_COLLAPSED_H 严格相等（见 .wg-collapsed 处注释）。
-   ★ V4.21：基类字号放大到 18px/30px 后，这四条**必须继续写死** ——
-     折叠态总高 74 是硬约束（= 56 + 18，改它会连带 widgetBounds.ts 的
-     折叠容差带 74+8=82、非法中间地带 83~100、normalizeWidgetHeight /
-     normalizeWidgetBounds / 落盘坐标判定等一大片字面量），与展开态放大互不相干。
    ★ 不加左右 padding（理由同基类：会平移渐变）；align-self:center 由基类继承，
-     文字在 320px 里居中，与展开态条带同一中心线。 */
+     文字在 320px 里居中，与展开态条带同一中心线。
+
+   ★★ V4.23：字号 11px → 22px（用户实机反馈「折叠态这几个字还是太小」，V4.22 的
+     14px 档仍嫌小，本轮再放大一档）━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     ★ 本轮与 V4.22 的**根本区别**：这次**行高/盒高也跟着涨**（18 → 26px），
+       折叠态总高 74 → 82 —— 因为 22px 楷体**装不进 18px 行盒**：
+         KaiTi 的 ascent+descent ≈ 1.055em → 22px 字号的内容盒高 ≈ 23.2px > 18px，
+         硬塞进 18px 行盒会被 .wg-motto 的 overflow:hidden **竖向裁掉上下沿**
+         （半行字的效果，且不报错不留痕 —— 与 V4.21 事故同款静默失败）。
+       26px 行盒 = 23.2px 内容高 + 上下各 1.4px 余量，留足呼吸。
+     ★ 因此本轮**必须**同步 WIDGET_COLLAPSED_H（74 → 82），连带面见
+       src/lib/widgetBounds.ts 该常量的注释：
+         折叠容差带 82+8 = 90、非法中间地带 91~100（→ 101 = WIDGET_BARE_H）、
+         normalizeWidgetHeight / normalizeWidgetBounds / reconcileWidgetCollapsed /
+         落盘坐标判定 —— 这些都**以常量为唯一源**，改常量即自动跟随；
+         真正要人工同步的只有「写死字面量」的地方：探针期望值与单测断言。
+     ★ 向后兼容（老用户落盘坐标）：旧折叠高 56 / 74 都 ≤ 90（新的折叠档上界）
+       ⇒ 仍被判为折叠态、归一为 82；旧展开态最小 101 不受影响。
+       ★ 这也是「非本周课程灰显」「落盘只保留 x/y」等既有约定不构成本轮风险的原因。
+     字距 1px → 2px：9 个汉字 = 9×22 + 8×2 ≈ 214px，
+       小于 320px 去掉左右内边距后的可用宽（≈288px）—— 不换行、不触发 ellipsis。
+     ★ 已知代价（用户已知情选择）：折叠态 22px **大于**展开态 18px，
+       两态的字号层级因此倒挂（折叠态是「收起时的小窗」，字反比展开态大）。
+       这是本轮「让折叠态这行字足够醒目」诉求的直接结果，不是 bug。 */
 .wg-collapsed .wg-motto {
-  font-size: 11px;
-  letter-spacing: 1px;
-  line-height: 18px;
-  height: 18px;
+  font-size: 22px;
+  letter-spacing: 2px;
+  line-height: 26px;
+  height: 26px;
 }
 
 /* ---------- 快捷添加态（稿子 :230-249）---------- */

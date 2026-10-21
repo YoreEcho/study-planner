@@ -803,7 +803,7 @@ function createWidgetOps(): WidgetOps {
       const prefs = readUiPrefs()
       // ★★ V4.21 折叠态「裁切自愈」：窗口比内容矮时只增不减地撑开 ━━━━━━━━━━━━━
       //   为什么要自愈：折叠态窗口高由 WIDGET_COLLAPSED_H 独裁（setCollapsed →
-      //   applyWidgetRect → setContentSize），内容高却由 CSS 决定（两行 56+18=74）。
+      //   applyWidgetRect → setContentSize），内容高却由 CSS 决定（两行 56+26=82）。
       //   这两个数分居两个文件、跨渲染层与主进程，一旦不同步 —— 典型是 esbuild 把
       //   常量**内联**成旧值、或改了 CSS 忘了改常量 —— 窗口就会比内容矮，
       //   而 .wg-root 的 overflow:hidden 会把多出来的那一行**静默裁掉**：
@@ -811,7 +811,7 @@ function createWidgetOps(): WidgetOps {
       //   ★ 为什么探针救不了：probe-widget-motto.cjs 只量 DOM，不启主进程，
       //     量不到真实窗口高度 —— 探针全绿 ≠ 实机可见。这道防线只能落在主进程。
       //   ★ 只增不减：窗口已经比内容高就绝不缩小（缩小等于主动裁内容）。
-      //   高度仍由 WIDGET_COLLAPSED_H 独裁：常态下 contentH ≡ 74 ≡ 常量，
+      //   高度仍由 WIDGET_COLLAPSED_H 独裁：常态下 contentH ≡ 82 ≡ 常量，
       //   本段是**空转**（不碰窗口）；它只在「窗口矮于内容」时才兜底，
       //   不是把折叠态高度改成「完全由实测决定」。
       if (prefs.widgetCollapsed) {

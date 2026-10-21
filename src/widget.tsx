@@ -545,7 +545,7 @@ function App(): JSX.Element {
       // V4.20 起展开态多一个激励语条带，折叠态只有一个 .wg-collapsed）
       const natural = children.reduce((sum, el) => sum + el.getBoundingClientRect().height, 0)
       const h = Math.ceil(natural)
-      // 折叠态窗口高的**常态**仍由 WIDGET_COLLAPSED_H（74，V4.20 起含激励语行）
+      // 折叠态窗口高的**常态**仍由 WIDGET_COLLAPSED_H（82，V4.23 起含 22px 激励语行）
       // 经 setCollapsed 决定，不参与常规贴合。但主进程 autoFit 对折叠态**已不是直接
       // return**（V4.21）：它先做一道「窗口比内容矮就撑高、只增不减」的自愈兜底。
       // 所以这里照常上报 contentH 是有意为之 —— 渲染层不报，主进程就没有材料自愈。

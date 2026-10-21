@@ -62,11 +62,13 @@ import type {
 const AREA = { x: 0, y: 0, width: 1920, height: 1032 }
 
 describe('widgetBounds · 视觉稿尺寸常量（:535-537）', () => {
-  it('综合态 320×420 / 折叠态 320×74 / 最小 260×180 / 边距 24', () => {
+  it('综合态 320×420 / 折叠态 320×82 / 最小 260×180 / 边距 24', () => {
     expect([WIDGET_DEFAULT_W, WIDGET_DEFAULT_H]).toEqual([320, 420])
-    // ★ V4.20：折叠态 56 → 74（新增激励语行，理由见 widgetBounds.ts 常量注释与
-    //   下方「V4.20 激励语」describe：两行内容实测 56+18=74，常量即窗口高）
-    expect(WIDGET_COLLAPSED_H).toBe(74)
+    // ★ V4.20：折叠态 56 → 74（新增 18px 激励语行）；
+    //   V4.23：74 → 82（激励语字号 11px → 22px，行盒 18 → 26px，理由见
+    //   widgetBounds.ts 常量注释与下方「V4.20 激励语」describe：
+    //   两行内容实测 56+26=82，常量即窗口高）
+    expect(WIDGET_COLLAPSED_H).toBe(82)
     expect([WIDGET_MIN_W, WIDGET_MIN_H]).toEqual([260, 180])
     expect(WIDGET_EDGE_MARGIN).toBe(24)
   })
@@ -102,17 +104,22 @@ describe('widgetBounds · V4.2 尺寸锁死（用户决策：固定悬浮窗窗�
     expect(widgetMaxHeight({ x: 0, y: 0, width: 800, height: 120 })).toBe(WIDGET_BARE_H)
   })
 
-  it('normalizeWidgetHeight：折叠档（含 ±8 容差）→ 74', () => {
+  it('normalizeWidgetHeight：折叠档（含 ±8 容差）→ 82', () => {
     // ★ V4.20：折叠档上界随 WIDGET_COLLAPSED_H 从 64 涨到 82（74+8）
-    expect(normalizeWidgetHeight(74)).toBe(74)
-    expect(normalizeWidgetHeight(30)).toBe(74)
-    expect(normalizeWidgetHeight(82)).toBe(74)
+    // ★ V4.23：随 WIDGET_COLLAPSED_H 74 → 82，上界再涨到 90（82+8）
+    expect(normalizeWidgetHeight(82)).toBe(82)
+    expect(normalizeWidgetHeight(30)).toBe(82)
+    expect(normalizeWidgetHeight(90)).toBe(82)
+    // ★ 向后兼容：老用户（V4.20/4.22 时期）落盘的旧折叠高 74 仍在新折叠档内
+    //   （74 ≤ 90），升级后照样被识别为折叠态，不会被误判成展开态。
+    expect(normalizeWidgetHeight(74)).toBe(82)
   })
 
-  it('normalizeWidgetHeight：83~100 的非法中间地带 → 101（最矮展开态）', () => {
+  it('normalizeWidgetHeight：91~100 的非法中间地带 → 101（最矮展开态）', () => {
     // 这段区间的唯一成因是旧版「用户拖动过窗口」，不纠正就会留下一条缝。
     // ★ V4.20：折叠档上界从 64 涨到 82，中间地带随之从 64~100 变成 83~100
-    expect(normalizeWidgetHeight(83)).toBe(101)
+    // ★ V4.23：上界再涨到 90，中间地带随之变成 91~100
+    expect(normalizeWidgetHeight(91)).toBe(101)
     expect(normalizeWidgetHeight(100)).toBe(101)
   })
 
@@ -142,9 +149,11 @@ describe('widgetBounds · V4.2 尺寸锁死（用户决策：固定悬浮窗窗�
 
   it('reconcileWidgetCollapsed：尺寸是权威，flag 只是线索', () => {
     // 落盘 flag=false 但尺寸是折叠档 → 纠正为折叠（旧版反推的脏数据形态）。
-    // ★ h:56 是 V4.20 之前的旧折叠高：56 ≤ 74+8 仍落在折叠容差带内，
+    // ★ h:56 是 V4.20 之前的旧折叠高：56 ≤ 82+8 仍落在折叠容差带内，
     //   老用户落盘的脏坐标升级后照样被识别为折叠态（向后兼容由这条钉子）。
     expect(reconcileWidgetCollapsed(false, { x: 0, y: 0, w: 320, h: 56 })).toBe(true)
+    // ★ h:74 是 V4.20/4.22 时期的旧折叠高，同样仍落在容差带内（向后兼容）
+    expect(reconcileWidgetCollapsed(false, { x: 0, y: 0, w: 320, h: 74 })).toBe(true)
     // 落盘 flag=true 但尺寸是展开档 → 纠正为展开
     expect(reconcileWidgetCollapsed(true, { x: 0, y: 0, w: 320, h: 490 })).toBe(false)
     expect(reconcileWidgetCollapsed(true, { x: 0, y: 0, w: 320, h: 101 })).toBe(false)
@@ -181,16 +190,16 @@ describe('widgetBounds · normalizeWidgetBounds 非法值回落', () => {
   it('尺寸过小 → 夹到下限而非丢弃（用户拖到边缘略小可恢复）', () => {
     // ★ V4.2：宽度已锁死 320，w=100 这种旧值不再被夹到 WIDGET_MIN_W(260)，
     //   而是直接回320（宽度是常量，见normalizeWidgetBounds 的注释）。
-    //   h=100 落在 64~100 的非法中间地带 → 归到最矮展开态 WIDGET_BARE_H(101)。
-    //   h 的下限仍是 WIDGET_COLLAPSED_H(74) 而**不是** WIDGET_MIN_H(180)：
-    //   折叠态本来就只有 74 高，若按 180 夹会让落盘的折叠坐标每次都被撑成 180。
+    //   h=100 落在 91~100 的非法中间地带 → 归到最矮展开态 WIDGET_BARE_H(101)。
+    //   h 的下限仍是 WIDGET_COLLAPSED_H(82) 而**不是** WIDGET_MIN_H(180)：
+    //   折叠态本来就只有 82 高，若按 180 夹会让落盘的折叠坐标每次都被撑成 180。
     expect(normalizeWidgetBounds({ x: 0, y: 0, w: 100, h: 100 })).toEqual({
       x: 0,
       y: 0,
       w: WIDGET_DEFAULT_W,
       h: WIDGET_BARE_H
     })
-    // h 低于折叠态下限时才夹到 74
+    // h 低于折叠态下限时才夹到 82
     expect(normalizeWidgetBounds({ x: 0, y: 0, w: 320, h: 10 })).toEqual({
       x: 0,
       y: 0,
@@ -199,12 +208,12 @@ describe('widgetBounds · normalizeWidgetBounds 非法值回落', () => {
     })
   })
 
-  it('★ 折叠态的 74px 高必须原样保留（回归：曾被错误夹成 180）', () => {
-    expect(normalizeWidgetBounds({ x: 692, y: 664, w: 320, h: 74 })).toEqual({
+  it('★ 折叠态的 82px 高必须原样保留（回归：曾被错误夹成 180）', () => {
+    expect(normalizeWidgetBounds({ x: 692, y: 664, w: 320, h: 82 })).toEqual({
       x: 692,
       y: 664,
       w: 320,
-      h: 74
+      h: 82
     })
   })
 
@@ -326,9 +335,9 @@ describe('widgetBounds · resolveWidgetBounds（位置记忆唯一决策点）',
     expect(r.x).toBe(AREA.width - 320 - 24)
   })
 
-  it('折叠态 → 高度 74 且宽度回到 320（位置沿用，底边不动由 main.ts 处理）', () => {
+  it('折叠态 → 高度 82 且宽度回到 320（位置沿用，底边不动由 main.ts 处理）', () => {
     const r = resolveWidgetBounds({ x: 700, y: 300, w: 400, h: 420 }, AREA, true)
-    expect([r.w, r.h]).toEqual([320, 74])
+    expect([r.w, r.h]).toEqual([320, 82])
     expect([r.x, r.y]).toEqual([700, 300])
   })
 
@@ -689,7 +698,7 @@ function cssRule(css: string, selector: string): string {
  * @testing-library（离线桌面应用，测试全在 Node 环境跑）——故沿用项目既有的
  * **QA 静态源码断言** 口径（见 tests/p2-1-modules.test.ts 的 useWindowState）：
  * 断言源码确实具备需求点名的每一件事，而不是跑不起来却假装绿的渲染测试。
- * 几何（单行不换行、无裁切、无重叠、总高 74）由 scripts/probe-widget-motto.cjs
+ * 几何（单行不换行、无裁切、无重叠、总高 82）由 scripts/probe-widget-motto.cjs
  * 用 headless Edge + CDP 实测，见该脚本的 PASS/FAIL 断言。
  */
 describe('V4.20 · 挂件激励语「为了没有泪水的明天」（静态源码断言）', () => {
@@ -737,20 +746,23 @@ describe('V4.20 · 挂件激励语「为了没有泪水的明天」（静态源�
     expect(widgetTsx).not.toMatch(/className="wg-motto">\{/)
   })
 
-  it('★ WIDGET_COLLAPSED_H = 74：两行实测 56 + 18，常量与 CSS 严格相等', () => {
-    // 为什么从 56 涨到 74：折叠态新增第二行激励语（18px），第一行信息骨架
-    // 几何原样保留（56px）。折叠态窗口高的**常态**由本常量经 setCollapsed →
+  it('★ WIDGET_COLLAPSED_H = 82：两行实测 56 + 26，常量与 CSS 严格相等', () => {
+    // 为什么从 56 涨到 74（V4.20）：折叠态新增第二行激励语（18px），第一行信息骨架
+    // 几何原样保留（56px）。V4.23 再涨到 82：激励语字号 11px → 22px，
+    // 22px 楷体内容高 ≈ 23.2px 装不进 18px 行盒 ⇒ 行盒 18 → 26px。
+    // 折叠态窗口高的**常态**由本常量经 setCollapsed →
     // setContentSize 决定（autoFit 的折叠态分支只在「窗口已矮于内容」时兜底撑高，
     // V4.21 新增）；只改 CSS 不改常量 → 第二行会被 .wg-root 的 overflow:hidden
     // 静默裁掉。实测依据见 probe-widget-motto.cjs。
-    expect(WIDGET_COLLAPSED_H).toBe(74)
+    expect(WIDGET_COLLAPSED_H).toBe(82)
     const topH = Number(cssRule(widgetCss, '.wg-collapsed-top').match(/height:\s*(\d+)px/)![1])
     const mottoH = Number(cssRule(widgetCss, '.wg-collapsed .wg-motto').match(/height:\s*(\d+)px/)![1])
     expect(topH).toBe(56)
-    expect(mottoH).toBe(18)
+    expect(mottoH).toBe(26)
+    // ★ 这条恒等式是「CSS 与常量不许脱钩」的核心护栏：两边不同步就红
     expect(topH + mottoH).toBe(WIDGET_COLLAPSED_H)
-    // 常量注释里写明了原因（可维护性：后人想改回 56 会先看到为什么是 74）
-    expect(boundsSrc).toContain('WIDGET_COLLAPSED_H = 74')
+    // 常量注释里写明了原因（可维护性：后人想改回 56 会先看到为什么是 82）
+    expect(boundsSrc).toContain('WIDGET_COLLAPSED_H = 82')
     expect(boundsSrc).toContain('为了没有泪水的明天')
   })
 
@@ -799,18 +811,57 @@ describe('V4.20 · 挂件激励语「为了没有泪水的明天」（静态源�
     expect(motto).not.toMatch(/padding:/)
   })
 
-  it('字号字距分档：展开 18px / 2.5px / 30px，折叠 11px / 1px / 18px', () => {
+  it('字号字距分档：展开 18px / 2.5px / 30px，折叠 14px / 1.5px / 18px', () => {
     // V4.21：展开态激励语放大（原 15px / 2px / 26px）—— 用户实机反馈「展开态字号偏小」。
-    // 折叠态**保持 11px / 1px / 18px 不变**：折叠态总高 74 = 56 + 18 是硬约束
-    // （= WIDGET_COLLAPSED_H），改它会连带折叠容差带/非法中间地带/落盘判定一大片字面量。
+    // V4.23：折叠态激励语放大（原 11px / 1px / 18px）—— 用户实机反馈
+    //   「折叠态这几个字还是太小」；11px 是设计令牌的**下限档**（--fs-micro），
+    //   在 320px 挂件里像脚注。
+    // ★ 折叠态**行高/盒高同步涨到 26px** —— 22px 楷体内容高 ≈ 23.2px，
+    //   装不进 18px 行盒（会被 .wg-motto 的 overflow:hidden 竖向裁掉上下沿）。
+    //   于是 56 + 26 = 82，WIDGET_COLLAPSED_H 74 → 82 ⇒ 折叠容差带 82+8=90、
+    //   非法中间地带 91~100 —— 这些判据**以常量为唯一源**，自动跟随；
+    //   需要人工同步的只有这里的断言与探针期望值。
     const motto = cssRule(widgetCss, '.wg-motto')
     expect(motto).toMatch(/font-size:\s*18px/)
     expect(motto).toMatch(/letter-spacing:\s*2\.5px/)
     expect(motto).toMatch(/line-height:\s*30px/)
     const cm = cssRule(widgetCss, '.wg-collapsed .wg-motto')
-    expect(cm).toMatch(/font-size:\s*11px/)
-    expect(cm).toMatch(/letter-spacing:\s*1px/)
-    expect(cm).toMatch(/line-height:\s*18px/)
+    expect(cm).toMatch(/font-size:\s*22px/)
+    expect(cm).toMatch(/letter-spacing:\s*2px/)
+    expect(cm).toMatch(/line-height:\s*26px/)
+    // ★ 折叠态盒高必须与行高一致（26px）—— 若有人只改行高不改盒高，
+    //   折叠态总高就不再是 82，WIDGET_COLLAPSED_H 与 CSS 就会脱钩
+    //   （V4.21 事故的同款根因：窗口比内容矮 → .wg-root 的 overflow:hidden 静默裁切）。
+    //   正则带前边界，避免匹配到 line-height。
+    expect(cm, '折叠态激励语盒高必须与行高一致（26px）').toMatch(/(?:^|[\s;{])height:\s*26px/)
+  })
+
+  it('★ 折叠态激励语不得被悄悄改回小字（22px 档，V4.23 放大，勿改回 11px）', () => {
+    // ★ 这条断言存在的理由：V4.23 之前的 11px 档在 320px 挂件里偏小，
+    //   用户实机反馈「折叠态这几个字还是太小」后才放大。放大很容易，
+    //   改回去（某次「统一字号 / 跟 --fs-micro 对齐」的重构）却不会有任何报错 ——
+    //   探针虽会红，但探针量的是**构建产物**、不随源码改动自动跑；
+    //   这条单测钉住**源码**，两者合起来才不留死角。
+    //   判据写成对 CSS 规则体的正则匹配（沿用 cssRule 辅助函数：先剥注释再匹配，
+    //   规则边界用 (?:^|\}) 前缀，避免误配后代选择器 .wg-collapsed .wg-motto）。
+    const cm = cssRule(widgetCss, '.wg-collapsed .wg-motto')
+    expect(cm, '折叠态激励语字号必须是 22px（V4.23 放大，勿改回 11px）').toMatch(
+      /font-size:\s*22px/
+    )
+    expect(cm, '折叠态激励语字距必须是 2px（与字号同步，勿改回 1px）').toMatch(
+      /letter-spacing:\s*2px/
+    )
+    // ★ 层级护栏（V4.23 反转）：折叠态 22px 现在**大于**展开态 18px ——
+    //   这不是 bug，而是「折叠态那行字必须醒目」这一诉求的直接结果
+    //   （折叠态是收起时的小窗，字反比展开态大）。故本护栏不再要求
+    //   「折叠 < 展开」，改为钉住**两者不相等**：若某次「统一字号」把两者
+    //   拉成同一个值，折叠/展开就完全失去区分，这条挡住它。
+    const base = cssRule(widgetCss, '.wg-motto')
+    const cSize = Number(cm.match(/font-size:\s*(\d+(?:\.\d+)?)px/)![1])
+    const bSize = Number(base.match(/font-size:\s*(\d+(?:\.\d+)?)px/)![1])
+    expect(cSize, '折叠态与展开态的激励语字号必须不同（V4.23 起 22px vs 18px）').not.toBe(bSize)
+    // 展开态基类字号仍必须钉住 18px（V4.23 未动展开态）
+    expect(bSize, '展开态激励语字号必须仍是 18px（V4.23 未动展开态）').toBe(18)
   })
 
   it('★ 展开态激励语不得被悄悄改回小字（基类 18px / 行高 30px）', () => {
@@ -1004,8 +1055,10 @@ describe('V4.21 · 注释防漂移：不再声称「autoFit 对折叠态直接 r
 
     // 反向对照：V4.21 之后的**正确**新句式（否定式）不得被判红，
     // 否则这条护栏会把刚改对的注释判成漂移。
+    // ★ 数字要与 src/widget.tsx 里的现行注释保持一致（V4.23 起为 82）——
+    //   这条样本是「当前正确写法」的镜像，数字一漂就失去对照意义。
     const NEW_WORDING = [
-      '// 折叠态窗口高的**常态**仍由 WIDGET_COLLAPSED_H（74）经 setCollapsed 决定，',
+      '// 折叠态窗口高的**常态**仍由 WIDGET_COLLAPSED_H（82）经 setCollapsed 决定，',
       '// 不参与常规贴合。但主进程 autoFit 对折叠态**已不是直接 return**（V4.21）：',
       '// 它先做一道「窗口比内容矮就撑高、只增不减」的自愈兜底。'
     ].join('\n')

@@ -5,8 +5,8 @@
  * 几何**，回答四个只能实测、不能看注释的问题：
  *      ① 单行不换行：320px 宽下 9 个汉字是否一行装下（Range 墨迹只有一个
  *         行盒 rect），且不触发 overflow 裁切（scrollWidth ≤ clientWidth）；
- *      ② 折叠态两行不重叠、总高恰为 WIDGET_COLLAPSED_H(74)：
- *         第一行 .wg-collapsed-top 56px + 第二行 .wg-motto 18px = 74，
+ *      ② 折叠态两行不重叠、总高恰为 WIDGET_COLLAPSED_H(82)：
+ *         第一行 .wg-collapsed-top 56px + 第二行 .wg-motto 26px = 82，
  *         与常量严格相等（常态窗口高由常量决定；矮 1px 都会被 .wg-root 的
  *         overflow:hidden 静默裁掉第二行 —— V4.21 起主进程虽有一道
  *         「撑高自愈」兜底，但兜底只在渲染层上报后才生效，不能当依赖）；
@@ -17,7 +17,7 @@
  *         （--brand-deep/--brand/--brand-2 既有令牌，不新增色值）都在。
  *
  * 阴性对照（A/B，环境变量 MOTTO=0）：渲染**不带**激励语的骨架（V4.20 之前的
- * 形态），验证「高度差恰为激励语行高」——折叠 74−56=18、展开 total−30。
+ * 形态），验证「高度差恰为激励语行高」——折叠 82−56=26、展开 total−30。
  * 没有这一组，前面的数字可能只是骨架自带的，证明不了激励语的贡献。
  *
  * ★★★★★ V4.21 血泪教训：本探针**只量 DOM**，不启主进程、不量真实窗口高度 ━━
@@ -31,7 +31,7 @@
  *   ★ 由此确立本探针的判据边界（别再越界解读它的结论）：
  *     - 本探针能证明：内容排版对不对（换行/裁切/重叠/字体/渐变）。
  *     - 本探针**不能**证明：实机上看得见（窗口有没有开够高）。
- *     - 因此「折叠态真实窗口高必须 ≥ DOM 实测 74」是一条**独立于本探针**的判据，
+ *     - 因此「折叠态真实窗口高必须 ≥ DOM 实测总高」是一条**独立于本探针**的判据，
  *       由两道防线守住：① electron/main.ts 的 autoFit 折叠态自愈
  *       （窗口矮于内容就撑开，只增不减）；② scripts/check-build-geometry.mjs
  *       （源码常量与 esbuild 产物内联值不一致就让构建失败）。
@@ -683,7 +683,7 @@ html, body {
       const fontCheckParsed = JSON.parse(fontCheck.result.result.value)
 
       const cm = rows.collapsed.withMotto.motto
-      console.log('\n=== 艺术字 computed style（.wg-motto，折叠态 11px 档）===')
+      console.log('\n=== 艺术字 computed style（.wg-motto，折叠态 22px 档）===')
       console.log(`  font-family   : ${cm.fontFamily}`)
       console.log(`  font-size     : ${cm.fontSize}｜letter-spacing: ${cm.letterSpacing}｜line-height: ${cm.lineHeight}`)
       console.log(`  background    : ${cm.bgImage}`)
@@ -711,9 +711,13 @@ html, body {
         check(`${name}：品牌渐变（--brand-deep/--brand/--brand-2 → rgb）`, /linear-gradient\(100deg/.test(m.bgImage) && m.bgImage.includes('rgb(25, 49, 95)') && m.bgImage.includes('rgb(46, 90, 172)'))
         check(`${name}：color 回退为品牌深色 rgb(25, 49, 95)`, m.color === 'rgb(25, 49, 95)')
         if (isCol) {
-          // 折叠态字号是**独立的一档**（11px/1px/18px/18px），不随展开态放大而变：
-          // 折叠态总高 74 = 56 骨架 + 18 激励语 是硬约束（= WIDGET_COLLAPSED_H）。
-          check(`collapsed：字号/字距/行高/盒高 = 11px / 1px / 18px / 18px（实测 ${m.fontSize}/${m.letterSpacing}/${m.lineHeight}/${m.boxH}）`, m.fontSize === '11px' && m.letterSpacing === '1px' && m.lineHeight === '18px' && m.boxH === 18)
+          // 折叠态字号是**独立的一档**（V4.23：22px/2px/26px/26px）。
+          // ★ V4.23 折叠态字号 11px → 22px，**行高/盒高随之 18 → 26px**：
+          //   22px 楷体的内容盒高 ≈ 1.055em ≈ 23.2px，装不进 18px 行盒
+          //   （硬塞会被 .wg-motto 的 overflow:hidden 竖向裁掉上下沿），
+          //   故折叠态总高 56+26 = 82，WIDGET_COLLAPSED_H 74 → 82。
+          //   ⇒ 下面「高度差 = 26」「56 + 26 = 82」两条判据随之更新。
+          check(`collapsed：字号/字距/行高/盒高 = 22px / 2px / 26px / 26px（实测 ${m.fontSize}/${m.letterSpacing}/${m.lineHeight}/${m.boxH}）`, m.fontSize === '22px' && m.letterSpacing === '2px' && m.lineHeight === '26px' && m.boxH === 26)
         } else {
           // V4.21：展开态激励语放大 15px/2px/26px → 18px/2.5px/30px/30px
           check(`expanded：字号/字距/行高/盒高 = 18px / 2.5px / 30px / 30px（实测 ${m.fontSize}/${m.letterSpacing}/${m.lineHeight}/${m.boxH}）`, m.fontSize === '18px' && m.letterSpacing === '2.5px' && m.lineHeight === '30px' && m.boxH === 30)
@@ -728,7 +732,7 @@ html, body {
       check(`折叠态：两行不重叠（motto.top ${cc.mottoTop} ≥ top.bottom ${cc.topBottom}）`, cc.mottoTop >= cc.topBottom - 0.01)
       check(`折叠态：.wg-collapsed 无隐藏溢出（scrollH ${cc.scrollH} ≤ clientH ${cc.clientH}）`, cc.scrollH <= cc.clientH + 0.01)
       check(`折叠态：内容总高 = WIDGET_COLLAPSED_H(${COLLAPSED_H})，实测 fitH ${c.fitH}`, c.fitH === COLLAPSED_H)
-      check(`折叠态：56 + 18 = ${COLLAPSED_H} 恒等式成立`, cc.topH + c.motto.boxH === COLLAPSED_H)
+      check(`折叠态：56 + 26 = ${COLLAPSED_H} 恒等式成立`, cc.topH + c.motto.boxH === COLLAPSED_H)
 
       // 展开态结构判据
       const e = rows.expanded.withMotto
@@ -749,7 +753,7 @@ html, body {
 
       // 阴性对照：高度差恰为激励语行高（证明数字是激励语带来的，不是骨架自带的）
       const dc = rows.collapsed.withMotto.fitH - rows.collapsed.withoutMotto.fitH
-      check(`阴性对照：折叠态高度差 = 18（实测 ${dc}；不带激励语时 ${rows.collapsed.withoutMotto.fitH}）`, dc === 18)
+      check(`阴性对照：折叠态高度差 = 26（实测 ${dc}；不带激励语时 ${rows.collapsed.withoutMotto.fitH}）`, dc === 26)
       const de = rows.expanded.withMotto.fitH - rows.expanded.withoutMotto.fitH
       check(`阴性对照：展开态高度差 = 30（实测 ${de}；V4.21 展开态激励语盒高由 26px 放大到 30px）`, de === 30)
       check(`阴性对照：不带激励语时折叠态回到 56（实测 ${rows.collapsed.withoutMotto.fitH}）`, rows.collapsed.withoutMotto.fitH === 56)
