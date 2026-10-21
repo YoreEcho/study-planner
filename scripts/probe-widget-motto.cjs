@@ -11,7 +11,7 @@
  *         （常态窗口高由常量决定；矮 1px 都会被 .wg-root 的
  *         overflow:hidden 静默裁掉激励语带 —— V4.21 起主进程虽有一道
  *         「撑高自愈」兜底，但兜底只在渲染层上报后才生效，不能当依赖）；
- *         .wg-motto-rule 是 1px 全宽渐变细线、**零布局高度**，不参与求和；
+ *         .wg-motto-rule 是 3px 全宽渐变线（--grad-motto 五段流光）、**零布局高度**，不参与求和；
  *      ③ 展开态条带位置：夹在 .wg-bd 与 .wg-ft 之间，不与任一重叠，
  *         底栏仍是最后一个子元素且贴在根容器底部；总高不超 WIDGET_MAX_H(490)；
  *      ④ 艺术字真的生效：解析出的平台字体命中楷体族（KaiTi/STKaiti/楷体…），
@@ -338,7 +338,7 @@ function collapsedSkeleton(withMotto) {
  *       真实 CSS 已提供，此处内联等效表达防产物缺规则时量错）；
  *       .wg-day 左侧 4px 品牌竖条由 .wg-day::before 绘制（CSS 伪元素写不进
  *       HTML，由下方验货正则证明产物里这条规则存在）；
- *    ③ 激励语带 = .wg-motto-rule（1px 渐变细线，零布局高）+ .wg-motto[data-text]
+ *    ③ 激励语带 = .wg-motto-rule（3px 渐变线，零布局高）+ .wg-motto[data-text]
  *       （V4.20 起常驻展开态就有，旧骨架漏渲染会少算 30px）。
  */
 function expandedSkeleton(withMotto) {
@@ -482,7 +482,8 @@ async function main() {
   const hasCtxBandRule = /\.wg-ctx-band\s*\{[^}]*height:\s*28px/.test(widgetText)
   const hasInfoBandRule = /\.wg-info-band\s*\{[^}]*height:\s*36px/.test(widgetText)
   const hasRuleZeroH = /\.wg-motto-rule\s*\{[^}]*height:\s*0[;}]/.test(widgetText)
-  const hasRuleLine = /\.wg-motto-rule::?before\s*\{[^}]*linear-gradient\(90deg/.test(widgetText)
+  const hasRuleLine = /\.wg-motto-rule::?before\s*\{[^}]*var\(--grad-motto\)/.test(widgetText)
+  const hasRuleLineH = /\.wg-motto-rule::?before\s*\{[^}]*height:\s*3px/.test(widgetText)
   const hasColumn = /\.wg-collapsed\s*\{[^}]*flex-direction:\s*column/.test(widgetText)
   const hasGradient = /linear-gradient\(100deg/.test(widgetText)
   /* 艺术字四层验货（V4.25，参数照抄设计稿第 4 节）：
@@ -524,7 +525,7 @@ async function main() {
   console.log(`  .wg-ctx-band       → ${ctxRule}`)
   console.log(`  .wg-motto-rule::before → ${ruleLine}`)
   console.log(
-    `  含 .wg-motto 规则：${hasMottoRule ? '是' : '否'}｜折叠态覆盖规则：${hasCollapsedMottoRule ? '是' : '否'}｜语境带 28px：${hasCtxBandRule ? '是' : '否'}｜信息带 36px：${hasInfoBandRule ? '是' : '否'}｜细线零高：${hasRuleZeroH ? '是' : '否'}｜细线渐变：${hasRuleLine ? '是' : '否'}｜.wg-collapsed 纵向：${hasColumn ? '是' : '否'}｜品牌渐变：${hasGradient ? '是' : '否'}｜--brand-deep 令牌：${hasBrandDeep ? '是' : '否'}`
+    `  含 .wg-motto 规则：${hasMottoRule ? '是' : '否'}｜折叠态覆盖规则：${hasCollapsedMottoRule ? '是' : '否'}｜语境带 28px：${hasCtxBandRule ? '是' : '否'}｜信息带 36px：${hasInfoBandRule ? '是' : '否'}｜细线零高：${hasRuleZeroH ? '是' : '否'}｜细线渐变：${hasRuleLine ? '是' : '否'}｜细线 3px：${hasRuleLineH ? '是' : '否'}｜.wg-collapsed 纵向：${hasColumn ? '是' : '否'}｜品牌渐变：${hasGradient ? '是' : '否'}｜--brand-deep 令牌：${hasBrandDeep ? '是' : '否'}`
   )
   console.log(
     `  V4.25 艺术字四层：--grad-motto 五段 ${hasGradMotto ? '✓' : '✗'}｜描边层 ${hasTextStroke ? '✓' : '✗'}｜光照层 attr(data-text) ${hasMottoBefore ? '✓' : '✗'}｜光照层渐变 ${hasMottoBeforeGrad ? '✓' : '✗'}`
@@ -539,6 +540,7 @@ async function main() {
     !hasInfoBandRule ||
     !hasRuleZeroH ||
     !hasRuleLine ||
+    !hasRuleLineH ||
     !hasColumn ||
     !hasGradient ||
     !hasGradMotto ||
@@ -555,7 +557,7 @@ async function main() {
     !hasExitWiring
   ) {
     throw new Error(
-      `widget/v3 css 缺少 V4.25/V4.24 规则（motto=${hasMottoRule}, collapsedMotto=${hasCollapsedMottoRule}, ctxBand=${hasCtxBandRule}, infoBand=${hasInfoBandRule}, ruleZeroH=${hasRuleZeroH}, ruleLine=${hasRuleLine}, column=${hasColumn}, gradient=${hasGradient}, gradMotto=${hasGradMotto}, textStroke=${hasTextStroke}, mottoBefore=${hasMottoBefore}, mottoBeforeGrad=${hasMottoBeforeGrad}, brandDeep=${hasBrandDeep}, caret=${hasCaretRule}, caretFlip=${hasCaretFlip}, enterKf=${hasEnterKf}, exitKf=${hasExitKf}, caretKf=${hasCaretKf}, enterWiring=${hasEnterWiring}, exitWiring=${hasExitWiring}）—— 量的是旧样式，结论作废，中止`
+      `widget/v3 css 缺少 V4.25/V4.24 规则（motto=${hasMottoRule}, collapsedMotto=${hasCollapsedMottoRule}, ctxBand=${hasCtxBandRule}, infoBand=${hasInfoBandRule}, ruleZeroH=${hasRuleZeroH}, ruleLine=${hasRuleLine}, ruleLineH=${hasRuleLineH}, column=${hasColumn}, gradient=${hasGradient}, gradMotto=${hasGradMotto}, textStroke=${hasTextStroke}, mottoBefore=${hasMottoBefore}, mottoBeforeGrad=${hasMottoBeforeGrad}, brandDeep=${hasBrandDeep}, caret=${hasCaretRule}, caretFlip=${hasCaretFlip}, enterKf=${hasEnterKf}, exitKf=${hasExitKf}, caretKf=${hasCaretKf}, enterWiring=${hasEnterWiring}, exitWiring=${hasExitWiring}）—— 量的是旧样式，结论作废，中止`
     )
   }
   log(`CSS 验货通过（WIDGET_COLLAPSED_H=${COLLAPSED_H}, WIDGET_MAX_H=${MAX_H}，读自 src/lib/widgetBounds.ts）`)

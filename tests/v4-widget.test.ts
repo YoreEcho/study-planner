@@ -829,8 +829,12 @@ describe('V4.20 · 挂件激励语「为了没有泪水的明天」（静态源�
     const rule = cssRule(widgetCss, '.wg-motto-rule')
     expect(rule).toMatch(/height:\s*0/)
     const ruleBefore = cssRule(widgetCss, '.wg-motto-rule::before')
-    expect(ruleBefore).toMatch(/background:\s*linear-gradient\(90deg/)
-    expect(ruleBefore).toMatch(/height:\s*1px/)
+    // V4.25.1：渐改用 --grad-motto 五段流光（旧深→主→深两端明度太近，
+    //   1px 上不可见）；线高 3px（用户实测反馈 1px 太细）；线中心压边界
+    expect(ruleBefore).toMatch(/background:\s*var\(--grad-motto\)/)
+    expect(ruleBefore).toMatch(/height:\s*3px/)
+    expect(ruleBefore).toMatch(/top:\s*50%/)
+    expect(ruleBefore).toMatch(/transform:\s*translateY\(-50%\)/)
     // 旧两行结构已随三带化删除（注释里提旧类名合法，故用剥注释版判断）
     expect(widgetCssBare, '旧行容器 .wg-collapsed-top 应已删除').not.toMatch(/\.wg-collapsed-top\s*\{/)
     expect(widgetCssBare, '旧堆叠结构 .wg-cd-stack 应已删除').not.toMatch(/\.wg-cd-stack\s*\{/)

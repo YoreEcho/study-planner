@@ -705,9 +705,15 @@
  *      艺术字渐变不属于「院校品牌色」语义（视觉稿参数表按固定值绘制）。
  * ============================================================= */
 /* 激励语上沿分隔线（V4.25 新增，视觉稿改进点④）：
- *   全宽贯通的 1px 渐变细线（深 → 主 → 深，与头部 / 激励语同族），
- *   把激励语带与上方内容分开。height:0 + ::before 绘线 = **零布局高度**：
- *   不参与 flex 高度计算，autoFit 求和不受影响（与 .wg-focus-track 同思路）。
+ *   全宽贯通的 3px 渐变线（--grad-motto 五段流光：深 → 主 → 高光 52% → 主 → 深，
+ *   与激励语艺术字同款），把激励语带与上方内容分开。
+ *   ★ V4.25.1：1px → 3px 且渐改用 --grad-motto —— 旧值深→主→深两端明度
+ *     太近（#19315F vs #2E5AAC），1px 高度上水平色差不可见，用户实测反馈
+ *     「没有渐变效果、太细」；五段流光与艺术字渐变同族同值，中段高光
+ *     #7BA3DC（已申报的艺术字刻度外特例）与两端深蓝对比强烈。
+ *   height:0 + ::before 绘线 = **零布局高度**：不参与 flex 高度计算，
+ *   autoFit 求和不受影响（与 .wg-focus-track 同思路）；线中心压在边界上
+ *   （top:50% + translateY(-50%)），上下各 1.5px 不贴文字。
  *   折叠态插在信息带下沿，展开态插在 .wg-bd 下沿（JSX 负责）。 */
 .wg-motto-rule {
   height: 0;
@@ -719,9 +725,10 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: 0;
-  height: 1px;
-  background: linear-gradient(90deg, var(--brand-deep) 0%, var(--brand) 50%, var(--brand-deep) 100%);
+  top: 50%;
+  transform: translateY(-50%);
+  height: 3px;
+  background: var(--grad-motto);
 }
 .wg-motto {
   flex: none;
