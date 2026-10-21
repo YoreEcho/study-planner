@@ -552,7 +552,7 @@ app.whenReady().then(async () => {
     <div class="wg-hd" style="position:static"><span class="wk">第 5 周</span><span class="sp"></span></div>
     <div class="wg-collapsed">
       <div class="wg-cd-stack"><div class="up">专注中 · 已专注 8 分钟</div><div class="dn"><span class="nm">高等数学A(2)</span><span class="n">16</span><span class="u">分钟</span></div></div>
-      <button class="wg-exp">展开</button>
+      <button class="wg-exp">展开<span class="wg-caret" aria-hidden="true">▾</span></button>
     </div>
   </div></div>`
   await shoot(win, '07-挂件-折叠态', WIDGET_COLLAPSED, 320, 120)

@@ -308,7 +308,7 @@ ${css}
                     (c.unit ? '<span class="u">' + c.unit + '</span>' : '') +
                   '</span>' +
                 '</div>' +
-                '<button type="button" class="wg-exp">展开 ▴</button>' +
+                '<button type="button" class="wg-exp" title="展开挂件" aria-label="展开挂件">展开<span class="wg-caret" aria-hidden="true">▾</span></button>' +
               '</div>' +
             '</div>';
           const root = app.querySelector('.wg-root');

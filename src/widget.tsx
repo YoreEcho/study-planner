@@ -59,6 +59,7 @@ import {
   widgetTermWeekText,
   type WidgetNextClass
 } from './lib/widgetData'
+import { switchExitDelay } from './lib/widgetTransition'
 import type { CountdownItem } from './lib/countdownUrgency'
 import type { WidgetSections } from './types'
 
@@ -292,6 +293,12 @@ function App(): JSX.Element {
     focusRunning: false
   })
   const [collapsed, setCollapsed] = useState(false)
+  /**
+   * V4.24 过渡相位：非 null 表示「正在退场，目标态是它」。
+   * 只活在旧树上 —— 计时器到点即清空并翻转 collapsed，
+   * 新树改挂 wg-enter-* 入场 class（见 toggleCollapsed 与 widget.css）。
+   */
+  const [exiting, setExiting] = useState<'collapsed' | 'expanded' | null>(null)
   const [alpha, setAlpha] = useState(0.92)
   const [quick, setQuick] = useState<QuickAddForm>({
     open: false,
@@ -322,6 +329,28 @@ function App(): JSX.Element {
   const inputRef = useRef<HTMLInputElement | null>(null)
   /** 根容器：用于实测内容自然高度（N1） */
   const rootRef = useRef<HTMLDivElement | null>(null)
+  /**
+   * V4.24 折叠/展开过渡的退场计时器句柄。
+   * 非 null = 退场动画播放中（此时旧树仍挂载、窗口仍是旧高度）。
+   * 兼作「过渡中」判据：再次点击时清掉它立即切目标（打断语义）。
+   */
+  const switchTimerRef = useRef<number | null>(null)
+  /**
+   * quick.open 的镜像（供过渡计时器读最新值）。
+   * 退场的 120ms 里用户可能改点「快捷添加」—— 到点时若它已打开，
+   * 放弃这次折叠，避免把刚弹出的草稿态吞掉（toggleCollapsed 内判据）。
+   */
+  const quickOpenRef = useRef(quick.open)
+  useEffect(() => {
+    quickOpenRef.current = quick.open
+  }, [quick.open])
+  /** 卸载时收掉过渡计时器：窗口关闭不该再触发一次 setState / IPC */
+  useEffect(
+    () => () => {
+      if (switchTimerRef.current !== null) window.clearTimeout(switchTimerRef.current)
+    },
+    []
+  )
 
   /** 本轮专注的总秒数 —— 由用户选定的分钟数换算，不再是硬编码 25 分钟 */
   const focusTotalSec = focusMinutes * 60
@@ -569,9 +598,61 @@ function App(): JSX.Element {
     }
   }, [collapsed, quick.open, picking, data.loading, data.sections, data.next, data.countdown, focusMinutes, focusActive])
 
+  /**
+   * ★★ V4.24：折叠/展开切换改为「退场 → 改窗口高 → 入场」两拍子 ━━━━━━━━━━━━━━━
+   *
+   *  根因（用户反馈「切换生硬、缺乏过渡」）：窗口高由主进程 setContentSize
+   *  **一次性**设定（resizable:false，CSS 动不了窗口），旧实现是
+   *  setCollapsed + IPC 同帧完成 —— 82px ↔ 469px 一帧跳完，渲染层任何
+   *  动画都盖不住窗口本身的瞬移。
+   *
+   *  现在的三段式（总时长 120ms + 200ms = 320ms）：
+   *    ① setExiting('collapsed'|'expanded')：旧树根元素打上退场 class，
+   *       旧内容播 120ms 退场动画（淡出 + 位移，见 widget.css 的 @keyframes）；
+   *    ② 计时器到点：setExiting(null) + setCollapsed(next) + widgetSetCollapsed(next)
+   *       —— 窗口瞬移发生在「旧内容已淡出、新内容未入场」的空窗里，硬切被遮住；
+   *    ③ 新树挂载即播 200ms 入场动画（淡入 + 归位 + 图标翻转）。
+   *  退场与入场的位移方向一致（折叠：整体下沉；展开：整体上浮），
+   *  眼睛会把②的瞬时裁剪桥接成连续运动。
+   *
+   *  ⚠️ 绝不在动画期间改任何 width/height/margin/padding —— autoFit 的
+   *  report() 用 getBoundingClientRect().height 量子元素高之和，且
+   *  56 + 26 = 82 的恒等式（WIDGET_COLLAPSED_H）不容破坏。opacity/translateY
+   *  不影响布局盒高，这是本设计能安全跑在挂件里的前提。
+   *
+   *  ⚠️ 打断语义：退场的 120ms 内再次点击（含键盘回车/空格）不排队、不吞点击 ——
+   *  清掉旧计时器立即切到新目标，旧退场动画随 class 移除当场取消。
+   */
   const toggleCollapsed = useCallback((next: boolean): void => {
-    setCollapsed(next)
-    void widgetSetCollapsed(next)
+    // 过渡进行中的再次点击：打断旧计时器，立即切到新目标
+    if (switchTimerRef.current !== null) {
+      window.clearTimeout(switchTimerRef.current)
+      switchTimerRef.current = null
+      setExiting(null)
+      setCollapsed(next)
+      void widgetSetCollapsed(next)
+      return
+    }
+    // 减少动效：动画被全局规则压没，延迟必须同步归零（见 switchExitDelay 注释）
+    const delay = switchExitDelay(window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+    if (delay === 0) {
+      setCollapsed(next)
+      void widgetSetCollapsed(next)
+      return
+    }
+    setExiting(next ? 'collapsed' : 'expanded')
+    switchTimerRef.current = window.setTimeout(() => {
+      switchTimerRef.current = null
+      // 退场期间用户改去了快捷添加：放弃这次折叠，别把刚打开的草稿吞掉
+      // （quick.open 仍为 true，展开回来时快捷添加会带着草稿重新出现）
+      if (quickOpenRef.current) {
+        setExiting(null)
+        return
+      }
+      setExiting(null)
+      setCollapsed(next)
+      void widgetSetCollapsed(next)
+    }, delay)
   }, [])
 
   /**
@@ -815,10 +896,29 @@ function App(): JSX.Element {
     }
   }, [sections, next, countdown, focusActive, focusLeft, focusTotalSec])
 
+  /**
+   * V4.24 过渡相位 class（挂在根元素上，CSS 用 `> *` 选中直接子块播动画）。
+   *  · 常态：wg-enter-collapsed / wg-enter-expanded —— 新树挂载即播入场；
+   *  · 退场中：wg-exit-to-<目标态> —— 旧树在切换前的 120ms 里播退场。
+   * 根 div 在两态之间是**同一个 DOM 节点**（React 按位置+类型调和，只换 class
+   * 与子节点），所以入场动画必须挂在会被替换的子节点上（`> *`），
+   * 挂在根元素上不会因「节点未重挂」而重放。
+   */
+  const phaseCls =
+    exiting === null
+      ? collapsed
+        ? ' wg-enter-collapsed'
+        : ' wg-enter-expanded'
+      : ` wg-exit-to-${exiting}`
+
   // ---------- 折叠态（稿子 :236-266 方案 B 统一骨架）----------
   if (collapsed) {
     return (
-      <div className={`wg-root wg-cb${collapsedView.mode}`} ref={rootRef} style={{ opacity: alpha }}>
+      <div
+        className={`wg-root wg-cb${collapsedView.mode}${phaseCls}`}
+        ref={rootRef}
+        style={{ opacity: alpha }}
+      >
         <div className="wg-collapsed">
           {/* ★ V4.20：.wg-collapsed 从「单行」改为「纵向两行」，第一行必须是横向行容器 ——
               否则 .wg-cd-stack 的 flex:1 会在列向上把信息骨架拉变形。
@@ -833,8 +933,23 @@ function App(): JSX.Element {
                 {collapsedView.unit !== '' && <span className="u">{collapsedView.unit}</span>}
               </span>
             </div>
-            <button type="button" className="wg-exp" onClick={() => toggleCollapsed(false)}>
-              展开 ▴
+            {/* ★ V4.24：展开入口从「11px 裸文字」扩为真按钮热区 ━━━━━━━━━━━━━
+                · .wg-caret 单独包字形：inline 元素吃不到 transform，包成 span 才能
+                  旋转；折叠态静态 rotate(180deg)（▾ 翻成 ▴，与旧版「展开 ▴」同形），
+                  展开态不转（▾）—— 同一个字形靠角度差编码状态，且给入场/退场
+                  的旋转 keyframes 一个连续载体（两棵互斥树之间 transition 桥不了
+                  未挂载元素，旋转动画只能由 keyframes 承载）。
+                · 热区：min-height 走 --hit-min(28px) + 左右 --sp-2 内距，
+                  原 11px 无内距文字热区约 40×14，低于令牌的桌面端最小可点击目标。
+                · title/aria-label：键盘与读屏可命名（原生 button 已支持回车/空格）。 */}
+            <button
+              type="button"
+              className="wg-exp"
+              title="展开挂件"
+              aria-label="展开挂件"
+              onClick={() => toggleCollapsed(false)}
+            >
+              展开<span className="wg-caret" aria-hidden="true">▾</span>
             </button>
           </div>
           {/* 第二行：激励语艺术字（样式见 .wg-motto）。
@@ -932,15 +1047,24 @@ function App(): JSX.Element {
     focusActive ? '专注中' : started ? '已暂停' : picking ? '待确认 · 点确定保存' : '专注时长 · 滚轮可调'
 
   return (
-    <div className="wg-root" ref={rootRef} style={{ opacity: alpha }}>
+    <div className={`wg-root${phaseCls}`} ref={rootRef} style={{ opacity: alpha }}>
       {/* 头部：教学周 + 两个 22px 图标按钮
         ★ V4.6：原第三个「✕ 关闭」按钮已应用户要求移除 —— 它与「▾ 折叠」
           调用的是同一个 toggleCollapsed(true)，纯冗余；折叠入口保留在 ▾。 */}
       <div className="wg-hd">
         <span className="wk">{weekText}</span>
         <span className="sp" />
-        <button type="button" className="wg-icobtn" title="折叠" onClick={() => toggleCollapsed(true)}>
-          ▾
+        {/* ★ V4.24：字形包进 .wg-caret（理由同折叠态按钮：旋转需要块级载体）；
+            展开态静态不转（▾），与折叠态的 rotate(180deg) 互为状态信号。
+            aria-label 补可访问名（title 作兜底）；读屏不重复念字形故 aria-hidden。 */}
+        <button
+          type="button"
+          className="wg-icobtn"
+          title="折叠"
+          aria-label="折叠挂件"
+          onClick={() => toggleCollapsed(true)}
+        >
+          <span className="wg-caret" aria-hidden="true">▾</span>
         </button>
         {/*
           ★★ V4.11：直达设置页的「桌面挂件」分区 ━━━━━━━━━━━━━━━━━━━━━

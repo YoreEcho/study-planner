@@ -298,6 +298,8 @@ function connectCdp(wsUrl) {
  * + button.wg-exp)] + [.wg-motto]。
  * 内容取 schedule 信息源（mode 无后缀类，与 collapsedView 默认同形）。
  * withMotto=false 时只留第一行（V4.20 之前的单行形态，阴性对照用）。
+ * ★ V4.24：button.wg-exp 内文案「展开」+ span.wg-caret(▾)（静态 rotate(180deg)
+ *   后与旧版「展开 ▴」同形），并补 title/aria-label —— 逐字对齐 widget.tsx。
  */
 function collapsedSkeleton(withMotto) {
   return `<div class="wg-root wg-cb" id="root">
@@ -307,7 +309,7 @@ function collapsedSkeleton(withMotto) {
             <span class="up">下一节 · 10:10</span>
             <span class="dn"><span class="nm">高等数学 A（二）</span><span class="n">48</span><span class="u">分钟后</span></span>
           </div>
-          <button type="button" class="wg-exp">展开 ▴</button>
+          <button type="button" class="wg-exp" title="展开挂件" aria-label="展开挂件">展开<span class="wg-caret" aria-hidden="true">▾</span></button>
         </div>${withMotto ? `\n        <div class="wg-motto">${MOTTO}</div>` : ''}
       </div>
     </div>`
@@ -319,10 +321,12 @@ function collapsedSkeleton(withMotto) {
  *  scripts/audit-widget-height.cjs 的 idle 同口径：两行标题 line-clamp:2 上限
  *  + .wg-cd-row 倒计时行 + 轮盘 + 单按钮）—— 审计要回答「最坏情况装不装得下」。
  *  .wg-hd / .wg-ft 的按钮逐字对齐真实 JSX（wg-icobtn / wg-ft quick / wg-ft open）。
+ *  ★ V4.24：头部「折叠」按钮的字形包进 span.wg-caret（静态不转，与折叠态的
+ *    rotate(180deg) 互为状态信号）—— 逐字对齐 widget.tsx。
  */
 function expandedSkeleton(withMotto) {
   return `<div class="wg-root" id="root">
-      <div class="wg-hd"><span class="wk">第 5 教学周 · 周一</span><span class="sp"></span><button type="button" class="wg-icobtn" title="折叠">▾</button><button type="button" class="wg-icobtn" title="设置">⚙</button></div>
+      <div class="wg-hd"><span class="wk">第 5 教学周 · 周一</span><span class="sp"></span><button type="button" class="wg-icobtn" title="折叠" aria-label="折叠挂件"><span class="wg-caret" aria-hidden="true">▾</span></button><button type="button" class="wg-icobtn" title="设置">⚙</button></div>
       <div class="wg-bd">
         <div class="wg-sched"><div class="wg-next">
           <div class="t">高等数学A(2)（重修）与线性代数B的联合辅导课</div>
@@ -449,6 +453,15 @@ async function main() {
   const hasColumn = /\.wg-collapsed\s*\{[^}]*flex-direction:\s*column/.test(widgetText)
   const hasGradient = /linear-gradient\(100deg/.test(widgetText)
   const hasBrandDeep = /--brand-deep:\s*#19315F/.test(v3Text)
+  /* ★ V4.24 追加验货：过渡关键帧 / .wg-caret / 两态接线也必须落在产物里 ——
+     否则下面「动画命中 / reduced-motion 降级」两组判据量的就是旧样式。 */
+  const hasCaretRule = /\.wg-caret\s*\{[^}]*display:\s*inline-block/.test(widgetText)
+  const hasCaretFlip = /\.wg-collapsed \.wg-caret\s*\{[^}]*rotate\(180deg\)/.test(widgetText)
+  const hasEnterKf = /@keyframes\s+wg-enter-(?:collapsed|expanded)\s*\{/.test(widgetText)
+  const hasExitKf = /@keyframes\s+wg-exit-to-(?:collapsed|expanded)\s*\{/.test(widgetText)
+  const hasCaretKf = /@keyframes\s+wg-caret-to-(?:up|down)\s*\{/.test(widgetText)
+  const hasEnterWiring = /\.wg-enter-collapsed\s*>\s*\*\s*\{[^}]*animation:/.test(widgetText)
+  const hasExitWiring = /\.wg-exit-to-collapsed\s*>\s*\*\s*\{[^}]*animation:/.test(widgetText)
   const mottoRule = widgetText.match(/\.wg-motto\s*\{[^}]*\}/)?.[0] ?? '(未找到 .wg-motto 规则)'
   const collapsedMottoRule = widgetText.match(/\.wg-collapsed \.wg-motto\s*\{[^}]*\}/)?.[0] ?? '(未找到折叠态规则)'
   const topRule = widgetText.match(/\.wg-collapsed-top\s*\{[^}]*\}/)?.[0] ?? '(未找到 .wg-collapsed-top 规则)'
@@ -459,9 +472,26 @@ async function main() {
   console.log(
     `  含 .wg-motto 规则：${hasMottoRule ? '是' : '否'}｜折叠态覆盖规则：${hasCollapsedMottoRule ? '是' : '否'}｜行容器规则：${hasTopRule ? '是' : '否'}｜.wg-collapsed 纵向：${hasColumn ? '是' : '否'}｜品牌渐变：${hasGradient ? '是' : '否'}｜--brand-deep 令牌：${hasBrandDeep ? '是' : '否'}`
   )
-  if (!hasMottoRule || !hasCollapsedMottoRule || !hasTopRule || !hasColumn || !hasGradient || !hasBrandDeep) {
+  console.log(
+    `  V4.24 过渡：.wg-caret 载体 ${hasCaretRule ? '✓' : '✗'}｜折叠态 180° ${hasCaretFlip ? '✓' : '✗'}｜入场关键帧 ${hasEnterKf ? '✓' : '✗'}｜退场关键帧 ${hasExitKf ? '✓' : '✗'}｜图标翻转关键帧 ${hasCaretKf ? '✓' : '✗'}｜入场接线 ${hasEnterWiring ? '✓' : '✗'}｜退场接线 ${hasExitWiring ? '✓' : '✗'}`
+  )
+  if (
+    !hasMottoRule ||
+    !hasCollapsedMottoRule ||
+    !hasTopRule ||
+    !hasColumn ||
+    !hasGradient ||
+    !hasBrandDeep ||
+    !hasCaretRule ||
+    !hasCaretFlip ||
+    !hasEnterKf ||
+    !hasExitKf ||
+    !hasCaretKf ||
+    !hasEnterWiring ||
+    !hasExitWiring
+  ) {
     throw new Error(
-      `widget/v3 css 缺少 V4.20 规则（motto=${hasMottoRule}, collapsedMotto=${hasCollapsedMottoRule}, top=${hasTopRule}, column=${hasColumn}, gradient=${hasGradient}, brandDeep=${hasBrandDeep}）—— 量的是旧样式，结论作废，中止`
+      `widget/v3 css 缺少 V4.20/V4.24 规则（motto=${hasMottoRule}, collapsedMotto=${hasCollapsedMottoRule}, top=${hasTopRule}, column=${hasColumn}, gradient=${hasGradient}, brandDeep=${hasBrandDeep}, caret=${hasCaretRule}, caretFlip=${hasCaretFlip}, enterKf=${hasEnterKf}, exitKf=${hasExitKf}, caretKf=${hasCaretKf}, enterWiring=${hasEnterWiring}, exitWiring=${hasExitWiring}）—— 量的是旧样式，结论作废，中止`
     )
   }
   log(`CSS 验货通过（WIDGET_COLLAPSED_H=${COLLAPSED_H}, WIDGET_MAX_H=${MAX_H}，读自 src/lib/widgetBounds.ts）`)
@@ -769,6 +799,113 @@ html, body {
           fontCheckParsed.kaiti || fontCheckParsed.stkaiti
         )
       }
+
+      // ---------- V4.24 过渡链路：静态角度 / 动画接线 / reduced-motion 降级 ----------
+      // 为什么这组判据必须在探针里而不是只靠单测：单测钉的是**源码**，
+      // 动画是否真的命中 DOM、reduced-motion 是否真的把时长压没，只有
+      // 在真实渲染环境里量 computed style 才知道。
+      const evalIn = async (expression) => {
+        const r = await cdp.send('Runtime.evaluate', { expression, returnByValue: true })
+        if (r.result && r.result.exceptionDetails) {
+          throw new Error(`V4.24 测量脚本异常：${JSON.stringify(r.result.exceptionDetails)}`)
+        }
+        return JSON.parse(r.result.result.value)
+      }
+      const withRootClass = (html, cls) => {
+        // 两态根元素类名不同（折叠态多一个 wg-cb），按实际形态精确替换
+        const marked =
+          html.indexOf('class="wg-root wg-cb"') !== -1
+            ? html.replace('class="wg-root wg-cb"', `class="wg-root wg-cb ${cls}"`)
+            : html.replace('class="wg-root"', `class="wg-root ${cls}"`)
+        return JSON.stringify(marked)
+      }
+
+      // ① 静态角度：折叠态 rotate(180deg)（computed = matrix(-1,0,0,-1,0,0)，▾ 翻成 ▴）；
+      //    展开态不转（none，▾）。同一个字形靠角度差编码两态。
+      //    ★ 必须先读 computed 再换 innerHTML：元素被移出文档后
+      //      getComputedStyle 对大多数属性返回空串（量到 '' 不是没旋转，是量错了时机）。
+      const caretAngles = await evalIn(`(() => {
+        const app = document.getElementById('app');
+        app.innerHTML = ${JSON.stringify(collapsedSkeleton(true))};
+        const a = app.querySelector('.wg-caret');
+        const at = a ? getComputedStyle(a).transform : '(无 .wg-caret)';
+        app.innerHTML = ${JSON.stringify(expandedSkeleton(true))};
+        const b = app.querySelector('.wg-caret');
+        const bt = b ? getComputedStyle(b).transform : '(无 .wg-caret)';
+        return JSON.stringify({ collapsed: at, expanded: bt });
+      })()`)
+      check(
+        `V4.24：折叠态 .wg-caret 静态 rotate(180deg)（▾→▴，实测 ${caretAngles.collapsed}）`,
+        caretAngles.collapsed === 'matrix(-1, 0, 0, -1, 0, 0)'
+      )
+      check(
+        `V4.24：展开态 .wg-caret 静态不转（▾，实测 ${caretAngles.expanded}）`,
+        caretAngles.expanded === 'none'
+      )
+
+      // ② 动画接线：根元素带上相位 class 后，直接子块必须真的播上对应动画
+      //    （入场 200ms=--dur-base；退场 120ms=--dur-fast + forwards 防回闪）。
+      const wiring = await evalIn(`(() => {
+        const app = document.getElementById('app');
+        const read = (html, sel) => {
+          app.innerHTML = html;
+          const el = app.querySelector(sel);
+          if (!el) return null;
+          const cs = getComputedStyle(el);
+          return { name: cs.animationName, dur: cs.animationDuration, fill: cs.animationFillMode };
+        };
+        return JSON.stringify({
+          enterCollapsed: read(${withRootClass(collapsedSkeleton(true), 'wg-enter-collapsed')}, '.wg-collapsed'),
+          exitToCollapsed: read(${withRootClass(expandedSkeleton(true), 'wg-exit-to-collapsed')}, '.wg-hd'),
+          enterExpanded: read(${withRootClass(expandedSkeleton(true), 'wg-enter-expanded')}, '.wg-hd'),
+          exitToExpanded: read(${withRootClass(collapsedSkeleton(true), 'wg-exit-to-expanded')}, '.wg-collapsed')
+        });
+      })()`)
+      check(
+        `V4.24：入场接线 wg-enter-collapsed → .wg-collapsed 播 wg-enter-collapsed/200ms（实测 ${wiring.enterCollapsed && wiring.enterCollapsed.name}/${wiring.enterCollapsed && wiring.enterCollapsed.dur}）`,
+        wiring.enterCollapsed && wiring.enterCollapsed.name === 'wg-enter-collapsed' && wiring.enterCollapsed.dur === '0.2s'
+      )
+      check(
+        `V4.24：退场接线 wg-exit-to-collapsed → .wg-hd 播 wg-exit-to-collapsed/120ms/forwards（实测 ${wiring.exitToCollapsed && wiring.exitToCollapsed.name}/${wiring.exitToCollapsed && wiring.exitToCollapsed.dur}/${wiring.exitToCollapsed && wiring.exitToCollapsed.fill}）`,
+        wiring.exitToCollapsed &&
+          wiring.exitToCollapsed.name === 'wg-exit-to-collapsed' &&
+          wiring.exitToCollapsed.dur === '0.12s' &&
+          wiring.exitToCollapsed.fill === 'forwards'
+      )
+      check(
+        `V4.24：入场接线 wg-enter-expanded → .wg-hd 播 wg-enter-expanded/200ms（实测 ${wiring.enterExpanded && wiring.enterExpanded.name}/${wiring.enterExpanded && wiring.enterExpanded.dur}）`,
+        wiring.enterExpanded && wiring.enterExpanded.name === 'wg-enter-expanded' && wiring.enterExpanded.dur === '0.2s'
+      )
+      check(
+        `V4.24：退场接线 wg-exit-to-expanded → .wg-collapsed 播 wg-exit-to-expanded/120ms/forwards（实测 ${wiring.exitToExpanded && wiring.exitToExpanded.name}/${wiring.exitToExpanded && wiring.exitToExpanded.dur}/${wiring.exitToExpanded && wiring.exitToExpanded.fill}）`,
+        wiring.exitToExpanded &&
+          wiring.exitToExpanded.name === 'wg-exit-to-expanded' &&
+          wiring.exitToExpanded.dur === '0.12s' &&
+          wiring.exitToExpanded.fill === 'forwards'
+      )
+
+      // ③ reduced-motion 降级：全局规则（tokens.css）必须命中挂件文档 ——
+      //    把 animation-duration 压到 0.01ms；渲染层侧同步把 setTimeout 归零
+      //    （src/lib/widgetTransition.ts 的 switchExitDelay，由单测钉住）。
+      //    ★ 0.01ms 的 computed 值是 '1e-05s'（Chromium 统一换算成秒、科学计数），
+      //      不是字面 '0.01ms' —— 三种等价写法都认，关键是「被压没了」这个事实。
+      await cdp.send('Emulation.setEmulatedMedia', {
+        media: '',
+        features: [{ name: 'prefers-reduced-motion', value: 'reduce' }]
+      })
+      const reduced = await evalIn(`(() => {
+        const app = document.getElementById('app');
+        app.innerHTML = ${withRootClass(collapsedSkeleton(true), 'wg-enter-collapsed')};
+        const el = app.querySelector('.wg-collapsed');
+        const cs = getComputedStyle(el);
+        return JSON.stringify({ dur: cs.animationDuration, name: cs.animationName });
+      })()`)
+      await cdp.send('Emulation.setEmulatedMedia', { media: '', features: [] })
+      const reducedOk = ['1e-05s', '0.00001s', '0.01ms'].includes(reduced.dur)
+      check(
+        `V4.24：reduced-motion 下入场动画时长被压没（实测 ${reduced.dur}，动画名仍为 ${reduced.name}）`,
+        reducedOk && reduced.name === 'wg-enter-collapsed'
+      )
     }
 
     console.log('\n=== 总体结论：' + (allOk ? '全部判据通过 ✓' : '存在未过判据 ✗') + ' ===')

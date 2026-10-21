@@ -49,6 +49,7 @@ import {
   snapFocusMinutes,
   widgetTermWeekText
 } from '../src/lib/widgetData'
+import { WIDGET_ENTER_MS, WIDGET_EXIT_MS, switchExitDelay } from '../src/lib/widgetTransition'
 import type {
   CourseEntry,
   HolidayDay,
@@ -910,7 +911,11 @@ describe('V4.20 · 挂件激励语「为了没有泪水的明天」（静态源�
     // 折叠态分支里信息骨架仍是老结构，只是外面多包了一层行容器
     expect(collapsedBranch).toContain('<div className="wg-cd-stack">')
     expect(collapsedBranch).toContain('className="wg-exp"')
-    expect(collapsedBranch).toContain('展开 ▴')
+    // ★ V4.24：「展开 ▴」→「展开 + .wg-caret(▾)」：字形移入可旋转载体
+    //   （inline 元素吃不到 transform），折叠态静态 rotate(180deg) 后与旧版同形。
+    //   文案「展开」与类名 wg-exp 保留，故上面两条旧断言不动。
+    expect(collapsedBranch).toContain('展开<span className="wg-caret"')
+    expect(collapsedBranch).toContain('▾</span>')
   })
 
   it('探针脚本就位：scripts/probe-widget-motto.cjs（几何实测 PASS/FAIL 由它断言）', () => {
@@ -921,6 +926,173 @@ describe('V4.20 · 挂件激励语「为了没有泪水的明天」（静态源�
       'probe-widget-motto.cjs'
     )
     expect(fs.existsSync(probe)).toBe(true)
+  })
+})
+
+/* ══════════════════════ V4.24 · 折叠/展开过渡 + 两态控件（静态源码断言） ══════════════════════ */
+
+/**
+ * 背景（用户原话：「切换生硬、缺乏过渡」）：
+ *   挂件是独立 BrowserWindow，窗口高由主进程 setContentSize 一次性设定
+ *   （resizable:false）—— CSS 动不了窗口，82px ↔ 469px 过去是一帧跳完。
+ *   V4.24 的做法：内容层三段式（旧树退场 120ms → 窗口瞬移 → 新树入场 200ms），
+ *   动画只碰 opacity / transform / 图标旋转，绝不碰布局几何。
+ *
+ * 沿用项目既有口径：渲染层依赖 React/浏览器环境，而本项目**刻意没装** jsdom /
+ * @testing-library（离线桌面应用，测试全在 Node 环境跑）—— 故这里仍是
+ * **QA 静态源码断言**：断言源码确实具备需求点名的每一件事。
+ * 纯逻辑部分（时长常量、reduced-motion 归零）走真实函数调用；
+ * 几何与动画链路（keyframes 命中、reduced-motion 下 animation-duration 被压没）
+ * 由 scripts/probe-widget-motto.cjs 用 headless Edge + CDP 实测。
+ */
+describe('V4.24 · 折叠/展开过渡与两态控件（静态源码断言）', () => {
+  const widgetTsx = fs.readFileSync(
+    path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'src', 'widget.tsx'),
+    'utf-8'
+  )
+  const widgetCss = fs.readFileSync(
+    path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'src', 'widget.css'),
+    'utf-8'
+  )
+  const tokensCss = fs.readFileSync(
+    path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'src', 'theme', 'tokens.css'),
+    'utf-8'
+  )
+  /** 折叠态分支 = `if (collapsed) {` 到「快捷添加态」注释之间 */
+  const collapsedBranch = widgetTsx.slice(
+    widgetTsx.indexOf('if (collapsed) {'),
+    widgetTsx.indexOf('// ---------- 快捷添加态')
+  )
+  /** 常驻展开态分支 = 「计时中」注释到文件尾 */
+  const persistentBranch = widgetTsx.slice(widgetTsx.indexOf('// ---------- 计时中'))
+
+  it('★ 时长常量与 tokens.css 是同一事实的两份字面量（改一边必须同步另一边）', () => {
+    // setTimeout 消费 TS 常量、CSS 动画消费令牌 —— 两边漂移的后果是
+    // 「内容淡完了窗口还没动」或「窗口动了内容还在淡」（空窗一闪）。
+    const fast = Number(tokensCss.match(/--dur-fast:\s*(\d+)ms/)![1])
+    const base = Number(tokensCss.match(/--dur-base:\s*(\d+)ms/)![1])
+    expect(WIDGET_EXIT_MS).toBe(fast)
+    expect(WIDGET_ENTER_MS).toBe(base)
+  })
+
+  it('★ switchExitDelay：减少动效下延迟归零（动画被压没时不许留输入迟滞）', () => {
+    // tokens.css 全局规则把 animation-duration 压到 0.01ms，此时若还按 120ms
+    // 延迟切换，用户体感是「点了没反应、卡一下才换」—— 比没有动画更糟。
+    expect(switchExitDelay(false)).toBe(WIDGET_EXIT_MS)
+    expect(switchExitDelay(true)).toBe(0)
+  })
+
+  it('★ 两态控件：.wg-caret 载体 + 可访问名 + 静态角度差 180°', () => {
+    // 字形包进 .wg-caret：inline 元素吃不到 transform，包成 span 才能旋转
+    expect(collapsedBranch).toContain('className="wg-caret"')
+    expect(persistentBranch).toContain('className="wg-caret"')
+    // 可访问名（原生 button 已支持回车/空格触发，这里补命名）
+    expect(collapsedBranch).toContain('title="展开挂件"')
+    expect(collapsedBranch).toContain('aria-label="展开挂件"')
+    expect(persistentBranch).toContain('title="折叠"')
+    expect(persistentBranch).toContain('aria-label="折叠挂件"')
+    // 静态角度差即状态信号：折叠态 rotate(180deg)（▾→▴），展开态不转（▾）
+    expect(cssRule(widgetCss, '.wg-caret')).toMatch(/display:\s*inline-block/)
+    expect(cssRule(widgetCss, '.wg-collapsed .wg-caret')).toMatch(/transform:\s*rotate\(180deg\)/)
+  })
+
+  it('★ 过渡三相：退场 class + 计时器延迟切换 + 打断语义 + 快捷添加守护', () => {
+    // ① 相位 class（根元素挂，CSS 用 `> *` 选中直接子块播动画）
+    expect(widgetTsx).toContain("' wg-enter-collapsed'")
+    expect(widgetTsx).toContain("' wg-enter-expanded'")
+    expect(widgetTsx).toContain('` wg-exit-to-${exiting}`')
+    // ② 退场播完才真正切换（setExiting → setTimeout → setCollapsed + IPC）
+    expect(widgetTsx).toContain('switchExitDelay(')
+    expect(widgetTsx).toContain('switchTimerRef.current = window.setTimeout(')
+    expect(widgetTsx).toContain('setExiting(next ?')
+    // ③ 打断语义：过渡中再次点击不排队不吞点击，立即切到新目标
+    expect(widgetTsx).toContain('window.clearTimeout(switchTimerRef.current)')
+    // ④ 退场期间用户改点「快捷添加」→ 放弃这次折叠，别吞掉草稿态
+    expect(widgetTsx).toContain('quickOpenRef.current')
+  })
+
+  it('★ 动画只碰 opacity/transform：四段内容关键帧严禁布局属性', () => {
+    // 这是整套设计的安全前提：autoFit 的 report() 用
+    // getBoundingClientRect().height 量子元素高之和，且 56 + 26 = 82
+    // 恒等式不容破坏 —— 动画一旦碰 height/margin/padding，量到的就是动画
+    // 中间值，N1 裁切事故会以全新形态复活。
+    // ★ 正则必须吃到**整个**关键帧体（from + to 两块）：`[^}]*` 会在第一块
+    //   花括号处截断，只校验 from 不校验 to，等于给 to 块开后门。
+    for (const name of [
+      'wg-enter-collapsed',
+      'wg-enter-expanded',
+      'wg-exit-to-collapsed',
+      'wg-exit-to-expanded'
+    ]) {
+      const body = widgetCss.match(new RegExp(`@keyframes\\s+${name}\\s*\\{([\\s\\S]*?)\\n\\}`))![1]
+      expect(body, `${name} 关键帧必须存在`).toBeTruthy()
+      expect(body, `${name} 只能动 opacity/transform`).toMatch(/opacity:/)
+      expect(body, `${name} 只能动 opacity/transform`).toMatch(/transform:/)
+      expect(body, `${name} 不得动画布局属性`).not.toMatch(
+        /(?:^|[\s;{])(?:width|height|margin|padding|top|left|right|bottom)\s*:/
+      )
+    }
+  })
+
+  it('★ 关键帧接线：入场 --dur-base / 退场 --dur-fast + forwards，缓动走 --ease', () => {
+    expect(cssRule(widgetCss, '.wg-enter-collapsed > *')).toMatch(
+      /animation:\s*wg-enter-collapsed\s+var\(--dur-base\)\s+var\(--ease\)/
+    )
+    expect(cssRule(widgetCss, '.wg-enter-expanded > *')).toMatch(
+      /animation:\s*wg-enter-expanded\s+var\(--dur-base\)\s+var\(--ease\)/
+    )
+    // 退场带 forwards：钉在末帧，防止计时器与动画结束时差一帧的回闪
+    expect(cssRule(widgetCss, '.wg-exit-to-collapsed > *')).toMatch(
+      /animation:\s*wg-exit-to-collapsed\s+var\(--dur-fast\)\s+var\(--ease\)\s+forwards/
+    )
+    expect(cssRule(widgetCss, '.wg-exit-to-expanded > *')).toMatch(
+      /animation:\s*wg-exit-to-expanded\s+var\(--dur-fast\)\s+var\(--ease\)\s+forwards/
+    )
+  })
+
+  it('★ 图标翻转关键帧：to 帧必须等于该态静态 transform', () => {
+    // reduced-motion 下动画被压没时元素停在 to 帧 —— 折叠态必须停 180°、
+    // 展开态必须停 0°，否则「降级」会把图标停成反向，状态标识直接反了。
+    // ★ 同样要防花括号截断：非贪婪吃到关键帧收尾括号为止。
+    expect(widgetCss).toMatch(/@keyframes\s+wg-caret-to-up\s*\{[\s\S]*?rotate\(180deg\)/)
+    expect(widgetCss).toMatch(/@keyframes\s+wg-caret-to-down\s*\{[\s\S]*?rotate\(0deg\)/)
+    // 入场/退场共用同一组关键帧（角度连续），且退场带 forwards
+    expect(cssRule(widgetCss, '.wg-enter-collapsed .wg-caret')).toMatch(/animation:\s*wg-caret-to-up/)
+    expect(cssRule(widgetCss, '.wg-exit-to-collapsed .wg-caret')).toMatch(/forwards/)
+    expect(cssRule(widgetCss, '.wg-enter-expanded .wg-caret')).toMatch(/animation:\s*wg-caret-to-down/)
+    expect(cssRule(widgetCss, '.wg-exit-to-expanded .wg-caret')).toMatch(/forwards/)
+  })
+
+  it('★ 热区达标：.wg-exp min-height 走 --hit-min，.wg-icobtn 用伪元素伸到 28px', () => {
+    // 原 .wg-exp 是 11px 裸文字（约 40×14 热区），低于令牌的桌面端最小可点击目标
+    const exp = cssRule(widgetCss, '.wg-collapsed .wg-exp')
+    expect(exp).toMatch(/min-height:\s*var\(--hit-min\)/)
+    expect(exp).toMatch(/display:\s*inline-flex/)
+    // 视觉尺寸不变、只伸命中区：22×22 → 28×28（inset:-3px）
+    const ico = cssRule(widgetCss, '.wg-icobtn')
+    expect(ico).toMatch(/position:\s*relative/)
+    expect(widgetCss).toMatch(/\.wg-icobtn::after\s*\{[^}]*inset:\s*-3px/)
+  })
+
+  it('★ 减少动效链路：tokens.css 全局降级命中挂件文档（widget.tsx 显式引入）', () => {
+    // 挂件是独立文档，全局 :focus-visible / reduced-motion 能不能命中
+    // 取决于 import 链 —— widget.tsx 必须显式引入 tokens.css（三连 import 之一）
+    expect(widgetTsx).toContain("import './theme/tokens.css'")
+    expect(tokensCss).toContain('@media (prefers-reduced-motion: reduce)')
+    expect(tokensCss).toMatch(/animation-duration:\s*0\.01ms\s*!important/)
+    expect(tokensCss).toMatch(/transition-duration:\s*0\.01ms\s*!important/)
+  })
+
+  it('★ 探针同步：probe-widget-motto.cjs 验新关键帧与 reduced-motion 实测', () => {
+    // 静态断言钉源码、探针量产物 —— 探针若没同步，构建产物里的动画/降级
+    // 就是无人验证的状态（V4.23 的教训：探针不随源码自动跑）。
+    const probe = fs.readFileSync(
+      path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'scripts', 'probe-widget-motto.cjs'),
+      'utf-8'
+    )
+    expect(probe).toContain('wg-caret')
+    expect(probe).toContain('wg-enter-collapsed')
+    expect(probe).toContain('prefers-reduced-motion')
   })
 })
 

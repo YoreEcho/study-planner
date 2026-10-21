@@ -68,6 +68,18 @@
   display: grid;
   place-items: center;
   -webkit-app-region: no-drag;
+  /* ★ V4.24：热区扩到 28px（--hit-min）而不改视觉尺寸 ━━━━━━━━━━━━━━━━━━━━━━
+     22×22 低于 tokens.css 的桌面端最小可点击目标。用 ::after 向外伸 3px 把
+     **命中区**撑到 28×28：视觉大小、.wg-hd 的 36px 定高、布局全部不变
+     （绝对定位伪元素不参与 grid 布局；.wg-hd 无 overflow 不会被裁）。
+     ⚠️ 必须配 position:relative，否则 inset 参照更外层定位祖先，伸错方向。 */
+  position: relative;
+}
+/* 透明命中区：伪元素属于按钮自身，点击/悬停都算按钮的（:hover 一并覆盖） */
+.wg-icobtn::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
 }
 .wg-icobtn:hover { background: rgba(255, 255, 255, 0.3); }
 
@@ -555,16 +567,36 @@
 .wg-cb.mode-ok .dn .n,
 .wg-cb.mode-ok .dn .u { color: var(--ok); }
 .wg-cb.mode-off .dn .nm { color: var(--muted); }
+/* ★ V4.24：展开入口热区与可读性 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   原 11px 裸文字（无内距）热区约 40×14，低于 tokens.css 的 --hit-min(28px)，
+   且折叠态激励语已放大到 22px，11px 的按钮文案被衬得像脚注。
+   现在：min-height 走 --hit-min、左右 --sp-2 内距、--r-sm 圆角 + hover 浅底丸
+   （--hover-wash）—— 仍是「轻量文字按钮」，不引入新视觉语言，但可点区域、
+   焦点环（tokens.css 全局 :focus-visible）与可读性全部达标。
+   ⚠️ 高度受 .wg-collapsed-top 的 56px 定高约束：28px < 56px 且行内
+   align-items:center 居中，**不许**再把 min-height 加到碰满行高 ——
+   探针钉着 topH === 56，行高变了 56+26=82 恒等式与 WIDGET_COLLAPSED_H 一起崩。 */
 .wg-collapsed .wg-exp {
   border: none;
   background: none;
   color: var(--muted);
   cursor: pointer;
-  font-size: 11px;
   font-family: inherit;
+  /* 11px → --fs-sm(12px)：切换文案可读性（仍只高一档，不破坏令牌节奏） */
+  font-size: var(--fs-sm);
   flex: none;
   -webkit-app-region: no-drag;
+  display: inline-flex;
+  align-items: center;
+  /* 文案与 .wg-caret 的间距：原来靠文字里的一个半角空格，现由 gap 精确控制 */
+  gap: var(--sp-1);
+  min-height: var(--hit-min);
+  padding: 0 var(--sp-2);
+  border-radius: var(--r-sm);
+  transition: background-color var(--dur-fast) var(--ease);
 }
+.wg-collapsed .wg-exp:hover { background: var(--hover-wash); }
+.wg-collapsed .wg-exp:active { background: var(--line-2); }
 
 /* =============================================================
  * 激励语 · 「为了没有泪水的明天」艺术字（V4.20）
@@ -662,6 +694,91 @@
   letter-spacing: 2px;
   line-height: 26px;
   height: 26px;
+}
+
+/* =============================================================
+ * 折叠/展开过渡（V4.24）
+ * ---------------------------------------------------------------
+ * 架构前提（先读，它决定了本段的全部形态）：
+ *   挂件是独立 BrowserWindow，窗口高由主进程 setCollapsed → applyWidgetRect →
+ *   setContentSize **一次性**设定，且 resizable:false —— **CSS 无法对窗口高度
+ *   做动画**。旧实现同帧换树，82px ↔ 469px 一帧跳完，这就是「切换生硬」的根因。
+ *
+ * 解法：内容层三段式（120ms 退场 + 200ms 入场 = 320ms 总时长）——
+ *   ① 旧树根元素挂 wg-exit-to-<目标态>：直接子块（> *）播退场 keyframes
+ *      （淡出 + 位移，forwards 钉在末帧），渲染层同时起一个 120ms 计时器；
+ *   ② 计时器到点：setCollapsed + widgetSetCollapsed —— 窗口瞬移发生在
+ *      「旧内容已淡出、新内容未入场」的空里，硬切被遮住；
+ *   ③ 新树挂载即播 wg-enter-* 入场 keyframes（淡入 + 归位 + 图标翻转）。
+ *   两段位移**方向一致**（折叠：整体下沉；展开：整体上浮），
+ *   眼睛会把②的瞬时裁剪桥接成连续运动。
+ *
+ * ★ 铁律：动画只碰 opacity / transform ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ *   autoFit 的 report() 用 getBoundingClientRect().height 量子元素高之和，
+ *   且 56 + 26 = 82 恒等式（WIDGET_COLLAPSED_H）不容破坏；translateY 不改变
+ *   布局盒高，这是整套动画能安全跑在挂件里的前提。
+ *   ⚠️ 绝不能给 .wg-collapsed-top / .wg-motto 加 height/margin/padding 动画。
+ *
+ * ★ 根 div 在两态间是同一个 DOM 节点（React 按位置+类型调和，只换 class 与
+ *   子节点）—— 所以入场动画必须挂在会被替换的子节点上（`> *`），挂在根元素上
+ *   不会因「节点未重挂」而重放。退场则相反：class 加上即播，无需重挂。
+ *
+ * ★ 减少动效：tokens.css 的全局规则把 animation/transition-duration 压到
+ *   0.01ms（widget.tsx import 了它，对本文档生效），渲染层的 setTimeout
+ *   延迟同步归零（src/lib/widgetTransition.ts 的 switchExitDelay）——
+ *   这条链路由 probe-widget-motto.cjs 用 CDP setEmulatedMedia 实测。
+ * ============================================================= */
+
+/* 图标字形载体：inline 元素吃不到 transform，必须包成 inline-block。
+   两态静态角度差 180° 就是「状态一眼可辨」的信号：
+     折叠态 rotate(180deg)（▾ 翻成 ▴，即「展开」）｜展开态不转（▾，即「折叠」）。 */
+.wg-caret {
+  display: inline-block;
+}
+.wg-collapsed .wg-caret { transform: rotate(180deg); }
+
+/* —— 退场：旧内容淡出 + 位移（--dur-fast 120ms，forwards 防回闪）—— */
+.wg-exit-to-collapsed > * { animation: wg-exit-to-collapsed var(--dur-fast) var(--ease) forwards; }
+.wg-exit-to-expanded > * { animation: wg-exit-to-expanded var(--dur-fast) var(--ease) forwards; }
+/* —— 入场：新内容淡入 + 归位（--dur-base 200ms）—— */
+.wg-enter-collapsed > * { animation: wg-enter-collapsed var(--dur-base) var(--ease); }
+.wg-enter-expanded > * { animation: wg-enter-expanded var(--dur-base) var(--ease); }
+
+/* 折叠：内容整体下沉（退场继续沉、入场从下方归位）—— 与窗口「向上收起」反向，
+   视觉上内容是被从容放下的，而不是被窗口沿啃掉的。 */
+@keyframes wg-exit-to-collapsed {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(6px); }
+}
+@keyframes wg-enter-collapsed {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+/* 展开：内容整体上浮（退场继续浮、入场从上方归位）—— 与窗口「向下展开」同向。 */
+@keyframes wg-exit-to-expanded {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(-6px); }
+}
+@keyframes wg-enter-expanded {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* 图标翻转：与内容动画同程播放。两棵互斥树之间 transition 桥不了未挂载元素，
+   旋转只能由 keyframes 承载；入场/退场用同一组关键帧保证角度连续。
+   ⚠️ 关键帧 to 帧必须等于该态的静态 transform —— 否则 reduced-motion 下动画
+   被压没时会停错角度（折叠态应停 180°、展开态应停 0°）。 */
+.wg-enter-collapsed .wg-caret { animation: wg-caret-to-up var(--dur-base) var(--ease); }
+.wg-exit-to-collapsed .wg-caret { animation: wg-caret-to-up var(--dur-fast) var(--ease) forwards; }
+.wg-enter-expanded .wg-caret { animation: wg-caret-to-down var(--dur-base) var(--ease); }
+.wg-exit-to-expanded .wg-caret { animation: wg-caret-to-down var(--dur-fast) var(--ease) forwards; }
+@keyframes wg-caret-to-up {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(180deg); }
+}
+@keyframes wg-caret-to-down {
+  from { transform: rotate(180deg); }
+  to   { transform: rotate(0deg); }
 }
 
 /* ---------- 快捷添加态（稿子 :230-249）---------- */
