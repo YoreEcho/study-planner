@@ -14,9 +14,10 @@ import os from 'node:os'
 import path from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { createRequire } from 'node:module'
+import { setTestRoot } from './test-root'
 
 const ROOT = path.resolve(__dirname, '..', '..')
-const TMP = path.join(os.tmpdir(), 'sp-v4-cross-tool-university')
+const TMP = setTestRoot('sp-v4-cross-tool-university')
 /**
  * ★ electron-stub 的 app.getPath('userData') 返回 `${TEST_ROOT}/userData`，
  *   所以 data 目录在 TMP/userData/data 下，少写一层 userData 就会「读不到任何库」，
@@ -29,8 +30,6 @@ const SP_DATA = path.join(TMP, 'userData', 'data')
  * 假失败 —— 症状与真实链路断裂一模一样。
  */
 let CODE = ''
-
-process.env.STUDY_PLANNER_TEST_ROOT = TMP
 
 const require_ = createRequire(import.meta.url)
 /** cropper 侧纯函数（零 electron 依赖，可直接 require） */

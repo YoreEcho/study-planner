@@ -9,6 +9,7 @@
  * 因此：凡是「写入后落在哪」的断言一律改指 `universities-0810.json`；
  * 而「legacy 回退仍然有效」这一原始意图用独立的零迁移用例继续守住。
  */
+import { setTestRoot } from './test-root'
 import { beforeAll, describe, expect, it } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -27,7 +28,7 @@ const here = path.dirname(fileURLToPath(import.meta.url))
 const lib = JSON.parse(fs.readFileSync(path.resolve(here, '../public/universities.json'), 'utf-8')) as UniversityLibrary
 
 // 独占 userData 目录，避免与并行跑的其他测试文件互相覆盖
-process.env.STUDY_PLANNER_TEST_ROOT = '/tmp/study-planner-test-v3-store'
+setTestRoot('v3-store')
 
 const store = new StoreService()
 

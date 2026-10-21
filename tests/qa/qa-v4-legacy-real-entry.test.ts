@@ -20,10 +20,10 @@ import os from 'node:os'
 import path from 'node:path'
 import { app } from 'electron'
 import { StoreService } from '../../electron/store'
+import { setTestRoot } from '../test-root'
 
 // ★ 必须在 import StoreService 之前设置：store 在构造时读 app.getPath('userData')
-const TEST_ROOT = path.join(os.tmpdir(), `study-planner-test-qa-v4-legacy-real-${process.pid}`)
-process.env.STUDY_PLANNER_TEST_ROOT = TEST_ROOT
+const TEST_ROOT = setTestRoot(`qa-v4-legacy-real-${process.pid}`)
 
 let store: StoreService
 let DATA: string

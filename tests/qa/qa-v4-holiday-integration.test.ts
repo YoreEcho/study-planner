@@ -5,6 +5,7 @@
  *
  * 零回归基线：新增的 holidayDays 参数一律可选，缺省 {} → 与改造前逐字行为一致。
  */
+import { setTestRoot } from '../test-root'
 import { describe, expect, it } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -152,7 +153,7 @@ describe('生效星期重映射（workday + asWeekday）', () => {
 
 describe('StoreService 节假日落盘（快照 / 覆盖 / 幂等）', () => {
   // 独占 userData 目录，避免与其他测试文件互相覆盖
-  process.env.STUDY_PLANNER_TEST_ROOT = '/tmp/study-planner-test-qa-v4-holiday'
+  setTestRoot('qa-v4-holiday')
   const store = new StoreService()
   const hPath = path.join(store.getDataDir(), 'holidays.json')
 

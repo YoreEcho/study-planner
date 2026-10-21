@@ -16,13 +16,14 @@
  * 隔离范式：STUDY_PLANNER_TEST_ROOT 必须在 `new StoreService()` **之前**设置
  * （StoreService 构造时会立刻 mkdir userData/data）。
  */
+import { setTestRoot } from './test-root'
 import { beforeEach, describe, expect, it } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
 import type { University, UniversityState } from '../src/types'
 import { StoreService, isDeletable, readSeedUniversityIds, writeJsonAtomic } from '../electron/store'
 
-process.env.STUDY_PLANNER_TEST_ROOT = '/tmp/study-planner-test-v4-uni-manage'
+setTestRoot('v4-uni-manage')
 
 const store = new StoreService()
 const CODE = '0812'

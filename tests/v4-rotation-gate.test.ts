@@ -21,13 +21,14 @@
  *
  * 隔离范式：STUDY_PLANNER_TEST_ROOT 必须在 `new StoreService()` 之前设置。
  */
+import { setTestRoot } from './test-root'
 import { beforeEach, describe, expect, it } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
 import type { University } from '../src/types'
 import { StoreService, isBelowRotationGate } from '../electron/store'
 
-process.env.STUDY_PLANNER_TEST_ROOT = '/tmp/study-planner-test-v4-rotation-gate'
+setTestRoot('v4-rotation-gate')
 
 const store = new StoreService()
 const CODE = '0812'

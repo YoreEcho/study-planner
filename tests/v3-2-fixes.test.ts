@@ -8,6 +8,7 @@
  *   ① rowIndexForCourse 绝不抛错（渲染层只允许降级不允许白屏）
  *   ② readSettings 入口校验 → 整体回落确认的 7 段作息
  */
+import { setTestRoot } from './test-root'
 import { beforeEach, describe, expect, it } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -28,7 +29,7 @@ const here = path.dirname(fileURLToPath(import.meta.url))
 const lib = JSON.parse(fs.readFileSync(path.resolve(here, '../public/universities.json'), 'utf-8')) as UniversityLibrary
 
 // 独占 userData 目录，避免与并行跑的其他测试文件互相覆盖
-process.env.STUDY_PLANNER_TEST_ROOT = '/tmp/study-planner-test-v3-2-fixes'
+setTestRoot('v3-2-fixes')
 
 const store = new StoreService()
 const POOL = rotationPool(lib.universities)

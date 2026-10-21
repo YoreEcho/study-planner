@@ -2,6 +2,8 @@
  * vitest 的 electron 模块替身（vite.config.ts resolve.alias：/^electron$/ → 本文件）
  * 提供 Notification / app / ipcMain / ipcRenderer / contextBridge / dialog / shell / Tray / Menu / screen / BrowserWindow 的空实现
  */
+import os from 'node:os'
+import path from 'node:path'
 
 export class Notification {
   static isSupported(): boolean {
@@ -13,11 +15,30 @@ export class Notification {
 }
 
 /**
- * 测试用存储根目录：默认 /tmp/study-planner-test；
- * 需要独占目录的测试文件可在模块顶部设置 STUDY_PLANNER_TEST_ROOT 隔离（避免并发用例互相覆盖）。
+ * 未设置 STUDY_PLANNER_TEST_ROOT 时的默认隔离根。
+ *
+ * ★ 2026-10-21：原为 POSIX 风格的 `'/tmp/study-planner-test'`。
+ * 在 Windows 上它会被解析成当前盘符根下的 \tmp（本机 D:\tmp），
+ * 既不在系统临时目录内（因此删文件要逐个过批量删除守卫），又往盘根堆垃圾。
+ * 改为直接落在 os.tmpdir() 下，语义不变（仍是「一个公用的默认隔离根」）。
+ *
+ * ⚠️ 注意：这里**不做**任何路径换算。
+ *    换算只能发生在 tests/test-root.ts 的 setTestRoot()（即 env 赋值处），
+ *    否则 env 值与本函数的返回值会分裂到两个位置，
+ *    而部分测试是用 env 原始值自己拼夹具目录的（详见 test-root.ts 头注释）。
  */
-function testRoot(): string {
-  return process.env.STUDY_PLANNER_TEST_ROOT || '/tmp/study-planner-test'
+const DEFAULT_ROOT = path.join(os.tmpdir(), 'study-planner-test')
+
+/**
+ * 测试用存储根目录：默认落在系统临时目录下的 study-planner-test；
+ * 需要独占目录的测试文件用 tests/test-root.ts 的 setTestRoot() 设置
+ * STUDY_PLANNER_TEST_ROOT 隔离（避免并发用例互相覆盖）。
+ *
+ * 导出供 tests/qa/qa-test-isolation.test.ts 的落盘探测复用 ——
+ * 探测必须与真实实现同源，否则「护栏自己另算一份路径」会退化成摆设。
+ */
+export function testRoot(): string {
+  return process.env.STUDY_PLANNER_TEST_ROOT || DEFAULT_ROOT
 }
 
 export const app = {

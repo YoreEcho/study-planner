@@ -16,9 +16,9 @@ import { app } from 'electron'
 import { StoreService, computeRotation, mergeUserAddedUniversities } from '../electron/store'
 import { compareRevision, parseRevision, shouldUpgradeLibrary } from '../src/lib/universityRevision'
 import type { University, UniversityLibrary } from '../src/types'
+import { setTestRoot } from './test-root'
 
-const TEST_ROOT = path.join(os.tmpdir(), `study-planner-test-v4-librev-${process.pid}`)
-process.env.STUDY_PLANNER_TEST_ROOT = TEST_ROOT
+const TEST_ROOT = setTestRoot(`v4-librev-${process.pid}`)
 
 const CODE = '0810'
 /** ⚠️ 路径必须与 electron/store.ts:538 + tests/electron-stub.ts 对齐：`<root>/userData/data` */

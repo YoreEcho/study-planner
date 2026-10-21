@@ -13,6 +13,7 @@
  *  5. 一张都没上传的学校 → ensureImage 返回 null（纯色 + 校训回退），绝不联网
  *  6. 磁盘上的脏 photoIndex 被净化，且不拖垮取图
  */
+import { setTestRoot } from './test-root'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -22,7 +23,7 @@ import { advancePhotoIndex, currentPhotoIndex } from '../electron/photoCarousel'
 import { ensureImage, findUserImages } from '../electron/universityImage'
 
 // 独占 userData 目录，避免与并行跑的其他测试文件互相覆盖
-process.env.STUDY_PLANNER_TEST_ROOT = '/tmp/study-planner-test-multi-bg-e2e'
+setTestRoot('multi-bg-e2e')
 
 const store = new StoreService()
 const IMG_DIR = store.getUniImagesDir()

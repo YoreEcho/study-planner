@@ -9,6 +9,7 @@
  *
  * 这里要证明两件事：① 老用户数据零迁移（不写盘、不报错）；② 四个专业互不串数据。
  */
+import { setTestRoot } from '../test-root'
 import { describe, expect, it } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -17,7 +18,7 @@ import { StoreService, defaultUniversityState } from '../../electron/store'
 import { normalizeDisciplineCatalog } from '../../src/lib/discipline'
 
 // 独占 userData 目录，避免与并行跑的其他测试文件互相覆盖
-process.env.STUDY_PLANNER_TEST_ROOT = '/tmp/study-planner-test-qa-v4-disc-migration'
+setTestRoot('qa-v4-disc-migration')
 
 const store = new StoreService()
 const DATA = store.getDataDir()

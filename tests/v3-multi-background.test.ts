@@ -7,6 +7,7 @@
  *  3. ensureImage：按 photoIndex 取第 N 张、越界回绕、无自定义图 → null（绝不联网）
  *  4. scanUserImages：校徽单张 + 背景多张，供设置页显示张数
  */
+import { setTestRoot } from './test-root'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -20,7 +21,7 @@ import { StoreService, defaultUniversityState } from '../electron/store'
 import { ensureImage, findUserImage, findUserImages, scanUserImages } from '../electron/universityImage'
 
 // 独占 userData 目录，避免与并行跑的其他测试文件互相覆盖
-process.env.STUDY_PLANNER_TEST_ROOT = '/tmp/study-planner-test-multi-bg'
+setTestRoot('multi-bg')
 
 const store = new StoreService()
 const IMG_DIR = store.getUniImagesDir()

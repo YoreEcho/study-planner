@@ -10,6 +10,7 @@
  * - applyBrandOverrides 读取时合并（最高优先级，返回新对象）
  * - StoreService.writeBrandOverride / clearBrandOverride 往返
  */
+import { setTestRoot } from './test-root'
 import { describe, expect, it } from 'vitest'
 import path from 'node:path'
 import type { University, UniversityBrandOverrides } from '../src/types'
@@ -17,7 +18,7 @@ import { StoreService, normalizeBrandOverrides } from '../electron/store'
 import { applyBrandOverrides } from '../electron/universityService'
 
 // 独占 userData 目录，避免与并行跑的其他测试文件互相覆盖
-process.env.STUDY_PLANNER_TEST_ROOT = '/tmp/study-planner-test-v3-brand-override'
+setTestRoot('v3-brand-override')
 
 const store = new StoreService()
 

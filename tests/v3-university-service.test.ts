@@ -1,6 +1,7 @@
 /**
  * V3 §T02 N24：轮换确定性 · pin 生效 · pin 到期回落 · 明日院校不受 pin 影响
  */
+import { setTestRoot } from './test-root'
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -22,7 +23,7 @@ const here = path.dirname(fileURLToPath(import.meta.url))
 const lib = JSON.parse(fs.readFileSync(path.resolve(here, '../public/universities.json'), 'utf-8')) as UniversityLibrary
 
 // 独占 userData 目录，避免与并行跑的其他测试文件互相覆盖
-process.env.STUDY_PLANNER_TEST_ROOT = '/tmp/study-planner-test-v3-uni'
+setTestRoot('v3-uni')
 
 const store = new StoreService()
 

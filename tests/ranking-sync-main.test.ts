@@ -20,6 +20,7 @@
  *   ⑧ 重定向护栏（QA 条件 3）：显式 redirect:'manual'，3xx（含 opaque 形态）按失败处理；
  *   ⑨ handler 的 write 语义透传 + clearRefreshDue 接线条件（ok && !blockedByDiff）。
  */
+import { setTestRoot } from './test-root'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -54,7 +55,7 @@ vi.mock('../electron/rankingSync', async (importOriginal) => {
 const runRankingSyncMock = vi.mocked(runRankingSync)
 
 // 独占隔离根（qa-test-isolation 断言各测试文件的 STUDY_PLANNER_TEST_ROOT 互不重复）
-process.env.STUDY_PLANNER_TEST_ROOT = '/tmp/study-planner-test-ranking-sync-main'
+setTestRoot('ranking-sync-main')
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(here, '..')

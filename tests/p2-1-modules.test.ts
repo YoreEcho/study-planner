@@ -11,6 +11,7 @@
  *   autoLaunch 用 electron-stub（isPackaged=false）；migrationChecks 是纯函数；
  *   useWindowState 用假 ipc 模块。
  */
+import { setTestRoot } from './test-root'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -28,7 +29,7 @@ import {
 import type { UniversityState } from '../src/types'
 
 // 独占隔离根（qa-test-isolation 断言各测试文件的 STUDY_PLANNER_TEST_ROOT 互不重复）
-process.env.STUDY_PLANNER_TEST_ROOT = '/tmp/study-planner-test-p2-modules'
+setTestRoot('p2-modules')
 
 /* ══════════════════════ ① universityUpdater ══════════════════════ */
 

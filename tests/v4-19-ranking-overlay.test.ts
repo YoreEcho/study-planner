@@ -11,6 +11,7 @@
  * ★ 与 tests/ranking-sync-main.test.ts 的分工：那份测「旧纪律」（守卫、备份、原子性、
  *   超时、重定向）；本份测「新通道」（确认放行 + 读写分离）。
  */
+import { setTestRoot } from './test-root'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -20,7 +21,7 @@ import { runRankingSync } from '../electron/rankingSync'
 import { getUserDataPath, resolveReadablePath } from '../electron/store'
 
 // 独占隔离根（qa-test-isolation 断言各测试文件的 STUDY_PLANNER_TEST_ROOT 互不重复）
-process.env.STUDY_PLANNER_TEST_ROOT = '/tmp/study-planner-test-v419-overlay'
+setTestRoot('v419-overlay')
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(here, '..')

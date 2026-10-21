@@ -12,6 +12,7 @@
  * 说明：environment='node'，用 react-dom/server 的 renderToStaticMarkup 做真实渲染断言，
  *      不引入 jsdom，保持与既有基线一致的轻量依赖。
  */
+import { setTestRoot } from '../test-root'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -49,7 +50,7 @@ const lib = JSON.parse(
 ) as UniversityLibrary
 
 // 独占 userData 目录，避免与并行跑的其他测试文件互相覆盖
-process.env.STUDY_PLANNER_TEST_ROOT = '/tmp/study-planner-test-qa-v32'
+setTestRoot('qa-v32')
 
 const store = new StoreService()
 function resetUniState(): void {

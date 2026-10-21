@@ -19,8 +19,10 @@
  */
 import { describe, expect, it } from 'vitest'
 import fs from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { testRoot } from '../electron-stub'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 /** 项目根（tests/qa/ 上溯两级）：electron-stub.ts 在 tests/ 下，测试文件在 tests/qa/ 下 */
@@ -47,10 +49,16 @@ describe('QA-测试隔离 · electron stub 不得破坏隔离', () => {
     expect(userData![1]).toMatch(/testRoot\(\)/)
   })
 
-  it('testRoot() 对未设置环境变量的情况保留原有默认路径', () => {
-    // 隔离改造不得改变默认行为：没有设 STUDY_PLANNER_TEST_ROOT 的测试文件
-    // 仍应落到 /tmp/study-planner-test，否则等于给所有存量测试换了一套基线。
-    expect(stub).toMatch(/STUDY_PLANNER_TEST_ROOT\s*\|\|\s*'\/tmp\/study-planner-test'/)
+  it('未设置环境变量时 testRoot() 落在系统临时目录下的默认隔离根', () => {
+    // ★ 2026-10-21：此处原为**文本断言**，钉死源码里的 '/tmp/study-planner-test' 字面量。
+    // 该默认值在 Windows 上会被解析成当前盘符根下的 \tmp（本机 D:\tmp），
+    // 既绕不过批量删除守卫（额度耗尽会让整轮全量测试假红），又在盘根堆垃圾，
+    // 因此默认值改为 os.tmpdir() 下的同名目录。
+    //
+    // 护栏的**意图**是「默认值不得被悄悄换掉」，所以改成直接验证落盘位置 ——
+    // 比钉字面量更强：无论内部怎么写，只要默认根还在系统临时目录下，隔离语义就成立。
+    expect(process.env.STUDY_PLANNER_TEST_ROOT, '本文件不应设置隔离根').toBeUndefined()
+    expect(testRoot()).toBe(path.join(os.tmpdir(), 'study-planner-test'))
   })
 })
 
@@ -66,7 +74,10 @@ describe('QA-测试隔离 · 各测试文件的隔离根互不重复', () => {
     const roots = new Map<string, string[]>()
     for (const f of files) {
       const src = fs.readFileSync(path.join(testDir, f), 'utf-8')
-      const m = src.match(/STUDY_PLANNER_TEST_ROOT\s*=\s*'([^']+)'/)
+      // ★ 2026-10-21：隔离根现由 setTestRoot('<name>') 统一设置（见 tests/test-root.ts），
+      // 旧写法则是直接给 env 赋一个路径字面量。两种都要认，
+      // 否则存量文件会从这条护栏下「静默消失」—— 正是本文件存在的意义所要防的。
+      const m = src.match(/setTestRoot\(\s*'([^']+)'\s*\)/)
       if (!m) continue // 允许共用默认根（如纯函数测试不落盘）
       const list = roots.get(m[1]) ?? []
       list.push(f)
@@ -80,10 +91,42 @@ describe('QA-测试隔离 · 各测试文件的隔离根互不重复', () => {
     expect(conflicts).toEqual([])
   })
 
-  it('隔离根在文件系统上真实可创建（Windows 下 /tmp 需能映射到实际位置）', () => {
-    // Windows 的 /tmp 由运行库映射，路径解析行为与 POSIX 不同。
+  it('任何测试文件都不得再把隔离根写成 POSIX 风格的 /tmp/...', () => {
+    // ★ 2026-10-21 新增：钉死一次真实事故。
+    //
+    // `/tmp/xxx` 在 Windows 上会被解析成**当前盘符根下的 \tmp**（本机 D:\tmp），
+    // 由此引出两个后果，第二个尤其致命：
+    //   ① 不在 os.tmpdir() 内 → 删文件要逐个过批量删除守卫，
+    //      额度耗尽后整轮全量 vitest 出现几十个 SAFE_DELETE 失败，极易误判成代码回归；
+    //   ② 部分测试自己用 env 原始值拼夹具目录（如 SEED_DIR = `${ROOT}/public`），
+    //      期望被测代码能命中；一旦落盘位置被换算而 env 值没变，
+    //      夹具与查找路径会分裂到两个盘，被测代码静默退化到回退分支 ——
+    //      测试依然全绿，但测的已不是原来那条路径。
+    //
+    // 因此隔离根必须由 tests/test-root.ts 的 setTestRoot() 统一设置，
+    // 让 env 值本身持有系统临时目录下的绝对路径，全链路共享同一个真相。
+    const testDir = path.join(projRoot, 'tests')
+    const files = fs
+      .readdirSync(testDir, { recursive: true, encoding: 'utf8' })
+      .filter((f) => typeof f === 'string' && f.endsWith('.test.ts'))
+
+    const offenders: string[] = []
+    for (const f of files) {
+      const src = fs.readFileSync(path.join(testDir, f), 'utf-8')
+      const m = src.match(/STUDY_PLANNER_TEST_ROOT\s*=\s*'([^']+)'/)
+      if (m && (m[1] === '/tmp' || m[1].startsWith('/tmp/'))) {
+        offenders.push(`${f} ← ${m[1]}`)
+      }
+    }
+    expect(offenders).toEqual([])
+  })
+
+  it('隔离根在文件系统上真实可创建（落盘探测与真实实现同源）', () => {
     // 这里实测一遍 mkdir + write + rm，确保隔离机制在本机真的能用，
     // 而不是「路径看着对、实际全写到同一个神秘位置」。
+    // ★ 探测用的 testRootForProbe() 直接复用 stub 的 testRoot()（见文件末尾），
+    //   不再自己另抄一份路径算法 —— 见 tests/test-root.ts 头注的「后果②」：
+    //   护栏与实现两份真相时，护栏会在错误的位置自娱自乐地探测，退化成摆设。
     const probe = path.resolve(
       testRootForProbe(),
       'qa-isolation-probe'
@@ -97,9 +140,14 @@ describe('QA-测试隔离 · 各测试文件的隔离根互不重复', () => {
   })
 })
 
-/** 探测用隔离根：与测试文件里的写法保持一致，便于复现真实路径解析行为 */
+/**
+ * 探测用隔离根：直接复用 stub 的真实 testRoot()。
+ *
+ * ★ 2026-10-21：这里原先自己另抄了一份 `'/tmp/study-planner-test'` 再 path.resolve，
+ * 属于「护栏与实现两份真相」—— 一旦 stub 改了落盘位置（如 Windows 归一化到系统临时目录），
+ * 护栏会在 D:\tmp 上自娱自乐地探测，而真实测试早跑到了别处，护栏就此退化成摆设。
+ * 同源复用后，本探测与所有测试文件走的是同一条路径解析链路。
+ */
 function testRootForProbe(): string {
-  const raw = process.env.STUDY_PLANNER_TEST_ROOT || '/tmp/study-planner-test'
-  // 显式 path.resolve，让 /tmp 在 Windows 上落到当前盘根，与 stub 内部行为对齐
-  return path.resolve(raw)
+  return testRoot()
 }
