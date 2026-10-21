@@ -5,19 +5,21 @@
  * 几何**，回答四个只能实测、不能看注释的问题：
  *      ① 单行不换行：320px 宽下 9 个汉字是否一行装下（Range 墨迹只有一个
  *         行盒 rect），且不触发 overflow 裁切（scrollWidth ≤ clientWidth）；
- *      ② 折叠态两行不重叠、总高恰为 WIDGET_COLLAPSED_H(82)：
- *         第一行 .wg-collapsed-top 56px + 第二行 .wg-motto 26px = 82，
- *         与常量严格相等（常态窗口高由常量决定；矮 1px 都会被 .wg-root 的
- *         overflow:hidden 静默裁掉第二行 —— V4.21 起主进程虽有一道
+ *      ② 折叠态三带不重叠、总高恰为 WIDGET_COLLAPSED_H(94)：
+ *         语境带 .wg-ctx-band 28px + 信息带 .wg-info-band 36px
+ *         + 激励语带 .wg-motto 30px = 94，与常量严格相等
+ *         （常态窗口高由常量决定；矮 1px 都会被 .wg-root 的
+ *         overflow:hidden 静默裁掉激励语带 —— V4.21 起主进程虽有一道
  *         「撑高自愈」兜底，但兜底只在渲染层上报后才生效，不能当依赖）；
+ *         .wg-motto-rule 是 1px 全宽渐变细线、**零布局高度**，不参与求和；
  *      ③ 展开态条带位置：夹在 .wg-bd 与 .wg-ft 之间，不与任一重叠，
  *         底栏仍是最后一个子元素且贴在根容器底部；总高不超 WIDGET_MAX_H(490)；
  *      ④ 艺术字真的生效：解析出的平台字体命中楷体族（KaiTi/STKaiti/楷体…），
  *         computed style 里 background-clip:text + 透明填充 + 品牌渐变
  *         （--brand-deep/--brand/--brand-2 既有令牌，不新增色值）都在。
  *
- * 阴性对照（A/B，环境变量 MOTTO=0）：渲染**不带**激励语的骨架（V4.20 之前的
- * 形态），验证「高度差恰为激励语行高」——折叠 82−56=26、展开 total−30。
+ * 阴性对照（A/B，环境变量 MOTTO=0）：渲染**不带**激励语的骨架（V4.25 之前的
+ * 形态），验证「高度差恰为激励语带行高」——折叠 94−64=30、展开 total−30。
  * 没有这一组，前面的数字可能只是骨架自带的，证明不了激励语的贡献。
  *
  * ★★★★★ V4.21 血泪教训：本探针**只量 DOM**，不启主进程、不量真实窗口高度 ━━
@@ -43,12 +45,14 @@
  *
  * 骨架铁律（本项目铁律：骨架类名写错会量出假数据）：
  *      类名/嵌套逐字对齐真实源码 src/widget.tsx：
- *        · 折叠态：.wg-root.wg-cb > .wg-collapsed > .wg-collapsed-top
- *          （.wg-cd-stack[.up+.dn[.nm+.n+.u]] + button.wg-exp）+ .wg-motto；
+ *        · 折叠态：.wg-root.wg-cb > .wg-collapsed > .wg-ctx-band
+ *          （.up + button.wg-exp[>span.wg-caret]）+ .wg-info-band（.nm+.n+.u）
+ *          + .wg-motto-rule + .wg-motto[data-text]；
  *        · 展开态（空闲最重态，镜像 widget.tsx 常驻分支 + audit 脚本同款
  *          最重内容：两行标题 line-clamp:2 上限 + 倒计时行 + 轮盘 + 单按钮）：
- *          .wg-root > .wg-hd + .wg-bd（.wg-sched/.wg-divider/.wg-day/
- *          .wg-label/.wg-focus/.wg-focus-btns）+ .wg-motto + .wg-ft。
+ *          .wg-root > .wg-hd + .wg-bd（.wg-sched/.wg-day/
+ *          .wg-label/.wg-focus/.wg-focus-btns；两处 .wg-divider 已随
+ *          V4.25 删除）+ .wg-motto-rule + .wg-motto[data-text] + .wg-ft。
  *      React 不执行，但挂的 CSS 是**真实构建产物**（见下方验货断言），
  *      量的是真排版；内容取最重情形，因为要回答「最坏情况装不装得下」。
  *
@@ -72,8 +76,8 @@ const DIST = path.join(ROOT, 'dist', 'assets')
 // Edge 定位方式与 scripts/probe-countdown-today.cjs / probe-focus-card.cjs 完全一致。
 // 找不到会在 spawn 前由 fs.existsSync 检查并直接抛错 —— 不静默换方案。
 const EDGE = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'
-// 避开范本探针的 9455 / 9466，防止并行跑时端口互撞
-const PORT = 9477
+// 避开范本探针的 9455 / 9466 与既有占用，防止并行跑时端口互撞
+const PORT = 9340
 // ★ 与 probe-focus-card.cjs 同款教训：user-data-dir 放系统临时目录、每次运行一个
 //   全新目录、运行后**不删**（本机 safe-delete 护栏会拦 Edge profile 的批量删除；
 //   复用 profile 会带上上一轮会话状态）。代价由使用者自行清理旧目录。
@@ -294,48 +298,59 @@ function connectCdp(wsUrl) {
 /* ==================== 骨架 HTML（逐字镜像 src/widget.tsx） ==================== */
 
 /**
- * 折叠态骨架：.wg-root.wg-cb > .wg-collapsed > [.wg-collapsed-top > (.wg-cd-stack
- * + button.wg-exp)] + [.wg-motto]。
+ * 折叠态骨架（V4.25 三带）：.wg-root.wg-cb > .wg-collapsed >
+ * [.wg-ctx-band（span.up + button.wg-exp）] + [.wg-info-band（.nm+.n+.u）]
+ * + [.wg-motto-rule] + [.wg-motto[data-text]]。
+ * 逐字镜像 widget.tsx 折叠态分支（V4.25 起 .wg-collapsed-top/.wg-cd-stack
+ * 整组删除）：button.wg-exp 带 type/title/aria-label 与内嵌
+ * span.wg-caret(▾)（静态 rotate(180deg)）；.wg-motto 带 data-text 且与文本
+ * 内容一致（.wg-motto::before 光照叠层以 attr(data-text) 复现同一层文字）。
  * 内容取 schedule 信息源（mode 无后缀类，与 collapsedView 默认同形）。
- * withMotto=false 时只留第一行（V4.20 之前的单行形态，阴性对照用）。
- * ★ V4.24：button.wg-exp 内文案「展开」+ span.wg-caret(▾)（静态 rotate(180deg)
- *   后与旧版「展开 ▴」同形），并补 title/aria-label —— 逐字对齐 widget.tsx。
+ * withMotto=false 时只留语境带 + 信息带（V4.25 之前的形态，阴性对照用，
+ * 实测 28+36=64px）。
  */
 function collapsedSkeleton(withMotto) {
   return `<div class="wg-root wg-cb" id="root">
       <div class="wg-collapsed">
-        <div class="wg-collapsed-top">
-          <div class="wg-cd-stack">
-            <span class="up">下一节 · 10:10</span>
-            <span class="dn"><span class="nm">高等数学 A（二）</span><span class="n">48</span><span class="u">分钟后</span></span>
-          </div>
+        <div class="wg-ctx-band">
+          <span class="up">接下来 · 10:10-11:50 · DQ203</span>
           <button type="button" class="wg-exp" title="展开挂件" aria-label="展开挂件">展开<span class="wg-caret" aria-hidden="true">▾</span></button>
-        </div>${withMotto ? `\n        <div class="wg-motto">${MOTTO}</div>` : ''}
+        </div>
+        <div class="wg-info-band"><span class="nm">高等数学 A（二）</span><span class="n">48</span><span class="u">分钟</span></div>${withMotto ? `
+        <div class="wg-motto-rule"></div>
+        <div class="wg-motto" data-text="${MOTTO}">${MOTTO}</div>` : ''}
       </div>
     </div>`
 }
 
 /**
- * 展开态骨架（空闲最重态）：.wg-root > .wg-hd + .wg-bd + [.wg-motto] + .wg-ft。
+ * 展开态骨架（空闲最重态）：.wg-root > .wg-hd + .wg-bd + .wg-motto-rule
+ * + .wg-motto + .wg-ft。
  *  .wg-bd 内容镜像 widget.tsx 常驻分支三模块全开的最重形态（与
  *  scripts/audit-widget-height.cjs 的 idle 同口径：两行标题 line-clamp:2 上限
  *  + .wg-cd-row 倒计时行 + 轮盘 + 单按钮）—— 审计要回答「最坏情况装不装得下」。
  *  .wg-hd / .wg-ft 的按钮逐字对齐真实 JSX（wg-icobtn / wg-ft quick / wg-ft open）。
  *  ★ V4.24：头部「折叠」按钮的字形包进 span.wg-caret（静态不转，与折叠态的
  *    rotate(180deg) 互为状态信号）—— 逐字对齐 widget.tsx。
+ *  ★ V4.25 三处同步：
+ *    ① 两处 .wg-divider 已随源码删除（视觉稿改进点⑦），不再渲染；
+ *    ② .wg-next 是「白卡 + 1px --line 描边壳」（border-box 下描边不占布局高，
+ *       真实 CSS 已提供，此处内联等效表达防产物缺规则时量错）；
+ *       .wg-day 左侧 4px 品牌竖条由 .wg-day::before 绘制（CSS 伪元素写不进
+ *       HTML，由下方验货正则证明产物里这条规则存在）；
+ *    ③ 激励语带 = .wg-motto-rule（1px 渐变细线，零布局高）+ .wg-motto[data-text]
+ *       （V4.20 起常驻展开态就有，旧骨架漏渲染会少算 30px）。
  */
 function expandedSkeleton(withMotto) {
   return `<div class="wg-root" id="root">
       <div class="wg-hd"><span class="wk">第 5 教学周 · 周一</span><span class="sp"></span><button type="button" class="wg-icobtn" title="折叠" aria-label="折叠挂件"><span class="wg-caret" aria-hidden="true">▾</span></button><button type="button" class="wg-icobtn" title="设置">⚙</button></div>
       <div class="wg-bd">
-        <div class="wg-sched"><div class="wg-next">
+        <div class="wg-sched"><div class="wg-next" style="border:1px solid var(--line)">
           <div class="t">高等数学A(2)（重修）与线性代数B的联合辅导课</div>
           <div class="m">10:10-12:00 · DQ203 · 第1-2节</div>
           <div class="wg-cd-row"><span class="wg-cd-pre">还有</span><span class="wg-cd-num">25</span><span class="wg-cd-unit">分钟</span></div>
         </div></div>
-        <div class="wg-divider"></div>
         <div class="wg-day"><span class="n">四六级</span><span class="d">还有 <b>42</b> 天</span></div>
-        <div class="wg-divider"></div>
         <div>
           <div class="wg-label">专注时长 · 滚轮可调</div>
           <div class="wg-focus">
@@ -352,7 +367,9 @@ function expandedSkeleton(withMotto) {
           </div>
           <div class="wg-focus-btns"><button class="wg-btn primary">开始专注</button></div>
         </div>
-      </div>${withMotto ? `\n      <div class="wg-motto">${MOTTO}</div>` : ''}
+      </div>${withMotto ? `
+      <div class="wg-motto-rule"></div>
+      <div class="wg-motto" data-text="${MOTTO}">${MOTTO}</div>` : ''}
       <div class="wg-ft"><button type="button" class="wg-ft quick">＋ 快捷添加</button><button type="button" class="wg-ft open">主界面</button></div>
     </div>`
 }
@@ -375,6 +392,7 @@ const measureScript = `
     const box = motto.getBoundingClientRect()
     out.motto = {
       text: motto.textContent,
+      dataText: motto.getAttribute('data-text'),
       boxH: +box.height.toFixed(2),
       boxW: +box.width.toFixed(2),
       lineRects: rects.length,
@@ -399,7 +417,10 @@ const measureScript = `
   }
   const col = root.querySelector('.wg-collapsed')
   if (col) {
-    const top = root.querySelector('.wg-collapsed-top')
+    // V4.25 三带：语境带 / 信息带 / 渐变细线 / 激励语带
+    const ctx = root.querySelector('.wg-ctx-band')
+    const info = root.querySelector('.wg-info-band')
+    const rule = root.querySelector('.wg-motto-rule')
     const m = root.querySelector('.wg-motto')
     const b = col.getBoundingClientRect()
     out.collapsed = {
@@ -408,8 +429,13 @@ const measureScript = `
       clientH: col.clientHeight,
       childCount: col.children.length,
       childHs: Array.from(col.children).map((el) => +el.getBoundingClientRect().height.toFixed(2)),
-      topH: top ? +top.getBoundingClientRect().height.toFixed(2) : null,
-      topBottom: top ? +top.getBoundingClientRect().bottom.toFixed(2) : null,
+      ctxH: ctx ? +ctx.getBoundingClientRect().height.toFixed(2) : null,
+      ctxBottom: ctx ? +ctx.getBoundingClientRect().bottom.toFixed(2) : null,
+      infoH: info ? +info.getBoundingClientRect().height.toFixed(2) : null,
+      infoTop: info ? +info.getBoundingClientRect().top.toFixed(2) : null,
+      infoBottom: info ? +info.getBoundingClientRect().bottom.toFixed(2) : null,
+      mottoRuleH: rule ? +rule.getBoundingClientRect().height.toFixed(2) : null,
+      mottoH: m ? +m.getBoundingClientRect().height.toFixed(2) : null,
       mottoTop: m ? +m.getBoundingClientRect().top.toFixed(2) : null,
       mottoBottom: m ? +m.getBoundingClientRect().bottom.toFixed(2) : null
     }
@@ -417,6 +443,7 @@ const measureScript = `
   const bd = root.querySelector('.wg-bd')
   const ft = root.querySelector('.wg-ft')
   if (bd && ft) {
+    const rule = root.querySelector('.wg-motto-rule')
     out.expanded = {
       bdBottom: +bd.getBoundingClientRect().bottom.toFixed(2),
       ftTop: +ft.getBoundingClientRect().top.toFixed(2),
@@ -424,7 +451,8 @@ const measureScript = `
       ftIsLast: children[children.length - 1] === ft,
       rootBottom: +root.getBoundingClientRect().bottom.toFixed(2),
       mottoIdx: children.findIndex((el) => el.classList.contains('wg-motto')),
-      ftIdx: children.findIndex((el) => el === ft)
+      ftIdx: children.findIndex((el) => el === ft),
+      mottoRuleH: rule ? +rule.getBoundingClientRect().height.toFixed(2) : null
     }
   }
   return JSON.stringify(out)
@@ -444,14 +472,38 @@ async function main() {
   // 顺序同 dist/widget.html 的 <link>：v3（含 tokens）→ widget
   const css = v3Text + '\n' + widgetText
 
-  /** ★ 防假数据验货（硬性要求）：加载的 widget css 必须含 V4.20 的规则，
-   *  否则极可能又取到旧 hash 的样式表（本目录躺着多代产物），直接抛错中止，
-   *  绝不带着可疑数据往下算。 */
+  /** ★ 防假数据验货（硬性要求）：加载的 widget css 必须含 V4.25 三带与
+   *  V4.20 激励语的规则，否则极可能又取到旧 hash 的样式表（本目录躺着多代
+   *  产物），直接抛错中止，绝不带着可疑数据往下算。 */
   const hasMottoRule = /\.wg-motto\s*\{/.test(widgetText)
   const hasCollapsedMottoRule = /\.wg-collapsed \.wg-motto\s*\{/.test(widgetText)
-  const hasTopRule = /\.wg-collapsed-top\s*\{/.test(widgetText)
+  /* ★ V4.25 追加验货：三带结构 / 渐变细线 / 艺术字四层必须落在产物里 ——
+     否则下面量的是 .wg-collapsed-top 时代的旧样式，结论作废。 */
+  const hasCtxBandRule = /\.wg-ctx-band\s*\{[^}]*height:\s*28px/.test(widgetText)
+  const hasInfoBandRule = /\.wg-info-band\s*\{[^}]*height:\s*36px/.test(widgetText)
+  const hasRuleZeroH = /\.wg-motto-rule\s*\{[^}]*height:\s*0[;}]/.test(widgetText)
+  const hasRuleLine = /\.wg-motto-rule::?before\s*\{[^}]*linear-gradient\(90deg/.test(widgetText)
   const hasColumn = /\.wg-collapsed\s*\{[^}]*flex-direction:\s*column/.test(widgetText)
   const hasGradient = /linear-gradient\(100deg/.test(widgetText)
+  /* 艺术字四层验货（V4.25，参数照抄设计稿第 4 节）：
+     渐变层 --grad-motto 五段（深 0% → 主 40% → 高光 52% → 主 64% → 深 100%）；
+     描边层 0.5px 同色系 rgba(25,49,95,.28)；
+     光照层 .wg-motto::before 以 attr(data-text) 复现同一层文字 + 垂直渐变
+     （transparent 55% → rgba(123,163,220,.42)）。hex 写法留了等价分支，
+     防换压缩器把 rgba 转成 8 位 hex 时误杀。 */
+  const hasGradMotto =
+    /--grad-motto:\s*linear-gradient\(100deg,\s*#19315[fF]\s+0%,\s*#2E5[aA][aA][cC]\s+40%,\s*#7[bB][aA]3[dD][cC]\s+52%,\s*#2E5[aA][aA][cC]\s+64%,\s*#19315[fF]\s+100%\)/i.test(
+      v3Text
+    )
+  const hasTextStroke =
+    /\.wg-motto\s*\{[^}]*-webkit-text-stroke:\s*0?\.5px\s+(?:rgba\(25,\s*49,\s*95,\s*\.28\)|#19315[fF]47)/.test(
+      widgetText
+    )
+  const hasMottoBefore = /\.wg-motto::?before\s*\{[^}]*content:\s*attr\(data-text\)/.test(widgetText)
+  const hasMottoBeforeGrad =
+    /\.wg-motto::?before\s*\{[^}]*linear-gradient\(180deg,\s*transparent\s+55%,\s*(?:rgba\(123,\s*163,\s*220,\s*\.42\)|#7[bB][aA]3[dD][cC]6[bB])\s+100%/.test(
+      widgetText
+    )
   const hasBrandDeep = /--brand-deep:\s*#19315F/.test(v3Text)
   /* ★ V4.24 追加验货：过渡关键帧 / .wg-caret / 两态接线也必须落在产物里 ——
      否则下面「动画命中 / reduced-motion 降级」两组判据量的就是旧样式。 */
@@ -464,13 +516,18 @@ async function main() {
   const hasExitWiring = /\.wg-exit-to-collapsed\s*>\s*\*\s*\{[^}]*animation:/.test(widgetText)
   const mottoRule = widgetText.match(/\.wg-motto\s*\{[^}]*\}/)?.[0] ?? '(未找到 .wg-motto 规则)'
   const collapsedMottoRule = widgetText.match(/\.wg-collapsed \.wg-motto\s*\{[^}]*\}/)?.[0] ?? '(未找到折叠态规则)'
-  const topRule = widgetText.match(/\.wg-collapsed-top\s*\{[^}]*\}/)?.[0] ?? '(未找到 .wg-collapsed-top 规则)'
+  const ctxRule = widgetText.match(/\.wg-ctx-band\s*\{[^}]*\}/)?.[0] ?? '(未找到 .wg-ctx-band 规则)'
+  const ruleLine = widgetText.match(/\.wg-motto-rule::?before\s*\{[^}]*\}/)?.[0] ?? '(未找到 .wg-motto-rule::before 规则)'
   console.log(`=== 加载的样式表：${v3Css} + ${widgetCss}${AB_MODE ? '（MOTTO=0 阴性对照模式）' : ''} ===`)
   console.log(`  .wg-motto          → ${mottoRule}`)
   console.log(`  .wg-collapsed .wg-motto → ${collapsedMottoRule}`)
-  console.log(`  .wg-collapsed-top  → ${topRule}`)
+  console.log(`  .wg-ctx-band       → ${ctxRule}`)
+  console.log(`  .wg-motto-rule::before → ${ruleLine}`)
   console.log(
-    `  含 .wg-motto 规则：${hasMottoRule ? '是' : '否'}｜折叠态覆盖规则：${hasCollapsedMottoRule ? '是' : '否'}｜行容器规则：${hasTopRule ? '是' : '否'}｜.wg-collapsed 纵向：${hasColumn ? '是' : '否'}｜品牌渐变：${hasGradient ? '是' : '否'}｜--brand-deep 令牌：${hasBrandDeep ? '是' : '否'}`
+    `  含 .wg-motto 规则：${hasMottoRule ? '是' : '否'}｜折叠态覆盖规则：${hasCollapsedMottoRule ? '是' : '否'}｜语境带 28px：${hasCtxBandRule ? '是' : '否'}｜信息带 36px：${hasInfoBandRule ? '是' : '否'}｜细线零高：${hasRuleZeroH ? '是' : '否'}｜细线渐变：${hasRuleLine ? '是' : '否'}｜.wg-collapsed 纵向：${hasColumn ? '是' : '否'}｜品牌渐变：${hasGradient ? '是' : '否'}｜--brand-deep 令牌：${hasBrandDeep ? '是' : '否'}`
+  )
+  console.log(
+    `  V4.25 艺术字四层：--grad-motto 五段 ${hasGradMotto ? '✓' : '✗'}｜描边层 ${hasTextStroke ? '✓' : '✗'}｜光照层 attr(data-text) ${hasMottoBefore ? '✓' : '✗'}｜光照层渐变 ${hasMottoBeforeGrad ? '✓' : '✗'}`
   )
   console.log(
     `  V4.24 过渡：.wg-caret 载体 ${hasCaretRule ? '✓' : '✗'}｜折叠态 180° ${hasCaretFlip ? '✓' : '✗'}｜入场关键帧 ${hasEnterKf ? '✓' : '✗'}｜退场关键帧 ${hasExitKf ? '✓' : '✗'}｜图标翻转关键帧 ${hasCaretKf ? '✓' : '✗'}｜入场接线 ${hasEnterWiring ? '✓' : '✗'}｜退场接线 ${hasExitWiring ? '✓' : '✗'}`
@@ -478,9 +535,16 @@ async function main() {
   if (
     !hasMottoRule ||
     !hasCollapsedMottoRule ||
-    !hasTopRule ||
+    !hasCtxBandRule ||
+    !hasInfoBandRule ||
+    !hasRuleZeroH ||
+    !hasRuleLine ||
     !hasColumn ||
     !hasGradient ||
+    !hasGradMotto ||
+    !hasTextStroke ||
+    !hasMottoBefore ||
+    !hasMottoBeforeGrad ||
     !hasBrandDeep ||
     !hasCaretRule ||
     !hasCaretFlip ||
@@ -491,7 +555,7 @@ async function main() {
     !hasExitWiring
   ) {
     throw new Error(
-      `widget/v3 css 缺少 V4.20/V4.24 规则（motto=${hasMottoRule}, collapsedMotto=${hasCollapsedMottoRule}, top=${hasTopRule}, column=${hasColumn}, gradient=${hasGradient}, brandDeep=${hasBrandDeep}, caret=${hasCaretRule}, caretFlip=${hasCaretFlip}, enterKf=${hasEnterKf}, exitKf=${hasExitKf}, caretKf=${hasCaretKf}, enterWiring=${hasEnterWiring}, exitWiring=${hasExitWiring}）—— 量的是旧样式，结论作废，中止`
+      `widget/v3 css 缺少 V4.25/V4.24 规则（motto=${hasMottoRule}, collapsedMotto=${hasCollapsedMottoRule}, ctxBand=${hasCtxBandRule}, infoBand=${hasInfoBandRule}, ruleZeroH=${hasRuleZeroH}, ruleLine=${hasRuleLine}, column=${hasColumn}, gradient=${hasGradient}, gradMotto=${hasGradMotto}, textStroke=${hasTextStroke}, mottoBefore=${hasMottoBefore}, mottoBeforeGrad=${hasMottoBeforeGrad}, brandDeep=${hasBrandDeep}, caret=${hasCaretRule}, caretFlip=${hasCaretFlip}, enterKf=${hasEnterKf}, exitKf=${hasExitKf}, caretKf=${hasCaretKf}, enterWiring=${hasEnterWiring}, exitWiring=${hasExitWiring}）—— 量的是旧样式，结论作废，中止`
     )
   }
   log(`CSS 验货通过（WIDGET_COLLAPSED_H=${COLLAPSED_H}, WIDGET_MAX_H=${MAX_H}，读自 src/lib/widgetBounds.ts）`)
@@ -519,7 +583,7 @@ html, body {
 </body></html>`
   fs.writeFileSync(PROBE_HTML, html, 'utf8')
 
-  // 启动前端口检查：已有 Edge 占着 9477 时新实例会走单例交接、直接退出且不监听
+  // 启动前端口检查：已有 Edge 占着 9340 时新实例会走单例交接、直接退出且不监听
   const portBusy = await new Promise((resolve) => {
     const net = require('node:net')
     const s = net.connect(PORT, '127.0.0.1')
@@ -690,15 +754,19 @@ html, body {
     }
 
     if (AB_MODE) {
-      /* ===== 阴性对照模式：只验旧形态（V4.20 之前，无激励语）的基线 ===== */
+      /* ===== 阴性对照模式：只验旧形态（V4.25 之前，无激励语带）的基线 ===== */
       const c0 = rows.collapsed.withoutMotto
       const e0 = rows.expanded.withoutMotto
       check(`阴性对照：折叠态没有 .wg-motto 元素`, c0.motto === null)
-      check(`阴性对照：折叠态为单行 56px（实测 fitH ${c0.fitH}）`, c0.fitH === 56)
+      check(
+        `阴性对照：折叠态没有 .wg-motto-rule（.wg-collapsed 只剩语境带+信息带 2 个子元素，实测 ${c0.collapsed.childCount}）`,
+        c0.collapsed.childCount === 2
+      )
+      check(`阴性对照：折叠态为两带 64px = 28+36（实测 fitH ${c0.fitH}）`, c0.fitH === 64)
       check(`阴性对照：展开态没有 .wg-motto 元素`, e0.motto === null)
       check(`阴性对照：展开态子块恰为 3 个（hd+bd+ft，实测 ${e0.parts.length}）`, e0.parts.length === 3)
       console.log(
-        `  （基线值：折叠 56 / 展开 ${e0.fitH} —— 正常模式应量到 ${COLLAPSED_H} / ${e0.fitH + 30}，差即激励语行高）`
+        `  （基线值：折叠 64 / 展开 ${e0.fitH} —— 正常模式应量到 ${COLLAPSED_H} / ${e0.fitH + 30}，差即激励语带行高）`
       )
     } else {
       /* ===== 正常模式：验新形态（两态都有激励语） ===== */
@@ -727,6 +795,10 @@ html, body {
         const isCol = name === 'collapsed'
         check(`${name}：激励语存在且文案精确`, Boolean(m) && m.text === MOTTO)
         if (!m) continue
+        // V4.25：data-text 必须与文本一致 —— .wg-motto::before 光照叠层以
+        // attr(data-text) 复现同一层文字，缺了它四层艺术字只剩三层
+        // （widget.tsx 三处 .wg-motto 都带，探针同步钉住）。
+        check(`${name}：data-text 与文案一致（光照叠层依赖，实测 ${m.dataText}）`, m.dataText === MOTTO)
         check(`${name}：单行不换行（Range 行盒 rect 数 = 1，实测 ${m.lineRects}）`, m.lineRects === 1)
         check(
           `${name}：无溢出裁切（scrollW ${m.scrollW} ≤ clientW ${m.clientW}，scrollH ${m.scrollH} ≤ clientH ${m.clientH}）`,
@@ -738,55 +810,77 @@ html, body {
         check(`${name}：楷体栈第一位 KaiTi`, /font-family:\s*"KaiTi"/.test(`font-family: ${m.fontFamily}`) || m.fontFamily.includes('KaiTi'))
         check(`${name}：background-clip:text`, m.bgClip === 'text')
         check(`${name}：-webkit-text-fill-color 透明`, m.fillColor === 'rgba(0, 0, 0, 0)')
-        check(`${name}：品牌渐变（--brand-deep/--brand/--brand-2 → rgb）`, /linear-gradient\(100deg/.test(m.bgImage) && m.bgImage.includes('rgb(25, 49, 95)') && m.bgImage.includes('rgb(46, 90, 172)'))
+        check(
+          `${name}：品牌渐变五段（--grad-motto → rgb，含 52% 高光 rgb(123, 163, 220)）`,
+          /linear-gradient\(100deg/.test(m.bgImage) &&
+            m.bgImage.includes('rgb(25, 49, 95)') &&
+            m.bgImage.includes('rgb(46, 90, 172)') &&
+            m.bgImage.includes('rgb(123, 163, 220)')
+        )
         check(`${name}：color 回退为品牌深色 rgb(25, 49, 95)`, m.color === 'rgb(25, 49, 95)')
         if (isCol) {
-          // 折叠态字号是**独立的一档**（V4.23：22px/2px/26px/26px）。
-          // ★ V4.23 折叠态字号 11px → 22px，**行高/盒高随之 18 → 26px**：
-          //   22px 楷体的内容盒高 ≈ 1.055em ≈ 23.2px，装不进 18px 行盒
-          //   （硬塞会被 .wg-motto 的 overflow:hidden 竖向裁掉上下沿），
-          //   故折叠态总高 56+26 = 82，WIDGET_COLLAPSED_H 74 → 82。
-          //   ⇒ 下面「高度差 = 26」「56 + 26 = 82」两条判据随之更新。
-          check(`collapsed：字号/字距/行高/盒高 = 22px / 2px / 26px / 26px（实测 ${m.fontSize}/${m.letterSpacing}/${m.lineHeight}/${m.boxH}）`, m.fontSize === '22px' && m.letterSpacing === '2px' && m.lineHeight === '26px' && m.boxH === 26)
+          // V4.25：两态盒高统一 30px，字号对调 —— 折叠常驻取轻 18px、
+          // 展开临时取扬 22px（V4.23 的倒挂回调）；字距两态同为 3px。
+          check(
+            `collapsed：字号/字距/行高/盒高 = 18px / 3px / 30px / 30px（实测 ${m.fontSize}/${m.letterSpacing}/${m.lineHeight}/${m.boxH}）`,
+            m.fontSize === '18px' && m.letterSpacing === '3px' && m.lineHeight === '30px' && m.boxH === 30
+          )
         } else {
-          // V4.21：展开态激励语放大 15px/2px/26px → 18px/2.5px/30px/30px
-          check(`expanded：字号/字距/行高/盒高 = 18px / 2.5px / 30px / 30px（实测 ${m.fontSize}/${m.letterSpacing}/${m.lineHeight}/${m.boxH}）`, m.fontSize === '18px' && m.letterSpacing === '2.5px' && m.lineHeight === '30px' && m.boxH === 30)
+          check(
+            `expanded：字号/字距/行高/盒高 = 22px / 3px / 30px / 30px（实测 ${m.fontSize}/${m.letterSpacing}/${m.lineHeight}/${m.boxH}）`,
+            m.fontSize === '22px' && m.letterSpacing === '3px' && m.lineHeight === '30px' && m.boxH === 30
+          )
         }
       }
 
-      // 折叠态结构判据
+      // 折叠态结构判据（V4.25 三带：语境带 + 信息带 + 激励语带，细线零高不计数）
       const c = rows.collapsed.withMotto
       const cc = c.collapsed
-      check(`折叠态：.wg-collapsed 恰为两个子元素（信息骨架行 + 激励语行），实测 ${cc.childCount} 个 [${cc.childHs.join(' + ')}]`, cc.childCount === 2)
-      check(`折叠态：第一行 56px（实测 ${cc.topH}）`, cc.topH === 56)
-      check(`折叠态：两行不重叠（motto.top ${cc.mottoTop} ≥ top.bottom ${cc.topBottom}）`, cc.mottoTop >= cc.topBottom - 0.01)
+      check(
+        `折叠态：.wg-collapsed 恰为 4 个子元素（语境带/信息带/渐变细线/激励语带），实测 ${cc.childCount} 个 [${cc.childHs.join(' + ')}]`,
+        cc.childCount === 4
+      )
+      check(
+        `折叠态：可见带恰为 3 条（细线零高不计，实测 ${cc.childHs.filter((h) => h > 0).length} 条）`,
+        cc.childHs.filter((h) => h > 0).length === 3
+      )
+      check(`折叠态：语境带 .wg-ctx-band 28px（实测 ${cc.ctxH}）`, cc.ctxH === 28)
+      check(`折叠态：信息带 .wg-info-band 36px（实测 ${cc.infoH}）`, cc.infoH === 36)
+      check(`折叠态：激励语带 .wg-motto 30px（实测 ${cc.mottoH}）`, cc.mottoH === 30)
+      check(`折叠态：.wg-motto-rule 零布局高度（实测 ${cc.mottoRuleH}）`, cc.mottoRuleH === 0)
+      check(
+        `折叠态：三带不重叠（ctx.bottom ${cc.ctxBottom} ≤ info.top ${cc.infoTop}；info.bottom ${cc.infoBottom} ≤ motto.top ${cc.mottoTop}）`,
+        cc.ctxBottom <= cc.infoTop + 0.01 && cc.infoBottom <= cc.mottoTop + 0.01
+      )
       check(`折叠态：.wg-collapsed 无隐藏溢出（scrollH ${cc.scrollH} ≤ clientH ${cc.clientH}）`, cc.scrollH <= cc.clientH + 0.01)
       check(`折叠态：内容总高 = WIDGET_COLLAPSED_H(${COLLAPSED_H})，实测 fitH ${c.fitH}`, c.fitH === COLLAPSED_H)
-      check(`折叠态：56 + 26 = ${COLLAPSED_H} 恒等式成立`, cc.topH + c.motto.boxH === COLLAPSED_H)
+      check(`折叠态：28 + 36 + 30 = ${COLLAPSED_H} 恒等式成立`, cc.ctxH + cc.infoH + cc.mottoH === COLLAPSED_H)
 
       // 展开态结构判据
       const e = rows.expanded.withMotto
       const ee = e.expanded
       check(`展开态：激励语夹在 .wg-bd 与 .wg-ft 之间（下标 motto=${ee.mottoIdx}, ft=${ee.ftIdx}）`, ee.mottoIdx > 0 && ee.mottoIdx < ee.ftIdx)
+      check(`展开态：.wg-motto-rule 零布局高度（实测 ${ee.mottoRuleH}）`, ee.mottoRuleH === 0)
       check(`展开态：与 .wg-bd 不重叠（motto.top ${e.motto.top} ≥ bd.bottom ${ee.bdBottom}）`, e.motto.top >= ee.bdBottom - 0.01)
       check(`展开态：与 .wg-ft 不重叠（motto.bottom ${e.motto.bottom} ≤ ft.top ${ee.ftTop}）`, e.motto.bottom <= ee.ftTop + 0.01)
       check(`展开态：底栏是最后一个子元素且贴在根底（ft.bottom ${ee.ftBottom} ≈ root.bottom ${ee.rootBottom}）`, ee.ftIsLast && Math.abs(ee.ftBottom - ee.rootBottom) <= 0.01)
       // 展开态总高上限：按「WIDGET_MAX_H 减余量」判定，而不是写死 465/469 这种字面量 ——
       // 判据要能扛住「内容自然长高/长矮」而不必每次改探针，但也不能松成
       // 「≤ 490 就算过」（那等于没有护栏：撞上上限的瞬间底栏就被裁掉了）。
-      // EXPANDED_HEADROOM 留出 15px：V4.21 放大后实测总高 469，余 21px，
-      // 仍在这条线以内；哪天涨到 475 以上，说明该减内容或重新评估 WIDGET_MAX_H。
+      // EXPANDED_HEADROOM 留出 15px：V4.25 三带化 + 删除 divider 后实测总高
+      // ≈467，余 ≈23px，仍在这条线以内；哪天涨到 475 以上，说明该减内容或
+      // 重新评估 WIDGET_MAX_H。
       check(
         `展开态：内容总高 ${e.fitH} ≤ WIDGET_MAX_H(${MAX_H}) − 余量 ${EXPANDED_HEADROOM}px（实余 ${MAX_H - e.fitH}px）`,
         e.fitH <= MAX_H - EXPANDED_HEADROOM
       )
 
-      // 阴性对照：高度差恰为激励语行高（证明数字是激励语带来的，不是骨架自带的）
+      // 阴性对照：高度差恰为激励语带行高（证明数字是激励语带来的，不是骨架自带的）
       const dc = rows.collapsed.withMotto.fitH - rows.collapsed.withoutMotto.fitH
-      check(`阴性对照：折叠态高度差 = 26（实测 ${dc}；不带激励语时 ${rows.collapsed.withoutMotto.fitH}）`, dc === 26)
+      check(`阴性对照：折叠态高度差 = 30（实测 ${dc}；不带激励语时 ${rows.collapsed.withoutMotto.fitH} = 28+36）`, dc === 30)
       const de = rows.expanded.withMotto.fitH - rows.expanded.withoutMotto.fitH
-      check(`阴性对照：展开态高度差 = 30（实测 ${de}；V4.21 展开态激励语盒高由 26px 放大到 30px）`, de === 30)
-      check(`阴性对照：不带激励语时折叠态回到 56（实测 ${rows.collapsed.withoutMotto.fitH}）`, rows.collapsed.withoutMotto.fitH === 56)
+      check(`阴性对照：展开态高度差 = 30（实测 ${de}；两态激励语带盒高统一 30px）`, de === 30)
+      check(`阴性对照：不带激励语时折叠态回到 64（实测 ${rows.collapsed.withoutMotto.fitH}）`, rows.collapsed.withoutMotto.fitH === 64)
 
       // 字体命中（楷体族）：平台字体证据优先，拿不到时用 fonts.check 兜底
       const kaitiFamily = /kaiti|楷体/i

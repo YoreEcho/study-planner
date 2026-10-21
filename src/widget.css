@@ -48,7 +48,10 @@
   -webkit-app-region: drag;
 }
 .wg-hd .wk {
-  font-size: var(--fs-micro);
+  /* V4.25：11px → 12px + 500 字重（视觉稿改进点⑨：与折叠态语境标签同病，
+     小且无字重，在渐变头部里像脚注）。 */
+  font-size: var(--fs-sm);
+  font-weight: 500;
   opacity: 0.9;
   letter-spacing: 0.3px;
 }
@@ -120,6 +123,9 @@
    92px 的来源：离屏探针实测「两行标题(line-clamp:2 上限) + 倒计时行」的 .wg-next
    卡片 = 90.3px，取 92 留 2px 容差。**必须 ≥ 卡片实测值**，否则卡片会被裁；
    一旦标题只占一行，卡片更矮，盒内会留白 —— 这是刻意的：恒高优先于紧凑。
+   ★ V4.25：.wg-next 加了 1px --line 描边，但全局 box-sizing:border-box
+     （tokens.css 的 * 规则）→ 描边吃不占布局，卡片总高仍 90.3px 量级，
+     92 保持不变（探针实测复核：无裁切、文字不贴边，见交付报告）。
    ⚠️ 护栏 tests/qa/qa-widget-height-budget.test.ts 断言此值 = 92。 */
 .wg-sched {
   height: 92px;
@@ -166,16 +172,22 @@
   margin-bottom: 0;
 }
 
-.wg-divider {
-  height: 1px;
-  background: var(--line-2);
-  margin: 2px 0;
-  flex: none;
-}
+/* ★ V4.25：.wg-divider 整条删除 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   视觉稿改进点⑦：1px 分隔线 + 上下 2px 与 .wg-bd 的 12px flex gap 形成
+   双重分隔，留白节奏断裂。删除后模块边界由卡片壳（.wg-next / .wg-day 的
+   1px --line 描边）承担，两处 divider 回收 10px（各 1px 线 + 2×2px 边距），
+   已计入展开态高度预算（设计稿风险②「两处 divider −10」）。
+   JSX 侧两处 `{…&& <div className="wg-divider" />}` 同步移除（widget.tsx）。 */
 
 /* ---------- 模块1：下一节（稿子 :145-156）---------- */
+/* ★ V4.25：--line-3 灰底 → 白卡 + 1px --line 描边壳 ━━━━━━━━━━━━━━━━━━━━━━
+   视觉稿改进点⑤：#F7F5FA 在白卡（.wg-root 底色 --card）上近乎隐形，容器边界不清。
+   改白底描边后与模块 2（.wg-day）「卡片壳」语言统一；圆角 --r-md、内距 --sp-3 不动。
+   ⚠️ 高度账：全局 box-sizing:border-box（tokens.css:*）→ 1px 描边吃不占布局，
+     .wg-sched 恒高盒 92px 不受影响（探针实测确认，见交付报告）。 */
 .wg-next {
-  background: var(--line-3);
+  background: var(--card);
+  border: 1px solid var(--line);
   border-radius: var(--r-md);
   padding: var(--sp-3);
   /* ★ V4.3.3 必须允许 .t 折行：本模块高度是 auto，不封顶就会把下方内容整体下推。
@@ -219,22 +231,46 @@
   line-height: var(--lh-display);
   letter-spacing: -0.5px;
 }
-.wg-cd-unit { font-size: var(--fs-sm); color: var(--muted); }
+/* V4.25：单位色 muted → brand（视觉稿改进点②：两态倒计时行签名统一 ——
+   折叠态 .u 与展开态 .wg-cd-unit 同为「12px/500 brand」）。 */
+.wg-cd-unit { font-size: var(--fs-sm); color: var(--brand); }
 .wg-cd-pre { font-size: var(--fs-sm); color: var(--muted); margin-right: 2px; }
 
 /* ---------- 模块2：倒计日（稿子 :161-167）---------- */
+/* ★ V4.25：整条 --brand-tint 淡蓝底 → 白卡 + 左侧 4px 品牌竖条 ━━━━━━━━━━━━━
+   视觉稿改进点⑥：淡蓝底是展开态唯一色块，与其余模块视觉语言不通；
+   改「竖条 = 来源标识」后与折叠态（.wg-cb::before）跨态统一。
+   竖条完全复刻 .wg-cb::before 的写法（left/top/bottom/width/background/z-index），
+   圆角左侧靠 .wg-day 自身 overflow:hidden 裁出（.wg-cb 靠 .wg-root 裁，同理）。
+   ⚠️ 内距 10/12 → 12px 全向（视觉稿参数）：竖条占 0~4px、文字自 12px 起，
+     不重叠故左内距不必加到 16px；高度账 = 纵向内距 +4（10→12 上下各 +2）
+     + 描边 +2 = +6px，即设计稿风险②的「M2 +6」，已计入展开态高度预算
+     （预估总高 467 ≤ WIDGET_MAX_H 490，余 23px）。 */
 .wg-day {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: var(--brand-tint);
+  background: var(--card);
+  border: 1px solid var(--line);
   border-radius: var(--r-md);
-  padding: 10px var(--sp-3);
+  padding: 12px;
+  /* 竖条的定位参照（同 .wg-cb 的 position:relative）；overflow:hidden 把
+     ::before 的方角裁成卡片左圆角（.wg-cb 在折叠态由 .wg-root 裁，同机制）。 */
+  position: relative;
+  overflow: hidden;
+}
+.wg-day::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: var(--brand);
+  z-index: 3;
 }
 .wg-day .n {
   font-size: var(--fs-md);
   font-weight: 500;
-  /* ★ 与 .wg-cd-stack .dn .nm 同源的一套（该处注释解释了为什么必须
+  /* ★ 与 .wg-collapsed .nm 同源的一套（该处注释解释了为什么必须
      flex:0 1 auto + min-width:0 才真的能 ellipsis）：.wg-day 是
      justify-content:space-between，右侧 .d 的字号从 --fs-lg 提到 --fs-xl 后
      宽出约 16px。flex 子项默认 min-width:auto 不会收缩，长倒计日名会把
@@ -404,17 +440,18 @@
   border: 1px solid transparent;
   font-weight: 500;
 }
-/* ★★ V4.11：次按钮（运行/暂停态的「重置」）改院校色系 ━━━━━━━━━━━━━━━━━
-   用户要求「颜色随当前院校」。原样式是 var(--card) 底 + var(--line-2) 描边
-   （纯中性），与primary 的院校色渐变并排时像是两个不同来源的控件。
-   --brand-tint 是院校主色向白混合 0.88 得到的极浅底（RESOLVED_BRAND 派生），
-   --brand-deep 是主色压深后的文字色，对比度可控；
-   ★ fixed色卡模式下这两个变量来自用户色卡，同样生效，无需额外分支。
-   ★ 只改配色，**不改 flex/min-height** —— 尺寸必须与 primary 严格一致。 */
+/* ★★ V4.25：次按钮回归中性白卡 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   视觉稿改进点⑧：四处按钮四种写法收敛为两级语言 ——
+     主 = brand 渐变底白字（.wg-btn.primary / .wg-ft .quick）；
+     次 = 白底 1px --line 边 muted 字（本规则 / .wg-ft .open）。
+   V4.11 的「院校色系 tint 底 + brand 边」整体作废（那版是为了「颜色随院校」，
+   与主按钮渐变并排时却像两个来源的控件；现在主按钮已统一渐变，次按钮退场让位）。
+   ★ 只改配色，**不改 flex/min-height/border 宽度** —— V4.11 等宽契约仍在：
+     primary 的 transparent 1px 描边一个像素都不能动（实测 1.34px 差教训）。 */
 .wg-btn.bordered {
-  background: var(--brand-tint);
-  color: var(--brand-deep);
-  border-color: var(--brand);
+  background: var(--card);
+  color: var(--muted);
+  border-color: var(--line);
 }
 .wg-btn.bordered:hover { filter: brightness(0.97); }
 
@@ -436,9 +473,13 @@
   flex: 1;
   min-height: 32px;
   border-radius: var(--r-sm);
-  border: 1px dashed var(--brand);
-  background: var(--brand-tint);
-  color: var(--brand);
+  /* ★ V4.25：虚线 brand 边 + tint 底 → 主按钮语言 ━━━━━━━━━━━━━━━━━━━━━━
+     视觉稿改进点⑧：快速添加是底栏唯一主操作，与「开始专注」同级 ——
+     brand 渐变底 + 1px transparent 描边（等宽契约，理由同 .wg-btn.primary）
+     + 白字。min-height:32px 不动。 */
+  border: 1px solid transparent;
+  background: linear-gradient(100deg, var(--brand) 0%, var(--brand-deep) 100%);
+  color: #fff;
   font-size: var(--fs-sm);
   font-weight: 500;
   font-family: inherit;
@@ -455,7 +496,9 @@
   min-height: 32px;
   padding: 0 12px;
   border-radius: var(--r-sm);
-  border: 1px solid var(--line-2);
+  /* V4.25：--line-2 → --line（视觉稿改进点⑧：次按钮与卡片描边同用 --line，
+     --line-2 只留给「无需描边感」的底栏分隔线）。 */
+  border: 1px solid var(--line);
   background: var(--card);
   color: var(--muted);
   font-size: var(--fs-sm);
@@ -473,9 +516,9 @@
  * 折叠态 · 方案 B 统一骨架（视觉稿 :236-266）
  * ---------------------------------------------------------------
  * 三种信息源（今日日程 / 倒计日 / 专注计时）共用同一套壳，只换竖条颜色与文案：
- *   左侧 4px 满高竖条（来源标识）+ 白底 + 双行结构
- *   上行 up：11px 灰标签 —— 交代语境（下一节时间地点 / 今日无课 / 专注中）
- *   下行 dn：主名 nm 16px/700 深色 + 焦点数字 n 28px 品牌色 + 单位 u
+ *   左侧 4px 满高竖条（来源标识）+ 白底 + 三带结构
+ *   语境带 up：12px/500 灰标签 —— 交代语境（下一节时间地点 / 今日无课 / 专注中）
+ *   信息带：主名 nm 16px/700 深色 + 焦点数字 n 28px 品牌色 + 单位 u
  *
  * ★★ 为什么不用「整条淡底」来突出（这是用户两轮不满意后才改定的）━━━━━━━━━━━━
  *    白底 + 竖条在桌面上更低调，且不与展开态卡片（--brand-tint 底色）抢视觉；
@@ -490,6 +533,16 @@
  *    窗口高 56 → 74：与 src/lib/widgetBounds.ts 的 WIDGET_COLLAPSED_H 是
  *    同一事实的两份字面量（主进程消费常量，本文件是渲染事实），改一边必须同步另一边。
  *    ★ V4.23：74 → 82（激励语字号放大到 22px，行盒随之涨到 26px）。
+ *
+ * ★★ V4.25 形态变更：两行 → 三带（82 → 94）━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ *    视觉稿「桌面挂件-折叠展开态视觉重设计稿」改进点①②③④：展开按钮与 28px
+ *    焦点数字原同处 56px 行、互相抢焦点；语境标签 11px 无字重像脚注；
+ *    两态激励语不同高（折叠 26 / 展开 30），切换时该带位移重排。
+ *    结构重排为三条定高带（.wg-collapsed-top / .wg-cd-stack 整组删除）：
+ *      语境带 .wg-ctx-band  28px（= --hit-min）：左 .up 标签、右 .wg-exp 按钮；
+ *      信息带 .wg-info-band 36px：.nm + .n + .u 同一 baseline 行；
+ *      激励语带 .wg-motto   30px（两态统一盒高，上沿 1px 渐变细线分隔）。
+ *    28 + 36 + 30 = 94，与 WIDGET_COLLAPSED_H 严格相等（两份字面量，同上）。
  * ============================================================= */
 /* 竖直色条必须有定位参照：挂在根容器上，被 .wg-root 的 overflow:hidden 裁成圆角 */
 .wg-cb { position: relative; }
@@ -506,13 +559,12 @@
 /* 三模块全关：没有信息源可标，转中性灰（沿用 --line-2） */
 .wg-cb.mode-off::before { background: var(--line-2); }
 
-/* ★★ V4.20：单行 56px → 纵向两行 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
- *   第一行 .wg-collapsed-top（原信息骨架，56px）+ 第二行 .wg-motto（26px，V4.23）。
- *   高度改为内容撑高（height:auto），实测合计 82px —— 与 WIDGET_COLLAPSED_H
+/* ★★ V4.25：纵向三带 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ *   语境带 .wg-ctx-band 28px + 信息带 .wg-info-band 36px + 激励语 .wg-motto 30px。
+ *   高度由内容撑高（height:auto），实测合计 94px —— 与 WIDGET_COLLAPSED_H
  *   严格相等。⚠️ 两者必须同步：主进程 setContentSize 消费的是常量，窗口比内容
- *   矮就会被 .wg-root 的 overflow:hidden 静默裁掉第二行（N1 同款根因）。
- *   gap 取消：两行高度都是显式定值，不需要 flex gap（原来的 gap:var(--sp-3)
- *   是第一行内部「信息骨架 ↔ 展开按钮」的横向间距，已随行几何搬到 .wg-collapsed-top）。 */
+ *   矮就会被 .wg-root 的 overflow:hidden 静默裁掉激励语带（N1 同款根因）。
+ *   gap 取消：三带高度都是显式定值，不需要 flex gap。 */
 .wg-collapsed {
   height: auto;
   flex: none;
@@ -521,61 +573,78 @@
   -webkit-app-region: drag;
   min-width: 0;
 }
-/* 第一行：原 .wg-collapsed 的单行几何**整体搬到这里** —— .wg-cd-stack 的 flex:1
- *   与 .wg-exp 的右对齐都依赖「横向 flex 行」，套上行容器后这两个类的样式
- *   一个字都不用动（这正是加容器的目的：不动既有骨架，只换它的父级）。 */
-.wg-collapsed-top {
-  height: 56px;
+/* 语境带：28px = --hit-min（展开按钮命中区，视觉稿改进点①）。
+ * 左标签右按钮两端对齐；左侧 --sp-5 给来源竖条让位（沿用旧 .wg-collapsed-top）。 */
+.wg-ctx-band {
+  height: 28px;
   flex: none;
   display: flex;
   align-items: center;
-  gap: var(--sp-3);
-  /* 左侧给竖条让位：--sp-5 而不是 --sp-4 */
+  justify-content: space-between;
   padding: 0 var(--sp-4) 0 var(--sp-5);
   min-width: 0;
 }
-/* 双行容器：flex 子项必须 min-width:0，否则长名字会撑破 320px（ellipsis 才生效） */
-.wg-cd-stack { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
-.wg-cd-stack .up {
-  font-size: var(--fs-micro);
+/* 语境标签：V4.25 从 11px 无字重升 12px/500（视觉稿改进点①：22px 激励语衬托下
+   11px 像脚注）。nowrap + ellipsis 三件套沿用旧 .wg-cd-stack .up 契约。 */
+.wg-ctx-band .up {
+  font-size: var(--fs-sm);
+  font-weight: 500;
   color: var(--muted);
   line-height: 1.25;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.wg-cd-stack .dn { display: flex; align-items: baseline; gap: 6px; line-height: 1; min-width: 0; }
-.wg-cd-stack .dn .nm {
+/* 信息带：36px 定高，28px 焦点数字上下各 4px 呼吸（视觉稿改进点③）。
+ * align-items:baseline —— 16px 名称与 28px 数字同基线，是「同一行」的关键；
+ * 旧 .wg-cd-stack .dn 的 baseline 几何原样搬到这里。 */
+.wg-info-band {
+  height: 36px;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 0 var(--sp-4) 0 var(--sp-5);
+  min-width: 0;
+}
+/* 名称：16px/700。选择器从 .wg-cd-stack .dn .nm 上提（.dn 包裹层随三带化删除）。
+ * color 由 var(--text) 改引 var(--ink) —— --text 全库无定义是已知缺陷
+ * （视觉稿风险⑤：计算值回退近黑 #000，并非设计令牌），本轮顺手修这一处。
+ * ellipsis 三件套 + min-width:0 + flex:0 1 auto 沿用原契约不变。 */
+.wg-collapsed .nm {
   font-size: var(--fs-lg);
   font-weight: 700;
-  color: var(--text);
+  color: var(--ink);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  /* flex:0 1 auto = 可被压缩但不被拉伸；配合 min-width:0 才真的能 ellipsis */
   min-width: 0;
   flex: 0 1 auto;
 }
-.wg-cd-stack .dn .n {
+/* 焦点数字：28px/700 brand、行高 1、字距 −0.5px、绝不收缩（原 .dn .n 同值）。
+ * 与展开态 .wg-cd-num 是同一视觉签名（视觉稿改进点②：两态倒计时行统一）。 */
+.wg-collapsed .n {
   font-size: var(--fs-2xl);
   font-weight: 700;
   color: var(--brand);
+  line-height: 1;
   letter-spacing: -0.5px;
   flex: none;
 }
-.wg-cd-stack .dn .u { font-size: var(--fs-sm); color: var(--brand); font-weight: 500; flex: none; }
-.wg-cb.mode-ok .dn .n,
-.wg-cb.mode-ok .dn .u { color: var(--ok); }
-.wg-cb.mode-off .dn .nm { color: var(--muted); }
+/* 单位：12px/500 brand（原 .wg-cd-stack .dn .u 同值，仅换选择器） */
+.wg-collapsed .u { font-size: var(--fs-sm); color: var(--brand); font-weight: 500; flex: none; }
+/* 竖条语义色：.dn 包裹层已删，选择器同步上提（值不变） */
+.wg-cb.mode-ok .n,
+.wg-cb.mode-ok .u { color: var(--ok); }
+.wg-cb.mode-off .nm { color: var(--muted); }
 /* ★ V4.24：展开入口热区与可读性 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
    原 11px 裸文字（无内距）热区约 40×14，低于 tokens.css 的 --hit-min(28px)，
    且折叠态激励语已放大到 22px，11px 的按钮文案被衬得像脚注。
    现在：min-height 走 --hit-min、左右 --sp-2 内距、--r-sm 圆角 + hover 浅底丸
    （--hover-wash）—— 仍是「轻量文字按钮」，不引入新视觉语言，但可点区域、
    焦点环（tokens.css 全局 :focus-visible）与可读性全部达标。
-   ⚠️ 高度受 .wg-collapsed-top 的 56px 定高约束：28px < 56px 且行内
-   align-items:center 居中，**不许**再把 min-height 加到碰满行高 ——
-   探针钉着 topH === 56，行高变了 56+26=82 恒等式与 WIDGET_COLLAPSED_H 一起崩。 */
+   ⚠️ V4.25：约束行从 .wg-collapsed-top(56px) 换成 .wg-ctx-band(28px) ——
+     28px 命中区与带高相等，**不许**再把 min-height 加到超过 28px，
+     否则语境带被撑高、28+36+30=94 恒等式与 WIDGET_COLLAPSED_H 一起崩。 */
 .wg-collapsed .wg-exp {
   border: none;
   background: none;
@@ -603,7 +672,7 @@
  * ---------------------------------------------------------------
  * 两个状态都渲染（src/widget.tsx 三处 JSX，文案是同一句硬编码）：
  *   · 展开态：.wg-bd 与 .wg-ft 之间的独立条带（含快捷添加态）；
- *   · 折叠态：.wg-collapsed 纵向两行的第二行。
+ *   · 折叠态：.wg-collapsed 三带的第三带（语境带 / 信息带之下）。
  *
  * ★★ 零联网硬约束：widget.html 的 CSP 未声明 font-src → 回落
  *   default-src 'self' → **禁止加载任何 web font**（引了也加载不进来）。
@@ -618,82 +687,121 @@
  *      hero 格言（--font-serif）同属衬线家族，而挂件其余 UI 全是黑体 ——
  *      一句楷体正好构成「正文黑体 + 点睛楷体」的层级，不抢焦点又有存在感。
  *
- * ★ 颜色：background-clip:text 的品牌渐变字，渐变**复用头部那一条**
- *   （.wg-hd 同款 linear-gradient(100deg, --brand-deep → --brand → --brand-2)），
- *   挂件头尾视觉呼应；全部走既有令牌，不新增色值（项目铁律）。
- *   ⚠️ 切院校 / fixed 色卡时渐变随 --brand* 一起换，无需额外分支。
+ * ★★ V4.25：两态统一 + 「流光彩墨 · 凸版」四层 ━━━━━━━━━━━━━━━━━━━━━━━
+ *   视觉稿改进点④（桌面挂件-折叠展开态视觉重设计稿 第 3/4 节）：
+ *     ① 盒高两态统一 30px（原折叠 26 / 展开 30 —— 切换时该带位移重排）；
+ *     ② 左缘对齐两态各自成线：折叠 --sp-5(20px，与语境带标签 / 信息带名称
+ *        同线)、展开 --sp-4(16px，与卡片 / 「开始专注」按钮同线)；
+ *     ③ 字号对调：折叠常驻取轻 18px / 展开临时取扬 22px（V4.23 的倒挂回调）；
+ *     ④ 楷体栈补 STXingkai / Xingkai SC 行楷回退（楷体缺失时退行书而非黑体）。
+ *   四层艺术字（参数全部照抄设计稿第 4 节，刻度外特例已由风险⑥申报）：
+ *     渐变层  --grad-motto（深→主→高光 52%→主→深，中点偏右的不对称流光）；
+ *     描边层  0.5px 同色系 rgba(25,49,95,.28) 定形；
+ *     光照层  ::before 垂直叠层（底部提亮 .42 的体积光）；
+ *     落影层  双层 text-shadow（纸面落影 .12 / 品牌柔光 .18）。
+ *   ⚠️ 光照层依赖 markup：::before 用 attr(data-text) 复现同一层文字 ——
+ *      widget.tsx 三处 .wg-motto 都必须带 data-text（与文本内容一致）。
+ *   ⚠️ --grad-motto 是写死的品牌中性深蓝，**不随院校换肤** —— 刻意为之：
+ *      艺术字渐变不属于「院校品牌色」语义（视觉稿参数表按固定值绘制）。
  * ============================================================= */
+/* 激励语上沿分隔线（V4.25 新增，视觉稿改进点④）：
+ *   全宽贯通的 1px 渐变细线（深 → 主 → 深，与头部 / 激励语同族），
+ *   把激励语带与上方内容分开。height:0 + ::before 绘线 = **零布局高度**：
+ *   不参与 flex 高度计算，autoFit 求和不受影响（与 .wg-focus-track 同思路）。
+ *   折叠态插在信息带下沿，展开态插在 .wg-bd 下沿（JSX 负责）。 */
+.wg-motto-rule {
+  height: 0;
+  flex: none;
+  position: relative;
+}
+.wg-motto-rule::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--brand-deep) 0%, var(--brand) 50%, var(--brand-deep) 100%);
+}
 .wg-motto {
   flex: none;
-  text-align: center;
-  /* 楷体书法栈：Windows KaiTi → macOS STKaiti / Kaiti SC → 通用回退。
+  position: relative;
+  text-align: left;
+  /* 楷体书法栈：Windows KaiTi → macOS STKaiti / Kaiti SC → 行楷回退
+     （STXingkai / Xingkai SC，V4.25 补强）→ 通用回退。
      族名一律带引号：含空格的族名（Kaiti SC）不加引号会被拆成多个候选。 */
-  font-family: "KaiTi", "STKaiti", "Kaiti SC", "楷体", "PingFang SC", "Microsoft YaHei", serif;
-  /* 展开态字号/字距：18px + 2.5px（V4.21 放大，原 15px + 2px）。
-     320px 宽去掉左右 --sp-4 后可用 288px，9 个汉字 = 9×18 + 8×2.5 ≈ 182px，
-     仍远小于可用宽 —— 不换行也不会触发 ellipsis
-     （探针实测 scrollWidth/clientWidth 与墨迹宽，见 probe-widget-motto.cjs）。
-     ★ 放大后展开态总高 465 → 469（36 头 + 358 体 + 30 激励语 + 45 底），
-       仍 ≤ WIDGET_MAX_H(490)，余 21px。 */
-  font-size: 18px;
-  letter-spacing: 2.5px;
-  /* 行高 = 盒高：文字在条带里垂直居中，且高度确定（autoFit 要的就是确定值） */
+  font-family: "KaiTi", "STKaiti", "Kaiti SC", "楷体", "STXingkai", "Xingkai SC", "PingFang SC", "Microsoft YaHei", serif;
+  /* 展开态字号 22px + 字距 3px（V4.25；原 18px + 2.5px —— 本轮两态对调，
+     折叠态常驻取轻、展开态临时取扬，见本节顶部注释③）。
+     320px 宽去掉左右 --sp-4 后可用 288px，9 个汉字 = 9×22 + 8×3 ≈ 222px，
+     仍小于可用宽 —— 不换行也不会触发 ellipsis
+     （探针实测 scrollWidth/clientWidth 与墨迹宽，见 probe-widget-motto.cjs）。 */
+  font-size: 22px;
+  letter-spacing: 3px;
+  /* 行高 = 盒高：文字在条带里垂直居中，且高度确定（autoFit 要的就是确定值）。
+     ★ 两态统一 30px（V4.25）：22px 楷体内容盒高 ≈ 1.055em ≈ 23.2px，
+       30px 行盒 = 23.2 + 上下各 3.4px 余量；折叠态 18px 同盒居中，不裁不晃。 */
   line-height: 30px;
   height: 30px;
-  /* 盒子收拢到文字宽（fit-content）并居中：让渐变正好铺满这 9 个字，
-     深 → 主 → 深的渐变才看得见（铺满 320px 的话文字只取到中段，近乎纯色）。
+  /* 盒子收拢到文字宽（fit-content）并左缘对齐：让渐变正好铺满这 9 个字，
+     深 → 主 → 高光 → 主 → 深的渐变才看得见（铺满 320px 的话文字只取到中段，
+     近乎纯色）。左缘由 margin-left 给出（展开 --sp-4 / 折叠 --sp-5）。
      ★ 不能加横向 padding：background-clip:text 下 padding 区域虽然不可见，
        却会把渐变相对文字平移 —— 文字就采不到 0%~100% 的完整渐变了。
      max-width:100% + ellipsis 三件套是窄屏/异常回退的兜底（正常不触发：
-     9 字 ≈182px（展开）/ ≈107px（折叠），远小于 320px 可用宽）。 */
+     9 字 ≈222px（展开）/ ≈166px（折叠），远小于 320px 可用宽）。 */
   width: fit-content;
   max-width: 100%;
-  align-self: center;
+  align-self: flex-start;
+  margin-left: var(--sp-4);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   /* ★ 声明顺序（不能反）：先写 color 回退，再写 -webkit-text-fill-color:transparent。
-     渐变字依赖 background-clip:text + 透明填充；不支持该特性的引擎会忽略后两条，
-     文字停在 color（品牌深蓝）正常显示 —— 不会消失。反过来写（先透明填充）
-     在旧引擎里文字会被染成透明，直接看不见。 */
+     渐变字依赖 background-clip:text + 透明填充；不支持该特性的引擎会忽略后几条，
+     文字停在 color（品牌深蓝）正常显示 —— 不会消失。反过来写在旧引擎里
+     文字会被染成透明，直接看不见。 */
   color: var(--brand-deep);
-  background: linear-gradient(100deg, var(--brand-deep) 0%, var(--brand) 58%, var(--brand-2) 100%);
+  background: var(--grad-motto);
+  /* 描边层：0.5px 同色相描边 -.28 定形 —— 22px 楷体的细笔锋在渐变字里易「糊」，
+     一道极淡的同色系描边把字形边缘收住（视觉稿风险⑥申报的刻度外特例）。 */
+  -webkit-text-stroke: 0.5px rgba(25, 49, 95, .28);
+  /* 落影层：双层 text-shadow —— 近影 .12 给「纸面落影」的厚度，
+     远影 .18 给品牌柔光（同为风险⑥申报项）。 */
+  text-shadow: 0 1px 1px rgba(31, 36, 48, .12), 0 0 10px rgba(46, 90, 172, .18);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-/* 折叠态第二行：字号降一档、行高压到 26px —— 总高 = 56 + 26 = 82，
-   与 WIDGET_COLLAPSED_H 严格相等（见 .wg-collapsed 处注释）。
-   ★ 不加左右 padding（理由同基类：会平移渐变）；align-self:center 由基类继承，
-     文字在 320px 里居中，与展开态条带同一中心线。
-
-   ★★ V4.23：字号 11px → 22px（用户实机反馈「折叠态这几个字还是太小」，V4.22 的
-     14px 档仍嫌小，本轮再放大一档）━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-     ★ 本轮与 V4.22 的**根本区别**：这次**行高/盒高也跟着涨**（18 → 26px），
-       折叠态总高 74 → 82 —— 因为 22px 楷体**装不进 18px 行盒**：
-         KaiTi 的 ascent+descent ≈ 1.055em → 22px 字号的内容盒高 ≈ 23.2px > 18px，
-         硬塞进 18px 行盒会被 .wg-motto 的 overflow:hidden **竖向裁掉上下沿**
-         （半行字的效果，且不报错不留痕 —— 与 V4.21 事故同款静默失败）。
-       26px 行盒 = 23.2px 内容高 + 上下各 1.4px 余量，留足呼吸。
-     ★ 因此本轮**必须**同步 WIDGET_COLLAPSED_H（74 → 82），连带面见
-       src/lib/widgetBounds.ts 该常量的注释：
-         折叠容差带 82+8 = 90、非法中间地带 91~100（→ 101 = WIDGET_BARE_H）、
-         normalizeWidgetHeight / normalizeWidgetBounds / reconcileWidgetCollapsed /
-         落盘坐标判定 —— 这些都**以常量为唯一源**，改常量即自动跟随；
-         真正要人工同步的只有「写死字面量」的地方：探针期望值与单测断言。
-     ★ 向后兼容（老用户落盘坐标）：旧折叠高 56 / 74 都 ≤ 90（新的折叠档上界）
-       ⇒ 仍被判为折叠态、归一为 82；旧展开态最小 101 不受影响。
-       ★ 这也是「非本周课程灰显」「落盘只保留 x/y」等既有约定不构成本轮风险的原因。
-     字距 1px → 2px：9 个汉字 = 9×22 + 8×2 ≈ 214px，
-       小于 320px 去掉左右内边距后的可用宽（≈288px）—— 不换行、不触发 ellipsis。
-     ★ 已知代价（用户已知情选择）：折叠态 22px **大于**展开态 18px，
-       两态的字号层级因此倒挂（折叠态是「收起时的小窗」，字反比展开态大）。
-       这是本轮「让折叠态这行字足够醒目」诉求的直接结果，不是 bug。 */
+/* 光照层：::before 垂直光照叠层 —— 底部提亮（transparent 55% →
+   rgba(123,163,220,.42) 100%），模拟「光从上方来」的体积光，
+   让平面渐变字有凸版厚度（视觉稿四层之③）。
+   ⚠️ 依赖 markup：content:attr(data-text) 复现同一层文字 ——
+   widget.tsx 三处 .wg-motto 必须带 data-text="为了没有泪水的明天"。 */
+.wg-motto::before {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, transparent 55%, rgba(123, 163, 220, .42) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  pointer-events: none;
+}
+/* 折叠态第三带：字号降一档（18px，常驻取轻）、左缘 --sp-5(20px，与语境带
+   标签 / 信息带名称左缘同线，两态各自形成完整左侧竖线）。
+   盒高 30px 由基类继承（两态统一，视觉稿改进点④）——
+   原折叠态 26px 行盒（22px 字号）整体作废，56+26=82 恒等式随之破弃，
+   新恒等式 28+36+30 = 94 见 .wg-collapsed 处注释。 */
 .wg-collapsed .wg-motto {
-  font-size: 22px;
-  letter-spacing: 2px;
-  line-height: 26px;
-  height: 26px;
+  font-size: 18px;
+  letter-spacing: 3px;
+  line-height: 30px;
+  height: 30px;
+  margin-left: var(--sp-5);
 }
 
 /* =============================================================
@@ -702,7 +810,7 @@
  * 架构前提（先读，它决定了本段的全部形态）：
  *   挂件是独立 BrowserWindow，窗口高由主进程 setCollapsed → applyWidgetRect →
  *   setContentSize **一次性**设定，且 resizable:false —— **CSS 无法对窗口高度
- *   做动画**。旧实现同帧换树，82px ↔ 469px 一帧跳完，这就是「切换生硬」的根因。
+ *   做动画**。旧实现同帧换树，94px ↔ 467px 一帧跳完，这就是「切换生硬」的根因。
  *
  * 解法：内容层三段式（120ms 退场 + 200ms 入场 = 320ms 总时长）——
  *   ① 旧树根元素挂 wg-exit-to-<目标态>：直接子块（> *）播退场 keyframes
@@ -715,9 +823,9 @@
  *
  * ★ 铁律：动画只碰 opacity / transform ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
  *   autoFit 的 report() 用 getBoundingClientRect().height 量子元素高之和，
- *   且 56 + 26 = 82 恒等式（WIDGET_COLLAPSED_H）不容破坏；translateY 不改变
+ *   且 28 + 36 + 30 = 94 恒等式（WIDGET_COLLAPSED_H）不容破坏；translateY 不改变
  *   布局盒高，这是整套动画能安全跑在挂件里的前提。
- *   ⚠️ 绝不能给 .wg-collapsed-top / .wg-motto 加 height/margin/padding 动画。
+ *   ⚠️ 绝不能给 .wg-ctx-band / .wg-info-band / .wg-motto 加 height/margin/padding 动画。
  *
  * ★ 根 div 在两态间是同一个 DOM 节点（React 按位置+类型调和，只换 class 与
  *   子节点）—— 所以入场动画必须挂在会被替换的子节点上（`> *`），挂在根元素上
@@ -1046,7 +1154,10 @@
  *   ③ .wg-label margin-bottom 2 → 0、line-height 14 → 12          省 4px
  * 探针实测：contentH 512 → 466，innerHeight 466，低于 490。
  * ★ 若日后再次上调轮盘行数，**不要下调 WIDGET_MAX_H(490)**，
- *   先从这里继续回收（下一步候选：.wg-divider 的 1px×2）。
+ *   先从这里继续回收。
+ * ★ V4.25 对账：.wg-divider 已整条删除（视觉稿改进点⑦，两处 −10px），
+ *   本节「下一步候选 .wg-divider」随之失效；同期 .wg-next 加 1px 描边（+2）、
+ *   .wg-day 内距描边（+6），净 −2px，展开态预估 467 ≤ 490 仍余 23px。
  * ============================================================= */
 
 /* =============================================================

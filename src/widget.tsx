@@ -574,8 +574,8 @@ function App(): JSX.Element {
       // V4.20 起展开态多一个激励语条带，折叠态只有一个 .wg-collapsed）
       const natural = children.reduce((sum, el) => sum + el.getBoundingClientRect().height, 0)
       const h = Math.ceil(natural)
-      // 折叠态窗口高的**常态**仍由 WIDGET_COLLAPSED_H（82，V4.23 起含 22px 激励语行）
-      // 经 setCollapsed 决定，不参与常规贴合。但主进程 autoFit 对折叠态**已不是直接
+      // 折叠态窗口高的**常态**仍由 WIDGET_COLLAPSED_H（94，V4.25 起三带
+      // 28+36+30）经 setCollapsed 决定，不参与常规贴合。但主进程 autoFit 对折叠态**已不是直接
       // return**（V4.21）：它先做一道「窗口比内容矮就撑高、只增不减」的自愈兜底。
       // 所以这里照常上报 contentH 是有意为之 —— 渲染层不报，主进程就没有材料自愈。
       // 这里只在高度真的变了时才上报，避免与主进程来回写 bounds
@@ -920,19 +920,12 @@ function App(): JSX.Element {
         style={{ opacity: alpha }}
       >
         <div className="wg-collapsed">
-          {/* ★ V4.20：.wg-collapsed 从「单行」改为「纵向两行」，第一行必须是横向行容器 ——
-              否则 .wg-cd-stack 的 flex:1 会在列向上把信息骨架拉变形。
-              第一行整体搬进 .wg-collapsed-top，56px 定高几何原样不动（见 widget.css）。 */}
-          <div className="wg-collapsed-top">
-            {/* 双行结构：上行交代语境、下行给焦点。名字再长也由 CSS ellipsis 兜住（min-width:0） */}
-            <div className="wg-cd-stack">
-              <span className="up">{collapsedView.up}</span>
-              <span className="dn">
-                {collapsedView.name !== '' && <span className="nm">{collapsedView.name}</span>}
-                {collapsedView.num !== '' && <span className="n">{collapsedView.num}</span>}
-                {collapsedView.unit !== '' && <span className="u">{collapsedView.unit}</span>}
-              </span>
-            </div>
+          {/* ★ V4.25：.wg-collapsed 从「纵向两行」改为「三带」—— 语境带 / 信息带 /
+              激励语带，28 + 36 + 30 = 94 与 WIDGET_COLLAPSED_H 严格相等（见 widget.css）。
+              语境带必须是横向行容器：.up 居左、.wg-exp 居右两端对齐，
+              语境标签交代「这是哪来的倒计时」，按钮 28px 命中区与带高相等。 */}
+          <div className="wg-ctx-band">
+            <span className="up">{collapsedView.up}</span>
             {/* ★ V4.24：展开入口从「11px 裸文字」扩为真按钮热区 ━━━━━━━━━━━━━
                 · .wg-caret 单独包字形：inline 元素吃不到 transform，包成 span 才能
                   旋转；折叠态静态 rotate(180deg)（▾ 翻成 ▴，与旧版「展开 ▴」同形），
@@ -952,10 +945,22 @@ function App(): JSX.Element {
               展开<span className="wg-caret" aria-hidden="true">▾</span>
             </button>
           </div>
-          {/* 第二行：激励语艺术字（样式见 .wg-motto）。
+          {/* 信息带：名称 + 焦点数字 + 单位同一 baseline 行。名字再长也由 CSS ellipsis
+              兜住（min-width:0）；remain===0 时数字位显示「就是今天」、单位位留空
+              （判据见 collapsedView 的 countdown 分支）。 */}
+          <div className="wg-info-band">
+            {collapsedView.name !== '' && <span className="nm">{collapsedView.name}</span>}
+            {collapsedView.num !== '' && <span className="n">{collapsedView.num}</span>}
+            {collapsedView.unit !== '' && <span className="u">{collapsedView.unit}</span>}
+          </div>
+          {/* 激励语带上沿：1px 全宽渐变分隔线（零布局高度，样式见 .wg-motto-rule） */}
+          <div className="wg-motto-rule" />
+          {/* 第三带：激励语艺术字（样式见 .wg-motto）。
               ★ 硬编码、刻意不做成可配置 —— Settings 恒 6 字段契约（C1）钉死字段数，
-                用户也没要求可配置；要改文案只改这一处字面量。 */}
-          <div className="wg-motto">为了没有泪水的明天</div>
+                用户也没要求可配置；要改文案只改这一处字面量。
+              ★ data-text 必须与文本内容一致：.wg-motto::before 以 attr(data-text)
+                复现同一层文字，画「流光彩墨」四层中的垂直光照叠层（V4.25）。 */}
+          <div className="wg-motto" data-text="为了没有泪水的明天">为了没有泪水的明天</div>
         </div>
       </div>
     )
@@ -1016,8 +1021,10 @@ function App(): JSX.Element {
           </div>
         </div>
         {/* V4.20：激励语条带 —— 快捷添加也属于「展开态」家族，与常驻展开态同款同位置。
-            放在主体与底栏之间：激励语是内容不是 chrome，不该压在功能按钮下面。 */}
-        <div className="wg-motto">为了没有泪水的明天</div>
+            放在主体与底栏之间：激励语是内容不是 chrome，不该压在功能按钮下面。
+            ★ V4.25：data-text 与文本一致（::before 光照叠层依赖，同常驻展开态）。 */}
+        <div className="wg-motto-rule" />
+        <div className="wg-motto" data-text="为了没有泪水的明天">为了没有泪水的明天</div>
         <div className="wg-ft">
           <button type="button" className="wg-ft quick" onClick={() => void saveQuickAdd()}>
             保存
@@ -1102,11 +1109,6 @@ function App(): JSX.Element {
         */}
         {sections.schedule && <div className="wg-sched">{scheduleBlock}</div>}
 
-        {/* 日程与倒计日之间的分隔线：只在两者都存在时渲染。
-            倒计日可能因无数据而不渲染（见下），此时若仍按旧条件画线，
-            会出现一条「上邻模块已消失」的孤立横线。 */}
-        {(sections.schedule && countdown) && <div className="wg-divider" />}
-
         {/* 模块2：倒计日
             ★ 无倒计日时**整个模块不渲染**（原先渲染「暂无倒计日 —」占一整行）：
               ① 那是纯信息量为零的占位，左一个 4px 竖条 + 右一个破折号；
@@ -1141,9 +1143,6 @@ function App(): JSX.Element {
               </span>
             </div>
           )}
-
-        {/* 分隔线只在两侧模块都存在时渲染 */}
-        {sections.focus && (sections.schedule || countdown) && <div className="wg-divider" />}
 
         {/* 模块3：专注计时 */}
         {sections.focus && (
@@ -1308,13 +1307,18 @@ function App(): JSX.Element {
         )}
       </div>
 
+      {/* 激励语上沿：1px 全宽渐变分隔线（V4.25，零布局高度，样式见 .wg-motto-rule） */}
+      <div className="wg-motto-rule" />
+
       {/* V4.20：激励语艺术字条带 —— 放在主体（.wg-bd）与底栏（.wg-ft）之间。
           ① 激励语是内容不是 chrome，不该压在功能按钮下面；
           ② .wg-root 是 column flex，新增子元素自动参与 ResizeObserver 实测高度
              （autoFit 上报 → 主进程 setContentSize 贴合），窗口自动长高，
              不需要改主进程；探针 scripts/probe-widget-motto.cjs 实测总高不超
-             WIDGET_MAX_H(490)、底栏仍在最底。 */}
-      <div className="wg-motto">为了没有泪水的明天</div>
+             WIDGET_MAX_H(490)、底栏仍在最底。
+          ★ V4.25：data-text 与文本一致 —— .wg-motto::before 以 attr(data-text)
+            复现同一层文字画垂直光照叠层（艺术字四层之③，视觉稿风险⑥）。 */}
+      <div className="wg-motto" data-text="为了没有泪水的明天">为了没有泪水的明天</div>
 
       {/* 底栏 */}
       <div className="wg-ft">

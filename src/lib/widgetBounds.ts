@@ -7,7 +7,7 @@
  *
  * 视觉稿来源（逐项照抄，不自造）：
  *   - 综合态 320 × 420          稿子 :535
- *   - 折叠态 320 × 56           稿子 :536（★ V4.20 起实际为 74，V4.23 起 82，见 WIDGET_COLLAPSED_H）
+ *   - 折叠态 320 × 56           稿子 :536（★ V4.20 起实际为 74，V4.23 起 82，V4.25 起 94，见 WIDGET_COLLAPSED_H）
  *   - 最小尺寸 260 × 180        稿子 :537（改自原 main.ts 的 200×140，见冲突①）
  *   - 距屏幕边缘 24px           稿子 :325
  *
@@ -53,29 +53,47 @@ export const WIDGET_DEFAULT_H = 420
  *     （硬塞会被 .wg-motto 的 overflow:hidden 竖向裁掉上下沿），
  *     故行盒必须涨到 26px，总高 56 + 26 = 82。
  *
+ *   ★★ V4.25：82 → 94 —— 折叠态改「三带结构」，展开按钮迁入语境带 ━━━━━━━━━
+ *     .wg-collapsed 从「56px 信息行 + 26px 激励语」两行改为三条定高带：
+ *       语境带 .wg-ctx-band  28px（= --hit-min，展开按钮命中区）：
+ *         左 .up 语境标签（12px/500 muted）、右 button.wg-exp；
+ *       信息带 .wg-info-band 36px：.nm 名称 16px/700 + .n 数字 28px/700 brand
+ *         + .u 单位 12px/500 brand 同一 baseline 行（28px 数字上下各 4px 呼吸）；
+ *       激励语带 .wg-motto   30px（两态统一盒高，原折叠态 26px）。
+ *     内容实测总高 28 + 36 + 30 = 94px（scripts/probe-widget-motto.cjs，
+ *     320px 窗口 DPR=1：三带分别量到 28 / 36 / 30，无裁切无重叠）。
+ *     .wg-collapsed-top 与 .wg-cd-stack 整组删除（几何由两条新带承担），
+ *     .wg-exp 的样式规则原样保留、只是父级从 56px 行换为 28px 语境带。
+ *
  *   ★ 为什么必须同步涨这个常量（而不是只改 CSS）：
  *     折叠态窗口高的**常态**由本常量经 setCollapsed → setContentSize 决定；
  *     主进程 autoFit 对折叠态另有一道自愈兜底（V4.21：窗口比内容矮就撑高，
  *     只增不减），但兜底**不能当依赖** —— 它只在「窗口已经矮了、且渲染层
  *     完成上报」之后才生效，不保证窗口初始就开对。
- *     只改 CSS 不改这里 → 窗口比内容矮 26px → 第二行被 .wg-root 的
- *     overflow:hidden 静默裁掉。这与 V4.4 轮盘加高是同一类「常量即窗口高」。
+ *     只改 CSS 不改这里 → 窗口比内容矮 → 激励语带被 .wg-root 的
+ *     overflow:hidden 静默裁掉（V4.23 时差 26px、V4.25 时差 12px，同类事故）。
+ *     这与 V4.4 轮盘加高是同一类「常量即窗口高」。
  *     ★ 第二道防线：scripts/check-build-geometry.mjs 要求源码常量与 esbuild
  *     产物内联字面量**逐字一致**，不一致就让构建失败（防「源码改了、产物没重打」）。
  *
  *   ★ 本常量是「折叠档」的唯一判据源，下列判据**全部以它为源**，改它即自动跟随
- *     （本轮 V4.23 只改了本常量本身，下列各处的数值随之从 74/82/83 变为 82/90/91）：
+ *     （V4.25 同样只改了本常量本身：折叠档上界 82+8=90 → 94+8=102）：
  *       - normalizeWidgetHeight：h ≤ 常量+8 → 常量（折叠档，容差 8）
- *       - 非法中间地带：常量+9 ~ 100 → 101（WIDGET_BARE_H，最矮展开态）
+ *       - 非法中间地带：常量+9 ~ 112 → 101（WIDGET_BARE_H，最矮展开态）
+ *         ★ V4.25 起该档**已被折叠容差带整个覆盖**（94+8=102 ≥ 101）：
+ *           常量+9(103) 以上都是合法展开高，代码里 `h < WIDGET_BARE_H` 实际
+ *           不可达，保留作常量回退时的兜底，不再是「必须人工同步的字面量」。
  *       - reconcileWidgetCollapsed：h ≤ 常量+8 → 判折叠
  *       - resolveWidgetBounds：折叠态 → 高 = 本常量
  *       - main.ts 的 applyWidgetRect / setCollapsed / autoFit 折叠档判定
  *     真正需要人工同步「写死字面量」的只有两处：探针期望值与单测断言。
  *
- *   ★ 向后兼容（老用户落盘坐标）：旧折叠高 56 / 74 都 ≤ 新折叠档上界 90，
- *     仍被判为折叠态并归一为 82；旧展开态最小 101，不受影响。
+ *   ★ 向后兼容（老用户落盘坐标）：旧折叠高 56 / 74 / 82 都 ≤ 新折叠档上界 102，
+ *     仍被判为折叠态并归一为 94；旧展开态高 101~102 会落入折叠档（94+8 已盖过
+ *     WIDGET_BARE_H=101）—— 属可接受收敛：用户点「展开」后 autoFit 即按实测
+ *     内容高恢复正确高度，其余旧展开高不受影响。
  */
-export const WIDGET_COLLAPSED_H = 82
+export const WIDGET_COLLAPSED_H = 94
 /**
  * 展开态高度上限（用户决策：锁死 320 × 490中的 490）。
  *
@@ -104,8 +122,10 @@ export const WIDGET_EDGE_MARGIN = 24
  * 仅作为 fittedWidgetHeight 的**安全下界**存在：即使实测高度异常小（如 0/NaN），
  * 也不会把窗口压成一条缝。真实值由渲染层实测决定，此处不做任何插值。
  *
- * ★ 它同时是「展开态合法高度的最低档」：normalizeWidgetHeight 把 64~100 的
- *   非法中间地带向上归到它，reconcileWidgetCollapsed 用它区分折叠/展开两档。
+ * ★ 它同时是「展开态合法高度的最低档」：normalizeWidgetHeight 把折叠档以上的
+ *   旧脏值向上归到它，reconcileWidgetCollapsed 用它区分折叠/展开两档。
+ *   ★ V4.25 起折叠档上界（94+8=102）已盖过本值，「中间地带」实际不可达
+ *     （代码保留 `h < WIDGET_BARE_H` 一档作兜底，见 normalizeWidgetHeight）。
  */
 export const WIDGET_BARE_H = 101
 
@@ -129,10 +149,13 @@ export function widgetMaxHeight(area: WorkArea): number {
 /**
  * 判定「这是不是折叠态尺寸」的容差（px）。
  *
- * 落盘的高度是 setContentSize 的整数回读值，与常量（现为 82）之间可能差 1~2px；
- * 而 91~100 之间的值是**非法的中间地带**——它既不是 82（折叠），
- * 也不可能是任何展开态的合法内容高度（最矮的展开态是 WIDGET_BARE_H=101）。
- * 出现该区间的唯一成因就是旧版「用户拖动过窗口」，一律纠正。
+ * 落盘的高度是 setContentSize 的整数回读值，与常量（现为 94，V4.25 起）之间
+ * 可能差 1~2px。
+ * ★ V4.25 起折叠档上界 = 94 + 8 = 102，已盖过 WIDGET_BARE_H(101)：
+ *   V4.23 时的「非法中间地带 91~100」整体消失 —— 91~102 一律归一为 94，
+ *   103 以上都是合法展开高（最矮展开态仍是 101）。旧版「用户拖动过窗口」
+ *   留下的 91~100 脏值现在会被收进折叠档（都 ≤ 102），随后由 autoFit 按
+ *   实测内容高纠正，不会再把窗口卡在中间态。
  */
 const COLLAPSED_TOLERANCE = 8
 
@@ -167,9 +190,11 @@ function isFiniteNumber(v: unknown): v is number {
  *
  * ★★ V4.2 用户决策：尺寸**一律不采信旧值**，只保留 x/y ━━━━━━━━━━━━━━━━━━━━━
  *   宽度恒WIDGET_DEFAULT_W(320)，高度按下列规则归一：
- *     - h ≤ 90   → 82   （折叠态 = WIDGET_COLLAPSED_H，容差 8）
- *     - 90 < h < 101 → 101（WIDGET_BARE_H：这是旧版「拖过窗口」的产物，
- *                91~100 既不是合法折叠高也不是合法展开高，向上归到最矮展开态）
+ *     - h ≤ 102  → 94   （折叠态 = WIDGET_COLLAPSED_H，容差 8；V4.25 起上界
+ *                94+8=102 已盖过 WIDGET_BARE_H，V4.23 时的「91~100 中间地带」
+ *                不再存在）
+ *     - h < 101  → 101（WIDGET_BARE_H：旧版「拖过窗口」的产物；V4.25 起本档
+ *                已被上一档覆盖，实际不可达，留作常量回退时的兜底）
  *     - 其余     → min(h, 490)
  *   旧值里可能藏着 600、1200 这类被用户拖出来的荒谬高度；它们会让展开态
  *   一启动就顶穿屏幕，所以宁可丢弃尺寸、只认位置。
@@ -214,7 +239,7 @@ export function normalizeWidgetHeight(raw: unknown): number {
  *   窗口又高→ 用户看到的就是「要么巨大白框、要么内容被裁」这两种怪相。
  *
  * 判定优先级：**尺寸是权威，flag 只是线索**。
- *  - 尺寸落在折叠档（≤ WIDGET_COLLAPSED_H + 8，现为 90）→ 无论 flag 写了什么，都按折叠处理
+ *  - 尺寸落在折叠档（≤ WIDGET_COLLAPSED_H + 8，现为 102）→ 无论 flag 写了什么，都按折叠处理
  *  - 尺寸落在展开档（≥101）→ 无论 flag 写了什么，都按展开处理
  *  - 没有落盘位置 → flag 是唯一线索，原样回落默认值
  *
@@ -334,7 +359,8 @@ export function heightFits(curH: number, targetH: number): boolean {
  * 解析本次该用的位置与尺寸 —— 位置记忆的唯一决策点。
  *
  * 规则（顺序即优先级）：
- *  1. 尺寸：**恒定宽度 320**；折叠 → 高 WIDGET_COLLAPSED_H（现为 82，V4.23 起含 22px 激励语行）；
+ *  1. 尺寸：**恒定宽度 320**；折叠 → 高 WIDGET_COLLAPSED_H（现为 94，V4.25 起三带：
+ *     语境带 28 + 信息带 36 + 激励语带 30）；
  *     展开 → 高= fittedWidgetHeight(实测内容高, 夹在 [WIDGET_BARE_H, widgetMaxHeight(area)])
  *  2. 位置：有持久化值 **且** 该矩形完整落在当前 workArea 内 → 恢复用户位置
  *  3. 否则 → 稿子默认位置（右下角距边 24px）

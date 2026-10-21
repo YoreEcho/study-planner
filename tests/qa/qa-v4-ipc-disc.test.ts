@@ -1006,7 +1006,7 @@ describe('QA-V4.3.3 挂件常驻三行轮盘 · TSX 与 CSS 几何必须同步',
     expect(ipcTs).toMatch(/handle\('widget:openSettings', \(raw: unknown\)/)
   })
 
-  it('★★ 专注按钮：空闲单按钮铺满、开始后两等宽、次按钮院校色（V4.11）', () => {
+  it('★★ 专注按钮：空闲单按钮铺满、开始后两等宽、次按钮白底描边（V4.25 两级语言）', () => {
     // ① 空闲态（!focusDegrade）只渲染「开始专注」，不渲染重置
     expect(widgetTsx).toMatch(/\) : !focusDegrade \? \(/)
     // ② 运行/暂停态渲染两个按钮：primary + bordered
@@ -1021,11 +1021,12 @@ describe('QA-V4.3.3 挂件常驻三行轮盘 · TSX 与 CSS 几何必须同步',
     // ⚠️ min-height 一个都不能删：挂件窗口窄 + .wg-bd overflow:hidden，
     //   按钮被裁掉就不可点（V4.2 / V4.3.3 都踩过）
     expect(base, '.wg-btn 的 min-height 是可点性底线').toContain('min-height')
-    // ④ 次按钮配色走院校色系
+    // ④ 次按钮 = 白底 + 1px --line 边 + muted 字（V4.25 两级按钮语言：
+    //   主 = brand 渐变底白字 / 次 = 白底描边；原 V4.11 的 tint 底 + brand 边已按改进点⑧废弃）
     const bordered = cssRuleBody(widgetCss, '.wg-btn.bordered')
-    expect(bordered, '次按钮应有院校色底').toContain('var(--brand-tint)')
-    expect(bordered, '次按钮应有院校色文字').toContain('var(--brand-deep)')
-    expect(bordered, '次按钮描边应为院校主色').toContain('border-color: var(--brand)')
+    expect(bordered, '次按钮应为白底（--card）').toContain('var(--card)')
+    expect(bordered, '次按钮文字应为 muted').toContain('var(--muted)')
+    expect(bordered, '次按钮描边应为 --line').toContain('border-color: var(--line)')
     // ⚠️ 次按钮不得改尺寸（改了就不再「大小相同」）
     expect(bordered).not.toContain('flex:')
     expect(bordered).not.toContain('min-height')

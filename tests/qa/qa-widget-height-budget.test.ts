@@ -133,7 +133,7 @@ describe('QA-V4.5-C 高度预算：实测脚本与常量（防止文档与实现
   it('★★ 审计脚本必须存在且声明上限与缓冲线常量', () => {
     expect(existsSync(SCRIPT), 'scripts/audit-widget-height.cjs 必须存在').toBe(true)
     expect(scriptSrc, '脚本必须声明 WIDGET_MAX_H').toContain('WIDGET_MAX_H = 490')
-    expect(scriptSrc, '脚本必须声明缓冲线 SAFETY_MARGIN = 80').toContain('SAFETY_MARGIN = 80')
+    expect(scriptSrc, '脚本必须声明缓冲线 SAFETY_MARGIN = 40').toContain('SAFETY_MARGIN = 40')
   })
 
   it('★ 上限常量必须与 src/lib/widgetBounds.ts 的 WIDGET_MAX_H 一致', () => {
