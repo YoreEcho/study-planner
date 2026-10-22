@@ -486,25 +486,31 @@ async function main() {
   const hasRuleLineH = /\.wg-motto-rule::?before\s*\{[^}]*height:\s*3px/.test(widgetText)
   const hasColumn = /\.wg-collapsed\s*\{[^}]*flex-direction:\s*column/.test(widgetText)
   const hasGradient = /linear-gradient\(100deg/.test(widgetText)
-  /* 艺术字四层验货（V4.25，参数照抄设计稿第 4 节）：
+  /* 艺术字四层验货（V4.25，参数照抄设计稿第 4 节；V4.25.2 起全部令牌化）：
      渐变层 --grad-motto 五段（深 0% → 主 40% → 高光 52% → 主 64% → 深 100%）；
-     描边层 0.5px 同色系 rgba(25,49,95,.28)；
+     描边层 0.5px var(--motto-stroke)（院校深色 28%）；
      光照层 .wg-motto::before 以 attr(data-text) 复现同一层文字 + 垂直渐变
-     （transparent 55% → rgba(123,163,220,.42)）。hex 写法留了等价分支，
-     防换压缩器把 rgba 转成 8 位 hex 时误杀。 */
+     （transparent 55% → var(--motto-hl-soft)）。
+     ★ V4.25.2：--grad-motto 由写死 hex 改为 var() 引用院校色令牌，
+       故此处判据改为「是否引用 var(--brand-deep)/var(--brand)/var(--motto-hl)」。 */
   const hasGradMotto =
-    /--grad-motto:\s*linear-gradient\(100deg,\s*#19315[fF]\s+0%,\s*#2E5[aA][aA][cC]\s+40%,\s*#7[bB][aA]3[dD][cC]\s+52%,\s*#2E5[aA][aA][cC]\s+64%,\s*#19315[fF]\s+100%\)/i.test(
+    /--grad-motto:\s*linear-gradient\(100deg,\s*var\(--brand-deep\)\s*0%\s*,\s*var\(--brand\)\s*40%\s*,\s*var\(--motto-hl\)\s*52%\s*,\s*var\(--brand\)\s*64%\s*,\s*var\(--brand-deep\)\s*100%\)/i.test(
       v3Text
     )
-  const hasTextStroke =
-    /\.wg-motto\s*\{[^}]*-webkit-text-stroke:\s*0?\.5px\s+(?:rgba\(25,\s*49,\s*95,\s*\.28\)|#19315[fF]47)/.test(
-      widgetText
-    )
+  const hasTextStroke = /\.wg-motto\s*\{[^}]*-webkit-text-stroke:\s*0?\.5px\s+var\(--motto-stroke\)/.test(
+    widgetText
+  )
   const hasMottoBefore = /\.wg-motto::?before\s*\{[^}]*content:\s*attr\(data-text\)/.test(widgetText)
   const hasMottoBeforeGrad =
-    /\.wg-motto::?before\s*\{[^}]*linear-gradient\(180deg,\s*transparent\s+55%,\s*(?:rgba\(123,\s*163,\s*220,\s*\.42\)|#7[bB][aA]3[dD][cC]6[bB])\s+100%/.test(
+    /\.wg-motto::?before\s*\{[^}]*linear-gradient\(180deg,\s*transparent\s+55%\s*,\s*var\(--motto-hl-soft\)\s*100%/.test(
       widgetText
     )
+  /* ★ V4.25.2：四个辅色令牌必须在产物里（默认值 = V4.25.1 的写死值，fallback 外观零变化） */
+  const hasMottoTokens =
+    /--motto-hl:\s*#7BA3DC/i.test(v3Text) &&
+    /--motto-stroke:\s*rgba\(25,\s*49,\s*95,\s*\.28\)/.test(v3Text) &&
+    /--motto-glow:\s*rgba\(46,\s*90,\s*172,\s*\.18\)/.test(v3Text) &&
+    /--motto-hl-soft:\s*rgba\(123,\s*163,\s*220,\s*\.42\)/.test(v3Text)
   const hasBrandDeep = /--brand-deep:\s*#19315F/.test(v3Text)
   /* ★ V4.24 追加验货：过渡关键帧 / .wg-caret / 两态接线也必须落在产物里 ——
      否则下面「动画命中 / reduced-motion 降级」两组判据量的就是旧样式。 */
@@ -528,7 +534,7 @@ async function main() {
     `  含 .wg-motto 规则：${hasMottoRule ? '是' : '否'}｜折叠态覆盖规则：${hasCollapsedMottoRule ? '是' : '否'}｜语境带 28px：${hasCtxBandRule ? '是' : '否'}｜信息带 36px：${hasInfoBandRule ? '是' : '否'}｜细线零高：${hasRuleZeroH ? '是' : '否'}｜细线渐变：${hasRuleLine ? '是' : '否'}｜细线 3px：${hasRuleLineH ? '是' : '否'}｜.wg-collapsed 纵向：${hasColumn ? '是' : '否'}｜品牌渐变：${hasGradient ? '是' : '否'}｜--brand-deep 令牌：${hasBrandDeep ? '是' : '否'}`
   )
   console.log(
-    `  V4.25 艺术字四层：--grad-motto 五段 ${hasGradMotto ? '✓' : '✗'}｜描边层 ${hasTextStroke ? '✓' : '✗'}｜光照层 attr(data-text) ${hasMottoBefore ? '✓' : '✗'}｜光照层渐变 ${hasMottoBeforeGrad ? '✓' : '✗'}`
+    `  V4.25 艺术字四层：--grad-motto 五段 ${hasGradMotto ? '✓' : '✗'}｜描边层 ${hasTextStroke ? '✓' : '✗'}｜光照层 attr(data-text) ${hasMottoBefore ? '✓' : '✗'}｜光照层渐变 ${hasMottoBeforeGrad ? '✓' : '✗'}｜四辅色令牌 ${hasMottoTokens ? '✓' : '✗'}`
   )
   console.log(
     `  V4.24 过渡：.wg-caret 载体 ${hasCaretRule ? '✓' : '✗'}｜折叠态 180° ${hasCaretFlip ? '✓' : '✗'}｜入场关键帧 ${hasEnterKf ? '✓' : '✗'}｜退场关键帧 ${hasExitKf ? '✓' : '✗'}｜图标翻转关键帧 ${hasCaretKf ? '✓' : '✗'}｜入场接线 ${hasEnterWiring ? '✓' : '✗'}｜退场接线 ${hasExitWiring ? '✓' : '✗'}`
@@ -547,6 +553,7 @@ async function main() {
     !hasTextStroke ||
     !hasMottoBefore ||
     !hasMottoBeforeGrad ||
+    !hasMottoTokens ||
     !hasBrandDeep ||
     !hasCaretRule ||
     !hasCaretFlip ||
@@ -557,7 +564,7 @@ async function main() {
     !hasExitWiring
   ) {
     throw new Error(
-      `widget/v3 css 缺少 V4.25/V4.24 规则（motto=${hasMottoRule}, collapsedMotto=${hasCollapsedMottoRule}, ctxBand=${hasCtxBandRule}, infoBand=${hasInfoBandRule}, ruleZeroH=${hasRuleZeroH}, ruleLine=${hasRuleLine}, ruleLineH=${hasRuleLineH}, column=${hasColumn}, gradient=${hasGradient}, gradMotto=${hasGradMotto}, textStroke=${hasTextStroke}, mottoBefore=${hasMottoBefore}, mottoBeforeGrad=${hasMottoBeforeGrad}, brandDeep=${hasBrandDeep}, caret=${hasCaretRule}, caretFlip=${hasCaretFlip}, enterKf=${hasEnterKf}, exitKf=${hasExitKf}, caretKf=${hasCaretKf}, enterWiring=${hasEnterWiring}, exitWiring=${hasExitWiring}）—— 量的是旧样式，结论作废，中止`
+      `widget/v3 css 缺少 V4.25/V4.24 规则（motto=${hasMottoRule}, collapsedMotto=${hasCollapsedMottoRule}, ctxBand=${hasCtxBandRule}, infoBand=${hasInfoBandRule}, ruleZeroH=${hasRuleZeroH}, ruleLine=${hasRuleLine}, ruleLineH=${hasRuleLineH}, column=${hasColumn}, gradient=${hasGradient}, gradMotto=${hasGradMotto}, textStroke=${hasTextStroke}, mottoBefore=${hasMottoBefore}, mottoBeforeGrad=${hasMottoBeforeGrad}, mottoTokens=${hasMottoTokens}, brandDeep=${hasBrandDeep}, caret=${hasCaretRule}, caretFlip=${hasCaretFlip}, enterKf=${hasEnterKf}, exitKf=${hasExitKf}, caretKf=${hasCaretKf}, enterWiring=${hasEnterWiring}, exitWiring=${hasExitWiring}）—— 量的是旧样式，结论作废，中止`
     )
   }
   log(`CSS 验货通过（WIDGET_COLLAPSED_H=${COLLAPSED_H}, WIDGET_MAX_H=${MAX_H}，读自 src/lib/widgetBounds.ts）`)
@@ -978,6 +985,95 @@ html, body {
           wiring.exitToExpanded.name === 'wg-exit-to-expanded' &&
           wiring.exitToExpanded.dur === '0.12s' &&
           wiring.exitToExpanded.fill === 'forwards'
+      )
+
+      // ---------- V4.25.2 院校色同步（动态验证）----------
+      // 为什么必须动态验：单测钉的是**源码文本**，「写了 var(--brand)」不等于
+      // 「运行时渐变真的跟着院校色变」。只有把院校色注进真实渲染环境、
+      // 再读 computed style，才能证明：
+      //   ① 分隔线与艺术字渐变确实随院校色改变（用户诉求本体）；
+      //   ② 主色 / 深色端 / 高光点 / 描边 / 柔光 / 光照六处全都跟着变；
+      //   ③ 撤销注入后能干净还原（fallback 不残留上一个院校的色）。
+      // 注入值取「红色院校」系，与默认中性蓝差异极大，便于肉眼判别是否真联动。
+      const reskin = await evalIn(`(() => {
+        const app = document.getElementById('app');
+        app.innerHTML = ${JSON.stringify(collapsedSkeleton(true))};
+        const root = document.documentElement;
+        const motto = app.querySelector('.wg-motto');
+        const rule = app.querySelector('.wg-motto-rule');
+        if (!motto) return JSON.stringify({ skipped: 'no .wg-motto' });
+        const snap = () => {
+          const cs = getComputedStyle(motto);
+          const bc = getComputedStyle(motto, '::before');
+          const rc = rule ? getComputedStyle(rule, '::before') : null;
+          return {
+            mottoBg: cs.backgroundImage,
+            stroke: cs.webkitTextStrokeColor,
+            shadow: cs.textShadow,
+            beforeBg: bc.backgroundImage,
+            ruleBg: rc ? rc.backgroundImage : null
+          };
+        };
+        const before = snap();
+        const inj = {
+          '--brand': '#C0392B',
+          '--brand-deep': '#7B241C',
+          '--motto-hl': '#DA8C84',
+          '--motto-stroke': 'rgba(123, 36, 28, 0.28)',
+          '--motto-glow': 'rgba(192, 57, 43, 0.18)',
+          '--motto-hl-soft': 'rgba(218, 140, 132, 0.42)'
+        };
+        for (const k in inj) root.style.setProperty(k, inj[k]);
+        void document.body.offsetHeight;
+        const after = snap();
+        for (const k in inj) root.style.removeProperty(k);
+        void document.body.offsetHeight;
+        const restored = snap();
+        return JSON.stringify({ before, after, restored });
+      })()`)
+      const RB = 'rgb(192, 57, 43)' // 院校主色
+      const RD = 'rgb(123, 36, 28)' // 院校深色端
+      const RH = 'rgb(218, 140, 132)' // 高光停靠点
+      check(
+        `V4.25.2：注入院校色后艺术字渐变确实改变（实测 ${String(reskin.after && reskin.after.mottoBg).slice(0, 60)}…）`,
+        reskin.after && reskin.before && reskin.after.mottoBg !== reskin.before.mottoBg
+      )
+      check(
+        `V4.25.2：渐变含院校主色 ${RB}（两端 40%/64%）`,
+        !!(reskin.after && reskin.after.mottoBg && reskin.after.mottoBg.includes(RB))
+      )
+      check(
+        `V4.25.2：渐变含院校深色端 ${RD}（0%/100%）`,
+        !!(reskin.after && reskin.after.mottoBg && reskin.after.mottoBg.includes(RD))
+      )
+      check(
+        `V4.25.2：渐变含院校高光点 ${RH}（52%）`,
+        !!(reskin.after && reskin.after.mottoBg && reskin.after.mottoBg.includes(RH))
+      )
+      check(
+        `V4.25.2：★ 分隔线渐变随院校色改变（实测 ${String(reskin.after && reskin.after.ruleBg).slice(0, 60)}…）`,
+        !!(reskin.after && reskin.before && reskin.after.ruleBg !== reskin.before.ruleBg &&
+          reskin.after.ruleBg && reskin.after.ruleBg.includes(RB))
+      )
+      check(
+        `V4.25.2：描边层随院校深色改变（实测 ${reskin.after && reskin.after.stroke}）`,
+        !!(reskin.after && reskin.after.stroke && reskin.after.stroke.includes('123, 36, 28'))
+      )
+      // ⚠️ 匹配用「色值三元组」而不是 'rgb(r, g, b)'：
+      //   computed 的 text-shadow 是 rgba(...) 形式（'rgba(192, 57, 43, 0.18)'），
+      //   其中 'rgba(' 的第 4 个字符是 'a' 而非 '('，includes('rgb(...)') 必然落空 ——
+      //   那是断言写错，不是样式没生效（曾据此误判过一次）。
+      check(
+        `V4.25.2：柔光层随院校主色改变（实测 ${String(reskin.after && reskin.after.shadow).slice(0, 70)}）`,
+        !!(reskin.after && reskin.after.shadow && reskin.after.shadow.includes('192, 57, 43'))
+      )
+      check(
+        `V4.25.2：光照层随院校高光改变`,
+        !!(reskin.after && reskin.before && reskin.after.beforeBg !== reskin.before.beforeBg)
+      )
+      check(
+        'V4.25.2：撤销注入后干净还原（fallback 不残留上一个院校的色）',
+        !!(reskin.restored && reskin.before && reskin.restored.mottoBg === reskin.before.mottoBg)
       )
 
       // ③ reduced-motion 降级：全局规则（tokens.css）必须命中挂件文档 ——

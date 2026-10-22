@@ -49,6 +49,30 @@ export function applyBrandTheme(brand: ResolvedBrand): void {
   root.style.setProperty('--slot-b-fg', mixHex(brand.primary, '#000000', 0.3))
   root.style.setProperty('--slot-c-bg', hexToRgba(brand.secondary, 0.1))
   root.style.setProperty('--slot-c-fg', mixHex(brand.secondary, '#000000', 0.3))
+
+  // —— V4.25.2：激励语艺术字四层的院校色派生（挂件 .wg-motto / .wg-motto-rule）——
+  //   --grad-motto 定义在 v3.css 的 :root，且已改为 var() 引用院校色令牌，
+  //   因此主色与深色两端**自动跟随**；但高光停靠点与三层辅色是半透明/派生色，
+  //   无法用 var() 直接表达，须在此处算好后注入。
+  //     --motto-hl       高光停靠点  = 院校主色提亮 42%（保持「同色相提亮」的性质）
+  //     --motto-stroke   描边层      = 院校深色 28%
+  //     --motto-glow     柔光层      = 院校主色 18%
+  //     --motto-hl-soft  光照层      = 高光色 42%
+  //   ⚠️ fallback（未定院校 / 中性兜底蓝）时必须 **removeProperty** 而非写入：
+  //     否则从真实院校切回默认时，上一个院校的派生色会残留在 inline style 上，
+  //     覆盖 v3.css 的首帧默认值 —— 这正是「换回默认后颜色还是不对」的典型成因。
+  if (brand.isFallback) {
+    root.style.removeProperty('--motto-hl')
+    root.style.removeProperty('--motto-stroke')
+    root.style.removeProperty('--motto-glow')
+    root.style.removeProperty('--motto-hl-soft')
+  } else {
+    const hl = mixHex(brand.primary, '#FFFFFF', 0.42)
+    root.style.setProperty('--motto-hl', hl)
+    root.style.setProperty('--motto-stroke', hexToRgba(brand.deep, 0.28))
+    root.style.setProperty('--motto-glow', hexToRgba(brand.primary, 0.18))
+    root.style.setProperty('--motto-hl-soft', hexToRgba(hl, 0.42))
+  }
 }
 
 /** 生成跟随院校品牌的 MUI 主题（primary=品牌主色，secondary=辅助色） */

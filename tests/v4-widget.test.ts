@@ -763,6 +763,11 @@ describe('V4.20 · 挂件激励语「为了没有泪水的明天」（静态源�
     path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'src', 'theme', 'v3.css'),
     'utf-8'
   )
+  /** brand.ts：院校色注入层（V4.25.2 艺术字派生色的唯一产地） */
+  const brandTs = fs.readFileSync(
+    path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'src', 'theme', 'brand.ts'),
+    'utf-8'
+  )
   const boundsSrc = fs.readFileSync(
     path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'src', 'lib', 'widgetBounds.ts'),
     'utf-8'
@@ -881,25 +886,26 @@ describe('V4.20 · 挂件激励语「为了没有泪水的明天」（静态源�
     //   （深 → 主 → 高光(52%) → 主 → 深），52% 处 #7BA3DC 是同色相提亮停靠点，
     //   不是新色相（设计稿风险⑥：刻度外值仅此一类）
     expect(motto).toMatch(/background:\s*var\(--grad-motto\)/)
+    // ★ V4.25.2：--grad-motto 本身已改为 var() 引用院校色令牌（详见下方专项断言）
     expect(v3Css).toMatch(
-      /--grad-motto:\s*linear-gradient\(\s*100deg\s*,\s*#19315F\s+0%\s*,\s*#2E5AAC\s+40%\s*,\s*#7BA3DC\s+52%\s*,\s*#2E5AAC\s+64%\s*,\s*#19315F\s+100%\s*\)/
+      /--grad-motto:\s*linear-gradient\(\s*100deg\s*,\s*var\(--brand-deep\)\s+0%\s*,\s*var\(--brand\)\s+40%\s*,\s*var\(--motto-hl\)\s+52%\s*,\s*var\(--brand\)\s+64%\s*,\s*var\(--brand-deep\)\s+100%\s*\)/
     )
     expect(motto).toMatch(/-webkit-background-clip:\s*text/)
     expect(motto).toMatch(/background-clip:\s*text/)
     expect(motto).toMatch(/-webkit-text-fill-color:\s*transparent/)
-    // ② 同色系细描边（定形）：0.5px rgba(25,49,95,.28)
-    expect(motto).toMatch(/-webkit-text-stroke:\s*0\.5px\s+rgba\(25,\s*49,\s*95,\s*\.28\)/)
-    // ④ text-shadow 双层：纸面落影 + 品牌色柔光晕（background-clip:text 下
-    //   阴影从字后渗出，两层透明度分别钉死）
+    // ② 同色系细描边（定形）：0.5px，颜色走 --motto-stroke（V4.25.2 院校色派生）
+    expect(motto).toMatch(/-webkit-text-stroke:\s*0\.5px\s+var\(--motto-stroke\)/)
+    // ④ text-shadow 双层：纸面落影（中性）+ 品牌色柔光晕（--motto-glow）
+    //   （background-clip:text 下阴影从字后渗出，两层透明度分别钉死）
     expect(motto).toMatch(
-      /text-shadow:\s*0\s+1px\s+1px\s+rgba\(31,\s*36,\s*48,\s*\.12\)\s*,\s*0\s+0\s+10px\s+rgba\(46,\s*90,\s*172,\s*\.18\)/
+      /text-shadow:\s*0\s+1px\s+1px\s+rgba\(31,\s*36,\s*48,\s*\.12\)\s*,\s*0\s+0\s+10px\s+var\(--motto-glow\)/
     )
     // ③ ::before 垂直光照叠层：复制同一层文字，底部提亮（体积光）。
     //   依赖 markup 带 data-text（content:attr(data-text)），三处 JSX 已断言。
     const before = cssRule(widgetCss, '.wg-motto::before')
     expect(before).toMatch(/content:\s*attr\(data-text\)/)
     expect(before).toMatch(/background:\s*linear-gradient\(180deg/)
-    expect(before).toMatch(/rgba\(123,\s*163,\s*220,\s*\.42\)/)
+    expect(before).toMatch(/var\(--motto-hl-soft\)/)
     expect(before).toMatch(/-webkit-background-clip:\s*text/)
     expect(before).toMatch(/background-clip:\s*text/)
     // 叠层同样透明填充（否则是一层实体文字压上来，不是「光照」）
@@ -913,6 +919,52 @@ describe('V4.20 · 挂件激励语「为了没有泪水的明天」（静态源�
     expect(motto).toMatch(/color:\s*var\(--brand-deep\)/)
     // 顺序的理由写成注释（后人不会手滑调换）
     expect(widgetCss).toContain('先写 color 回退')
+  })
+
+  it('★ V4.25.2 院校色同步：分隔线与激励语艺术字四层随院校换肤联动', () => {
+    // 用户实机反馈「颜色未与院校色同步」。根因：--grad-motto 是写死的 hex，
+    // 而挂件整体早已随院校变（widget.tsx → applyBrandTheme），
+    // 于是只有这条分隔线与艺术字锁在中性深蓝，与挂件其余部分割裂。
+    //
+    // 本组断言把「同步」拆成三段钉死 —— 缺任何一段都会退化回「不随院校色」：
+    //   ① 令牌层：--grad-motto 引用院校色变量（两端深/主 + 中段高光）
+    //   ② 注入层：applyBrandTheme 按院校色派生高光点与三层辅色并注入
+    //   ③ 消费层：widget.css 只消费令牌，不再写死院校相关色值
+    //   ④ fallback 必须 removeProperty —— 否则换回默认后残留上一个院校的色
+
+    // ① 令牌层
+    expect(v3Css).toMatch(
+      /--grad-motto:\s*linear-gradient\(\s*100deg\s*,\s*var\(--brand-deep\)\s+0%\s*,\s*var\(--brand\)\s+40%\s*,\s*var\(--motto-hl\)\s+52%\s*,\s*var\(--brand\)\s+64%\s*,\s*var\(--brand-deep\)\s+100%\s*\)/
+    )
+    // ①b 四个辅色令牌的默认值 = V4.25.1 的写死值（fallback 状态下外观零变化）
+    expect(v3Css).toMatch(/--motto-hl:\s*#7BA3DC/)
+    expect(v3Css).toMatch(/--motto-stroke:\s*rgba\(25,\s*49,\s*95,\s*\.28\)/)
+    expect(v3Css).toMatch(/--motto-glow:\s*rgba\(46,\s*90,\s*172,\s*\.18\)/)
+    expect(v3Css).toMatch(/--motto-hl-soft:\s*rgba\(123,\s*163,\s*220,\s*\.42\)/)
+
+    // ② 注入层：四个变量都要有 setProperty，且高光点由院校主色派生
+    expect(brandTs).toMatch(/setProperty\('--motto-hl'/)
+    expect(brandTs).toMatch(/setProperty\('--motto-stroke'/)
+    expect(brandTs).toMatch(/setProperty\('--motto-glow'/)
+    expect(brandTs).toMatch(/setProperty\('--motto-hl-soft'/)
+    // 高光点必须是「院校主色提亮」而不是写死色 —— 否则主色变了高光不变，
+    // 渐变中段会与两端脱节
+    expect(brandTs).toMatch(/mixHex\(brand\.primary,\s*'#FFFFFF',\s*0\.42\)/)
+
+    // ③ 消费层：widget.css 里这三处写死色值必须消失
+    const widgetCssBare2 = widgetCss.replace(/\/\*[\s\S]*?\*\//g, '')
+    expect(widgetCssBare2).not.toMatch(/rgba\(25,\s*49,\s*95,\s*\.28\)/)
+    expect(widgetCssBare2).not.toMatch(/rgba\(46,\s*90,\s*172,\s*\.18\)/)
+    expect(widgetCssBare2).not.toMatch(/rgba\(123,\s*163,\s*220,\s*\.42\)/)
+
+    // ④ fallback 必须 removeProperty（换回默认院校时不能残留上一个院校的派生色）
+    expect(brandTs).toMatch(/removeProperty\('--motto-hl'/)
+    expect(brandTs).toMatch(/removeProperty\('--motto-stroke'/)
+    expect(brandTs).toMatch(/removeProperty\('--motto-glow'/)
+    expect(brandTs).toMatch(/removeProperty\('--motto-hl-soft'\)/)
+
+    // ⑤ 分隔线本体消费的是同一个令牌 —— 与艺术字同源，不会各走各的
+    expect(cssRule(widgetCss, '.wg-motto-rule::before')).toMatch(/background:\s*var\(--grad-motto\)/)
   })
 
   it('★ 单行兜底：nowrap + fit-content + ellipsis，且无横向 padding（不平移渐变）', () => {

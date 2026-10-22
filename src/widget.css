@@ -701,8 +701,12 @@
  *     落影层  双层 text-shadow（纸面落影 .12 / 品牌柔光 .18）。
  *   ⚠️ 光照层依赖 markup：::before 用 attr(data-text) 复现同一层文字 ——
  *      widget.tsx 三处 .wg-motto 都必须带 data-text（与文本内容一致）。
- *   ⚠️ --grad-motto 是写死的品牌中性深蓝，**不随院校换肤** —— 刻意为之：
- *      艺术字渐变不属于「院校品牌色」语义（视觉稿参数表按固定值绘制）。
+ *   ⚠️ --grad-motto 自 V4.25.2 起改为 var() 引用院校色令牌（--brand-deep /
+ *      --brand / --motto-hl），**随院校换肤联动**。此前是写死的品牌中性深蓝，
+ *      而挂件整体早已随院校变（widget.tsx → applyBrandTheme），
+ *      导致只有这条线与艺术字锁在深蓝、与挂件其余部分割裂 ——
+ *      用户明确要求「颜色与院校色同步」。原注释「刻意为之」的判断有误，此处纠正。
+ *      高光停靠点与三层辅色（描边/柔光/光照）由 applyBrandTheme 按院校色派生注入。
  * ============================================================= */
 /* 激励语上沿分隔线（V4.25 新增，视觉稿改进点④）：
  *   全宽贯通的 3px 渐变线（--grad-motto 五段流光：深 → 主 → 高光 52% → 主 → 深，
@@ -771,18 +775,21 @@
   color: var(--brand-deep);
   background: var(--grad-motto);
   /* 描边层：0.5px 同色相描边 -.28 定形 —— 22px 楷体的细笔锋在渐变字里易「糊」，
-     一道极淡的同色系描边把字形边缘收住（视觉稿风险⑥申报的刻度外特例）。 */
-  -webkit-text-stroke: 0.5px rgba(25, 49, 95, .28);
+     一道极淡的同色系描边把字形边缘收住（视觉稿风险⑥申报的刻度外特例）。
+     ★ V4.25.2：色值改走 --motto-stroke（院校深色 28%），随院校换肤联动。 */
+  -webkit-text-stroke: 0.5px var(--motto-stroke);
   /* 落影层：双层 text-shadow —— 近影 .12 给「纸面落影」的厚度，
-     远影 .18 给品牌柔光（同为风险⑥申报项）。 */
-  text-shadow: 0 1px 1px rgba(31, 36, 48, .12), 0 0 10px rgba(46, 90, 172, .18);
+     远影 .18 给品牌柔光（同为风险⑥申报项）。
+     ★ V4.25.2：远影改走 --motto-glow（院校主色 18%）；近影是中性纸面色，不随院校。 */
+  text-shadow: 0 1px 1px rgba(31, 36, 48, .12), 0 0 10px var(--motto-glow);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 /* 光照层：::before 垂直光照叠层 —— 底部提亮（transparent 55% →
-   rgba(123,163,220,.42) 100%），模拟「光从上方来」的体积光，
+   高光色 42%），模拟「光从上方来」的体积光，
    让平面渐变字有凸版厚度（视觉稿四层之③）。
+   ★ V4.25.2：色值改走 --motto-hl-soft（院校色派生的 42% 半透明），随院校换肤联动。
    ⚠️ 依赖 markup：content:attr(data-text) 复现同一层文字 ——
    widget.tsx 三处 .wg-motto 必须带 data-text="为了没有泪水的明天"。 */
 .wg-motto::before {
@@ -792,7 +799,7 @@
   top: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(180deg, transparent 55%, rgba(123, 163, 220, .42) 100%);
+  background: linear-gradient(180deg, transparent 55%, var(--motto-hl-soft) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
