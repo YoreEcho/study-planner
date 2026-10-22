@@ -22,6 +22,8 @@ import './widget.css'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { applyUiPrefs } from './theme/uiPrefs'
+// V4.26：首帧折叠态取自 query（主进程建窗时传），消除「首帧展开态误报」竞态
+import { parseInitialCollapsed } from './lib/widgetBounds'
 import {
   applyBrandTheme,
   DEFAULT_RESOLVED_BRAND
@@ -292,7 +294,19 @@ function App(): JSX.Element {
     loading: true,
     focusRunning: false
   })
-  const [collapsed, setCollapsed] = useState(false)
+  /**
+   * ★★ V4.26：首帧折叠态必须**同步**取自建窗时主进程传来的 query ━━━━━━━━━━━━
+   *   原来是 `useState(false)`，真实偏好要等下面 load() 的异步 Promise.all
+   *   回来才 setCollapsed(prefs.widgetCollapsed)；而高度 effect 是挂载即同步
+   *   report() 的 —— 于是「磁盘说折叠、首帧却是展开态」的窗口期会先上报一次
+   *   展开态高度（约 440），主进程折叠分支把它当成折叠内容高把窗口撑高，
+   *   等数据到位切回折叠态再报 94 时又缩不回来 → 实机「窗口卡在高高度、
+   *   内容只有顶部折叠态、下方大片空白」（V4.26 修复的正是这个）。
+   *   ⚠️ typeof location 守卫：单测跑在 node 环境，没有 location。
+   */
+  const [collapsed, setCollapsed] = useState(() =>
+    parseInitialCollapsed(typeof location === 'undefined' ? null : location.search)
+  )
   /**
    * V4.24 过渡相位：非 null 表示「正在退场，目标态是它」。
    * 只活在旧树上 —— 计时器到点即清空并翻转 collapsed，
@@ -576,8 +590,12 @@ function App(): JSX.Element {
       const h = Math.ceil(natural)
       // 折叠态窗口高的**常态**仍由 WIDGET_COLLAPSED_H（94，V4.25 起三带
       // 28+36+30）经 setCollapsed 决定，不参与常规贴合。但主进程 autoFit 对折叠态**已不是直接
-      // return**（V4.21）：它先做一道「窗口比内容矮就撑高、只增不减」的自愈兜底。
-      // 所以这里照常上报 contentH 是有意为之 —— 渲染层不报，主进程就没有材料自愈。
+      // return**（V4.21 起）：它做一道「折叠档内双向贴合」的自愈兜底 ——
+      // ★ V4.26 修正：V4.21 的「只增不减」会让被撑高的窗口永远缩不回，
+      //   现在 contentH ≤102（折叠档）时矮了撑高、高了缩回，>102 则直接拒绝
+      //   （那只能是未与磁盘同步的首帧展开骨架，撑它就制造白框）。
+      //   所以这里照常上报 contentH 是有意为之 —— 渲染层不报，主进程就没有材料自愈。
+      // ★ V4.26：首帧折叠态已由 query 与磁盘同步，这里报出的就是真实形态的高度。
       // 这里只在高度真的变了时才上报，避免与主进程来回写 bounds
       // （虽然主进程有容差，但少一次 IPC 更干净）
       if (h > 0 && (force || Math.abs(h - last) > 1)) {

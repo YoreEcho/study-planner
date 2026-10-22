@@ -404,3 +404,69 @@ export function resolveWidgetBounds(
   const pos = defaultWidgetPosition(area, w, h)
   return { x: pos.x, y: pos.y, w, h }
 }
+
+/**
+ * 解析挂件首帧该用的折叠态（来自窗口加载时的 query `?collapsed=1`）。
+ *
+ * ★★ 为什么需要它（V4.26 启动竞态的根修）━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ *   src/widget.tsx 原本把 `collapsed` 硬编码初始为 false，真实偏好要等异步
+ *   IPC（ui-prefs / 课表 / 倒计日…）回来才 setCollapsed(prefs.widgetCollapsed)。
+ *   而高度 effect 是**挂载即同步上报**的 —— 于是「磁盘说折叠、首帧却是展开态」
+ *   的窗口期会先上报一次展开态高度（约 440），主进程折叠分支把它当成折叠内容高
+ *   把窗口撑高；等数据到位、React 切回折叠态再上报 94 时，又因「只增不减」缩不回来
+ *   → 实机表现为「窗口卡在高高度、内容只有顶部折叠态、下方大片空白」。
+ *   把磁盘折叠态在**建窗时**就用 query 传给渲染层，首帧 DOM 即与磁盘一致，
+ *   竞态从源头消失。
+ *
+ * ★ 不新增 IPC 通道（C2 白名单冻结）—— query 只是 loadFile 的加载参数。
+ *
+ * @param search location.search（可能为空 / undefined：测试环境无 location）
+ * @returns true = 首帧折叠
+ */
+export function parseInitialCollapsed(search: string | null | undefined): boolean {
+  if (typeof search !== 'string' || search === '') return false
+  const raw = search.startsWith('?') ? search.slice(1) : search
+  const v = new URLSearchParams(raw).get('collapsed')
+  if (v === null) return false
+  const s = v.trim().toLowerCase()
+  return s === '1' || s === 'true'
+}
+
+/**
+ * 折叠态 autoFit 的决策（纯函数，便于单测；副作用留在 main.ts）。
+ *
+ * ★★ 修正 V4.21 的「只增不减」（V4.26）━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ *   V4.21 的自愈只写了 `target > curH` 一条路，防的是「窗口(56) 比内容(94) 矮 →
+ *   内容被 .wg-root 的 overflow:hidden 静默裁掉」。但它同时带来两个后果：
+ *     ① 窗口被撑高后**永远缩不回**（本次实机故障的直接成因）；
+ *     ② 折叠态的窗口高本应由 WIDGET_COLLAPSED_H 独裁，任何一次「展开态误报」
+ *        都会被当成折叠内容高照单全收。
+ *   现在改为「先按档位分类、再决定」：
+ *
+ *   - contentH ≤ WIDGET_COLLAPSED_H + 8（≤102，折叠档）→ 双向贴合：
+ *     矮了就撑高（保住 V4.21 的自愈），高了就缩回（补上缺失的收缩路径，
+ *     已经卡死的用户下次启动即自愈）；
+ *   - contentH > 102 → **直接拒绝**：磁盘说折叠时，渲染层的折叠 DOM 不可能
+ *     超过 102（28+36+30=94 恒等式），这种上报只可能来自未与磁盘同步的
+ *     首帧展开骨架 —— 撑它就是制造白框。
+ *
+ * ★ 分类必须用 **zoom 之前**的 CSS px：原代码拿 `round(contentH*zoom)` 与
+ *   `+8` 阈值比，zoom≠1 时阈值会整体偏移导致判反方向。
+ *
+ * @param contentH 渲染层上报的内容高（CSS px）
+ * @param curH 窗口当前内容高（DIP）
+ * @param zoom 渲染层缩放因子
+ */
+export function resolveCollapsedAutoFit(
+  contentH: number,
+  curH: number,
+  zoom: number
+): { apply: boolean; target: number } {
+  if (!isFiniteNumber(contentH) || contentH <= 0) return { apply: false, target: 0 }
+  // 折叠档：94（+8 容差，与 reconcileWidgetCollapsed / normalizeWidgetHeight 同口径）
+  if (contentH > WIDGET_COLLAPSED_H + 8) return { apply: false, target: 0 }
+  const z = isFiniteNumber(zoom) && zoom > 0 ? zoom : 1
+  const target = Math.round(contentH * z)
+  // 已贴合就不重写 bounds —— 否则「贴合 → 落盘 → 再贴合」的回环（N2 同类）
+  return { apply: !heightFits(curH, target), target }
+}

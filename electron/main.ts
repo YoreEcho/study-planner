@@ -25,6 +25,7 @@ import {
   fittedWidgetHeight,
   heightFits,
   widgetMaxHeight,
+  resolveCollapsedAutoFit,
   WIDGET_COLLAPSED_H,
   WIDGET_DEFAULT_H,
   WIDGET_DEFAULT_W,
@@ -423,10 +424,19 @@ function createWidgetWindow(): BrowserWindow {
     }
   })
 
+  // ★★ V4.26：建窗时把「磁盘折叠态」用 query 传给渲染层 ━━━━━━━━━━━━━━━━━━━━
+  //   渲染层的 collapsed 原本硬编码初始为 false，要等异步 IPC 回来才同步，
+  //   而高度 effect 是挂载即同步上报的 —— 于是「磁盘说折叠、首帧却是展开态」
+  //   的窗口期会先上报一次展开态高度（约 440），被下面的折叠分支当成折叠
+  //   内容高把窗口撑高，之后再也缩不回来（实机：窗口卡在高高度 + 下方大片空白）。
+  //   传 query 让首帧 DOM 与磁盘一致，竞态从源头消失。不新增 IPC 通道（C2）。
+  const collapsedQuery = readUiPrefs().widgetCollapsed ? '1' : '0'
   if (isDev) {
-    void win.loadURL('http://localhost:5173/widget.html')
+    void win.loadURL(`http://localhost:5173/widget.html?collapsed=${collapsedQuery}`)
   } else {
-    void win.loadFile(path.join(app.getAppPath(), 'dist', 'widget.html'))
+    void win.loadFile(path.join(app.getAppPath(), 'dist', 'widget.html'), {
+      query: { collapsed: collapsedQuery }
+    })
   }
   hardenWindowNavigation(win)
 
@@ -810,27 +820,36 @@ function createWidgetOps(): WidgetOps {
       //   不报错、不留痕，用户只看到「折叠态激励语没有出现」。
       //   ★ 为什么探针救不了：probe-widget-motto.cjs 只量 DOM，不启主进程，
       //     量不到真实窗口高度 —— 探针全绿 ≠ 实机可见。这道防线只能落在主进程。
-      //   ★ 只增不减：窗口已经比内容高就绝不缩小（缩小等于主动裁内容）。
-      //   高度仍由 WIDGET_COLLAPSED_H 独裁：常态下 contentH ≡ 82 ≡ 常量，
-      //   本段是**空转**（不碰窗口）；它只在「窗口矮于内容」时才兜底，
-      //   不是把折叠态高度改成「完全由实测决定」。
+      //   ★★ V4.26 修正：原「只增不减」已被改为「折叠档内双向贴合 + 拒绝超档上报」━━━
+      //     只有增长路径意味着「窗口一旦被撑高就永远缩不回」—— 加上渲染层首帧
+      //     折叠态与磁盘不同步（见 createWidgetWindow 的 V4.26 注释），
+      //     展开态误报（约 440）会被当成折叠内容高照单全收，之后真实折叠内容
+      //     上报 94 时又因 94 < curH 被跳过 → 窗口永久停在高高度、下方大片空白。
+      //     现在由 resolveCollapsedAutoFit 先按**折叠档**分类：
+      //       ≤102（折叠档）→ 矮了撑高（V4.21 自愈保住）、高了缩回（补上缺失路径，
+      //         已卡死的用户下次启动即自愈）；
+      //       >102 → 直接拒绝：磁盘折叠时渲染层不可能有 >102 的折叠 DOM
+      //         （28+36+30=94 恒等式），那只能是未同步的首帧展开骨架。
+      //     高度常态仍由 WIDGET_COLLAPSED_H 独裁，本段依旧是**空转**。
       if (prefs.widgetCollapsed) {
         if (typeof contentH === 'number' && Number.isFinite(contentH) && contentH > 0) {
           const zoom = win.webContents.getZoomFactor()
-          // CSS px → 窗口 DIP：与展开态同一口径（否则 150% 缩放下判反方向）
-          const target = Math.round(contentH * zoom)
           const [, curH] = win.getContentSize()
-          if (target > curH) {
+          // CSS px → 窗口 DIP 的换算与档位判断都在纯函数里（zoom 之前分类，
+          // 否则 zoom≠1 时阈值整体偏移会判反方向）
+          const { apply, target } = resolveCollapsedAutoFit(contentH, curH, zoom)
+          if (apply) {
             const [curX, curY] = win.getPosition()
             const { workArea } = screen.getPrimaryDisplay()
             // 顶边锚定 + 夹下沿：与展开态 autoFit 同一套（见下方展开分支的注释）
             const maxY = workArea.y + workArea.height - target
             const nextY = Math.max(workArea.y, Math.min(curY, maxY))
             applyWidgetRect(win, { x: curX, y: nextY, w: WIDGET_DEFAULT_W, h: target })
-            // 落盘只在撑高后仍落在「折叠档」内时才做：落盘 h 是 reconcileWidgetCollapsed
+            // 落盘只在贴合后仍落在「折叠档」内时才做：落盘 h 是 reconcileWidgetCollapsed
             // 判折叠/展开的唯一线索（> WIDGET_COLLAPSED_H + 8 会被判成展开档，
             // 下次启动折叠态被误开）；而折叠态窗口高每次启动都由常量重新推导，
             // 落盘对尺寸本身毫无作用 —— 撑出折叠档时宁可不落盘。
+            // ★ V4.26：缩回 94 时同样落盘，顺带把被高白框污染过的 h 洗回正常值。
             if (target <= WIDGET_COLLAPSED_H + 8) persistWidgetBounds(win)
           }
         }

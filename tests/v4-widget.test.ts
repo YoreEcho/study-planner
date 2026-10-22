@@ -31,7 +31,9 @@ import {
   normalizeWidgetHeight,
   reconcileWidgetCollapsed,
   resolveWidgetBounds,
-  widgetMaxHeight
+  widgetMaxHeight,
+  parseInitialCollapsed,
+  resolveCollapsedAutoFit
 } from '../src/lib/widgetBounds'
 import {
   FOCUS_MINUTES_DEFAULT,
@@ -446,6 +448,95 @@ describe('widgetBounds · heightFits（N2：容差比较，杜绝每次都重写
   it('非法值一律视为「未贴合」，宁可多改一次也不能卡住', () => {
     expect(heightFits(Number.NaN, 420)).toBe(false)
     expect(heightFits(420, Number.NaN)).toBe(false)
+  })
+})
+
+describe('V4.26 · parseInitialCollapsed（首帧折叠态取自 query，消除启动竞态）', () => {
+  it('collapsed=1 / true → 首帧折叠', () => {
+    expect(parseInitialCollapsed('?collapsed=1')).toBe(true)
+    expect(parseInitialCollapsed('collapsed=1')).toBe(true)
+    expect(parseInitialCollapsed('?collapsed=true')).toBe(true)
+    expect(parseInitialCollapsed('?a=1&collapsed=1')).toBe(true)
+  })
+
+  it('collapsed=0 / 缺省 / 空 / null → 首帧展开', () => {
+    expect(parseInitialCollapsed('?collapsed=0')).toBe(false)
+    expect(parseInitialCollapsed('?foo=1')).toBe(false)
+    expect(parseInitialCollapsed('')).toBe(false)
+    expect(parseInitialCollapsed(null)).toBe(false)
+    expect(parseInitialCollapsed(undefined)).toBe(false)
+  })
+
+  it('★ 健壮性：大小写与空白不影响判定（主进程只会传 1/0，但别让脏参数炸掉首帧）', () => {
+    expect(parseInitialCollapsed('?collapsed=TRUE')).toBe(true)
+    expect(parseInitialCollapsed('?collapsed=%201%20')).toBe(true)
+    expect(parseInitialCollapsed('?collapsed=yes')).toBe(false)
+  })
+})
+
+describe('V4.26 · resolveCollapsedAutoFit（折叠档双向贴合 + 拒绝超档上报）', () => {
+  it('★ 本次故障的核心：已撑高的窗口必须能缩回 94', () => {
+    // 实机现象：窗口被首帧展开态误报撑到 440，之后真实折叠内容报 94 却缩不回
+    const r = resolveCollapsedAutoFit(94, 440, 1)
+    expect(r.apply, '94 属折叠档，且当前 440 ≠ 94 → 必须贴合（缩回）').toBe(true)
+    expect(r.target).toBe(WIDGET_COLLAPSED_H)
+  })
+
+  it('★ 拒绝超折叠档上报：那只能是未与磁盘同步的首帧展开骨架', () => {
+    // 磁盘说折叠时，渲染层折叠 DOM 不可能 >102（28+36+30=94 恒等式）
+    expect(resolveCollapsedAutoFit(440, 440, 1).apply).toBe(false)
+    expect(resolveCollapsedAutoFit(447, 94, 1).apply).toBe(false)
+    expect(resolveCollapsedAutoFit(103, 94, 1).apply).toBe(false)
+  })
+
+  it('V4.21 原始自愈不得被破坏：窗口比内容矮时仍要撑高', () => {
+    // 旧事故：主进程常量 56 开窗、内容 94 → 内容被 overflow:hidden 静默裁掉
+    const r = resolveCollapsedAutoFit(94, 56, 1)
+    expect(r.apply).toBe(true)
+    expect(r.target).toBe(94)
+  })
+
+  it('已贴合 → 不重写 bounds（避免「贴合 → 落盘 → 再贴合」回环）', () => {
+    expect(resolveCollapsedAutoFit(94, 94, 1).apply).toBe(false)
+    // 容差内同样视为贴合
+    expect(resolveCollapsedAutoFit(94, 94 + WIDGET_FIT_TOLERANCE, 1).apply).toBe(false)
+  })
+
+  it('折叠档上界 = WIDGET_COLLAPSED_H + 8（与 reconcileWidgetCollapsed 同口径）', () => {
+    // 102 仍在折叠档内 → 与当前 94 差 8（超容差）→ 应当贴合
+    const inBand = resolveCollapsedAutoFit(WIDGET_COLLAPSED_H + 8, 94, 1)
+    expect(inBand.apply, '102 属折叠档，应参与贴合').toBe(true)
+    expect(inBand.target).toBe(102)
+    // 103 越过上界 → 一律拒绝（判为「未同步的首帧展开骨架」）
+    expect(resolveCollapsedAutoFit(WIDGET_COLLAPSED_H + 9, 94, 1).apply).toBe(false)
+  })
+
+  it('zoom≠1：档位判断用 zoom 之前的 CSS px，换算只影响 target', () => {
+    // 旧代码拿 round(contentH*zoom) 与 +8 阈值比 → 1.5 倍缩放下 94*1.5=141 > 102 会误判超档
+    const r = resolveCollapsedAutoFit(94, 200, 1.5)
+    expect(r.apply, '94 CSS px 属折叠档，不因 zoom 被误判').toBe(true)
+    expect(r.target).toBe(141)
+  })
+
+  it('非法实测值 → 拒绝贴合（宁可不动，也不能把窗口写成 0/NaN）', () => {
+    expect(resolveCollapsedAutoFit(0, 440, 1).apply).toBe(false)
+    expect(resolveCollapsedAutoFit(Number.NaN, 440, 1).apply).toBe(false)
+    expect(resolveCollapsedAutoFit(-94, 440, 1).apply).toBe(false)
+  })
+
+  it('★ 启动竞态回归序列：首帧误报 440 不动，数据到位报 94 后缩回', () => {
+    // 模拟旧实现下的两次上报（修复后首帧本就是 94，但兜底必须扛住这个序列）
+    let curH = 94
+    const first = resolveCollapsedAutoFit(440, curH, 1)
+    expect(first.apply, '首帧展开态误报 → 必须拒绝，不许撑高').toBe(false)
+    const second = resolveCollapsedAutoFit(94, curH, 1)
+    expect(second.apply, '已贴合（94=94）→ 不重写').toBe(false)
+
+    // 若窗口已经被旧版本撑高过（升级场景），第二次上报必须把它拉回 94
+    curH = 440
+    const heal = resolveCollapsedAutoFit(94, curH, 1)
+    expect(heal.apply, '被旧版本撑高的窗口必须在下次上报时缩回').toBe(true)
+    expect(heal.target).toBe(94)
   })
 })
 
@@ -1467,5 +1558,58 @@ describe('V4.21 · 注释防漂移：不再声称「autoFit 对折叠态直接 r
       '// 它先做一道「窗口比内容矮就撑高、只增不减」的自愈兜底。'
     ].join('\n')
     expect(findStaleAutoFitClaims(NEW_WORDING)).toEqual([])
+  })
+})
+/**
+ * ★★ V4.26 · 启动竞态修复的接线护栏 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ *
+ * 实机故障：挂件启动时窗口卡在高高度、内容只有顶部折叠态、下方大片空白。
+ * 成因是「渲染层首帧 collapsed=false」与「主进程折叠分支只增不减」的竞态：
+ *   首帧按展开态上报 ~440 → 主进程认为折叠内容变高把窗口撑开
+ *   → 数据到位后切回折叠态上报 94 → 94 < curH 不触发 → 永远缩不回。
+ *
+ * 纯函数的行为由上面的单测覆盖；这里钉的是**接线**：
+ * 主进程必须传 query、折叠分支必须走 resolveCollapsedAutoFit、
+ * 渲染层初始态必须来自 parseInitialCollapsed。任何一处退化都会让竞态复活，
+ * 而竞态在离屏探针里量不到（探针不起主进程）—— 只能靠源码护栏。
+ */
+describe('V4.26 · 启动竞态修复接线：query 传参 + 折叠档双向贴合', () => {
+  const SRC_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'src')
+  const REPO_ROOT = path.resolve(SRC_ROOT, '..')
+  const mainTs = fs.readFileSync(path.join(REPO_ROOT, 'electron', 'main.ts'), 'utf-8')
+  const widgetTsx = fs.readFileSync(path.join(SRC_ROOT, 'widget.tsx'), 'utf-8')
+
+  it('主进程建窗时必须把磁盘折叠态用 query 传给挂件页（prod + dev 两条路径）', () => {
+    // prod：loadFile 走 query 选项
+    expect(mainTs, 'loadFile 必须传 query.collapsed').toContain('query: { collapsed: collapsedQuery }')
+    // dev：loadURL 同样要拼上 collapsed
+    expect(mainTs, 'dev 分支的 loadURL 也须带 collapsed').toContain('widget.html?collapsed=')
+    // 取值必须来自磁盘偏好，不能写死常量
+    expect(mainTs).toContain('collapsedQuery = readUiPrefs().widgetCollapsed')
+  })
+
+  it('★ 折叠分支必须走 resolveCollapsedAutoFit（不得退回「只增不减」）', () => {
+    expect(mainTs).toContain('resolveCollapsedAutoFit(')
+    // 反向钉：旧实现的核心判据 `if (target > curH)` 不得再出现 ——
+    // 它正是「只增不减」的成因（窗口被撑高后再也缩不回）
+    expect(
+      mainTs.includes('if (target > curH)'),
+      '折叠分支不得再出现只增不减的 `if (target > curH)` 判据'
+    ).toBe(false)
+  })
+
+  it('渲染层首帧折叠态必须来自 parseInitialCollapsed（不得再硬编码 useState(false)）', () => {
+    expect(widgetTsx).toContain('parseInitialCollapsed')
+    // ⚠️ 只钉「collapsed 这一处初始化」：文件里别处出现 useState(false) 是合法的。
+    //   用 indexOf + 定长切片而非正则：初始化体里本身含括号，正则一碰就碎。
+    const marker = 'const [collapsed, setCollapsed] = useState('
+    const at = widgetTsx.indexOf(marker)
+    expect(at, '未找到 collapsed 的 useState 初始化').toBeGreaterThanOrEqual(0)
+    const initSnippet = widgetTsx.slice(at, at + 220)
+    expect(initSnippet, 'collapsed 初始态必须来自 parseInitialCollapsed').toContain('parseInitialCollapsed')
+    // 必须带 location 守卫：单测跑在 node 环境，没有 location
+    expect(initSnippet, '必须带 typeof location 守卫').toContain('typeof location')
+    // 反向钉：不得退回硬编码展开
+    expect(initSnippet.startsWith(marker + 'false')).toBe(false)
   })
 })
