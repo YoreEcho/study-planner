@@ -953,7 +953,10 @@ function App(): JSX.Element {
             {collapsedView.num !== '' && <span className="n">{collapsedView.num}</span>}
             {collapsedView.unit !== '' && <span className="u">{collapsedView.unit}</span>}
           </div>
-          {/* 激励语带上沿：1px 全宽渐变分隔线（零布局高度，样式见 .wg-motto-rule） */}
+          {/* 激励语带上沿：3px 全宽渐变分隔线（样式见 .wg-motto-rule）。
+              ★ V4.25.3：本处（折叠态）保持 height:0 零布局高度 —— 折叠态 94px
+              是硬常量（28+36+30 恒等式 + check-build-geometry 双防线），
+              呼吸带只加在展开态（.wg-bd + .wg-motto-rule）。 */}
           <div className="wg-motto-rule" />
           {/* 第三带：激励语艺术字（样式见 .wg-motto）。
               ★ 硬编码、刻意不做成可配置 —— Settings 恒 6 字段契约（C1）钉死字段数，
@@ -1307,7 +1310,10 @@ function App(): JSX.Element {
         )}
       </div>
 
-      {/* 激励语上沿：1px 全宽渐变分隔线（V4.25，零布局高度，样式见 .wg-motto-rule） */}
+      {/* 激励语上沿：3px 全宽渐变分隔线（V4.25，样式见 .wg-motto-rule）。
+          ★ V4.25.3：展开态由 `.wg-bd + .wg-motto-rule` 给出 6px 呼吸带 ——
+          分隔线与激励语之间留出 4.9px（改前仅 1.9px，几乎贴着字）。
+          6px 计入 report() 求和 → 窗口自动长高，不会裁切。 */}
       <div className="wg-motto-rule" />
 
       {/* V4.20：激励语艺术字条带 —— 放在主体（.wg-bd）与底栏（.wg-ft）之间。

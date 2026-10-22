@@ -724,6 +724,33 @@
   flex: none;
   position: relative;
 }
+/* ★ V4.25.3 展开态：分隔线与激励语之间加一条 6px 呼吸带（用户反馈「有点近」）
+ *
+ * 【为什么是 6px】展开态字号 22px 而行盒与折叠态统一 30px，
+ *   文字在行盒内的上余量只剩 (30−23.2)/2 ≈ 3.4px；
+ *   分隔线原本**压在 .wg-bd 与 .wg-motto 的边界上**（3px 线上下各切一半），
+ *   于是「线底 → 字顶」只剩 3.4 − 1.5 = **1.9px** —— 视觉上几乎贴着字。
+ *   折叠态因字号 18px、行盒同为 30px，上余量 5.5px，间距 4px，本来就宽裕。
+ *   给分隔线一条 6px 高的独立带、线画在带中央后：
+ *     线底 → 字顶 = 6/2 + 3.4 − 1.5 = **4.9px**（约 2.6 倍）
+ *   两态间距就此拉平（4px / 4.9px），不再「展开态明显更挤」。
+ *
+ * 【为什么用 height 而不是 margin】挂件高度由渲染层 report() 上报，
+ *   口径是 `children.reduce((s, el) => s + el.getBoundingClientRect().height, 0)`
+ *   —— **只算 border-box 高，不含 margin**。给 .wg-motto 加 margin-top 的话，
+ *   内容实际变高而上报值不变，窗口不会长高，多出的部分会被 .wg-root 的
+ *   overflow:hidden **静默裁掉**（V4.21 的事故模式：折叠态激励语整条不见）。
+ *   改 height 会被求和计入 → 窗口自动长高 → 安全。
+ *
+ * 【为什么只命中展开态】用相邻兄弟选择器 `.wg-bd + .wg-motto-rule`：
+ *   两个展开态分支（快捷添加 / 常驻）的 rule 都紧跟在 .wg-bd 之后；
+ *   折叠态的 rule 在 .wg-collapsed 内、前一个是 .wg-info-band，天然不命中 ——
+ *   折叠态 94px 是硬常量（28+36+30 恒等式 + check-build-geometry 双道防线），
+ *   绝不能动。
+ */
+.wg-bd + .wg-motto-rule {
+  height: 6px;
+}
 .wg-motto-rule::before {
   content: '';
   position: absolute;

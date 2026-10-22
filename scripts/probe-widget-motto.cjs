@@ -397,6 +397,11 @@ const measureScript = `
       boxW: +box.width.toFixed(2),
       lineRects: rects.length,
       inkW: +rng.getBoundingClientRect().width.toFixed(2),
+      /* ★ V4.25.3：墨迹（Range 行盒）上沿 —— 用于实测「分隔线底 → 激励语字顶」
+         的真实间距。原先只量了盒高与宽度，间距只能靠算，
+         而「线到字到底挨不挨」正是用户实机反馈的那一条，只能实测。 */
+      inkTop: +rng.getBoundingClientRect().top.toFixed(2),
+      inkBottom: +rng.getBoundingClientRect().bottom.toFixed(2),
       scrollW: motto.scrollWidth,
       clientW: motto.clientWidth,
       scrollH: motto.scrollHeight,
@@ -435,6 +440,9 @@ const measureScript = `
       infoTop: info ? +info.getBoundingClientRect().top.toFixed(2) : null,
       infoBottom: info ? +info.getBoundingClientRect().bottom.toFixed(2) : null,
       mottoRuleH: rule ? +rule.getBoundingClientRect().height.toFixed(2) : null,
+      /* ★ V4.25.3：分隔线带的顶/高（线画在带中央，3px 居中） */
+      mottoRuleTop: rule ? +rule.getBoundingClientRect().top.toFixed(2) : null,
+      mottoRuleH2: rule ? +rule.getBoundingClientRect().height.toFixed(2) : null,
       mottoH: m ? +m.getBoundingClientRect().height.toFixed(2) : null,
       mottoTop: m ? +m.getBoundingClientRect().top.toFixed(2) : null,
       mottoBottom: m ? +m.getBoundingClientRect().bottom.toFixed(2) : null
@@ -452,7 +460,8 @@ const measureScript = `
       rootBottom: +root.getBoundingClientRect().bottom.toFixed(2),
       mottoIdx: children.findIndex((el) => el.classList.contains('wg-motto')),
       ftIdx: children.findIndex((el) => el === ft),
-      mottoRuleH: rule ? +rule.getBoundingClientRect().height.toFixed(2) : null
+      mottoRuleH: rule ? +rule.getBoundingClientRect().height.toFixed(2) : null,
+      mottoRuleTop: rule ? +rule.getBoundingClientRect().top.toFixed(2) : null
     }
   }
   return JSON.stringify(out)
@@ -484,6 +493,9 @@ async function main() {
   const hasRuleZeroH = /\.wg-motto-rule\s*\{[^}]*height:\s*0[;}]/.test(widgetText)
   const hasRuleLine = /\.wg-motto-rule::?before\s*\{[^}]*var\(--grad-motto\)/.test(widgetText)
   const hasRuleLineH = /\.wg-motto-rule::?before\s*\{[^}]*height:\s*3px/.test(widgetText)
+  /* ★ V4.25.3：展开态呼吸带必须落在产物里（.wg-bd + .wg-motto-rule → 6px）。
+     少这一条，探针会量到「间距 1.9px」的旧形态并给出假绿。 */
+  const hasRuleBreath = /\.wg-bd\s*\+\s*\.wg-motto-rule\s*\{[^}]*height:\s*6px/.test(widgetText)
   const hasColumn = /\.wg-collapsed\s*\{[^}]*flex-direction:\s*column/.test(widgetText)
   const hasGradient = /linear-gradient\(100deg/.test(widgetText)
   /* 艺术字四层验货（V4.25，参数照抄设计稿第 4 节；V4.25.2 起全部令牌化）：
@@ -547,6 +559,7 @@ async function main() {
     !hasRuleZeroH ||
     !hasRuleLine ||
     !hasRuleLineH ||
+    !hasRuleBreath ||
     !hasColumn ||
     !hasGradient ||
     !hasGradMotto ||
@@ -564,7 +577,7 @@ async function main() {
     !hasExitWiring
   ) {
     throw new Error(
-      `widget/v3 css 缺少 V4.25/V4.24 规则（motto=${hasMottoRule}, collapsedMotto=${hasCollapsedMottoRule}, ctxBand=${hasCtxBandRule}, infoBand=${hasInfoBandRule}, ruleZeroH=${hasRuleZeroH}, ruleLine=${hasRuleLine}, ruleLineH=${hasRuleLineH}, column=${hasColumn}, gradient=${hasGradient}, gradMotto=${hasGradMotto}, textStroke=${hasTextStroke}, mottoBefore=${hasMottoBefore}, mottoBeforeGrad=${hasMottoBeforeGrad}, mottoTokens=${hasMottoTokens}, brandDeep=${hasBrandDeep}, caret=${hasCaretRule}, caretFlip=${hasCaretFlip}, enterKf=${hasEnterKf}, exitKf=${hasExitKf}, caretKf=${hasCaretKf}, enterWiring=${hasEnterWiring}, exitWiring=${hasExitWiring}）—— 量的是旧样式，结论作废，中止`
+      `widget/v3 css 缺少 V4.25/V4.24 规则（motto=${hasMottoRule}, collapsedMotto=${hasCollapsedMottoRule}, ctxBand=${hasCtxBandRule}, infoBand=${hasInfoBandRule}, ruleZeroH=${hasRuleZeroH}, ruleLine=${hasRuleLine}, ruleLineH=${hasRuleLineH}, ruleBreath=${hasRuleBreath}, column=${hasColumn}, gradient=${hasGradient}, gradMotto=${hasGradMotto}, textStroke=${hasTextStroke}, mottoBefore=${hasMottoBefore}, mottoBeforeGrad=${hasMottoBeforeGrad}, mottoTokens=${hasMottoTokens}, brandDeep=${hasBrandDeep}, caret=${hasCaretRule}, caretFlip=${hasCaretFlip}, enterKf=${hasEnterKf}, exitKf=${hasExitKf}, caretKf=${hasCaretKf}, enterWiring=${hasEnterWiring}, exitWiring=${hasExitWiring}）—— 量的是旧样式，结论作废，中止`
     )
   }
   log(`CSS 验货通过（WIDGET_COLLAPSED_H=${COLLAPSED_H}, WIDGET_MAX_H=${MAX_H}，读自 src/lib/widgetBounds.ts）`)
@@ -869,10 +882,36 @@ html, body {
       const e = rows.expanded.withMotto
       const ee = e.expanded
       check(`展开态：激励语夹在 .wg-bd 与 .wg-ft 之间（下标 motto=${ee.mottoIdx}, ft=${ee.ftIdx}）`, ee.mottoIdx > 0 && ee.mottoIdx < ee.ftIdx)
-      check(`展开态：.wg-motto-rule 零布局高度（实测 ${ee.mottoRuleH}）`, ee.mottoRuleH === 0)
+      // ★ V4.25.3：展开态的 rule 由「零布局高度」改为 6px 呼吸带
+      //   （.wg-bd + .wg-motto-rule），把分隔线与激励语之间的间距拉开。
+      //   折叠态仍是 0（94px 硬常量，见上方折叠态判据）。
+      check(`展开态：.wg-motto-rule 呼吸带 6px（实测 ${ee.mottoRuleH}）`, ee.mottoRuleH === 6)
       check(`展开态：与 .wg-bd 不重叠（motto.top ${e.motto.top} ≥ bd.bottom ${ee.bdBottom}）`, e.motto.top >= ee.bdBottom - 0.01)
       check(`展开态：与 .wg-ft 不重叠（motto.bottom ${e.motto.bottom} ≤ ft.top ${ee.ftTop}）`, e.motto.bottom <= ee.ftTop + 0.01)
       check(`展开态：底栏是最后一个子元素且贴在根底（ft.bottom ${ee.ftBottom} ≈ root.bottom ${ee.rootBottom}）`, ee.ftIsLast && Math.abs(ee.ftBottom - ee.rootBottom) <= 0.01)
+
+      /* ★ V4.25.3 用户诉求本体的量化判据：「分隔线底 → 激励语字顶」的实测间距。
+       * 怎么算：线是 .wg-motto-rule::before 画的 3px 绝对定位线，居中于 rule 带
+       *   （top:50% + translateY(-50%)），故
+       *     线底 = rule.top + rule 高/2 + 1.5
+       *   字顶取 Range 行盒上沿（motto.inkTop）—— 楷体墨迹顶比行盒顶略低，
+       *   但行盒顶是唯一可稳定复现的量，故以它为准并配阴性对照。
+       * 阈值取 3px：改前实测仅 1.9px（几乎贴着字），改后应 ≥ 3px；
+       * 另一条判据要求「展开态不比折叠态更挤」—— 折叠态 94px 不可动，
+       *   只能靠展开态加呼吸带来追平。 */
+      const lineBottomOf = (ruleTop, ruleH) => ruleTop + ruleH / 2 + 1.5
+      const gapCollapsed = lineBottomOf(cc.mottoRuleTop, cc.mottoRuleH)
+      const gapExpanded = lineBottomOf(ee.mottoRuleTop, ee.mottoRuleH)
+      const gapC = +(rows.collapsed.withMotto.motto.inkTop - gapCollapsed).toFixed(2)
+      const gapE = +(e.motto.inkTop - gapExpanded).toFixed(2)
+      check(
+        `V4.25.3：展开态「分隔线底 → 字顶」间距 ≥ 3px（实测 ${gapE}px，改前 1.9px）`,
+        gapE >= 3
+      )
+      check(
+        `V4.25.3：展开态间距不小于折叠态（展开 ${gapE}px vs 折叠 ${gapC}px）`,
+        gapE >= gapC - 0.5
+      )
       // 展开态总高上限：按「WIDGET_MAX_H 减余量」判定，而不是写死 465/469 这种字面量 ——
       // 判据要能扛住「内容自然长高/长矮」而不必每次改探针，但也不能松成
       // 「≤ 490 就算过」（那等于没有护栏：撞上上限的瞬间底栏就被裁掉了）。
@@ -884,11 +923,17 @@ html, body {
         e.fitH <= MAX_H - EXPANDED_HEADROOM
       )
 
-      // 阴性对照：高度差恰为激励语带行高（证明数字是激励语带来的，不是骨架自带的）
+      // 阴性对照：高度差恰为「激励语带 + 其上沿呼吸带」（证明数字是激励语带来的，不是骨架自带的）
       const dc = rows.collapsed.withMotto.fitH - rows.collapsed.withoutMotto.fitH
       check(`阴性对照：折叠态高度差 = 30（实测 ${dc}；不带激励语时 ${rows.collapsed.withoutMotto.fitH} = 28+36）`, dc === 30)
       const de = rows.expanded.withMotto.fitH - rows.expanded.withoutMotto.fitH
-      check(`阴性对照：展开态高度差 = 30（实测 ${de}；两态激励语带盒高统一 30px）`, de === 30)
+      // ★ V4.25.3：展开态多了 6px 呼吸带（.wg-motto-rule），故差值 = 30 + 呼吸带高。
+      //   期望值**跟着结构写**（而不是写死 36）：结构再变（如呼吸带调 8px），
+      //   这条判据会自动跟着对，而不会变成一个需要人记得改的魔数。
+      check(
+        `阴性对照：展开态高度差 = 30 + 呼吸带 ${ee.mottoRuleH} = ${30 + ee.mottoRuleH}（实测 ${de}；激励语带盒高两态统一 30px）`,
+        de === 30 + ee.mottoRuleH
+      )
       check(`阴性对照：不带激励语时折叠态回到 64（实测 ${rows.collapsed.withoutMotto.fitH}）`, rows.collapsed.withoutMotto.fitH === 64)
 
       // 字体命中（楷体族）：平台字体证据优先，拿不到时用 fonts.check 兜底

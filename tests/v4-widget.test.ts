@@ -967,6 +967,44 @@ describe('V4.20 · 挂件激励语「为了没有泪水的明天」（静态源�
     expect(cssRule(widgetCss, '.wg-motto-rule::before')).toMatch(/background:\s*var\(--grad-motto\)/)
   })
 
+  it('★ V4.25.3 展开态呼吸带：分隔线与激励语拉开间距，折叠态 94px 恒等式不受影响', () => {
+    // 用户实机反馈「展开态激励语与分割线距离有点近」。
+    // 根因是结构性的：展开态字号 22px 而行盒与折叠态统一 30px，
+    // 文字在行盒内的上余量只剩约 3.4px；分隔线原本压在 .wg-bd 与 .wg-motto
+    // 的边界上（3px 线上下各切一半），于是「线底 → 字顶」只剩 1.9px。
+    // 折叠态因字号 18px，余量 5.5px，间距 4px，本来就宽裕。
+    //
+    // 修法：给展开态的分隔线一条 6px 高的独立带，线画在带中央 →
+    // 间距 6/2 + 3.4 − 1.5 = 4.9px（探针实测 5.5px），两态就此拉平。
+
+    // ① 基类仍是零布局高度 —— 折叠态用
+    expect(cssRule(widgetCss, '.wg-motto-rule')).toMatch(/height:\s*0/)
+    // ② 展开态由相邻兄弟选择器给出 6px 呼吸带
+    const breath = cssRule(widgetCss, '.wg-bd + .wg-motto-rule')
+    expect(breath).toMatch(/height:\s*6px/)
+    // ③ ★ 折叠态的 rule 前面是 .wg-info-band，折叠态**根本没有 .wg-bd**，
+    //    故 `.wg-bd +` 永不命中它 —— 94px 恒等式（28+36+30）分毫不受影响。
+    //    这条断言是「呼吸带不得误伤折叠态」的唯一机械保障：
+    //    哪天有人把折叠态也加上 .wg-bd 或改用别的选择器，这里立刻红。
+    //    ⚠️ 必须匹配 className 属性而不是裸 'wg-bd' 字样 —— 注释里提到
+    //    「呼吸带只加在展开态（.wg-bd + .wg-motto-rule）」是合法叙述，
+    //    按裸字样匹配会把注释当成结构（曾据此误判一次）。
+    expect(
+      collapsedBranch,
+      '折叠态分支不应出现 className="wg-bd"，否则会误命中呼吸带选择器'
+    ).not.toContain('className="wg-bd"')
+    // ④ 折叠态恒等式仍然成立（28 + 36 + 0 + 30 = 94）
+    const ctxH = Number(cssRule(widgetCss, '.wg-ctx-band').match(/height:\s*(\d+)px/)![1])
+    const infoH = Number(cssRule(widgetCss, '.wg-info-band').match(/height:\s*(\d+)px/)![1])
+    const mottoH = Number(cssRule(widgetCss, '.wg-motto').match(/(?:^|[\s;{])height:\s*(\d+)px/)![1])
+    expect(ctxH + infoH + mottoH).toBe(WIDGET_COLLAPSED_H)
+    // ⑤ 呼吸带必须用 height 而非 margin：挂件高度口径 report() 只算
+    //    getBoundingClientRect().height（border-box），**不含 margin** ——
+    //    用 margin 会导致内容变高而上报值不变 → 被 .wg-root 的 overflow:hidden
+    //    静默裁掉（V4.21 事故模式：折叠态激励语整条不见）。
+    expect(breath, '呼吸带不得用 margin（不进 report() 求和，会导致裁切）').not.toMatch(/margin/)
+  })
+
   it('★ 单行兜底：nowrap + fit-content + ellipsis，且无横向 padding（不平移渐变）', () => {
     const motto = cssRule(widgetCss, '.wg-motto')
     expect(motto).toMatch(/white-space:\s*nowrap/)
@@ -1069,7 +1107,8 @@ describe('V4.20 · 挂件激励语「为了没有泪水的明天」（静态源�
       expect(bd, `${name} 应有 .wg-bd`).toBeGreaterThan(-1)
       expect(motto, `${name} 应有激励语`).toBeGreaterThan(bd)
       expect(motto).toBeLessThan(ft)
-      // ★ V4.25：激励语上沿一根零布局高度渐变分隔线与其余部分分隔
+      // ★ V4.25：激励语上沿一根渐变分隔线与其余部分分隔；
+      //   V4.25.3 起展开态那条线带 6px 呼吸带（折叠态仍零布局高度）
       expect(branch.indexOf('className="wg-motto-rule"'), `${name} 应有 .wg-motto-rule`)
         .toBeGreaterThan(bd)
       expect(branch.indexOf('className="wg-motto-rule"')).toBeLessThan(motto)
