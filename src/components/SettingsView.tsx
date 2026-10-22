@@ -2449,7 +2449,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
           </div>
         </div>
 
-        {/* 打赏对话框（V4.27）：二维码静态打进产物，见 src/assets/donate-qr.png */}
+        {/* 打赏对话框（V4.27）：二维码静态打进产物，见 src/assets/donate-qr.jpg */}
         <DonateDialog open={donateOpen} onClose={() => setDonateOpen(false)} />
       </div>
 

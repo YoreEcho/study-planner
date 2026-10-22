@@ -5,7 +5,7 @@
  *  1. 安装完成后首次启动（NSIS 落 `.fresh-install` 标记 → 主进程 consume → App.tsx 弹出）；
  *  2. 设置页「常规」页签的「支持作者」卡片（随时可再打开）。
  *
- * ★ 二维码走 vite 静态导入打进产物（src/assets/donate-qr.png）——
+ * ★ 二维码走 vite 静态导入打进产物（src/assets/donate-qr.jpg）——
  *   与院校图 / 主题图（userData + IPC 读取）不同，它是应用自带资源，
  *   不依赖任何用户数据，放进 asar 才是正确归属。
  * ★ C1 无涉：不新增 Settings 数据字段；「是否已弹」由安装器标记文件驱动，
@@ -17,7 +17,7 @@ import Dialog from '@mui/material/Dialog'
 import DialogActions from '@mui/material/DialogActions'
 import DialogContent from '@mui/material/DialogContent'
 import DialogTitle from '@mui/material/DialogTitle'
-import qrUrl from '../assets/donate-qr.png'
+import qrUrl from '../assets/donate-qr.jpg'
 
 export interface DonateDialogProps {
   open: boolean

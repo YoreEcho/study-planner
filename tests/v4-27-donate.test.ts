@@ -123,10 +123,10 @@ describe('V4.27 · 打赏全链路接线（preload / 渲染层 / 主进程 / NSI
     expect(settingsView).toContain('<DonateDialog')
   })
 
-  it('二维码静态资源存在且是合法 PNG（Magic Number）', () => {
-    const p = path.join(REPO, 'src', 'assets', 'donate-qr.png')
-    expect(fs.existsSync(p), 'src/assets/donate-qr.png 必须存在').toBe(true)
-    const head = fs.readFileSync(p).subarray(0, 8)
-    expect(head.toString('hex')).toBe('89504e470d0a1a0a')
+  it('二维码静态资源存在且是合法 JPEG（Magic Number）', () => {
+    const p = path.join(REPO, 'src', 'assets', 'donate-qr.jpg')
+    expect(fs.existsSync(p), 'src/assets/donate-qr.jpg 必须存在').toBe(true)
+    const head = fs.readFileSync(p).subarray(0, 3)
+    expect(head.toString('hex')).toBe('ffd8ff')
   })
 })
