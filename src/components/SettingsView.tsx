@@ -29,6 +29,7 @@ import List from '@mui/material/List'
 import ListItem from '@mui/material/ListItem'
 import IconButton from '@mui/material/IconButton'
 import Tooltip from '@mui/material/Tooltip'
+import DonateDialog from './DonateDialog'
 import PlayArrowIcon from '@mui/icons-material/PlayArrow'
 import AddIcon from '@mui/icons-material/Add'
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline'
@@ -300,6 +301,10 @@ const SettingsView: React.FC<SettingsViewProps> = ({
   // ===== 当前页签 =====
   // ★ V4.11：初值取 initialTab（挂件 ⚙ 用它落在「常规」页）
   const [tab, setTab] = useState<SettingsTab>(initialTab)
+
+  // ===== 打赏对话框（V4.27）=====
+  // gen 页签「支持作者」卡片的入口态；安装首启弹窗走 App.tsx，两边共用同一个组件
+  const [donateOpen, setDonateOpen] = useState(false)
 
   /**
    * ★ V4.11：滚动定位到指定分区（挂件 ⚙ → 常规页「桌面挂件」分区）。
@@ -2414,11 +2419,38 @@ const SettingsView: React.FC<SettingsViewProps> = ({
 
             <Divider sx={{ my: 1.5 }} />
 
+            {/* ---------- 支持作者（打赏，V4.27） ---------- */}
+            <div className="sec" id="sec-donate">
+              <div className="sec-t">
+                <span>支持作者</span>
+                <span className="sp" />
+                <span className="sub">打赏完全自愿，不影响任何功能</span>
+              </div>
+              <div className="panel">
+                <div className="set-row">
+                  <span className="lb">
+                    <span className="t">请作者喝一杯</span>
+                    <span className="d">
+                      如果这个应用帮到了你，欢迎微信扫一扫打赏一笔 —— 金额随意，心意最重要。
+                    </span>
+                  </span>
+                  <span className="ctl">
+                    <Button size="small" variant="contained" onClick={() => setDonateOpen(true)}>
+                      打赏
+                    </Button>
+                  </span>
+                </div>
+              </div>
+            </div>
+
             <div className="tip">
               <b>提示：</b>本页为 v3 预览稿；提醒、数据备份、格言收藏、关于等内容已并入「常规」页，可在左侧导航切换查看。
             </div>
           </div>
         </div>
+
+        {/* 打赏对话框（V4.27）：二维码静态打进产物，见 src/assets/donate-qr.png */}
+        <DonateDialog open={donateOpen} onClose={() => setDonateOpen(false)} />
       </div>
 
       {/* ===================== 底部状态栏 ===================== */}

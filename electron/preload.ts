@@ -125,7 +125,11 @@ const V3_INVOKE_CHANNELS = [
   // V4.18 第 2 期：软科三榜年度同步（主进程唯一出网点）。渲染层 CSP 是 default-src
   // self，fetch 会被拦，故同步只能放主进程用 net.fetch 跑；失败静默降级保留原文件。
   'ranking:sync',
-  'ranking:status'
+  'ranking:status',
+  // V4.27 打赏：安装完成标记的一次性消费。NSIS 每次安装结束在安装目录落
+  // .fresh-install 标记，应用启动后渲染层调一次本通道 → 主进程读删并返回是否命中
+  // → 命中则弹打赏窗。放 V3 清单：25 项冻结区不新增（C2）。
+  'app:consumeInstallDonateFlag'
 ] as const
 
 /** M→R 事件通道白名单（V2：2 → 3 个；冻结契约，同上） */

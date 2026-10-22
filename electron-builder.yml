@@ -46,3 +46,7 @@ nsis:
   deleteAppDataOnUninstall: false  # 卸载保留 userData JSON 数据
   runAfterFinish: true
   artifactName: study-planner-setup-${version}.${ext}
+  # ★ V4.27 打赏弹窗：每次安装结束在 $INSTDIR 落 .fresh-install 标记，
+  #   应用首启消费（读删一次）后弹出打赏对话框（用户决策：含覆盖升级每次都弹）。
+  #   宏实现见 build/installer.nsh；标记文件名与 electron/installMarker.ts 必须一致。
+  include: build/installer.nsh

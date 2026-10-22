@@ -46,6 +46,7 @@ import { isValidDateStr, todayStr } from '../src/lib/dateUtils'
 import { parseByExt, type OcrRouteOptions } from './parser'
 import type { TesseractRuntimePaths } from './main'
 import { getAutoLaunch, setAutoLaunch } from './autoLaunch'
+import { consumeInstallDonateFlag } from './installMarker'
 import { cancelOcr } from './parser/imageParser'
 import { extract } from './ruleEngine'
 import { parseCourseTable } from './courseTableParser'
@@ -745,6 +746,11 @@ export function registerIpcHandlers(deps: IpcDeps): void {
     if (typeof enabled !== 'boolean') throw new Error('enabled 必须为布尔值')
     return setAutoLaunch(enabled)
   })
+
+  // ===== V4.27：打赏弹窗的安装标记消费（1 个；读删一次性，dev 恒 false）=====
+  handle('app:consumeInstallDonateFlag', (): boolean =>
+    consumeInstallDonateFlag(app.getPath('exe'), app.isPackaged)
+  )
 
   // ===== V2：ocr:cancel（1 个；taskId 语义校验，取消当前 OCR worker）=====
   handle('ocr:cancel', (raw: unknown): { ok: true } => {

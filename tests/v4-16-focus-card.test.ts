@@ -423,12 +423,13 @@ describe('IPC 三侧：focus:* 通道', () => {
     return Array.from(body.matchAll(/'([^']+)'/g)).map((x) => x[1]!)
   }
 
-  it('★ I4 V3_INVOKE_CHANNELS 含 focus:add / focus:list（现 51 项），冻结契约不动', () => {
+  it('★ I4 V3_INVOKE_CHANNELS 含 focus:add / focus:list（现 52 项），冻结契约不动', () => {
     const v3 = extractPreloadList('V3_INVOKE_CHANNELS')
     expect(v3).toContain('focus:add')
     expect(v3).toContain('focus:list')
     // 49 → 51：V4.18 第 2 期新增软科三榜同步 ranking:sync / ranking:status
-    expect(v3).toHaveLength(51)
+    // 51 → 52：V4.27 打赏新增 app:consumeInstallDonateFlag
+    expect(v3).toHaveLength(52)
     // 冻结契约一个字符都不能动
     expect(extractPreloadList('INVOKE_CHANNELS')).toHaveLength(25)
     expect(extractPreloadList('EVENT_CHANNELS')).toHaveLength(3)

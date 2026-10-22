@@ -319,6 +319,13 @@ export const appGetAutoLaunch = (): Promise<boolean> => invokeTyped<boolean>('ap
 export const appSetAutoLaunch = (enabled: boolean): Promise<boolean> =>
   invokeTyped<boolean>('app:setAutoLaunch', { enabled })
 
+/**
+ * V4.27 打赏：消费「安装完成」标记（NSIS 每次安装落在安装目录的 .fresh-install）。
+ * 返回 true = 应弹打赏窗；主进程读后即删（一次性）。dev 态恒 false。
+ */
+export const appConsumeInstallDonateFlag = (): Promise<boolean> =>
+  invokeTyped<boolean>('app:consumeInstallDonateFlag')
+
 // ===== V3 · 窗口控制 win:*（4 个；自绘标题栏用）=====
 
 /** 最小化主窗口 */

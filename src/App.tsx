@@ -66,7 +66,8 @@ import {
   themeImageUrl,
   winClose,
   winMinimize,
-  winToggleMaximize
+  winToggleMaximize,
+  appConsumeInstallDonateFlag
 } from './ipc'
 /**
  * V4：前沿方向的专业无关兜底 —— 仅在首帧（`disc:get` 返回前）避免右栏空白。
@@ -97,6 +98,7 @@ import {
 import type { RightCardKey } from './lib/rightRail'
 import CountdownSection from './components/CountdownSection'
 import EntryDialog from './components/EntryDialog'
+import DonateDialog from './components/DonateDialog'
 import SettingsView from './components/SettingsView'
 import ImportWizard from './components/ImportWizard'
 import { ScheduleImportWizard } from './components/ScheduleImport'
@@ -204,6 +206,23 @@ const App: React.FC = () => {
     return () => {
       mq.removeEventListener('change', onChange)
     }
+  }, [])
+
+  // ===== V4.27 打赏：安装完成后首启弹一次 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  // NSIS 每次安装（含覆盖升级，用户决策 2026-10-22）结束都在安装目录落
+  // .fresh-install 标记；这里启动时消费一次（主进程读后即删），命中则弹窗。
+  // 设置 → 常规 → 支持作者 的卡片是第二个入口，随时可再打开同一个对话框。
+  // catch 吞掉：标记消费失败不该影响应用启动。
+  const [donate, setDonate] = useState<{ open: boolean; fromInstall: boolean }>({
+    open: false,
+    fromInstall: false
+  })
+  useEffect(() => {
+    appConsumeInstallDonateFlag()
+      .then((hit) => {
+        if (hit) setDonate({ open: true, fromInstall: true })
+      })
+      .catch(() => {})
   }, [])
 
   /**
@@ -976,6 +995,13 @@ const App: React.FC = () => {
           onClose={() => setEntryDialog({ open: false, initial: null })}
           onSaved={refreshAll}
           onSnackbar={showSnackbar}
+        />
+
+        {/* ===== Dialog 挂载：打赏（V4.27，安装首启 + 设置页入口共用） ===== */}
+        <DonateDialog
+          open={donate.open}
+          fromInstall={donate.fromInstall}
+          onClose={() => setDonate((d) => ({ ...d, open: false }))}
         />
 
         {/* ===== Dialog 挂载：设置 ===== */}
