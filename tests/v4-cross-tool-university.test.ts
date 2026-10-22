@@ -10,7 +10,6 @@
  * 隔离：全程走 STUDY_PLANNER_TEST_ROOT，真实 %APPDATA%/study-planner 只读断言不被碰。
  */
 import fs from 'node:fs'
-import os from 'node:os'
 import path from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { createRequire } from 'node:module'
