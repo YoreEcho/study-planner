@@ -882,14 +882,18 @@ describe('V4.20 · 挂件激励语「为了没有泪水的明天」（静态源�
     //   退行书而非黑体），放在 Kaiti SC / 楷体 之后、PingFang SC 之前
     expect(motto).toContain('"STXingkai"')
     expect(motto).toContain('"Xingkai SC"')
-    // ① 渐变填充：V4.25 起改引 v3.css 的 --grad-motto —— 五段不对称流光
-    //   （深 → 主 → 高光(52%) → 主 → 深），52% 处 #7BA3DC 是同色相提亮停靠点，
-    //   不是新色相（设计稿风险⑥：刻度外值仅此一类）
+    // ① 渐变填充：V4.25 起改引 v3.css 的 --grad-motto ——
+    //   ★ V4.25.4 起为三段单向（深 0% → 主 50% → 高光 100%）：
+    //     旧五段对称脉冲的近黑端占 72% 跨度、高光仅 12%，9 字里只有中间 1 字沾光，
+    //     实机读作「黑紫实心字」，用户据此否掉；改为从左到右一路过渡、不回折。
+    //     右端 #7BA3DC 是同色相提亮停靠点，不是新色相（设计稿风险⑥：刻度外值仅此一类）
     expect(motto).toMatch(/background:\s*var\(--grad-motto\)/)
     // ★ V4.25.2：--grad-motto 本身已改为 var() 引用院校色令牌（详见下方专项断言）
     expect(v3Css).toMatch(
-      /--grad-motto:\s*linear-gradient\(\s*100deg\s*,\s*var\(--brand-deep\)\s+0%\s*,\s*var\(--brand\)\s+40%\s*,\s*var\(--motto-hl\)\s+52%\s*,\s*var\(--brand\)\s+64%\s*,\s*var\(--brand-deep\)\s+100%\s*\)/
+      /--grad-motto:\s*linear-gradient\(\s*100deg\s*,\s*var\(--brand-deep\)\s+0%\s*,\s*var\(--brand\)\s+50%\s*,\s*var\(--motto-hl\)\s+100%\s*\)/
     )
+    // 反向钉：不得回退成五段对称脉冲（五个停靠点 / 52% 高光）
+    expect(v3Css).not.toMatch(/--grad-motto:[^;]*\s+(?:40%|52%|64%)\s*,/)
     expect(motto).toMatch(/-webkit-background-clip:\s*text/)
     expect(motto).toMatch(/background-clip:\s*text/)
     expect(motto).toMatch(/-webkit-text-fill-color:\s*transparent/)
@@ -927,14 +931,14 @@ describe('V4.20 · 挂件激励语「为了没有泪水的明天」（静态源�
     // 于是只有这条分隔线与艺术字锁在中性深蓝，与挂件其余部分割裂。
     //
     // 本组断言把「同步」拆成三段钉死 —— 缺任何一段都会退化回「不随院校色」：
-    //   ① 令牌层：--grad-motto 引用院校色变量（两端深/主 + 中段高光）
+    //   ① 令牌层：--grad-motto 引用院校色变量（左端深 → 主 → 右端高光，单向）
     //   ② 注入层：applyBrandTheme 按院校色派生高光点与三层辅色并注入
     //   ③ 消费层：widget.css 只消费令牌，不再写死院校相关色值
     //   ④ fallback 必须 removeProperty —— 否则换回默认后残留上一个院校的色
 
-    // ① 令牌层
+    // ① 令牌层（V4.25.4 三段单向：深 0% → 主 50% → 高光 100%）
     expect(v3Css).toMatch(
-      /--grad-motto:\s*linear-gradient\(\s*100deg\s*,\s*var\(--brand-deep\)\s+0%\s*,\s*var\(--brand\)\s+40%\s*,\s*var\(--motto-hl\)\s+52%\s*,\s*var\(--brand\)\s+64%\s*,\s*var\(--brand-deep\)\s+100%\s*\)/
+      /--grad-motto:\s*linear-gradient\(\s*100deg\s*,\s*var\(--brand-deep\)\s+0%\s*,\s*var\(--brand\)\s+50%\s*,\s*var\(--motto-hl\)\s+100%\s*\)/
     )
     // ①b 四个辅色令牌的默认值 = V4.25.1 的写死值（fallback 状态下外观零变化）
     expect(v3Css).toMatch(/--motto-hl:\s*#7BA3DC/)

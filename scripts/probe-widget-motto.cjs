@@ -11,7 +11,7 @@
  *         （常态窗口高由常量决定；矮 1px 都会被 .wg-root 的
  *         overflow:hidden 静默裁掉激励语带 —— V4.21 起主进程虽有一道
  *         「撑高自愈」兜底，但兜底只在渲染层上报后才生效，不能当依赖）；
- *         .wg-motto-rule 是 3px 全宽渐变线（--grad-motto 五段流光）、**零布局高度**，不参与求和；
+ *         .wg-motto-rule 是 3px 全宽渐变线（--grad-motto 三段单向渐变）、**零布局高度**，不参与求和；
  *      ③ 展开态条带位置：夹在 .wg-bd 与 .wg-ft 之间，不与任一重叠，
  *         底栏仍是最后一个子元素且贴在根容器底部；总高不超 WIDGET_MAX_H(490)；
  *      ④ 艺术字真的生效：解析出的平台字体命中楷体族（KaiTi/STKaiti/楷体…），
@@ -499,14 +499,15 @@ async function main() {
   const hasColumn = /\.wg-collapsed\s*\{[^}]*flex-direction:\s*column/.test(widgetText)
   const hasGradient = /linear-gradient\(100deg/.test(widgetText)
   /* 艺术字四层验货（V4.25，参数照抄设计稿第 4 节；V4.25.2 起全部令牌化）：
-     渐变层 --grad-motto 五段（深 0% → 主 40% → 高光 52% → 主 64% → 深 100%）；
+     渐变层 --grad-motto 三段单向（深 0% → 主 50% → 高光 100%，V4.25.4 起；
+     旧五段对称脉冲的近黑端占 72% 跨度、高光仅 12%，实机读作黑紫实心字，已被否掉）；
      描边层 0.5px var(--motto-stroke)（院校深色 28%）；
      光照层 .wg-motto::before 以 attr(data-text) 复现同一层文字 + 垂直渐变
      （transparent 55% → var(--motto-hl-soft)）。
      ★ V4.25.2：--grad-motto 由写死 hex 改为 var() 引用院校色令牌，
        故此处判据改为「是否引用 var(--brand-deep)/var(--brand)/var(--motto-hl)」。 */
   const hasGradMotto =
-    /--grad-motto:\s*linear-gradient\(100deg,\s*var\(--brand-deep\)\s*0%\s*,\s*var\(--brand\)\s*40%\s*,\s*var\(--motto-hl\)\s*52%\s*,\s*var\(--brand\)\s*64%\s*,\s*var\(--brand-deep\)\s*100%\)/i.test(
+    /--grad-motto:\s*linear-gradient\(100deg,\s*var\(--brand-deep\)\s*0%\s*,\s*var\(--brand\)\s*50%\s*,\s*var\(--motto-hl\)\s*100%\)/i.test(
       v3Text
     )
   const hasTextStroke = /\.wg-motto\s*\{[^}]*-webkit-text-stroke:\s*0?\.5px\s+var\(--motto-stroke\)/.test(
@@ -546,7 +547,7 @@ async function main() {
     `  含 .wg-motto 规则：${hasMottoRule ? '是' : '否'}｜折叠态覆盖规则：${hasCollapsedMottoRule ? '是' : '否'}｜语境带 28px：${hasCtxBandRule ? '是' : '否'}｜信息带 36px：${hasInfoBandRule ? '是' : '否'}｜细线零高：${hasRuleZeroH ? '是' : '否'}｜细线渐变：${hasRuleLine ? '是' : '否'}｜细线 3px：${hasRuleLineH ? '是' : '否'}｜.wg-collapsed 纵向：${hasColumn ? '是' : '否'}｜品牌渐变：${hasGradient ? '是' : '否'}｜--brand-deep 令牌：${hasBrandDeep ? '是' : '否'}`
   )
   console.log(
-    `  V4.25 艺术字四层：--grad-motto 五段 ${hasGradMotto ? '✓' : '✗'}｜描边层 ${hasTextStroke ? '✓' : '✗'}｜光照层 attr(data-text) ${hasMottoBefore ? '✓' : '✗'}｜光照层渐变 ${hasMottoBeforeGrad ? '✓' : '✗'}｜四辅色令牌 ${hasMottoTokens ? '✓' : '✗'}`
+    `  V4.25 艺术字四层：--grad-motto 三段单向 ${hasGradMotto ? '✓' : '✗'}｜描边层 ${hasTextStroke ? '✓' : '✗'}｜光照层 attr(data-text) ${hasMottoBefore ? '✓' : '✗'}｜光照层渐变 ${hasMottoBeforeGrad ? '✓' : '✗'}｜四辅色令牌 ${hasMottoTokens ? '✓' : '✗'}`
   )
   console.log(
     `  V4.24 过渡：.wg-caret 载体 ${hasCaretRule ? '✓' : '✗'}｜折叠态 180° ${hasCaretFlip ? '✓' : '✗'}｜入场关键帧 ${hasEnterKf ? '✓' : '✗'}｜退场关键帧 ${hasExitKf ? '✓' : '✗'}｜图标翻转关键帧 ${hasCaretKf ? '✓' : '✗'}｜入场接线 ${hasEnterWiring ? '✓' : '✗'}｜退场接线 ${hasExitWiring ? '✓' : '✗'}`
@@ -833,7 +834,7 @@ html, body {
         check(`${name}：background-clip:text`, m.bgClip === 'text')
         check(`${name}：-webkit-text-fill-color 透明`, m.fillColor === 'rgba(0, 0, 0, 0)')
         check(
-          `${name}：品牌渐变五段（--grad-motto → rgb，含 52% 高光 rgb(123, 163, 220)）`,
+          `${name}：品牌渐变三段单向（--grad-motto → rgb，右端高光 rgb(123, 163, 220)）`,
           /linear-gradient\(100deg/.test(m.bgImage) &&
             m.bgImage.includes('rgb(25, 49, 95)') &&
             m.bgImage.includes('rgb(46, 90, 172)') &&
@@ -1084,15 +1085,15 @@ html, body {
         reskin.after && reskin.before && reskin.after.mottoBg !== reskin.before.mottoBg
       )
       check(
-        `V4.25.2：渐变含院校主色 ${RB}（两端 40%/64%）`,
+        `V4.25.2：渐变含院校主色 ${RB}（中点 50%）`,
         !!(reskin.after && reskin.after.mottoBg && reskin.after.mottoBg.includes(RB))
       )
       check(
-        `V4.25.2：渐变含院校深色端 ${RD}（0%/100%）`,
+        `V4.25.2：渐变含院校深色端 ${RD}（左端 0%）`,
         !!(reskin.after && reskin.after.mottoBg && reskin.after.mottoBg.includes(RD))
       )
       check(
-        `V4.25.2：渐变含院校高光点 ${RH}（52%）`,
+        `V4.25.2：渐变含院校高光点 ${RH}（右端 100%）`,
         !!(reskin.after && reskin.after.mottoBg && reskin.after.mottoBg.includes(RH))
       )
       check(
