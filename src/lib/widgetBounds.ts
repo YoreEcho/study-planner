@@ -257,6 +257,69 @@ export function reconcileWidgetCollapsed(collapsed: unknown, pos: WidgetBounds |
 
 
 /**
+ * 展开档的最小**可落盘**高度。
+ *
+ * ★ 为什么是 103 而不是 101（WIDGET_BARE_H）——
+ *   归一化链 normalizeWidgetHeight 把 `h ≤ WIDGET_COLLAPSED_H + 8`（即 ≤102）
+ *   一律压成 94（折叠档）。所以展开态若落盘 101/102，落盘后经
+ *   reconcileWidgetCollapsed 会被判成**折叠态**（flag 被反转）。
+ *   103 是「归一化后仍判为展开」的最小值。
+ */
+export const WIDGET_EXPANDED_MIN_H = WIDGET_BARE_H + 2
+
+/**
+ * 折叠/展开意图 → 应当落盘的窗口高度。
+ *
+ * ★ 这条规则解决的是「flag 与尺寸不同步」的历史坑 ━━━━━━━━━━━━━━━━━━━━━━━
+ *   折叠态 flag 只由 setCollapsed 写（唯一写者），而落盘的 widgetPos.h 又被
+ *   reconcileWidgetCollapsed 当作**权威**去反推 flag。于是：
+ *     - 折叠意图若与旧高度（展开档）一起落盘 → flag 被反推成 false
+ *     - 展开意图若与旧高度（折叠档）一起落盘 → flag 被反推成 true
+ *   修法是让 flag 与**新高度**同一次落盘；本函数给出那个「与意图自洽的高度」。
+ *
+ * @param collapsed 用户意图（折叠 = true）
+ * @param targetH 计算得到的目标高度（展开时为实测内容高换算值）
+ * @param maxH 屏幕允许的最大高度（缺省 WIDGET_MAX_H）；极小屏时按「不超屏」优先
+ */
+export function collapsedWriteHeight(collapsed: boolean, targetH: number, maxH: number = WIDGET_MAX_H): number {
+  if (collapsed) return WIDGET_COLLAPSED_H
+  const t = isFiniteNumber(targetH) ? Math.round(targetH) : WIDGET_DEFAULT_H
+  const ceiling = isFiniteNumber(maxH) && maxH > 0 ? Math.round(maxH) : WIDGET_MAX_H
+  // 下界 103 优先于屏幕上限：屏幕矮到放不下 103px 的极端场景下，
+  // 宁可略微超屏也要保住「flag 与尺寸自洽」（否则落盘即被反转）。
+  return Math.min(WIDGET_MAX_H, Math.max(WIDGET_EXPANDED_MIN_H, Math.min(ceiling, t)))
+}
+
+/**
+ * 构造「折叠/展开」这一次写盘的**自洽快照**。
+ *
+ * ★ 这是 setCollapsed 写盘时序反转 bug 的根治点 ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ *   折叠 flag 只由 setCollapsed 写；而 normalizeUiPrefs 的归一化链会用
+ *   **归一化后的 widgetPos.h** 去反推 flag（reconcileWidgetCollapsed：
+ *   「尺寸是权威，flag 只是线索」）。于是 flag 与高度若不同步落盘，
+ *   意图就会被尺寸反转：
+ *     折叠意图 + 旧高度(展开档) → 落盘 flag=false
+ *     展开意图 + 旧高度(折叠档) → 落盘 flag=true
+ *   本函数把 flag 与新高度**打包成一个对象**，让单次写盘自身自洽：
+ *   无论后续谁来读，得到的都是用户真正的意图。
+ *
+ * @param collapsed 用户意图
+ * @param x/y 目标位置（落盘的是「我们要求写入的值」而非旧值）
+ * @param h 与意图自洽的高度（走 collapsedWriteHeight 规范化）
+ */
+export function collapsedWriteSnapshot(
+  collapsed: boolean,
+  x: number,
+  y: number,
+  h: number
+): { widgetCollapsed: boolean; widgetPos: WidgetBounds } {
+  return {
+    widgetCollapsed: collapsed,
+    widgetPos: { x: Math.round(x), y: Math.round(y), w: WIDGET_DEFAULT_W, h: Math.round(h) }
+  }
+}
+
+/**
  * 窗口是否**完整落在**某块屏幕工作区内。
  *
  * ★ 这是位置记忆的关键守卫：换过显示器 / 拔掉外设后，磁盘上的旧坐标会落到

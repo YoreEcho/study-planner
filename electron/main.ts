@@ -27,6 +27,8 @@ import {
   heightFits,
   widgetMaxHeight,
   resolveCollapsedAutoFit,
+  collapsedWriteHeight,
+  collapsedWriteSnapshot,
   WIDGET_COLLAPSED_H,
   WIDGET_DEFAULT_H,
   WIDGET_DEFAULT_W,
@@ -693,9 +695,17 @@ function createWidgetOps(): WidgetOps {
       // 折叠固定 WIDGET_COLLAPSED_H；展开用实测内容高度（无实测值时由 fittedWidgetHeight 回落 420兜底）。
       // 上限走 widgetMaxHeight：min(490, 屏幕可用高 - 48)——与 autoFit 同一口径，
       // 且矮屏会自动降档。旧代码写死「屏幕高 - 48」，笔记本外接小屏时窗口会长到 700+。
+      // ★★ V4.29 展开目标高度再经 collapsedWriteHeight 收敛：它保证落盘高度
+      //   落在「归一化后仍判为展开」的区间（≥103），否则小于等于 102 会被
+      //   normalizeWidgetHeight 压回 94 → reconcileWidgetCollapsed 判成折叠态
+      //   → 刚写下的展开意图被自己的尺寸反转。
       const nextH = collapsed
         ? WIDGET_COLLAPSED_H
-        : fittedWidgetHeight(widgetContentH, win.webContents.getZoomFactor(), widgetMaxHeight(workArea))
+        : collapsedWriteHeight(
+            false,
+            fittedWidgetHeight(widgetContentH, win.webContents.getZoomFactor(), widgetMaxHeight(workArea)),
+            widgetMaxHeight(workArea)
+          )
       // 宽度锁死 320（不再取落盘的用户宽度 —— resizable:false 后那已是历史值）
       // ★ zoom 口径：这里曾硬编码 1，与 autoFit 的 getZoomFactor() 不一致，
       //   150% 缩放下展开出的窗口会比 autoFit 随后贴合的目标矮一截 → 底部露白/裁切。
@@ -706,9 +716,19 @@ function createWidgetOps(): WidgetOps {
       const maxY = workArea.y + workArea.height - nextH
       const nextY = Math.max(workArea.y, Math.min(curY, maxY))
       applyWidgetRect(win, { x: curX, y: nextY, w: WIDGET_DEFAULT_W, h: nextH })
-      // ★ 只写一次盘：先写 collapsed 再 persist（persist 会重读 prefs 并整体覆盖，
-      //   反过来写会把刚写的 flag 用旧值盖掉）
-      writeUiPrefs({ ...prefs, widgetCollapsed: collapsed })
+      // ★★★ V4.29 修「写盘时序反转」：折叠 flag 与**新高度**必须同一次落盘 ━━━
+      //   旧写法 `writeUiPrefs({...prefs, widgetCollapsed: collapsed})` 只改 flag、
+      //   不带新高度 → 归一化链拿**旧高度**当权威去反推 flag，于是：
+      //     折叠意图（旧高 441）→ 落盘 flag=false（反转成展开）
+      //     展开意图（旧高 94） → 落盘 flag=true （反转成折叠）
+      //   旧代码之所以「看起来正常」，纯粹是因为紧接着的 persistWidgetBounds 又写了
+      //   一次带新高度的 widgetPos，把 flag 纠正回来 —— 依赖两次写盘的时序巧合，
+      //   一旦中途崩溃/被别处覆盖，磁盘上的折叠态就是反的。
+      //   修法：flag 与新高度同一次落盘，让单次写盘自身自洽。
+      writeUiPrefs({
+        ...prefs,
+        ...collapsedWriteSnapshot(collapsed, curX, nextY, nextH)
+      })
       persistWidgetBounds(win)
     },
     setInputMode: (enabled: boolean) => {
