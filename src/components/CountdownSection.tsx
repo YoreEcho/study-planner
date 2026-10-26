@@ -32,7 +32,7 @@ import EditIcon from '@mui/icons-material/Edit'
 import DeleteIcon from '@mui/icons-material/DeleteOutline'
 import AddIcon from '@mui/icons-material/Add'
 import type { ImportantDay } from '../types'
-import { formatChineseDate, isValidDateStr, todayStr } from '../lib/dateUtils'
+import { diffDays, formatChineseDate, isValidDateStr, todayStr } from '../lib/dateUtils'
 import { buildCountdownItems, countdownTierLabel, resolveCountdownTier } from '../lib/countdownUrgency'
 import { daysCreate, daysDelete, daysUpdate, ipcErrorMessage } from '../ipc'
 
@@ -129,7 +129,9 @@ const handleDelete = async (): Promise<void> => {
   }
 }
 
-  /** ★ 管理弹窗列表的 remain 计算 —— 与原先内联在 map 里的实现**逐字同源**，
+  /** ★ 管理弹窗列表的 remain 计算 —— **已收敛到 lib 层**：
+   *   直接复用 `lib/dateUtils` 的 `diffDays(a, b)`（a - b 的天数差，按本地零点计算），
+   *   与 `lib/countdownUrgency` 里的用法同源；此处不再内联重算天数公式。
    *   抽成函数只为让「未过期 / 已过期」两个列表复用同一判据，不改语义。
    *
    *   ⚠️ repeatYearly 条目的 t 取 null → remain 为 NaN → 按下面的判据**永远不会
@@ -140,10 +142,7 @@ const handleDelete = async (): Promise<void> => {
   const remainOf = (d: ImportantDay): number => {
     const t = d.repeatYearly ? null : d.date
     if (!t || !isValidDateStr(t)) return Number.NaN
-    const diff = Math.round(
-      (new Date(`${t}T00:00:00`).getTime() - new Date(`${today}T00:00:00`).getTime()) / 86400000
-    )
-    return diff
+    return diffDays(t, today)
   }
 
   /** 未过期 / 已过期拆分，保持 days 原顺序（push 天然保序，与原先直接 map days 一致）。

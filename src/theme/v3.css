@@ -1096,7 +1096,6 @@ button.strength-chip:focus-visible {
   font: inherit; font-size: var(--fs-sm); font-weight: 700; color: var(--ink); cursor: pointer;
 }
 .fi-title:hover { color: var(--brand); text-decoration: underline; }
-.fi-title:hover { color: var(--brand); text-decoration: underline; }
 /* 列表底部说明（由原 .nx-note 归入，见 T06） */
 .field-note {
   font-size: var(--fs-micro); line-height: 1.6; color: var(--muted);

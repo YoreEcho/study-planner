@@ -530,14 +530,18 @@ function App(): JSX.Element {
   //   收起后立刻调 widgetSetInputMode(false) 复原「不抢焦点」。
   useEffect(() => {
     if (!quick.open) return
-    void widgetSetInputMode(true)
+    void widgetSetInputMode(true).catch((err) => {
+      console.error('[widget] set input mode failed:', err instanceof Error ? err.message : String(err))
+    })
     // 等窗口 focus 真正到手再聚焦输入框，否则首帧 focus 会落空
     const timer = window.setTimeout(() => {
       inputRef.current?.focus()
     }, 60)
     return () => {
       window.clearTimeout(timer)
-      void widgetSetInputMode(false)
+      void widgetSetInputMode(false).catch((err) => {
+        console.error('[widget] reset input mode failed:', err instanceof Error ? err.message : String(err))
+      })
     }
   }, [quick.open])
 
@@ -600,7 +604,9 @@ function App(): JSX.Element {
       // （虽然主进程有容差，但少一次 IPC 更干净）
       if (h > 0 && (force || Math.abs(h - last) > 1)) {
         last = h
-        void widgetAutoFit(h)
+        void widgetAutoFit(h).catch((err) => {
+          console.error('[widget] auto fit failed:', err instanceof Error ? err.message : String(err))
+        })
       }
     }
     // ⚠️ 窗口自身尺寸变化时**强制**上报：子元素没变，但窗口变小就意味着内容被裁了，
@@ -648,14 +654,18 @@ function App(): JSX.Element {
       switchTimerRef.current = null
       setExiting(null)
       setCollapsed(next)
-      void widgetSetCollapsed(next)
+      void widgetSetCollapsed(next).catch((err) => {
+        console.error('[widget] set collapsed failed:', err instanceof Error ? err.message : String(err))
+      })
       return
     }
     // 减少动效：动画被全局规则压没，延迟必须同步归零（见 switchExitDelay 注释）
     const delay = switchExitDelay(window.matchMedia('(prefers-reduced-motion: reduce)').matches)
     if (delay === 0) {
       setCollapsed(next)
-      void widgetSetCollapsed(next)
+      void widgetSetCollapsed(next).catch((err) => {
+        console.error('[widget] set collapsed failed:', err instanceof Error ? err.message : String(err))
+      })
       return
     }
     setExiting(next ? 'collapsed' : 'expanded')
@@ -669,7 +679,9 @@ function App(): JSX.Element {
       }
       setExiting(null)
       setCollapsed(next)
-      void widgetSetCollapsed(next)
+      void widgetSetCollapsed(next).catch((err) => {
+        console.error('[widget] set collapsed failed:', err instanceof Error ? err.message : String(err))
+      })
     }, delay)
   }, [])
 
@@ -1106,7 +1118,11 @@ function App(): JSX.Element {
           type="button"
           className="wg-icobtn"
           title="设置"
-          onClick={() => void widgetOpenSettings('settings', 'widget')}
+          onClick={() => {
+            void widgetOpenSettings('settings', 'widget').catch((err) => {
+              console.error('[widget] open settings failed:', err instanceof Error ? err.message : String(err))
+            })
+          }}
         >
           ⚙
         </button>
@@ -1353,7 +1369,15 @@ function App(): JSX.Element {
           ★ 必须传 'main'：不带参会走默认的 'settings'，点「主界面」被丢进设置页
             —— 用户反馈「主界面打开是设置界面，不是主界面」。头部 ⚙ 才是 settings。
         */}
-        <button type="button" className="wg-ft open" onClick={() => void widgetOpenSettings('main')}>
+        <button
+          type="button"
+          className="wg-ft open"
+          onClick={() => {
+            void widgetOpenSettings('main').catch((err) => {
+              console.error('[widget] open main window failed:', err instanceof Error ? err.message : String(err))
+            })
+          }}
+        >
           主界面
         </button>
       </div>

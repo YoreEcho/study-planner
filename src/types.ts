@@ -362,27 +362,6 @@ export interface OcrProgressEvent {
   message?: string
 }
 
-// ===== V2 F22 格言收藏 =====
-export interface FavoriteRecord {
-  quoteId: number
-  createdAt: string // ISO 8601
-}
-
-// ===== V2 F23 图片导入（app:importImage）=====
-export interface ImageImportResult {
-  canceled: boolean
-  savedPath?: string // 复制到 userData/theme/ 后的绝对路径
-  error?: string
-}
-
-// ===== V2 F23 OCR 进度事件（M→R：ocr:progress，主进程节流 ≤10 次/秒）=====
-export interface OcrProgressEvent {
-  taskId: string
-  stage: 'init' | 'load-lang' | 'recognize' | 'done'
-  progress: number // 0~1
-  message?: string
-}
-
 // ===== 调度槽（scheduler 纯函数产物，主进程内部 + 单测）=====
 export interface ReminderSlot {
   key: string // entryId|YYYY-MM-DD|advance|HH:mm

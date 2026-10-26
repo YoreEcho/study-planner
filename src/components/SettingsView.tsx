@@ -1877,10 +1877,16 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                       size="small"
                       variant="outlined"
                       onClick={() => {
-                        void widgetResetPos().then(() => {
-                          void widgetNotifyRefresh()
-                          onSnackbar('挂件位置已重置到默认', 'success')
-                        })
+                        void widgetResetPos()
+                          .then(() => {
+                            void widgetNotifyRefresh().catch(() => {
+                              // 挂件窗口不存在属于正常情况（懒建），不必打扰用户
+                            })
+                            onSnackbar('挂件位置已重置到默认', 'success')
+                          })
+                          .catch((err) => {
+                            onSnackbar(`重置挂件位置失败：${ipcErrorMessage(err)}`, 'error')
+                          })
                       }}
                     >
                       重置位置
@@ -2069,7 +2075,11 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                     <Button
                       size="small"
                       variant="outlined"
-                      onClick={() => void uniOpenLink('https://www.gov.cn/zhengce/content/202511/content_7048000.htm')}
+                      onClick={() => {
+                        void uniOpenLink('https://www.gov.cn/zhengce/content/202511/content_7048000.htm').catch((err) => {
+                          onSnackbar(`打开通知原文失败：${ipcErrorMessage(err)}`, 'error')
+                        })
+                      }}
                     >
                       查看通知原文
                     </Button>

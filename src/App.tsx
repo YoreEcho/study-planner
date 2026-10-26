@@ -492,6 +492,30 @@ const App: React.FC = () => {
     []
   )
 
+  /**
+   * 全局兜底：把「未被调用点 catch」的 rejection 变成用户可见的 snackbar。
+   *
+   * 背景：`src/ipc.ts` 的 invokeTyped 契约是「不 catch，错误一律由各调用点自行 catch
+   * 后再交给全局 snackbar 展示」（见 src/ipc.ts 头注释）。绝大多数调用点都照做了；
+   * 但仍存在无法就地 catch 的形态 —— 例如：
+   *   - 组件体内 `void uniOpenLink(f.url)` 这类被护栏测试钉死的调用形态；
+   *   - 把 Promise 函数直接当 React 事件回调传（Promise 被丢弃）；
+   *   - 模块顶层（非组件环境）发起的 IPC。
+   * 这些场景一旦主进程抛错，会变成 unhandled rejection，界面完全无反馈。
+   * 这里统一兜底，复用**同一个** snackbar（不新建第二套 toast 组件）。
+   */
+  useEffect(() => {
+    const onUnhandledRejection = (event: PromiseRejectionEvent): void => {
+      // 阻止默认的 console 报错噪音，统一走 snackbar
+      event.preventDefault()
+      showSnackbar(`操作失败：${ipcErrorMessage(event.reason)}`, 'error')
+    }
+    window.addEventListener('unhandledrejection', onUnhandledRejection)
+    return () => {
+      window.removeEventListener('unhandledrejection', onUnhandledRejection)
+    }
+  }, [showSnackbar])
+
   // ===== 每日格言（左栏卡片） =====
   const defaultQuote = useMemo(() => quoteOfDay(today), [today])
   const [overrideQuote, setOverrideQuote] = useState<ReturnType<typeof quoteOfDay> | null>(null)
@@ -762,9 +786,21 @@ const App: React.FC = () => {
             </IconButton>
             <WindowControls
               isMaximized={isMaximized}
-              onMinimize={winMinimize}
-              onToggleMaximize={winToggleMaximize}
-              onClose={winClose}
+              onMinimize={() => {
+                void winMinimize().catch((err) => {
+                  showSnackbar(ipcErrorMessage(err), 'error')
+                })
+              }}
+              onToggleMaximize={() => {
+                void winToggleMaximize().catch((err) => {
+                  showSnackbar(ipcErrorMessage(err), 'error')
+                })
+              }}
+              onClose={() => {
+                void winClose().catch((err) => {
+                  showSnackbar(ipcErrorMessage(err), 'error')
+                })
+              }}
             />
           </Box>
         </Box>

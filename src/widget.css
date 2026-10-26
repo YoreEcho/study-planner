@@ -23,7 +23,7 @@
   display: flex;
   flex-direction: column;
   font-size: var(--fs-md);
-  color: var(--text);
+  color: var(--ink);
   /* 宽度由窗口给，V4.2 起窗口宽度**锁死 320**（resizable:false）。
      高度由内容自然撑开，不写 height:100% —— 写死 100% 会让内容超出时被裁，
      这正是 N1 的第二个成因。窗口高度由 widget.tsx 实测内容后回报主进程贴合，
@@ -385,7 +385,7 @@
      两态的数字必须落在同一水平位置，否则切换时观感跳动。 */
   text-align: center;
   font-variant-numeric: tabular-nums;
-  color: var(--text);
+  color: var(--ink);
 }
 /* ★★ V4.10：计时中数字改用**院校品牌色** var(--brand)，不再用 --ok 绿 ━━━━━━
    用户实拍「颜色和当前院校一致」。原为 var(--ok)（#2E9E6B 固定绿）：
@@ -418,7 +418,7 @@
      .wg-btn.bordered 会覆盖成 var(--brand)。 */
   border: 1px solid transparent;
   background: var(--card);
-  color: var(--text);
+  color: var(--ink);
   font-size: var(--fs-sm);
   font-family: inherit;
   cursor: pointer;
@@ -607,8 +607,10 @@
   min-width: 0;
 }
 /* 名称：16px/700。选择器从 .wg-cd-stack .dn .nm 上提（.dn 包裹层随三带化删除）。
- * color 由 var(--text) 改引 var(--ink) —— --text 全库无定义是已知缺陷
- * （视觉稿风险⑤：计算值回退近黑 #000，并非设计令牌），本轮顺手修这一处。
+ * color 由原 --text 令牌改引 var(--ink) —— --text 全库无定义是已知缺陷
+ * （视觉稿风险⑤：计算值回退近黑 #000，并非设计令牌）。
+ * ★ V4.28 清理：本文件 5 处未定义令牌 --text 已**全部**迁至 var(--ink)，
+ *   不再残留任何 --text 引用。
  * ellipsis 三件套 + min-width:0 + flex:0 1 auto 沿用原契约不变。 */
 .wg-collapsed .nm {
   font-size: var(--fs-lg);
@@ -945,7 +947,7 @@
   font-family: inherit;
   outline: none;
   background: var(--card);
-  color: var(--text);
+  color: var(--ink);
   -webkit-app-region: no-drag;
 }
 .wg-add-inp::placeholder { color: var(--muted); }
@@ -979,7 +981,7 @@
   font-family: inherit;
   outline: none;
   background: var(--card);
-  color: var(--text);
+  color: var(--ink);
   -webkit-app-region: no-drag;
 }
 .wg-add-err { font-size: var(--fs-micro); color: #d93025; }

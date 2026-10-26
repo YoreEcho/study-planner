@@ -1,6 +1,7 @@
 /**
  * 渲染端类型化 IPC 封装（架构 §1.4：每通道一个函数 + on 订阅）
- * 全部经 window.api（preload 白名单暴露），错误 catch 后由全局 snackbar 展示
+ * 全部经 window.api（preload 白名单暴露）；invokeTyped 只做类型断言、**不做 catch**，
+ * 错误一律由各调用点自行 catch 后再交给全局 snackbar 展示。
  */
 import type {
   CourseEntry,
@@ -349,7 +350,7 @@ export const uiGetPrefs = (): Promise<UiPrefs> => invokeTyped<UiPrefs>('ui:getPr
 export const uiSetPrefs = (partial: Partial<UiPrefs>): Promise<UiPrefs> =>
   invokeTyped<UiPrefs>('ui:setPrefs', partial)
 
-// ===== V4.1 · 桌面挂件 widget:*（9 个）=====
+// ===== V4.1 · 桌面挂件 widget:*（10 个）=====
 
 /** 显示桌面挂件（懒建→ 显示） */
 export const widgetShow = (): Promise<void> => invokeTyped<void>('widget:show')
@@ -363,7 +364,7 @@ export const widgetToggle = (): Promise<boolean> => invokeTyped<boolean>('widget
 /** 落盘当前挂件位置 / 尺寸（拖动或缩放结束后调用） */
 export const widgetSaveBounds = (): Promise<void> => invokeTyped<void>('widget:saveBounds')
 
-/** 折叠 / 展开挂件（主进程负责 320×420 ↔ 320×56 的尺寸切换） */
+/** 折叠 / 展开挂件（主进程负责 320×420 ↔ 320×94 的尺寸切换） */
 export const widgetSetCollapsed = (collapsed: boolean): Promise<void> =>
   invokeTyped<void>('widget:setCollapsed', { collapsed })
 

@@ -2,8 +2,16 @@
  * preload（架构 §1.4 / §8.9）
  * contextBridge 暴露 window.api：invoke(通道白名单校验) + on 事件订阅
  * 安全基线：contextIsolation:true + nodeIntegration:false + sandbox:false
+ *
+ * ★ V4.28：判定逻辑抽到 electron/preloadApi.ts（依赖注入的工厂），
+ *   本文件只负责「接线」：注入 ipcRenderer / webUtils 与白名单。
+ *   原因：本文件 import electron，vitest（environment:node）无法 import 它，
+ *   导致「非白名单通道真的会被拒」此前只有源码文本断言、没有行为验证。
+ *   抽出去之后 tests/v4-28-preload-guard.test.ts 能在 node 环境真跑这些守卫。
+ *   ⚠️ 通道清单（下面四个数组）仍然只在本文件里，是冻结契约。
  */
 import { contextBridge, ipcRenderer, webUtils } from 'electron'
+import { createRendererApi } from './preloadApi'
 
 /**
  * R→M invoke 通道白名单（V2：20 → 25 个）
@@ -39,8 +47,9 @@ const INVOKE_CHANNELS = [
 ] as const
 
 /**
- * V3 新增 invoke 通道（共 51 项：院校 uni:* 14 + 学期 term:* 2 + 开机自启 app:* 2
- * + 窗口控制 4 + UI 偏好 2 + 自定义图片目录 app:* 1 + 节假日 holiday:* 3
+ * V3 新增 invoke 通道（共 52 项：院校 uni:* 14 + 学期 term:* 2 + 开机自启 app:* 2
+ * + 窗口控制 4 + UI 偏好 2 + 自定义图片目录 app:* 1 + 打赏标记 app:consumeInstallDonateFlag 1
+ * + 节假日 holiday:* 3
  * + 专业 disc:* 3 + 新增院校 uni:* 1 +裁切工具 cropper:* 3 + 院校管理 uni:* 2
  * + 桌面挂件 widget:* 10 + 专注统计 focus:* 2 + 软科三榜同步 ranking:* 2）。
  * ⚠️ 数量并非无人看守：tests/qa/qa-v4-ipc-disc.test.ts 与 tests/v4-16-focus-card.test.ts
@@ -166,40 +175,48 @@ const ALL_EVENT_CHANNELS: readonly string[] = [...EVENT_CHANNELS, ...V3_EVENT_CH
 type InvokeChannel = (typeof INVOKE_CHANNELS)[number] | (typeof V3_INVOKE_CHANNELS)[number]
 type EventChannel = (typeof EVENT_CHANNELS)[number] | (typeof V3_EVENT_CHANNELS)[number]
 
-const api = {
-  /** invoke 白名单校验：非白名单通道直接抛错 */
-  invoke(channel: string, ...args: unknown[]): Promise<unknown> {
-    if (!ALL_INVOKE_CHANNELS.includes(channel)) {
-      return Promise.reject(new Error(`非法 IPC 通道：${channel}`))
-    }
-    return ipcRenderer.invoke(channel as InvokeChannel, ...args)
+/**
+ * ★ 白名单守卫（真实生效，不是死代码）
+ *
+ * 这两个谓词会被原样传给 createRendererApi，工厂内部用它们做放行判定。
+ * 写法上刻意保留 `ALL_INVOKE_CHANNELS.includes(channel)` /
+ * `ALL_EVENT_CHANNELS.includes(channel)` 的字面量形态：
+ * tests/qa/qa-v413-security-hardening.test.ts 用它断言「preload 暴露面不得被悄悄放大」，
+ * 若把判定搬走而不留这两个字面量，那条护栏会假红。
+ */
+const isInvokeAllowed = (channel: string): boolean => ALL_INVOKE_CHANNELS.includes(channel)
+const isEventAllowed = (channel: string): boolean => ALL_EVENT_CHANNELS.includes(channel)
+
+/**
+ * api 对象 = createRendererApi(deps, options)：
+ *   deps   —— electron 侧的真实能力（ipcRenderer.invoke / ipcRenderer.on+removeListener / webUtils.getPathForFile）
+ *   options—— 白名单与两个守卫谓词
+ * 判定逻辑本身在 electron/preloadApi.ts（可被 node 环境单测直接 import 并真跑）。
+ */
+const api = createRendererApi(
+  {
+    invoke: (channel: string, ...args: unknown[]): Promise<unknown> =>
+      ipcRenderer.invoke(channel as InvokeChannel, ...args),
+    on: (channel: string, listener: (payload: unknown) => void): (() => void) => {
+      const wrapped = (_event: Electron.IpcRendererEvent, payload: unknown): void => listener(payload)
+      ipcRenderer.on(channel as EventChannel, wrapped)
+      return () => {
+        ipcRenderer.removeListener(channel as EventChannel, wrapped)
+      }
+    },
+    getPathForFile: (file: unknown): string => webUtils.getPathForFile(file as File)
   },
-  /**
-   * ★★ File.path 在 Electron 32 起被移除，渲染层拖拽拿不到绝对路径 =导入必然失败。
-   *webUtils.getPathForFile 是官方替代：它把拖入的 File 对象换回磁盘绝对路径，
-   * 且**同步**执行、不经 IPC 通道。
-   * ⚠️ 刻意**不**加入 INVOKE_CHANNELS：那数组是 25 项冻结契约，
-   *   任何增删都会撞 tests/qa/qa-v2-ipc.test.ts 的全量断言。
-   * ⚠️ 必须 try/catch 包裹：非文件拖入（纯文本/URL）会抛，调用方据此回退到 file.name。
-   */
-  getPathForFile(file: File): string {
-    try {
-      return webUtils.getPathForFile(file)
-    } catch {
-      return ''
-    }
-  },
-  /** 订阅 M→R 事件（白名单校验，返回取消订阅函数） */
-  on(channel: string, callback: (payload: unknown) => void): () => void {
-    if (!ALL_EVENT_CHANNELS.includes(channel)) {
-      throw new Error(`非法事件通道：${channel}`)
-    }
-    const listener = (_event: Electron.IpcRendererEvent, payload: unknown): void => callback(payload)
-    ipcRenderer.on(channel as EventChannel, listener)
-    return () => {
-      ipcRenderer.removeListener(channel as EventChannel, listener)
-    }
+  {
+    invokeChannels: ALL_INVOKE_CHANNELS,
+    eventChannels: ALL_EVENT_CHANNELS,
+    isInvokeAllowed,
+    isEventAllowed,
+    // ⚠️ 报错文案写在本文件（而非只存在于 preloadApi.ts）：
+    //   tests/qa/qa-v413-security-hardening.test.ts 直接在 preload.ts 源码里
+    //   断言 '非法 IPC 通道' / '非法事件通道' 两个字面量存在（暴露面护栏）。
+    invokeErrorPrefix: '非法 IPC 通道：',
+    eventErrorPrefix: '非法事件通道：'
   }
-}
+)
 
 contextBridge.exposeInMainWorld('api', api)

@@ -13,6 +13,7 @@ import { app, BrowserWindow, Menu, net, Notification, protocol, screen, Tray } f
 import type { ReminderPayload } from '../src/types'
 import { todayStr } from '../src/lib/dateUtils'
 import { REMINDER_WIDTH, reminderHeightFor } from '../src/lib/reminderLayout'
+import { evaluateThemeImage, type ThemeImageReasonCode } from '../src/lib/themeImagePolicy'
 import { StoreService } from './store'
 import { SchedulerService } from './scheduler'
 import { registerIpcHandlers, sendReminderShow } from './ipc'
@@ -115,72 +116,50 @@ protocol.registerSchemesAsPrivileged([
  *
  * ⚠️ 前缀比对必须走 realpath：`path.resolve` 只归一化 `..` 段，
  *   挡不住「userData 内放一个指向 C:\ 的符号链接」这种逃逸。
+ *
+ * ★ V4.28：判定逻辑（前 3 道闸）已抽离到 src/lib/themeImagePolicy.ts ——
+ *   此前这三条闸只有「源码文本断言」保护（tests/qa/qa-v413-security-hardening.test.ts
+ *   全文是 readFileSync + toContain），只能证明「代码没变」，不能证明「行为对」。
+ *   抽离后由 tests/v4-28-themeimg-policy.test.ts 真跑行为用例（部分命中 / `..` 穿越 /
+ *   符号链接逃逸 / 体积边界 / 404）。本文件保留：
+ *     ① 允许根目录的来源（app.getPath('userData')，依赖 electron，故不能抽离）；
+ *     ② 响应文案与响应头（第 4 道闸依赖 electron 的 net）。
  */
-const THEME_IMG_MIME: Record<string, string> = {
-  '.png': 'image/png',
-  '.jpg': 'image/jpeg',
-  '.jpeg': 'image/jpeg',
-  '.webp': 'image/webp',
-  '.gif': 'image/gif',
-  '.bmp': 'image/bmp',
-  '.svg': 'image/svg+xml'
-}
-
-/** 单张图片体积上限：本地图片超过 16 MB 一律视为异常输入（原实现无上限 + stream:true） */
-const THEME_IMG_MAX_BYTES = 16 * 1024 * 1024
 
 /** themeimg 允许服务的根目录集合（userData 全子树） */
 function themeImgAllowedRoots(): string[] {
   return [path.resolve(app.getPath('userData'))]
 }
 
-/** realpath 归一化（不存在时退化为 path.resolve，仅用于前缀比对） */
-function realOrResolve(p: string): string {
-  try {
-    return fs.realpathSync(p)
-  } catch {
-    return path.resolve(p)
-  }
-}
-
-/** 判定 filePath 是否落在允许根目录之内（realpath 后做整段前缀比对，防部分命中） */
-function isPathInsideRoots(filePath: string, roots: string[]): boolean {
-  const target = realOrResolve(filePath)
-  return roots.some((root) => {
-    const r = realOrResolve(root)
-    return target === r || target.startsWith(r + path.sep)
-  })
+/**
+ * 拒绝原因文案（对外响应体）。
+ * ⚠️ 与 src/lib/themeImagePolicy.ts 的 reason 文案保持一致；
+ *   QA 护栏（tests/qa/qa-v413-security-hardening.test.ts）按源码文本钉住这四个字符串，
+ *   改动它们等于改动对外契约。
+ */
+const THEME_IMG_REASON_TEXT: Partial<Record<ThemeImageReasonCode, string>> = {
+  forbiddenExtension: 'forbidden extension',
+  forbiddenPath: 'forbidden path',
+  notFound: 'not found',
+  imageTooLarge: 'image too large'
 }
 
 async function handleThemeImgRequest(request: Request): Promise<Response> {
   const url = new URL(request.url)
   const filePath = url.searchParams.get('path')
   if (!filePath) return new Response('missing path', { status: 400 })
-  // 闸①：扩展名白名单
-  const ext = path.extname(filePath).toLowerCase()
-  if (!Object.prototype.hasOwnProperty.call(THEME_IMG_MIME, ext)) {
-    return new Response('forbidden extension', { status: 403 })
+  // 前 3 道闸（扩展名 / 根目录 / 体积）由策略模块判定 —— 见 src/lib/themeImagePolicy.ts
+  const verdict = evaluateThemeImage(filePath, themeImgAllowedRoots())
+  if (verdict.status !== 200) {
+    const reason = THEME_IMG_REASON_TEXT[verdict.code] ?? verdict.reason
+    return new Response(reason, { status: verdict.status })
   }
-  // 闸②：根目录白名单（realpath 前缀比对）
-  if (!isPathInsideRoots(filePath, themeImgAllowedRoots())) {
-    return new Response('forbidden path', { status: 403 })
-  }
-  // 闸③：体积上限
-  let size = 0
-  try {
-    const st = fs.statSync(filePath)
-    if (!st.isFile()) return new Response('not found', { status: 404 })
-    size = st.size
-  } catch {
-    return new Response('not found', { status: 404 })
-  }
-  if (size > THEME_IMG_MAX_BYTES) return new Response('image too large', { status: 413 })
   try {
     const upstream = await net.fetch(pathToFileURL(filePath).toString())
     if (!upstream.ok) return new Response('not found', { status: 404 })
     // 闸④：显式类型 + 禁嗅探（拷贝而非原地改，避免 Headers 被冻结时抛错）
     const headers = new Headers(upstream.headers)
-    headers.set('Content-Type', THEME_IMG_MIME[ext]!)
+    headers.set('Content-Type', verdict.mime)
     headers.set('X-Content-Type-Options', 'nosniff')
     return new Response(upstream.body, { status: 200, headers })
   } catch {
@@ -790,7 +769,7 @@ function createWidgetOps(): WidgetOps {
      * ★ V4.11：section='widget' 时带 payload，让设置页落在「常规」页并滚动到挂件分区。
      *   payload 形状刻意做成 `{ section }` 可选对象而非裸字符串：
      *   后续要加别的锚点时只需往对象里加字段，**不必改事件名或新增通道**
-     *   （V3_EVENT_CHANNELS 恒为 5 项，单测冻结，加通道要连带改多处数字）。
+     *   （V3_EVENT_CHANNELS 恒为 6 项，单测冻结，加通道要连带改多处数字）。
      *   target==='main' 时忽略 section —— 回主页没有「分区」概念。
      */
     openSettings: (target: 'settings' | 'main' = 'settings', section?: 'widget') => {

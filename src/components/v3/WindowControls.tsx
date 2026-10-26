@@ -7,7 +7,7 @@
  * props 契约见规范 §(c) C-1。
  */
 import React from 'react'
-import { winClose, winMinimize, winToggleMaximize } from '../../ipc'
+import { winClose, winMinimize, winToggleMaximize, ipcErrorMessage } from '../../ipc'
 
 export interface WindowControlsProps {
   /** 当前是否最大化（由主进程事件同步，见 useWindowState） */
@@ -96,15 +96,18 @@ const WindowControls: React.FC<WindowControlsProps> = ({
 
 export default WindowControls
 
-/** 便捷动作组：直接封装 IPC，供不关心状态的调用方（保持 window.api 单点入口） */
+/** 便捷动作组：直接封装 IPC，供不关心状态的调用方（保持 window.api 单点入口）
+ *  注意：这里是模块顶层（非组件环境），没有 snackbar 可用，
+ *  故按 reminder.ts / widget.tsx 的既有风格落到 console.error；
+ *  若在主窗口 App.tsx 内使用，请直接用带 .catch 的包装回调。 */
 export const windowActions = {
   minimize: (): void => {
-    void winMinimize()
+    void winMinimize().catch((err) => console.error(ipcErrorMessage(err)))
   },
   toggleMaximize: (): void => {
-    void winToggleMaximize()
+    void winToggleMaximize().catch((err) => console.error(ipcErrorMessage(err)))
   },
   close: (): void => {
-    void winClose()
+    void winClose().catch((err) => console.error(ipcErrorMessage(err)))
   }
 }

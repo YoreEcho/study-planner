@@ -4,6 +4,10 @@ dist/
 dist-electron/
 release/
 release-cropper/
+# ★ 版本化打包输出（release-v5~v9 / release-cropper-v5~v8，各自近 GB）。
+#   它们只是构建产物，不该进 git；源码目录 src/、electron/ 不受影响。
+release-v*/
+release-cropper-v*/
 build/icon.ico
 assets/tessdata/*.traineddata.gz
 *.log

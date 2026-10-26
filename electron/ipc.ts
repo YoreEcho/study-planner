@@ -43,6 +43,7 @@ import type {
 import type { StoreService } from './store'
 import { MAX_TERM_WEEKS, MIN_TERM_WEEKS, isDeletable, normalizePeriodTimes, normalizeTheme, readSeedUniversityIds } from './store'
 import { isValidDateStr, todayStr } from '../src/lib/dateUtils'
+import { validateCourseEntries } from '../src/lib/courseValidation'
 import { parseByExt, type OcrRouteOptions } from './parser'
 import type { TesseractRuntimePaths } from './main'
 import { getAutoLaunch, setAutoLaunch } from './autoLaunch'
@@ -341,18 +342,30 @@ export function registerIpcHandlers(deps: IpcDeps): void {
   // ===== course（3 个）=====
   handle('course:list', (): CourseEntry[] => store.readCourses())
 
+  /**
+   * 课表整表替换（破坏性：直接覆盖 courses.json）。
+   *
+   * ★ 为什么现在补校验（V4.28 外部代码审查结论）：
+   *   此前这里是**全项目最脏的输入边界却校验最弱**的通道 —— 渲染层传来的课表数组
+   *   几乎不校验就整表写盘：
+   *     - `raw as CourseEntry[]` 是**裸断言**，条目每个字段都不可信；
+   *     - `e.id || crypto.randomUUID()`：truthy 的**非字符串** id（数字 123、对象…）
+   *       会绕过 UUID 重生成并被原样写盘；
+   *     - `weekday` 可为 0/8/99/-1/'x' → 该条目永不匹配任何一天，**静默丢失**；
+   *     - startTime/endTime/courseName/location/teacher/periodRaw/weeksRaw 全无约束。
+   *   渲染层是「用户点导入 → 整表覆盖」，一条脏数据即可毁掉整张课表，
+   *   且脏值一旦落盘，后续只会在网格里表现为「课不见了」，极难定位。
+   *
+   *   故把校验下沉到 IPC 边界（src/lib/courseValidation.ts，纯函数 + 行为单测）：
+   *   逐字段校验类型与值域 → 不合法即抛中文错误（不写盘）→ 合法才落盘。
+   *   ★ 周次铁律（硬约束 C3）：weeksRaw 只作**不透明字符串**原样透传，
+   *     绝不解析/改写/新增周次字段；周次解释只在渲染层现算。
+   */
   handle('course:replaceAll', (raw: unknown): CourseEntry[] => {
-    const entries = raw as CourseEntry[]
-    if (!Array.isArray(entries)) throw new Error('参数必须为 CourseEntry 数组')
-    const now = new Date().toISOString()
-    const normalized = entries.map((e) => ({
-      ...e,
-      id: e.id || crypto.randomUUID(),
-      createdAt: e.createdAt || now,
-      updatedAt: now
-    }))
-    store.writeCourses(normalized)
-    return normalized
+    const result = validateCourseEntries(raw)
+    if (!result.ok) throw new Error(result.error)
+    store.writeCourses(result.entries)
+    return result.entries
   })
 
   handle('course:delete', (raw: unknown): { ok: true } => {
