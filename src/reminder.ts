@@ -289,7 +289,9 @@ async function playSound(): Promise<void> {
 }
 
 // 主流程：订阅 reminder:show → 渲染 + 播声
+// ★ V4.30：`noSound` = 本次推送是「自动退场裁剪后的重绘」，不是新提醒 → 不该再「叮」一声
 onReminderShow((payload) => {
   render(payload)
+  if (payload.noSound) return
   void playSound()
 })

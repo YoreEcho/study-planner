@@ -17,6 +17,7 @@ import { evaluateThemeImage, type ThemeImageReasonCode } from '../src/lib/themeI
 import { StoreService } from './store'
 import { SchedulerService } from './scheduler'
 import { registerIpcHandlers, sendReminderShow } from './ipc'
+import { ReminderExpiryController } from './reminderExpiry'
 import { readUiPrefs, writeUiPrefs } from './uiPrefs'
 import { runDailyJobs } from './universityUpdater'
 import { getAutoLaunch } from './autoLaunch'
@@ -326,6 +327,38 @@ function showReminderWindowAtBottomRight(win: BrowserWindow): void {
   win.showInactive() // 不抢焦点
   win.setAlwaysOnTop(true, 'screen-saver')
 }
+
+/**
+ * ★ V4.30：提醒小窗**自动退场**控制器（接线处）
+ *
+ * 用户报：「有时候我上课回来，这节课已经结束了，但是提醒弹窗还在」。
+ * 根因是提醒小窗从 V4.14 上线至今**没有任何自动退场定时器**，
+ * 只有三条手动关闭路径 —— 用户直接去上课没点它，窗口就一直挂在右下角。
+ *
+ * 退场语义（按行粒度，见 src/lib/reminderExpiry.ts）：
+ *   advance 行（课前）→ 上课时刻失效；start 行（上课）→ 下课时刻失效；
+ *   到点移除该行并重绘（不播声），全部行退场才隐藏窗口。
+ *
+ * 依赖注入而非直接用 electron：控制器只 import type，运行时零 electron 依赖
+ * → vitest 可在 node 环境真跑整个退场流程（见 tests/v4-30-reminder-expiry.test.ts）。
+ */
+const reminderExpiry = new ReminderExpiryController({
+  getWindow: () => reminderWindow,
+  hideWindow: (win) => {
+    ;(win as BrowserWindow).hide()
+  },
+  resizeWindow: (win, lineCount) => {
+    // ★ 窗口 resizable:false，只有主进程能改尺寸；且必须用 setContentSize（内容区）
+    ;(win as BrowserWindow).setContentSize(REMINDER_WIDTH, reminderHeightFor(lineCount))
+  },
+  repositionWindow: (win) => {
+    // 高度变了 → 右下角坐标要重算（定位内部按 getContentSize 量，与 setContentSize 自洽）
+    showReminderWindowAtBottomRight(win as BrowserWindow)
+  },
+  sendPayload: (win, payload) => {
+    sendReminderShow(win as BrowserWindow, payload)
+  }
+})
 
 /**
  * ★ V4.6 拖出屏幕自愈：把窗口位置夹回「窗口大部分所在显示器」的工作区。
@@ -1089,6 +1122,9 @@ if (!app.requestSingleInstanceLock()) {
           reminderWindow.setContentSize(REMINDER_WIDTH, reminderHeightFor(payload.lines.length))
           showReminderWindowAtBottomRight(reminderWindow) // 内部 getContentSize() 此时已是新尺寸
           sendReminderShow(reminderWindow, payload)
+          // ★ V4.30：登记退场计划 —— 到点自动移除过期行 / 隐藏窗口
+          //   （放最后：先让渲染层收到内容，再挂定时器）
+          reminderExpiry.arm(payload)
         }
       },
       sendSystemNotification
@@ -1110,6 +1146,8 @@ if (!app.requestSingleInstanceLock()) {
   app.on('before-quit', () => {
     quitting = true
     scheduler?.stop()
+    // V4.30：撤销退场定时器（否则进程退出前定时器仍挂着）
+    reminderExpiry.clear()
     tray?.destroy()
     tray = null
   })

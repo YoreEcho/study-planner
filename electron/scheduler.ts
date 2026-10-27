@@ -42,8 +42,18 @@ function entryActiveOn(entry: PlanEntry, dateStr: string, weekday: number): bool
   return entry.specificDate === dateStr
 }
 
-/** 构造提醒行文本 */
-function buildLine(entry: PlanEntry, kind: 'advance' | 'start', advanceMinutes: number): ReminderLine {
+/**
+ * 构造提醒行文本
+ *
+ * @param courseDate 课程归属日 'YYYY-MM-DD'（V4.30 自动退场需要它算退场时刻；
+ *                   跨零点条目归属开始日）
+ */
+function buildLine(
+  entry: PlanEntry,
+  kind: 'advance' | 'start',
+  advanceMinutes: number,
+  courseDate: string
+): ReminderLine {
   const range = `${entry.startTime}-${entry.endTime}`
   const suffix = kind === 'advance' ? `（${advanceMinutes} 分钟后开始）` : '（现在开始）'
   return {
@@ -55,7 +65,9 @@ function buildLine(entry: PlanEntry, kind: 'advance' | 'start', advanceMinutes: 
     // V4.14 方案 C：结构化字段供提醒小窗左栏大字/小字分排（timeText 格式保持不变）
     startTime: entry.startTime,
     endTime: entry.endTime,
-    leadText: kind === 'advance' ? `${advanceMinutes} 分钟后` : '现在'
+    leadText: kind === 'advance' ? `${advanceMinutes} 分钟后` : '现在',
+    // V4.30：课程归属日 —— 提醒小窗据此判断「这行到点该退场了」
+    courseDate
   }
 }
 
@@ -104,7 +116,7 @@ export function computeSlots(
       date: dateStr,
       minute: entry.startTime,
       kind: 'start',
-      line: buildLine(entry, 'start', advanceMinutes)
+      line: buildLine(entry, 'start', advanceMinutes, dateStr)
     })
 
     // advance 槽：从 startMin−advanceMinutes 到 startMin（不含 start）每 5 分钟一槽
@@ -121,7 +133,7 @@ export function computeSlots(
           date: dateStr,
           minute,
           kind: 'advance',
-          line: buildLine(entry, 'advance', n)
+          line: buildLine(entry, 'advance', n, dateStr)
         })
       }
     }

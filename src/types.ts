@@ -312,11 +312,29 @@ export interface ReminderLine {
   endTime?: string
   /** 相对时间短文案：'10 分钟后' / '现在'，供卡片左栏第二行。 */
   leadText?: string
+  /**
+   * ★ V4.30：课程归属日 'YYYY-MM-DD'（周次日期；跨零点条目归属开始日）。
+   *
+   * 为什么需要它：自动退场要算「这一行到点该退场了」，必须知道是哪一天——
+   * `startTime`/`endTime` 只有 'HH:mm'，跨零点条目（23:00-01:00）的下课
+   * 时刻属**次日**，没有日期就无从判定。
+   *
+   * 为什么用字符串而不是 Date：类型铁律「跨 IPC 不传 Date 对象，
+   * 一律字符串 'YYYY-MM-DD' / 'HH:mm'」。
+   */
+  courseDate?: string
 }
 export interface ReminderPayload {
   id: string
   firedAt: string
   lines: ReminderLine[]
+  /**
+   * ★ V4.30：本次推送是否**静音**。
+   *
+   * 自动退场时会「裁剪掉已过期的行」并把剩余行重新推给渲染层重绘。
+   * 那不是新提醒（不该再「叮」一声），故用此标记让渲染层跳过播声。
+   */
+  noSound?: boolean
 }
 
 // ===== 解析器输出（主进程内部）=====
