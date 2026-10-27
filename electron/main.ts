@@ -226,7 +226,10 @@ function createMainWindow(): BrowserWindow {
       preload: path.join(app.getAppPath(), 'dist-electron', 'preload.js'),
       contextIsolation: true,
       nodeIntegration: false,
-      sandbox: false
+      // ★ V4.31：启用 Chromium 沙箱（Electron 20+ 默认基线）。
+      //   此前显式写 false = 主动关闭 OS 级沙箱，与现代 Electron 相反。
+      //   可行性依据见 docs/v4-28-sandbox-and-first-frame-research.md 任务 A。
+      sandbox: true
     }
   })
 
@@ -289,7 +292,7 @@ function createReminderWindow(): BrowserWindow {
       preload: path.join(app.getAppPath(), 'dist-electron', 'preload.js'),
       contextIsolation: true,
       nodeIntegration: false,
-      sandbox: false
+      sandbox: true // ★ V4.31：启用 Chromium 沙箱（三窗口同进同退，共用同一 preload）
     }
   })
 
@@ -434,7 +437,7 @@ function createWidgetWindow(): BrowserWindow {
       preload: path.join(app.getAppPath(), 'dist-electron', 'preload.js'),
       contextIsolation: true,
       nodeIntegration: false,
-      sandbox: false
+      sandbox: true // ★ V4.31：启用 Chromium 沙箱（三窗口同进同退，共用同一 preload）
     }
   })
 

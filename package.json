@@ -17,6 +17,7 @@
     "sync:tessdata": "node scripts/sync-tessdata.mjs",
     "build:d-drive": "node scripts/d-drive-build.mjs build",
     "test:d-drive": "node scripts/d-drive-build.mjs test",
+    "verify:sandbox": "node scripts/verify-sandbox.mjs",
     "dist:d-drive": "node scripts/d-drive-build.mjs dist",
     "dist:cropper": "cross-env ELECTRON_BUILDER_BINARIES_MIRROR=https://npmmirror.com/mirrors/electron-builder-binaries/ electron-builder --projectDir ../uni-image-cropper --win dir --x64",
     "dist": "npm run sync:tessdata && npm run build && npm run gen:ico && npm run dist:cropper && cross-env ELECTRON_BUILDER_BINARIES_MIRROR=https://npmmirror.com/mirrors/electron-builder-binaries/ electron-builder --win nsis",

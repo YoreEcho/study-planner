@@ -1,7 +1,16 @@
 /**
  * preload（架构 §1.4 / §8.9）
  * contextBridge 暴露 window.api：invoke(通道白名单校验) + on 事件订阅
- * 安全基线：contextIsolation:true + nodeIntegration:false + sandbox:false
+ * 安全基线：contextIsolation:true + nodeIntegration:false + sandbox:true
+ *
+ * ★ V4.31：sandbox 由 false 改为 true（Electron 20+ 默认基线）。
+ *   可行性依据见 docs/v4-28-sandbox-and-first-frame-research.md 任务 A。
+ *   ⚠️ sandbox 下 preload 只能 require('electron') 白名单成员
+ *     （contextBridge / ipcRenderer / webUtils 等），且**不能 require 本地模块**。
+ *     本文件的 `./preloadApi` 依赖 esbuild --bundle 在编译期内联 → 产物里不存在
+ *     本地 require，产物为 CJS（--format=cjs）→ 满足 sandbox 的 CJS 限制。
+ *     ⚠️ 若将来改构建链（去掉 --bundle 或把 --format 改成 esm），sandbox 会直接崩。
+ *     该约束已由 tests/v4-31-sandbox.test.ts 钉为护栏。
  *
  * ★ V4.28：判定逻辑抽到 electron/preloadApi.ts（依赖注入的工厂），
  *   本文件只负责「接线」：注入 ipcRenderer / webUtils 与白名单。
