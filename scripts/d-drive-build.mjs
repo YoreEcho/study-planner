@@ -46,6 +46,7 @@
  * ★ 用法 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
  *   node scripts/d-drive-build.mjs build      # 只跑构建链（esbuild+vite+几何校验）
  *   node scripts/d-drive-build.mjs dist       # 跑完整打包链（含 cropper + NSIS）
+ *   node scripts/d-drive-build.mjs test       # 跑测试套件（vitest）
  *   node scripts/d-drive-build.mjs env        # 只打印将要用的工具路径（排查用）
  *
  * ★ 幂等 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -341,7 +342,42 @@ function doBuild() {
 }
 
 // ============================================================
-// 三、打包链
+// 三、测试链
+// ============================================================
+
+/**
+ * 跑测试套件（vitest）。
+ *
+ * ★ 为什么测试也要走本脚本 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ *   vitest 要先加载 `vite.config.ts` 才能跑 → 而 vite 用的是**内嵌 esbuild
+ *   0.21.5**（正是那个在 D 盘启动即崩 `winmm.dll not found` 的版本）。
+ *   → 直接 `npx vitest run` 在 D 盘会**直接 Startup Error**：
+ *       `failed to load config from ...\vite.config.ts`
+ *       `Error: The service was stopped`
+ *   本模式把 vite 侧 env（ESBUILD_BINARY_PATH → C 盘副本）注入进去即可。
+ *
+ * ★ 参数沿用项目既有约定 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ *   --no-file-parallelism：本仓库测试共享文件系统/全局状态，串行更稳。
+ *   ⚠️ vitest 的**退出码不可信**（Windows + 并发下偶发非 0），
+ *      判断成败要看输出里的 `Tests  N passed`，而不是 `$?`。
+ */
+function doTest() {
+  const { viteEnv } = buildEnv()
+  run(
+    NODE,
+    [
+      path.join('node_modules', 'vitest', 'vitest.mjs'),
+      'run',
+      '--no-file-parallelism'
+    ],
+    viteEnv,
+    'vitest run'
+  )
+  console.log('\n[d-drive] ✅ 测试链完成（请以上方 "Tests  N passed" 判定成败，勿只看退出码）')
+}
+
+// ============================================================
+// 四、打包链
 // ============================================================
 
 /** 读当前 package.json 版本 */
@@ -599,9 +635,11 @@ if (mode === 'env') {
   console.log('[d-drive] 7za 目录：', resolve7zaDir())
 } else if (mode === 'build') {
   doBuild()
+} else if (mode === 'test') {
+  doTest()
 } else if (mode === 'dist') {
   doDist()
 } else {
-  console.error(`未知模式：${mode}（可用：build / dist / env）`)
+  console.error(`未知模式：${mode}（可用：build / test / dist / env）`)
   process.exit(1)
 }
