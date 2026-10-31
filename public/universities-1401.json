@@ -19,11 +19,11 @@
       "note": "精确名次写入 qsRank；区间名次只写入 qsRankBand，qsRank 为 null；未参与/未上榜两者均为 null。"
     },
     "ruanke": {
-      "name": "软科中国大学专业排名 2026 · 集成电路科学与工程（BCSR 无交叉学科门类榜单，名次回退至本专业榜）",
+      "name": "软科中国大学专业排名 2026 · 集成电路科学与工程（本专业无 BCSR 学科榜，名次取自本科专业榜）",
       "publisher": "上海软科教育信息咨询有限公司",
       "url": "https://www.shanghairanking.cn/rankings/bcmr/2026",
       "publishedAt": "2026-06-15",
-      "note": "★ BCSR 2025 未发布交叉学科门类（14xx）榜单，本专业无软科学科排名数据。徽章上的名次取自 **BCMR2026 本科专业榜**（全国名次，2026），与其它专业的 BCSR 学科榜（2025）**口径不同**，请勿横向比较名次数值。"
+      "note": "★ BCSR 2025 未发布交叉学科门类（14xx）榜单，本专业无软科学科排名数据。徽章上的名次取自 **BCMR2026 本科专业榜**（全国名次，2026），与其它专业的 BCSR 学科榜（2025）**口径不同**，请勿横向比较名次数值。BCMR 接口不提供百分位段字段，故本专业徽章无「· 前 X%」段。"
     }
   },
   "fieldNotes": {
@@ -47,7 +47,9 @@
   "displayRules": {
     "primaryRanking": "ruanke",
     "qsBadgeThreshold": 300,
-    "note": "主界面院校卡片徽章顺序：① 学科评估等级 ② 软科（名次+百分位段）③ QS 标签（仅 qsRank<=300 时出现）"
+    "ruankeSource": "bcmr",
+    "ruankeColumnLabel": "软科专业榜 2026",
+    "note": "主界面院校卡片徽章顺序：① 学科评估等级 ② 软科专业榜（名次，无百分位段）③ QS 标签（仅 qsRank<=300 时出现）"
   },
   "discipline": {
     "code": "1401",

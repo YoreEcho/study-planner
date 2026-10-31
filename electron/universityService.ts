@@ -155,15 +155,24 @@ export function buildBadges(uni: University, rules?: UniversityLibrary['displayR
   }
 
   // ② 软科
+  //   ★ V4.32：文案按**专业口径**区分 ——
+  //     'bcsr'（BCSR2025 学科榜）：「软科第 N · 前 X%」
+  //     'bcmr'（BCMR2026 专业榜）：「软科专业榜第 N」（无百分位段，且榜不同、不可横向比较）
   const rk = uni.ruanke
   if (rk && rk.notRanked !== true && typeof rk.rank === 'number' && Number.isFinite(rk.rank)) {
     const inferred = rk.percentileInferred === true
-    const text = rk.percentile ? `软科第 ${rk.rank} · ${rk.percentile}${inferred ? ' *' : ''}` : `软科第 ${rk.rank}`
+    const isBcmr = rules?.ruankeSource === 'bcmr'
+    const text = isBcmr
+      ? `软科专业榜第 ${rk.rank}`
+      : rk.percentile
+        ? `软科第 ${rk.rank} · ${rk.percentile}${inferred ? ' *' : ''}`
+        : `软科第 ${rk.rank}`
     badges.push({
       kind: 'ruanke',
       text,
       tone: 'solid',
-      ...(inferred ? { title: '百分位段为推算值待复核' } : {})
+      ...(inferred ? { title: '百分位段为推算值待复核' } : {}),
+      ...(isBcmr ? { title: '本专业无 BCSR 学科榜，名次取自 BCMR 2026 本科专业榜' } : {})
     })
   }
 
@@ -393,8 +402,27 @@ export async function getDisciplineSnapshot(
     tierByUniversity,
     // ★ V4.13：把「实际加载到的库版本」如实回传，供设置页显示。
     //   取 library.version（人读标签）而非 libRevision（纯 token，不可读）。
-    libraryVersion: typeof library.version === 'string' ? library.version : undefined
+    libraryVersion: typeof library.version === 'string' ? library.version : undefined,
+    // ★ V4.32：把软科名次口径如实回传，供设置页按当前专业显示真实来源。
+    //   判据：库元信息 sources.ruanke.name 里写的是「最好学科排名 2025」还是
+    //   「大学专业排名 2026」—— 与 assemble 脚本的 ruankeSource 单一真值同源。
+    ruankeSource: inferRuankeSource(library.source)
   }
+}
+
+/**
+ * 从院校库元信息推断软科名次口径（V4.32）。
+ *
+ * - `'bcmr'` → `sources.ruanke.name` 含「大学专业排名」（该专业无 BCSR 学科榜）
+ * - `'bcsr'` → 其余（含「最好学科排名」，以及没有 sources 的旧库）
+ *
+ * ⚠️ 判据读的是**元信息文案**而非新增独立字段 —— 因为库是用户可编辑的 JSON，
+ *   多加一个字段就得考虑老库缺该字段时的回落；读文案则天然向后兼容。
+ */
+function inferRuankeSource(source: Record<string, unknown> | undefined): 'bcsr' | 'bcmr' {
+  const ruanke = source?.ruanke as { name?: unknown } | undefined
+  const name = typeof ruanke?.name === 'string' ? ruanke.name : ''
+  return name.includes('大学专业排名') ? 'bcmr' : 'bcsr'
 }
 
 /**

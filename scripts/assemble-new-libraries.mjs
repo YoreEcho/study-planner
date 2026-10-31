@@ -306,39 +306,79 @@ function deriveIntro(name, level, location, disciplineName) {
 }
 
 /**
+ * 载入专业目录（`public/disciplines.json`）—— **软科名次口径的唯一真值源**。
+ *
+ * ★ V4.32：口径（`ruankeSource`）此前声明在**两处**（本脚本的 META + 院校库的
+ *   displayRules），两处会各自漂移 —— 这正是本轮反复出现的那类问题。
+ *   ⇒ 收敛到专业目录这一处，脚本与运行时都从这里读。
+ *
+ * ⚠️ 目录缺该字段 = `'bcsr'`（与既有四专业一致，向后兼容旧目录）。
+ */
+function loadCatalogRuankeSources() {
+  const p = path.join(PUB, 'disciplines.json')
+  if (!fs.existsSync(p)) throw new Error(`缺少专业目录：${p}`)
+  const raw = JSON.parse(fs.readFileSync(p, 'utf8'))
+  const list = Array.isArray(raw?.disciplines) ? raw.disciplines : []
+  const map = {}
+  for (const d of list) {
+    if (d && typeof d.code === 'string') {
+      map[d.code] = d.ruankeSource === 'bcmr' ? 'bcmr' : 'bcsr'
+    }
+  }
+  return map
+}
+
+/**
  * 合成单校 `ruanke`（软科名次徽章）。
  *
- * ── 口径（R2）──────────────────────────────────────────────────────────────
- *   rank 来源：**优先 BCSR2025 一级学科名次**，无 BCSR 记录时回退 BCMR2026 专业榜名次
- *   （1401 集成电路科学与工程属此类 —— BCSR 2025 未发布交叉学科门类 14xx 榜单）。
- *   year：随来源走 —— BCSR → 2025，BCMR → 2026。
- *   percentile：取 **BCSR 接口原生 `rankPctTop`**（软科官方口径，见
- *   `scripts/fetch-bcsr-percentiles.mjs` 落的 `docs/evidence/bcsr-percentiles.json`），
- *   **不做本地推导** —— 与既有 0810 库同源同义，避免「同口径不同标注」。
+ * ── 口径（专业级二元 · V4.32）──────────────────────────────────────────────
+ *   徽章名次来源**按专业声明**，不是按单条院校判断 —— 否则同一专业内会出现
+ *   两种年份口径并存（实测 0808 曾是 {2025:49, 2026:2}），界面显示不一致的榜单年。
+ *
+ *   | ruankeSource | rank 来源 | year | percentile | 适用 |
+ *   |---|---|---|---|---|
+ *   | `'bcsr'` | BCSR2025 一级学科名次；该校对 BCSR 无记录 → `notRanked` | 2025 | BCSR 原生 `rankPctTop` | 0808 / 0811 |
+ *   | `'bcmr'` | BCMR2026 本科专业榜名次 | 2026 | null（BCMR 无此字段） | 1401 |
+ *   ★ `'bcsr'` 口径下**不回退 BCMR**：BCSR 榜上没有该校就是「未上榜」，
+ *     写 `{rank:null, percentile:null, year:2025, notRanked:true}` ——
+ *     与既有 0810 库那 8 条 notRanked 的口径完全一致。
+ *     （否则同一专业内会混入另一套榜单的语义，同名徽章不同义。）
+ *
+ *   ★ percentile 取 **BCSR 接口原生 `rankPctTop`**（软科官方口径，见
+ *     `scripts/fetch-bcsr-percentiles.mjs` 落的 `docs/evidence/bcsr-percentiles.json`），
+ *     **不做本地推导** —— 与既有 0810 库同源同义，避免「同口径不同标注」。
  *
  * ★ 覆盖范围：只给该专业 phase1 名单内的院校补 ruanke。
  *   BCSR 一级学科榜含大量非该专业强势院校（软科按一级学科维度发布），
  *   给名单外的院校补名次会造成「显示软科第 1 但它并非本专业强校」的误导。
  *
- * ⚠️ 无任何名次来源时（既无 BCSR 也无 BCMR）→ `null`：
+ * ⚠️ 该专业既无 BCSR 又无 BCMR 名次来源时 → `null`：
  *   `electron/universityService.ts` 的徽章构造对 `ruanke == null` 会短路，
  *   界面自然不显示该徽章（沿用 0839「字段缺失即省略不显示占位符」的先例）。
  */
-function buildRuanke(raw, code, pctMap) {
+function buildRuanke(raw, code, ruankeSource, pctMap) {
   const rank = raw.rank || {}
+  const source = ruankeSource === 'bcmr' ? 'bcmr' : 'bcsr'
+  if (source === 'bcmr') {
+    // 1401 等无 BCSR 学科榜的专业：名次取 BCMR 专业榜（2026），无百分位段
+    const bcmrRank = typeof rank.bcmr === 'number' ? rank.bcmr : null
+    if (bcmrRank === null) return null
+    return { rank: bcmrRank, percentile: null, year: 2026 }
+  }
+  // BCSR 口径（0808 / 0811）：rank 取 BCSR 一级学科名次；无记录 → notRanked
   const bcsrRank = typeof rank.bcsr === 'number' ? rank.bcsr : null
-  const bcmrRank = typeof rank.bcmr === 'number' ? rank.bcmr : null
-  if (bcsrRank === null && bcmrRank === null) return null
-  const useBcsr = bcsrRank !== null
-  const percentile = useBcsr ? (pctMap?.[raw.name] ?? null) : null
+  if (bcsrRank === null) {
+    // 该校对 BCSR 无记录 ⇒ 「未上榜」，**不回退 BCMR**
+    return { rank: null, percentile: null, year: 2025, notRanked: true }
+  }
   return {
-    rank: useBcsr ? bcsrRank : bcmrRank,
-    percentile,
-    year: useBcsr ? 2025 : 2026
+    rank: bcsrRank,
+    percentile: pctMap?.[raw.name] ?? null,
+    year: 2025
   }
 }
 
-function buildUniversity(raw, code, meta, pctMap) {
+function buildUniversity(raw, code, meta, ruankeSource, pctMap) {
   const id = raw.id || ID_MAP[raw.name] || null
   const ident = raw.identity || {}
   const isMilitary = MILITARY_PATTERN.test(raw.name)
@@ -378,7 +418,7 @@ function buildUniversity(raw, code, meta, pctMap) {
       .filter(Boolean)
       .join(' '),
     // 软科名次徽章（字段位置与 0810 基线一致：排在 notes 之后）
-    ruanke: buildRuanke(raw, code, pctMap)
+    ruanke: buildRuanke(raw, code, ruankeSource, pctMap)
   }
 }
 
@@ -389,8 +429,10 @@ function assemble(code) {
 
   const pcts = loadPercentiles()
   const pctMap = pcts[code]?.schools || {}
+  // ★ 口径来自专业目录（唯一真值源），不再在本脚本重复声明
+  const ruankeSource = loadCatalogRuankeSources()[code] || 'bcsr'
 
-  const universities = sk.universities.map((u) => buildUniversity(u, code, meta, pctMap))
+  const universities = sk.universities.map((u) => buildUniversity(u, code, meta, ruankeSource, pctMap))
 
   // 轮播池：凡入选都进池，只排除军队院校
   const excluded = universities.filter((u) => !u.inRotation).map((u) => u.id).filter(Boolean)
@@ -427,20 +469,27 @@ function assemble(code) {
         note: '精确名次写入 qsRank；区间名次只写入 qsRankBand，qsRank 为 null；未参与/未上榜两者均为 null。'
       },
       ruanke: {
-        // ★ 徽章名次来源必须与实际取数一致，不能张冠李戴：
-        //   有 BCSR 榜 → 名次取自 BCSR2025 学科榜（与 0810/0812 同一口径）；
-        //   无 BCSR 榜（1401）→ 名次回退取自 BCMR2026 专业榜，**口径不同**，
-        //   必须在 note 里写清，否则用户会误以为是同一张榜。
-        name: meta.bcsrPath
-          ? `软科中国最好学科排名 2025 · ${meta.name}`
-          : `软科中国大学专业排名 2026 · ${meta.name}（BCSR 无交叉学科门类榜单，名次回退至本专业榜）`,
+        // ★ 徽章名次来源必须与实际取数一致，不能张冠李戴。
+        //   判定用专业目录的 `ruankeSource`（单一真值来源）：
+        //   'bcsr' → 名次取自 BCSR2025 一级学科榜（与 0810/0812 同一口径），year 2025
+        //   'bcmr' → 名次取自 BCMR2026 本科专业榜，year 2026，**口径与其它专业不同**
+        name:
+          ruankeSource === 'bcmr'
+            ? `软科中国大学专业排名 2026 · ${meta.name}（本专业无 BCSR 学科榜，名次取自本科专业榜）`
+            : `软科中国最好学科排名 2025 · ${meta.name}`,
         publisher: '上海软科教育信息咨询有限公司',
-        url: meta.bcsrPath || `https://www.shanghairanking.cn/rankings/bcmr/2026`,
-        publishedAt: meta.bcsrPath ? '2025-10-15' : '2026-06-15',
-        note: meta.bcsrPath
-          ? '名次取自 BCSR2025 一级学科榜；百分位段取自软科接口原生 rankPctTop 字段（非本地推导），与既有专业同源同义。'
-          : '★ BCSR 2025 未发布交叉学科门类（14xx）榜单，本专业无软科学科排名数据。' +
-            '徽章上的名次取自 **BCMR2026 本科专业榜**（全国名次，2026），与其它专业的 BCSR 学科榜（2025）**口径不同**，请勿横向比较名次数值。'
+        url:
+          ruankeSource === 'bcmr'
+            ? 'https://www.shanghairanking.cn/rankings/bcmr/2026'
+            : meta.bcsrPath,
+        publishedAt: ruankeSource === 'bcmr' ? '2026-06-15' : '2025-10-15',
+        note:
+          ruankeSource === 'bcmr'
+            ? '★ BCSR 2025 未发布交叉学科门类（14xx）榜单，本专业无软科学科排名数据。' +
+              '徽章上的名次取自 **BCMR2026 本科专业榜**（全国名次，2026），与其它专业的 BCSR 学科榜（2025）**口径不同**，请勿横向比较名次数值。' +
+              'BCMR 接口不提供百分位段字段，故本专业徽章无「· 前 X%」段。'
+            : '名次取自 BCSR2025 一级学科榜（2025）；百分位段取自软科接口原生 rankPctTop 字段（非本地推导），与既有专业同源同义。' +
+              '个别院校若未进入 BCSR 榜，徽章不显示名次（该榜无记录），不借用其它榜单的名次填充。'
       }
     },
     fieldNotes: {
@@ -467,7 +516,15 @@ function assemble(code) {
     displayRules: {
       primaryRanking: 'ruanke',
       qsBadgeThreshold: 300,
-      note: '主界面院校卡片徽章顺序：① 学科评估等级 ② 软科（名次+百分位段）③ QS 标签（仅 qsRank<=300 时出现）'
+      // ★ V4.32：把软科名次口径写进展示规则 —— 徽章文案与表格列头据此动态化，
+      //   避免切到 1401 时仍显示「软科第 N · 前 X%」与「软科 2025」列头
+      //   （1401 的名次其实来自 BCMR 2026 专业榜，榜不同、口径不同、不可横向比较）。
+      ruankeSource: ruankeSource === 'bcmr' ? 'bcmr' : 'bcsr',
+      ruankeColumnLabel: ruankeSource === 'bcmr' ? '软科专业榜 2026' : '软科 2025',
+      note:
+        ruankeSource === 'bcmr'
+          ? '主界面院校卡片徽章顺序：① 学科评估等级 ② 软科专业榜（名次，无百分位段）③ QS 标签（仅 qsRank<=300 时出现）'
+          : '主界面院校卡片徽章顺序：① 学科评估等级 ② 软科（名次+百分位段）③ QS 标签（仅 qsRank<=300 时出现）'
     },
     discipline: { code, name: meta.name, majorName: meta.majorName },
     scope: {
@@ -501,6 +558,41 @@ function selfCheck(code, sk, out) {
   if (out.universities.length !== sk.universities.length) {
     problems.push(`条数不一致：骨架 ${sk.universities.length} vs 输出 ${out.universities.length}`)
   }
+  // ★ 字段键集合自检：与 0810 基线库逐条比对，缺键即失败。
+  //   背景：本脚本曾**静默丢弃**两个字段 —— ruanke（骨架生成了，合成时没搬运）
+  //   与 strengths/links（写了 null，违反 string[] 契约并致渲染崩溃）。
+  //   ⇒ 加这道断言，让同类问题在**写盘前**就暴露，而不是等用户切到该专业才发现。
+  const BASELINE_KEYS = [
+    'id', 'name', 'enName', 'motto', 'location', 'inRotation', 'disciplineLevel',
+    'qsRank', 'qsRankBand', 'brand', 'colorSource', 'colorCalibrated',
+    'intro', 'strengths', 'links', 'notes', 'ruanke'
+  ]
+  for (const u of out.universities) {
+    const missing = BASELINE_KEYS.filter((k) => !(k in u))
+    if (missing.length) {
+      problems.push(`字段键缺失（对照 0810 基线）：${u.name} 缺 ${missing.join(', ')}`)
+      break // 同一类问题不必逐条刷屏，报第一条即可
+    }
+    // ★ 数组字段必须是数组（不是 null）——消费点 UniversityHeroCard 直接读 .length
+    if (!Array.isArray(u.strengths)) problems.push(`strengths 必须是数组（实际 ${u.strengths}）：${u.name}`)
+    if (!Array.isArray(u.links)) problems.push(`links 必须是数组（实际 ${u.links}）：${u.name}`)
+    // ★ ruanke 形态：存在时 rank 必须是 number|null、year 必须是 number
+    if (u.ruanke) {
+      const r = u.ruanke
+      if (typeof r.year !== 'number') problems.push(`ruanke.year 必须是数字：${u.name}`)
+      if (r.rank !== null && typeof r.rank !== 'number') problems.push(`ruanke.rank 必须是 number|null：${u.name}`)
+      if (r.percentile !== null && typeof r.percentile !== 'string') problems.push(`ruanke.percentile 必须是 string|null：${u.name}`)
+      if (r.notRanked === true && r.rank !== null) problems.push(`ruanke.notRanked 时 rank 必须为 null：${u.name}`)
+    }
+  }
+  // ★ 专业级口径唯一性：同一专业的 ruanke.year 不得出现两种取值
+  const years = new Set(
+    out.universities.map((u) => (u.ruanke && typeof u.ruanke.year === 'number' ? u.ruanke.year : null)).filter((y) => y !== null)
+  )
+  if (years.size > 1) {
+    problems.push(`ruanke.year 口径分裂：同一专业出现 ${[...years].join(' / ')} 两种年份（应为单一值）`)
+  }
+
   for (const u of out.universities) {
     if (!u.id) problems.push(`缺 id：${u.name}`)
     if (seen.has(u.id)) problems.push(`id 重复：${u.id}（${u.name}）`)

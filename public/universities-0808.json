@@ -23,7 +23,7 @@
       "publisher": "上海软科教育信息咨询有限公司",
       "url": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
       "publishedAt": "2025-10-15",
-      "note": "名次取自 BCSR2025 一级学科榜；百分位段取自软科接口原生 rankPctTop 字段（非本地推导），与既有专业同源同义。"
+      "note": "名次取自 BCSR2025 一级学科榜（2025）；百分位段取自软科接口原生 rankPctTop 字段（非本地推导），与既有专业同源同义。个别院校若未进入 BCSR 榜，徽章不显示名次（该榜无记录），不借用其它榜单的名次填充。"
     }
   },
   "fieldNotes": {
@@ -49,6 +49,8 @@
   "displayRules": {
     "primaryRanking": "ruanke",
     "qsBadgeThreshold": 300,
+    "ruankeSource": "bcsr",
+    "ruankeColumnLabel": "软科 2025",
     "note": "主界面院校卡片徽章顺序：① 学科评估等级 ② 软科（名次+百分位段）③ QS 标签（仅 qsRank<=300 时出现）"
   },
   "discipline": {
@@ -1395,9 +1397,10 @@
       ],
       "notes": "strengths 待人工按各校学科特色补录，本版为空。",
       "ruanke": {
-        "rank": 38,
+        "rank": null,
         "percentile": null,
-        "year": 2026
+        "year": 2025,
+        "notRanked": true
       }
     },
     {
@@ -1581,9 +1584,10 @@
       ],
       "notes": "strengths 待人工按各校学科特色补录，本版为空。",
       "ruanke": {
-        "rank": 44,
+        "rank": null,
         "percentile": null,
-        "year": 2026
+        "year": 2025,
+        "notRanked": true
       }
     },
     {

@@ -113,13 +113,30 @@ export function tierOf(
   return null
 }
 
-/** 档位完整文案（tooltip 用，逐字取自 rankingPolicy.tier；basic / program101 为 2026-10-02 新增口径） */
-export function tierText(t: DisciplineTier): string {
-  if (t === 'core') return '核心档（BCMR A+）'
-  if (t === 'standard') return '标准档（BCMR A）'
-  if (t === 'basic') return '达标（BCMR 已评级）'
-  if (t === 'program101') return '101 计划试点高校'
-  return '扩展档（无 BCMR 评级，被 GRAS/BCSR 收录）'
+/**
+ * 档位完整文案（tooltip 用）。
+ *
+ * ★ V4.32：**单一数据源** —— 优先逐字取自 `catalog.rankingPolicy.tier`（专业目录里的
+ *   权威口径文案），只有目录缺失时才回落到下面的内置兜底。
+ *   此前这里硬编码了 5 条与 `rankingPolicy.tier` 平行的文案 —— 两处会各自漂移
+ *   （目录改了、代码没改 → tooltip 与设置页口径说明不一致）。
+ *
+ * @param t   档位
+ * @param catalog 专业目录；提供时逐字取权威文案，缺失该键则回落内置兜底
+ */
+export function tierText(t: DisciplineTier, catalog?: DisciplineCatalog | null): string {
+  const rule = catalog ? tierRuleText(catalog)[t] : ''
+  if (rule) return rule
+  // ⚠️ 内置兜底（目录缺失时用）：措辞须与 disciplines.json 的 rankingPolicy.tier 一致。
+  //   extended / basic 的措辞刻意用「名次线内」而非「无 BCMR 评级」——
+  //   后者在「存储形态为截断态」时可能是假的（如 0812 重庆邮电大学 BCMR grade=A，
+  //   但因 rank 超出名次线未被收录，说它「无 BCMR 评级」不成立）。
+  if (t === 'core') return 'BCMR2026 评级 = A+'
+  if (t === 'standard') return 'BCMR2026 评级 = A'
+  if (t === 'basic')
+    return '有 BCMR2026 评级但低于 A（本轮实测为 B+）；该评级取自名次线内的 BCMR 记录，故随名次线一并入围'
+  if (t === 'program101') return '入选教育部计算机领域『101 计划』33 所试点高校（仅 0812 生效）'
+  return '名次线内无 BCMR 评级，但被 GRAS/BCSR 收录（学科强、本科专业榜未进入本轮收录范围）'
 }
 
 /** 档位短名（表格列用） */
@@ -342,13 +359,19 @@ export function tierRuleText(catalog: DisciplineCatalog | null | undefined): Tie
  *    所以这里的文案**不重复**「不在 57 个学科之列」这层意思（那层由 base 负责），
  *    只补「最近邻是谁 / 为何不并入」这一层，读起来才不啰嗦。
  */
-export const GRAS_NEAREST_NEIGHBOR: Record<string, string> = {
+export const GRAS_MISSING_NOTE: Record<string, string> = {
   '0816': '国际化口径最接近的是「遥感技术」（2026 全球第 1 = 武汉大学），两者并非同一学科，故不并入国内序。',
   '0808':
     '国际化口径最接近的是「电力电子工程」（AS0202），但电力电子只是电气工程的子方向，与一级学科口径不等同，故不并入国内序。',
   '1401':
     '国际化口径无对应学科可借用，本专业名单与档位全部来自 BCMR2026 专业榜，无交叉校验腿，可信度低于三榜齐备的专业。'
 }
+
+/**
+ * @deprecated 旧名别名（V4.32 起语义已放宽，见 `GRAS_MISSING_NOTE`）。
+ * 保留是为了不破坏外部引用；新代码请用 `GRAS_MISSING_NOTE`。
+ */
+export const GRAS_NEAREST_NEIGHBOR = GRAS_MISSING_NOTE
 
 /**
  * GRAS 缺项提示文案；无需提示时返回 null。
@@ -360,7 +383,7 @@ export function grasNotice(
 ): string | null {
   if (!d || d.grasSubjectAvailable !== false) return null
   const base = catalog?.uiCopy?.missingGras ?? ''
-  const near = GRAS_NEAREST_NEIGHBOR[d.code]
+  const near = GRAS_MISSING_NOTE[d.code]
   const text = base && near ? `${base}${near}` : base || near || null
   return text && text.length > 0 ? text : null
 }

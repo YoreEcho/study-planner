@@ -65,6 +65,14 @@ import { universityAbbr } from '../../data/universityAbbr'
 interface UniversityLibrarySettingsProps {
   /** 全 20 所院校（含 inRotation=false） */
   universities: University[]
+  /**
+   * ★ V4.32：软科名次口径（决定「软科」列头文案）。
+   * - `'bcsr'` → 列头「软科 2025」（BCSR2025 学科榜）
+   * - `'bcmr'` → 列头「软科专业榜 2026」（BCMR2026 专业榜，榜不同、不可横向比较）
+   *
+   * ⚠️ 缺省 = `'bcsr'`（与既有四专业一致）。旧库/未加载时按 bcsr 显示。
+   */
+  ruankeSource?: 'bcsr' | 'bcmr'
   /** 当前被 pin 的院校 id（来自 uniToday）；无 pin 时为 null */
   pinnedId: string | null
   /** pin 到期日（'YYYY-MM-DD'），forever 时为 null */
@@ -95,6 +103,13 @@ interface UniversityLibrarySettingsProps {
    * 可选：不传时「档位」列全部按「未入选」显示。值为 null 同样表示未入选（绝不猜档）。
    */
   tierMap?: Record<string, DisciplineTier | null>
+  /**
+   * ★ V4.32：档位完整文案（tooltip 用），逐字取自专业目录 `rankingPolicy.tier`。
+   * 由 SettingsView 用 `tierRuleText(catalog)` 算好后传入 —— **单一数据源**，
+   * 避免此处另写一份与目录漂移的平行文案。
+   * 缺省 / 缺某键 → `tierText` 回落到内置兜底文案。
+   */
+  tierTexts?: Partial<Record<DisciplineTier, string>>
   /** 「设为当前」→ 主进程 uniPin */
   onPin: (universityId: string, duration: PinDuration) => Promise<void>
   /** 「取消锁定」→ 主进程 uniUnpin */
@@ -358,6 +373,7 @@ const GroupTitleRow: React.FC<{
 
 const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
   universities,
+  ruankeSource = 'bcsr',
   pinnedId,
   pinExpiresOn,
   qsRefreshDue,
@@ -365,6 +381,7 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
   onSyncRankings,
   brandOverrides,
   tierMap,
+  tierTexts,
   onPin,
   onUnpin,
   onImport,
@@ -636,7 +653,7 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
     const t = tierMap?.[universityId] ?? null
     if (t) {
       return (
-        <Tooltip title={tierText(t)}>
+        <Tooltip title={tierTexts?.[t] ?? tierText(t)}>
           <span>{tierShort(t)}</span>
         </Tooltip>
       )
@@ -983,7 +1000,9 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
                 <TableCell sx={{ fontWeight: 700 }}>院校</TableCell>
                 <TableCell sx={{ fontWeight: 700 }}>学科评估</TableCell>
                 <TableCell sx={{ fontWeight: 700 }}>档位</TableCell>
-                <TableCell sx={{ fontWeight: 700 }}>软科 2025</TableCell>
+                <TableCell sx={{ fontWeight: 700 }}>
+                  {ruankeSource === 'bcmr' ? '软科专业榜 2026' : '软科 2025'}
+                </TableCell>
                 <TableCell sx={{ fontWeight: 700 }}>QS 2027</TableCell>
                 <TableCell sx={{ fontWeight: 700 }}>配色</TableCell>
                 <TableCell sx={{ fontWeight: 700 }}>轮换</TableCell>

@@ -61,7 +61,7 @@ import type {
 } from '../types'
 import { isValidHM, weekdayName, weekdayOf } from '../lib/dateUtils'
 import { DEFAULT_TERM_START, DEFAULT_TERM_WEEKS, termWeekBounds } from '../lib/termWeek'
-import { grasNotice, enabledDisciplines, policyStatement, selectionText } from '../lib/discipline'
+import { grasNotice, enabledDisciplines, policyStatement, selectionText, tierRuleText } from '../lib/discipline'
 import { quotes } from '../data/quotes'
 import { universityAbbr } from '../data/universityAbbr'
 import { resolveBrand } from '../lib/brand'
@@ -362,6 +362,14 @@ const SettingsView: React.FC<SettingsViewProps> = ({
    */
   const [libraryVersion, setLibraryVersion] = useState<string | null>(null)
 
+  /**
+   * ★ V4.32：当前专业的软科名次口径（`discGet().ruankeSource`）。
+   * 'bcsr' = 名次取自 BCSR2025 一级学科榜（year 2025，徽章含「· 前 X%」）；
+   * 'bcmr' = 该专业无 BCSR 学科榜，名次取自 BCMR2026 专业榜（year 2026，无百分位段）。
+   * null = 尚未加载 → 界面按 'bcsr' 显示（保守：与既有 0810/0812/0839/0816 一致）。
+   */
+  const [ruankeSource, setRuankeSource] = useState<'bcsr' | 'bcmr' | null>(null)
+
   // ===== V3 第二批：开机自启（系统级）=====
   const [autoLaunch, setAutoLaunch] = useState<boolean>(false)
 
@@ -489,6 +497,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
       setCurrentDiscipline(snap.current)
       setTierMap(snap.tierByUniversity ?? {})
       setLibraryVersion(snap.libraryVersion ?? null)
+      setRuankeSource(snap.ruankeSource ?? null)
       const today = snap.today
       // today === null = 该专业院校库尚无数据（空库降级），属预期状态，不提示错误
       setTodayUniversity(today ? today.university : null)
@@ -1730,6 +1739,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
             <div className="set-embed">
               <UniversityLibrarySettings
                 universities={visibleUniversities}
+                ruankeSource={ruankeSource ?? 'bcsr'}
                 pinnedId={pinnedId}
                 pinExpiresOn={pinExpiresOn}
                 qsRefreshDue={qsRefreshDue}
@@ -1745,6 +1755,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 onSetBrandOverride={handleSetBrandOverride}
                 onClearBrandOverride={handleClearBrandOverride}
                 tierMap={tierMap}
+                tierTexts={catalog ? tierRuleText(catalog) : undefined}
               />
             </div>
 
@@ -1764,9 +1775,11 @@ const SettingsView: React.FC<SettingsViewProps> = ({
             </div>
 
             <div className="tip">
-              <b>数据说明：</b>学科评估为第四轮（信息与通信工程学科）结果；软科名次为 2025 中国最好学科排名，带 * 的百分位段为推算值待复核。QS
-              为世界大学排名，<b>仅在全球前 300 名内时</b>才在主界面显示标签，设置页此处展示完整数据。
-              标注「待校准」的主色为临时值，实施时需逐校对照学校官网的视觉规范后回填。
+              <b>数据说明：</b>学科评估为第四轮（{currentDiscipline?.name ?? '当前专业'}学科）结果；软科名次为{' '}
+              {ruankeSource === 'bcmr'
+                ? '2026 软科中国大学专业排名（本专业无学科榜，无百分位段）'
+                : '2025 软科中国最好学科排名，带 * 的百分位段为推算值待复核'}
+              。QS 为世界大学排名，<b>仅在全球前 300 名内时</b>才在主界面显示标签，设置页此处展示完整数据。标注「待校准」的主色为临时值，实施时需逐校对照学校官网的视觉规范后回填。
             </div>
           </div>
 

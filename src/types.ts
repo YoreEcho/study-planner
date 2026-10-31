@@ -525,6 +525,16 @@ export interface UniversityLibrary {
     primaryRanking: 'ruanke'
     qsBadgeThreshold: number
     note?: string
+    /**
+     * ★ V4.32：软科名次口径（决定徽章文案与表格列头）。
+     * - `'bcsr'` → 「软科第 N · 前 X%」（BCSR2025 学科榜，year 2025）
+     * - `'bcmr'` → 「软科专业榜第 N」（BCMR2026 专业榜，year 2026，无百分位段）
+     *
+     * ⚠️ 缺省 = `'bcsr'`（与既有四专业一致）。旧库没有该字段时按 bcsr 显示。
+     */
+    ruankeSource?: 'bcsr' | 'bcmr'
+    /** 表格列头用的榜单名（如「软科 2025」/「软科专业榜 2026」）；缺省由 ruankeSource 推导 */
+    ruankeColumnLabel?: string
   }
   /** V4：本专业归属（每个 universities-<code>.json 自带，与文件名一致） */
   discipline?: { code: string; name: string; majorName: string }
@@ -904,6 +914,18 @@ export interface Discipline {
   enabled: boolean
   isDefault?: boolean
   note?: string
+  /**
+   * ★ V4.32：软科名次口径（**专业目录是唯一真值源**）。
+   *
+   * - `'bcsr'` → 名次取自 BCSR2025 一级学科榜（year 2025，徽章含「· 前 X%」）
+   * - `'bcmr'` → 该专业无 BCSR 学科榜，名次取自 BCMR2026 本科专业榜
+   *   （year 2026，徽章**无**百分位段，文案须写明榜不同、不可横向比较）
+   *
+   * ⚠️ 缺省 = `'bcsr'`（与既有四专业一致）。
+   * ⚠️ **不要在别处重复声明** —— assemble 脚本、设置页、徽章构造都从这里读，
+   *    否则两处会各自漂移（这正是本轮反复出现的那类问题）。
+   */
+  ruankeSource?: 'bcsr' | 'bcmr'
 }
 
 /** public/disciplines.json（种子，只读） */
@@ -1046,6 +1068,18 @@ export interface DisciplineSnapshot {
    *   - `libRevision` 是纯 token，用于「种子是否比用户库新」的比较。
    */
   libraryVersion?: string
+  /**
+   * ★ V4.32：当前专业的软科名次口径（**可选**，不影响既有解构）。
+   *
+   * - `'bcsr'` → 名次取自 BCSR2025 一级学科榜（year 2025，徽章含「· 前 X%」）
+   * - `'bcmr'` → 该专业无 BCSR 学科榜，名次取自 BCMR2026 本科专业榜
+   *   （year 2026，徽章**无**百分位段）
+   *
+   * 用途：设置页的「数据说明」必须按当前专业显示真实口径 ——
+   * 此前那里写死了「信息与通信工程学科」「2025 中国最好学科排名」，
+   * 切到其它专业会显示错误的学科名与榜单年份。
+   */
+  ruankeSource?: 'bcsr' | 'bcmr'
 }
 
 export interface DisciplineSwitchResult extends DisciplineSnapshot {
