@@ -960,7 +960,8 @@ export interface DisciplineRankingBcmrEntry {
  * phase1 规模随证据库口径调整（2026-10-02 起名次线放宽到 20），**不在此硬编码**。
  * 另有顶层 `program101`（101 计划名单，只对 appliesTo 内的学科生效）参与档位判定，
  * 优先级介于 phase1 与 bcmr 兜底之间（见 discipline.ts 的 tierOf）。
- * 这里只声明被消费的子集，其余字段（gras / bcsr / policy / sources…）不解析。
+ * ★ V4.32 补声明了三榜字段（bcmr / bcsr / gras）—— 它们**参与派生**（不是纯展示），
+ *   字段名一旦漂移会静默改写事实，故必须进类型系统受保护。
  */
 export interface DisciplineRankings {
   schemaVersion?: number
@@ -993,6 +994,36 @@ export interface DisciplineRankings {
       schoolCount?: number
       aplusCutoff?: number
       list?: DisciplineRankingBcmrEntry[]
+    }
+    /**
+     * BCSR（中国最好学科排名）名单 —— V4.32 补声明。
+     * ⚠️ 只有 `rank` / `school` 两个有效字段（BCSR 不发评级）。
+     * ⚠️ 1401 交叉学科门类（14xx）无榜 ⇒ 该字段可能为空数组。
+     */
+    bcsr?: {
+      schoolCount?: number
+      champion?: string | null
+      list?: Array<{ rank?: number; school?: string }>
+      listIsComplete?: boolean
+    }
+    /**
+     * GRAS（世界一流学科排名）名单 —— V4.32 补声明。
+     *
+     * ★★ 字段名是**契约**：`chinaMainlandOrder`（中国内地序，按名次升序，下标即名次）。
+     *   曾一度被写成 `list`（`scripts/merge-new-disciplines.mjs` 造成），
+     *   而 `computePhase1` 只读 `chinaMainlandOrder` ⇒ 那个错名会让 GRAS 整条腿
+     *   **静默丢失**（0811 曾因此复算只得 46 所，实为 51 所）。
+     *   现已在 `src/lib/rankingSync.ts` 的 `computePhase1` 入口加**抛错式护栏**，
+     *   并在这里声明字段名 —— 两道防线共同防止再次漂移。
+     *
+     * ⚠️ 0839 / 0816 / 0808 / 1401 无 GRAS 对应学科 ⇒ 该数组为空或整个字段缺失。
+     */
+    gras?: {
+      subject?: string | null
+      subjectCode?: string | null
+      nearestSubject?: { subject: string; worldNo1_2026?: string | null } | null
+      chinaMainlandOrder?: Array<{ order?: number; world?: string | null; school: string; province?: string | null }>
+      note?: string
     }
   }>
 }

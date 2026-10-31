@@ -808,6 +808,24 @@ export function computePhase1(
     throw new Error(`[rankingSync] ${code} 缺少 selection.phase1Cutoff`)
   }
 
+  // ── GRAS 字段名漂移护栏（V4.32 · 多专业扩展）──
+  // ★ 为什么抛错而不是容错：`gras` 的数组字段名是**契约**（`chinaMainlandOrder`），
+  //   而证据库里曾一度写成 `list`（`scripts/merge-new-disciplines.mjs` 造成）——
+  //   由于 `computePhase1` 只读 `chinaMainlandOrder`，那个错名会让 GRAS 整条腿
+  //   **静默丢失**：0811 曾因此复算只得 46 所（实为 51 所），5 所仅靠 GRAS 腿入选的
+  //   院校凭空消失、档位回落为「未入选」。
+  //   静默容错会把「生成器 bug」固化成「合法契约」、掩盖真因 ⇒ 这里选择**抛错**，
+  //   并在信息里直接给出正确字段名与根因文件名，让问题在第一时间暴露。
+  // ⚠️ 0839 / 0816 本就没有 GRAS 数据（gras 对象里没有该数组字段）⇒ 不受影响。
+  const grasObj = discipline.gras as { list?: unknown } | null | undefined
+  if (grasObj && typeof grasObj === 'object' && 'list' in grasObj) {
+    throw new Error(
+      `[rankingSync] ${code} 的 gras 字段名漂移：检测到 'list'，` +
+        `正确字段名是 'chinaMainlandOrder'` +
+        `（根因：scripts/merge-new-disciplines.mjs 曾写成 list，导致 GRAS 整条腿被静默丢弃）`
+    )
+  }
+
   // ── 建索引：归一化校名 → 该校在各榜的名次 / 评级 / 原始下标 ──
   const acc = new Map<string, Acc>()
   const unmatched: string[] = []
