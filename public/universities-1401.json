@@ -19,11 +19,11 @@
       "note": "精确名次写入 qsRank；区间名次只写入 qsRankBand，qsRank 为 null；未参与/未上榜两者均为 null。"
     },
     "ruanke": {
-      "name": "（本专业无对应学科榜）",
+      "name": "软科中国大学专业排名 2026 · 集成电路科学与工程（BCSR 无交叉学科门类榜单，名次回退至本专业榜）",
       "publisher": "上海软科教育信息咨询有限公司",
-      "url": "",
-      "publishedAt": "2025-10-15",
-      "note": "★ BCSR 2025 未发布交叉学科门类（14xx）榜单，本专业无软科学科排名数据。"
+      "url": "https://www.shanghairanking.cn/rankings/bcmr/2026",
+      "publishedAt": "2026-06-15",
+      "note": "★ BCSR 2025 未发布交叉学科门类（14xx）榜单，本专业无软科学科排名数据。徽章上的名次取自 **BCMR2026 本科专业榜**（全国名次，2026），与其它专业的 BCSR 学科榜（2025）**口径不同**，请勿横向比较名次数值。"
     }
   },
   "fieldNotes": {
@@ -142,7 +142,7 @@
       "colorSource": "学校视觉识别系统（清华紫），由需求方预先确认",
       "colorCalibrated": true,
       "intro": "清华大学位于北京，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
@@ -153,7 +153,12 @@
           "url": "https://yz.tsinghua.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 1,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "sjtu",
@@ -174,7 +179,7 @@
       "colorSource": "学校视觉识别系统（交大红），由需求方预先确认",
       "colorCalibrated": true,
       "intro": "上海交通大学位于上海，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
@@ -185,7 +190,12 @@
           "url": "https://yzb.sjtu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 2,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "xjtu",
@@ -206,7 +216,7 @@
       "colorSource": "西安交通大学视觉形象识别系统 vi.xjtu.edu.cn「色彩规范」：校徽红色标准值 RGB(200,22,30)、蓝色标准值 RGB(0,78,151)、灰色标准值 RGB(220,220,221)。色值经百度百科「西安交通大学校徽」词条转录，未直接读取 VI 站色卡文件，且 tint/deep 为按主色推衍，故 colorCalibrated 记 false，建议人工按 VI 原件复核。",
       "colorCalibrated": false,
       "intro": "西安交通大学位于西安，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
@@ -217,7 +227,12 @@
           "url": "https://yz.xjtu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 3,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "fudan",
@@ -238,7 +253,7 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "复旦大学位于上海，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
@@ -249,7 +264,12 @@
           "url": "https://gsao.fudan.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 4,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "pku",
@@ -270,7 +290,7 @@
       "colorSource": "北京大学校徽主色调「北大红」，官方未公布标准色值，此处为通行的近似取值。",
       "colorCalibrated": false,
       "intro": "北京大学位于北京，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
@@ -281,7 +301,12 @@
           "url": "https://admission.pku.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 5,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "uestc",
@@ -302,7 +327,7 @@
       "colorSource": "电子科技大学视觉形象识别系统（vi.uestc.edu.cn，需校园网访问）。成电蓝 PANTONE 2945C / CMYK C100 M70 Y0 K0，对应 rgb(0,96,237) = #0060ED。官方 VI 站校外 403，CMYK/PANTONE 取自公开转载，RGB 为 ICC 换算推算值。",
       "colorCalibrated": false,
       "intro": "电子科技大学位于四川·成都，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
@@ -313,7 +338,12 @@
           "url": "https://yz.uestc.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 6,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "xidian",
@@ -334,7 +364,7 @@
       "colorSource": "《西安电子科技大学章程》第一百零九条：学校标准色有西电红、西电蓝两种。西电红（CMYK C0 M100 Y100 K20，RGB R175 G33 B37，Pantone S88-1CVS）= #AF2125；西电蓝（CMYK C100 M70 Y0 K10，RGB R0 G65 B130，Pantone S197-1CVS）= #004182。章程两种并列无主次，此处以校徽主体色（红）为主色。",
       "colorCalibrated": true,
       "intro": "西安电子科技大学位于陕西·西安，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
@@ -345,7 +375,12 @@
           "url": "https://yz.xidian.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 7,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "beihang",
@@ -366,7 +401,7 @@
       "colorSource": "《北京航空航天大学章程》第七十八条：校徽基础色调为「北航蓝」CMYK C100 M60 Y0 K0。官方未公布 RGB，HEX #0060A8 为 ICC 换算推算值。",
       "colorCalibrated": false,
       "intro": "北京航空航天大学位于北京，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
@@ -377,7 +412,12 @@
           "url": "https://yzb.buaa.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 8,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "zju",
@@ -398,7 +438,7 @@
       "colorSource": "浙江大学视觉形象识别系统：标准色「求是蓝」RGB(0,63,136)=#003F88；主辅助色「创新红」RGB(176,31,36)=#B01F24（2015 年 9 月校务会审议通过）",
       "colorCalibrated": true,
       "intro": "浙江大学位于浙江·杭州，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
@@ -409,7 +449,12 @@
           "url": "https://yjsy.zju.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 9,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "nju",
@@ -430,7 +475,7 @@
       "colorSource": "南京大学党委宣传部《关于公布南京大学视觉形象规范化标准的通知》（xcb.nju.edu.cn）：标准色紫色 CMYK C50 M100 Y0 K40，辅助色含蓝色 C80 M50 Y0 K0。官方仅公布 CMYK，primary/secondary 为标准 CMYK→RGB 换算值，非官方 HEX；tint/deep 为按主色推衍，待人工复核。",
       "colorCalibrated": false,
       "intro": "南京大学位于江苏·南京，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
@@ -441,7 +486,12 @@
           "url": "https://yzb.nju.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 10,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "hust",
@@ -462,7 +512,7 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "华中科技大学位于湖北·武汉，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
@@ -473,7 +523,12 @@
           "url": "https://gszs.hust.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 11,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "nwpu",
@@ -494,7 +549,7 @@
       "colorSource": "取自西北工业大学官网首页校名标识图 www.nwpu.edu.cn/images/logo2.png 逐像素实测主色 #0053A3（占比 85.3%），近似值；官方仅公布校徽标准色 CMYK（C100 M70，称「工大蓝」），未公布 HEX。",
       "colorCalibrated": false,
       "intro": "西北工业大学位于陕西·西安，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
@@ -509,7 +564,12 @@
           "url": "https://dianzi.nwpu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 12,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "sysu",
@@ -530,7 +590,7 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "中山大学位于广东·广州（另有珠海、深圳校区），未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
@@ -541,7 +601,12 @@
           "url": "https://graduate.sysu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 13,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "hit",
@@ -562,7 +627,7 @@
       "colorSource": "哈尔滨工业大学 VIS 视觉识别系统 A-4-01 色彩规范：哈工大蓝 CMYK C90 M73 Y14 K0 / HEX 005375 / PANTONE 2392C / RAL 5009。红色（庆典红）仅在特殊情况下使用，正常使用以哈工大蓝为主，故不作辅助色。",
       "colorCalibrated": true,
       "intro": "哈尔滨工业大学位于黑龙江·哈尔滨（另有威海、深圳校区），未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
@@ -573,7 +638,12 @@
           "url": "https://yzb.hit.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 14,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "whu",
@@ -594,7 +664,7 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "武汉大学位于湖北·武汉，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
@@ -605,7 +675,12 @@
           "url": "https://gs.whu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 15,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "bit",
@@ -626,7 +701,7 @@
       "colorSource": "《北京理工大学章程》第四十六条：校徽主色调为绿色，辅助色为墨绿色和褐色。官方仅公布色名、未公布色值，此处取值为按章程描述近似方案，非官方色值。",
       "colorCalibrated": false,
       "intro": "北京理工大学位于北京，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
@@ -637,7 +712,12 @@
           "url": "https://grd.bit.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 16,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "jlu",
@@ -658,7 +738,7 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "吉林大学位于吉林·长春，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
@@ -669,7 +749,12 @@
           "url": "https://dce.jlu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 17,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "nankai",
@@ -690,7 +775,7 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "南开大学位于天津，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
@@ -701,7 +786,12 @@
           "url": "https://yzb.nankai.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 18,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "xmu",
@@ -722,7 +812,7 @@
       "colorSource": "厦门大学视觉识别系统官方文件（office.xmu.edu.cn《厦门大学视觉识别系统》PDF）标准色：深蓝 C100 M80 Y10 K10；厦门大学 100 周年校庆视觉识别系统手册（ici.xmu.edu.cn/upload_file/sbxtsc.pdf，A3-1 标准色页）载明「厦大蓝」C100 M80 Y10 K10 = RGB(0,60,136) = #003C88，「嘉庚红」C12 M87 Y87 K0 = RGB(215,66,42) = #D7422A。tint / deep 为标准色推衍的浅色与深色，官方未公布对应色值。",
       "colorCalibrated": true,
       "intro": "厦门大学位于福建·厦门，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
@@ -733,7 +823,12 @@
           "url": "https://cs.xmu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 19,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "sustech",
@@ -749,9 +844,14 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "南方科技大学未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
-      "links": null,
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。"
+      "strengths": [],
+      "links": [],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 20,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "njupt",
@@ -772,7 +872,7 @@
       "colorSource": "南京邮电大学视觉识别系统（南邮绿），官方未公布标准色值，此处为近似取值。",
       "colorCalibrated": false,
       "intro": "南京邮电大学位于江苏·南京，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
@@ -783,7 +883,12 @@
           "url": "https://yzb.njupt.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 21,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "scut",
@@ -804,7 +909,7 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "华南理工大学位于广东·广州，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
@@ -815,7 +920,12 @@
           "url": "https://yz.scut.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 22,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "ecnu",
@@ -836,14 +946,19 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "华东师范大学位于上海，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
           "url": "https://www.ecnu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 23,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "njust",
@@ -864,14 +979,19 @@
       "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
       "colorCalibrated": false,
       "intro": "南京理工大学位于江苏·南京，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
           "url": "https://www.njust.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 24,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "sdu",
@@ -892,7 +1012,7 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "山东大学位于山东·济南，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
@@ -903,7 +1023,12 @@
           "url": "https://yz.sdu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 25,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "nuaa",
@@ -924,14 +1049,19 @@
       "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
       "colorCalibrated": false,
       "intro": "南京航空航天大学位于江苏·南京，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
           "url": "https://www.nuaa.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 26,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "fzu",
@@ -947,9 +1077,14 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "福州大学未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
-      "links": null,
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。"
+      "strengths": [],
+      "links": [],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 27,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "shu",
@@ -970,14 +1105,19 @@
       "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
       "colorCalibrated": false,
       "intro": "上海大学位于上海，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
           "url": "https://www.shu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 28,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "scu",
@@ -998,7 +1138,7 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "四川大学位于四川·成都，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
@@ -1009,7 +1149,12 @@
           "url": "https://yz.scu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 29,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "szu",
@@ -1030,7 +1175,7 @@
       "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
       "colorCalibrated": false,
       "intro": "深圳大学位于广东·深圳，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
@@ -1041,7 +1186,12 @@
           "url": "https://ceie.szu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 30,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "csu",
@@ -1062,7 +1212,7 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "中南大学位于湖南·长沙，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
@@ -1073,7 +1223,12 @@
           "url": "https://gra.csu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 31,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "swjtu",
@@ -1094,7 +1249,7 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "西南交通大学位于四川·成都，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
@@ -1105,7 +1260,12 @@
           "url": "https://gsee.swjtu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 32,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "hnu",
@@ -1126,7 +1286,7 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "湖南大学位于湖南·长沙，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
@@ -1137,7 +1297,12 @@
           "url": "https://gra.hnu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 33,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "ahu",
@@ -1158,14 +1323,19 @@
       "colorSource": "seed",
       "colorCalibrated": false,
       "intro": "安徽大学位于安徽·合肥，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
           "url": "https://www.ahu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 34,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "tongji",
@@ -1186,7 +1356,7 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "同济大学位于上海，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
@@ -1197,7 +1367,12 @@
           "url": "https://yz.tongji.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 35,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "hfut",
@@ -1218,14 +1393,19 @@
       "colorSource": "seed",
       "colorCalibrated": false,
       "intro": "合肥工业大学位于安徽·合肥，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
           "url": "https://www.hfut.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 36,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "nbu",
@@ -1246,7 +1426,7 @@
       "colorSource": "未取得可核查的官方配色，渲染时使用 #003690 兜底色。《宁波大学章程》第七十六、七十七条仅载明校标为「白底红色」、校旗为「红色长方形旗帜」，未公布 CMYK / RGB / PANTONE 色值，故四色留空。",
       "colorCalibrated": false,
       "intro": "宁波大学位于浙江·宁波，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
@@ -1257,7 +1437,12 @@
           "url": "https://www.nbu.edu.cn/xxgk/xxzc.htm"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 37,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "cqupt",
@@ -1278,7 +1463,7 @@
       "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
       "colorCalibrated": false,
       "intro": "重庆邮电大学位于重庆，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
@@ -1289,7 +1474,12 @@
           "url": "https://scie.cqupt.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 38,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "lzu",
@@ -1310,7 +1500,7 @@
       "colorSource": "《兰州大学视觉识别系统手册》（2009 年颁布）规定的标准色为蓝（C100 M50 Y0 K0）、黑（C0 M0 Y0 K100），辅助色为黄（C0 M20 Y100 K0）；网络转载同时给出「标准色 #25506B / rgb(37,80,107)」，与 CMYK 换算值不一致。本条 primary 取转载的 HEX #25506B，secondary 由辅助色黄换算，tint / deep 按主色推衍；未取得手册原文页，属近似值。",
       "colorCalibrated": false,
       "intro": "兰州大学位于甘肃·兰州，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
@@ -1321,7 +1511,12 @@
           "url": "https://xxxy.lzu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 39,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "cust",
@@ -1337,9 +1532,14 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "长春理工大学未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
-      "links": null,
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。"
+      "strengths": [],
+      "links": [],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 40,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "gdut",
@@ -1360,14 +1560,19 @@
       "colorSource": "seed",
       "colorCalibrated": false,
       "intro": "广东工业大学位于广东·广州，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
           "url": "https://www.gdut.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 41,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "nuc",
@@ -1383,9 +1588,14 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "中北大学未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
-      "links": null,
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。"
+      "strengths": [],
+      "links": [],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 42,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "bjut",
@@ -1406,7 +1616,7 @@
       "colorSource": "北京工业大学视觉形象识别系统「工大蓝」：官方公布色值为 CMYK（C100 M10 Y20 K0），出处见学校官网「工大标识」页 www.bjut.edu.cn/dxwh/gdbs1.htm（该页亦载明校徽基本色命名为「工大蓝」、定义来自印刷色定量）。primary 由该 CMYK 换算，secondary / tint / deep 按主色推衍；官方未公布 HEX，本轮亦未做视觉比对，属近似值。",
       "colorCalibrated": false,
       "intro": "北京工业大学位于北京，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
@@ -1421,7 +1631,12 @@
           "url": "https://yanzhao.bjut.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 43,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "whut",
@@ -1442,14 +1657,19 @@
       "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
       "colorCalibrated": false,
       "intro": "武汉理工大学位于湖北·武汉，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
           "url": "https://www.whut.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 43,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "xupt",
@@ -1470,7 +1690,7 @@
       "colorSource": "未取得可核查的官方配色，渲染时使用 #003690 兜底色。《西安邮电大学章程》第七十七、七十八条仅载明徽志「以深蓝色为底色」、校旗「以学校基准色蓝色为色彩基础」，未公布具体色值；网络上流传的「标准蓝 #003399 / 辅助蓝 #3399FF」色卡出自非官方内容聚合站（xhlnet.com），不予采信。",
       "colorCalibrated": false,
       "intro": "西安邮电大学位于陕西·西安，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
@@ -1481,7 +1701,12 @@
           "url": "https://heri.xupt.edu.cn/info/1034/9318.htm"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 45,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "qdu",
@@ -1497,9 +1722,14 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "青岛大学未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
-      "links": null,
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。"
+      "strengths": [],
+      "links": [],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 46,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "guet",
@@ -1520,7 +1750,7 @@
       "colorSource": "桂林电子科技大学官网「视觉桂电 · 形象识别 · 桂电蓝」页（guet.edu.cn/_t313/2023/1013/c6376a109294/page.psp）：「桂电蓝」RGB 值（0,95,165），十六进制 #005FA5。primary 为官方公布的 RGB 值；tint/deep 为按主色推衍；secondary 留空——同页载明校旗副旗为橙色，但未公布辅助色色值，故不填。",
       "colorCalibrated": true,
       "intro": "桂林电子科技大学位于广西·桂林，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
@@ -1531,7 +1761,12 @@
           "url": "https://www.guet.edu.cn/xxsb/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 47,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "jiangnan",
@@ -1547,9 +1782,14 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "江南大学未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
-      "links": null,
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。"
+      "strengths": [],
+      "links": [],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 48,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "nuist",
@@ -1570,7 +1810,7 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "南京信息工程大学位于江苏·南京，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
+      "strengths": [],
       "links": [
         {
           "label": "学校官网",
@@ -1581,7 +1821,12 @@
           "url": "https://dxy.nuist.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 49,
+        "percentile": null,
+        "year": 2026
+      }
     },
     {
       "id": "xaut",
@@ -1597,9 +1842,14 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "西安理工大学未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。",
-      "strengths": null,
-      "links": null,
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。"
+      "strengths": [],
+      "links": [],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 50,
+        "percentile": null,
+        "year": 2026
+      }
     }
   ]
 }

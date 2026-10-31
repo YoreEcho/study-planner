@@ -445,13 +445,19 @@ async function runRankingSyncInner(options: RankingSyncOptions): Promise<Ranking
       errors.push(`${ep.code} BCMR：${errText(err)}`)
     }
 
+    // BCSR：1401 集成电路科学与工程**没有 BCSR 学科榜**（交叉学科门类 14xx 未发布，
+    //   实测返回 0 条），其端点为空串 —— 这与 GRAS 的空端点是同一类「该榜不存在」，
+    //   **不是错误**。必须先判空整体跳过，否则 fillUrl('') 会拼出畸形 URL 被
+    //   isAllowedRankingUrl 拒绝 → 误判为同步失败（这会让整个同步任务恒定判红）。
     let bcsrAll: NormalizedBcsr[] = []
-    try {
-      bcsrAll = normalizeBcsr(
-        await fetchRanking(fetchImpl, 'BCSR', fillUrl(ep.bcsrUrl, BCSR_TARGET_YEAR, BCSR_BASELINE_YEAR), timeoutMs)
-      )
-    } catch (err) {
-      errors.push(`${ep.code} BCSR：${errText(err)}`)
+    if (ep.bcsrUrl !== '') {
+      try {
+        bcsrAll = normalizeBcsr(
+          await fetchRanking(fetchImpl, 'BCSR', fillUrl(ep.bcsrUrl, BCSR_TARGET_YEAR, BCSR_BASELINE_YEAR), timeoutMs)
+        )
+      } catch (err) {
+        errors.push(`${ep.code} BCSR：${errText(err)}`)
+      }
     }
 
     // GRAS：0839 / 0816 无对应学科（端点为空串）→ 整体置 null，不借邻接学科冒充

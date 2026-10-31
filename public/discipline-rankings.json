@@ -4736,7 +4736,7 @@
           "worldNo1_2026": null
         },
         "note": "世界一流学科排名（GRAS）的 57 个学科中**没有「电气工程」**；最接近的是 AS0202「电力电子工程」，但电力电子只是电气工程的子方向，与一级学科口径不等同。为避免口径混用，本表不把电力电子工程的名次写入电气工程的国内序。",
-        "list": []
+        "chinaMainlandOrder": []
       },
       "bcmr": {
         "schoolCount": 304,
@@ -7475,7 +7475,7 @@
         "subject": "控制科学与工程（AS0205）",
         "nearestSubject": null,
         "note": "GRAS 2026 设有 AS0205「控制科学与工程」，与 0811 **精确对应**，故本专业三榜齐备，可作为国际维度交叉校验。",
-        "list": [
+        "chinaMainlandOrder": [
           {
             "order": 1,
             "world": "4",
@@ -10527,7 +10527,7 @@
         "subject": null,
         "nearestSubject": null,
         "note": "GRAS 2026 的 57 个学科中**没有「集成电路」相关学科**；BCSR 2025 **未发布交叉学科门类（14xx）榜单**（实测返回 0 条）。⇒ 本专业为**单榜专业**，名单与档位全部来自 BCMR2026「微电子科学与工程」专业榜，无交叉校验腿，可信度低于三榜齐备的专业。",
-        "list": []
+        "chinaMainlandOrder": []
       },
       "bcmr": {
         "schoolCount": 67,

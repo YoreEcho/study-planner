@@ -282,6 +282,22 @@ function loadSkeleton(code) {
   return JSON.parse(fs.readFileSync(p, 'utf8'))
 }
 
+/**
+ * 载入 BCSR 原生百分位段快照（`docs/evidence/bcsr-percentiles.json`）。
+ * 由 `scripts/fetch-bcsr-percentiles.mjs` 生成（需联网抓软科接口）。
+ * 缺失时**不报错**，percentile 一律留 null（界面显示「软科第 N」）——
+ * 缺百分位段只是信息量少，不影响正确性。
+ */
+function loadPercentiles() {
+  const p = path.join(EVID, 'bcsr-percentiles.json')
+  if (!fs.existsSync(p)) {
+    console.warn('   ⚠️ 缺少 bcsr-percentiles.json（先跑 fetch-bcsr-percentiles.mjs）→ percentile 一律留 null')
+    return {}
+  }
+  const raw = JSON.parse(fs.readFileSync(p, 'utf8'))
+  return raw?.disciplines || {}
+}
+
 /** intro 仅陈述可核查事实：第四轮学科评估档位（官方名单）+ 所在城市 */
 function deriveIntro(name, level, location, disciplineName) {
   const loc = location ? `位于${location}，` : ''
@@ -289,7 +305,40 @@ function deriveIntro(name, level, location, disciplineName) {
   return `${name}${loc}未出现在教育部第四轮学科评估${disciplineName}学科的官方名单中。`
 }
 
-function buildUniversity(raw, code, meta) {
+/**
+ * 合成单校 `ruanke`（软科名次徽章）。
+ *
+ * ── 口径（R2）──────────────────────────────────────────────────────────────
+ *   rank 来源：**优先 BCSR2025 一级学科名次**，无 BCSR 记录时回退 BCMR2026 专业榜名次
+ *   （1401 集成电路科学与工程属此类 —— BCSR 2025 未发布交叉学科门类 14xx 榜单）。
+ *   year：随来源走 —— BCSR → 2025，BCMR → 2026。
+ *   percentile：取 **BCSR 接口原生 `rankPctTop`**（软科官方口径，见
+ *   `scripts/fetch-bcsr-percentiles.mjs` 落的 `docs/evidence/bcsr-percentiles.json`），
+ *   **不做本地推导** —— 与既有 0810 库同源同义，避免「同口径不同标注」。
+ *
+ * ★ 覆盖范围：只给该专业 phase1 名单内的院校补 ruanke。
+ *   BCSR 一级学科榜含大量非该专业强势院校（软科按一级学科维度发布），
+ *   给名单外的院校补名次会造成「显示软科第 1 但它并非本专业强校」的误导。
+ *
+ * ⚠️ 无任何名次来源时（既无 BCSR 也无 BCMR）→ `null`：
+ *   `electron/universityService.ts` 的徽章构造对 `ruanke == null` 会短路，
+ *   界面自然不显示该徽章（沿用 0839「字段缺失即省略不显示占位符」的先例）。
+ */
+function buildRuanke(raw, code, pctMap) {
+  const rank = raw.rank || {}
+  const bcsrRank = typeof rank.bcsr === 'number' ? rank.bcsr : null
+  const bcmrRank = typeof rank.bcmr === 'number' ? rank.bcmr : null
+  if (bcsrRank === null && bcmrRank === null) return null
+  const useBcsr = bcsrRank !== null
+  const percentile = useBcsr ? (pctMap?.[raw.name] ?? null) : null
+  return {
+    rank: useBcsr ? bcsrRank : bcmrRank,
+    percentile,
+    year: useBcsr ? 2025 : 2026
+  }
+}
+
+function buildUniversity(raw, code, meta, pctMap) {
   const id = raw.id || ID_MAP[raw.name] || null
   const ident = raw.identity || {}
   const isMilitary = MILITARY_PATTERN.test(raw.name)
@@ -309,18 +358,27 @@ function buildUniversity(raw, code, meta) {
     qsRankBand: ident.qsRankBand ?? null,
     brand: ident.brand ?? null,
     colorSource: ident.colorSource ?? null,
-    colorCalibrated: ident.colorCalibrated ?? false,
+    colorCalibrated: ident.colorCalibrated === true,
     intro: deriveIntro(raw.name, level, ident.location ?? null, meta.name),
-    // strengths 需逐校核实学科特色后人工补录，脚本不推断填充
-    strengths: null,
-    links: ident.links ?? null,
+    // ★ strengths / links 必须是**数组**，不能是 null。
+    //   `src/types.ts` 的类型契约是 `strengths: string[]` / `links: UniversityLink[]`，
+    //   而消费点 `src/components/v3/UniversityHeroCard.tsx` 直接读
+    //   `uni.strengths.length` 与 `uni.links.length` —— 值为 null 时会抛
+    //   TypeError（读 null 的 length），导致**切换到本专业后院校主卡片直接崩溃**。
+    //   ⚠️ 本脚本是 .mjs（不受 TS 类型检查保护），null 占位符会绕过编译期防线直达运行时。
+    //   ⇒ 缺失一律用空数组表达「暂无」，内容待人工补录（notes 保留说明）。
+    //   界面行为：数组为空 → 对应区块不渲染（沿用 0839「字段缺失即省略不显示占位符」的先例）。
+    strengths: [],
+    links: Array.isArray(ident.links) ? ident.links : [],
     notes: [
       ident.enName ? null : '身份字段（enName / motto / location / links / brand）待人工核实补录。',
       'strengths 待人工按各校学科特色补录，本版为空。',
       isMilitary ? '军队院校：不参与主界面每日轮播池（沿用 0810 对国防科技大学的口径）。' : null
     ]
       .filter(Boolean)
-      .join(' ')
+      .join(' '),
+    // 软科名次徽章（字段位置与 0810 基线一致：排在 notes 之后）
+    ruanke: buildRuanke(raw, code, pctMap)
   }
 }
 
@@ -329,7 +387,10 @@ function assemble(code) {
   const meta = META[code]
   if (!meta) throw new Error(`未定义的专业码：${code}`)
 
-  const universities = sk.universities.map((u) => buildUniversity(u, code, meta))
+  const pcts = loadPercentiles()
+  const pctMap = pcts[code]?.schools || {}
+
+  const universities = sk.universities.map((u) => buildUniversity(u, code, meta, pctMap))
 
   // 轮播池：凡入选都进池，只排除军队院校
   const excluded = universities.filter((u) => !u.inRotation).map((u) => u.id).filter(Boolean)
@@ -366,13 +427,20 @@ function assemble(code) {
         note: '精确名次写入 qsRank；区间名次只写入 qsRankBand，qsRank 为 null；未参与/未上榜两者均为 null。'
       },
       ruanke: {
-        name: meta.bcsrPath ? `软科中国最好学科排名 2025 · ${meta.name}` : '（本专业无对应学科榜）',
+        // ★ 徽章名次来源必须与实际取数一致，不能张冠李戴：
+        //   有 BCSR 榜 → 名次取自 BCSR2025 学科榜（与 0810/0812 同一口径）；
+        //   无 BCSR 榜（1401）→ 名次回退取自 BCMR2026 专业榜，**口径不同**，
+        //   必须在 note 里写清，否则用户会误以为是同一张榜。
+        name: meta.bcsrPath
+          ? `软科中国最好学科排名 2025 · ${meta.name}`
+          : `软科中国大学专业排名 2026 · ${meta.name}（BCSR 无交叉学科门类榜单，名次回退至本专业榜）`,
         publisher: '上海软科教育信息咨询有限公司',
-        url: meta.bcsrPath,
-        publishedAt: '2025-10-15',
+        url: meta.bcsrPath || `https://www.shanghairanking.cn/rankings/bcmr/2026`,
+        publishedAt: meta.bcsrPath ? '2025-10-15' : '2026-06-15',
         note: meta.bcsrPath
-          ? '名次与百分位段取自榜单原文。'
-          : '★ BCSR 2025 未发布交叉学科门类（14xx）榜单，本专业无软科学科排名数据。'
+          ? '名次取自 BCSR2025 一级学科榜；百分位段取自软科接口原生 rankPctTop 字段（非本地推导），与既有专业同源同义。'
+          : '★ BCSR 2025 未发布交叉学科门类（14xx）榜单，本专业无软科学科排名数据。' +
+            '徽章上的名次取自 **BCMR2026 本科专业榜**（全国名次，2026），与其它专业的 BCSR 学科榜（2025）**口径不同**，请勿横向比较名次数值。'
       }
     },
     fieldNotes: {
@@ -468,11 +536,13 @@ for (const code of CODES) {
   const problems = selfCheck(code, sk, out)
 
   const gapIdentity = out.universities.filter((u) => !u.enName).length
-  const gapStrengths = out.universities.filter((u) => u.strengths === null).length
+  // ★ 口径同步：strengths 现在是**空数组**（不再是 null），「待补」应统计空数组的条目数
+  const gapStrengths = out.universities.filter((u) => !Array.isArray(u.strengths) || u.strengths.length === 0).length
+  const gapLinks = out.universities.filter((u) => !Array.isArray(u.links) || u.links.length === 0).length
 
   console.log(`\n== ${code} ${out.discipline.name} ==`)
   console.log(`   院校 ${out.universities.length} 所 | 轮播池 ${out.rotation.poolSize} | 仅入库 ${out.rotation.libraryOnly}`)
-  console.log(`   待补身份 ${gapIdentity} 所 | 待补 strengths ${gapStrengths} 所`)
+  console.log(`   待补身份 ${gapIdentity} 所 | 待补 strengths ${gapStrengths} 所 | 待补 links ${gapLinks} 所`)
   console.log(`   excluded: ${out.rotation.excluded.join(', ') || '(无)'}`)
 
   if (problems.length) {

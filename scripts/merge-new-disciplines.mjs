@@ -15,7 +15,7 @@
  *
  * 用法：
  *   node scripts/merge-new-disciplines.mjs            # dry-run，只打印计划与自检
- *   node scripts/merge-new-disciplines.mjs --write    # 写入（自动备份原文件为 .bak）
+ *   node scripts/merge-new-disciplines.mjs --write    # 写入（原子替换：先写 .tmp 再 rename）
  *
  * 幂等性：已存在的 code 会被**替换**（先移除后追加），重复执行结果一致。
  */
@@ -153,7 +153,14 @@ function buildEntry(code) {
       subject: meta.gras.subject,
       nearestSubject: meta.gras.nearestSubject,
       note: meta.gras.note,
-      list: grasList
+      // ★ 字段名必须与既有四专业（0810/0812/0839/0816）同名同构：`chinaMainlandOrder`。
+      //   既有代码 `src/lib/rankingSync.ts` 的 computePhase1 只读这个字段名
+      //   （`discipline.gras?.chinaMainlandOrder ?? []`），若这里写成 `list`，
+      //   复算时 GRAS 这一条腿会整条丢失 —— 0811 曾因此只复算出 46 所（实为 51 所），
+      //   5 所「仅靠 GRAS 腿入选」的院校会消失、档位回落为「未入选」。
+      //   ⚠️ raw 证据文件里 gras 是**裸数组**，字段名是在本脚本这里加上的；
+      //      改这里即可，无需重抓榜、无需改 docs/evidence/raw-*.json。
+      chinaMainlandOrder: grasList
     },
     bcmr: {
       schoolCount: bcmrList.length,
@@ -204,7 +211,7 @@ console.log('=== 构建计划 ===')
 for (const code of CODES) {
   const { entry, problems, meta } = buildEntry(code)
   console.log(
-    `\n${code} ${meta.name}：bcmr ${entry.bcmr.list.length} / bcsr ${entry.bcsr.list.length} / gras ${entry.gras.list.length}`
+    `\n${code} ${meta.name}：bcmr ${entry.bcmr.list.length} / bcsr ${entry.bcsr.list.length} / gras ${entry.gras.chinaMainlandOrder.length}`
   )
   console.log(
     `   phase1 cutoff=${entry.selection.phase1.cutoff} 入选 ${entry.selection.phase1.schools.length} 所 | ` +
@@ -253,9 +260,13 @@ console.log(`   原 disciplines ${before} 条，替换 ${removed} 条，追加 $
 console.log(`   专业码：${rankings.disciplines.map((d) => d.code).join(', ')}`)
 
 if (WRITE) {
-  const bak = RANKINGS.replace(/\.json$/, '.json.bak')
+  // ★ 备份**不得**落在 public/ 里、也不得用 `.bak` 后缀 ——
+  //   项目铁律「零 .bak」（种子目录里的 .bak 会被当成种子文件读入，且污染版本库）。
+  //   改为写入 docs/evidence/ 下的**版本化快照**（带时间戳，是有意义的证据文件而非备份残留）。
+  const stamp = TODAY.replace(/-/g, '')
+  const bak = path.join(EVID, `rankings-snapshot-${stamp}.json`)
   fs.copyFileSync(RANKINGS, bak)
-  console.log(`   已备份原文件 → ${path.relative(ROOT, bak)}`)
+  console.log(`   已快照原文件 → ${path.relative(ROOT, bak)}`)
   fs.writeFileSync(RANKINGS, JSON.stringify(rankings, null, 2) + '\n', 'utf8')
   console.log(`   已写入 ${path.relative(ROOT, RANKINGS)}`)
 } else {

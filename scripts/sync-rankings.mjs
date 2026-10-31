@@ -248,14 +248,22 @@ async function main() {
     }
 
     // ── BCSR（subj_code 用国标四位学科码，与 BCMR 的 majorCode 不同）──
+    // ★ 1401 集成电路科学与工程**没有 BCSR 学科榜**（交叉学科门类 14xx 未发布，实测返回 0 条），
+    //   其端点为空字符串 —— 这与 0839/0816 的 grasUrl === '' 是同一类「该榜不存在」，
+    //   **不是错误**。必须像 GRAS 那样先判空整体跳过，否则 fillUrl('') 会拼出畸形 URL
+    //   → fetchRanking 抛错 → errors.push → 整个同步任务被判失败。
     let bcsrAll = []
-    try {
-      bcsrAll = await fetchRanking(sync, 'bcsr', fillUrl(ep.bcsrUrl, BCSR_TARGET_YEAR, BCSR_BASELINE_YEAR, BCSR_TARGET_YEAR))
-      meta.bcsrListLen = bcsrAll.length
-      console.log(`[${ep.code}] BCSR 抓到 ${bcsrAll.length} 条`)
-    } catch (e) {
-      errors.push(`${ep.code} BCSR：${e.message}`)
-      console.log(`[${ep.code}] BCSR 失败：${e.message}`)
+    if (ep.bcsrUrl === '') {
+      console.log(`[${ep.code}] BCSR：BCSR 2025 未发布该学科门类榜单 → 整体置空（保留数据文件原有 note）`)
+    } else {
+      try {
+        bcsrAll = await fetchRanking(sync, 'bcsr', fillUrl(ep.bcsrUrl, BCSR_TARGET_YEAR, BCSR_BASELINE_YEAR, BCSR_TARGET_YEAR))
+        meta.bcsrListLen = bcsrAll.length
+        console.log(`[${ep.code}] BCSR 抓到 ${bcsrAll.length} 条`)
+      } catch (e) {
+        errors.push(`${ep.code} BCSR：${e.message}`)
+        console.log(`[${ep.code}] BCSR 失败：${e.message}`)
+      }
     }
 
     // ── GRAS（0839/0816 无此学科，端点为空字符串 → 整体置 null，不借邻接学科冒充）──

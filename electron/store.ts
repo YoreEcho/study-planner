@@ -283,13 +283,40 @@ export function isBelowRotationGate(u: Pick<University, 'disciplineLevel'> | nul
   return u.disciplineLevel === 'C' || u.disciplineLevel === 'C-'
 }
 
+/**
+ * 单条院校的**数组字段兜底**。
+ *
+ * ★ 为什么需要这一层（V4.32 · 多专业扩展）：
+ *   `src/types.ts` 的类型契约是 `strengths: string[]` / `links: UniversityLink[]`，
+ *   而消费点 `src/components/v3/UniversityHeroCard.tsx` 直接读
+ *   `uni.strengths.length` 与 `uni.links.length`。
+ *   若某条数据的这两个字段是 `null`（旧种子、脚本合成的占位符、用户导入的外来 JSON
+ *   都可能如此），渲染时会抛 `TypeError: Cannot read properties of null (reading 'length')`
+ *   —— **院校主卡片直接崩溃**，不是"内容变薄"。
+ *
+ * ★ 为什么不能只靠修种子：种子会被 `uni:replaceAll` 导入的外来数据、
+ *   以及历史遗留的用户库覆盖；只要有一条脏数据进来，同样的崩溃会复现。
+ *   ⇒ 数据层（assemble 脚本写 `[]`）+ 运行时层（本函数兜底）**两道防线**。
+ *
+ * ★ 只兜底「必须是数组」的两个字段，不动其它字段 ——
+ *   enName / motto / location / brand 等的 `null` 是类型契约允许的（缺失即省略显示）。
+ */
+function normalizeUniversityArrayFields(u: University): University {
+  const strengths = Array.isArray(u.strengths) ? u.strengths : []
+  const links = Array.isArray(u.links) ? u.links : []
+  if (strengths === u.strengths && links === u.links) return u
+  return { ...u, strengths, links }
+}
+
 /** 院校库归一化：剔除结构非法的条目，保证 universities 一定是数组 */
 function normalizeLibrary(raw: unknown): UniversityLibrary {
   const obj = (raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {}) as Partial<UniversityLibrary>
   const list = Array.isArray(obj.universities) ? obj.universities : []
-  const universities = list.filter(
-    (u): u is University => !!u && typeof u === 'object' && typeof u.id === 'string' && typeof u.name === 'string'
-  )
+  const universities = list
+    .filter(
+      (u): u is University => !!u && typeof u === 'object' && typeof u.id === 'string' && typeof u.name === 'string'
+    )
+    .map(normalizeUniversityArrayFields)
   // V4：专业归属 / 收录口径 / 前沿方向透传（仅在原文件存在对应节时才写键，避免给文件引入空键）
   const disc = (obj.discipline && typeof obj.discipline === 'object' ? obj.discipline : null) as {
     code?: unknown
