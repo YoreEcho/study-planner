@@ -1,0 +1,210 @@
+%% 学习计划助手 · 多专业扩展 —— 关键流程时序图
+%% 依据：docs/system_design.md §1（缺陷A）/ §2（缺陷B）/ §3（缺陷F）/ §5（新增专业）
+%% 共 6 个流程：① 黄金测试复算（缺陷A）② 缺陷A修复后的写入链
+%%            ③ ruanke 字段传递（缺陷B）④ 年度同步（缺陷D/F）
+%%            ⑤ 新增专业完整链路 ⑥ 切换专业隔离性
+
+%% ══════════════════════════════════════════════════════════
+%% 流程 ①：黄金测试复算（缺陷 A 的暴露路径）
+%% 现状：0811 的 gras.list 读不到 → 复算 46 ≠ 落盘 51
+%% ══════════════════════════════════════════════════════════
+sequenceDiagram
+    autonumber
+    participant T as tests/ranking-sync.test.ts
+    participant RS as src/lib/rankingSync.ts<br/>computePhase1
+    participant E as public/discipline-rankings.json<br/>（证据库·只读）
+    participant L as public/universities-0811.json
+
+    T->>E: 读全部专业原始 JSON
+    E-->>T: disciplines[0811].gras = {subject, nearestSubject, note, list:79条}
+    T->>RS: computePhase1(d0811, program101)
+    RS->>RS: 校验 selection.phase1Cutoff = 39
+    RS->>RS: 建索引 bcmr.list(242) + bcsr.list(100)
+    RS->>RS: grasList = discipline.gras?.chinaMainlandOrder ?? []
+    Note over RS: ❌ 缺陷A：0811 的键是 "list" 不是 "chinaMainlandOrder"<br/>→ grasList = [] → GRAS 整条腿丢失
+    RS->>RS: 规则2 候选 = BCMR∪BCSR ∪(无GRAS)
+    RS->>RS: 规则3 剔除 EXCLUSIONS['0811'] = [北京大学, 复旦大学]
+    RS->>RS: 规则4 档位派生 + 按下标排序
+    RS-->>T: 46 所（缺 5 所：四川大学/青岛大学/浙江工业大学/江苏大学/中山大学）
+    T->>E: 取 selection.phase1.schools（落盘 51 所）
+    E-->>T: 51 所
+    T->>T: expect(actual).toEqual(expected) → 🔴 红
+    Note over T: 界面 tier 不受影响（tierOf 只读落盘 tier），<br/>但下次 sync 覆盖写盘会把落盘改成 46 所 → 丢 5 所
+
+%% ══════════════════════════════════════════════════════════
+%% 流程 ②：缺陷 A 修复（方案 A2）+ 缺陷 F 修复的写入链
+%% ══════════════════════════════════════════════════════════
+sequenceDiagram
+    autonumber
+    participant PM as 产品经理
+    participant D as scripts/derive-new-disciplines.mjs
+    participant RS as src/lib/rankingSync.ts
+    participant M as scripts/merge-new-disciplines.mjs
+    participant E as public/discipline-rankings.json
+    participant T as tests/ranking-sync.test.ts
+
+    PM->>M: U1 裁决：接受 14 所 tier 变更（standard→extended）
+    Note over M: buildEntry() 两处改动：<br/>① gras.list → gras.chinaMainlandOrder<br/>② 三榜 list 按 p1.cutoff 截断
+    M->>D: 重跑派生（环2）
+    D->>RS: loadSyncModule()（esbuild 内存编译，零中间文件）
+    D->>RS: computePhase1({bcmr:截断后, bcsr:截断后, gras:{chinaMainlandOrder:截断后}}, null)
+    RS-->>D: 51 所（0808:51 / 0811:51 / 1401:50）
+    D-->>M: docs/evidence/phase1-<code>-n<N>.json
+    M->>M: buildEntry(code)：截断 + 写 chinaMainlandOrder
+    M->>E: 原子写：先 .tmp-<stamp> 再 rename（不落 .bak）
+    Note over M,E: 备份改为 docs/evidence/rankings-snapshot-<stamp>.json<br/>★ 种子目录零 .bak（缺陷C根因修复）
+    E-->>T: 证据库更新
+    T->>RS: computePhase1(每个专业)
+    RS-->>T: 7/7 与落盘深度相等 ✓
+    T->>RS: 注入带 list 的输入（防回归护栏）
+    RS-->>T: 🔴 throw "…应统一为 chinaMainlandOrder（生成方：merge-new-disciplines.mjs）"
+
+%% ══════════════════════════════════════════════════════════
+%% 流程 ③：ruanke 字段传递（缺陷 B）+ 口径唯一化（R2 第4条）
+%% ══════════════════════════════════════════════════════════
+sequenceDiagram
+    autonumber
+    participant B as scripts/build-new-library-<br/>skeletons.mjs
+    participant SK as docs/evidence/skeleton-0808.json
+    participant A as scripts/assemble-new-libraries.mjs
+    participant U as public/universities-0808.json
+    participant S as electron/universityService.ts<br/>buildBadges
+    participant UI as 院校主卡片
+
+    Note over B: 口径唯一化（R2 第4条·按专业而非按条目）<br/>SPEC['0808'].ruankeSource = 'bcsr'
+    B->>B: 对每条：bcsr 有名次 → {rank:bcsr, percentile:null, year:2025}<br/>bcsr 无名次 → {rank:null, percentile:null, year:2025, notRanked:true}
+    Note over B: ❌ 旧逻辑：s.bcsr!=null ? bcsr : bcmr（year:2026）<br/>→ 0808 库内 49条2025 + 2条2026，口径分裂
+    B-->>SK: 51 条全部带 ruanke
+    SK-->>A: buildUniversity(raw, code, meta)
+    Note over A: ❌ 缺陷B根因：返回对象缺 ruanke 键（18 个字段里没有它）
+    A->>A: 【修复】补 ruanke: raw.ruanke ?? null
+    A->>A: 【新增】assertFieldKeys：与 0810 基线 18 键逐条比对<br/>缺键 → 打印 + process.exit(1)，拒绝写盘
+    A-->>U: 51 条，键集合 == 0810 基线
+    U-->>S: 读院校条目
+    S->>S: ① disciplineLevel 非 null → 学科评估徽章<br/>② ruanke && notRanked!==true && rank 是数字 → 软科徽章
+    S-->>UI: 徽章数组（0808: 学科评估42 + 软科49 + QS7）
+    Note over UI: 北京理工大学/北京航空航天大学 → notRanked → 不出软科徽章<br/>（事实陈述，不借用 BCMR 名次）
+
+%% ══════════════════════════════════════════════════════════
+%% 流程 ④：年度同步（缺陷 D 空串短路 + 缺陷 F 截断口径）
+%% ══════════════════════════════════════════════════════════
+sequenceDiagram
+    autonumber
+    participant U as 用户（App 内触发）
+    participant ERS as electron/rankingSync.ts
+    participant RS as src/lib/rankingSync.ts
+    participant API as 软科接口<br/>shanghairanking.cn
+    participant OV as userData/data/<br/>discipline-rankings.json（覆盖层）
+    participant S as public/discipline-rankings.json<br/>（种子·只读）
+
+    U->>ERS: ranking:sync（confirmed=true）
+    ERS->>ERS: for ep of RANKING_ENDPOINTS（7 个专业）
+    loop 每个专业
+        ERS->>ERS: ep.bcmrUrl !== '' → 抓 BCMR
+        ERS->>API: GET /bcmr/rank?year=2026&majorCode=<本科专业码>
+        API-->>ERS: rankings[]
+        ERS->>RS: normalizeBcmr
+        RS-->>ERS: NormalizedBcmr[]（rank/school/score/tier）
+        ERS->>ERS: ep.bcsrUrl !== '' → ★ 缺陷D修复点<br/>1401 为空串 → 整体跳过，不报错
+        opt 1401
+            Note over ERS: 1401 BCSR：BCSR 2025 未发布交叉学科门类榜单 → 整体置空
+        end
+        ERS->>ERS: ep.grasUrl !== '' → 抓 GRAS（0810/0812/0811）
+        ERS->>RS: deriveChinaMainlandOrder(grasAll, 'mainland')
+        RS-->>ERS: ChinaMainlandOrderEntry[]（内地累计序）
+        ERS->>ERS: ★ 按 cutoff 截断三榜 list（缺陷F修复点）
+        ERS->>RS: computePhase1({...截断后...}, program101)
+        RS-->>ERS: Phase1School[]（档位派生）
+    end
+    ERS->>S: 读旧名单做 diff
+    ERS->>ERS: diffLists → added/removed/tierChanged/rankChanged
+    Note over ERS: ★ 修复后必须是「零差异」<br/>修复前是「14 所档位变化」→ 守卫拦下 → 同步阻塞
+    ERS->>OV: 写覆盖层（原子：先 .tmp 再 rename）
+    Note over ERS,OV: ★ 种子 public/ 一个字节都不动
+    ERS-->>U: {ok:true, wrote:true, blockedByDiff:false, added:0, removed:0, tier:0}
+
+%% ══════════════════════════════════════════════════════════
+%% 流程 ⑤：新增一个专业（完整 12 步链路）
+%% ══════════════════════════════════════════════════════════
+sequenceDiagram
+    autonumber
+    participant E as 工程师
+    participant API as 软科接口
+    participant F as scripts/fetch-new-disciplines.mjs
+    participant D as scripts/derive-new-disciplines.mjs
+    participant B as scripts/build-new-library-skeletons.mjs
+    participant A as scripts/assemble-new-libraries.mjs
+    participant M as scripts/merge-new-disciplines.mjs
+    participant RS as src/lib/rankingSync.ts
+    participant DL as src/lib/discipline.ts
+    participant CAT as public/disciplines.json
+    participant EV as public/discipline-rankings.json
+    participant LIB as public/universities-<code>.json
+
+    E->>API: Step0 三套码各自独立实测<br/>BCSR(国标一级码) / BCMR(软科本科专业码) / GRAS(AS码)
+    API-->>E: 条数 + 冠军 + 前5 + GRAS subjCategory 全表
+    Note over E: ⚠️ 三套码不可混用；实测教训：0805 的码是 080501 不是 080401
+    E->>F: Step1 在 SPECS 加一条
+    E->>F: Step2 跑环1
+    F->>API: 抓三榜
+    API-->>F: 原始响应
+    F->>RS: normalizeBcmr/Bcsr/Gras + deriveChinaMainlandOrder
+    RS-->>F: 归一化结果
+    F-->>E: docs/evidence/raw-<code>-<majorCode>.json
+    Note over E: 校验点：三榜条数与冠军核对
+    E->>D: Step3 跑环2
+    D->>RS: for n in 15..80 调 computePhase1
+    RS-->>D: 命中数
+    D-->>E: docs/evidence/phase1-<code>-n<N>.json
+    Note over E: 校验点：cutoff = 命中≥50 的最小 n<br/>⚠️ 若扫到榜底仍<50 → scaleLimited 分支（0803 土木）
+    E->>B: Step4 跑环3
+    B->>B: 从既有库复用 identity（enName/motto/location/brand/links/qs）<br/>disciplineLevel 取第四轮官方名单（无则 null，不推断）
+    B-->>E: docs/evidence/skeleton-<code>.json
+    Note over E: 校验点：needIdentity 列表人工核实
+    E->>A: Step5 跑环4
+    A->>A: buildUniversity()（含 ruanke 字段传递 + 键集合自检）
+    A-->>E: public/universities-<code>.json
+    Note over E: 校验点：字段键集合 == 0810 基线；军队院校 inRotation=false
+    E->>M: Step6 跑环5
+    M->>M: buildEntry()：gras.chinaMainlandOrder + 三榜按cutoff截断
+    M-->>E: public/discipline-rankings.json（对应条目）
+    Note over E: 校验点：三榜截断一致；原子写不落 .bak
+    E->>RS: Step7 RANKING_ENDPOINTS 加一条（code/majorCode/bcmrUrl/bcsrUrl/bcsrSubjCode/grasUrl/grasSubjectCode）
+    E->>RS: Step7 EXCLUSIONS 加剔除名单 + 理由注释（人工决策放代码常量，不放数据）
+    E->>DL: Step7 GRAS_NEAREST_NEIGHBOR 加一条（仅 grasSubjectAvailable=false 且有最近邻时）
+    Note over DL: 0809/0807/0814 属此类；⚠️ worldNo1_2026 为 null 时不得写「全球第1」
+    E->>CAT: Step8 disciplines[] 加一条（order 递增不重复）+ rankingPolicy.selection 追加定档说明
+    E->>EV: Step11 验收：双口径复算 == 落盘
+    E->>LIB: Step11 验收：切专业实测 + 隔离性验证
+
+%% ══════════════════════════════════════════════════════════
+%% 流程 ⑥：切换专业（隔离性红线 —— 只换库/方向/配色）
+%% ══════════════════════════════════════════════════════════
+sequenceDiagram
+    autonumber
+    participant U as 用户
+    participant SW as SettingsView 切换专业
+    participant ST as electron/store.ts
+    participant SL as src/lib/discipline.ts
+    participant US as electron/universityService.ts
+    participant UI as 主界面
+    participant FD as src/App.tsx
+
+    U->>SW: 选择 0808 电气工程
+    SW->>ST: writeCurrentDisciplineCode('0808')
+    ST->>ST: resolveDisciplineCode：查目录 → enabled 且 code 匹配
+    Note over ST: 目录来源 public/disciplines.json（种子·只读）
+    SW->>ST: disc:get('0808')
+    ST->>ST: readSeedLibrary('0808') → public/universities-0808.json
+    Note over ST: 若种子 libRevision 更高 → 覆盖用户库（保留 userAdded + 重算 rotation）
+    ST->>SL: tierByUniversity：逐校 tierOf(rankings, '0808', name)
+    SL->>SL: 读证据库 selection.phase1.schools[].tier（唯一真值·不重算）
+    SL-->>ST: Record<id, tier>
+    ST->>US: 院校列表 + 徽章 + 前沿方向
+    US->>US: buildBadges：①学科评估 ②软科第N ③QS
+    US->>US: getFieldDirections('0808')：读库自带 6 条
+    Note over US: ★ 不回退到 src/data/fieldDirections.ts（那是通信方向）<br/>空则走 App.tsx「本专业前沿方向待录入」空态
+    US-->>FD: snap{current, today, tierByUniversity, fieldDirections}
+    FD->>FD: setFieldDirections(snap.fieldDirections)（直接覆盖·不合并 fallback）
+    FD->>UI: 渲染新专业的院校 + 配色 + 方向
+    Note over UI: ✅ 只换：院校库 / 前沿方向 / 配色<br/>❌ 不换：课表 / 学习计划 / 学期设置 / 倒计日 / 自建院校 / pin 锁定

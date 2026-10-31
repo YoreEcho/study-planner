@@ -1,0 +1,354 @@
+%% 学习计划助手 · 多专业扩展 —— 类图（数据契约修复方案）
+%% 依据：docs/system_design.md §1 / §2 / §3
+%% 图例：<<纯函数>> = src/lib/*（禁止 import electron）；<<主进程>> = electron/*；<<种子>> = public/*.json（运行时只读）
+
+classDiagram
+    direction LR
+
+    %% ══════════════════════════════════════════════════════════
+    %% 一、证据库（种子，只读）—— 缺陷 A / F 的修复面
+    %% ══════════════════════════════════════════════════════════
+
+    class DisciplineRankings {
+        <<种子 JSON>>
+        +number schemaVersion
+        +string version
+        +string updatedAt
+        +Policy policy
+        +Program101Input program101
+        +Sources sources
+        +DisciplineEntry[] disciplines
+        +SelfCheck selfCheck
+    }
+
+    class DisciplineEntry {
+        <<种子 JSON>>
+        +string code
+        +string name
+        +string majorName
+        +string majorCode
+        +string category
+        +GrasBlock gras
+        +BcmrBlock bcmr
+        +BcsrBlock bcsr
+        +Selection selection
+    }
+
+    class GrasBlock {
+        <<种子 JSON>>
+        +string subject
+        +string subjectCode
+        +NearestSubject nearestSubject
+        +GrasOrderEntry[] chinaMainlandOrder
+        +string note
+        +string list $缺陷A·已废弃·必须为空$
+    }
+
+    class GrasOrderEntry {
+        <<种子 JSON>>
+        +number order
+        +string world
+        +string school
+        +string province
+    }
+
+    class NearestSubject {
+        <<种子 JSON>>
+        +string subject
+        +string worldNo1_2026
+    }
+
+    class BcmrBlock {
+        <<种子 JSON>>
+        +number schoolCount
+        +number aplusCutoff
+        +BcmrEntry[] list $按cutoff截断·缺陷F$
+        +string note
+    }
+
+    class BcsrBlock {
+        <<种子 JSON>>
+        +number schoolCount
+        +string champion
+        +BcsrEntry[] list $按cutoff截断·缺陷F$
+        +boolean listIsComplete
+        +string completenessNote
+    }
+
+    class Selection {
+        <<种子 JSON>>
+        +number phase1Cutoff
+        +number phase2Cutoff
+        +Phase1 phase1
+        +Phase2 phase2
+        +Rotation rotation
+    }
+
+    class Phase1 {
+        <<种子 JSON>>
+        +number cutoff
+        +TierCounts counts
+        +Phase1School[] schools
+    }
+
+    class Phase1School {
+        <<种子 JSON·落盘顺序不可调换>>
+        +string school
+        +string[] by
+        +number gras
+        +number bcmr
+        +number bcsr
+        +DisciplineTier tier
+    }
+
+    %% ══════════════════════════════════════════════════════════
+    %% 二、纯函数层（src/lib/*，零依赖，可被 node 直接加载）
+    %% ══════════════════════════════════════════════════════════
+
+    class RankingSync {
+        <<纯函数·规则2/3/4唯一实现>>
+        +RANKING_ENDPOINTS$ RankingEndpoint[]
+        +EXCLUSIONS$ Record~string,string[]~
+        +SCHOOL_ALIASES$ Record~string,string~
+        +computePhase1(SyncDisciplineInput, Program101Input) Phase1School[]
+        +summarizePhase1(Phase1School[]) Record
+        +deriveChinaMainlandOrder(NormalizedGras[], GrasOrderMode) ChinaMainlandOrderEntry[]
+        +normalizeBcmr(raw) NormalizedBcmr[]
+        +normalizeBcsr(raw) NormalizedBcsr[]
+        +normalizeGras(raw) NormalizedGras[]
+        +isAllowedRankingUrl(url) boolean
+        +detectApiError(raw) RankingApiError
+        +applySchoolAlias(name) string
+        +bcmrGradeToTier(grade) SyncTier
+    }
+
+    class SyncDisciplineInput {
+        <<纯函数·入参>>
+        +string code
+        +BcmrInput bcmr
+        +BcsrInput bcsr
+        +GrasInput gras
+        +SelectionInput selection
+    }
+
+    class GrasInput {
+        <<纯函数·入参·修复点>>
+        +string subject
+        +string subjectCode
+        +GrasOrderEntry[] chinaMainlandOrder
+        +string list $废弃·触发抛错护栏$
+    }
+
+    class RankingEndpoint {
+        <<纯函数·常量>>
+        +string code
+        +string majorName
+        +string majorCode $软科本科专业码$
+        +string bcmrUrl
+        +string bcsrUrl $1401为空串$
+        +string bcsrSubjCode $国标一级学科码$
+        +string grasUrl
+        +string grasSubjectCode
+    }
+
+    class DisciplineLib {
+        <<纯函数·渲染层只读消费>>
+        +tierOf(DisciplineRankings, code, schoolName) DisciplineTier
+        +bcmrTierToTier(rating) DisciplineTier
+        +tierText(tier) string
+        +tierShort(tier) string
+        +normalizeDisciplineCatalog(raw) DisciplineCatalog
+        +enabledDisciplines(catalog) Discipline[]
+        +findDiscipline(catalog, code) Discipline
+        +resolveDiscipline(catalog, code) Discipline
+        +grasNotice(discipline, catalog) string
+        +GRAS_NEAREST_NEIGHBOR$ Record~string,string~ $仅0816·待补0808$
+    }
+
+    %% ══════════════════════════════════════════════════════════
+    %% 三、院校库（种子，只读）+ 主进程消费
+    %% ══════════════════════════════════════════════════════════
+
+    class UniversityLibrary {
+        <<种子 JSON>>
+        +string version
+        +string updatedAt
+        +string libRevision
+        +string revision
+        +Source source
+        +FieldNotes fieldNotes
+        +RotationRule rotation
+        +DisplayRules displayRules
+        +DisciplineRef discipline
+        +Scope scope
+        +FieldDirection[] fieldDirections
+        +University[] universities
+    }
+
+    class University {
+        <<种子 JSON>>
+        +string id
+        +string name
+        +string enName
+        +string motto
+        +string location
+        +boolean inRotation
+        +DisciplineLevel disciplineLevel
+        +number qsRank
+        +string qsRankBand
+        +BrandTheme brand
+        +string colorSource
+        +boolean colorCalibrated
+        +string intro
+        +string[] strengths $缺陷E·必须为数组$
+        +UniversityLink[] links $必须为数组$
+        +string notes
+        +RuankeRank ruanke $缺陷B·必须存在$
+    }
+
+    class RuankeRank {
+        <<类型·src/types.ts>>
+        +number rank $BCSR一级学科名次$
+        +string percentile $BCSR rankPctTop$
+        +number year $2025=BCSR/2026=BCMR$
+        +boolean percentileInferred
+        +boolean notRanked
+    }
+
+    class UniversityService {
+        <<主进程>>
+        +buildBadges(uni, rules) UniversityBadge[]
+        +getFieldDirections(code) FieldDirection[]
+        +pinUniversity(store, id, duration, today, code) PinState
+    }
+
+    class StoreService {
+        <<主进程>>
+        +readDisciplineCatalog() DisciplineCatalog
+        +readSeedLibrary(code) UniversityLibrary
+        +readUniversityLibrary(code) UniversityLibrary
+        +readUniversityState(code) UniversityState
+        +writeCurrentDisciplineCode(code) void
+        +resolveDisciplineCode(code) string
+        -normalizeLibrary(raw) UniversityLibrary
+        -normalizeUniversityArrayFields(u) University
+    }
+
+    class DisciplineCatalog {
+        <<种子 JSON>>
+        +number schemaVersion
+        +string defaultCode
+        +RankingPolicy rankingPolicy
+        +Discipline[] disciplines
+        +UiCopy uiCopy
+    }
+
+    class Discipline {
+        <<种子 JSON>>
+        +string code
+        +string name
+        +string majorName
+        +string majorCode
+        +string category
+        +string library
+        +string grasSubject
+        +boolean grasSubjectAvailable
+        +number order
+        +boolean enabled
+        +boolean isDefault
+        +string note
+    }
+
+    %% ══════════════════════════════════════════════════════════
+    %% 四、生成链（scripts/*，一次性工具，非运行时）
+    %% ══════════════════════════════════════════════════════════
+
+    class FetchNewDisciplines {
+        <<脚本·环1>>
+        +run() void
+        +fetchJson(url) object
+        -SPECS$ Spec[]
+    }
+
+    class DeriveNewDisciplines {
+        <<脚本·环2>>
+        +run() void
+        -computePhase1(input, program101) Phase1School[]
+    }
+
+    class BuildNewLibrarySkeletons {
+        <<脚本·环3>>
+        +run() void
+        -normalizeRuanke(s, code) RuankeRank $口径唯一化·待改$
+    }
+
+    class AssembleNewLibraries {
+        <<脚本·环4·缺陷B根因>>
+        +run() void
+        -buildUniversity(raw, code, meta) University $漏传ruanke·待改$
+        -assertFieldKeys(universities, code) void $待新增$
+    }
+
+    class MergeNewDisciplines {
+        <<脚本·环5·缺陷A/F根因>>
+        +run() void
+        -buildEntry(code) DisciplineEntry $写list+未截断·待改$
+    }
+
+    class SyncRankings {
+        <<脚本·年度同步>>
+        +main() void
+        -fetchRanking(sync, which, url) NormalizedEntry[]
+        -diffLists(oldList, newList) Diff
+        -report(code, oldD, newSchools, meta) Diff
+    }
+
+    class ElectronRankingSync {
+        <<主进程·App内同步>>
+        +runRankingSync(options) SyncResult
+        -fetchRanking(fetchImpl, which, url, timeout) NormalizedEntry[]
+    }
+
+    %% ══════════════════════════════════════════════════════════
+    %% 关系（markered 关系用注释标注）
+    %% ══════════════════════════════════════════════════════════
+
+    DisciplineRankings "1" o-- "7" DisciplineEntry : disciplines
+    DisciplineEntry "1" *-- "1" GrasBlock : gras
+    DisciplineEntry "1" *-- "1" BcmrBlock : bcmr
+    DisciplineEntry "1" *-- "1" BcsrBlock : bcsr
+    DisciplineEntry "1" *-- "1" Selection : selection
+    GrasBlock "1" o-- "0..*" GrasOrderEntry : chinaMainlandOrder
+    GrasBlock "0..1" o-- "0..1" NearestSubject : nearestSubject
+    BcmrBlock "1" *-- "0..*" BcmrEntry : list
+    BcsrBlock "1" *-- "0..*" BcsrEntry : list
+    Selection "1" *-- "1" Phase1 : phase1
+    Phase1 "1" *-- "0..*" Phase1School : schools
+
+    DisciplineRankings --> SyncDisciplineInput : 证据库转复算入参
+    SyncDisciplineInput "1" *-- "1" GrasInput : gras
+    GrasInput "1" o-- "0..*" GrasOrderEntry : chinaMainlandOrder
+    RankingSync ..> SyncDisciplineInput : 读取gras.chinaMainlandOrder
+    RankingSync ..> RankingEndpoint : 遍历端点表
+    DisciplineLib ..> DisciplineRankings : tierOf读落盘tier
+    DisciplineLib ..> DisciplineCatalog : 目录归一化
+
+    UniversityLibrary "1" *-- "0..*" University : universities
+    University "1" *-- "0..1" RuankeRank : ruanke
+    UniversityService ..> University : 读ruanke/disciplineLevel
+    UniversityService ..> UniversityLibrary : 读displayRules/fieldDirections
+    StoreService ..> UniversityLibrary : 读种子
+    StoreService ..> DisciplineCatalog : 读目录种子
+    StoreService ..> Discipline : 解析当前专业
+
+    FetchNewDisciplines ..> RankingSync : 用normalize+derive
+    DeriveNewDisciplines ..> RankingSync : 调computePhase1唯一实现
+    BuildNewLibrarySkeletons ..> DeriveNewDisciplines : 读phase1产物
+    AssembleNewLibraries ..> BuildNewLibrarySkeletons : 读skeleton产物
+    MergeNewDisciplines ..> FetchNewDisciplines : 读raw产物
+    MergeNewDisciplines ..> AssembleNewLibraries : 读skeleton产物
+    MergeNewDisciplines ..> DisciplineRankings : 写入条目
+    SyncRankings ..> RankingSync : 调computePhase1
+    SyncRankings ..> DisciplineRankings : 覆盖写phase1.schools
+    ElectronRankingSync ..> RankingSync : 调computePhase1
+    ElectronRankingSync ..> DisciplineRankings : 覆盖层写盘
