@@ -110,6 +110,17 @@ interface RawDiscipline {
     phase1Cutoff?: unknown
     phase1?: { schools?: unknown; counts?: unknown }
   }
+  /**
+   * 三榜名单（V4.32 · 多专业扩展补声明）。
+   *
+   * ★ 为什么必须声明：截断边界要读「旧落盘数据的各榜最大名次」，
+   *   而这三个字段此前**完全不在类型系统保护范围内** —— 字段名漂移
+   *   （如 `gras.list` vs `gras.chinaMainlandOrder`）会静默传导到运行时。
+   *   声明它们等于给字段名上了锁。
+   */
+  bcmr?: { list?: Array<{ rank?: number; school?: string }> }
+  bcsr?: { list?: Array<{ rank?: number; school?: string }> }
+  gras?: { chinaMainlandOrder?: Array<{ order?: number; school?: string }> }
 }
 
 /** 数据文件整体形状（只声明本模块真正读到的字段） */
@@ -474,11 +485,45 @@ async function runRankingSyncInner(options: RankingSyncOptions): Promise<Ranking
       }
     }
 
-    // ★ 数据文件里三榜的 list 都是按 cutoff 截断的，不是全量榜单（第 1 期实测结论），
-    //   这里必须同样先截断再喂 computePhase1，否则 cutoff 外的院校会带着评级进索引。
-    const bcmrT = bcmrAll.filter((r) => r.rank <= cutoff)
-    const bcsrT = bcsrAll.filter((r) => r.rank <= cutoff)
-    const grasT = grasList.filter((r) => r.order <= cutoff)
+    // ★★ 截断边界 = **该专业自己的存储形态**（V4.32 · 多专业扩展 · 方案 D）
+    //
+    //   背景：证据库里各专业的三榜 list 有**两种存储形态** ——
+    //     · 既有四专业（0810/0812/0839/0816）：list 是**按 cutoff 截断**的（0810 bcmr 36/280）
+    //     · 新增三专业（0808/0811/1401）：list 是**全量**（0808 bcmr 304/304）
+    //   派生必须与落盘形态一致，否则同步会**静默改写事实**：
+    //   按 cutoff 截断会让 0808 的 4 所 + 0811 的 10 所院校丢掉 BCMR 评级腿
+    //   （tier 由 standard/basic 降级为 extended），且 `by` 列被改写 ——
+    //   而 `by`（凭什么入选）是**事实记录**，不是派生值。
+    //
+    //   所以边界取「**旧落盘数据**中该榜 list 的最大名次」，逐榜独立取：
+    //     · 既有四专业的存储边界恰好等于 cutoff ⇒ 退化为按 cutoff 截断，行为逐字不变
+    //     · 新增三专业的存储边界是全量最大名次 ⇒ 保留全量
+    //
+    //   ⚠️ 三条必须做对的点：
+    //     ① 边界取自**旧落盘数据**，不是新抓的数据 —— 否则退化成「线上榜有多长取多长」
+    //     ② 逐榜独立取（0816 的 bcsr 边界 28 ≠ cutoff 44；0811 的 gras 边界 65 ≠ cutoff 39；
+    //        0810 的 gras 边界 30 ≠ cutoff 35）
+    //     ③ 存储 list 为空/缺失时**该榜不截断**（1401 的 bcsr、0839/0816/0808/1401 的 gras
+    //        均为空 —— 这些榜本就不参与该专业的派生，若按「边界=0」会误砍）
+    //
+    //   边界语义：截断态专业 ⇒ 线上榜将来新增更靠后的条目会被排除（与现状完全一致）；
+    //   全量态专业 ⇒ 排除在「当初那批数据的最大名次」之外（仍按当初名次线封顶）。
+    const storedMax = (list: unknown): number | null => {
+      if (!Array.isArray(list) || list.length === 0) return null
+      let max = 0
+      for (const row of list as Array<{ rank?: unknown; order?: unknown }>) {
+        const v = typeof row?.rank === 'number' ? row.rank : typeof row?.order === 'number' ? row.order : null
+        if (v !== null && Number.isFinite(v) && v > max) max = v
+      }
+      return max > 0 ? max : null
+    }
+    const bcmrBound = storedMax(oldD.bcmr?.list)
+    const bcsrBound = storedMax(oldD.bcsr?.list)
+    const grasBound = storedMax(oldD.gras?.chinaMainlandOrder)
+
+    const bcmrT = bcmrBound === null ? bcmrAll : bcmrAll.filter((r) => r.rank <= bcmrBound)
+    const bcsrT = bcsrBound === null ? bcsrAll : bcsrAll.filter((r) => r.rank <= bcsrBound)
+    const grasT = grasBound === null ? grasList : grasList.filter((r) => r.order <= grasBound)
 
     let schools: Phase1School[]
     try {

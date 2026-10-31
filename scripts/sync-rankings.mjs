@@ -284,16 +284,43 @@ async function main() {
       }
     }
 
-    // ★ 关键：数据文件里三榜的 list 都是**按 cutoff 截断**的，不是全量榜单。
-    //   实测：0812 bcmr.schoolCount=488（全量）但 list.length=44=cutoff；BCSR / GRAS 同理。
-    //   若把全量榜单直接喂给 computePhase1，cutoff 之外的院校会带着评级/名次进入索引，
-    //   导致「名单里 BCMR=null 的院校」凭空拿到 standard/basic 档 ——
-    //   实测这会让 0812 的 extended 从 5 变 0、standard 从 25 变 30（假漂移）。
-    const bcmrT = bcmrAll.filter((r) => r.rank <= cutoff)
-    const bcsrT = bcsrAll.filter((r) => r.rank <= cutoff)
-    const grasT = grasList.filter((r) => r.order <= cutoff)
+    // ★★ 截断边界 = **该专业自己的存储形态**（V4.32 · 多专业扩展 · 方案 D）
+    //
+    //   背景：证据库里各专业的三榜 list 有**两种存储形态** ——
+    //     · 既有四专业（0810/0812/0839/0816）：list 是**按 cutoff 截断**的（0810 bcmr 36/280）
+    //     · 新增三专业（0808/0811/1401）：list 是**全量**（0808 bcmr 304/304）
+    //   派生必须与落盘形态一致，否则同步会**静默改写事实**：按 cutoff 截断会让
+    //   0808 的 4 所 + 0811 的 10 所院校丢掉 BCMR 评级腿（tier 由 standard/basic 降级
+    //   为 extended），且 `by` 列被改写 —— 而 `by`（凭什么入选）是**事实记录**。
+    //
+    //   ⚠️ 本脚本与 `electron/rankingSync.ts` 是**两份独立实现**，必须同步改，
+    //      否则 App 内同步与离线脚本口径分裂。
+    //
+    //   ⚠️ 三条必须做对的点：
+    //     ① 边界取自**旧落盘数据**，不是新抓的数据
+    //     ② 逐榜独立取（0816 bcsr 28≠cutoff44；0811 gras 65≠cutoff39；0810 gras 30≠cutoff35）
+    //     ③ 存储 list 为空/缺失时**该榜不截断**（1401 bcsr、0839/0816/0808/1401 gras 均为空）
+    const storedMax = (list) => {
+      if (!Array.isArray(list) || list.length === 0) return null
+      let max = 0
+      for (const row of list) {
+        const v = typeof row?.rank === 'number' ? row.rank : typeof row?.order === 'number' ? row.order : null
+        if (v !== null && Number.isFinite(v) && v > max) max = v
+      }
+      return max > 0 ? max : null
+    }
+    const bcmrBound = storedMax(oldD?.bcmr?.list)
+    const bcsrBound = storedMax(oldD?.bcsr?.list)
+    const grasBound = storedMax(oldD?.gras?.chinaMainlandOrder)
+
+    const bcmrT = bcmrBound === null ? bcmrAll : bcmrAll.filter((r) => r.rank <= bcmrBound)
+    const bcsrT = bcsrBound === null ? bcsrAll : bcsrAll.filter((r) => r.rank <= bcsrBound)
+    const grasT = grasBound === null ? grasList : grasList.filter((r) => r.order <= grasBound)
     if (bcmrAll.length) meta.aplusCutoff = bcmrT.filter((r) => r.tier === 'A+').length
-    console.log(`[${ep.code}] 按 cutoff=${cutoff} 截断：BCMR ${bcmrAll.length}→${bcmrT.length}、BCSR ${bcsrAll.length}→${bcsrT.length}、GRAS ${grasList.length}→${grasT.length}`)
+    console.log(
+      `[${ep.code}] 按存储边界截断（cutoff=${cutoff}；BCMR≤${bcmrBound ?? '全量'}、BCSR≤${bcsrBound ?? '全量'}、GRAS≤${grasBound ?? '全量'}）：` +
+        `BCMR ${bcmrAll.length}→${bcmrT.length}、BCSR ${bcsrAll.length}→${bcsrT.length}、GRAS ${grasList.length}→${grasT.length}`
+    )
 
     const input = {
       code: ep.code,
