@@ -1,0 +1,572 @@
+{
+ "code": "0808",
+ "cutoff": 46,
+ "tally": {
+  "total": 51,
+  "core": 12,
+  "standard": 38,
+  "basic": 0,
+  "program101": 0,
+  "extended": 1
+ },
+ "schools": [
+  {
+   "school": "西安交通大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 1,
+   "bcsr": 1,
+   "tier": "core"
+  },
+  {
+   "school": "清华大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 2,
+   "bcsr": 3,
+   "tier": "core"
+  },
+  {
+   "school": "华中科技大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 3,
+   "bcsr": 2,
+   "tier": "core"
+  },
+  {
+   "school": "哈尔滨工业大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 4,
+   "bcsr": 6,
+   "tier": "core"
+  },
+  {
+   "school": "浙江大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 5,
+   "bcsr": 8,
+   "tier": "core"
+  },
+  {
+   "school": "华北电力大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 6,
+   "bcsr": 4,
+   "tier": "core"
+  },
+  {
+   "school": "重庆大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 7,
+   "bcsr": 7,
+   "tier": "core"
+  },
+  {
+   "school": "天津大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 8,
+   "bcsr": 9,
+   "tier": "core"
+  },
+  {
+   "school": "西南交通大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 9,
+   "bcsr": 11,
+   "tier": "core"
+  },
+  {
+   "school": "东南大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 10,
+   "bcsr": 10,
+   "tier": "core"
+  },
+  {
+   "school": "上海交通大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 11,
+   "bcsr": 12,
+   "tier": "core"
+  },
+  {
+   "school": "湖南大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 12,
+   "bcsr": 5,
+   "tier": "core"
+  },
+  {
+   "school": "武汉大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 13,
+   "bcsr": 18,
+   "tier": "standard"
+  },
+  {
+   "school": "山东大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 14,
+   "bcsr": 16,
+   "tier": "standard"
+  },
+  {
+   "school": "华南理工大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 15,
+   "bcsr": 22,
+   "tier": "standard"
+  },
+  {
+   "school": "西北工业大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 16,
+   "bcsr": 14,
+   "tier": "standard"
+  },
+  {
+   "school": "四川大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 17,
+   "bcsr": 23,
+   "tier": "standard"
+  },
+  {
+   "school": "南京航空航天大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 18,
+   "bcsr": 13,
+   "tier": "standard"
+  },
+  {
+   "school": "北京交通大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 19,
+   "bcsr": 24,
+   "tier": "standard"
+  },
+  {
+   "school": "河北工业大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 20,
+   "bcsr": 17,
+   "tier": "standard"
+  },
+  {
+   "school": "大连理工大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 21,
+   "bcsr": 35,
+   "tier": "standard"
+  },
+  {
+   "school": "上海电力大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 22,
+   "bcsr": 29,
+   "tier": "standard"
+  },
+  {
+   "school": "东北电力大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 23,
+   "bcsr": 20,
+   "tier": "standard"
+  },
+  {
+   "school": "长沙理工大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 24,
+   "bcsr": 27,
+   "tier": "standard"
+  },
+  {
+   "school": "南京理工大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 25,
+   "bcsr": 36,
+   "tier": "standard"
+  },
+  {
+   "school": "三峡大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 26,
+   "bcsr": 33,
+   "tier": "standard"
+  },
+  {
+   "school": "合肥工业大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 27,
+   "bcsr": 19,
+   "tier": "standard"
+  },
+  {
+   "school": "同济大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 28,
+   "bcsr": 38,
+   "tier": "standard"
+  },
+  {
+   "school": "哈尔滨理工大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 29,
+   "bcsr": 21,
+   "tier": "standard"
+  },
+  {
+   "school": "中南大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 30,
+   "bcsr": 32,
+   "tier": "standard"
+  },
+  {
+   "school": "吉林大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 31,
+   "bcsr": 31,
+   "tier": "standard"
+  },
+  {
+   "school": "中国矿业大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 32,
+   "bcsr": 34,
+   "tier": "standard"
+  },
+  {
+   "school": "东北大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 33,
+   "bcsr": 25,
+   "tier": "standard"
+  },
+  {
+   "school": "广西大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 34,
+   "bcsr": 41,
+   "tier": "standard"
+  },
+  {
+   "school": "河海大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 35,
+   "bcsr": 28,
+   "tier": "standard"
+  },
+  {
+   "school": "福州大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 36,
+   "bcsr": 42,
+   "tier": "standard"
+  },
+  {
+   "school": "武汉理工大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 37,
+   "bcsr": 26,
+   "tier": "standard"
+  },
+  {
+   "school": "北京理工大学",
+   "by": [
+    "bcmr"
+   ],
+   "gras": null,
+   "bcmr": 38,
+   "bcsr": null,
+   "tier": "standard"
+  },
+  {
+   "school": "南京师范大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 39,
+   "bcsr": 58,
+   "tier": "standard"
+  },
+  {
+   "school": "太原理工大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 40,
+   "bcsr": 39,
+   "tier": "standard"
+  },
+  {
+   "school": "沈阳工业大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 41,
+   "bcsr": 30,
+   "tier": "standard"
+  },
+  {
+   "school": "青岛大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 42,
+   "bcsr": 47,
+   "tier": "standard"
+  },
+  {
+   "school": "昆明理工大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 43,
+   "bcsr": 45,
+   "tier": "standard"
+  },
+  {
+   "school": "北京航空航天大学",
+   "by": [
+    "bcmr"
+   ],
+   "gras": null,
+   "bcmr": 44,
+   "bcsr": null,
+   "tier": "standard"
+  },
+  {
+   "school": "电子科技大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 45,
+   "bcsr": 40,
+   "tier": "standard"
+  },
+  {
+   "school": "南京工业大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 46,
+   "bcsr": 53,
+   "tier": "standard"
+  },
+  {
+   "school": "燕山大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 47,
+   "bcsr": 36,
+   "tier": "standard"
+  },
+  {
+   "school": "安徽大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 50,
+   "bcsr": 43,
+   "tier": "standard"
+  },
+  {
+   "school": "广东工业大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 59,
+   "bcsr": 44,
+   "tier": "standard"
+  },
+  {
+   "school": "新疆大学",
+   "by": [
+    "bcmr",
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": 60,
+   "bcsr": 46,
+   "tier": "standard"
+  },
+  {
+   "school": "中国人民解放军海军工程大学",
+   "by": [
+    "bcsr"
+   ],
+   "gras": null,
+   "bcmr": null,
+   "bcsr": 15,
+   "tier": "extended"
+  }
+ ]
+}

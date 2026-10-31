@@ -152,6 +152,52 @@ export const RANKING_ENDPOINTS: readonly RankingEndpoint[] = [
     bcsrSubjCode: '0816',
     grasUrl: '', // GRAS 57 学科无对应学科 → 无端点
     grasSubjectCode: null
+  },
+  // ── 2026-10-31 新增三专业（码表已逐条核实，见各条注释）──────────────────
+  {
+    // 0808 电气工程。BCMR 用本科专业码 080601「电气工程及其自动化」（304 所）；
+    // BCSR 用**国标一级学科码 0808**（电气工程，60 所）。
+    // ⚠️ 一级学科码以教育部学位中心目录为准：0807 = 动力工程与工程热物理、
+    //    0808 = 电气工程、0809 = 电子科学与技术、0811 = 控制科学与工程 —— 不可按印象取码。
+    // ⚠️ GRAS 57 学科里没有「电气工程」，最近邻是 AS0202「电力电子工程」（电力电子为其子方向，
+    //    与一级学科口径不等同）→ **不并入国内序**，只在设置页做最近邻提示。
+    code: '0808',
+    majorName: '电气工程及其自动化',
+    majorCode: '080601',
+    bcmrUrl: `${API_BASE}/bcmr/rank?year={year}&majorCode=080601`,
+    bcsrUrl: `${API_BASE}/bcsr/rank?target_yr={year}&yr={baselineYear}&subj_code=0808`,
+    bcsrSubjCode: '0808',
+    grasUrl: '',
+    grasSubjectCode: null
+  },
+  {
+    // 0811 控制科学与工程。BCMR 用本科专业码 080801「自动化」（242 所）；
+    // BCSR 用一级学科码 0811（控制科学与工程，100 所）；
+    // GRAS 有**精确对应**学科 AS0205「控制科学与工程」（200 条）→ 三榜齐备。
+    code: '0811',
+    majorName: '自动化',
+    majorCode: '080801',
+    bcmrUrl: `${API_BASE}/bcmr/rank?year={year}&majorCode=080801`,
+    bcsrUrl: `${API_BASE}/bcsr/rank?target_yr={year}&yr={baselineYear}&subj_code=0811`,
+    bcsrSubjCode: '0811',
+    grasUrl: `${API_BASE}/gras/rank?year={year}&subj_code=AS0205`,
+    grasSubjectCode: 'AS0205'
+  },
+  {
+    // 1401 集成电路科学与工程（2020-12-30 国务院学位委员会批准设立，交叉学科门类）。
+    // BCMR 侧软科沿用旧专业名「微电子科学与工程」，专业码 080704（67 所），
+    // 该专业 2020 年起已更名为「集成电路科学与工程」。
+    // ⚠️ BCSR 2025 **没有 1401 学科榜**（实测返回 0 条）→ 无交叉校验腿；
+    // ⚠️ GRAS 57 学科里没有集成电路 → 无端点。
+    // → 本专业是**单榜（仅 BCMR）专业**，名单与档位全部来自 BCMR2026。
+    code: '1401',
+    majorName: '集成电路科学与工程',
+    majorCode: '080704',
+    bcmrUrl: `${API_BASE}/bcmr/rank?year={year}&majorCode=080704`,
+    bcsrUrl: '',
+    bcsrSubjCode: '',
+    grasUrl: '',
+    grasSubjectCode: null
   }
 ]
 
@@ -622,7 +668,17 @@ export const EXCLUSIONS: Readonly<Record<string, readonly string[]>> = {
     '香港中文大学（深圳）',
     '郑州大学'
   ],
-  '0839': ['中央财经大学']
+  '0839': ['中央财经大学'],
+  /**
+   * 0811 控制科学与工程（2026-10-31 新增专业）：
+   * 剔除非「本科专业/一级学科双榜」同构的单腿入选，与 0810 / 0812 的剔除口径完全一致 ——
+   * **只命中 GRAS 一条腿**（BCMR 专业榜与 BCSR 学科榜均无记录）：
+   *   北京大学 gras=20、复旦大学 gras=33。
+   * 理由：单腿入选，国际化口径强但国内本科专业榜与一级学科榜都没有，
+   * 不适合作为「按专业择校」的参考（同 0810 / 0812 的六所）。
+   * 剔除后 0811 名单为 51 所（cutoff=39）。
+   */
+  '0811': ['北京大学', '复旦大学']
 }
 
 /** 某专业的剔除集合（归一化后的小写集合，便于O(1) 查表） */

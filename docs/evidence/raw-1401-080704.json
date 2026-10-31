@@ -1,0 +1,425 @@
+{
+ "capturedAt": "2026-10-31",
+ "discipline": {
+  "code": "1401",
+  "name": "集成电路科学与工程",
+  "majorName": "集成电路科学与工程（软科榜名：微电子科学与工程）",
+  "majorCode": "080704"
+ },
+ "endpoints": {
+  "bcmr": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704",
+  "bcsr": null,
+  "gras": null
+ },
+ "counts": {
+  "bcmr": 67,
+  "bcsr": 0,
+  "gras": 0
+ },
+ "bcmr": [
+  {
+   "rank": 1,
+   "school": "清华大学",
+   "score": 63,
+   "tier": "A+"
+  },
+  {
+   "rank": 2,
+   "school": "上海交通大学",
+   "score": 62.3,
+   "tier": "A+"
+  },
+  {
+   "rank": 3,
+   "school": "西安交通大学",
+   "score": 60.9,
+   "tier": "A"
+  },
+  {
+   "rank": 4,
+   "school": "复旦大学",
+   "score": 60.3,
+   "tier": "A"
+  },
+  {
+   "rank": 5,
+   "school": "北京大学",
+   "score": 58.8,
+   "tier": "A"
+  },
+  {
+   "rank": 6,
+   "school": "电子科技大学",
+   "score": 58.2,
+   "tier": "A"
+  },
+  {
+   "rank": 7,
+   "school": "西安电子科技大学",
+   "score": 57.3,
+   "tier": "A"
+  },
+  {
+   "rank": 8,
+   "school": "北京航空航天大学",
+   "score": 56.4,
+   "tier": "A"
+  },
+  {
+   "rank": 9,
+   "school": "浙江大学",
+   "score": 54.8,
+   "tier": "A"
+  },
+  {
+   "rank": 10,
+   "school": "南京大学",
+   "score": 53.4,
+   "tier": "A"
+  },
+  {
+   "rank": 11,
+   "school": "华中科技大学",
+   "score": 52.9,
+   "tier": "A"
+  },
+  {
+   "rank": 12,
+   "school": "西北工业大学",
+   "score": 52.7,
+   "tier": "A"
+  },
+  {
+   "rank": 13,
+   "school": "中山大学",
+   "score": 51.1,
+   "tier": "A"
+  },
+  {
+   "rank": 14,
+   "school": "哈尔滨工业大学",
+   "score": 48.7,
+   "tier": "B+"
+  },
+  {
+   "rank": 15,
+   "school": "武汉大学",
+   "score": 47.8,
+   "tier": "B+"
+  },
+  {
+   "rank": 16,
+   "school": "北京理工大学",
+   "score": 47.4,
+   "tier": "B+"
+  },
+  {
+   "rank": 17,
+   "school": "吉林大学",
+   "score": 46,
+   "tier": "B+"
+  },
+  {
+   "rank": 18,
+   "school": "南开大学",
+   "score": 45.1,
+   "tier": "B+"
+  },
+  {
+   "rank": 19,
+   "school": "厦门大学",
+   "score": 44.1,
+   "tier": "B+"
+  },
+  {
+   "rank": 20,
+   "school": "南方科技大学",
+   "score": 43.6,
+   "tier": "B+"
+  },
+  {
+   "rank": 21,
+   "school": "南京邮电大学",
+   "score": 43.3,
+   "tier": "B+"
+  },
+  {
+   "rank": 22,
+   "school": "华南理工大学",
+   "score": 43,
+   "tier": "B+"
+  },
+  {
+   "rank": 23,
+   "school": "华东师范大学",
+   "score": 42.8,
+   "tier": "B+"
+  },
+  {
+   "rank": 24,
+   "school": "南京理工大学",
+   "score": 41.9,
+   "tier": "B+"
+  },
+  {
+   "rank": 25,
+   "school": "山东大学",
+   "score": 41.4,
+   "tier": "B+"
+  },
+  {
+   "rank": 26,
+   "school": "南京航空航天大学",
+   "score": 39.8,
+   "tier": "B+"
+  },
+  {
+   "rank": 27,
+   "school": "福州大学",
+   "score": 39.6,
+   "tier": "B+"
+  },
+  {
+   "rank": 28,
+   "school": "上海大学",
+   "score": 39,
+   "tier": "B+"
+  },
+  {
+   "rank": 29,
+   "school": "四川大学",
+   "score": 38.9,
+   "tier": "B+"
+  },
+  {
+   "rank": 30,
+   "school": "深圳大学",
+   "score": 37.2,
+   "tier": "B+"
+  },
+  {
+   "rank": 31,
+   "school": "中南大学",
+   "score": 36.8,
+   "tier": "B+"
+  },
+  {
+   "rank": 32,
+   "school": "西南交通大学",
+   "score": 35.8,
+   "tier": "B+"
+  },
+  {
+   "rank": 33,
+   "school": "湖南大学",
+   "score": 35.6,
+   "tier": "B+"
+  },
+  {
+   "rank": 34,
+   "school": "安徽大学",
+   "score": 35.4,
+   "tier": "B+"
+  },
+  {
+   "rank": 35,
+   "school": "同济大学",
+   "score": 35,
+   "tier": "B+"
+  },
+  {
+   "rank": 36,
+   "school": "合肥工业大学",
+   "score": 34.5,
+   "tier": "B+"
+  },
+  {
+   "rank": 37,
+   "school": "宁波大学",
+   "score": 33.8,
+   "tier": "B+"
+  },
+  {
+   "rank": 38,
+   "school": "重庆邮电大学",
+   "score": 33.4,
+   "tier": "B+"
+  },
+  {
+   "rank": 39,
+   "school": "兰州大学",
+   "score": 33.1,
+   "tier": "B+"
+  },
+  {
+   "rank": 40,
+   "school": "长春理工大学",
+   "score": 33,
+   "tier": "B+"
+  },
+  {
+   "rank": 41,
+   "school": "广东工业大学",
+   "score": 32.1,
+   "tier": "B"
+  },
+  {
+   "rank": 42,
+   "school": "中北大学",
+   "score": 31.5,
+   "tier": "B"
+  },
+  {
+   "rank": 43,
+   "school": "北京工业大学",
+   "score": 31.2,
+   "tier": "B"
+  },
+  {
+   "rank": 43,
+   "school": "武汉理工大学",
+   "score": 31.2,
+   "tier": "B"
+  },
+  {
+   "rank": 45,
+   "school": "西安邮电大学",
+   "score": 30.9,
+   "tier": "B"
+  },
+  {
+   "rank": 46,
+   "school": "青岛大学",
+   "score": 30.8,
+   "tier": "B"
+  },
+  {
+   "rank": 47,
+   "school": "桂林电子科技大学",
+   "score": 30.7,
+   "tier": "B"
+  },
+  {
+   "rank": 48,
+   "school": "江南大学",
+   "score": 30.2,
+   "tier": "B"
+  },
+  {
+   "rank": 49,
+   "school": "南京信息工程大学",
+   "score": 29.2,
+   "tier": "B"
+  },
+  {
+   "rank": 50,
+   "school": "西安理工大学",
+   "score": 29.1,
+   "tier": "B"
+  },
+  {
+   "rank": 51,
+   "school": "中国海洋大学",
+   "score": 28.3,
+   "tier": "B"
+  },
+  {
+   "rank": 52,
+   "school": "湖北工业大学",
+   "score": 27.3,
+   "tier": "B"
+  },
+  {
+   "rank": 53,
+   "school": "西北大学",
+   "score": 27.1,
+   "tier": "B"
+  },
+  {
+   "rank": 54,
+   "school": "成都信息工程大学",
+   "score": 26.9,
+   "tier": "B"
+  },
+  {
+   "rank": 55,
+   "school": "湘潭大学",
+   "score": 26.1,
+   "tier": "B"
+  },
+  {
+   "rank": 56,
+   "school": "湖北大学",
+   "score": 24.9,
+   "tier": "B"
+  },
+  {
+   "rank": 57,
+   "school": "北方工业大学",
+   "score": 24,
+   "tier": "B"
+  },
+  {
+   "rank": 58,
+   "school": "江苏大学",
+   "score": 23.4,
+   "tier": "B"
+  },
+  {
+   "rank": 59,
+   "school": "辽宁大学",
+   "score": 23,
+   "tier": "B"
+  },
+  {
+   "rank": 60,
+   "school": "扬州大学",
+   "score": 22.6,
+   "tier": "B"
+  },
+  {
+   "rank": 61,
+   "school": "中国计量大学",
+   "score": 21.5,
+   "tier": "B"
+  },
+  {
+   "rank": 62,
+   "school": "天津理工大学",
+   "score": 21,
+   "tier": "B"
+  },
+  {
+   "rank": 62,
+   "school": "西安工程大学",
+   "score": 21,
+   "tier": "B"
+  },
+  {
+   "rank": 64,
+   "school": "绍兴大学",
+   "score": 20.5,
+   "tier": "B"
+  },
+  {
+   "rank": 65,
+   "school": "集美大学",
+   "score": 19.8,
+   "tier": "B"
+  },
+  {
+   "rank": 66,
+   "school": "天津科技大学",
+   "score": 19.7,
+   "tier": "B"
+  },
+  {
+   "rank": 67,
+   "school": "西安科技大学",
+   "score": 19,
+   "tier": "B"
+  }
+ ],
+ "bcsr": [],
+ "gras": []
+}

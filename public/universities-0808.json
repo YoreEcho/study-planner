@@ -1,0 +1,1554 @@
+{
+  "version": "2026.10-0808 r1",
+  "updatedAt": "2026-10-31",
+  "libRevision": "1",
+  "revision": "2026.10 rev.1 — 2026-10-31：新增 0808 电气工程（本科专业「电气工程及其自动化」）院校库，共 51 所。名单与档位由 fetch-new-disciplines.mjs 抓取三榜原始证据、derive-new-disciplines.mjs 按 N=46 名次线定档、build-new-library-skeletons.mjs 生成骨架后，由 assemble-new-libraries.mjs 合成。原始证据见 docs/evidence/raw-0808-*.json 与 docs/evidence/phase1-0808-n46.json。disciplineLevel 一律取自教育部第四轮学科评估官方名单，未做任何推断。档位（tier）由 public/discipline-rankings.json 运行时推导，本文件不写 tier。",
+  "source": {
+    "discipline": {
+      "name": "教育部第四轮学科评估 · 0808 电气工程",
+      "publisher": "教育部学位与研究生教育发展中心",
+      "url": "https://www.cdgdc.edu.cn/cde/Latest_Results_of_CDE/Engineering/a0808__Electrical_Engineering.htm",
+      "publishedAt": "2017-12-28",
+      "note": "第五轮学科评估结果未向社会公布，第四轮为目前唯一可公开核查的官方口径。本表全部 disciplineLevel 字段均直接取自该页面，未做任何推断。"
+    },
+    "qs": {
+      "name": "QS 世界大学排名 2027",
+      "publisher": "Quacquarelli Symonds",
+      "url": "https://www.topuniversities.com/world-university-rankings/2027",
+      "publishedAt": "2026-06-18",
+      "note": "精确名次写入 qsRank；区间名次只写入 qsRankBand，qsRank 为 null；未参与/未上榜两者均为 null。"
+    },
+    "ruanke": {
+      "name": "软科中国最好学科排名 2025 · 电气工程",
+      "publisher": "上海软科教育信息咨询有限公司",
+      "url": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+      "publishedAt": "2025-10-15",
+      "note": "名次与百分位段取自榜单原文。"
+    }
+  },
+  "fieldNotes": {
+    "disciplineLevel": "第四轮 0808 电气工程 官方档位，逐条取自教育部学位中心公布名单原文；未出现在官方名单中的院校一律置 null，不做推断。",
+    "inRotation": "true = 参与主界面「每日轮播池」；false = 仅存在于院校库（军队院校一律 false，沿用 0810 口径）。",
+    "qsRank": "QS 世界大学排名，降级为补充标签：仅当 qsRank 为数字且 <= 300 时才显示「QS #N」标签，否则不显示。",
+    "motto": "仅记录学校官方现行校训；无官方校训者填 null。",
+    "brand": "colorCalibrated 为 false 时 brand 四色依赖 identity；无 identity 者为 null，UI 应回退到中性兜底蓝 #2e5aac。",
+    "brandFallback": "#2e5aac",
+    "ruanke": "软科排名（电气工程）。rank = 全国名次；percentile = 层次百分位段；notRanked = true 表示该校未进入该榜。",
+    "ruankeDisplay": "展示规则：名次 + 百分位段同时显示，例如「软科第 3 · 前 3%」。",
+    "tier": "档位由 public/discipline-rankings.json 在运行时按 rankingPolicy.tier 推导，本文件不写 tier 字段，避免与证据库产生第二处真值来源。core = BCMR2026 评级 A+（12 所）；standard = 其余入选（38 所）；extended = 无 BCMR 评级但被 BCSR 收录（1 所）。",
+    "contentGap": "★ 本版为**骨架合成版**：strengths 全部为空、部分院校身份字段（enName/motto/location/brand/links）为空，需人工按各校官网核实后补录。intro 仅陈述第四轮档位与所在城市两项可核查事实，未引用具体实验室或平台名称。"
+  },
+  "rotation": {
+    "poolSize": 50,
+    "libraryOnly": 1,
+    "excluded": [
+      "nue"
+    ],
+    "fallbackBrand": "#2e5aac"
+  },
+  "displayRules": {
+    "primaryRanking": "ruanke",
+    "qsBadgeThreshold": 300,
+    "note": "主界面院校卡片徽章顺序：① 学科评估等级 ② 软科（名次+百分位段）③ QS 标签（仅 qsRank<=300 时出现）"
+  },
+  "discipline": {
+    "code": "0808",
+    "name": "电气工程",
+    "majorName": "电气工程及其自动化"
+  },
+  "scope": {
+    "primary": [
+      "bcmr2026",
+      "bcsr2025"
+    ],
+    "crossCheck": [],
+    "statement": "「国内排名」以 2026 软科中国大学专业排名（BCMR，2026-06-15 发布）与 2025 软科中国最好学科排名（BCSR）的一级学科序共同构成，二者同属软科体系、按「专业排名」与「学科排名」并列展示。",
+    "evidenceFile": "public/discipline-rankings.json",
+    "selection": "primary 两榜的中国内地序取并集去重：BCMR2026（专业 080601）与 BCSR2025（学科 0808）任一榜名次 ≤ 46 即入选（N=46 为按「达到 ≥50 所所需的最小名次线」实测定档，见 docs/evidence/phase1-0808-n46.json）。",
+    "tier": {
+      "core": "BCMR2026 评级 = A+",
+      "standard": "BCMR2026 评级 = A",
+      "basic": "有 BCMR2026 评级但低于 A，靠名次线入选而非靠评级",
+      "program101": "入选教育部「101 计划」试点高校（本专业不生效）",
+      "extended": "无 BCMR 评级，但被 GRAS/BCSR 收录（学科强、本科专业未上榜）"
+    },
+    "conflictHandling": "两个榜单并列展示，不合成综合名次、不择一覆盖；界面在每个院校卡片上同时显示「专业排名」与「学科排名」两个数字。",
+    "warning": "★ 本专业**无 GRAS 端点**：软科世界一流学科排名（GRAS）57 个学科中没有「电气工程」，最近邻为 AS0202「电力电子工程」（电力电子是电气工程的子方向，与一级学科口径不等同），故不并入国内序。"
+  },
+  "fieldDirections": [
+    {
+      "id": "new-power-system",
+      "index": 1,
+      "name": "新型电力系统与「双碳」",
+      "desc": "高比例新能源并网带来强随机性与低惯量问题，源网荷储一体化与电力市场机制重构是主线。",
+      "sourceLabel": "中国电机工程学会 CSEE",
+      "url": "https://www.csee.org.cn/"
+    },
+    {
+      "id": "uhv",
+      "index": 2,
+      "name": "特高压输电 UHV",
+      "desc": "±800kV / ±1100kV 直流与 1000kV 交流构成远距离大容量输电骨干，是我国具备国际领先优势的方向。",
+      "sourceLabel": "中国电机工程学会 CSEE",
+      "url": "https://www.csee.org.cn/"
+    },
+    {
+      "id": "power-electronics-wbg",
+      "index": 3,
+      "name": "电力电子与宽禁带器件",
+      "desc": "SiC / GaN 宽禁带半导体把变流器效率与功率密度推上新台阶，是新能源与电驱的共同底座。",
+      "sourceLabel": "IEEE Power Electronics Society",
+      "url": "https://www.ieee-pels.org/"
+    },
+    {
+      "id": "hvdc-flexible",
+      "index": 4,
+      "name": "柔性直流输电 VSC-HVDC",
+      "desc": "基于电压源换流器的直流输电可独立调节有功无功，是海上风电送出与电网互联的关键技术。",
+      "sourceLabel": "CIGRE",
+      "url": "https://www.cigre.org/"
+    },
+    {
+      "id": "motor-drive",
+      "index": 5,
+      "name": "电机与电驱动",
+      "desc": "高功率密度电机、新型拓扑与先进控制，服务新能源汽车驱动、轨道交通与高端装备。",
+      "sourceLabel": "IEEE Industry Applications Society",
+      "url": "https://ias.ieee.org/"
+    },
+    {
+      "id": "storage-hydrogen",
+      "index": 6,
+      "name": "储能与电氢耦合",
+      "desc": "电化学储能、抽水蓄能与电解制氢协同，承担新能源消纳与长周期调节双重角色。",
+      "sourceLabel": "中关村储能产业技术联盟 CNESA",
+      "url": "https://www.cnesa.org/"
+    }
+  ],
+  "universities": [
+    {
+      "id": "xjtu",
+      "name": "西安交通大学",
+      "enName": "Xi'an Jiaotong University",
+      "motto": "精勤求学，敦笃励志，果毅力行，忠恕任事",
+      "location": "西安",
+      "inRotation": true,
+      "disciplineLevel": "A+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#C8161E",
+        "secondary": "#004E97",
+        "tint": "#F8E3E4",
+        "deep": "#7A0D12"
+      },
+      "colorSource": "西安交通大学视觉形象识别系统 vi.xjtu.edu.cn「色彩规范」：校徽红色标准值 RGB(200,22,30)、蓝色标准值 RGB(0,78,151)、灰色标准值 RGB(220,220,221)。色值经百度百科「西安交通大学校徽」词条转录，未直接读取 VI 站色卡文件，且 tint/deep 为按主色推衍，故 colorCalibrated 记 false，建议人工按 VI 原件复核。",
+      "colorCalibrated": false,
+      "intro": "西安交通大学位于西安，在教育部第四轮学科评估中，电气工程学科获评 A+ 档。",
+      "strengths": null,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.xjtu.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yz.xjtu.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "tsinghua",
+      "name": "清华大学",
+      "enName": "Tsinghua University",
+      "motto": "自强不息，厚德载物",
+      "location": "北京",
+      "inRotation": true,
+      "disciplineLevel": "A+",
+      "qsRank": 14,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#660874",
+        "secondary": "#D93379",
+        "tint": "#EDE1EE",
+        "deep": "#3B0543"
+      },
+      "colorSource": "学校视觉识别系统（清华紫），由需求方预先确认",
+      "colorCalibrated": true,
+      "intro": "清华大学位于北京，在教育部第四轮学科评估中，电气工程学科获评 A+ 档。",
+      "strengths": null,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.tsinghua.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yz.tsinghua.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "hust",
+      "name": "华中科技大学",
+      "enName": "Huazhong University of Science and Technology",
+      "motto": "明德厚学，求是创新",
+      "location": "湖北·武汉",
+      "inRotation": true,
+      "disciplineLevel": "A",
+      "qsRank": 307,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "华中科技大学位于湖北·武汉，在教育部第四轮学科评估中，电气工程学科获评 A 档。",
+      "strengths": null,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.hust.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://gszs.hust.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "hit",
+      "name": "哈尔滨工业大学",
+      "enName": "Harbin Institute of Technology",
+      "motto": "规格严格，功夫到家",
+      "location": "黑龙江·哈尔滨（另有威海、深圳校区）",
+      "inRotation": true,
+      "disciplineLevel": "A-",
+      "qsRank": 190,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#005375",
+        "secondary": "#022B3C",
+        "tint": "#E0EAEE",
+        "deep": "#003044"
+      },
+      "colorSource": "哈尔滨工业大学 VIS 视觉识别系统 A-4-01 色彩规范：哈工大蓝 CMYK C90 M73 Y14 K0 / HEX 005375 / PANTONE 2392C / RAL 5009。红色（庆典红）仅在特殊情况下使用，正常使用以哈工大蓝为主，故不作辅助色。",
+      "colorCalibrated": true,
+      "intro": "哈尔滨工业大学位于黑龙江·哈尔滨（另有威海、深圳校区），在教育部第四轮学科评估中，电气工程学科获评 A- 档。",
+      "strengths": null,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.hit.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yzb.hit.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "zju",
+      "name": "浙江大学",
+      "enName": "Zhejiang University",
+      "motto": "求是创新",
+      "location": "浙江·杭州",
+      "inRotation": true,
+      "disciplineLevel": "A-",
+      "qsRank": 47,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#003F88",
+        "secondary": "#B01F24",
+        "tint": "#E0E8F1",
+        "deep": "#00254F"
+      },
+      "colorSource": "浙江大学视觉形象识别系统：标准色「求是蓝」RGB(0,63,136)=#003F88；主辅助色「创新红」RGB(176,31,36)=#B01F24（2015 年 9 月校务会审议通过）",
+      "colorCalibrated": true,
+      "intro": "浙江大学位于浙江·杭州，在教育部第四轮学科评估中，电气工程学科获评 A- 档。",
+      "strengths": null,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.zju.edu.cn/"
+        },
+        {
+          "label": "研究生院",
+          "url": "https://yjsy.zju.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "ncepu",
+      "name": "华北电力大学",
+      "enName": null,
+      "motto": null,
+      "location": null,
+      "inRotation": true,
+      "disciplineLevel": "A",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": null,
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "华北电力大学在教育部第四轮学科评估中，电气工程学科获评 A 档。",
+      "strengths": null,
+      "links": null,
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "cqu",
+      "name": "重庆大学",
+      "enName": "Chongqing University",
+      "motto": null,
+      "location": "重庆",
+      "inRotation": true,
+      "disciplineLevel": "A-",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
+      "colorCalibrated": false,
+      "intro": "重庆大学位于重庆，在教育部第四轮学科评估中，电气工程学科获评 A- 档。",
+      "strengths": null,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.cqu.edu.cn/"
+        },
+        {
+          "label": "微电子与通信工程学院",
+          "url": "https://www.ccee.cqu.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "tju",
+      "name": "天津大学",
+      "enName": "Tianjin University",
+      "motto": "实事求是",
+      "location": "天津",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": 235,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#1B3A6B",
+        "secondary": "#0D1B30",
+        "tint": "#E4E7ED",
+        "deep": "#10223E"
+      },
+      "colorSource": "天津大学视觉识别系统（北洋蓝），官方未公布标准色值，此处为近似取值。",
+      "colorCalibrated": false,
+      "intro": "天津大学位于天津，在教育部第四轮学科评估中，电气工程学科获评 B+ 档。",
+      "strengths": null,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.tju.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yzb.tju.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "swjtu",
+      "name": "西南交通大学",
+      "enName": "Southwest Jiaotong University",
+      "motto": "精勤求学，敦笃励志，果毅力行，忠恕任事",
+      "location": "四川·成都",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "西南交通大学位于四川·成都，在教育部第四轮学科评估中，电气工程学科获评 B+ 档。",
+      "strengths": null,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.swjtu.edu.cn/"
+        },
+        {
+          "label": "地球科学与环境工程学院",
+          "url": "https://gsee.swjtu.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "seu",
+      "name": "东南大学",
+      "enName": "Southeast University",
+      "motto": "止于至善",
+      "location": "江苏·南京",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": 335,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#4D7C2C",
+        "secondary": "#8A6D1F",
+        "tint": "#EAEFE6",
+        "deep": "#2D481A"
+      },
+      "colorSource": "学校视觉识别系统（东南绿），由需求方预先确认",
+      "colorCalibrated": true,
+      "intro": "东南大学位于江苏·南京，在教育部第四轮学科评估中，电气工程学科获评 B+ 档。",
+      "strengths": null,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.seu.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yzb.seu.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "sjtu",
+      "name": "上海交通大学",
+      "enName": "Shanghai Jiao Tong University",
+      "motto": "饮水思源，爱国荣校",
+      "location": "上海",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": 36,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#C8161E",
+        "secondary": "#003B71",
+        "tint": "#F8E3E4",
+        "deep": "#740D11"
+      },
+      "colorSource": "学校视觉识别系统（交大红），由需求方预先确认",
+      "colorCalibrated": true,
+      "intro": "上海交通大学位于上海，在教育部第四轮学科评估中，电气工程学科获评 B+ 档。",
+      "strengths": null,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.sjtu.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yzb.sjtu.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "hnu",
+      "name": "湖南大学",
+      "enName": "Hunan University",
+      "motto": "实事求是，敢为人先",
+      "location": "湖南·长沙",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "湖南大学位于湖南·长沙，在教育部第四轮学科评估中，电气工程学科获评 B+ 档。",
+      "strengths": null,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.hnu.edu.cn/"
+        },
+        {
+          "label": "研究生院",
+          "url": "https://gra.hnu.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "whu",
+      "name": "武汉大学",
+      "enName": "Wuhan University",
+      "motto": "自强 弘毅 求是 拓新",
+      "location": "湖北·武汉",
+      "inRotation": true,
+      "disciplineLevel": "B",
+      "qsRank": 165,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "武汉大学位于湖北·武汉，在教育部第四轮学科评估中，电气工程学科获评 B 档。",
+      "strengths": null,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.whu.edu.cn/"
+        },
+        {
+          "label": "研究生院",
+          "url": "https://gs.whu.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "sdu",
+      "name": "山东大学",
+      "enName": "Shandong University",
+      "motto": "学无止境，气有浩然",
+      "location": "山东·济南",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "山东大学位于山东·济南，在教育部第四轮学科评估中，电气工程学科获评 B+ 档。",
+      "strengths": null,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.sdu.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yz.sdu.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "scut",
+      "name": "华南理工大学",
+      "enName": "South China University of Technology",
+      "motto": "博学慎思，明辨笃行",
+      "location": "广东·广州",
+      "inRotation": true,
+      "disciplineLevel": "B",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "华南理工大学位于广东·广州，在教育部第四轮学科评估中，电气工程学科获评 B 档。",
+      "strengths": null,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.scut.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yz.scut.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "nwpu",
+      "name": "西北工业大学",
+      "enName": "Northwestern Polytechnical University",
+      "motto": "公诚勇毅",
+      "location": "陕西·西安",
+      "inRotation": true,
+      "disciplineLevel": "B",
+      "qsRank": 425,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#0053A3",
+        "secondary": "#022548",
+        "tint": "#E0EBF5",
+        "deep": "#00305E"
+      },
+      "colorSource": "取自西北工业大学官网首页校名标识图 www.nwpu.edu.cn/images/logo2.png 逐像素实测主色 #0053A3（占比 85.3%），近似值；官方仅公布校徽标准色 CMYK（C100 M70，称「工大蓝」），未公布 HEX。",
+      "colorCalibrated": false,
+      "intro": "西北工业大学位于陕西·西安，在教育部第四轮学科评估中，电气工程学科获评 B 档。",
+      "strengths": null,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.nwpu.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yzb.nwpu.edu.cn/"
+        },
+        {
+          "label": "电子信息学院",
+          "url": "https://dianzi.nwpu.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "scu",
+      "name": "四川大学",
+      "enName": "Sichuan University",
+      "motto": "海纳百川，有容乃大",
+      "location": "四川·成都",
+      "inRotation": true,
+      "disciplineLevel": "B-",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "四川大学位于四川·成都，在教育部第四轮学科评估中，电气工程学科获评 B- 档。",
+      "strengths": null,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.scu.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yz.scu.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "nuaa",
+      "name": "南京航空航天大学",
+      "enName": "Nanjing University of Aeronautics and Astronautics",
+      "motto": "智周万物，道济天下",
+      "location": "江苏·南京",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
+      "colorCalibrated": false,
+      "intro": "南京航空航天大学位于江苏·南京，在教育部第四轮学科评估中，电气工程学科获评 B+ 档。",
+      "strengths": null,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.nuaa.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "bjtu",
+      "name": "北京交通大学",
+      "enName": "Beijing Jiaotong University",
+      "motto": "知行",
+      "location": "北京",
+      "inRotation": true,
+      "disciplineLevel": "B",
+      "qsRank": null,
+      "qsRankBand": "771-780",
+      "brand": {
+        "primary": "#003690",
+        "secondary": "#E03B22",
+        "tint": "#E0E7F2",
+        "deep": "#001F54"
+      },
+      "colorSource": "北京交通大学官网标准色 C100 M85 Y0 K5 / R0 G54 B144 = #003690（bjtu.edu.cn/xxgk/xxbz/index.htm），由需求方预先确认",
+      "colorCalibrated": true,
+      "intro": "北京交通大学位于北京，在教育部第四轮学科评估中，电气工程学科获评 B 档。",
+      "strengths": null,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.bjtu.edu.cn/"
+        },
+        {
+          "label": "研究生院",
+          "url": "https://gs.bjtu.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "hebut",
+      "name": "河北工业大学",
+      "enName": null,
+      "motto": null,
+      "location": null,
+      "inRotation": true,
+      "disciplineLevel": "B",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": null,
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "河北工业大学在教育部第四轮学科评估中，电气工程学科获评 B 档。",
+      "strengths": null,
+      "links": null,
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "dlut",
+      "name": "大连理工大学",
+      "enName": "Dalian University of Technology",
+      "motto": "海纳百川、自强不息、厚德笃学、知行合一",
+      "location": "大连",
+      "inRotation": true,
+      "disciplineLevel": "B-",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "大连理工大学位于大连，在教育部第四轮学科评估中，电气工程学科获评 B- 档。",
+      "strengths": null,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.dlut.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "shiep",
+      "name": "上海电力大学",
+      "enName": null,
+      "motto": null,
+      "location": null,
+      "inRotation": true,
+      "disciplineLevel": "B-",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": null,
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "上海电力大学在教育部第四轮学科评估中，电气工程学科获评 B- 档。",
+      "strengths": null,
+      "links": null,
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "neepu",
+      "name": "东北电力大学",
+      "enName": null,
+      "motto": null,
+      "location": null,
+      "inRotation": true,
+      "disciplineLevel": "B",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": null,
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "东北电力大学在教育部第四轮学科评估中，电气工程学科获评 B 档。",
+      "strengths": null,
+      "links": null,
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "csust",
+      "name": "长沙理工大学",
+      "enName": "Changsha University of Science and Technology",
+      "motto": null,
+      "location": "湖南·长沙",
+      "inRotation": true,
+      "disciplineLevel": "B-",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "seed",
+      "colorCalibrated": false,
+      "intro": "长沙理工大学位于湖南·长沙，在教育部第四轮学科评估中，电气工程学科获评 B- 档。",
+      "strengths": null,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.csust.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "njust",
+      "name": "南京理工大学",
+      "enName": "Nanjing University of Science and Technology",
+      "motto": "团结 献身 求是 创新",
+      "location": "江苏·南京",
+      "inRotation": true,
+      "disciplineLevel": "C",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
+      "colorCalibrated": false,
+      "intro": "南京理工大学位于江苏·南京，在教育部第四轮学科评估中，电气工程学科获评 C 档。",
+      "strengths": null,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.njust.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "ctgu",
+      "name": "三峡大学",
+      "enName": null,
+      "motto": null,
+      "location": null,
+      "inRotation": true,
+      "disciplineLevel": "B-",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": null,
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "三峡大学在教育部第四轮学科评估中，电气工程学科获评 B- 档。",
+      "strengths": null,
+      "links": null,
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "hfut",
+      "name": "合肥工业大学",
+      "enName": "Hefei University of Technology",
+      "motto": null,
+      "location": "安徽·合肥",
+      "inRotation": true,
+      "disciplineLevel": "B",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "seed",
+      "colorCalibrated": false,
+      "intro": "合肥工业大学位于安徽·合肥，在教育部第四轮学科评估中，电气工程学科获评 B 档。",
+      "strengths": null,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.hfut.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "tongji",
+      "name": "同济大学",
+      "enName": "Tongji University",
+      "motto": "同舟共济",
+      "location": "上海",
+      "inRotation": true,
+      "disciplineLevel": "C+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "同济大学位于上海，在教育部第四轮学科评估中，电气工程学科获评 C+ 档。",
+      "strengths": null,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.tongji.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yz.tongji.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "hrbust",
+      "name": "哈尔滨理工大学",
+      "enName": null,
+      "motto": null,
+      "location": null,
+      "inRotation": true,
+      "disciplineLevel": "B",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": null,
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "哈尔滨理工大学在教育部第四轮学科评估中，电气工程学科获评 B 档。",
+      "strengths": null,
+      "links": null,
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "csu",
+      "name": "中南大学",
+      "enName": "Central South University",
+      "motto": "知行合一，经世致用",
+      "location": "湖南·长沙",
+      "inRotation": true,
+      "disciplineLevel": "C",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "中南大学位于湖南·长沙，在教育部第四轮学科评估中，电气工程学科获评 C 档。",
+      "strengths": null,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.csu.edu.cn/"
+        },
+        {
+          "label": "研究生院",
+          "url": "https://gra.csu.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "jlu",
+      "name": "吉林大学",
+      "enName": "Jilin University",
+      "motto": "求实创新，励志图强，艰苦创业",
+      "location": "吉林·长春",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "吉林大学位于吉林·长春，未出现在教育部第四轮学科评估电气工程学科的官方名单中。",
+      "strengths": null,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.jlu.edu.cn/"
+        },
+        {
+          "label": "通信工程学院",
+          "url": "https://dce.jlu.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "cumt",
+      "name": "中国矿业大学",
+      "enName": "China University of Mining and Technology",
+      "motto": "好学力行，求是创新",
+      "location": "江苏·徐州",
+      "inRotation": true,
+      "disciplineLevel": "B",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "中国矿业大学位于江苏·徐州，在教育部第四轮学科评估中，电气工程学科获评 B 档。",
+      "strengths": null,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.cumt.edu.cn/"
+        },
+        {
+          "label": "计算机科学与技术学院/人工智能学院",
+          "url": "https://cs.cumt.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "neu",
+      "name": "东北大学",
+      "enName": "Northeastern University",
+      "motto": "自强不息，知行合一",
+      "location": "辽宁·沈阳",
+      "inRotation": true,
+      "disciplineLevel": "C+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "东北大学位于辽宁·沈阳，在教育部第四轮学科评估中，电气工程学科获评 C+ 档。",
+      "strengths": null,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.neu.edu.cn/"
+        },
+        {
+          "label": "计算机科学与工程学院",
+          "url": "http://www.cse.neu.edu.cn/6279/list.htm"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "gxu",
+      "name": "广西大学",
+      "enName": null,
+      "motto": null,
+      "location": null,
+      "inRotation": true,
+      "disciplineLevel": "C+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": null,
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "广西大学在教育部第四轮学科评估中，电气工程学科获评 C+ 档。",
+      "strengths": null,
+      "links": null,
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "hhu",
+      "name": "河海大学",
+      "enName": "Hohai University",
+      "motto": "艰苦朴素，实事求是，严格要求，勇于探索",
+      "location": "江苏·南京",
+      "inRotation": true,
+      "disciplineLevel": "B-",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "河海大学位于江苏·南京，在教育部第四轮学科评估中，电气工程学科获评 B- 档。",
+      "strengths": null,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.hhu.edu.cn/"
+        },
+        {
+          "label": "信息科学与工程学院",
+          "url": "https://ise.hhu.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "fzu",
+      "name": "福州大学",
+      "enName": null,
+      "motto": null,
+      "location": null,
+      "inRotation": true,
+      "disciplineLevel": "B-",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": null,
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "福州大学在教育部第四轮学科评估中，电气工程学科获评 B- 档。",
+      "strengths": null,
+      "links": null,
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "whut",
+      "name": "武汉理工大学",
+      "enName": "Wuhan University of Technology",
+      "motto": "厚德博学，追求卓越",
+      "location": "湖北·武汉",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
+      "colorCalibrated": false,
+      "intro": "武汉理工大学位于湖北·武汉，未出现在教育部第四轮学科评估电气工程学科的官方名单中。",
+      "strengths": null,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.whut.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "bit",
+      "name": "北京理工大学",
+      "enName": "Beijing Institute of Technology",
+      "motto": "德以明理，学以精工",
+      "location": "北京",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": 243,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#00713C",
+        "secondary": "#023C20",
+        "tint": "#E0EEE8",
+        "deep": "#004223"
+      },
+      "colorSource": "《北京理工大学章程》第四十六条：校徽主色调为绿色，辅助色为墨绿色和褐色。官方仅公布色名、未公布色值，此处取值为按章程描述近似方案，非官方色值。",
+      "colorCalibrated": false,
+      "intro": "北京理工大学位于北京，未出现在教育部第四轮学科评估电气工程学科的官方名单中。",
+      "strengths": null,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.bit.edu.cn/"
+        },
+        {
+          "label": "研究生院",
+          "url": "https://grd.bit.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "nnu",
+      "name": "南京师范大学",
+      "enName": "Nanjing Normal University",
+      "motto": "正德厚生，笃学敏行",
+      "location": "江苏·南京",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "南京师范大学位于江苏·南京，未出现在教育部第四轮学科评估电气工程学科的官方名单中。",
+      "strengths": null,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.njnu.edu.cn/"
+        },
+        {
+          "label": "地理科学学院",
+          "url": "https://dky.njnu.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "tyut",
+      "name": "太原理工大学",
+      "enName": "Taiyuan University of Technology",
+      "motto": null,
+      "location": "山西·太原",
+      "inRotation": true,
+      "disciplineLevel": "B-",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "seed",
+      "colorCalibrated": false,
+      "intro": "太原理工大学位于山西·太原，在教育部第四轮学科评估中，电气工程学科获评 B- 档。",
+      "strengths": null,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.tyut.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "sut",
+      "name": "沈阳工业大学",
+      "enName": null,
+      "motto": null,
+      "location": null,
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": null,
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "沈阳工业大学在教育部第四轮学科评估中，电气工程学科获评 B+ 档。",
+      "strengths": null,
+      "links": null,
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "qdu",
+      "name": "青岛大学",
+      "enName": null,
+      "motto": null,
+      "location": null,
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": null,
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "青岛大学未出现在教育部第四轮学科评估电气工程学科的官方名单中。",
+      "strengths": null,
+      "links": null,
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "kmust",
+      "name": "昆明理工大学",
+      "enName": "Kunming University of Science and Technology",
+      "motto": null,
+      "location": "云南·昆明",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "seed",
+      "colorCalibrated": false,
+      "intro": "昆明理工大学位于云南·昆明，未出现在教育部第四轮学科评估电气工程学科的官方名单中。",
+      "strengths": null,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.kmust.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "beihang",
+      "name": "北京航空航天大学",
+      "enName": "Beihang University",
+      "motto": "德才兼备，知行合一",
+      "location": "北京",
+      "inRotation": true,
+      "disciplineLevel": "C+",
+      "qsRank": 349,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#0060A8",
+        "secondary": "#022B4A",
+        "tint": "#E0ECF5",
+        "deep": "#003861"
+      },
+      "colorSource": "《北京航空航天大学章程》第七十八条：校徽基础色调为「北航蓝」CMYK C100 M60 Y0 K0。官方未公布 RGB，HEX #0060A8 为 ICC 换算推算值。",
+      "colorCalibrated": false,
+      "intro": "北京航空航天大学位于北京，在教育部第四轮学科评估中，电气工程学科获评 C+ 档。",
+      "strengths": null,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.buaa.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yzb.buaa.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "uestc",
+      "name": "电子科技大学",
+      "enName": "University of Electronic Science and Technology of China",
+      "motto": "求实求真，大气大为",
+      "location": "四川·成都",
+      "inRotation": true,
+      "disciplineLevel": "C",
+      "qsRank": 488,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#0060ED",
+        "secondary": "#043C8E",
+        "tint": "#E0ECFD",
+        "deep": "#003889"
+      },
+      "colorSource": "电子科技大学视觉形象识别系统（vi.uestc.edu.cn，需校园网访问）。成电蓝 PANTONE 2945C / CMYK C100 M70 Y0 K0，对应 rgb(0,96,237) = #0060ED。官方 VI 站校外 403，CMYK/PANTONE 取自公开转载，RGB 为 ICC 换算推算值。",
+      "colorCalibrated": false,
+      "intro": "电子科技大学位于四川·成都，在教育部第四轮学科评估中，电气工程学科获评 C 档。",
+      "strengths": null,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.uestc.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yz.uestc.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "nanjing-tech",
+      "name": "南京工业大学",
+      "enName": "Nanjing Tech University",
+      "motto": null,
+      "location": "江苏·南京",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "seed",
+      "colorCalibrated": false,
+      "intro": "南京工业大学位于江苏·南京，未出现在教育部第四轮学科评估电气工程学科的官方名单中。",
+      "strengths": null,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.njtech.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "ysu",
+      "name": "燕山大学",
+      "enName": null,
+      "motto": null,
+      "location": null,
+      "inRotation": true,
+      "disciplineLevel": "C+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": null,
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "燕山大学在教育部第四轮学科评估中，电气工程学科获评 C+ 档。",
+      "strengths": null,
+      "links": null,
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "ahu",
+      "name": "安徽大学",
+      "enName": "Anhui University",
+      "motto": null,
+      "location": "安徽·合肥",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "seed",
+      "colorCalibrated": false,
+      "intro": "安徽大学位于安徽·合肥，未出现在教育部第四轮学科评估电气工程学科的官方名单中。",
+      "strengths": null,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.ahu.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "gdut",
+      "name": "广东工业大学",
+      "enName": "Guangdong University of Technology",
+      "motto": null,
+      "location": "广东·广州",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "seed",
+      "colorCalibrated": false,
+      "intro": "广东工业大学位于广东·广州，未出现在教育部第四轮学科评估电气工程学科的官方名单中。",
+      "strengths": null,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.gdut.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "xju",
+      "name": "新疆大学",
+      "enName": "Xinjiang University",
+      "motto": "团结、紧张、质朴、活泼",
+      "location": "新疆·乌鲁木齐",
+      "inRotation": true,
+      "disciplineLevel": "C+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#961E19",
+        "secondary": "#6B1512",
+        "tint": "#F3E3E2",
+        "deep": "#4A0E0B"
+      },
+      "colorSource": "新疆大学官网「新大标识」页（www.xju.edu.cn/xxgk/xdbs.htm）公布校徽标准色「新大红」：标准色号 R150 G30 B25（即 #961E19），印制色号 C45 M97 Y100 K15。primary 取官方 RGB 原值，secondary / tint / deep 按主色推衍。",
+      "colorCalibrated": true,
+      "intro": "新疆大学位于新疆·乌鲁木齐，在教育部第四轮学科评估中，电气工程学科获评 C+ 档。",
+      "strengths": null,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.xju.edu.cn/"
+        },
+        {
+          "label": "计算机科学与技术学院",
+          "url": "https://it.xju.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。"
+    },
+    {
+      "id": "nue",
+      "name": "中国人民解放军海军工程大学",
+      "enName": null,
+      "motto": null,
+      "location": null,
+      "inRotation": false,
+      "disciplineLevel": "A-",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": null,
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "中国人民解放军海军工程大学在教育部第四轮学科评估中，电气工程学科获评 A- 档。",
+      "strengths": null,
+      "links": null,
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 军队院校：不参与主界面每日轮播池（沿用 0810 对国防科技大学的口径）。"
+    }
+  ]
+}
