@@ -147,7 +147,7 @@
       },
       "colorSource": "学校视觉识别系统（清华紫），由需求方预先确认",
       "colorCalibrated": true,
-      "intro": "清华大学位于北京，在教育部第四轮学科评估中，控制科学与工程学科获评 A+ 档。",
+      "intro": "清华大学位于北京，在教育部第四轮学科评估中，控制科学与工程学科获评 A+ 档。BCMR2026 全国第 1、BCSR2025 全国第 1、GRAS2026 控制科学与工程中国内地第 8。",
       "strengths": [],
       "links": [
         {
@@ -184,7 +184,7 @@
       },
       "colorSource": "《北京理工大学章程》第四十六条：校徽主色调为绿色，辅助色为墨绿色和褐色。官方仅公布色名、未公布色值，此处取值为按章程描述近似方案，非官方色值。",
       "colorCalibrated": false,
-      "intro": "北京理工大学位于北京，在教育部第四轮学科评估中，控制科学与工程学科获评 A 档。",
+      "intro": "北京理工大学位于北京，在教育部第四轮学科评估中，控制科学与工程学科获评 A 档。BCMR2026 全国第 2、BCSR2025 全国第 5、GRAS2026 控制科学与工程中国内地第 7。",
       "strengths": [],
       "links": [
         {
@@ -221,7 +221,7 @@
       },
       "colorSource": "浙江大学视觉形象识别系统：标准色「求是蓝」RGB(0,63,136)=#003F88；主辅助色「创新红」RGB(176,31,36)=#B01F24（2015 年 9 月校务会审议通过）",
       "colorCalibrated": true,
-      "intro": "浙江大学位于浙江·杭州，在教育部第四轮学科评估中，控制科学与工程学科获评 A+ 档。",
+      "intro": "浙江大学位于浙江·杭州，在教育部第四轮学科评估中，控制科学与工程学科获评 A+ 档。BCMR2026 全国第 3、BCSR2025 全国第 6、GRAS2026 控制科学与工程中国内地第 6。",
       "strengths": [],
       "links": [
         {
@@ -258,7 +258,7 @@
       },
       "colorSource": "学校视觉识别系统（交大红），由需求方预先确认",
       "colorCalibrated": true,
-      "intro": "上海交通大学位于上海，在教育部第四轮学科评估中，控制科学与工程学科获评 A 档。",
+      "intro": "上海交通大学位于上海，在教育部第四轮学科评估中，控制科学与工程学科获评 A 档。BCMR2026 全国第 4、BCSR2025 全国第 7、GRAS2026 控制科学与工程中国内地第 3。",
       "strengths": [],
       "links": [
         {
@@ -295,7 +295,7 @@
       },
       "colorSource": "《北京航空航天大学章程》第七十八条：校徽基础色调为「北航蓝」CMYK C100 M60 Y0 K0。官方未公布 RGB，HEX #0060A8 为 ICC 换算推算值。",
       "colorCalibrated": false,
-      "intro": "北京航空航天大学位于北京，在教育部第四轮学科评估中，控制科学与工程学科获评 A 档。",
+      "intro": "北京航空航天大学位于北京，在教育部第四轮学科评估中，控制科学与工程学科获评 A 档。BCMR2026 全国第 5、BCSR2025 全国第 2、GRAS2026 控制科学与工程中国内地第 4。",
       "strengths": [],
       "links": [
         {
@@ -332,7 +332,7 @@
       },
       "colorSource": "哈尔滨工程大学官网 www.hrbeu.edu.cn 主视觉与样式表（css/style.css）实际用色：主色 #0051A3、深色 #0A3F79、浅色 #E1E9F4；官网标识图片实测同源色 #00429B。官方未公布标准色 HEX，《哈尔滨工程大学章程》第七十四条仅公布校旗蓝色色谱 C100 M98 Y17 K0，故本文件所填为近似值。",
       "colorCalibrated": false,
-      "intro": "哈尔滨工程大学位于黑龙江·哈尔滨，在教育部第四轮学科评估中，控制科学与工程学科获评 A- 档。",
+      "intro": "哈尔滨工程大学位于黑龙江·哈尔滨，在教育部第四轮学科评估中，控制科学与工程学科获评 A- 档。BCMR2026 全国第 6、BCSR2025 全国第 11、GRAS2026 控制科学与工程中国内地第 65。",
       "strengths": [],
       "links": [
         {
@@ -369,7 +369,7 @@
       },
       "colorSource": "哈尔滨工业大学 VIS 视觉识别系统 A-4-01 色彩规范：哈工大蓝 CMYK C90 M73 Y14 K0 / HEX 005375 / PANTONE 2392C / RAL 5009。红色（庆典红）仅在特殊情况下使用，正常使用以哈工大蓝为主，故不作辅助色。",
       "colorCalibrated": true,
-      "intro": "哈尔滨工业大学位于黑龙江·哈尔滨（另有威海、深圳校区），在教育部第四轮学科评估中，控制科学与工程学科获评 A+ 档。",
+      "intro": "哈尔滨工业大学位于黑龙江·哈尔滨（另有威海、深圳校区），在教育部第四轮学科评估中，控制科学与工程学科获评 A+ 档。BCMR2026 全国第 7、BCSR2025 全国第 4、GRAS2026 控制科学与工程中国内地第 5。",
       "strengths": [],
       "links": [
         {
@@ -406,7 +406,7 @@
       },
       "colorSource": "西安交通大学视觉形象识别系统 vi.xjtu.edu.cn「色彩规范」：校徽红色标准值 RGB(200,22,30)、蓝色标准值 RGB(0,78,151)、灰色标准值 RGB(220,220,221)。色值经百度百科「西安交通大学校徽」词条转录，未直接读取 VI 站色卡文件，且 tint/deep 为按主色推衍，故 colorCalibrated 记 false，建议人工按 VI 原件复核。",
       "colorCalibrated": false,
-      "intro": "西安交通大学位于西安，在教育部第四轮学科评估中，控制科学与工程学科获评 A- 档。",
+      "intro": "西安交通大学位于西安，在教育部第四轮学科评估中，控制科学与工程学科获评 A- 档。BCMR2026 全国第 8、BCSR2025 全国第 10、GRAS2026 控制科学与工程中国内地第 24。",
       "strengths": [],
       "links": [
         {
@@ -443,7 +443,7 @@
       },
       "colorSource": null,
       "colorCalibrated": false,
-      "intro": "东北大学位于辽宁·沈阳，在教育部第四轮学科评估中，控制科学与工程学科获评 A 档。",
+      "intro": "东北大学位于辽宁·沈阳，在教育部第四轮学科评估中，控制科学与工程学科获评 A 档。BCMR2026 全国第 9、BCSR2025 全国第 3、GRAS2026 控制科学与工程中国内地第 2。",
       "strengths": [],
       "links": [
         {
@@ -480,7 +480,7 @@
       },
       "colorSource": null,
       "colorCalibrated": false,
-      "intro": "华中科技大学位于湖北·武汉，在教育部第四轮学科评估中，控制科学与工程学科获评 A- 档。",
+      "intro": "华中科技大学位于湖北·武汉，在教育部第四轮学科评估中，控制科学与工程学科获评 A- 档。BCMR2026 全国第 10、BCSR2025 全国第 12、GRAS2026 控制科学与工程中国内地第 12。",
       "strengths": [],
       "links": [
         {
@@ -517,7 +517,7 @@
       },
       "colorSource": "学校视觉识别系统（东南绿），由需求方预先确认",
       "colorCalibrated": true,
-      "intro": "东南大学位于江苏·南京，在教育部第四轮学科评估中，控制科学与工程学科获评 A- 档。",
+      "intro": "东南大学位于江苏·南京，在教育部第四轮学科评估中，控制科学与工程学科获评 A- 档。BCMR2026 全国第 11、BCSR2025 全国第 18、GRAS2026 控制科学与工程中国内地第 1。",
       "strengths": [],
       "links": [
         {
@@ -554,7 +554,7 @@
       },
       "colorSource": null,
       "colorCalibrated": false,
-      "intro": "山东大学位于山东·济南，在教育部第四轮学科评估中，控制科学与工程学科获评 A- 档。",
+      "intro": "山东大学位于山东·济南，在教育部第四轮学科评估中，控制科学与工程学科获评 A- 档。BCMR2026 全国第 12、BCSR2025 全国第 7、GRAS2026 控制科学与工程中国内地第 16。",
       "strengths": [],
       "links": [
         {
@@ -591,7 +591,7 @@
       },
       "colorSource": "取自西北工业大学官网首页校名标识图 www.nwpu.edu.cn/images/logo2.png 逐像素实测主色 #0053A3（占比 85.3%），近似值；官方仅公布校徽标准色 CMYK（C100 M70，称「工大蓝」），未公布 HEX。",
       "colorCalibrated": false,
-      "intro": "西北工业大学位于陕西·西安，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。",
+      "intro": "西北工业大学位于陕西·西安，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 13、BCSR2025 全国第 15、GRAS2026 控制科学与工程中国内地第 23。",
       "strengths": [],
       "links": [
         {
@@ -632,7 +632,7 @@
       },
       "colorSource": null,
       "colorCalibrated": false,
-      "intro": "南开大学位于天津，在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。",
+      "intro": "南开大学位于天津，在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。BCMR2026 全国第 14、BCSR2025 全国第 21、GRAS2026 控制科学与工程中国内地第 40。",
       "strengths": [],
       "links": [
         {
@@ -669,7 +669,7 @@
       },
       "colorSource": null,
       "colorCalibrated": false,
-      "intro": "中南大学位于湖南·长沙，在教育部第四轮学科评估中，控制科学与工程学科获评 A- 档。",
+      "intro": "中南大学位于湖南·长沙，在教育部第四轮学科评估中，控制科学与工程学科获评 A- 档。BCMR2026 全国第 15、BCSR2025 全国第 9、GRAS2026 控制科学与工程中国内地第 9。",
       "strengths": [],
       "links": [
         {
@@ -706,7 +706,7 @@
       },
       "colorSource": null,
       "colorCalibrated": false,
-      "intro": "大连理工大学位于大连，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。",
+      "intro": "大连理工大学位于大连，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 16、BCSR2025 全国第 13、GRAS2026 控制科学与工程中国内地第 21。",
       "strengths": [],
       "links": [
         {
@@ -739,7 +739,7 @@
       },
       "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
       "colorCalibrated": false,
-      "intro": "南京航空航天大学位于江苏·南京，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。",
+      "intro": "南京航空航天大学位于江苏·南京，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 17、BCSR2025 全国第 18、GRAS2026 控制科学与工程中国内地第 18。",
       "strengths": [],
       "links": [
         {
@@ -772,7 +772,7 @@
       },
       "colorSource": "《北京科技大学视觉形象识别系统管理办法（试行）》（校发〔2024〕38 号，vi.ustb.edu.cn/wzgg/index.htm）第八条：学校标准色为「科技蓝」C100 M70 Y20 K0、「钢铁红」C10 M100 Y100 K30、「金属灰」C0 M0 Y0 K30。官方仅公布 CMYK，primary/secondary 为标准 CMYK→RGB 换算值（#004DCC / #A10000），非官方 HEX；tint/deep 为按主色推衍，待人工按 VI 原件复核。",
       "colorCalibrated": false,
-      "intro": "北京科技大学位于北京，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。",
+      "intro": "北京科技大学位于北京，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 18、BCSR2025 全国第 24、GRAS2026 控制科学与工程中国内地第 24。",
       "strengths": [],
       "links": [
         {
@@ -809,7 +809,7 @@
       },
       "colorSource": null,
       "colorCalibrated": false,
-      "intro": "同济大学位于上海，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。",
+      "intro": "同济大学位于上海，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 18、BCSR2025 全国第 17、GRAS2026 控制科学与工程中国内地第 10。",
       "strengths": [],
       "links": [
         {
@@ -846,7 +846,7 @@
       },
       "colorSource": null,
       "colorCalibrated": false,
-      "intro": "中国科学技术大学位于安徽·合肥，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。",
+      "intro": "中国科学技术大学位于安徽·合肥，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 20、BCSR2025 全国第 33、GRAS2026 控制科学与工程中国内地第 24。",
       "strengths": [],
       "links": [
         {
@@ -883,7 +883,7 @@
       },
       "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
       "colorCalibrated": false,
-      "intro": "南京理工大学位于江苏·南京，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。",
+      "intro": "南京理工大学位于江苏·南京，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 21、BCSR2025 全国第 16、GRAS2026 控制科学与工程中国内地第 13。",
       "strengths": [],
       "links": [
         {
@@ -916,7 +916,7 @@
       },
       "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
       "colorCalibrated": false,
-      "intro": "重庆大学位于重庆，在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。",
+      "intro": "重庆大学位于重庆，在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。BCMR2026 全国第 22、BCSR2025 全国第 31、GRAS2026 控制科学与工程中国内地第 19。",
       "strengths": [],
       "links": [
         {
@@ -953,7 +953,7 @@
       },
       "colorSource": "电子科技大学视觉形象识别系统（vi.uestc.edu.cn，需校园网访问）。成电蓝 PANTONE 2945C / CMYK C100 M70 Y0 K0，对应 rgb(0,96,237) = #0060ED。官方 VI 站校外 403，CMYK/PANTONE 取自公开转载，RGB 为 ICC 换算推算值。",
       "colorCalibrated": false,
-      "intro": "电子科技大学位于四川·成都，在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。",
+      "intro": "电子科技大学位于四川·成都，在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。BCMR2026 全国第 22、BCSR2025 全国第 35、GRAS2026 控制科学与工程中国内地第 24。",
       "strengths": [],
       "links": [
         {
@@ -985,7 +985,7 @@
       "brand": null,
       "colorSource": null,
       "colorCalibrated": false,
-      "intro": "华东理工大学在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。",
+      "intro": "华东理工大学在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 24、BCSR2025 全国第 23、GRAS2026 控制科学与工程中国内地第 22。",
       "strengths": [],
       "links": [],
       "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
@@ -1013,7 +1013,7 @@
       },
       "colorSource": null,
       "colorCalibrated": false,
-      "intro": "湖南大学位于湖南·长沙，在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。",
+      "intro": "湖南大学位于湖南·长沙，在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。BCMR2026 全国第 25、BCSR2025 全国第 14、GRAS2026 控制科学与工程中国内地第 24。",
       "strengths": [],
       "links": [
         {
@@ -1045,7 +1045,7 @@
       "brand": null,
       "colorSource": null,
       "colorCalibrated": false,
-      "intro": "江南大学在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。",
+      "intro": "江南大学在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 26、BCSR2025 全国第 39、GRAS2026 控制科学与工程中国内地第 40。",
       "strengths": [],
       "links": [],
       "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
@@ -1073,7 +1073,7 @@
       },
       "colorSource": null,
       "colorCalibrated": false,
-      "intro": "华南理工大学位于广东·广州，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。",
+      "intro": "华南理工大学位于广东·广州，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 27、BCSR2025 全国第 29、GRAS2026 控制科学与工程中国内地第 11。",
       "strengths": [],
       "links": [
         {
@@ -1110,7 +1110,7 @@
       },
       "colorSource": "天津大学视觉识别系统（北洋蓝），官方未公布标准色值，此处为近似取值。",
       "colorCalibrated": false,
-      "intro": "天津大学位于天津，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。",
+      "intro": "天津大学位于天津，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 28、BCSR2025 全国第 27、GRAS2026 控制科学与工程中国内地第 33。",
       "strengths": [],
       "links": [
         {
@@ -1147,7 +1147,7 @@
       },
       "colorSource": null,
       "colorCalibrated": false,
-      "intro": "杭州电子科技大学位于浙江·杭州，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。",
+      "intro": "杭州电子科技大学位于浙江·杭州，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 29、BCSR2025 全国第 30、GRAS2026 控制科学与工程中国内地第 40。",
       "strengths": [],
       "links": [
         {
@@ -1184,7 +1184,7 @@
       },
       "colorSource": "seed",
       "colorCalibrated": false,
-      "intro": "广东工业大学位于广东·广州，在教育部第四轮学科评估中，控制科学与工程学科获评 A- 档。",
+      "intro": "广东工业大学位于广东·广州，在教育部第四轮学科评估中，控制科学与工程学科获评 A- 档。BCMR2026 全国第 30、BCSR2025 全国第 20、GRAS2026 控制科学与工程中国内地第 24。",
       "strengths": [],
       "links": [
         {
@@ -1217,7 +1217,7 @@
       },
       "colorSource": "北京工业大学视觉形象识别系统「工大蓝」：官方公布色值为 CMYK（C100 M10 Y20 K0），出处见学校官网「工大标识」页 www.bjut.edu.cn/dxwh/gdbs1.htm（该页亦载明校徽基本色命名为「工大蓝」、定义来自印刷色定量）。primary 由该 CMYK 换算，secondary / tint / deep 按主色推衍；官方未公布 HEX，本轮亦未做视觉比对，属近似值。",
       "colorCalibrated": false,
-      "intro": "北京工业大学位于北京，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。",
+      "intro": "北京工业大学位于北京，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 31、BCSR2025 全国第 25、GRAS2026 控制科学与工程中国内地第 40。",
       "strengths": [],
       "links": [
         {
@@ -1253,7 +1253,7 @@
       "brand": null,
       "colorSource": null,
       "colorCalibrated": false,
-      "intro": "西安理工大学在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。",
+      "intro": "西安理工大学在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 32、BCSR2025 全国第 41。",
       "strengths": [],
       "links": [],
       "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
@@ -1281,7 +1281,7 @@
       },
       "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
       "colorCalibrated": false,
-      "intro": "上海大学位于上海，在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。",
+      "intro": "上海大学位于上海，在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。BCMR2026 全国第 33、BCSR2025 全国第 34、GRAS2026 控制科学与工程中国内地第 33。",
       "strengths": [],
       "links": [
         {
@@ -1314,7 +1314,7 @@
       },
       "colorSource": "北京交通大学官网标准色 C100 M85 Y0 K5 / R0 G54 B144 = #003690（bjtu.edu.cn/xxgk/xxbz/index.htm），由需求方预先确认",
       "colorCalibrated": true,
-      "intro": "北京交通大学位于北京，在教育部第四轮学科评估中，控制科学与工程学科获评 B- 档。",
+      "intro": "北京交通大学位于北京，在教育部第四轮学科评估中，控制科学与工程学科获评 B- 档。BCMR2026 全国第 34、BCSR2025 全国第 60、GRAS2026 控制科学与工程中国内地第 40。",
       "strengths": [],
       "links": [
         {
@@ -1351,7 +1351,7 @@
       },
       "colorSource": "北京邮电大学视觉形象识别系统官网 vi.bupt.edu.cn：标准色「北邮蓝」PANTONE 661C / CMYK C100 M60 Y0 K0 / RGB(0,51,153)；辅助色「中国红」#C82910",
       "colorCalibrated": true,
-      "intro": "北京邮电大学位于北京，在教育部第四轮学科评估中，控制科学与工程学科获评 B- 档。",
+      "intro": "北京邮电大学位于北京，在教育部第四轮学科评估中，控制科学与工程学科获评 B- 档。BCMR2026 全国第 35、BCSR2025 全国第 50。",
       "strengths": [],
       "links": [
         {
@@ -1383,7 +1383,7 @@
       "brand": null,
       "colorSource": null,
       "colorCalibrated": false,
-      "intro": "华北电力大学在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。",
+      "intro": "华北电力大学在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。BCMR2026 全国第 36、BCSR2025 全国第 42、GRAS2026 控制科学与工程中国内地第 40。",
       "strengths": [],
       "links": [],
       "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
@@ -1406,7 +1406,7 @@
       "brand": null,
       "colorSource": null,
       "colorCalibrated": false,
-      "intro": "北京化工大学在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。",
+      "intro": "北京化工大学在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 37、BCSR2025 全国第 53、GRAS2026 控制科学与工程中国内地第 65。",
       "strengths": [],
       "links": [],
       "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
@@ -1434,7 +1434,7 @@
       },
       "colorSource": "南京邮电大学视觉识别系统（南邮绿），官方未公布标准色值，此处为近似取值。",
       "colorCalibrated": false,
-      "intro": "南京邮电大学位于江苏·南京，在教育部第四轮学科评估中，控制科学与工程学科获评 C+ 档。",
+      "intro": "南京邮电大学位于江苏·南京，在教育部第四轮学科评估中，控制科学与工程学科获评 C+ 档。BCMR2026 全国第 37、BCSR2025 全国第 28、GRAS2026 控制科学与工程中国内地第 14。",
       "strengths": [],
       "links": [
         {
@@ -1471,7 +1471,7 @@
       },
       "colorSource": "seed",
       "colorCalibrated": false,
-      "intro": "合肥工业大学位于安徽·合肥，在教育部第四轮学科评估中，控制科学与工程学科获评 B- 档。",
+      "intro": "合肥工业大学位于安徽·合肥，在教育部第四轮学科评估中，控制科学与工程学科获评 B- 档。BCMR2026 全国第 39、BCSR2025 全国第 49、GRAS2026 控制科学与工程中国内地第 65。",
       "strengths": [],
       "links": [
         {
@@ -1504,7 +1504,7 @@
       },
       "colorSource": "《西安电子科技大学章程》第一百零九条：学校标准色有西电红、西电蓝两种。西电红（CMYK C0 M100 Y100 K20，RGB R175 G33 B37，Pantone S88-1CVS）= #AF2125；西电蓝（CMYK C100 M70 Y0 K10，RGB R0 G65 B130，Pantone S197-1CVS）= #004182。章程两种并列无主次，此处以校徽主体色（红）为主色。",
       "colorCalibrated": true,
-      "intro": "西安电子科技大学位于陕西·西安，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。",
+      "intro": "西安电子科技大学位于陕西·西安，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 40、BCSR2025 全国第 37、GRAS2026 控制科学与工程中国内地第 24。",
       "strengths": [],
       "links": [
         {
@@ -1541,7 +1541,7 @@
       },
       "colorSource": null,
       "colorCalibrated": false,
-      "intro": "四川大学位于四川·成都，在教育部第四轮学科评估中，控制科学与工程学科获评 C 档。",
+      "intro": "四川大学位于四川·成都，在教育部第四轮学科评估中，控制科学与工程学科获评 C 档。BCMR2026 全国第 41、BCSR2025 全国第 69、GRAS2026 控制科学与工程中国内地第 15。",
       "strengths": [],
       "links": [
         {
@@ -1573,7 +1573,7 @@
       "brand": null,
       "colorSource": null,
       "colorCalibrated": false,
-      "intro": "青岛大学在教育部第四轮学科评估中，控制科学与工程学科获评 C 档。",
+      "intro": "青岛大学在教育部第四轮学科评估中，控制科学与工程学科获评 C 档。BCMR2026 全国第 42、BCSR2025 全国第 48、GRAS2026 控制科学与工程中国内地第 33。",
       "strengths": [],
       "links": [],
       "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
@@ -1601,7 +1601,7 @@
       },
       "colorSource": null,
       "colorCalibrated": false,
-      "intro": "中国地质大学（武汉）位于湖北·武汉，在教育部第四轮学科评估中，控制科学与工程学科获评 C+ 档。",
+      "intro": "中国地质大学（武汉）位于湖北·武汉，在教育部第四轮学科评估中，控制科学与工程学科获评 C+ 档。BCMR2026 全国第 43、BCSR2025 全国第 32、GRAS2026 控制科学与工程中国内地第 24。",
       "strengths": [],
       "links": [
         {
@@ -1638,7 +1638,7 @@
       },
       "colorSource": null,
       "colorCalibrated": false,
-      "intro": "山东科技大学位于山东·青岛，在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。",
+      "intro": "山东科技大学位于山东·青岛，在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。BCMR2026 全国第 45、BCSR2025 全国第 22、GRAS2026 控制科学与工程中国内地第 24。",
       "strengths": [],
       "links": [
         {
@@ -1670,7 +1670,7 @@
       "brand": null,
       "colorSource": null,
       "colorCalibrated": false,
-      "intro": "浙江工业大学在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。",
+      "intro": "浙江工业大学在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。BCMR2026 全国第 47、BCSR2025 全国第 44、GRAS2026 控制科学与工程中国内地第 33。",
       "strengths": [],
       "links": [],
       "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
@@ -1698,7 +1698,7 @@
       },
       "colorSource": null,
       "colorCalibrated": false,
-      "intro": "中国矿业大学位于江苏·徐州，在教育部第四轮学科评估中，控制科学与工程学科获评 B- 档。",
+      "intro": "中国矿业大学位于江苏·徐州，在教育部第四轮学科评估中，控制科学与工程学科获评 B- 档。BCMR2026 全国第 52、BCSR2025 全国第 39、GRAS2026 控制科学与工程中国内地第 40。",
       "strengths": [],
       "links": [
         {
@@ -1730,7 +1730,7 @@
       "brand": null,
       "colorSource": null,
       "colorCalibrated": false,
-      "intro": "南方科技大学未出现在教育部第四轮学科评估控制科学与工程学科的官方名单中。",
+      "intro": "南方科技大学未出现在教育部第四轮学科评估控制科学与工程学科的官方名单中。BCMR2026 全国第 54、BCSR2025 全国第 38、GRAS2026 控制科学与工程中国内地第 17。",
       "strengths": [],
       "links": [],
       "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
@@ -1753,7 +1753,7 @@
       "brand": null,
       "colorSource": null,
       "colorCalibrated": false,
-      "intro": "燕山大学在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。",
+      "intro": "燕山大学在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。BCMR2026 全国第 64、BCSR2025 全国第 36、GRAS2026 控制科学与工程中国内地第 40。",
       "strengths": [],
       "links": [],
       "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
@@ -1776,7 +1776,7 @@
       "brand": null,
       "colorSource": null,
       "colorCalibrated": false,
-      "intro": "江苏大学在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。",
+      "intro": "江苏大学在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。BCMR2026 全国第 74、BCSR2025 全国第 75、GRAS2026 控制科学与工程中国内地第 33。",
       "strengths": [],
       "links": [],
       "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
@@ -1804,7 +1804,7 @@
       },
       "colorSource": "国防科技大学官网「五色文化」体系（政治红、军事绿、科技蓝、文化紫、幸福橙）。官方仅公布色名、未公布任何色值，此处取值为按色彩语义近似方案，非官方色值。",
       "colorCalibrated": false,
-      "intro": "国防科技大学位于湖南·长沙，在教育部第四轮学科评估中，控制科学与工程学科获评 A 档。",
+      "intro": "国防科技大学位于湖南·长沙，在教育部第四轮学科评估中，控制科学与工程学科获评 A 档。BCSR2025 全国第 26、GRAS2026 控制科学与工程中国内地第 65。",
       "strengths": [],
       "links": [
         {
@@ -1837,7 +1837,7 @@
       },
       "colorSource": null,
       "colorCalibrated": false,
-      "intro": "中山大学位于广东·广州（另有珠海、深圳校区），未出现在教育部第四轮学科评估控制科学与工程学科的官方名单中。",
+      "intro": "中山大学位于广东·广州（另有珠海、深圳校区），未出现在教育部第四轮学科评估控制科学与工程学科的官方名单中。BCSR2025 全国第 45、GRAS2026 控制科学与工程中国内地第 33。",
       "strengths": [],
       "links": [
         {

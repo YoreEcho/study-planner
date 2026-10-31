@@ -299,10 +299,34 @@ function loadPercentiles() {
 }
 
 /** intro 仅陈述可核查事实：第四轮学科评估档位（官方名单）+ 所在城市 */
-function deriveIntro(name, level, location, disciplineName) {
+/**
+ * 院校简介：第四轮学科评估档位 + 所在城市 + **软科三榜名次陈述**。
+ *
+ * ★ V4.32：此前只写「第四轮评估档位 + 城市」，而既有四专业（0810/0812/0839/0816）
+ *   的 intro 都含三榜名次陈述（如「BCMR2026 全国第 1、BCSR2025 全国第 1」）——
+ *   用户在院校卡片上能看到该校在本专业榜单的位置，是核心信息。
+ *   ⇒ 新专业补齐这一段，且**名次一律取自证据库**（不推断、不编造）。
+ *
+ * @param name        校名
+ * @param level       第四轮学科评估档位（null = 未出现在官方名单）
+ * @param location    所在城市
+ * @param disciplineName 专业名
+ * @param ranks       该校在本专业三榜的名次（来自证据库；缺项则不写那一段）
+ */
+function deriveIntro(name, level, location, disciplineName, ranks, grasSubject) {
   const loc = location ? `位于${location}，` : ''
-  if (level) return `${name}${loc}在教育部第四轮学科评估中，${disciplineName}学科获评 ${level} 档。`
-  return `${name}${loc}未出现在教育部第四轮学科评估${disciplineName}学科的官方名单中。`
+  const head = level
+    ? `${name}${loc}在教育部第四轮学科评估中，${disciplineName}学科获评 ${level} 档。`
+    : `${name}${loc}未出现在教育部第四轮学科评估${disciplineName}学科的官方名单中。`
+  const parts = []
+  if (ranks?.bcmr != null) parts.push(`BCMR2026 全国第 ${ranks.bcmr}`)
+  if (ranks?.bcsr != null) parts.push(`BCSR2025 全国第 ${ranks.bcsr}`)
+  // GRAS 表述带学科名（与 0812 既有格式一致）；该专业无 GRAS 学科时不会有 gras 腿
+  if (ranks?.gras != null) {
+    parts.push(`GRAS2026 ${grasSubject || ''}中国内地第 ${ranks.gras}`.replace(/\s+/g, ' '))
+  }
+  if (!parts.length) return head
+  return `${head}${parts.join('、')}。`
 }
 
 /**
@@ -322,7 +346,11 @@ function loadCatalogRuankeSources() {
   const map = {}
   for (const d of list) {
     if (d && typeof d.code === 'string') {
-      map[d.code] = d.ruankeSource === 'bcmr' ? 'bcmr' : 'bcsr'
+      map[d.code] = {
+        ruankeSource: d.ruankeSource === 'bcmr' ? 'bcmr' : 'bcsr',
+        // GRAS 学科名（null = 该学科不在 GRAS 的 57 个学科之列）
+        grasSubject: typeof d.grasSubject === 'string' ? d.grasSubject : null
+      }
     }
   }
   return map
@@ -378,7 +406,7 @@ function buildRuanke(raw, code, ruankeSource, pctMap) {
   }
 }
 
-function buildUniversity(raw, code, meta, ruankeSource, pctMap) {
+function buildUniversity(raw, code, meta, ruankeSource, grasSubject, pctMap) {
   const id = raw.id || ID_MAP[raw.name] || null
   const ident = raw.identity || {}
   const isMilitary = MILITARY_PATTERN.test(raw.name)
@@ -399,7 +427,7 @@ function buildUniversity(raw, code, meta, ruankeSource, pctMap) {
     brand: ident.brand ?? null,
     colorSource: ident.colorSource ?? null,
     colorCalibrated: ident.colorCalibrated === true,
-    intro: deriveIntro(raw.name, level, ident.location ?? null, meta.name),
+    intro: deriveIntro(raw.name, level, ident.location ?? null, meta.name, raw.rank, grasSubject),
     // ★ strengths / links 必须是**数组**，不能是 null。
     //   `src/types.ts` 的类型契约是 `strengths: string[]` / `links: UniversityLink[]`，
     //   而消费点 `src/components/v3/UniversityHeroCard.tsx` 直接读
@@ -430,9 +458,13 @@ function assemble(code) {
   const pcts = loadPercentiles()
   const pctMap = pcts[code]?.schools || {}
   // ★ 口径来自专业目录（唯一真值源），不再在本脚本重复声明
-  const ruankeSource = loadCatalogRuankeSources()[code] || 'bcsr'
+  const catalogMeta = loadCatalogRuankeSources()[code] || { ruankeSource: 'bcsr', grasSubject: null }
+  const ruankeSource = catalogMeta.ruankeSource
+  const grasSubject = catalogMeta.grasSubject
 
-  const universities = sk.universities.map((u) => buildUniversity(u, code, meta, ruankeSource, pctMap))
+  const universities = sk.universities.map((u) =>
+    buildUniversity(u, code, meta, ruankeSource, grasSubject, pctMap)
+  )
 
   // 轮播池：凡入选都进池，只排除军队院校
   const excluded = universities.filter((u) => !u.inRotation).map((u) => u.id).filter(Boolean)
