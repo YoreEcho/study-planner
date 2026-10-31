@@ -32,6 +32,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { DisciplineTier, University, UniversityLibrary } from '../../src/types'
+import { TIER_FALLBACK_TEXT } from '../../src/lib/discipline'
 
 const qaRoot = path.dirname(fileURLToPath(import.meta.url))
 const PUBLIC_DIR = path.resolve(qaRoot, '../../public')
@@ -239,5 +240,30 @@ describe('QA · 多专业院校库 · 零 .bak 铁律', () => {
   it('public/ 下不存在任何 .bak 文件', () => {
     const baks = fs.readdirSync(PUBLIC_DIR).filter((f) => f.endsWith('.bak'))
     expect(baks, 'public/ 下不允许出现 .bak（原子写：先 .tmp 再 renameSync）').toEqual([])
+  })
+})
+
+describe('QA · 档位文案单一数据源（V4.32 · P1-7）', () => {
+  /**
+   * ★ 为什么需要这条断言：
+   *   `src/lib/discipline.ts` 的 `TIER_FALLBACK_TEXT`（目录缺失时的兜底）与
+   *   `public/disciplines.json` 的 `rankingPolicy.tier` 是**同一份文案的第二个副本**。
+   *   实测已发生分叉：目录侧 basic 改成「该评级可来自名次线外」后，兜底侧仍是旧文案。
+   *   ⇒ 这条断言让「目录改了、兜底没改」立刻变红。
+   */
+  it('代码内置兜底必须与专业目录 rankingPolicy.tier 逐字一致（否则 tooltip 会与口径说明不一致）', () => {
+    const catalog = JSON.parse(
+      fs.readFileSync(path.resolve(PUBLIC_DIR, 'disciplines.json'), 'utf-8')
+    ) as { rankingPolicy?: { tier?: Record<string, string> } }
+    const rule = catalog.rankingPolicy?.tier
+    expect(rule, 'disciplines.json 缺少 rankingPolicy.tier').toBeTruthy()
+    const tiers: DisciplineTier[] = ['core', 'standard', 'basic', 'program101', 'extended']
+    for (const t of tiers) {
+      expect(
+        TIER_FALLBACK_TEXT[t],
+        `档位「${t}」的内置兜底文案与 public/disciplines.json 的 rankingPolicy.tier.${t} 不一致 —— ` +
+          `请同步修改 src/lib/discipline.ts 的 TIER_FALLBACK_TEXT（目录侧是唯一真值源）`
+      ).toBe(rule![t])
+    }
   })
 })

@@ -124,19 +124,31 @@ export function tierOf(
  * @param t   档位
  * @param catalog 专业目录；提供时逐字取权威文案，缺失该键则回落内置兜底
  */
+/**
+ * 档位文案的**内置兜底**（专业目录缺失时用）。
+ *
+ * ★ V4.32：这份兜底与 `public/disciplines.json` 的 `rankingPolicy.tier` 是
+ *   **同一份文案的第二个副本** —— 架构师指出 P1-7 若只改目录侧，兜底会静默分叉
+ *   （实测已发生：目录侧 basic 改成「该评级可来自名次线外」，兜底侧仍是旧文案）。
+ *   ⇒ 兜底必须**逐字等于**目录值。`tests/qa/qa-v4-multi-discipline-library.test.ts`
+ *     有一条断言逐字比对二者 ⇒ 目录改了而兜底没改，测试立刻变红。
+ *
+ * ⚠️ extended / basic 的措辞刻意用「名次线内」而非「无 BCMR 评级」——
+ *   后者在「存储形态为截断态」时可能是假的（实测反例：0812 重庆邮电大学
+ *   BCMR rank=45 grade=A，因超出名次线未被收录，说它「无 BCMR 评级」不成立）。
+ */
+export const TIER_FALLBACK_TEXT: Record<DisciplineTier, string> = {
+  core: 'BCMR2026 评级 = A+',
+  standard: 'BCMR2026 评级 = A',
+  basic: '有 BCMR2026 评级但低于 A（本轮实测为 B+）；该评级可来自名次线外，本专业按名次线入围',
+  program101: '入选教育部计算机领域『101 计划』33 所试点高校（仅 0812 生效）',
+  extended: '名次线内无 BCMR 评级，但被 GRAS/BCSR 收录（学科强、本科专业榜未进入本轮收录范围）'
+}
+
 export function tierText(t: DisciplineTier, catalog?: DisciplineCatalog | null): string {
   const rule = catalog ? tierRuleText(catalog)[t] : ''
   if (rule) return rule
-  // ⚠️ 内置兜底（目录缺失时用）：措辞须与 disciplines.json 的 rankingPolicy.tier 一致。
-  //   extended / basic 的措辞刻意用「名次线内」而非「无 BCMR 评级」——
-  //   后者在「存储形态为截断态」时可能是假的（如 0812 重庆邮电大学 BCMR grade=A，
-  //   但因 rank 超出名次线未被收录，说它「无 BCMR 评级」不成立）。
-  if (t === 'core') return 'BCMR2026 评级 = A+'
-  if (t === 'standard') return 'BCMR2026 评级 = A'
-  if (t === 'basic')
-    return '有 BCMR2026 评级但低于 A（本轮实测为 B+）；该评级取自名次线内的 BCMR 记录，故随名次线一并入围'
-  if (t === 'program101') return '入选教育部计算机领域『101 计划』33 所试点高校（仅 0812 生效）'
-  return '名次线内无 BCMR 评级，但被 GRAS/BCSR 收录（学科强、本科专业榜未进入本轮收录范围）'
+  return TIER_FALLBACK_TEXT[t] ?? TIER_FALLBACK_TEXT.extended
 }
 
 /** 档位短名（表格列用） */

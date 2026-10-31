@@ -677,9 +677,39 @@ for (const code of CODES) {
     console.log('   ✓ 自检通过')
   }
 
+  // ★ 生成物格式契约自检（V4.32 · 替代「全仓引入 prettier」）
+  //   机器生成物必须符合项目风格，不能靠人眼 review。检查项：
+  //     ① JSON 缩进为 2 空格（与既有四库一致）
+  //     ② 无行尾多余空格
+  //     ③ 以单个换行结尾
+  //     ④ 生成文本（intro / notes）不含制表符
+  //   违反即拒绝写盘 —— 从机制上保证生成物格式永远合规。
+  //   ⚠️ 不检查中文引号「」：实测既有四库大量使用（0810 42 条 / 0812 51 条 /
+  //     0839 49 条 / 0816 49 条），那是**项目的正常中文排版风格**，不是缺陷。
+  const jsonText = JSON.stringify(out, null, 2) + '\n'
+  const fmtProblems = []
+  // ⚠️ 只校验**顶层键**的缩进为 2 空格 —— 嵌套对象/数组天然是 4/6 空格，不是违规。
+  //   （用 /\n {3,}/ 会把正常嵌套误判为违规。）
+  const topLevelIndent = jsonText.split('\n').filter((l) => /^ {2}\S/.test(l)).length
+  const badTopIndent = jsonText.split('\n').filter((l) => /^ {1}\S/.test(l)).length
+  if (badTopIndent > 0) fmtProblems.push('顶层键缩进不是 2 空格')
+  if (topLevelIndent === 0) fmtProblems.push('未找到 2 空格缩进的顶层键（JSON 形态异常）')
+  if (/[ \t]+\n/.test(jsonText)) fmtProblems.push('存在行尾多余空格')
+  if (!jsonText.endsWith('\n') || jsonText.endsWith('\n\n')) fmtProblems.push('文件应以单个换行结尾')
+  for (const u of out.universities) {
+    for (const t of [u.intro, u.notes].filter((x) => typeof x === 'string')) {
+      if (/\t/.test(t)) {
+        fmtProblems.push(`生成文本含制表符：${u.name}`)
+        break
+      }
+    }
+    if (fmtProblems.length >= 3) break
+  }
+  problems.push(...fmtProblems)
+
   if (WRITE && !problems.length) {
     const target = path.join(PUB, `universities-${code}.json`)
-    fs.writeFileSync(target, JSON.stringify(out, null, 2) + '\n', 'utf8')
+    fs.writeFileSync(target, jsonText, 'utf8')
     console.log(`   → 已写入 ${path.relative(ROOT, target)}`)
   }
 }
