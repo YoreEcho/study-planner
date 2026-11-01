@@ -338,30 +338,19 @@ function main() {
       process.exit(1)
     }
 
-    // ★ 改名实体：**保留教育部原文名作权威键 + 补一个项目现行名的别名键**
-    //   （PM v1.2 裁定「可接受」，附三条约束）
+    // ⚠️ 改名实体**不写进证据文件**（PM v1.3 最终裁定）
+    //   证据文件的**唯一职责**是「第三方复核时能与教育部原文逐字比对」——
+    //   一个实体两个键会破坏这个性质；且把别名放进数据层 = **第二个真值源**。
+    //   ⇒ 别名映射**只放在机制层**（SCHOOL_ALIASES，见 P0-24）
     //
-    //   背景：教育部原文在不同学科用名不一致（实测）——
+    //   实测：教育部原文在不同学科用名不一致 ——
     //     0802 机械工程 用新名「陆军工程大学 = B」
     //     0814 土木工程 用旧名「解放军理工大学 = A-」
     //   而三榜侧统一用「中国人民解放军陆军工程大学」
-    //   ⇒ 骨架层按字面匹配会漏（0814 陆工大丢 A- 档）。
-    //
-    //   约束①：**原文名是权威键**（第三方复核时与教育部原文逐字一致）
-    //   约束③：别名键由本脚本**自动生成**（不手工维护两张表）
-    //
-    //   ⚠️ 别名键的档位值**必须等于**原文名的档位值 ⇒ 它不是「另一个真值源」。
-    const aliasAdded = []
-    for (const [oldName, newName] of Object.entries(RENAMED)) {
-      if (schools[oldName] !== undefined && schools[newName] === undefined) {
-        schools[newName] = schools[oldName]
-        aliasAdded.push(`${oldName} → ${newName} = ${schools[oldName]}`)
-      }
-    }
-    for (const line of aliasAdded) console.log(`   ↻ 别名键：${line}`)
+    //   ⇒ 骨架层按字面匹配会漏（0814 陆工大丢 A- 档）⇒ 由机制层归一解决。
     if (renamed.length) {
       console.log(
-        `    ⚠️ 教育部原文用旧名：${renamed.join('、')} ⇒ 已补项目现行名别名键（原文名仍为权威键）`
+        `    ⚠️ 教育部原文用旧名：${renamed.join('、')} ⇒ 归一由机制层 SCHOOL_ALIASES 负责（证据文件保持教育部原文）`
       )
     }
 
