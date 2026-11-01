@@ -214,11 +214,15 @@ const META = {
       primary: ['bcmr2026'],
       crossCheck: [],
       statement:
-        '★ 本专业为**单榜专业**：仅 2026 软科中国大学专业排名（BCMR，专业码 080704「微电子科学与工程」）提供序。BCSR 2025 未发布交叉学科门类榜单（实测返回 0 条），GRAS 57 学科中无集成电路学科。',
+        '★ 本专业为**单榜专业**：仅 2026 软科中国大学专业排名（BCMR，专业码 080704「微电子科学与工程」）提供序。BCSR 2025 未发布交叉学科门类榜单（实测返回 0 条），GRAS 57 学科中无集成电路学科。' +
+        '本库共 40 所：BCMR2026 该专业榜全榜 67 所里评级 ≥B+ 的仅 40 所（名次恰好是 1~40），' +
+        '按「有 BCMR 评级者须 ≥B+」口径只能收录这 40 所 —— 这是**榜单本身的限制**，不是产品取舍。',
       selection:
-        'BCMR2026 专业 080704 名次 ≤ 50 即入选（N=50 为实测定档，见 docs/evidence/phase1-1401-n50.json）。名单与档位全部来自单一榜单，无交叉校验腿，可信度低于三榜齐备的专业。',
+        'BCMR2026 专业 080704 名次 ≤ 80 即入选（N=80 为实测定档，见 docs/evidence/phase1-1401-n80.json；' +
+        '名次线放宽到榜底也不增加院校，因为 rank>40 的全是 B 档、不达 B+ 门槛）。' +
+        '名单与档位全部来自单一榜单，无交叉校验腿，可信度低于三榜齐备的专业。',
       tierNote:
-        'core = BCMR2026 评级 A+（2 所）；standard = A（11 所）；basic = 有评级但靠名次线入选（37 所）。'
+        'core = BCMR2026 评级 A+（2 所）；standard = A（11 所）；basic = 有评级但靠名次线入选（27 所）。'
     },
     scopeWarning:
       '★ 无交叉校验：本库所有「学科排名」维度为空（bcsr / gras 恒 null），界面上的「学科排名」徽章对本专业不可用。',
@@ -349,7 +353,10 @@ function loadCatalogRuankeSources() {
       map[d.code] = {
         ruankeSource: d.ruankeSource === 'bcmr' ? 'bcmr' : 'bcsr',
         // GRAS 学科名（null = 该学科不在 GRAS 的 57 个学科之列）
-        grasSubject: typeof d.grasSubject === 'string' ? d.grasSubject : null
+        grasSubject: typeof d.grasSubject === 'string' ? d.grasSubject : null,
+        // ★ V4.32：B+ 门槛豁免（显式声明，见 src/lib/rankingSync.ts 的 SyncDisciplineInput）
+        bPlusExempt: d.bPlusExempt === true,
+        bPlusExemptReason: typeof d.bPlusExemptReason === 'string' ? d.bPlusExemptReason : ''
       }
     }
   }
@@ -410,8 +417,15 @@ function buildUniversity(raw, code, meta, ruankeSource, grasSubject, pctMap) {
   const id = raw.id || ID_MAP[raw.name] || null
   const ident = raw.identity || {}
   const isMilitary = MILITARY_PATTERN.test(raw.name)
-  const inRotation = isMilitary ? false : raw.inRotation
   const level = raw.disciplineLevel ?? null
+  // ★ 轮播门槛有**两条**排除理由（与既有四库同口径，见 PM 需求 P1-5）：
+  //   ① 军队院校（不参与每日轮播池，沿用 0810 对国防科技大学的口径）；
+  //   ② 第四轮学科评估 **C / C- 档**（与 electron/store.ts 的 isBelowRotationGate 同一口径）。
+  //   C+ 及以上**不受影响**；disciplineLevel === null（未出现在第四轮官方名单中）不设限。
+  //   ⚠️ 缺了 ② 会让 0808 的 3 所、0811 的 2 所 C 档院校留在轮播池里 ——
+  //   它们的第四轮官方档位确实低于 C，却每天被轮到，与既有四库口径不一致。
+  const belowRotationGate = level === 'C' || level === 'C-'
+  const inRotation = isMilitary || belowRotationGate ? false : raw.inRotation
 
   // 字段顺序严格对齐 public/universities-0810.json
   return {
@@ -441,7 +455,10 @@ function buildUniversity(raw, code, meta, ruankeSource, grasSubject, pctMap) {
     notes: [
       ident.enName ? null : '身份字段（enName / motto / location / links / brand）待人工核实补录。',
       'strengths 待人工按各校学科特色补录，本版为空。',
-      isMilitary ? '军队院校：不参与主界面每日轮播池（沿用 0810 对国防科技大学的口径）。' : null
+      isMilitary ? '军队院校：不参与主界面每日轮播池（沿用 0810 对国防科技大学的口径）。' : null,
+      belowRotationGate
+        ? `第四轮学科评估 ${level} 档：不参与主界面每日轮播池（沿用既有四库的 C/C- 档门槛口径）。`
+        : null
     ]
       .filter(Boolean)
       .join(' '),
@@ -527,7 +544,7 @@ function assemble(code) {
     fieldNotes: {
       disciplineLevel: `第四轮 ${code} ${meta.name} 官方档位，逐条取自教育部学位中心公布名单原文；未出现在官方名单中的院校一律置 null，不做推断。`,
       inRotation:
-        'true = 参与主界面「每日轮播池」；false = 仅存在于院校库（军队院校一律 false，沿用 0810 口径）。',
+        'true = 参与主界面「每日轮播池」；false = 仅存在于院校库（军队院校与第四轮学科评估 C/C- 档院校一律 false，沿用既有四库口径）。',
       qsRank:
         'QS 世界大学排名，降级为补充标签：仅当 qsRank 为数字且 <= 300 时才显示「QS #N」标签，否则不显示。',
       motto: '仅记录学校官方现行校训；无官方校训者填 null。',
@@ -647,6 +664,20 @@ function selfCheck(code, sk, out) {
     problems.push(
       `轮播池账不平：poolSize ${out.rotation.poolSize} + libraryOnly ${out.rotation.libraryOnly} != ${out.universities.length}`
     )
+  }
+  // ★ 轮播门槛自检（与既有四库同口径，PM 需求 P1-5）：
+  //   ① 第四轮 C / C- 档院校不得留在轮播池里；
+  //   ② C+ 及以上**不得**被这条门槛误伤（用户 2026-10-03 明确要求 C+ 不受影响）；
+  //   ③ disciplineLevel === null（未出现在第四轮官方名单中）不设限。
+  for (const u of out.universities) {
+    if (u.disciplineLevel === 'C' || u.disciplineLevel === 'C-') {
+      if (u.inRotation === true) {
+        problems.push(`${u.name} 是第四轮 ${u.disciplineLevel} 档，不应在轮播池中`)
+      }
+    }
+    if (u.disciplineLevel === 'C+' && u.inRotation !== true) {
+      problems.push(`${u.name} 是第四轮 C+ 档，不应被 C/C- 门槛误伤`)
+    }
   }
   return problems
 }

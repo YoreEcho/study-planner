@@ -16,6 +16,7 @@ import { StoreService, computeRotation, mergeUserAddedUniversities } from '../el
 import { compareRevision, parseRevision, shouldUpgradeLibrary } from '../src/lib/universityRevision'
 import type { University, UniversityLibrary } from '../src/types'
 import { setTestRoot } from './test-root'
+import { allDisciplineCodes } from './helpers/discipline-expectations'
 
 const TEST_ROOT = setTestRoot(`v4-librev-${process.pid}`)
 
@@ -28,7 +29,8 @@ let store: StoreService
 
 beforeEach(() => {
   store = new StoreService()
-  for (const code of ['0810', '0812', '0816', '0839']) {
+  // 专业清单派生（缺陷 E）：新增专业时清理自动覆盖到
+  for (const code of allDisciplineCodes()) {
     fs.rmSync(libPath(code), { force: true })
   }
   fs.rmSync(path.join(DATA_DIR, 'discipline.json'), { force: true })
@@ -312,9 +314,10 @@ describe('V4.2 迁移行为 · 种子版本更高时覆盖并保留用户数据'
   })
 })
 
-describe('V4.2 种子 · 四个专业库都带 libRevision 且可比较', () => {
-  it('0810 / 0812 / 0816 / 0839 都有可解析的 libRevision', () => {
-    for (const code of ['0810', '0812', '0816', '0839']) {
+describe('V4.2 种子 · 各专业库都带 libRevision 且可比较', () => {
+  it('各专业库都有可解析的 libRevision（专业清单派生）', () => {
+    // 派生：覆盖全部专业 —— 新增专业若漏写 libRevision，本断言立刻变红
+    for (const code of allDisciplineCodes()) {
       const seed = JSON.parse(
         fs.readFileSync(path.resolve(process.cwd(), 'public', `universities-${code}.json`), 'utf-8')
       ) as UniversityLibrary

@@ -46,6 +46,21 @@
  * （保持零依赖，可被 .mjs 脚本与任何环境直接加载；类型层面用本文件的本地联合类型）。 */
 export type SyncTier = 'core' | 'standard' | 'basic' | 'program101' | 'extended'
 
+/**
+ * BCMR 评级的**入选门槛**（V4.32 补实现成文口径）。
+ *
+ * 成文口径见 `public/disciplines.json` 的 `rankingPolicy.selection`：
+ *   「有 BCMR2026 评级者须 ≥ B+（B 及以下不收），**无评级者保留**」
+ *
+ * ⚠️ 这条规则此前从未在代码里实现 —— 候选判定只看名次、不看评级。
+ *   6 个既有专业之所以合规，是因为 cutoff 恰好落在 ≥B+ 区间内（侥幸成立）；
+ *   1401 的 cutoff=50 越过了 B+ 边界，于是 10 所 B 级院校违规入选。
+ *
+ * ★ 只含 A+/A/A-/B+ 四个等级 —— BCMR 实际发 A+/A/B+/B 四档，
+ *   这里保留 A- 是为兼容「档位映射表可解析」这一不变量（bcmrGradeToTier 覆盖 A-）。
+ */
+export const BCMR_MIN_GRADES: ReadonlySet<string> = new Set(['A+', 'A', 'A-', 'B+'])
+
 /** `selection.phase1.schools[]` 的一条。**字段顺序即落盘顺序**，不可调换：
  * 数据文件里 202 条全部是 `school / by / gras / bcmr / bcsr / tier`，
  * 单测对 `Object.keys` 做精确相等断言。 */
@@ -722,6 +737,20 @@ export function bcmrGradeToTier(grade: string | null | undefined): SyncTier | nu
 /** 输入：证据库里某个专业的原始结构（只声明本函数真正读到的字段，其余忽略） */
 export interface SyncDisciplineInput {
   code: string
+  /**
+   * ★ V4.32：B+ 门槛**豁免**声明（来自专业目录 `public/disciplines.json` 的
+   *   `bPlusExempt` 字段）。
+   *
+   *   门槛规则：「有 BCMR2026 评级者须 ≥ B+（B 及以下不收）」。
+   *   某些专业因**榜单评级分布本身**（非产品取舍）无法满足该门槛，例如：
+   *     1401 集成电路科学与工程 —— BCMR 全榜 67 所里评级 ≥B+ 的恰为 40 所，
+   *     rank>40 的全是 B 档；若严格执行门槛只能收录 40 所。
+   *   ⇒ 这类专业在目录里**显式声明豁免**并写明理由（`bPlusExemptReason`），
+   *     门槛对它不生效 —— 但**必须显式声明**，不能靠「碰巧结果相同」隐式成立。
+   *
+   * ⚠️ 豁免只豁免**门槛**，不豁免名次线（cutoff）本身。
+   */
+  bPlusExempt?: boolean
   bcmr?: {
     list?: Array<{ rank: number; school: string; score?: number | null; tier?: string | null }>
   }
@@ -807,6 +836,8 @@ export function computePhase1(
   if (typeof cutoff !== 'number' || !Number.isFinite(cutoff)) {
     throw new Error(`[rankingSync] ${code} 缺少 selection.phase1Cutoff`)
   }
+  // ★ B+ 门槛豁免（来自专业目录的显式声明，见 SyncDisciplineInput.bPlusExempt）
+  const bPlusExempt = discipline.bPlusExempt === true
 
   // ── GRAS 字段名漂移护栏（V4.32 · 多专业扩展）──
   // ★ 为什么抛错而不是容错：`gras` 的数组字段名是**契约**（`chinaMainlandOrder`），
@@ -913,11 +944,33 @@ export function computePhase1(
 
   const candidates: Acc[] = []
   for (const e of acc.values()) {
-    const hitBcmr = e.bcmr !== null && e.bcmr <= cutoff
-    const hitBcsr = e.bcsr !== null && e.bcsr <= cutoff
-    const hitGras = e.gras !== null && e.gras <= cutoff
     const key = normalizeSchoolName(e.school).toLowerCase()
     const hit101 = p101Keys.has(key)
+    // ── 规则 1 的 B+ 门槛（V4.32 补实现）────────────────────────────
+    //   成文口径（`public/disciplines.json` 的 rankingPolicy.selection）：
+    //     「有 BCMR2026 评级者须 ≥ B+（B 及以下不收），**无评级者保留**」
+    //
+    //   ⚠️ 这条规则此前**从未在代码里实现** —— 候选判定只看名次、不看评级。
+    //     6 个既有专业之所以合规，是因为它们的 cutoff 恰好落在 ≥B+ 区间内
+    //     （**侥幸成立**）；1401 的 cutoff=50 越过了 B+ 边界（rank 41 起是 B），
+    //     于是 10 所 B 级院校违规入选。
+    //
+    //   判定要区分两条腿：
+    //     · **BCMR 腿**：有评级但低于 B+ ⇒ 该腿**不构成入选依据**
+    //       （但它仍可凭 BCSR / GRAS 腿入选，只是拿不到 BCMR 评级）
+    //     · **无评级**（bcmrGrade 为 null）⇒ 按成文口径**保留**该腿
+    //     · **101 计划成员** ⇒ **无条件收录**（成文口径明文「无条件收录」，
+    //       只对 program101.appliesTo 内的专业生效）⇒ 豁免 B+ 门槛
+    const bcmrGrade = typeof e.bcmrGrade === 'string' ? e.bcmrGrade.trim() : ''
+    const hasBcmrGrade = bcmrGrade !== ''
+    // ★ 「无评级者保留」：判定必须是「**有评级且低于 B+ 才剔**」，
+    //   不能是「评级不在允许集合就剔」（后者会误剔无评级者）。
+    // ★ 目录显式豁免（bPlusExempt）时门槛不生效 —— 豁免须在专业目录里声明
+    //   并写明理由，不靠「碰巧结果相同」隐式成立。
+    const bcmrGradeOk = !hasBcmrGrade || bPlusExempt || BCMR_MIN_GRADES.has(bcmrGrade)
+    const hitBcmr = e.bcmr !== null && e.bcmr <= cutoff && (bcmrGradeOk || hit101)
+    const hitBcsr = e.bcsr !== null && e.bcsr <= cutoff
+    const hitGras = e.gras !== null && e.gras <= cutoff
     if (hitBcmr || hitBcsr || hitGras || hit101) candidates.push(e)
   }
 

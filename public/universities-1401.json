@@ -2,7 +2,7 @@
   "version": "2026.10-1401 r1",
   "updatedAt": "2026-10-31",
   "libRevision": "1",
-  "revision": "2026.10 rev.1 — 2026-10-31：新增 1401 集成电路科学与工程（本科专业「集成电路科学与工程」）院校库，共 50 所。名单与档位由 fetch-new-disciplines.mjs 抓取三榜原始证据、derive-new-disciplines.mjs 按 N=50 名次线定档、build-new-library-skeletons.mjs 生成骨架后，由 assemble-new-libraries.mjs 合成。原始证据见 docs/evidence/raw-1401-*.json 与 docs/evidence/phase1-1401-n50.json。disciplineLevel 一律取自教育部第四轮学科评估官方名单，未做任何推断。档位（tier）由 public/discipline-rankings.json 运行时推导，本文件不写 tier。",
+  "revision": "2026.10 rev.1 — 2026-10-31：新增 1401 集成电路科学与工程（本科专业「集成电路科学与工程」）院校库，共 40 所。名单与档位由 fetch-new-disciplines.mjs 抓取三榜原始证据、derive-new-disciplines.mjs 按 N=80 名次线定档、build-new-library-skeletons.mjs 生成骨架后，由 assemble-new-libraries.mjs 合成。原始证据见 docs/evidence/raw-1401-*.json 与 docs/evidence/phase1-1401-n80.json。disciplineLevel 一律取自教育部第四轮学科评估官方名单，未做任何推断。档位（tier）由 public/discipline-rankings.json 运行时推导，本文件不写 tier。",
   "source": {
     "discipline": {
       "name": "教育部第四轮学科评估 · 1401 集成电路科学与工程",
@@ -28,18 +28,18 @@
   },
   "fieldNotes": {
     "disciplineLevel": "第四轮 1401 集成电路科学与工程 官方档位，逐条取自教育部学位中心公布名单原文；未出现在官方名单中的院校一律置 null，不做推断。",
-    "inRotation": "true = 参与主界面「每日轮播池」；false = 仅存在于院校库（军队院校一律 false，沿用 0810 口径）。",
+    "inRotation": "true = 参与主界面「每日轮播池」；false = 仅存在于院校库（军队院校与第四轮学科评估 C/C- 档院校一律 false，沿用既有四库口径）。",
     "qsRank": "QS 世界大学排名，降级为补充标签：仅当 qsRank 为数字且 <= 300 时才显示「QS #N」标签，否则不显示。",
     "motto": "仅记录学校官方现行校训；无官方校训者填 null。",
     "brand": "colorCalibrated 为 false 时 brand 四色依赖 identity；无 identity 者为 null，UI 应回退到中性兜底蓝 #2e5aac。",
     "brandFallback": "#2e5aac",
     "ruanke": "软科排名（集成电路科学与工程）。rank = 全国名次；percentile = 层次百分位段；notRanked = true 表示该校未进入该榜。",
     "ruankeDisplay": "展示规则：名次 + 百分位段同时显示，例如「软科第 3 · 前 3%」。",
-    "tier": "档位由 public/discipline-rankings.json 在运行时按 rankingPolicy.tier 推导，本文件不写 tier 字段，避免与证据库产生第二处真值来源。core = BCMR2026 评级 A+（2 所）；standard = A（11 所）；basic = 有评级但靠名次线入选（37 所）。",
+    "tier": "档位由 public/discipline-rankings.json 在运行时按 rankingPolicy.tier 推导，本文件不写 tier 字段，避免与证据库产生第二处真值来源。core = BCMR2026 评级 A+（2 所）；standard = A（11 所）；basic = 有评级但靠名次线入选（27 所）。",
     "contentGap": "★ 本版为**骨架合成版**：strengths 全部为空、部分院校身份字段（enName/motto/location/brand/links）为空，需人工按各校官网核实后补录。intro 仅陈述第四轮档位与所在城市两项可核查事实，未引用具体实验室或平台名称。"
   },
   "rotation": {
-    "poolSize": 50,
+    "poolSize": 40,
     "libraryOnly": 0,
     "excluded": [],
     "fallbackBrand": "#2e5aac"
@@ -61,9 +61,9 @@
       "bcmr2026"
     ],
     "crossCheck": [],
-    "statement": "★ 本专业为**单榜专业**：仅 2026 软科中国大学专业排名（BCMR，专业码 080704「微电子科学与工程」）提供序。BCSR 2025 未发布交叉学科门类榜单（实测返回 0 条），GRAS 57 学科中无集成电路学科。",
+    "statement": "★ 本专业为**单榜专业**：仅 2026 软科中国大学专业排名（BCMR，专业码 080704「微电子科学与工程」）提供序。BCSR 2025 未发布交叉学科门类榜单（实测返回 0 条），GRAS 57 学科中无集成电路学科。本库共 40 所：BCMR2026 该专业榜全榜 67 所里评级 ≥B+ 的仅 40 所（名次恰好是 1~40），按「有 BCMR 评级者须 ≥B+」口径只能收录这 40 所 —— 这是**榜单本身的限制**，不是产品取舍。",
     "evidenceFile": "public/discipline-rankings.json",
-    "selection": "BCMR2026 专业 080704 名次 ≤ 50 即入选（N=50 为实测定档，见 docs/evidence/phase1-1401-n50.json）。名单与档位全部来自单一榜单，无交叉校验腿，可信度低于三榜齐备的专业。",
+    "selection": "BCMR2026 专业 080704 名次 ≤ 80 即入选（N=80 为实测定档，见 docs/evidence/phase1-1401-n80.json；名次线放宽到榜底也不增加院校，因为 rank>40 的全是 B 档、不达 B+ 门槛）。名单与档位全部来自单一榜单，无交叉校验腿，可信度低于三榜齐备的专业。",
     "tier": {
       "core": "BCMR2026 评级 = A+",
       "standard": "BCMR2026 评级 = A",
@@ -1539,316 +1539,6 @@
       "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
       "ruanke": {
         "rank": 40,
-        "percentile": null,
-        "year": 2026
-      }
-    },
-    {
-      "id": "gdut",
-      "name": "广东工业大学",
-      "enName": "Guangdong University of Technology",
-      "motto": null,
-      "location": "广东·广州",
-      "inRotation": true,
-      "disciplineLevel": null,
-      "qsRank": null,
-      "qsRankBand": null,
-      "brand": {
-        "primary": null,
-        "secondary": null,
-        "tint": null,
-        "deep": null
-      },
-      "colorSource": "seed",
-      "colorCalibrated": false,
-      "intro": "广东工业大学位于广东·广州，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 41。",
-      "strengths": [],
-      "links": [
-        {
-          "label": "学校官网",
-          "url": "https://www.gdut.edu.cn/"
-        }
-      ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
-      "ruanke": {
-        "rank": 41,
-        "percentile": null,
-        "year": 2026
-      }
-    },
-    {
-      "id": "nuc",
-      "name": "中北大学",
-      "enName": null,
-      "motto": null,
-      "location": null,
-      "inRotation": true,
-      "disciplineLevel": null,
-      "qsRank": null,
-      "qsRankBand": null,
-      "brand": null,
-      "colorSource": null,
-      "colorCalibrated": false,
-      "intro": "中北大学未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 42。",
-      "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
-      "ruanke": {
-        "rank": 42,
-        "percentile": null,
-        "year": 2026
-      }
-    },
-    {
-      "id": "bjut",
-      "name": "北京工业大学",
-      "enName": "Beijing University of Technology",
-      "motto": "不息为体，日新为道",
-      "location": "北京",
-      "inRotation": true,
-      "disciplineLevel": null,
-      "qsRank": null,
-      "qsRankBand": null,
-      "brand": {
-        "primary": "#00E6CC",
-        "secondary": "#00A18F",
-        "tint": "#E6FAF7",
-        "deep": "#008A7A"
-      },
-      "colorSource": "北京工业大学视觉形象识别系统「工大蓝」：官方公布色值为 CMYK（C100 M10 Y20 K0），出处见学校官网「工大标识」页 www.bjut.edu.cn/dxwh/gdbs1.htm（该页亦载明校徽基本色命名为「工大蓝」、定义来自印刷色定量）。primary 由该 CMYK 换算，secondary / tint / deep 按主色推衍；官方未公布 HEX，本轮亦未做视觉比对，属近似值。",
-      "colorCalibrated": false,
-      "intro": "北京工业大学位于北京，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 43。",
-      "strengths": [],
-      "links": [
-        {
-          "label": "学校官网",
-          "url": "https://www.bjut.edu.cn/"
-        },
-        {
-          "label": "网络空间安全学院",
-          "url": "https://cst.bjut.edu.cn/"
-        },
-        {
-          "label": "研究生招生网",
-          "url": "https://yanzhao.bjut.edu.cn/"
-        }
-      ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
-      "ruanke": {
-        "rank": 43,
-        "percentile": null,
-        "year": 2026
-      }
-    },
-    {
-      "id": "whut",
-      "name": "武汉理工大学",
-      "enName": "Wuhan University of Technology",
-      "motto": "厚德博学，追求卓越",
-      "location": "湖北·武汉",
-      "inRotation": true,
-      "disciplineLevel": null,
-      "qsRank": null,
-      "qsRankBand": null,
-      "brand": {
-        "primary": null,
-        "secondary": null,
-        "tint": null,
-        "deep": null
-      },
-      "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
-      "colorCalibrated": false,
-      "intro": "武汉理工大学位于湖北·武汉，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 43。",
-      "strengths": [],
-      "links": [
-        {
-          "label": "学校官网",
-          "url": "https://www.whut.edu.cn/"
-        }
-      ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
-      "ruanke": {
-        "rank": 43,
-        "percentile": null,
-        "year": 2026
-      }
-    },
-    {
-      "id": "xupt",
-      "name": "西安邮电大学",
-      "enName": "Xi'an University of Posts and Telecommunications",
-      "motto": "爱国、求是、奋进",
-      "location": "陕西·西安",
-      "inRotation": true,
-      "disciplineLevel": null,
-      "qsRank": null,
-      "qsRankBand": null,
-      "brand": {
-        "primary": null,
-        "secondary": null,
-        "tint": null,
-        "deep": null
-      },
-      "colorSource": "未取得可核查的官方配色，渲染时使用 #003690 兜底色。《西安邮电大学章程》第七十七、七十八条仅载明徽志「以深蓝色为底色」、校旗「以学校基准色蓝色为色彩基础」，未公布具体色值；网络上流传的「标准蓝 #003399 / 辅助蓝 #3399FF」色卡出自非官方内容聚合站（xhlnet.com），不予采信。",
-      "colorCalibrated": false,
-      "intro": "西安邮电大学位于陕西·西安，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 45。",
-      "strengths": [],
-      "links": [
-        {
-          "label": "学校官网",
-          "url": "https://www.xupt.edu.cn/"
-        },
-        {
-          "label": "学校章程",
-          "url": "https://heri.xupt.edu.cn/info/1034/9318.htm"
-        }
-      ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
-      "ruanke": {
-        "rank": 45,
-        "percentile": null,
-        "year": 2026
-      }
-    },
-    {
-      "id": "qdu",
-      "name": "青岛大学",
-      "enName": null,
-      "motto": null,
-      "location": null,
-      "inRotation": true,
-      "disciplineLevel": null,
-      "qsRank": null,
-      "qsRankBand": null,
-      "brand": null,
-      "colorSource": null,
-      "colorCalibrated": false,
-      "intro": "青岛大学未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 46。",
-      "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
-      "ruanke": {
-        "rank": 46,
-        "percentile": null,
-        "year": 2026
-      }
-    },
-    {
-      "id": "guet",
-      "name": "桂林电子科技大学",
-      "enName": "Guilin University of Electronic Technology",
-      "motto": "正德厚学　笃行致新",
-      "location": "广西·桂林",
-      "inRotation": true,
-      "disciplineLevel": null,
-      "qsRank": null,
-      "qsRankBand": null,
-      "brand": {
-        "primary": "#005FA5",
-        "secondary": null,
-        "tint": "#DFEDF7",
-        "deep": "#003B69"
-      },
-      "colorSource": "桂林电子科技大学官网「视觉桂电 · 形象识别 · 桂电蓝」页（guet.edu.cn/_t313/2023/1013/c6376a109294/page.psp）：「桂电蓝」RGB 值（0,95,165），十六进制 #005FA5。primary 为官方公布的 RGB 值；tint/deep 为按主色推衍；secondary 留空——同页载明校旗副旗为橙色，但未公布辅助色色值，故不填。",
-      "colorCalibrated": true,
-      "intro": "桂林电子科技大学位于广西·桂林，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 47。",
-      "strengths": [],
-      "links": [
-        {
-          "label": "学校官网",
-          "url": "https://www.guet.edu.cn/"
-        },
-        {
-          "label": "形象识别",
-          "url": "https://www.guet.edu.cn/xxsb/"
-        }
-      ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
-      "ruanke": {
-        "rank": 47,
-        "percentile": null,
-        "year": 2026
-      }
-    },
-    {
-      "id": "jiangnan",
-      "name": "江南大学",
-      "enName": null,
-      "motto": null,
-      "location": null,
-      "inRotation": true,
-      "disciplineLevel": null,
-      "qsRank": null,
-      "qsRankBand": null,
-      "brand": null,
-      "colorSource": null,
-      "colorCalibrated": false,
-      "intro": "江南大学未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 48。",
-      "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
-      "ruanke": {
-        "rank": 48,
-        "percentile": null,
-        "year": 2026
-      }
-    },
-    {
-      "id": "nuist",
-      "name": "南京信息工程大学",
-      "enName": "Nanjing University of Information Science & Technology",
-      "motto": "明德格物，立己达人",
-      "location": "江苏·南京",
-      "inRotation": true,
-      "disciplineLevel": null,
-      "qsRank": null,
-      "qsRankBand": null,
-      "brand": {
-        "primary": null,
-        "secondary": null,
-        "tint": null,
-        "deep": null
-      },
-      "colorSource": null,
-      "colorCalibrated": false,
-      "intro": "南京信息工程大学位于江苏·南京，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 49。",
-      "strengths": [],
-      "links": [
-        {
-          "label": "学校官网",
-          "url": "https://www.nuist.edu.cn/"
-        },
-        {
-          "label": "电子与信息工程学院",
-          "url": "https://dxy.nuist.edu.cn/"
-        }
-      ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
-      "ruanke": {
-        "rank": 49,
-        "percentile": null,
-        "year": 2026
-      }
-    },
-    {
-      "id": "xaut",
-      "name": "西安理工大学",
-      "enName": null,
-      "motto": null,
-      "location": null,
-      "inRotation": true,
-      "disciplineLevel": null,
-      "qsRank": null,
-      "qsRankBand": null,
-      "brand": null,
-      "colorSource": null,
-      "colorCalibrated": false,
-      "intro": "西安理工大学未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 50。",
-      "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
-      "ruanke": {
-        "rank": 50,
         "percentile": null,
         "year": 2026
       }

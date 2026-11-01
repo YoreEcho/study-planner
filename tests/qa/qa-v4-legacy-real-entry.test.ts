@@ -20,6 +20,7 @@ import path from 'node:path'
 import { app } from 'electron'
 import { StoreService } from '../../electron/store'
 import { setTestRoot } from '../test-root'
+import { allDisciplineCodes } from '../helpers/discipline-expectations'
 
 // ★ 必须在 import StoreService 之前设置：store 在构造时读 app.getPath('userData')
 const TEST_ROOT = setTestRoot(`qa-v4-legacy-real-${process.pid}`)
@@ -69,7 +70,8 @@ function seedV3LegacyUser(): void {
   for (const f of [LIB_LEGACY(), STATE_LEGACY(), OVERRIDE_LEGACY(), CODE_FILE()]) {
     fs.rmSync(f, { force: true })
   }
-  for (const code of ['0810', '0812', '0816', '0839']) {
+  // 专业清单派生（缺陷 E）：新增专业时这条清理自动覆盖到，不必手工补一行
+  for (const code of allDisciplineCodes()) {
     fs.rmSync(libPath(code), { force: true })
     fs.rmSync(statePath(code), { force: true })
     fs.rmSync(overridePath(code), { force: true })

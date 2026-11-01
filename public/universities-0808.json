@@ -28,7 +28,7 @@
   },
   "fieldNotes": {
     "disciplineLevel": "第四轮 0808 电气工程 官方档位，逐条取自教育部学位中心公布名单原文；未出现在官方名单中的院校一律置 null，不做推断。",
-    "inRotation": "true = 参与主界面「每日轮播池」；false = 仅存在于院校库（军队院校一律 false，沿用 0810 口径）。",
+    "inRotation": "true = 参与主界面「每日轮播池」；false = 仅存在于院校库（军队院校与第四轮学科评估 C/C- 档院校一律 false，沿用既有四库口径）。",
     "qsRank": "QS 世界大学排名，降级为补充标签：仅当 qsRank 为数字且 <= 300 时才显示「QS #N」标签，否则不显示。",
     "motto": "仅记录学校官方现行校训；无官方校训者填 null。",
     "brand": "colorCalibrated 为 false 时 brand 四色依赖 identity；无 identity 者为 null，UI 应回退到中性兜底蓝 #2e5aac。",
@@ -39,9 +39,12 @@
     "contentGap": "★ 本版为**骨架合成版**：strengths 全部为空、部分院校身份字段（enName/motto/location/brand/links）为空，需人工按各校官网核实后补录。intro 仅陈述第四轮档位与所在城市两项可核查事实，未引用具体实验室或平台名称。"
   },
   "rotation": {
-    "poolSize": 50,
-    "libraryOnly": 1,
+    "poolSize": 47,
+    "libraryOnly": 4,
     "excluded": [
+      "njust",
+      "csu",
+      "uestc",
       "nue"
     ],
     "fallbackBrand": "#2e5aac"
@@ -958,7 +961,7 @@
       "enName": "Nanjing University of Science and Technology",
       "motto": "团结 献身 求是 创新",
       "location": "江苏·南京",
-      "inRotation": true,
+      "inRotation": false,
       "disciplineLevel": "C",
       "qsRank": null,
       "qsRankBand": null,
@@ -978,7 +981,7 @@
           "url": "https://www.njust.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。 第四轮学科评估 C 档：不参与主界面每日轮播池（沿用既有四库的 C/C- 档门槛口径）。",
       "ruanke": {
         "rank": 36,
         "percentile": "前30%",
@@ -1107,7 +1110,7 @@
       "enName": "Central South University",
       "motto": "知行合一，经世致用",
       "location": "湖南·长沙",
-      "inRotation": true,
+      "inRotation": false,
       "disciplineLevel": "C",
       "qsRank": null,
       "qsRankBand": null,
@@ -1131,7 +1134,7 @@
           "url": "https://gra.csu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。 第四轮学科评估 C 档：不参与主界面每日轮播池（沿用既有四库的 C/C- 档门槛口径）。",
       "ruanke": {
         "rank": 32,
         "percentile": "前30%",
@@ -1596,7 +1599,7 @@
       "enName": "University of Electronic Science and Technology of China",
       "motto": "求实求真，大气大为",
       "location": "四川·成都",
-      "inRotation": true,
+      "inRotation": false,
       "disciplineLevel": "C",
       "qsRank": 488,
       "qsRankBand": null,
@@ -1620,7 +1623,7 @@
           "url": "https://yz.uestc.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。 第四轮学科评估 C 档：不参与主界面每日轮播池（沿用既有四库的 C/C- 档门槛口径）。",
       "ruanke": {
         "rank": 40,
         "percentile": "前40%",

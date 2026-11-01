@@ -78,22 +78,35 @@ const FOCUS_CODES = {
   '0814': { name: '土木工程', majorCodes: ['081001'] },
   '0805': { name: '材料科学与工程', majorCodes: ['080401'] },
   '0807': { name: '动力工程及工程热物理', majorCodes: ['080501'] },
-  '0809': { name: '电子科学与技术', majorCodes: ['080701'] },
+  // ⚠️ 0809 必须用 `080702`（电子科学与技术，94 所）而非 `080701`（电子信息工程，339 所）。
+  //   本项目 7 个已落地专业**全部**遵循「本科专业名与一级学科名对齐」的惯例，
+  //   用 080701 会导致「目录写着电子科学与技术、榜名却是电子信息工程」的语义错配
+  //   —— 那是本轮反复治理的那类问题。
+  '0809': { name: '电子科学与技术', majorCodes: ['080702'] },
   // ── 易错的坑位（留作对照警示）──
   '0803': { name: '光学工程', majorCodes: [] } // ⚠️ 不是土木工程！土木是 0814
 }
 
 /**
  * 预期值（`--check` 模式比对用）—— **由本脚本实测产出后转录**。
- * 字段：bcsrCount = BCSR 榜单条数；majorCounts = 各本科专业码的 BCMR 条数。
- * ⚠️ 转录错了 `--check` 会退出码 1 —— 这正是要的效果（把"人不小心"变成"机器拦住"）。
+ *
+ * ★ `majorNames` 的作用（PM 建议，已采纳）：把「码 ↔ 专业名」的**语义对齐**
+ *   也纳入机器校验。
+ *   原因：单纯的「码存在 + 条数对得上」只能覆盖**形式一致性**，覆盖不了
+ *   **语义正确性** —— 例如 `080701`（电子信息工程，339 所）与 `080702`
+ *   （电子科学与技术，94 所）两个码都存在、条数各自自洽，但**用哪个取决于
+ *   专业名是否对齐**，脚本靠条数抓不到。
+ *   ⇒ 断言「注册表里该码的权威名 == EXPECTED 里写的名」，把语义对齐也纳入闸门。
+ *
+ * 字段：bcsrCount = BCSR 榜单条数；majorCounts = 各本科专业码的 BCMR 条数；
+ *       majorNames = 各本科专业码在 BCMR 注册表里的权威名。
  */
 const EXPECTED = {
-  '0802': { bcsrCount: 115, majorCounts: { '080201': 71 } },
-  '0814': { bcsrCount: 83, majorCounts: { '081001': 273 } },
-  '0805': { bcsrCount: 122, majorCounts: { '080401': 136 } },
-  '0807': { bcsrCount: 53, majorCounts: { '080501': 106 } },
-  '0809': { bcsrCount: 63, majorCounts: { '080701': 339 } }
+  '0802': { bcsrCount: 115, majorCounts: { '080201': 71 }, majorNames: { '080201': '机械工程' } },
+  '0814': { bcsrCount: 83, majorCounts: { '081001': 273 }, majorNames: { '081001': '土木工程' } },
+  '0805': { bcsrCount: 122, majorCounts: { '080401': 136 }, majorNames: { '080401': '材料科学与工程' } },
+  '0807': { bcsrCount: 53, majorCounts: { '080501': 106 }, majorNames: { '080501': '能源与动力工程' } },
+  '0809': { bcsrCount: 63, majorCounts: { '080702': 94 }, majorNames: { '080702': '电子科学与技术' } }
 }
 
 async function fetchJson(url) {
@@ -143,6 +156,26 @@ async function probeGras(asCode) {
   return Array.isArray(list) ? list : []
 }
 
+/**
+ * 展平 BCMR 的专业注册表（`data.majors` 是**树形**：id/pid/name/code/children）。
+ * ⚠️ **必须展平** —— 不展平的话按 code 直查要重新遍历整棵树。
+ * @returns code → 权威专业名
+ */
+async function fetchMajorRegistry() {
+  const json = await fetchJson(`${API_BASE}/bcmr/rank?year=${BCMR_YEAR}&majorCode=080201`)
+  const roots = json?.data?.majors
+  if (!Array.isArray(roots)) throw new Error('响应缺少 data.majors（BCMR 专业注册表）')
+  const map = {}
+  const walk = (nodes) => {
+    for (const n of nodes || []) {
+      if (typeof n?.code === 'string' && typeof n?.name === 'string') map[n.code] = n.name
+      if (Array.isArray(n?.children)) walk(n.children)
+    }
+  }
+  walk(roots)
+  return map
+}
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
 async function main() {
@@ -153,6 +186,7 @@ async function main() {
   const targets = codes.length > 0 ? codes : Object.keys(FOCUS_CODES)
 
   const catalog = await fetchSubjectCatalog()
+  const majorRegistry = await fetchMajorRegistry()
   const results = []
   let mismatch = 0
   let checkFail = 0
@@ -174,28 +208,43 @@ async function main() {
       bcsrList = []
     }
 
-    // ③ 本科专业码实测（BCMR）
+    // ③ 本科专业码实测（BCMR）+ 注册表权威名（语义校验用）
     const majorResults = []
     for (const mc of focus?.majorCodes || []) {
       try {
         const list = await probeBcmr(mc)
         majorResults.push({
           majorCode: mc,
+          registryName: majorRegistry[mc] ?? null,
           count: list.length,
           top3: list.slice(0, 3).map((r) => `${r.univNameCn}(${r.grade || '-'})`)
         })
       } catch (e) {
-        majorResults.push({ majorCode: mc, count: 0, top3: [`ERR ${e.message}`] })
+        majorResults.push({ majorCode: mc, registryName: null, count: 0, top3: [`ERR ${e.message}`] })
       }
       await sleep(700)
     }
 
-    // ④ 与预期值比对
+    // ④ 与预期值比对（条数 + **专业名语义对齐**）
     const exp = EXPECTED[code]
     let expOk = null
+    const expProblems = []
     if (exp) {
       const expMajorOk = majorResults.every((m) => (exp.majorCounts?.[m.majorCode] ?? -1) === m.count)
-      expOk = exp.bcsrCount === bcsrList.length && expMajorOk
+      if (exp.bcsrCount !== bcsrList.length) {
+        expProblems.push(`BCSR 条数 ${bcsrList.length} ≠ 预期 ${exp.bcsrCount}`)
+      }
+      for (const m of majorResults) {
+        if ((exp.majorCounts?.[m.majorCode] ?? -1) !== m.count) {
+          expProblems.push(`${m.majorCode} 条数 ${m.count} ≠ 预期 ${exp.majorCounts?.[m.majorCode] ?? '（无）'}`)
+        }
+        // ★ 语义对齐：注册表权威名必须等于期望名
+        const wantName = exp.majorNames?.[m.majorCode]
+        if (wantName && m.registryName !== wantName) {
+          expProblems.push(`${m.majorCode} 注册表权威名「${m.registryName}」≠ 期望名「${wantName}」`)
+        }
+      }
+      expOk = expProblems.length === 0
       if (!expOk) checkFail += 1
     }
 
@@ -207,7 +256,8 @@ async function main() {
       bcsrCount: bcsrList.length,
       bcsrTop3: bcsrList.slice(0, 3).map((r) => `${r.univNameCn}(${r.ranking})`),
       majors: majorResults,
-      expectedOk: expOk
+      expectedOk: expOk,
+      expectedProblems: expProblems
     })
     await sleep(700)
   }
@@ -224,10 +274,13 @@ async function main() {
     if (!r.nameOk) console.log(`    ⚠️ 期望「${r.expectedName}」与实际不符`)
     console.log(`    BCSR2025 ${r.bcsrCount} 条 | 前三：${r.bcsrTop3.join('、') || '（空）'}`)
     for (const m of r.majors) {
-      console.log(`    BCMR2026 专业码 ${m.majorCode} → ${m.count} 条 | 榜首：${m.top3.join('、')}`)
+      console.log(
+        `    BCMR2026 专业码 ${m.majorCode}（注册表名：${m.registryName ?? '★查不到'}）→ ${m.count} 条 | 榜首：${m.top3.join('、')}`
+      )
     }
     if (r.expectedOk !== null) {
-      console.log(`    ${r.expectedOk ? '✓ 与预期值一致' : '✗ 与预期值不符（预期 BCSR 条数/专业码条数见 EXPECTED）'}`)
+      console.log(`    ${r.expectedOk ? '✓ 与预期值一致（条数 + 专业名语义）' : '✗ 与预期值不符：'}`)
+      for (const p of r.expectedProblems || []) console.log(`        · ${p}`)
     }
     console.log()
   }

@@ -28,7 +28,7 @@
   },
   "fieldNotes": {
     "disciplineLevel": "第四轮 0811 控制科学与工程 官方档位，逐条取自教育部学位中心公布名单原文；未出现在官方名单中的院校一律置 null，不做推断。",
-    "inRotation": "true = 参与主界面「每日轮播池」；false = 仅存在于院校库（军队院校一律 false，沿用 0810 口径）。",
+    "inRotation": "true = 参与主界面「每日轮播池」；false = 仅存在于院校库（军队院校与第四轮学科评估 C/C- 档院校一律 false，沿用既有四库口径）。",
     "qsRank": "QS 世界大学排名，降级为补充标签：仅当 qsRank 为数字且 <= 300 时才显示「QS #N」标签，否则不显示。",
     "motto": "仅记录学校官方现行校训；无官方校训者填 null。",
     "brand": "colorCalibrated 为 false 时 brand 四色依赖 identity；无 identity 者为 null，UI 应回退到中性兜底蓝 #2e5aac。",
@@ -39,9 +39,11 @@
     "contentGap": "★ 本版为**骨架合成版**：strengths 全部为空、部分院校身份字段（enName/motto/location/brand/links）为空，需人工按各校官网核实后补录。intro 仅陈述第四轮档位与所在城市两项可核查事实，未引用具体实验室或平台名称。"
   },
   "rotation": {
-    "poolSize": 50,
-    "libraryOnly": 1,
+    "poolSize": 48,
+    "libraryOnly": 3,
     "excluded": [
+      "scu",
+      "qdu",
       "nudt"
     ],
     "fallbackBrand": "#2e5aac"
@@ -1529,7 +1531,7 @@
       "enName": "Sichuan University",
       "motto": "海纳百川，有容乃大",
       "location": "四川·成都",
-      "inRotation": true,
+      "inRotation": false,
       "disciplineLevel": "C",
       "qsRank": null,
       "qsRankBand": null,
@@ -1553,7 +1555,7 @@
           "url": "https://yz.scu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。 第四轮学科评估 C 档：不参与主界面每日轮播池（沿用既有四库的 C/C- 档门槛口径）。",
       "ruanke": {
         "rank": 69,
         "percentile": "前40%",
@@ -1566,7 +1568,7 @@
       "enName": null,
       "motto": null,
       "location": null,
-      "inRotation": true,
+      "inRotation": false,
       "disciplineLevel": "C",
       "qsRank": null,
       "qsRankBand": null,
@@ -1576,7 +1578,7 @@
       "intro": "青岛大学在教育部第四轮学科评估中，控制科学与工程学科获评 C 档。BCMR2026 全国第 42、BCSR2025 全国第 48、GRAS2026 控制科学与工程中国内地第 33。",
       "strengths": [],
       "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 第四轮学科评估 C 档：不参与主界面每日轮播池（沿用既有四库的 C/C- 档门槛口径）。",
       "ruanke": {
         "rank": 48,
         "percentile": "前30%",

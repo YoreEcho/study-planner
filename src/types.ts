@@ -926,6 +926,20 @@ export interface Discipline {
    *    否则两处会各自漂移（这正是本轮反复出现的那类问题）。
    */
   ruankeSource?: 'bcsr' | 'bcmr'
+  /**
+   * ★ V4.32：是否豁免「有 BCMR 评级者须 ≥ B+」门槛（`rankingPolicy.selection` 的成文口径）。
+   *
+   * ⚠️ 豁免**必须显式声明在目录里**，不能只活在测试代码中 ——
+   *   否则「规则与实现脱节」这个病根只是从代码挪到了测试，且无人能查。
+   *
+   * 现仅 `1401` 集成电路科学与工程豁免（单榜专业：BCSR 无交叉学科门类榜、
+   *   GRAS 无集成电路学科，名单只能来自 BCMR 专业榜；该榜 67 所里 ≥B+ 仅 40 所）。
+   * ⚠️ 豁免**可过期失效**：若将来该专业补上 BCSR/GRAS 榜、规模能过门槛，
+   *   就应撤掉本豁免。判定依据见 `bPlusExemptReason`。
+   */
+  bPlusExempt?: boolean
+  /** 豁免理由（人读，须写明「为什么该专业豁免」与「什么条件下应撤销」） */
+  bPlusExemptReason?: string
 }
 
 /** public/disciplines.json（种子，只读） */

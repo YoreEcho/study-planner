@@ -20,7 +20,7 @@ const PUB = path.join(ROOT, 'public')
 const SPECS = [
   { code: '0808', phase: 'phase1-0808-n46.json', majorName: '电气工程及其自动化' },
   { code: '0811', phase: 'phase1-0811-n39.json', majorName: '自动化' },
-  { code: '1401', phase: 'phase1-1401-n50.json', majorName: '集成电路科学与工程' }
+  { code: '1401', phase: 'phase1-1401-n80.json', majorName: '集成电路科学与工程' }
 ]
 
 /** 现有四库的校名 → 条目（身份字段来源） */

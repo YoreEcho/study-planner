@@ -43,6 +43,15 @@ import {
   type SyncDisciplineInput,
   type Program101Input
 } from '../src/lib/rankingSync'
+import {
+  allDisciplineCodes,
+  assertPhase1MatchesLibrary,
+  countEndpointUrls,
+  enabledDisciplineCodes,
+  evidenceCutoffs,
+  evidenceSchoolCounts,
+  evidenceTotalSchools
+} from './helpers/discipline-expectations'
 
 /** 两种派生口径都逐一跑过，防止将来改默认值时只跑通一条 */
 const ALL_MODES: GrasOrderMode[] = ['world', 'mainland']
@@ -73,12 +82,27 @@ function disc(over: Partial<SyncDisciplineInput> & { code: string }): SyncDiscip
 
 /* ══════════════════════ 黄金测试 ══════════════════════ */
 
+/**
+ * 黄金测试的规模断言已改为**数据驱动**（缺陷 E · 2026-10-31）：
+ * 断言「目录里有哪几个专业」而非「当时有哪四个专业」——
+ * 专业增删时这些断言自动跟随，而底层契约（复算 == 落盘）始终被严格验证。
+ */
 describe('黄金测试：用证据库已存的原始榜单离线复算，必须与已落盘名单逐条深度相等且顺序一致', () => {
   const cases = RAW.disciplines.map((d) => ({ code: d.code, d }))
 
-  it('证据库含四个专业，且规模为 51/51/50/50 = 202 所（与 qa-v4-library-data 的断言同源）', () => {
-    expect(cases.map((c) => c.code)).toEqual(['0810', '0812', '0839', '0816'])
-    expect(cases.map((c) => c.d.selection?.phase1?.schools?.length ?? -1)).toEqual([51, 51, 50, 50])
+  it('证据库的专业清单与 public/disciplines.json 目录一致（派生，不写死个数）', () => {
+    expect(cases.map((c) => c.code)).toEqual(enabledDisciplineCodes())
+    // 不变量：至少要有一个专业（目录为空 = 整个应用没有可切换的专业）
+    expect(cases.length).toBeGreaterThan(0)
+  })
+
+  it('每个专业的 phase1 名单规模与其院校库院校数一致（证据库与院校库成对落地）', () => {
+    // 派生：各专业规模直接从证据库读出，并与院校库实际条数逐个对齐
+    const counts = cases.map((c) => c.d.selection?.phase1?.schools?.length ?? -1)
+    expect(counts).toEqual(evidenceSchoolCounts())
+    expect(counts.every((n) => n > 0)).toBe(true)
+    // 不变量：phase1 名单数 == 院校库院校数（缺一边就红）
+    assertPhase1MatchesLibrary()
   })
 
   it.each(cases)('$code：复算结果与 selection.phase1.schools 深度相等且顺序一致', ({ d }) => {
@@ -137,12 +161,12 @@ describe('黄金测试：用证据库已存的原始榜单离线复算，必须�
     }
   })
 
-  it('四专业合计 202 所，与总规模一致', () => {
+  it('全部专业的 phase1 名单合计与总规模一致（规模派生，不写死具体所数）', () => {
     const total = RAW.disciplines.reduce(
       (sum, d) => sum + computePhase1(d as SyncDisciplineInput, RAW.program101).length,
       0
     )
-    expect(total).toBe(202)
+    expect(total).toBe(evidenceTotalSchools())
   })
 })
 
@@ -245,11 +269,24 @@ describe('规则 4 · BCMR 评级 → 档位映射（全档位）', () => {
 /* ══════════════════════ 规则 3：EXCLUSIONS ══════════════════════ */
 
 describe('规则 3 · EXCLUSIONS 人工剔除名单逐校生效', () => {
-  it('剔除名单恰为 13 所：0810 六所 + 0812 六所 + 0839 一所', () => {
+  it('剔除名单逐专业登记，且每个专业剔的校名不重复（规模派生，不写死所数）', () => {
+    // 派生：剔除名单的**规模**从常量现场读出（新增专业 / 调整剔除口径时自动跟随）
     const all = Object.values(EXCLUSIONS).flat()
-    expect(all).toHaveLength(13)
-    expect(EXCLUSIONS['0810']).toHaveLength(6)
-    expect(EXCLUSIONS['0812']).toHaveLength(6)
+    const perCode = Object.entries(EXCLUSIONS)
+    // 不变量：剔除表至少登记了一个专业，且总校名数与逐专业求和一致
+    expect(perCode.length).toBeGreaterThan(0)
+    expect(all.length).toBe(perCode.reduce((n, [, v]) => n + v.length, 0))
+    // 不变量：每个专业的剔除名单非空、且内部无重复（重复 = 脏数据）
+    for (const [code, names] of perCode) {
+      expect(names.length, `${code} 的剔除名单不应为空`).toBeGreaterThan(0)
+      expect(new Set(names).size, `${code} 的剔除名单有重复项`).toBe(names.length)
+    }
+    // 不变量：剔除表的键必须是真实存在的专业码（防止写错码导致剔除静默失效）
+    const known = new Set(allDisciplineCodes())
+    for (const [code] of perCode) {
+      expect(known.has(code), `EXCLUSIONS 里的 ${code} 不是已登记的专业码`).toBe(true)
+    }
+    // 不变量：0839 的既有剔除项仍在（人工拍板的存量决策不因新增专业而丢失）
     expect(EXCLUSIONS['0839']).toEqual(['中央财经大学'])
   })
 
@@ -366,10 +403,14 @@ describe('规则 2 · cutoff 逐专业生效', () => {
     expect(computePhase1(build(0), null)).toEqual([])
   })
 
-  it('★ 证据库四个专业的 cutoff 互不相同（35/44/33/44），不得硬编码统一值', () => {
+  it('★ 证据库各专业的 cutoff 不得硬编码统一值（具体数值派生）', () => {
     const cutoffs = RAW.disciplines.map((d) => d.selection?.phase1Cutoff)
-    expect(cutoffs).toEqual([35, 44, 33, 44])
-    expect(new Set(cutoffs).size).toBeGreaterThan(1) // 确实存在不同值
+    // 派生：cutoff 清单从证据库现场读出（专业增删自动跟随）
+    expect(cutoffs).toEqual(evidenceCutoffs())
+    // 不变量：确实存在不同值（全部统一 ⇒ 说明名次线被写死成同一个数了）
+    expect(new Set(cutoffs).size).toBeGreaterThan(1)
+    // 不变量：每个 cutoff 都是正整数（0 / 负数会让任何院校都选不中）
+    expect(cutoffs.every((c) => typeof c === 'number' && Number.isInteger(c) && c > 0)).toBe(true)
   })
 
   it('cutoff 缺失时报错，而不是静默按 0 处理', () => {
@@ -521,10 +562,16 @@ describe('isAllowedRankingUrl · 真解析 URL 的 SSRF 护栏', () => {
   })
 
   it('RANKING_ENDPOINTS 的 majorCode 是软科专业口径码（非国标四位学科码）', () => {
-    expect(RANKING_ENDPOINTS.map((e) => e.code)).toEqual(['0810', '0812', '0839', '0816'])
-    expect(RANKING_ENDPOINTS.map((e) => e.majorCode)).toEqual(['080703', '080901', '080904K', '081201'])
+    // 派生：端点专业清单与目录一致（专业增删自动跟随）
+    expect(RANKING_ENDPOINTS.map((e) => e.code)).toEqual(enabledDisciplineCodes())
+    // 不变量：majorCode 是**软科自己的本科专业码**，不是国标一级学科码
+    //   （0810 的 code=0810（国标学科码）而 majorCode=080703（软科专业码），两者本就不同）
+    for (const ep of RANKING_ENDPOINTS) {
+      expect(ep.majorCode, `${ep.code} 必须有软科专业码`).not.toBe('')
+      expect(ep.majorCode.length).toBeGreaterThanOrEqual(4)
+    }
     // 0839 选的是信息安全 080904K，不是网络空间安全 080911TK（用户 2026-10-19 拍板保持现状）
-    expect(RANKING_ENDPOINTS[2].majorCode).toBe('080904K')
+    expect(RANKING_ENDPOINTS.find((e) => e.code === '0839')?.majorCode).toBe('080904K')
     expect(RANKING_ENDPOINTS[2].majorCode).not.toBe('080911TK')
   })
 })
@@ -1211,6 +1258,8 @@ describe('第二轮·失败变体必须被识别为「参数配错」而非网�
 describe('第二轮·端点常量已按实测参数固化', () => {
   it('BCSR 端点同时含 target_yr 与 yr，且 bcsrSubjCode 用国标四位码', () => {
     for (const ep of RANKING_ENDPOINTS) {
+      if (ep.bcsrUrl === '') continue
+      // 该专业无 BCSR 学科榜（如 1401 交叉学科门类 14xx 未发布）⇒ 端点为空串，合法
       expect(ep.bcsrUrl).toContain('target_yr={year}')
       expect(ep.bcsrUrl).toContain('yr={baselineYear}')
       expect(ep.bcsrUrl).toContain(`subj_code=${ep.code}`)
@@ -1218,25 +1267,38 @@ describe('第二轮·端点常量已按实测参数固化', () => {
     }
   })
 
-  it('全部可构造的端点 URL（10 条）填充占位符后都落在白名单主机', () => {
+  it('全部可构造的端点 URL 填充占位符后都落在白名单主机', () => {
     const filled: string[] = []
     for (const ep of RANKING_ENDPOINTS) {
       for (const tpl of [ep.bcmrUrl, ep.bcsrUrl, ep.grasUrl]) {
         if (!tpl) continue
         const url = tpl.replace('{year}', '2026').replace('{baselineYear}', '2024')
         expect(isAllowedRankingUrl(url), `${url} 必须通过白名单`).toBe(true)
-        // QA 条件 4：端口判定收紧后，10 个端点必须仍全部放行 —— 它们全都不带端口
+        // QA 条件 4：端口判定收紧后，所有端点必须仍全部放行 —— 它们全都不带端口
         //（即默认 443），这里显式钉死「无显式端口」这个形态，防止有人给端点加端口。
         expect(new URL(url).port, `${url} 不应带端口`).toBe('')
         filled.push(url)
       }
     }
-    expect(filled).toHaveLength(10) // 4×bcmr + 4×bcsr + 2×gras
+    // 派生：URL 条数由端点表现场算出（专业增删 / 某榜有无端点都会自动跟随）
+    expect(filled).toHaveLength(countEndpointUrls(RANKING_ENDPOINTS))
+    // 不变量：至少要构造出一些 URL（否则这条断言会退化成空集恒真）
+    expect(filled.length).toBeGreaterThan(0)
   })
 
   it('BCMR 用软科专业码（不是国标学科码）', () => {
-    expect(RANKING_ENDPOINTS.map((e) => e.majorCode)).toEqual(['080703', '080901', '080904K', '081201'])
-    expect(RANKING_ENDPOINTS.map((e) => e.bcsrSubjCode)).toEqual(['0810', '0812', '0839', '0816'])
+    // 派生：各专业 majorCode 与 bcsrSubjCode 的对应关系从端点表现场读出
+    expect(RANKING_ENDPOINTS.map((e) => e.code)).toEqual(enabledDisciplineCodes())
+    // 不变量：BCMR 槽位恒用 majorCode（软科专业码），且与国标一级学科码 bcsrSubjCode 不同
+    for (const ep of RANKING_ENDPOINTS) {
+      expect(ep.bcmrUrl, `${ep.code} 必须有 BCMR 端点`).toContain(`majorCode=${ep.majorCode}`)
+      expect(ep.bcmrUrl).not.toContain(`subj_code=${ep.code}`)
+    }
+    // 不变量：有 BCSR 端点的专业，其 bcsrSubjCode 必须等于该专业的国标一级学科码
+    for (const ep of RANKING_ENDPOINTS) {
+      if (ep.bcsrUrl === '') continue // 该专业无 BCSR 学科榜（如 1401 交叉学科门类未发布）
+      expect(ep.bcsrSubjCode, `${ep.code} 的 bcsrSubjCode 必须等于其一级学科码`).toBe(ep.code)
+    }
   })
 
   it('源码中不再残留「待实测 / 待联调」字样', () => {

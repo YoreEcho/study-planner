@@ -40,6 +40,8 @@ for (const [code, file] of Object.entries(FILES)) {
   console.log(`\n=== ${code} ${raw.discipline.name}（${raw.discipline.majorName}）`)
   console.log(`原始条数：BCMR ${raw.counts.bcmr} / BCSR ${raw.counts.bcsr} / GRAS ${raw.counts.gras}`)
   let best = null
+  /** 每个名次线 N 的派生结果（退化分支需要取「能取到的最大规模」） */
+  const byCutoff = []
   for (let n = 15; n <= 80; n++) {
     const input = {
       code,
@@ -55,18 +57,27 @@ for (const [code, file] of Object.entries(FILES)) {
       console.log(`  N=${n} → 派生失败：${e.message}`)
       break
     }
-    if (!best || schools.length >= 50) {
-      if (schools.length >= 50) {
-        best = { n, schools }
-        console.log(`  N=${n} → ${schools.length} 所 ✅（≥50 的最小 N）`)
-        break
-      }
+    byCutoff.push({ n, schools })
+    if (schools.length >= 50) {
+      best = { n, schools }
+      console.log(`  N=${n} → ${schools.length} 所 ✅（≥50 的最小 N）`)
+      break
     }
     if (n % 5 === 0) console.log(`  N=${n} → ${schools.length} 所`)
   }
   if (!best) {
-    console.log('  未达到 50 所')
-    continue
+    // ★ 退化分支（V4.32 · PM 签字的「显式逻辑 + scaleLimited 标记」）：
+    //   该专业在**所有可用榜**上、把名次线拉到上限仍达不到 50 所 ⇒ 取「能取到的最大规模」，
+    //   并在落盘文件里标记 `scaleLimited: true` + 写明原因。
+    //   ⚠️ **绝不为了凑 50 所而放宽 B+ 门槛**（那是规则，不是可调参数）。
+    //   实测 1401：BCMR 全榜 67 所里评级 ≥B+ 的仅 40 所 ⇒ 天花板就是 40（榜单限制，非取舍）。
+    if (byCutoff.length === 0) {
+      console.log('  派生全部失败，无法定档')
+      continue
+    }
+    const maxEntry = byCutoff[byCutoff.length - 1]
+    best = { n: maxEntry.n, schools: maxEntry.schools, scaleLimited: true }
+    console.log(`  ★ 未达到 50 所（榜单限制，非产品取舍）→ 取最大规模 N=${maxEntry.n}：${maxEntry.schools.length} 所，标记 scaleLimited`)
   }
   const tally = sync.summarizePhase1(best.schools)
   console.log('  档位分布：', JSON.stringify(tally))
@@ -75,7 +86,14 @@ for (const [code, file] of Object.entries(FILES)) {
   for (const s of single) console.log(`    ${s.school}（by=${s.by.join(',')} bcmr=${s.bcmr} bcsr=${s.bcsr} gras=${s.gras} tier=${s.tier}）`)
   if (asJson) {
     const outFile = path.join(EVID, `phase1-${code}-n${best.n}.json`)
-    fs.writeFileSync(outFile, JSON.stringify({ code, cutoff: best.n, tally, schools: best.schools }, null, 1), 'utf-8')
+    const payload = {
+      code,
+      cutoff: best.n,
+      ...(best.scaleLimited ? { scaleLimited: true, scaleLimitedReason: `该专业在所有可用榜上、名次线拉到上限仍不足 50 所（受 B+ 门槛约束），故取可达到的最大规模 ${best.schools.length} 所；这是榜单本身的限制，非产品取舍。` } : {}),
+      tally,
+      schools: best.schools
+    }
+    fs.writeFileSync(outFile, JSON.stringify(payload, null, 1), 'utf-8')
     console.log(`  → ${path.relative(ROOT, outFile)}`)
   }
 }

@@ -28,6 +28,31 @@ const EVID = path.join(ROOT, 'docs', 'evidence')
 const RANKINGS = path.join(ROOT, 'public', 'discipline-rankings.json')
 
 const WRITE = process.argv.includes('--write')
+
+/**
+ * 载入专业目录（`public/disciplines.json`）—— **B+ 门槛豁免的唯一真值源**。
+ *
+ * ★ V4.32：豁免必须**显式声明**在目录里（`bPlusExempt` + `bPlusExemptReason`），
+ *   并同步写进证据库条目 —— 否则「规则与实现脱节」只是从代码挪到了别处。
+ *   例：1401 集成电路科学与工程 —— BCMR 全榜 67 所里评级 ≥B+ 的恰为 40 所，
+ *   rank>40 的全是 B 档；严格门槛下只能收录 40 所，故显式豁免并写明理由。
+ */
+function loadCatalogMeta() {
+  const p = path.join(ROOT, 'public', 'disciplines.json')
+  if (!fs.existsSync(p)) throw new Error(`缺少专业目录：${p}`)
+  const raw = JSON.parse(fs.readFileSync(p, 'utf8'))
+  const list = Array.isArray(raw?.disciplines) ? raw.disciplines : []
+  const map = {}
+  for (const d of list) {
+    if (d && typeof d.code === 'string') {
+      map[d.code] = {
+        bPlusExempt: d.bPlusExempt === true,
+        bPlusExemptReason: typeof d.bPlusExemptReason === 'string' ? d.bPlusExemptReason : ''
+      }
+    }
+  }
+  return map
+}
 const TODAY = '2026-10-31'
 
 // ── 三个专业的证据库条目元信息（与 rankingSync.ts 的 SPECS 同源）────────────
@@ -72,7 +97,7 @@ const SPEC = {
     majorName: '集成电路科学与工程',
     majorCode: '080704',
     rawFile: 'raw-1401-080704.json',
-    phase1File: 'phase1-1401-n50.json',
+    phase1File: 'phase1-1401-n80.json',
     skeletonFile: 'skeleton-1401.json',
     gras: {
       subject: null,
@@ -107,6 +132,8 @@ function buildEntry(code) {
   const raw = readEvidence(meta.rawFile)
   const p1 = readEvidence(meta.phase1File)
   const sk = readEvidence(meta.skeletonFile)
+  // ★ B+ 门槛豁免：取自专业目录（唯一真值源）
+  const catalogMeta = loadCatalogMeta()[code] ?? { bPlusExempt: false, bPlusExemptReason: '' }
 
   if (p1.code !== code) throw new Error(`${meta.phase1File} 的 code(${p1.code}) 与预期 ${code} 不一致`)
 
@@ -178,6 +205,15 @@ function buildEntry(code) {
     selection: {
       phase1Cutoff: p1.cutoff,
       phase2Cutoff: p1.cutoff,
+      // ★ V4.32：B+ 门槛豁免（来自专业目录的显式声明）。
+      //   同步链的 computePhase1 会读这个字段决定门槛是否生效 ——
+      //   豁免必须**同时**写在目录与证据库里，否则「规则与实现脱节」只是换了个地方。
+      ...(catalogMeta.bPlusExempt
+        ? {
+            bPlusExempt: true,
+            bPlusExemptReason: catalogMeta.bPlusExemptReason ?? ''
+          }
+        : {}),
       phase1: {
         cutoff: p1.cutoff,
         counts: p1.tally,

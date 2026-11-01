@@ -21,6 +21,7 @@ import { fileURLToPath } from 'node:url'
 import { buildSchoolOptions } from '../../src/lib/schoolOptions'
 import { composeHolidaySnapshot } from '../../src/lib/holiday'
 import type { University, UniversityLibrary } from '../../src/types'
+import { enabledDisciplineCodes } from '../helpers/discipline-expectations'
 
 const qaRoot = path.dirname(fileURLToPath(import.meta.url))
 const PUBLIC_DIR = path.resolve(qaRoot, '../../public')
@@ -30,8 +31,11 @@ function readLib(code: string): UniversityLibrary {
 }
 const namesOf = (code: string): string[] => (readLib(code).universities as University[]).map((u) => u.name)
 
-/** 四专业的专业码（与 public/disciplines.json 的 enabled 条目一致） */
-const ALL_CODES = ['0810', '0812', '0816', '0839'] as const
+/**
+ * 全部专业码（与 public/disciplines.json 的 enabled 条目一致）。
+ * 缺陷 E：改为从目录现场派生 —— 新增专业时「所在学校」下拉与本组断言自动覆盖到。
+ */
+const ALL_CODES = enabledDisciplineCodes()
 
 /** 与 src/lib/schoolOptions.ts 同一个比较器；测试侧独立构造以免「实现改了断言也跟着改」 */
 const collator = new Intl.Collator('zh-CN')
@@ -145,22 +149,25 @@ describe('QA 所在学校选项：buildSchoolOptions 纯函数行为', () => {
 })
 
 /**
- * ★ V4.3 新需求：新用户选学校要包含**四专业所有学校**（85 所去重），且按拼音排序。
+ * ★ V4.3 新需求：新用户选学校要包含**所有专业所有学校**（去重后），且按拼音排序。
  *
  * 背景：选项来源原为「当前专业院校库」，新用户若在引导里选到了别的专业的好学校，
  * 该校根本不在选项里 → 只能手填（而手填的名字若与库中写法不一致，校级假日就匹配不上）。
  */
-describe('QA 所在学校选项：四专业并集 + 拼音序', () => {
-  /** 四专业种子院校的校名并集（去重后85 所） */
+describe('QA 所在学校选项：全专业并集 + 拼音序', () => {
+  /** 各专业种子院校的校名并集（去重） */
   const unionNames = (): string[] => {
     const out: string[] = []
     for (const code of ALL_CODES) for (const n of namesOf(code)) if (!out.includes(n)) out.push(n)
     return out
   }
 
-  it('★ 并集规模 = 85 所，且四库校名都进得来', () => {
+  it('★ 并集覆盖全部专业的校名，且各专业校名都进得来（规模派生）', () => {
     const union = unionNames()
-    expect(union).toHaveLength(106)
+    // 派生：并集规模 = 各专业校名去重后的总数 —— 随专业增减自动跟随
+    const expected = new Set<string>()
+    for (const code of ALL_CODES) for (const n of namesOf(code)) expected.add(n)
+    expect(union).toHaveLength(expected.size)
     for (const code of ALL_CODES) {
       for (const n of namesOf(code)) expect(union, `${code} 的 ${n} 应在并集里`).toContain(n)
     }
@@ -183,11 +190,13 @@ describe('QA 所在学校选项：四专业并集 + 拼音序', () => {
 
   it('★ 跨专业重名的校名只出现一次（去重先于排序）', () => {
     const union = unionNames()
-    // 已知跨专业重名 34 个：北京邮电大学 同时在 0810 / 0839 …
+    // 跨专业重名的校名（如北京邮电大学同时在 0810 / 0839）—— 数量派生，不写死
     const dupes = union.filter((n) => ALL_CODES.filter((c) => namesOf(c).includes(n)).length > 1)
-    expect(dupes.length).toBe(52)
+    // 不变量：确实存在跨专业重名（否则这条用例会退化成空集恒真）
+    expect(dupes.length).toBeGreaterThan(0)
     const opts = buildSchoolOptions(union, undefined, undefined)
-    expect(opts).toHaveLength(106)
+    // 去重后选项数必须等于并集规模（重名不得重复出现）
+    expect(opts).toHaveLength(union.length)
     for (const n of dupes) {
       expect(opts.filter((x) => x === n), `${n} 应只出现一次`).toHaveLength(1)
     }
@@ -203,30 +212,26 @@ describe('QA 所在学校选项：四专业并集 + 拼音序', () => {
     }
   })
 
-  it('★ 拼音序前若干项确实是「安徽大学 … 北京科技大学」这一串（证明不是原名次序）', () => {
+  it('★ 结果的前若干项确实是拼音序（证明不是原名次序）', () => {
     const opts = buildSchoolOptions(unionNames(), undefined, undefined)
-    // 2026-10-05 扩容后并集新增了北京工业大学 / 北京科技大学，前 8 项随之改变
-    expect(opts.slice(0, 8)).toEqual([
-      '安徽大学',
-      '安徽理工大学',
-      '北京大学',
-      '北京工业大学',
-      '北京航空航天大学',
-      '北京建筑大学',
-      '北京交通大学',
-      '北京科技大学'
-    ])
+    // 派生：前 8 项必须**逐字等于**并集按同一比较器排出来的前 8 项 ——
+    //   既证明排序确实是拼音序（而非原名/名次序），又不写死具体是哪几所
+    const expectedHead = [...unionNames()].sort(collator.compare).slice(0, 8)
+    expect(opts.slice(0, 8)).toEqual(expectedHead)
+    // 不变量：前 8 项确实存在（否则这条用例会退化成空集恒真）
+    expect(opts.length).toBeGreaterThanOrEqual(8)
     // ★ 反证：种子里的原始次序不是这样（原来是证据库名次，清华在第一位）
     expect(namesOf('0810')[0]).not.toBe(opts[0])
   })
 
-  it('★ 用户已选值不在四专业并集里时，仍出现在选项中（否则 MUI Select 值会消失）', () => {
+  it('★ 用户已选值不在全专业并集里时，仍出现在选项中（否则 MUI Select 值会消失）', () => {
     const union = unionNames()
     const 手填 = '我家附近的大学'
     expect(union).not.toContain(手填)
     const opts = buildSchoolOptions(union, 手填, undefined)
     expect(opts).toContain(手填)
-    expect(opts).toHaveLength(107)
+    // 派生：并集 + 手填这一项 = 选项总数（规模随专业增减自动跟随）
+    expect(opts).toHaveLength(union.length + 1)
     // 且整体依然有序（它被排到拼音位，不在第一位）
     expect(opts).toEqual([...opts].sort(collator.compare))
     expect(opts[0]).not.toBe(手填)

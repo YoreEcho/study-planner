@@ -16,6 +16,7 @@ import path from 'node:path'
 import { app } from 'electron'
 import { StoreService, defaultUniversityState } from '../../electron/store'
 import { normalizeDisciplineCatalog } from '../../src/lib/discipline'
+import { assertEveryDisciplineHasLibrary, enabledDisciplineCodes } from '../helpers/discipline-expectations'
 
 // 独占 userData 目录，避免与并行跑的其他测试文件互相覆盖
 setTestRoot('qa-v4-disc-migration')
@@ -232,12 +233,18 @@ describe('QA-V4 目录兜底与文件对账', () => {
     expect(missing).toEqual(broken)
   })
 
-  it('四个专业的 library 文件名与 public/ 下实际文件对得上', () => {
+  it('各专业的 library 文件名与 public/ 下实际文件对得上（专业清单派生）', () => {
     const catalog = store.readDisciplineCatalog()
-    expect(catalog.disciplines.map((d) => d.code).sort()).toEqual(['0810', '0812', '0816', '0839'])
+    // 派生：目录里的专业清单来自 public/disciplines.json（专业增删自动跟随）
+    expect(catalog.disciplines.map((d) => d.code).sort()).toEqual([...enabledDisciplineCodes()].sort())
+    // 不变量：至少要有一个专业（目录空了 = 应用没有可切换的专业）
+    expect(catalog.disciplines.length).toBeGreaterThan(0)
     for (const d of catalog.disciplines) {
       expect(d.library).toBe(`universities-${d.code}.json`)
       expect(fs.existsSync(path.join(PUBLIC_DIR, d.library)), `public/${d.library} 应存在`).toBe(true)
     }
+    // 不变量：**每个**已登记专业都必须有真实存在且非空的院校库文件
+    //   （缺一个专业的数据 ⇒ 切换到该专业时院校库为空 ⇒ 主界面无院校可展示）
+    expect(() => assertEveryDisciplineHasLibrary()).not.toThrow()
   })
 })

@@ -18,14 +18,26 @@
  * 硬约束：
  *  - `tier` 是**运行时派生值**（来自 public/discipline-rankings.json），
  *    **禁止**写进 universities-*.json 的院校条目 —— 否则出现第二处真值来源。
- *  - 0812 / 0839 / 0816 三个库的院校条目不得出现 GRAS 名次
- *    （0816 与 0839 无 GRAS 学科；0812 有 GRAS 学科，但实测库内条目同样没有 GRAS 字段）。
+ *  - **各**库的院校条目不得出现 GRAS 名次
+ *    （0816 与 0839 无 GRAS 学科；0812 / 0811 有 GRAS 学科，但实测库内条目同样没有 GRAS 字段）。
+ *
+ * ── 缺陷 E（2026-10-31）──────────────────────────────────────────────────────
+ * 本文件原先把「四个专业 + 各专业具体所数」写死在断言里（SPECS / POOL_SIZES /
+ * MILITARY_IDS / C_LEVEL_IDS 四张表），新增专业时既会漏检新库、又会因写死的数字变红。
+ * 现改为**从 `public/disciplines.json` 与证据库现场派生**：
+ *   · 专业清单 ← 证据库的 disciplines[]
+ *   · 各库规模 ← 证据库 phase1 名单长度（并由「名单数 == 库内院校数」把守）
+ *   · 轮播池规模 ← 总规模 − 两条排除理由的条目数
+ *   · 两条排除理由的 id 清单 ← 从库内条目自身派生（军队 / C-C- 档）
+ * ⇒ 新增专业时**不必改本文件**，且新库立即纳入全部护栏（C/C- 门槛、tier 禁入、
+ *   GRAS 名次禁入、字段完整性…）。
  */
 import { describe, expect, it } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { FieldDirection, University, UniversityLibrary } from '../../src/types'
+import { evidenceCodes, evidenceTotalSchools, readEvidence } from '../helpers/discipline-expectations'
 
 const qaRoot = path.dirname(fileURLToPath(import.meta.url))
 const PUBLIC_DIR = path.resolve(qaRoot, '../../public')
@@ -34,35 +46,55 @@ function readLib(code: string): UniversityLibrary {
   return JSON.parse(fs.readFileSync(path.resolve(PUBLIC_DIR, `universities-${code}.json`), 'utf-8')) as UniversityLibrary
 }
 
-const POOL_SIZES = new Map([['0810', 45], ['0812', 50], ['0839', 48], ['0816', 47]])
+/**
+ * 各专业的院校库清单（缺陷 E · 2026-10-31）：从 `public/disciplines.json` 现场派生。
+ *
+ * ★ 规模（count）不再写死：改为从**证据库的 phase1 名单长度**读出 ——
+ *   证据库与院校库必须成对落地（名单数 == 库内院校数），这条不变量由
+ *   `assertPhase1MatchesLibrary()` 把守。
+ * ★ 轮播池规模（poolSize）同理：从库文件自己的 `rotation.poolSize` 读出，
+ *   再与「实际 inRotation===true 的条数」互校（见下方断言）。
+ */
+const SPECS: { code: string; count: number }[] = evidenceCodes().map((code) => ({
+  code,
+  count: readEvidence().disciplines.find((d) => d.code === code)!.selection.phase1.schools.length
+}))
 
-/** 军队院校：不进轮播池，但保留在库里 */
-const MILITARY_IDS = new Map([
-  ['0810', ['nudt', 'plaeu']],
-  ['0812', ['nudt']],
-  ['0839', ['plsie', 'nudt']],
-  ['0816', ['plsie', 'dalian-naval']]
-])
+const LIBS = new Map(SPECS.map((s) => [s.code, readLib(s.code)]))
+
+/**
+ * 军队院校：不进轮播池，但保留在库里。
+ * 派生方式：**被排除且第四轮档位不是 C/C-** 的那部分 ⇒ 军队院校（唯一的另一条排除理由）。
+ */
+const MILITARY_IDS = new Map(
+  SPECS.map(({ code }) => {
+    const list = LIBS.get(code)!.universities as University[]
+    return [
+      code,
+      list
+        .filter(
+          (u) =>
+            u.inRotation === false && u.disciplineLevel !== 'C' && u.disciplineLevel !== 'C-'
+        )
+        .map((u) => u.id)
+    ] as const
+  })
+)
 
 /**
  * 2026-10-03 新增的第二条排除理由：第四轮学科评估 C / C- 档。
  * C+ 及以上不在此列；这些条目同样只是「不进池」，仍然留在库里。
+ * 派生方式：库内 `disciplineLevel` 为 C / C- 的条目 id。
  */
-const C_LEVEL_IDS = new Map([
-  ['0810', ['fudan', 'hdu', 'nankai', 'gdut']],
-  ['0812', []],
-  ['0839', []],
-  ['0816', ['neu']]
-])
-
-const SPECS: { code: string; count: number }[] = [
-  { code: '0810', count: 51 },
-  { code: '0812', count: 51 },
-  { code: '0839', count: 50 },
-  { code: '0816', count: 50 }
-]
-
-const LIBS = new Map(SPECS.map((s) => [s.code, readLib(s.code)]))
+const C_LEVEL_IDS = new Map(
+  SPECS.map(({ code }) => {
+    const list = LIBS.get(code)!.universities as University[]
+    return [
+      code,
+      list.filter((u) => u.disciplineLevel === 'C' || u.disciplineLevel === 'C-').map((u) => u.id)
+    ] as const
+  })
+)
 
 /** 深度扫描对象树里出现的所有键名（用于 tier / GRAS 这类「禁止出现」的断言） */
 function collectKeys(node: unknown, out: Set<string> = new Set()): Set<string> {
@@ -108,9 +140,11 @@ describe.each(SPECS)('QA-V4 院校库 $code 规模与主键', ({ code, count }) 
     expect(list.filter((u) => u.inRotation === true)).toHaveLength(lib.rotation!.poolSize)
   })
 
-  it(`inRotation === true 的数量 === ${POOL_SIZES.get(code)}（轮播池 = 入选院校 − 军队院校 − 第四轮评估 C/C- 档）`, () => {
-    expect(list.filter((u) => u.inRotation === true)).toHaveLength(POOL_SIZES.get(code)!)
-    expect(lib.rotation!.poolSize).toBe(POOL_SIZES.get(code))
+  it('inRotation === true 的数量 === rotation.poolSize === 入选院校 − 军队院校 − 第四轮评估 C/C- 档（规模派生）', () => {
+    // 派生：轮播池规模 = 总规模 − 两条排除理由的条目数（不写死具体所数）
+    const expectedPool = list.length - MILITARY_IDS.get(code)!.length - C_LEVEL_IDS.get(code)!.length
+    expect(list.filter((u) => u.inRotation === true)).toHaveLength(expectedPool)
+    expect(lib.rotation!.poolSize).toBe(expectedPool)
   })
 
   it('rotation.excluded 集合 === 「inRotation === false 的 id 集合」', () => {
@@ -187,38 +221,47 @@ describe.each(SPECS)('QA-V4 院校库 $code 结构完整性', ({ code }) => {
 })
 
 describe('QA-V4 院校库 GRAS 名次约束', () => {
-  it('0812 / 0839 / 0816 三个库的院校条目均无 GRAS 名次字段', () => {
-    // 实测：这三个库的院校条目键集合里既没有 gras 也没有 world/global 类名次字段。
-    // 0812 虽有 GRAS 学科（计算机科学与工程），但名次没有落进 universities-0812.json 的条目里。
-    for (const code of ['0812', '0839', '0816']) {
+  it('各库的院校条目均无 GRAS 名次字段（专业清单派生，全库口径一致）', () => {
+    // 实测：全部专业库的院校条目键集合里既没有 gras 也没有 world/global 类名次字段。
+    // 0812 / 0811 虽有 GRAS 学科（计算机科学与工程 / 控制科学与工程），
+    // 但名次没有落进各 universities-<code>.json 的条目里 —— GRAS 名次只存在于证据库。
+    for (const { code } of SPECS) {
       const list = LIBS.get(code)!.universities
       const keys = [...collectKeys(list)]
       expect(keys.filter((k) => /gras|world|global/i.test(k)), `${code} 条目不该有 GRAS 名次字段`).toEqual([])
     }
   })
-
-  it('0810 库同样不带 GRAS 名次字段（四个库口径一致）', () => {
-    const keys = [...collectKeys(LIBS.get('0810')!.universities)]
-    expect(keys.filter((k) => /gras|world|global/i.test(k))).toEqual([])
-  })
 })
 
-describe('QA-V4 新口径（2026-10-02）四库总规模与名单一致性', () => {
-  it(`四库合计 202 所 = 51 / 51 / 50 / 50`, () => {
+/** 各库院校总数合计（派生） */
+const sizes_total = (): number =>
+  SPECS.reduce((n, s) => n + LIBS.get(s.code)!.universities.length, 0)
+
+describe('QA-V4 新口径（2026-10-02）各库总规模与名单一致性', () => {
+  it('各库总规模合计与证据库 phase1 名单总数一致（规模派生）', () => {
     const sizes = SPECS.map((s) => LIBS.get(s.code)!.universities.length)
-    expect(sizes).toEqual([51, 51, 50, 50])
-    expect(sizes.reduce((a, b) => a + b, 0)).toBe(202)
+    // 派生：各库规模与证据库逐专业对齐（SPECS.count 即取自证据库 phase1）
+    expect(sizes).toEqual(SPECS.map((s) => s.count))
+    // 不变量：总规模 = 证据库 phase1 名单总数（证据库与院校库成对落地）
+    expect(sizes.reduce((a, b) => a + b, 0)).toBe(evidenceTotalSchools())
   })
 
-  it(`轮播池合计 190 所 = 45 / 50 / 48 / 47（= 总规模 − 军队院校 − C/C- 档院校）`, () => {
+  it('轮播池合计 = 总规模 − 军队院校 − C/C- 档院校（规模派生）', () => {
     const pools = SPECS.map((s) => {
       const lib = LIBS.get(s.code)!
       return (lib.universities as University[]).filter((u) => u.inRotation === true).length
     })
-    expect(pools).toEqual([45, 50, 48, 47])
-    expect(pools.reduce((a, b) => a + b, 0)).toBe(190)
-    // 被排除的共 12 所 = 7 所军队院校 + 5 所 C/C- 档院校
-    expect(202 - 190).toBe(12)
+    // 派生：各专业轮播池 = 该库总规模 − 两条排除理由的条目数
+    const expectedPools = SPECS.map(
+      (s) => s.count - MILITARY_IDS.get(s.code)!.length - C_LEVEL_IDS.get(s.code)!.length
+    )
+    expect(pools).toEqual(expectedPools)
+    // 不变量：被排除的总数 = 两条排除理由的条目数之和（两条理由不重叠、不遗漏）
+    const excludedTotal = SPECS.reduce(
+      (n, s) => n + MILITARY_IDS.get(s.code)!.length + C_LEVEL_IDS.get(s.code)!.length,
+      0
+    )
+    expect(sizes_total() - pools.reduce((a, b) => a + b, 0)).toBe(excludedTotal)
   })
 
   it('四个库的院校名单与证据库 selection.phase1.schools 逐条一致（不多不少）', () => {

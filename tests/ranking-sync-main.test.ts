@@ -40,6 +40,19 @@ import {
 import { registerIpcHandlers, type IpcDeps } from '../electron/ipc'
 import type { StoreService } from '../electron/store'
 import type { RankingSyncResult } from '../src/types'
+import { countEndpointUrls, endpointCodesWithSlot } from './helpers/discipline-expectations'
+
+/**
+ * 端点派生量（缺陷 E · 2026-10-31）：把「10 个 URL」「4 个专业」这类
+ * **随专业增减而变的事实**改成从 `RANKING_ENDPOINTS` 现场推导。
+ *
+ * - `TOTAL_URLS`：一次完整同步会请求的 URL 总数 = 各端点非空 URL 槽位之和
+ * - `BCSR_PROFESSIONS`：有 BCSR 端点的专业数（1401 无 BCSR 学科榜，不计入）
+ * - `BCMR_PROFESSIONS`：有 BCMR 端点的专业数（每个专业都有）
+ */
+const TOTAL_URLS = countEndpointUrls(RANKING_ENDPOINTS)
+const BCSR_PROFESSIONS = endpointCodesWithSlot(RANKING_ENDPOINTS, 'bcsr').length
+const BCMR_PROFESSIONS = endpointCodesWithSlot(RANKING_ENDPOINTS, 'bcmr').length
 
 /**
  * 「write 语义透传」用例需要观察 runRankingSync 的实参，而 ranking:sync handler
@@ -252,12 +265,12 @@ describe('rankingSync · URL 白名单（非白名单域名 / 非 https 一律�
     expect(isAllowedRankingUrl(realBcmr)).toBe(true)
   })
 
-  it('集成：一次完整同步只请求白名单内的 10 个 URL', async () => {
+  it('集成：一次完整同步只请求白名单内的 URL（条数由端点表现场派生）', async () => {
     const { fetchImpl, calls } = recordingFetch(fixture)
     const r = await runRankingSync({ fetchImpl, dataFilePath: DATA, now: () => FIXED_NOW })
     expect(r.ok).toBe(true)
-    // 4 专业 ×（BCMR + BCSR）+ 2 个有 GRAS 端点的专业 = 10
-    expect(calls).toHaveLength(10)
+    // 各专业 ×（BCMR + BCSR + GRAS）中**非空槽位**的总数 —— 派生，专业增删自动跟随
+    expect(calls).toHaveLength(TOTAL_URLS)
     for (const url of calls) {
       expect(isAllowedRankingUrl(url), `不该请求非白名单 URL：${url}`).toBe(true)
     }
@@ -274,8 +287,8 @@ describe('rankingSync · 失败静默降级（保留原文件不动）', () => {
     expect(r.ok).toBe(false)
     expect(r.wrote).toBe(false)
     expect(r.added).toBe(0)
-    // 4 BCMR + 4 BCSR + 2 GRAS = 10 个请求全部失败
-    expect(r.errors).toHaveLength(10)
+    // 每个非空端点槽位各失败一次 —— 派生，专业增删自动跟随
+    expect(r.errors).toHaveLength(TOTAL_URLS)
     expect(r.errors.every((e) => e.includes('网络失败'))).toBe(true)
     expect(r.message).toContain('数据文件未改动')
     expect(fs.readFileSync(DATA).equals(before)).toBe(true)
@@ -316,7 +329,7 @@ describe('rankingSync · 失败静默降级（保留原文件不动）', () => {
       now: () => FIXED_NOW
     })
     expect(r.ok).toBe(false)
-    expect(r.errors).toHaveLength(10)
+    expect(r.errors).toHaveLength(TOTAL_URLS)
     expect(r.errors.every((e) => e.includes('请求超时'))).toBe(true)
     expect(sidecars()).toEqual([])
   })
@@ -334,8 +347,9 @@ describe('rankingSync · 失败静默降级（保留原文件不动）', () => {
     })
     expect(r.ok).toBe(false)
     expect(r.wrote).toBe(false)
-    // 4 个专业的 BCSR 全部报参数配错，且文案里点名这是代码 bug
-    expect(r.errors).toHaveLength(4)
+    // 所有**有 BCSR 端点**的专业都报参数配错，且文案里点名这是代码 bug
+    // （1401 无 BCSR 学科榜 ⇒ 不计入，派生）
+    expect(r.errors).toHaveLength(BCSR_PROFESSIONS)
     expect(r.errors.every((e) => e.includes('参数配错'))).toBe(true)
     expect(r.errors[0]).toContain('无效的版本号：0')
     expect(r.errors.some((e) => e.includes('网络失败'))).toBe(false)
@@ -356,7 +370,7 @@ describe('rankingSync · 失败静默降级（保留原文件不动）', () => {
     })
     expect(r.ok).toBe(false)
     expect(r.wrote).toBe(false)
-    expect(r.errors).toHaveLength(4)
+    expect(r.errors).toHaveLength(BCMR_PROFESSIONS)
     // 文案按 kind 分流：shape 说「接口结构异常（可能是接口改版）」，
     // 与 detectApiError 注释里 shape 的定义对齐，不复用 param 的「参数配错」
     expect(r.errors.every((e) => e.includes('接口结构异常'))).toBe(true)
@@ -406,10 +420,10 @@ describe('rankingSync · 单请求超时（AbortController 真触发 + 亚秒文
       now: () => FIXED_NOW
     })
     expect(r.ok).toBe(false)
-    expect(r.errors).toHaveLength(10)
+    expect(r.errors).toHaveLength(TOTAL_URLS)
     expect(r.errors.every((e) => e.includes('请求超时'))).toBe(true)
-    // 10 个请求全部收到 signal，且全部已被 abort
-    expect(signals).toHaveLength(10)
+    // 每个请求全部收到 signal，且全部已被 abort —— 派生
+    expect(signals).toHaveLength(TOTAL_URLS)
     for (const s of signals) expect(s?.aborted, '超时后 signal 必须已 abort').toBe(true)
   })
 
@@ -459,9 +473,9 @@ describe('rankingSync · 重定向护栏（显式 redirect:manual，3xx 按失�
       now: () => FIXED_NOW
     })
     expect(r.ok).toBe(false)
-    expect(r.errors).toHaveLength(10)
+    expect(r.errors).toHaveLength(TOTAL_URLS)
     // 锁住「显式传 redirect: manual」—— 删掉该参数本断言会红（QA 条件 3 修法 (a)）
-    expect(inits).toHaveLength(10)
+    expect(inits).toHaveLength(TOTAL_URLS)
     for (const init of inits) expect(init?.redirect, 'fetchImpl 必须收到 redirect: manual').toBe('manual')
     // 3xx 走可读错误，而不是 generic HTTP 文案、更不是「正常响应」
     expect(r.errors.every((e) => e.includes('3xx 重定向'))).toBe(true)
@@ -484,7 +498,7 @@ describe('rankingSync · 重定向护栏（显式 redirect:manual，3xx 按失�
       now: () => FIXED_NOW
     })
     expect(r.ok).toBe(false)
-    expect(r.errors).toHaveLength(10)
+    expect(r.errors).toHaveLength(TOTAL_URLS)
     expect(r.errors.every((e) => e.includes('3xx 重定向'))).toBe(true)
   })
 })
