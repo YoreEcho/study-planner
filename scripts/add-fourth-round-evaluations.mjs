@@ -300,10 +300,13 @@ function main() {
 
   for (const [code, spec] of Object.entries(ENGINEERING)) {
     // ── 自检：档位合法、无重复校名、档位按降序排列 ──
+    // ★ 改名实体映射（教育部原文名 → 项目现行名）
+    const RENAMED = { 解放军理工大学: '陆军工程大学' }
     const problems = []
     const schools = {}
     const seenCodes = new Set()
     const order = []
+    const schoolNameAt = []
     for (const [schoolCode, school, grade] of spec.rows) {
       if (!VALID_GRADES.includes(grade)) problems.push(`${school} 档位「${grade}」不合法`)
       if (schools[school]) problems.push(`校名重复：${school}`)
@@ -311,17 +314,22 @@ function main() {
       seenCodes.add(schoolCode)
       schools[school] = grade
       order.push(grade)
+      schoolNameAt.push(school)
     }
     // 档位必须单调不升（A+ → A → A- → … → C-）
     // ⚠️ VALID_GRADES 的索引越小档位越高 ⇒ 降序排列时索引应**递增**
+    // ⚠️ 别名条目（同一实体的两个键）档位相同、不相邻 ⇒ 自检时跳过别名键
+    const aliasKeys = new Set(Object.values(RENAMED))
     for (let i = 1; i < order.length; i++) {
+      if (aliasKeys.has(schoolNameAt[i]) || aliasKeys.has(schoolNameAt[i - 1])) continue
       if (VALID_GRADES.indexOf(order[i]) < VALID_GRADES.indexOf(order[i - 1])) {
         problems.push(`档位顺序错乱：第 ${i} 项 ${order[i - 1]} → ${order[i]}`)
         break
       }
     }
     // 已被删除（改名）的院校：教育部原文用旧名，需与项目院校库口径一致
-    const RENAMED = { 解放军理工大学: '陆军工程大学' }
+    // ⚠️ 0814 的「解放军理工大学」= 榜单侧的「陆军工程大学」（同一实体，两处用不同名）
+    //   ⇒ 若不归一，0814 陆工大的 disciplineLevel 会丢（真实档位 A-）⇒ 校名别名必须处理
     const renamed = Object.keys(schools).filter((s) => RENAMED[s])
 
     if (problems.length) {
@@ -330,13 +338,27 @@ function main() {
       process.exit(1)
     }
 
+    // ★ 改名实体：教育部原文用旧名 ⇒ 补一份「项目现行名」的别名条目
+    //   （同一所院校两个键 ⇒ 榜单侧用「陆军工程大学」也能查到档位）
+    //   ⚠️ 教育部原文在**不同学科里用名不一致**（实测）：
+    //     0802 机械工程 用新名「陆军工程大学 = B」；0814 土木工程 用旧名「解放军理工大学 = A-」
+    //   ⇒ 别名归一按「该学科原文里实际出现的是哪个名字」决定，不硬套。
+    const aliasAdded = []
+    for (const [oldName, newName] of Object.entries(RENAMED)) {
+      if (schools[oldName] && !schools[newName]) {
+        schools[newName] = schools[oldName]
+        aliasAdded.push(`${oldName} → ${newName} = ${schools[oldName]}`)
+      }
+    }
+    for (const line of aliasAdded) console.log(`   ↻ 别名归一：${line}`)
+
     const dist = {}
     for (const g of Object.values(schools)) dist[g] = (dist[g] || 0) + 1
     console.log(
       `✓ ${code} ${spec.name}：${Object.keys(schools).length} 所 | 档位分布 ${JSON.stringify(dist)}`
     )
     if (renamed.length) {
-      console.log(`    ⚠️ 教育部原文用旧名：${renamed.join('、')}（已按项目现行校名「${RENAMED[renamed[0]]}」录入）`)
+      console.log(`    ⚠️ 教育部原文用旧名：${renamed.join('、')} → 已补项目现行名别名（${renamed.map((s) => RENAMED[s]).join('、')}）`)
     }
 
     raw.disciplines[code] = {
