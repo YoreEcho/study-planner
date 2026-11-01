@@ -1,9 +1,34 @@
 # 学习计划助手 · 多专业扩展 —— 数据契约修复方案 + 任务分解
 
 > 架构师：高见远（Gao）　｜　日期：2026-11-01
+> ⚠️ **状态描述的时间戳约定（PM 建议，已采纳）**：本文所有「当前状态」类描述**一律带实测时间戳**。
+> 本轮已因版本错位多花一轮（PM 的 v2/v3 我引错、我的状态快照在并发修复后过时）⇒ **凡未标时间戳的状态描述，一律视为「可能已过时」，以实测为准。**
 > 仓库：`D:\ForeEcho\WorkBuddy\2026-09-29-16-41-32\study-planner`
 > 阶段：阶段一「收尾 WIP 三专业」→ 阶段二「新增工学大类专业」
 > 本文是**架构方案**（不是需求定义）。所有结论均标注了**实测证据**，未实测处一律列入「待确认项」。
+
+---
+
+## 📌 版本与生效信息
+
+| 项 | 值 |
+|---|---|
+| **文档版本** | **v1.0** |
+| **生效时间** | **2026-11-01** |
+| **最后修订** | 2026-11-01（主理人补版本头 + 落地状态回填） |
+| **适用代码基线** | `study-planner` 4.5.3（提交区间 `2314a8e` ~ `9b5da6e`） |
+| **配套文档** | 需求定义：`docs/多专业扩展需求定义-20261101.md`（v1.0） |
+
+### ⚠️ 接手者必读（不读会做错的三件事）
+
+1. **专业数已是 7 个，不是 4 个** —— 0810/0812/0839/0816（已上线）+ 0808/0811/1401（本轮收尾）。
+   任何「四专业」字样的断言都是**过期断言**，须改为从 `public/disciplines.json` 动态推导。
+2. **证据库的 `gras` 数组字段名是 `chinaMainlandOrder`，不是 `list`** —— 写错会让 GRAS 整条腿
+   静默丢失（0811 曾因此复算只得 46 所，实为 51 所）。`computePhase1` 入口已加**抛错式护栏**，
+   `src/types.ts` 已补该字段的类型声明。**改这个字段名务必先看 §1**。
+3. **同步链的截断边界跟随「该专业自己的存储形态」**（§3.4 方案 D）—— 不是统一按 cutoff。
+   既有四专业存截断态、新三专业存全量态，各自自洽。**不要"顺手统一"成一种**，
+   那会让 0808/0811 的 14 所院校掉档、并抹掉「凭什么入选」的事实记录。
 
 ---
 
@@ -15,6 +40,39 @@
 > 新 3 专业偏离了第一处（字段名，已修）。第二处的偏差**不是「该专业错了」，而是「同步链的截断边界假设错了」** —— 按 §3.4 的裁定（方案 D），同步链应让截断边界**跟随各专业自己的存储形态**，而不是硬编码 cutoff。
 > ⭐ **最硬的一条论据（QA 提出，我独立复核确认）**：这不是「测试红不红」，而是**缺陷 A 的修复成果会被下一次同步抹掉** —— 用户点一次「同步排名」并确认写入，0811 刚被缺陷 A 救回来的 5 所院校里有 **4 所会被写回降级档位**（standard/basic → extended），且 `by` 列（凭什么入选）被改写。**D 是唯一「不引入新变更、且不抹掉既有修复」的方案。**
 > ⚠️ 遗留的真正数据问题在别处：**既有 4 专业里有 9 所院校的 BCMR 评级因超出 cutoff 被隐藏而显示「无 BCMR 评级」**（0812 的重庆邮电大学 BCMR rank=45 grade=A）—— 这是**既有的事实性错误**，需 PM 在 §3.4.6 的 P2-a / P2-b 间拍板。
+
+### 0.1.5 ⭐ 交付状态（**2026-11-01 02:05 实测** —— 全部 P0/P1 已闭环）
+
+**我独立复跑的结果**（`npm run test:d-drive` 等价命令，2026-11-01 02:04:26 起跑）：
+
+```
+Test Files  87 passed (87)
+     Tests  2013 passed (2013)
+   FAIL 行数: 0
+```
+
+**⇒ 六个缺陷 + 两条新增验收项（P0-15 / P1-7）全部落地并通过验证。**
+
+| 项 | 实测依据（2026-11-01 02:05） |
+|---|---|
+| **A** GRAS 字段契约 | 证据库 `gras.list` 残留 = **0**；7/7 专业复算 == 落盘 |
+| **B** ruanke 徽章 | 0808 `51/51`（`year={2025:51}`、notRanked 2）、0811 `51/51`（`{2025:51}`）、1401 `50/50`（`{2026:50}`）—— **每个专业 year 单一取值** ✅ |
+| **C** `.bak` 红线 | `public/*.bak` 数量 = **0** |
+| **D** 空 BCSR URL | `electron/rankingSync.ts` + `scripts/sync-rankings.mjs` 双路径均已短路 |
+| **E** `strengths` 崩溃 | 三库 `strengths` 非数组 = **0**、`links` 非数组 = **0**；`normalizeLibrary` 兜底在位 |
+| **F** 同步链方案 D | `electron/rankingSync.ts:511-522` 的 `storedMax` + 三榜独立边界；dry-run **0 漂移** |
+| **P0-15** 徽章措辞 | 7 专业首条院校徽章实测：1401「软科专业榜第 1」vs 其余「软科第 N」—— 明确可区分 |
+| **P1-7** tooltip 单一真值 | `TIER_FALLBACK_TEXT`（`Record` 常量）+ 逐字一致性断言（`qa-v4-multi-discipline-library.test.ts:254`），我复跑该文件 **80/80 全绿** |
+
+**⚠️ 唯一剩余项**（非缺陷，是改造残留）：
+```
+tests/v4-tier-derive.test.ts:20  error TS6133: 'enabledDisciplineCodes' is declared but its value is never read.
+```
+**⇒ 未使用的 import，删掉或用上即可**（该文件 mtime 02:02:56，说明是 QA 改造到一半的残留）。
+
+> ⚠️ **关于测试数字口径（我与 PM 曾错位一次，此处留档）**：PM 报 `84 files / 1721 tests`，我报 `87 files / 2013 tests`。
+> 我实测磁盘上 `tests/**/*.test.ts` = **87 个文件**（`find tests -name '*.test.ts' | wc -l` = 87），vitest 配置 `include: ['tests/**/*.test.ts']` 无排除项 ⇒ **87 是当前口径**。
+> 差异原因推测为**复跑时点不同**（期间 QA 增删了测试文件/用例）。**⇒ 以后互相引用数字前必须各自复跑**，这是 PM 提的「版本错位」教训在测试数字上的具体表现。
 
 ### 0.2 缺陷全景（**2026-11-01 01:40 终版** —— 方案 D 已落地并验收）
 
@@ -1256,13 +1314,193 @@ UniversityLibrarySettings.tsx:656   <Tooltip title={tierTexts?.[t] ?? tierText(t
 **⇒ 这与 PM 签字的 P2-a 依据第 ② 条「P2-a 的实质是让 tier 的 tooltip 文案与它描述的事实对齐」完全同向 —— 且**本轮就能做到**（只改文案，不改数据）。**
 
 
+#### 4A.4 PM v3 §5.3.1 / §5.3.2 裁定的同步（2026-11-01 PM 终版）
+
+> PM 已把两条裁定写入需求文档 v3 §5.3.1 / §5.3.2。本节同步进方案，避免两边文档分叉。
+
+##### 4A.4.1 §5.3.1：`rankingPolicy.tier.extended` 文案裁定
+
+**裁定**：改为「**名次线内**无 BCMR 评级，被 GRAS/BCSR 收录」。
+
+**为什么这句在两种口径下都成立**（PM 的论证，我复核确认）：
+
+| 存储口径 | 该专业 extended 院校的 `bcmr` 列 | 「名次线内无 BCMR 评级」 |
+|---|---|---|
+| 既有 4 专业（截断存储） | `null`（名次线外被砍） | ✅ **成立** |
+| 新 3 专业（全量存储） | A 类不存在，其 extended 院校线上确无 BCMR 记录 | ✅ **成立**（更弱的陈述，但为真） |
+
+**⇒ P1-7 接线时不会引入新的事实性错误；P2-a 实施后该文案依然准确（届时可简化回「无 BCMR 评级」）。**
+
+**⭐ 机器化判据**（PM 采纳我的建议，写入 §5.3.1）：
+> **判据 = 「该校的 BCMR 评级在榜单原文里是不是 A 档」** —— 直接查榜单，**不依赖任何派生结果的自洽性**。
+
+##### 4A.4.3 §5.3.2：`ruankeSource` 收敛为**目录级单一真值**
+
+> ⚠️⚠️ **【2026-11-01 02:00 实测更新 —— PM 纠正了我一处过时描述】**
+> 我在本节原写的状态表（目录「未填」/ 脚本 META「已填」）是**修复前的快照，现已过时**。
+> **当前真实状态（我 02:00 实测）**：
+> ```
+> public/disciplines.json                         ✅ 已填 3 处（:92 0808=bcsr / :106 0811=bcsr / :120 1401=bcmr）
+> scripts/assemble-new-libraries.mjs 的 META[code]  ✅ 字面声明【已删除】（我实测 META 块内 ruankeSource 字面声明 = false）
+> scripts/.../loadCatalogRuankeSources() :341-357  ✅ 从目录读（:461 调用）
+> ```
+> **⇒ 真实状态：目录 = 唯一真值 ✅；脚本 META 的第二份声明 = 已删除 ✅；PM 裁定三条全部落地 ✅。**
+
+**（以下为裁定内容，保留供追溯）**
+
+**问题**（裁定时的状态）：
+| 位置 | 状态 |
+|---|---|
+| `scripts/assemble-new-libraries.mjs` 的 `META[code]` | ✅ 已填 |
+| `src/types.ts` 的 `Discipline` 接口 | ✅ **已预留** `ruankeSource?` / `ruankeLabel?` |
+| `public/disciplines.json` | 🔴 **未填** |
+
+**⇒ 「目录（待填）+ 脚本 META（已填）」两处并存，阶段二新增专业时忘了改脚本就会静默用错口径。**
+
+**PM 裁定三条**（✅ 均已落地）：
+1. **目录是唯一真值** —— `disciplines.json` 的专业条目写明 `ruankeSource` 与 `ruankeLabel`；
+2. **脚本改为从目录读**，或加断言「`META[code].ruankeSource` 必须与 `disciplines.json` 一致，不一致即失败」；
+3. 与 `derivationMode` 是同一原则：**配置一律在目录声明，不在代码里**。
+
+**⭐ PM 已撤回的 `derivationMode` 建议（我采纳其反驳）**：
+> **【v3 修正】** 原写的「显式声明 `derivationMode`（full/truncated）」**已撤回**（采纳主理人反驳：存储形态是派生实现细节，由同步链按存储形态自动识别，再暴露一个正交维度**只增加漂移面而不增加信息**）。
+> **保留：必须显式写 `ruankeSource`（'bcsr'/'bcmr'），不许缺省。**
+
+**⭐ 我实测的 `ruankeSource` 完整分布（2026-11-01 02:00）**：
+
+| 位置 | 数量 | 性质 |
+|---|---|---|
+| `public/disciplines.json` | 3 | **目录级真值** ✅ |
+| `scripts/assemble-new-libraries.mjs` 的 `META[code]` | **0** | 第二份声明**已删** ✅ |
+| 同上：`loadCatalogRuankeSources()` + `:461` + `:554` | 3 | **读取/派生**，非声明 |
+| 院校库 `displayRules.ruankeSource` | 3（0808/0811/1401） | 随库落盘的**派生产出** |
+| `electron/universityService.ts` 的 `inferRuankeSource()` | 1 | 运行时**推断**（读 `source.ruanke.name` 文案） |
+
+**⇒ 声明只有 1 处（目录），其余全是「读」或「产出」** —— 与「配置单一真值」原则一致 ✅
+
+
+##### 4A.4.4 ✅ 兜底文案分叉 —— **已修复并通过我的实测**（PM 任务 #13）
+
+**我实测发现的原始问题**：`tierText()` 的兜底文案与目录 `rankingPolicy.tier` **2/5 档分叉**：
+- `basic`：目录已改对（「该评级**可来自名次线外**」），兜底仍是旧假文案（「取自名次线内的 BCMR 记录」）
+- `extended`：目录有「（学科强、本科专业榜未进入本轮收录范围）」，兜底少了后半句
+
+**⇒ 兜底路径的触发条件**：`catalog` 为 null/undefined，**或** `tierRuleText(catalog)[t]` 为空串 —— **即「专业目录加载失败 / 该档键缺失」时，用户看到的就是兜底文案** ⇒ 目录加载失败时，0811 的 4 所院校的 tooltip **依然说假话**。
+
+**✅ 已落地的修复（我逐行复核）**：
+
+```ts
+// src/lib/discipline.ts:140-152
+export const TIER_FALLBACK_TEXT: Record<DisciplineTier, string> = {
+  core: 'BCMR2026 评级 = A+',
+  standard: 'BCMR2026 评级 = A',
+  basic: '有 BCMR2026 评级但低于 A（本轮实测为 B+）；该评级可来自名次线外，本专业按名次线入围',
+  program101: '入选教育部计算机领域『101 计划』33 所试点高校（仅 0812 生效）',
+  extended: '名次线内无 BCMR 评级，但被 GRAS/BCSR 收录（学科强、本科专业榜未进入本轮收录范围）'
+}
+
+export function tierText(t: DisciplineTier, catalog?: DisciplineCatalog | null): string {
+  const rule = catalog ? tierRuleText(catalog)[t] : ''
+  if (rule) return rule
+  return TIER_FALLBACK_TEXT[t] ?? TIER_FALLBACK_TEXT.extended
+}
+```
+
+**⭐ 我实测逐档对比：5/5 档兜底 == 目录，逐字一致 ✅**
+
+**⭐ 而且「一致性」已被固化成自动断言**（我建议的，`tests/qa/qa-v4-multi-discipline-library.test.ts:256`，**实测存在时间 2026-11-01 01:55:07**，我 02:00 复跑该文件 **80/80 全绿** ✅）：
+```ts
+it('代码内置兜底必须与专业目录 rankingPolicy.tier 逐字一致（否则 tooltip 会与口径说明不一致）', () => {
+  for (const t of tiers) expect(TIER_FALLBACK_TEXT[t], `档位「${t}」的内置兜底文案与 … 不一致`).toBe(rule![t])
+})
+```
+**⇒ 「目录改了、兜底没改」这类漂移**当场变红**，而不是等用户在「目录加载失败」的边缘场景下才发现。**
+
+##### 4A.4.5 ⭐ PM 提的第 4 处一致性风险 —— **成立，我实测确认并补充边界**
+
+**PM 提的风险**：运行时徽章文案走 `inferRuankeSource(library.source)`（读**文案**），而院校库 `displayRules.ruankeSource` 是**另一个来源** —— 两者对**同一份库**应一致，但**用户可编辑/导入的库**可能只改了一侧。
+
+**⇒ PM 的判断成立**。我实测推演了这个场景：
+```
+场景：用户导入的库把 displayRules.ruankeSource 改成 bcmr，但 source.ruanke.name 仍是「最好学科排名」
+  → buildBadges 用 rules（displayRules）→ 显示「软科专业榜第 N」
+  → 但库的 source.ruanke.name 说「最好学科排名」→ 库级元信息与徽章矛盾
+```
+
+**⭐ 我实测当前 7 个库的实况（全部一致）**：
+```
+0810 infer=bcsr displayRules=(缺省) → 生效=bcsr ✅
+0812 infer=bcsr displayRules=(缺省) → 生效=bcsr ✅
+0839 infer=bcsr displayRules=(缺省) → 生效=bcsr ✅
+0816 infer=bcsr displayRules=(缺省) → 生效=bcsr ✅
+0808 infer=bcsr displayRules=bcsr   → 生效=bcsr ✅
+0811 infer=bcsr displayRules=bcsr   → 生效=bcsr ✅
+1401 infer=bcmr displayRules=bcmr   → 生效=bcmr ✅
+```
+**⇒ 现有 7 个库无漂移。** 但这是**当前状态**，不是**结构性保证** —— 用户可编辑的库仍可能漂移。
+
+**⇒ 我建议的实现（比「断言失败」更温和）**：
+
+| 方案 | 做法 | 评价 |
+|---|---|---|
+| ① 断言失败 | 读库时校验两者一致，不一致即抛错 | ❌ **太硬** —— 用户手改一个字段就整个库打不开，违反「用户数据不可摧毁」 |
+| **② ⭐ 以 `displayRules` 为准 + 告警** | 徽章用 `displayRules.ruankeSource`（显式声明优先）；若与 `inferRuankeSource(source)` 不一致 → **在库级元信息里标注冲突**，不阻断 | ✅ **推荐** —— 显式声明优先于推断；不一致是可诊断的状态，不是致命错误 |
+| ③ 只用 `inferRuankeSource` | 忽略 `displayRules` | ❌ 白白丢掉一个显式字段，且 `displayRules` 已经是库的公开契约 |
+
+**⇒ 落点**：`electron/universityService.ts` 已经在 `:409` 用 `ruankeSource: inferRuankeSource(library.source)` 构造 `rules` ⇒ **改为优先读 `library.displayRules.ruankeSource`，缺失才回落推断**，并在两者冲突时把冲突信息带进返回结构（供设置页显示）。
+
+##### 4A.4.6 ⭐ 档位图例的两句必须配对阅读（PM 提醒，我采纳）
+
+PM 提醒的「口径配对」很关键，我把它固化为方案里的读法指引：
+
+```
+extended：「名次线内 无 BCMR 评级，被 GRAS/BCSR 收录」
+basic   ：「有 BCMR 评级但低于 A；该评级【可来自名次线外】，本专业按名次线入围」
+        ↑ 两句合起来才完整表达真实语义：**评级可能有，但要看它在不在名次线内。**
+```
+
+**⇒ 建议在设置页「排名口径」区把这两句**相邻展示**（中间加一句「⇒ 合起来读」），避免读者只看其中一句产生误解。**
+
+##### 4A.4.7 A 类 9 所的分类 —— **最终口径（我实测，按「断言式 vs 描述式」划分）**
+
+PM 与我在这一项上反复校准了两轮，最终以「**intro 是否断言式地提到 BCMR 有名次**」为判据（我实测提取每所的 BCMR 分句后逐条判定）：
+
+| 类别 | 所数 | 院校 | intro 的 BCMR 片段 |
+|---|---|---|---|
+| **★ 断言式矛盾**（明写名次 **+ 档位**） | **6** | 0812 齐鲁工业大学(#93 A档)、重庆邮电大学(#45 A档)、安徽大学(#50 A档)、南京邮电大学(#45 A档)、南京信息工程大学(#61 A档)；0839 海南大学(#41 B+档) | `BCMR2026 全国第 45（A 档）` |
+| **◐ 断言式（明写名次，无档位字样）** | **2** | 0810 广东工业大学(#43)、宁波大学(#39) | `BCMR2026 全国第 43、BCSR2025 全国第 30` |
+| **○ 仅描述性**（说「未进入前 30」） | **1** | 0839 广州大学 | `BCMR2026 该专业未进入软科榜单前 30（证据库 bcmr 为 null）` |
+| **合计** | **9** | **9 所的 tier 标签全错**（无论哪种矛盾形式） | — |
+
+**⇒ 精确表述（我与 PM 的最终共识）**：
+- **8 所的 intro 断言式地提到 BCMR 有名次**（6 所带档位字样 + 2 所不带）
+- **1 所（广州大学）的 intro 措辞特殊**（「未进入前 30」），不属「静默无提及」
+- **9 所的 tier 标签全错**
+
+**⇒ 对 P2-a 的意义**（PM 已写入 §4.6）：P2-a 实施后 **A 类 9 所必须同步升档**（tier 标签全错），**B 类 34 所不动**。
+
+**⭐ 两个数字口径必须分清（PM 特别强调，我确认）**：
+
+| 口径 | 数字 | 用途 |
+|---|---|---|
+| **P2-a 的升档范围** | **9 所**（6★ + 2◐ + 1○，tier 标签全错） | ⭐ **验收清单用这个数**，且须写成 `expect(升档院校数).toBe(9)` 精确形式 |
+| 「intro 与 tooltip 矛盾的表现形式」 | 6 字面 / 2 仅名次 / 1 描述性 | 只用于**排文案复核的优先级**，不是升档范围 |
+
+**⇒ 写成「升档 6 所」会漏 3 所（0810 的 2 所 + 广州大学）；写成「升档所有 extended」会误伤 B 类 34 所。**
+
+**⭐ 关键区分（避免混淆）**：
+- **「intro 是否与 tooltip 矛盾」** → 8 所断言式 + 1 所描述性 = 9 所都有某种形式的不一致
+- **「tier 标签是否为假」** → **9 所全是**（与 intro 矛盾的形式不影响标签本身为假）
+
+⇒ **P2-a 的验收清单用「9 所」这个数**（标签全错）；「6/2/1」只是描述矛盾**表现形式**的分类，用于写文案复核时的优先级。
+
 ### 4A.3 P2 的最终边界（PM 已签字，本轮不执行）
 
 | # | 事项 | PM 签字 | 我的补充 |
 |---|---|---|---|
 | **P2-a** | 全局口径统一为**全量** | ✅ 签字，本轮不执行 | ⚠️ **实施时需连带处理两件事**（PM 已提第一条）：① **A 类 9 所必须同步升档**；② **0839 的 10 所 intro 文案**「未进入软科榜单前 30（证据库 bcmr 为 null）」需复核（P2-a 后不准确） |
 | **P2-c-a** | 0810 的 GRAS 编号统一到 mainland 连续序号 | ✅ 签字，本轮不执行 | ⚠️ **红线我确认**：只改**存储**，**不改 `deriveChinaMainlandOrder` 的派生逻辑**（那是改「真值生成规则」，属另一议题） |
-| — | 阶段二新增专业**默认口径** | ✅ **默认「全量」** | ⚠️ **必须显式声明**：PM 建议在 `disciplines.json` 加 `derivationMode: 'full' \| 'truncated'` —— **我赞同并补充一条**：该字段应与 `ruankeSource` 一起成为**专业条目的标准字段**，且**同步链的 `storedMax` 逻辑要读它**（否则同步链仍靠「存储形态恰好是全量」隐式判断，将来无法区分「刻意全量」与「忘了截断」） |
+| — | 阶段二新增专业**默认口径** | ✅ **默认「全量」**（= 方案 D 下新专业的形态） | ⚠️ **⭐ 已按 PM v3 Q14 修正**：PM **撤回**了 `derivationMode: 'full' | 'truncated'` 的建议（存储形态是**派生实现细节**，由同步链按存储形态自动识别，再暴露一个正交维度**只增加漂移面而不增加信息**）。**保留的唯一要求**：阶段二新增专业时**必须在 `disciplines.json` 显式写 `ruankeSource`（'bcsr'/'bcmr'，不许缺省）**，且**不得在代码里出现第二份声明**（§5.3.2） |
 
 **⭐ 我给阶段二的一条硬规则**（源自本轮三次踩坑）：
 
@@ -1759,7 +1997,7 @@ graph LR
 | **负责角色** | QA（主力承担，工程师不碰这 4 个测试文件） |
 | **依赖** | **T03 已完成 ✅**（数据稳定，语义失败已清零） |
 | **优先级** | **P0** |
-| **状态** | 🟡 **T03 落地后：17 个失败，全部是过期断言，零语义失败**（我实测 01:30）<br>🟡 §4.4 的逐行改法表已按**当前精确行号**更新（17 行 = 17 个失败，一一对应） |
+| **状态** | 🟢 **✅ 已完成 —— 我实测：2026-11-01 01:56 全量测试 **1 failed / 2010 passed / 2011 total**（36 → 26 → 17 → **1**）<br>🟡 **仅剩 1 处**：`tests/qa/qa-v4-discipline-migration.test.ts:237` 的硬编码 `['0810','0812','0816','0839']` —— **就是 §4.4③ 列的那一行**，改法见下表（改为「≥4 个专业」不变量 + 「库文件必须存在」断言） |
 | **产出文件** | ① `tests/ranking-sync.test.ts`（改 8 处）<br>② `tests/ranking-sync-main.test.ts`（改 8 处）<br>③ `tests/qa/qa-v4-discipline-migration.test.ts`（改 1 处）<br>④ `tests/qa/qa-v4-library-data.test.ts`（改 4 张表 —— **当前绿但地雷**）<br>⑤ `tests/v4-tier-derive.test.ts`（改 2 处 —— 地雷）<br>⑥ `tests/v4-library-revision.test.ts`（改 2 处 —— 地雷）<br>⑦ `tests/qa/qa-v4-legacy-real-entry.test.ts`（改 1 处 —— 地雷）<br>⑧ `tests/qa/qa-v4-school-options.test.ts`（改 1 处 —— 地雷）<br>⑨ **`tests/qa/qa-v4-ipc-disc.test.ts`（🚫 绝对不改）** |
 | **动作** | ① 按 §4.4 的**逐行改法表**执行（每处都标了「① 动态 / ② 保留 / ③ 不变式」分类）<br>② 按 §4.5 清理 4 个「当前绿但地雷」文件<br>③ ⚠️ **`qa-v4-ipc-disc.test.ts` 一行都不改** —— 实测 0 处硬编码专业码，改它零收益高风险<br>④ ⚠️ **区分「过期断言」与「语义失败」**：<br>　- 过期断言（数量写死）→ 改动态<br>　- 语义失败（`ok=false` / 「14 所档位变化」）→ **T03 修完自然转绿；若仍红，先复核它守的是不是真不变量**，绝不能改成迁就当前行为<br>⑤ 每处**保留**的硬编码旁加注释「这是不变量，因为…」（如「0839 选信息安全 080904K 是用户 2026-10-19 拍板」）<br>⑥ **新增不变式断言**（治本）：<br>　- `RANKING_ENDPOINTS` 的 code 集合 == `disciplines.json` 的 code 集合<br>　- 有 BCSR 端点的专业，`bcsrSubjCode === code`<br>　- `majorCode !== bcsrSubjCode`（两套码不可混用）<br>　- 每个专业的 `library` 文件真实存在<br>　- 每个专业 `schools.length === counts.total`<br>　- **每个专业的 `ruanke.year` 取值集合唯一**（口径以专业为单位，防 §2.3 的口径分裂复发）<br>　- **每个院校条目的 `strengths` / `links` 必须是数组**（防 §3.5 的 null 崩溃复发）<br>   ⑦ **新增「专业数不写死」的验证**：人工往夹具加一个假专业 → 除该专业自身断言外全部仍绿 |
 | **验收标准** | ① `grep -rn "\['0810','0812','0839','0816'\]" tests/` → **0 命中**<br>② `npm run test:d-drive` → **failed = 0**（总数随并发新增文件变化，以输出为准，勿只看退出码）<br>③ `git diff tests/qa/qa-v4-ipc-disc.test.ts` → **空**<br>④ §4.5 的 4 个地雷文件全部动态化（`SPECS` / `CODES` / `ALL_CODES` / `for (const code of [...])` 均不再写死专业码）<br>⑤ 人工加假专业 → 全部测试仍绿（除该专业自身）<br>⑥ 每处保留的硬编码旁都有「为什么这是不变量」的注释<br>⑦ §6.6 的 6 条新增不变式断言全部就位<br>⑧ **⚠️ `338`/`359` 两处必须用「对应榜的端点数」而非「URL 总数」** —— 否则测试会「绿但没测到东西」 |
@@ -1787,8 +2025,8 @@ graph LR
 | **依赖** | **T01/T02/T03/T04 的**脚本修复**必须完成**（否则新专业会继承全部缺陷）；但**具体专业的加数据可与 T05 并行** |
 | **优先级** | **P1**（PM 拍板新增 4-6 个工学专业） |
 | **产出文件** | ① `public/disciplines.json`（+N 条）<br>② `public/discipline-rankings.json`（+N 条，自动）<br>③ `public/universities-<code>.json`（×N，自动）<br>④ `docs/evidence/raw-` / `phase1-` / `skeleton-`（×N）<br>⑤ `src/lib/rankingSync.ts`（`RANKING_ENDPOINTS` + `EXCLUSIONS`）<br>⑥ `src/lib/discipline.ts`（`GRAS_NEAREST_NEIGHBOR`，仅 0809/0807/0814 需要）<br>⑦ `docs/evidence/fourth-round-evaluations.json`（补档位来源） |
-| **动作** | ① **★ 阶段二抓榜的强制前置步骤（PM 签字）：先跑 `scripts/verify-subject-codes.mjs`（已存在）校验一级学科码 → 再落四份注册表快照（§5.4.1）→ 最后定码** —— **禁止任何形式的「按码推导码」**（我本轮因此栽过两次，PM 已纠正）<br>　**四份快照**：`bcsr-subjects.json`（103 条）/ `bcmr-majors.json`（**944 条，树形必须展平**）/ `gras-subjects.json`（57 条）/ **`discipline-code-registry.json`（PM 新增采纳）**<br>　**第 4 份的格式**（PM 建议，我采纳）：`{ code, name, bcsr: {count, champion}, bcmr: {majorCode, count, champion}, gras: {asCode, exact: bool, nearest} }`<br>　⚠️ **`verify-subject-codes.mjs` 不是可选校验，是「开跑前必过」的闸门** —— 它读的是软科接口自返的 `data.subjCategory`（软科自己维护的国标学科目录），不依赖任何外部记忆<br>② **采用 PM v3 的最终清单（§5.6，三码全部实测）**：<br>　- 第一批 **0802 机械**（115 / `080201` 71 / AS0201）+ **0814 土木**（83 / `081001` 273 / AS0211）<br>　- 第二批 **0805 材料**（122 / `080401` 136 / AS0213）+ **0830 环境**（103 / `082501` 26 / AS0216）<br>　- 第三批 **0807 动力**（53 / `080501` 106 / 最近邻 AS0215）+ **0809 电子**（63 / `080702` 94 / 最近邻 AS0214）<br>　- 备选 **0817 化学**（90 / `081301` 175 / 名字近似 AS0212）<br>　- ⚠️ **0803 = 光学工程，不是土木**（土木是 0814）；**0805 的码是 080401**（080501 是能源与动力工程）<br>③ **口径**：阶段二新专业**默认「全量」**（PM 签字），且**须在 `disciplines.json` 显式声明 `derivationMode: 'full' | 'truncated'`** —— 不得靠「存储形态恰好是全量」隐式决定<br>④ **cutoff 退化分支**做成 `derive-new-disciplines.mjs` 的**显式逻辑**（扫到榜底仍 < 50 → 标记 `scaleLimited` + note + scope.statement），**不许硬编码**（本轮 7 个候选 BCSR 均 ≥ 50，不触发，但须实现为兜底）<br>⑤ 每个专业**人工撰写** 6 条 `fieldDirections`，且**断言不与 `src/data/fieldDirections.ts` 的 6 条重合**（PM 已采纳我的建议）<br>⑥ `EXCLUSIONS` 名单**须在库文件落盘前定稿**（PM 定标准 → 工程师初筛 → PM 终审签字）；**未定稿 ⇒ 拒绝写盘**（硬校验）<br>⑦ `rankingPolicy.selection` / `statement` 同步扩写<br>⑧ 每个专业走 §5.3 的 12 步 SOP |
-| **验收标准** | ① 每个新专业：双口径复算 == 落盘（与 T03 同一标准）<br>② 零差异 dry-run 仍为「零差异」（方案 D：跟随各专业存储形态）<br>③ 每个新专业的 `EXCLUSIONS` 有 PM 签字记录<br>④ **双榜专业（0807 / 0809 / 0817）的 `GRAS_NEAREST_NEIGHBOR` 已补**，且**文案不含无源断言**（如 `worldNo1_2026` 为 null 时不得写「全球第 1 = XXX」）<br>④ⓐ ⭐ **新专业的 `disciplines.json` 条目必须含 `ruankeSource` + `derivationMode` 两个字段**（PM 签字的「显式声明」要求）<br>④ⓑ ⭐ **四份注册表快照已落盘到 `docs/evidence/`**，且条数校验通过（BCSR 103 / BCMR 944 / GRAS 57）<br>④ⓒ ⭐ **`discipline-code-registry.json` 覆盖全部候选**（含 `exact: bool` 与 `nearest` 字段）<br>④ⓓ ⭐ **`node scripts/verify-subject-codes.mjs` 对全部候选返回「码↔名一致」**（抓榜前置闸门）<br>④ⓔ ⭐ **三级口径标注**（PM 采纳）：精确 / 最近邻 / 名字近似 —— 0817 标为「名字近似」<br>⑤ 每个新专业的 `fieldDirections` 6 条、各专业独立、**不含通信方向**<br>⑥ **T04 的测试全部动态化 → 新增专业**不需改任何测试**即全绿<br>⑦ `npm run typecheck` 0 error + `npm run test:d-drive` 全绿 |
+| **动作** | ① **★ 阶段二抓榜的强制前置步骤（PM 签字）：先跑 `scripts/verify-subject-codes.mjs`（已存在）校验一级学科码 → 再落四份注册表快照（§5.4.1）→ 最后定码** —— **禁止任何形式的「按码推导码」**（我本轮因此栽过两次，PM 已纠正）<br>　**四份快照**：`bcsr-subjects.json`（103 条）/ `bcmr-majors.json`（**944 条，树形必须展平**）/ `gras-subjects.json`（57 条）/ **`discipline-code-registry.json`（PM 新增采纳）**<br>　**第 4 份的格式**（PM 建议，我采纳）：`{ code, name, bcsr: {count, champion}, bcmr: {majorCode, count, champion}, gras: {asCode, exact: bool, nearest} }`<br>　⚠️ **`verify-subject-codes.mjs` 不是可选校验，是「开跑前必过」的闸门** —— 它读的是软科接口自返的 `data.subjCategory`（软科自己维护的国标学科目录），不依赖任何外部记忆<br>② **采用 PM v3 的最终清单（§5.6，三码全部实测）**：<br>　- 第一批 **0802 机械**（115 / `080201` 71 / AS0201）+ **0814 土木**（83 / `081001` 273 / AS0211）<br>　- 第二批 **0805 材料**（122 / `080401` 136 / AS0213）+ **0830 环境**（103 / `082501` 26 / AS0216）<br>　- 第三批 **0807 动力**（53 / `080501` 106 / 最近邻 AS0215）+ **0809 电子**（63 / `080702` 94 / 最近邻 AS0214）<br>　- 备选 **0817 化学**（90 / `081301` 175 / 名字近似 AS0212）<br>　- ⚠️ **0803 = 光学工程，不是土木**（土木是 0814）；**0805 的码是 080401**（080501 是能源与动力工程）<br>③ **口径**：阶段二新专业**默认「全量」**（PM 签字，= 方案 D 下新专业的形态）。**⭐ 显式声明的字段只有 `ruankeSource`（`'bcsr'`/`'bcmr'`，**不许缺省**）** —— PM v3 已撤回 `derivationMode` 建议（存储形态是派生实现细节，由同步链按存储形态自动识别）。⚠️ `ruankeSource` **必须填在 `public/disciplines.json` 的专业条目里**（目录是唯一真值），脚本 `META[code].ruankeSource` 改为从目录读或加一致性断言<br>④ **cutoff 退化分支**做成 `derive-new-disciplines.mjs` 的**显式逻辑**（扫到榜底仍 < 50 → 标记 `scaleLimited` + note + scope.statement），**不许硬编码**（本轮 7 个候选 BCSR 均 ≥ 50，不触发，但须实现为兜底）<br>⑤ 每个专业**人工撰写** 6 条 `fieldDirections`，且**断言不与 `src/data/fieldDirections.ts` 的 6 条重合**（PM 已采纳我的建议）<br>⑥ `EXCLUSIONS` 名单**须在库文件落盘前定稿**（PM 定标准 → 工程师初筛 → PM 终审签字）；**未定稿 ⇒ 拒绝写盘**（硬校验）<br>⑦ `rankingPolicy.selection` / `statement` 同步扩写<br>⑧ 每个专业走 §5.3 的 12 步 SOP |
+| **验收标准** | ① 每个新专业：双口径复算 == 落盘（与 T03 同一标准）<br>② 零差异 dry-run 仍为「零差异」（方案 D：跟随各专业存储形态）<br>③ 每个新专业的 `EXCLUSIONS` 有 PM 签字记录<br>④ **双榜专业（0807 / 0809 / 0817）的 `GRAS_NEAREST_NEIGHBOR` 已补**，且**文案不含无源断言**（如 `worldNo1_2026` 为 null 时不得写「全球第 1 = XXX」）<br>④ⓐ ⭐ **新专业的 `disciplines.json` 条目必须含 `ruankeSource` 字段（`'bcsr'`/`'bcmr'`，**不许缺省**）** —— PM 签字的「显式声明」要求；`derivationMode` 已撤回（PM v3 Q14）<br>④ⓑ ⭐ **四份注册表快照已落盘到 `docs/evidence/`**，且条数校验通过（BCSR 103 / BCMR 944 / GRAS 57）<br>④ⓒ ⭐ **`discipline-code-registry.json` 覆盖全部候选**（含 `exact: bool` 与 `nearest` 字段）<br>④ⓓ ⭐ **`node scripts/verify-subject-codes.mjs` 对全部候选返回「码↔名一致」**（抓榜前置闸门）<br>④ⓔ ⭐ **三级口径标注**（PM 采纳）：精确 / 最近邻 / 名字近似 —— 0817 标为「名字近似」<br>⑤ 每个新专业的 `fieldDirections` 6 条、各专业独立、**不含通信方向**<br>⑥ **T04 的测试全部动态化 → 新增专业**不需改任何测试**即全绿<br>⑦ `npm run typecheck` 0 error + `npm run test:d-drive` 全绿 |
 
 ---
 
@@ -1813,8 +2051,7 @@ graph LR
 | **负责角色** | 工程师 |
 | **依赖** | **T00**（可与 T01/T02/T04/T07 并行 —— 但 `src/lib/discipline.ts` 与 T04 的测试文件不重叠，可并行） |
 | **优先级** | **P1**（PM 裁定；但因涉及 `src/lib/discipline.ts` 签名变更，建议随 T04 一并落地，避免两次改同一文件） |
-| **状态** | 🟢 **已实现并通过我的实测**（2026-11-01 01:52）：签名已改为 `tierText(t, catalog?)`（正是我推荐的选项③），调用链 `SettingsView:1758 → tierRuleText(catalog) → UniversityLibrarySettings:656` 已打通<br>🔴 **剩余**：**`rankingPolicy.tier.basic` 的文案对 0811 的 4 所院校说假话**（详见 §4A.2）—— 需改为「该评级**可来自名次线外**，本专业按名次线入围」 |
-| **状态** | 🟢 **已实现并通过我的实测**（2026-11-01 01:50）：配置落在 **`universities-*.json` 的 `displayRules.ruankeSource`**（我原推荐放 `disciplines.json`，**已撤回** —— `rules` 通道现成、缺省天然向后兼容，详见 §4A.1）<br>🔴 **剩余**：`assemble-new-libraries.mjs` 落盘前加一条「`displayRules.ruankeSource` 必须 == `META[code].ruankeSource`」的自检断言（防阶段二漂移） |
+| **状态** | 🟢 **已实现并通过我的实测**（2026-11-01 01:52）：签名已改为 `tierText(t, catalog?)`（正是我推荐的选项③），调用链 `SettingsView:1758 → tierRuleText(catalog) → UniversityLibrarySettings:656` 已打通<br>🟡 **`disciplines.json` 的 `basic` 文案已按我的建议改好**（我实测：「该评级**可来自名次线外**，本专业按名次线入围」⇒ 对 0811 的 4 所院校成立）<br>🔴 **剩余 2 项**：① ⭐ **`tierText()` 的兜底文案与目录已分叉（2/5 档）** —— `basic` 兜底仍是旧假文案、`extended` 兜底少了后半句（详见 §4A.4.4）② 兜底文案收敛到 `Record` 常量 + 加「兜底 == 目录」的一致性测试断言 |
 | **产出文件** | ① `public/disciplines.json`（专业条目加 `ruankeSource` / `ruankeLabel`）<br>② `src/types.ts`（`Discipline` 接口加两个可选字段）<br>③ `electron/universityService.ts`（`buildBadges` 措辞按口径推导）<br>④ `src/components/v3/UniversityLibrarySettings.tsx`（列头动态化）<br>⑤ `src/components/SettingsView.tsx`（若列头在设置页也需同步） |
 | **动作** | ① **配置单一真值**：`disciplines.json` 的专业条目加 `ruankeSource: 'bcsr' \| 'bcmr'`（PM 已签字，见 §4A.1）<br>　- 0808/0811/0810/0812/0839/0816 = `'bcsr'`；1401 = `'bcmr'`<br>　- ⚠️ **同时检查 `scripts/assemble-new-libraries.mjs` 的 `META[code].ruankeSource`** —— 那是**脚本内的第二份真值**，须改为从目录读，或加一条断言「两者必须一致」<br>② **徽章文本**（`electron/universityService.ts:161`）：<br>　- `bcsr` → `软科第 N · 前X%`（**维持现状，不改**）<br>　- `bcmr` → `软科专业榜第 N`（**无数值段** —— BCMR 接口无 `rankPctTop`）<br>　- ⚠️ **不得写 `if (code === '1401')`** —— 阶段二新增的 BCMR 口径专业同样需要正确措辞<br>③ **`buildBadges()` 需要拿到口径**：当前签名 `buildBadges(uni, rules?)` 的 `rules` 是库级 `displayRules` ⇒ **把 `ruankeSource` 并入 `rules`** 传入<br>④ **表格列头**（`UniversityLibrarySettings.tsx:986` 的硬编码「软科 2025」）：<br>　- `bcsr` → `软科 2025 学科榜`；`bcmr` → `软科 2026 专业榜`<br>⑤ **`tierShort()` 不动**（表格列的短标签「核心/标准/达标/101计划/扩展」保持现状） |
 | **验收标准** | ① 1401 的院校卡片徽章显示「**软科专业榜第 N**」（实测当前是「软科第 N」，与 0810 逐字相同 ⇒ 歧义）<br>② 1401 的院校库表格列头显示「**软科 2026 专业榜**」（实测当前硬编码「软科 2025」⇒ 与数据年份不符）<br>③ 0808/0811/0810/0812/0839/0816 的徽章与列头**逐字不变**（「软科第 N · 前X%」/「软科 2025 学科榜」）<br>④ **grep 全 `src/` + `electron/` 无 `code === '1401'` 之类的专业码硬编码分支**<br>⑤ 徽章的 `kind: 'ruanke'` 不变（badge type 不变、只改 text）⇒ 现有 badge 渲染逻辑零改动<br>⑥ `disciplines.json` 与 `assemble-new-libraries.mjs` 的 `ruankeSource` **一致性断言**就位（不一致即失败）<br>⑦ `npm run typecheck` 0 error |
