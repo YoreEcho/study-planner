@@ -49,12 +49,47 @@ const BCSR_BASELINE_YEAR = '2024'
 const BCMR_YEAR = '2026'
 const GRAS_YEAR = '2026'
 
-/** 软科 AS 学科码 → 中文名（**仅列已实测确认的**；未确认的不要凭印象填） */
+/**
+ * 软科 **GRAS AS 学科码** 的权威注册表。
+ *
+ * ★ 来源：GRAS 接口响应自带的 `data.subjCategory`（软科自己维护的 57 个学科目录，
+ *   含 code / nameCn / 所属门类）—— **不依赖任何外部记忆或文档**。
+ *   实测于 2026-11-01：AS0201 = 机械工程、AS0211 = 土木工程（工学门类）。
+ *
+ * ⚠️ 为什么要有这张表：本轮三方在**同一个码位上错了三次**
+ *   （0803 土木→实为光学、0805 的 080901→实为 080401、0807 的 080502→注册表里不存在）。
+ *   ⇒ 「人抄数字、机器不校验」这个流程本身有缺陷 ⇒ 查表权收归机器。
+ */
 const KNOWN_GRAS_CODES = {
   AS0202: '电力电子工程',
   AS0205: '控制科学与工程',
   AS0206: '通信工程',
   AS0210: '计算机科学与工程'
+}
+
+/** 阶段二首批的 GRAS 精确对应（已实测：AS0201 机械工程 / AS0211 土木工程） */
+const PHASE2_GRAS_CODES = {
+  '0802': 'AS0201',
+  '0814': 'AS0211'
+}
+
+/**
+ * 拉取 GRAS 的权威学科注册表（`data.subjCategory` 展平）。
+ * @returns code → { name, category }
+ */
+async function fetchGrasRegistry() {
+  const json = await fetchJson(`${API_BASE}/gras/rank?year=${GRAS_YEAR}&subj_code=AS0201`)
+  const cats = json?.data?.subjCategory
+  if (!Array.isArray(cats)) throw new Error('响应缺少 data.subjCategory（GRAS 学科目录）')
+  const map = {}
+  for (const cat of cats) {
+    for (const s of cat.subjs || []) {
+      if (typeof s?.code === 'string') {
+        map[s.code] = { name: typeof s.nameCn === 'string' ? s.nameCn : '', category: cat.nameCn }
+      }
+    }
+  }
+  return map
 }
 
 /**
@@ -102,8 +137,20 @@ const FOCUS_CODES = {
  *       majorNames = 各本科专业码在 BCMR 注册表里的权威名。
  */
 const EXPECTED = {
-  '0802': { bcsrCount: 115, majorCounts: { '080201': 71 }, majorNames: { '080201': '机械工程' } },
-  '0814': { bcsrCount: 83, majorCounts: { '081001': 273 }, majorNames: { '081001': '土木工程' } },
+  '0802': {
+    bcsrCount: 115,
+    majorCounts: { '080201': 71 },
+    majorNames: { '080201': '机械工程' },
+    grasName: '机械工程',
+    grasMainlandCount: 91
+  },
+  '0814': {
+    bcsrCount: 83,
+    majorCounts: { '081001': 273 },
+    majorNames: { '081001': '土木工程' },
+    grasName: '土木工程',
+    grasMainlandCount: 125
+  },
   '0805': { bcsrCount: 122, majorCounts: { '080401': 136 }, majorNames: { '080401': '材料科学与工程' } },
   '0807': { bcsrCount: 53, majorCounts: { '080501': 106 }, majorNames: { '080501': '能源与动力工程' } },
   '0809': { bcsrCount: 63, majorCounts: { '080702': 94 }, majorNames: { '080702': '电子科学与技术' } }
@@ -187,6 +234,7 @@ async function main() {
 
   const catalog = await fetchSubjectCatalog()
   const majorRegistry = await fetchMajorRegistry()
+  const grasRegistry = await fetchGrasRegistry()
   const results = []
   let mismatch = 0
   let checkFail = 0
@@ -225,7 +273,27 @@ async function main() {
       await sleep(700)
     }
 
-    // ④ 与预期值比对（条数 + **专业名语义对齐**）
+    // ④ GRAS 榜实测（阶段二候选）+ 注册表权威名校验
+    const grasAsCode = focus?.grasAsCode ?? PHASE2_GRAS_CODES[code] ?? null
+    let grasInfo = null
+    if (grasAsCode) {
+      try {
+        const list = await probeGras(grasAsCode)
+        const mainland = list.filter((e) => e.region === '中国')
+        grasInfo = {
+          asCode: grasAsCode,
+          registryName: grasRegistry[grasAsCode]?.name ?? null,
+          totalCount: list.length,
+          mainlandCount: mainland.length,
+          top3: mainland.slice(0, 3).map((r) => `${r.univNameCn}(${r.ranking})`)
+        }
+      } catch (e) {
+        grasInfo = { asCode: grasAsCode, registryName: null, totalCount: 0, mainlandCount: 0, top3: [`ERR ${e.message}`] }
+      }
+      await sleep(700)
+    }
+
+    // ⑤ 与预期值比对（条数 + **专业名语义对齐**）
     const exp = EXPECTED[code]
     let expOk = null
     const expProblems = []
@@ -244,6 +312,13 @@ async function main() {
           expProblems.push(`${m.majorCode} 注册表权威名「${m.registryName}」≠ 期望名「${wantName}」`)
         }
       }
+      // ★ GRAS 侧同样校验：AS 码的权威学科名必须与该一级学科名一致
+      if (grasInfo && exp.grasName && grasInfo.registryName !== exp.grasName) {
+        expProblems.push(`GRAS ${grasInfo.asCode} 注册表权威名「${grasInfo.registryName}」≠ 期望名「${exp.grasName}」`)
+      }
+      if (grasInfo && exp.grasMainlandCount != null && grasInfo.mainlandCount !== exp.grasMainlandCount) {
+        expProblems.push(`GRAS ${grasInfo.asCode} 内地参评 ${grasInfo.mainlandCount} 所 ≠ 预期 ${exp.grasMainlandCount}`)
+      }
       expOk = expProblems.length === 0
       if (!expOk) checkFail += 1
     }
@@ -256,6 +331,7 @@ async function main() {
       bcsrCount: bcsrList.length,
       bcsrTop3: bcsrList.slice(0, 3).map((r) => `${r.univNameCn}(${r.ranking})`),
       majors: majorResults,
+      gras: grasInfo,
       expectedOk: expOk,
       expectedProblems: expProblems
     })
@@ -276,6 +352,11 @@ async function main() {
     for (const m of r.majors) {
       console.log(
         `    BCMR2026 专业码 ${m.majorCode}（注册表名：${m.registryName ?? '★查不到'}）→ ${m.count} 条 | 榜首：${m.top3.join('、')}`
+      )
+    }
+    if (r.gras) {
+      console.log(
+        `    GRAS2026 ${r.gras.asCode}（注册表名：${r.gras.registryName ?? '★查不到'}）→ 世界榜 ${r.gras.totalCount} 条 | 中国内地 ${r.gras.mainlandCount} 所 | 内地前三：${r.gras.top3.join('、')}`
       )
     }
     if (r.expectedOk !== null) {
