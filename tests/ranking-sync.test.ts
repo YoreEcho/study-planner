@@ -1136,7 +1136,9 @@ describe('第二轮·三榜 ranking 类型不一致的归一化', () => {
     expect(applySchoolAlias('中国人民解放军国防科技大学')).toBe('国防科技大学')
     expect(applySchoolAlias('东北大学（沈阳）')).toBe('东北大学')
     expect(applySchoolAlias('清华大学')).toBe('清华大学')
-    expect(Object.keys(SCHOOL_ALIASES)).toHaveLength(5)
+    // ★ 6 条：5 条军队院校长名映射 + 1 条改名实体（解放军理工大学 → 陆军工程大学，0814 土木工程 = A-）
+    expect(Object.keys(SCHOOL_ALIASES)).toHaveLength(6)
+    expect(applySchoolAlias('解放军理工大学')).toBe('陆军工程大学')
 
     expect(normalizeBcmr({ code: 200, data: { rankings: [{ univNameCn: '中国人民解放军国防科技大学', ranking: 1 }] } })[0].school).toBe('国防科技大学')
     expect(normalizeBcsr({ code: 200, data: { rankings: [{ univNameCn: '东北大学（沈阳）', ranking: 1 }] } })[0].school).toBe('东北大学')

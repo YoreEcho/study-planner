@@ -1,0 +1,361 @@
+{
+  "schemaVersion": 2,
+  "title": "阶段二首批 · 既有 7 专业基线指纹（回归对比用）",
+  "generatedAt": "2026-11-01",
+  "generatedBy": "QA · 严过关（software-qa-engineer）",
+  "repoRoot": "D://ForeEcho//WorkBuddy//2026-09-29-16-41-32//study-planner",
+  "gitHead": "7a34910",
+  "prdVersion": "v1.3（docs/phase2-首批-增量需求.md，832 行 / 26 条 P0）",
+  "note": [
+    "★ 本文件是「既有 7 专业零变化」这条回归红线的**逐字节判据**。",
+    "  比逐字段断言更强、更省事：工程师交付后重新计算本文件的 SHA-256，",
+    "  与此处的记录逐项比对即可确认「零变化」，无需人工 diff 数百条院校条目。",
+    "★ 「零变化」的含义是**字节级相同**，不是「语义等价」——",
+    "  即便只是 updatedAt / revision 之类的无关字段被改写，本对比也会变红。",
+    "  这是刻意的：任何对既有库文件的写入都属于未签字的数据变更，应当被拦下。",
+    "⚠️ `mustNotChange` = 逐字节冻结；`mustChange` = 本轮本就要改，只做「原有条目不得被改写」的检查。",
+    "⚠️ `docs/evidence/fourth-round-evaluations.json` **不在 mustNotChange 里**：",
+    "   PRD v1.3 §5.5 P0-23 定稿「0814 = 94 所、只保留教育部原文用名」，",
+    "   但主理人另有一版「双键 95 所」的指示 ⇒ 该文件是否变更**取决于最终裁定**。",
+    "   ⇒ 对它改用**结构化判据** `fourthRoundPerDiscipline`：",
+    "     「每专业的 schools 映射（0814 排除别名键后）逐字不变」",
+    "     「若存在别名键，其档位必须与权威键相同」",
+    "   ⇒ 这样无论落到 94 还是 95，判据都成立且都有鉴别力。"
+  ],
+  "baselineCatalog": {
+    "note": "交付前的专业目录状态。用于「交付前闸门」——闸门只允许处于这个状态或已完整交付，不允许中间态。",
+    "disciplineCodes": [
+      "0808",
+      "0810",
+      "0811",
+      "0812",
+      "0816",
+      "0839",
+      "1401"
+    ],
+    "count": 7,
+    "defaultCode": "0810",
+    "orderMax": 7
+  },
+  "mustNotChange": [
+    {
+      "path": "public/universities-0810.json",
+      "sha256": "155809f4b18f2c20841619fd5beb15de5af08a55e6693606b30a4547769f7fde",
+      "bytes": 112026,
+      "why": "既有 7 专业之一：院校库不得有任何字段变化（逐字节判据）"
+    },
+    {
+      "path": "public/universities-0812.json",
+      "sha256": "d66a1765aa539acbcb9e72b0aa119e174d7568bcdaebe446dca5c9f423b507f9",
+      "bytes": 126798,
+      "why": "既有 7 专业之一：院校库不得有任何字段变化（逐字节判据）"
+    },
+    {
+      "path": "public/universities-0839.json",
+      "sha256": "967a341d3f7e786ad45575b334a10c0966f2e76eaa0d6f97b2b4d8310fdfa3a2",
+      "bytes": 136946,
+      "why": "既有 7 专业之一：院校库不得有任何字段变化（逐字节判据）"
+    },
+    {
+      "path": "public/universities-0816.json",
+      "sha256": "c203feaeebf51aa7803d7fb17cf0e72888a3a524580231ee532b352c5f148cb6",
+      "bytes": 121543,
+      "why": "既有 7 专业之一：院校库不得有任何字段变化（逐字节判据）"
+    },
+    {
+      "path": "public/universities-0808.json",
+      "sha256": "42002b062673c0fd24d7093e648807cbd97fec79a5b993b6a9a66675668d9ab6",
+      "bytes": 62510,
+      "why": "既有 7 专业之一：院校库不得有任何字段变化（逐字节判据）"
+    },
+    {
+      "path": "public/universities-0811.json",
+      "sha256": "e8ef900fb275d7a48ec91d67f005a3c8751b5852c70e310f96f31fbbf0eddf0a",
+      "bytes": 68255,
+      "why": "既有 7 专业之一：院校库不得有任何字段变化（逐字节判据）"
+    },
+    {
+      "path": "public/universities-1401.json",
+      "sha256": "e690e72a7ca11c546ae4a6626c1a1ebb5a49ab43ceda6eff3ea696b97cc06c97",
+      "bytes": 54863,
+      "why": "既有 7 专业之一：院校库不得有任何字段变化（逐字节判据）"
+    }
+  ],
+  "mustChange": [
+    {
+      "path": "public/disciplines.json",
+      "sha256": "fd264f79c95d4e4ad39fa560bc48a821fafd0181fab8d676f279ef8e4d381354",
+      "bytes": 7258,
+      "why": "目录要新增 0802 / 0814 两条 + 追加 rankingPolicy.selection 的本批定档说明 ⇒ 必然变",
+      "expectation": "原有 7 条专业条目的字段值不得改变；只允许追加 0802 / 0814 两条与修改 rankingPolicy.selection"
+    },
+    {
+      "path": "public/discipline-rankings.json",
+      "sha256": "cd7a613227f9e20a30dc4ec936690a53b3b7dc433a948a3c03084fb18254fee4",
+      "bytes": 293595,
+      "why": "证据库要新增 0802 / 0814 两个 discipline 节 ⇒ 必然变",
+      "expectation": "原有 7 个 discipline 节（含 selection.phase1.schools 的逐条内容与顺序）不得改变"
+    },
+    {
+      "path": "docs/evidence/bcsr-percentiles.json",
+      "sha256": "b1f3afed2481da7c509d3d4328c58cc199581c3f3a3dd732ecd36b5c69111587",
+      "bytes": 12772,
+      "why": "P0-12 要求补 0802 / 0814 两节 BCSR 原生百分位 ⇒ 必然变",
+      "expectation": "原有 7 节不得改变"
+    },
+    {
+      "path": "public/universities-0802.json",
+      "sha256": null,
+      "bytes": null,
+      "why": "本轮新增（交付前不存在）",
+      "expectation": "新增文件：50 所、phase1Cutoff = 29"
+    },
+    {
+      "path": "public/universities-0814.json",
+      "sha256": null,
+      "bytes": null,
+      "why": "本轮新增（交付前不存在）",
+      "expectation": "新增文件：50 所、phase1Cutoff = 39"
+    },
+    {
+      "path": "docs/evidence/phase1-0802-n29.json",
+      "sha256": null,
+      "bytes": null,
+      "why": "本轮新增（§1.6 指定的定档证据文件）",
+      "expectation": "新增文件：0802 在 N=29 的派生名单与档位统计"
+    }
+  ],
+  "fourthRoundPerDiscipline": {
+    "note": [
+      "「第四轮学科评估名单」的结构化基线（逐专业）。",
+      "schoolsMapSha256 = 键名排序后 `JSON.stringify(schools)` 的 SHA-256 ⇒ 逐条内容与顺序都被覆盖。",
+      "0814 的基线按「排除改名别名键（陆军工程大学）后的 94 条」计算 ⇒ 无论最终是 94（v1.3 定稿）还是 95（双键），这条基线都成立。"
+    ],
+    "aliasKeysExcluded": {
+      "0814": [
+        "陆军工程大学"
+      ]
+    },
+    "disciplines": {
+      "1401": {
+        "keys": 0,
+        "levelCounts": {},
+        "schoolsMapSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      "0808": {
+        "keys": 58,
+        "levelCounts": {
+          "A+": 2,
+          "A": 2,
+          "A-": 4,
+          "B+": 8,
+          "B": 9,
+          "B-": 8,
+          "C+": 10,
+          "C": 7,
+          "C-": 8
+        },
+        "schoolsMapSha256": "e3621747687bbe803751a8daf6c5056b8413d0096434f6bd4dc87b27bfd7a294"
+      },
+      "0811": {
+        "keys": 115,
+        "levelCounts": {
+          "A+": 3,
+          "A": 5,
+          "A-": 8,
+          "B+": 16,
+          "B": 16,
+          "B-": 16,
+          "C+": 18,
+          "C": 15,
+          "C-": 18
+        },
+        "schoolsMapSha256": "e76b798b3259f7624f07f5e8ac56c8e5833899147ab7dbced44424edc4eb9b6b"
+      },
+      "0802": {
+        "keys": 132,
+        "levelCounts": {
+          "A+": 4,
+          "A": 5,
+          "A-": 10,
+          "B+": 18,
+          "B": 21,
+          "B-": 17,
+          "C+": 19,
+          "C": 21,
+          "C-": 17
+        },
+        "schoolsMapSha256": "db4dd2aecb99992394cb499bb6618be636bd6b5d8c2629ab68090a87bf0b5f1b"
+      },
+      "0814": {
+        "keys": 94,
+        "levelCounts": {
+          "A+": 2,
+          "A": 4,
+          "A-": 7,
+          "B+": 13,
+          "B": 14,
+          "B-": 13,
+          "C+": 14,
+          "C": 14,
+          "C-": 13
+        },
+        "schoolsMapSha256": "2fa1016411ca8bd6fcc2db1e48e82e508ed3451ad185dd6764fee9808aae6081"
+      }
+    }
+  },
+  "existingListSizes": {
+    "note": "既有 7 专业的 phase1 名单条数。★ 这是「EXCLUSIONS 不得被实现成自动规则」最直接的可观测证据 —— 若误引入「单腿即剔」等自动规则，这七个数会集体缩水（0810 −24 / 0816 −28 / 0839 −35 = 87 所被静默剔除）。",
+    "fromEvidence": {
+      "1401": 40,
+      "0810": 51,
+      "0812": 51,
+      "0839": 50,
+      "0816": 50,
+      "0808": 51,
+      "0811": 51
+    },
+    "fromLibrary": {
+      "1401": 40,
+      "0810": 51,
+      "0812": 51,
+      "0839": 50,
+      "0816": 50,
+      "0808": 51,
+      "0811": 51
+    },
+    "mustEqual": true
+  },
+  "baselineFacts": {
+    "note": "「既有 7 专业」的关键实测事实。这些是**绝对数基线**——P0-4b 的别名归一改动不得让它们下降。",
+    "fourthRoundMatchedBaseline": {
+      "1401": 0,
+      "note": "P0-4b ④ 的绝对数护栏（QA 已独立复算，与主理人实测一致）：别名归一机制改动后，这三个数不得变化。",
+      "0808": 42,
+      "0811": 49
+    },
+    "libraryFieldKeyBaseline": {
+      "note": "院校条目的 18 键契约（与 0810 基线逐字一致，含顺序）。任何新增/删除/改名/换序都会让字段契约断言变红。",
+      "count": 18,
+      "keys": [
+        "id",
+        "name",
+        "enName",
+        "motto",
+        "location",
+        "inRotation",
+        "disciplineLevel",
+        "qsRank",
+        "qsRankBand",
+        "brand",
+        "colorSource",
+        "colorCalibrated",
+        "intro",
+        "strengths",
+        "links",
+        "notes",
+        "ruanke"
+      ]
+    },
+    "exclusionsBaseline": {
+      "note": "既有 EXCLUSIONS（src/lib/rankingSync.ts 的代码常量）。本轮「一条不改、不重审」——这是 P0-5 ③ 与 PRD §3.8.2 的直接判据。",
+      "0810": [
+        "南方科技大学",
+        "同济大学",
+        "中南大学",
+        "暨南大学",
+        "上海科技大学",
+        "郑州大学"
+      ],
+      "0812": [
+        "南方科技大学",
+        "北京工业大学",
+        "福州大学",
+        "广州大学",
+        "香港中文大学（深圳）",
+        "郑州大学"
+      ],
+      "0839": [
+        "中央财经大学"
+      ],
+      "0811": [
+        "北京大学",
+        "复旦大学"
+      ]
+    },
+    "identityPoolMultiValue": {
+      "note": [
+        "★ 按 **id** 分组（P0-22 的硬要求：用归一化校名做 key 会把「中国矿业大学（北京）」与「中国矿业大学」合并 ⇒ 假的「跨库多值」）后的实测多值清单。",
+        "⚠️ PRD v1.3 P0-22 写的是「location 多值 4 所、enName 多值 0 所」—— **实测各多 1 所（`ecust` 华东理工大学）**，故断言按「多数值规则 + 并列取格式更完整者」实现。"
+      ],
+      "locationMultiValue": [
+        {
+          "id": "cqu",
+          "values": [
+            "重庆",
+            "重庆·沙坪坝"
+          ],
+          "majority": "重庆"
+        },
+        {
+          "id": "sdu",
+          "values": [
+            "山东·济南",
+            "山东·济南（另有威海、青岛校区）"
+          ],
+          "majority": "山东·济南"
+        },
+        {
+          "id": "xjtu",
+          "values": [
+            "西安",
+            "陕西·西安"
+          ],
+          "majority": "西安"
+        },
+        {
+          "id": "dlut",
+          "values": [
+            "大连",
+            "辽宁·大连"
+          ],
+          "majority": "大连"
+        },
+        {
+          "id": "ecust",
+          "values": [
+            "江西·抚州",
+            null
+          ],
+          "majority": "江西·抚州",
+          "note": "与 null 并列 1:1 ⇒ 取格式更完整者"
+        }
+      ],
+      "enNameMultiValue": [
+        {
+          "id": "ecust",
+          "values": [
+            "East China University of Science and Technology",
+            null
+          ],
+          "majority": "East China University of Science and Technology",
+          "note": "与 null 并列 1:1 ⇒ 取格式更完整者"
+        }
+      ],
+      "brandMultiValueIds": [
+        "njupt",
+        "ustb",
+        "guet",
+        "ecust"
+      ],
+      "mottoMultiValueIds": [
+        "njupt",
+        "cqu",
+        "szu",
+        "guet"
+      ]
+    }
+  },
+  "verifyCommand": "node -e \"const fs=require('fs'),c=require('crypto');for(const f of process.argv.slice(1)){console.log(f, c.createHash('sha256').update(fs.readFileSync(f)).digest('hex'))}\" public/universities-0810.json",
+  "verifyNote": "把 mustNotChange[] 里的路径逐个跑上面的命令，把输出的 SHA-256 与本文件记录比对；全部一致 ⇒ 「既有 7 专业零变化」通过。"
+}

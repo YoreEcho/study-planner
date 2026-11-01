@@ -111,6 +111,46 @@ const SPEC = {
       '★ BCSR 2025 **无 1401 学科榜**（交叉学科门类未发布，实测返回 0 条）⇒ 本条目 bcsr 为空表。',
     bcmrNote:
       'BCMR 2026 沿用旧专业名「微电子科学与工程」（专业码 080704，67 所上榜）。该专业 2020 年起已更名为「集成电路科学与工程」。'
+  },
+
+  // ── 阶段二首批（0802 机械工程 / 0814 土木工程）───────────────────────────
+  //   ★ 两者的 GRAS 学科**都存在**（AS0201 / AS0211）⇒ gras.subject 非 null，
+  //     与 0808（GRAS 57 学科里没有电气工程 ⇒ subject: null）不同。
+  '0802': {
+    name: '机械工程',
+    majorName: '机械工程',
+    majorCode: '080201',
+    rawFile: 'raw-0802-080201.json',
+    phase1File: 'phase1-0802-n29.json',
+    skeletonFile: 'skeleton-0802.json',
+    gras: {
+      subject: '机械工程',
+      nearestSubject: null,
+      note:
+        '世界一流学科排名（GRAS）2026 的「机械工程」（AS0201）含中国内地 91 所，' +
+        '本表登记其**中国内地序**（原始顺序即内地序）。'
+    },
+    bcsrNote:
+      'BCSR 2025 机械工程学科榜共 115 所上榜，榜单完整（实测 115 条全部可取）。',
+    bcmrNote: 'BCMR 2026 机械工程本科专业榜（080201）共 71 所上榜，本表完整登记。'
+  },
+  '0814': {
+    name: '土木工程',
+    majorName: '土木工程',
+    majorCode: '081001',
+    rawFile: 'raw-0814-081001.json',
+    phase1File: 'phase1-0814-n39.json',
+    skeletonFile: 'skeleton-0814.json',
+    gras: {
+      subject: '土木工程',
+      nearestSubject: null,
+      note:
+        '世界一流学科排名（GRAS）2026 的「土木工程」（AS0211）含中国内地 125 所，' +
+        '本表登记其**中国内地序**（原始顺序即内地序）。'
+    },
+    bcsrNote:
+      'BCSR 2025 土木工程学科榜共 83 所上榜，榜单完整（实测 83 条全部可取）。',
+    bcmrNote: 'BCMR 2026 土木工程本科专业榜（081001）共 273 所上榜，本表完整登记。'
   }
 }
 
@@ -238,7 +278,7 @@ function buildEntry(code) {
 }
 
 // ── main ────────────────────────────────────────────────────────────────────
-const CODES = ['0808', '0811', '1401']
+const CODES = ['0808', '0811', '1401', '0802', '0814']
 const rankings = readJson(RANKINGS)
 const built = []
 let failed = false

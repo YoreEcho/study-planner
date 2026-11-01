@@ -10948,8 +10948,6 @@
       "selection": {
         "phase1Cutoff": 80,
         "phase2Cutoff": 80,
-        "bPlusExempt": true,
-        "bPlusExemptReason": "BCMR2026「微电子科学与工程」专业榜全榜 67 所里，评级 ≥B+ 的恰为 40 所，rank>40 的院校评级均为 B（低于门槛）。严格执行门槛只能收录 40 所，故显式豁免 —— 源于榜单自身的评级分布，非产品取舍。豁免仅豁免门槛，不豁免名次线。",
         "phase1": {
           "cutoff": 80,
           "counts": {

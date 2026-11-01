@@ -1,0 +1,2127 @@
+{
+ "code": "0814",
+ "majorName": "土木工程",
+ "cutoff": 39,
+ "tally": {
+  "total": 50,
+  "core": 10,
+  "standard": 35,
+  "basic": 2,
+  "program101": 0,
+  "extended": 3
+ },
+ "total": 50,
+ "needIdentity": [
+  "广西大学",
+  "西安建筑科技大学",
+  "青岛理工大学",
+  "郑州大学",
+  "福州大学",
+  "石家庄铁道大学",
+  "河北工业大学",
+  "兰州理工大学"
+ ],
+ "universities": [
+  {
+   "name": "同济大学",
+   "id": "tongji",
+   "disciplineLevel": "A+",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 1,
+    "bcsr": 1,
+    "gras": 1,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "core"
+   },
+   "ruanke": {
+    "rank": 1,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": {
+    "id": "tongji",
+    "enName": "Tongji University",
+    "motto": "同舟共济",
+    "location": "上海",
+    "qsRank": null,
+    "qsRankBand": null,
+    "brand": {
+     "primary": null,
+     "secondary": null,
+     "tint": null,
+     "deep": null
+    },
+    "colorSource": null,
+    "colorCalibrated": false,
+    "links": [
+     {
+      "label": "学校官网",
+      "url": "https://www.tongji.edu.cn/"
+     },
+     {
+      "label": "研究生招生网",
+      "url": "https://yz.tongji.edu.cn/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "重庆大学",
+   "id": "cqu",
+   "disciplineLevel": "B+",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 2,
+    "bcsr": 3,
+    "gras": 4,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "core"
+   },
+   "ruanke": {
+    "rank": 3,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": {
+    "id": "cqu",
+    "enName": "Chongqing University",
+    "motto": null,
+    "location": "重庆",
+    "qsRank": null,
+    "qsRankBand": null,
+    "brand": {
+     "primary": null,
+     "secondary": null,
+     "tint": null,
+     "deep": null
+    },
+    "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
+    "colorCalibrated": false,
+    "links": [
+     {
+      "label": "学校官网",
+      "url": "https://www.cqu.edu.cn/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "东南大学",
+   "id": "seu",
+   "disciplineLevel": "A+",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 3,
+    "bcsr": 2,
+    "gras": 2,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "core"
+   },
+   "ruanke": {
+    "rank": 2,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": {
+    "id": "seu",
+    "enName": "Southeast University",
+    "motto": "止于至善",
+    "location": "江苏·南京",
+    "qsRank": 335,
+    "qsRankBand": null,
+    "brand": {
+     "primary": "#4D7C2C",
+     "secondary": "#8A6D1F",
+     "tint": "#EAEFE6",
+     "deep": "#2D481A"
+    },
+    "colorSource": "学校视觉识别系统（东南绿），由需求方预先确认",
+    "colorCalibrated": true,
+    "links": [
+     {
+      "label": "学校官网",
+      "url": "https://www.seu.edu.cn/"
+     },
+     {
+      "label": "研究生招生网",
+      "url": "https://yzb.seu.edu.cn/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "清华大学",
+   "id": "tsinghua",
+   "disciplineLevel": "A",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 4,
+    "bcsr": 4,
+    "gras": 3,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "core"
+   },
+   "ruanke": {
+    "rank": 4,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": {
+    "id": "tsinghua",
+    "enName": "Tsinghua University",
+    "motto": "自强不息，厚德载物",
+    "location": "北京",
+    "qsRank": 14,
+    "qsRankBand": null,
+    "brand": {
+     "primary": "#660874",
+     "secondary": "#D93379",
+     "tint": "#EDE1EE",
+     "deep": "#3B0543"
+    },
+    "colorSource": "学校视觉识别系统（清华紫），由需求方预先确认",
+    "colorCalibrated": true,
+    "links": [
+     {
+      "label": "学校官网",
+      "url": "https://www.tsinghua.edu.cn/"
+     },
+     {
+      "label": "研究生招生网",
+      "url": "https://yz.tsinghua.edu.cn/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "浙江大学",
+   "id": "zju",
+   "disciplineLevel": "A",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 5,
+    "bcsr": 5,
+    "gras": 7,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "core"
+   },
+   "ruanke": {
+    "rank": 5,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": {
+    "id": "zju",
+    "enName": "Zhejiang University",
+    "motto": "求是创新",
+    "location": "浙江·杭州",
+    "qsRank": 47,
+    "qsRankBand": null,
+    "brand": {
+     "primary": "#003F88",
+     "secondary": "#B01F24",
+     "tint": "#E0E8F1",
+     "deep": "#00254F"
+    },
+    "colorSource": "浙江大学视觉形象识别系统：标准色「求是蓝」RGB(0,63,136)=#003F88；主辅助色「创新红」RGB(176,31,36)=#B01F24（2015 年 9 月校务会审议通过）",
+    "colorCalibrated": true,
+    "links": [
+     {
+      "label": "学校官网",
+      "url": "https://www.zju.edu.cn/"
+     },
+     {
+      "label": "研究生院",
+      "url": "https://yjsy.zju.edu.cn/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "哈尔滨工业大学",
+   "id": "hit",
+   "disciplineLevel": "A",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 6,
+    "bcsr": 8,
+    "gras": 5,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "core"
+   },
+   "ruanke": {
+    "rank": 8,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": {
+    "id": "hit",
+    "enName": "Harbin Institute of Technology",
+    "motto": "规格严格，功夫到家",
+    "location": "黑龙江·哈尔滨（另有威海、深圳校区）",
+    "qsRank": 190,
+    "qsRankBand": null,
+    "brand": {
+     "primary": "#005375",
+     "secondary": "#022B3C",
+     "tint": "#E0EAEE",
+     "deep": "#003044"
+    },
+    "colorSource": "哈尔滨工业大学 VIS 视觉识别系统 A-4-01 色彩规范：哈工大蓝 CMYK C90 M73 Y14 K0 / HEX 005375 / PANTONE 2392C / RAL 5009。红色（庆典红）仅在特殊情况下使用，正常使用以哈工大蓝为主，故不作辅助色。",
+    "colorCalibrated": true,
+    "links": [
+     {
+      "label": "学校官网",
+      "url": "https://www.hit.edu.cn/"
+     },
+     {
+      "label": "研究生招生网",
+      "url": "https://yzb.hit.edu.cn/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "湖南大学",
+   "id": "hnu",
+   "disciplineLevel": "A-",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 7,
+    "bcsr": 7,
+    "gras": 6,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "core"
+   },
+   "ruanke": {
+    "rank": 7,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": {
+    "id": "hnu",
+    "enName": "Hunan University",
+    "motto": "实事求是，敢为人先",
+    "location": "湖南·长沙",
+    "qsRank": null,
+    "qsRankBand": null,
+    "brand": {
+     "primary": null,
+     "secondary": null,
+     "tint": null,
+     "deep": null
+    },
+    "colorSource": null,
+    "colorCalibrated": false,
+    "links": [
+     {
+      "label": "学校官网",
+      "url": "https://www.hnu.edu.cn/"
+     },
+     {
+      "label": "研究生院",
+      "url": "https://gra.hnu.edu.cn/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "大连理工大学",
+   "id": "dlut",
+   "disciplineLevel": "A-",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 8,
+    "bcsr": 13,
+    "gras": 11,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "core"
+   },
+   "ruanke": {
+    "rank": 13,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": {
+    "id": "dlut",
+    "enName": "Dalian University of Technology",
+    "motto": "海纳百川、自强不息、厚德笃学、知行合一",
+    "location": "大连",
+    "qsRank": null,
+    "qsRankBand": null,
+    "brand": {
+     "primary": null,
+     "secondary": null,
+     "tint": null,
+     "deep": null
+    },
+    "colorSource": null,
+    "colorCalibrated": false,
+    "links": [
+     {
+      "label": "学校官网",
+      "url": "https://www.dlut.edu.cn/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "西南交通大学",
+   "id": "swjtu",
+   "disciplineLevel": "A-",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 9,
+    "bcsr": 6,
+    "gras": 16,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "core"
+   },
+   "ruanke": {
+    "rank": 6,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": {
+    "id": "swjtu",
+    "enName": "Southwest Jiaotong University",
+    "motto": "精勤求学，敦笃励志，果毅力行，忠恕任事",
+    "location": "四川·成都",
+    "qsRank": null,
+    "qsRankBand": null,
+    "brand": {
+     "primary": null,
+     "secondary": null,
+     "tint": null,
+     "deep": null
+    },
+    "colorSource": null,
+    "colorCalibrated": false,
+    "links": [
+     {
+      "label": "学校官网",
+      "url": "https://www.swjtu.edu.cn/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "河海大学",
+   "id": "hhu",
+   "disciplineLevel": "A-",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 10,
+    "bcsr": 14,
+    "gras": 15,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "core"
+   },
+   "ruanke": {
+    "rank": 14,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": {
+    "id": "hhu",
+    "enName": "Hohai University",
+    "motto": "艰苦朴素，实事求是，严格要求，勇于探索",
+    "location": "江苏·南京",
+    "qsRank": null,
+    "qsRankBand": null,
+    "brand": {
+     "primary": null,
+     "secondary": null,
+     "tint": null,
+     "deep": null
+    },
+    "colorSource": null,
+    "colorCalibrated": false,
+    "links": [
+     {
+      "label": "学校官网",
+      "url": "https://www.hhu.edu.cn/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "上海交通大学",
+   "id": "sjtu",
+   "disciplineLevel": "B+",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 11,
+    "bcsr": 31,
+    "gras": 14,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "standard"
+   },
+   "ruanke": {
+    "rank": 31,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": {
+    "id": "sjtu",
+    "enName": "Shanghai Jiao Tong University",
+    "motto": "饮水思源，爱国荣校",
+    "location": "上海",
+    "qsRank": 36,
+    "qsRankBand": null,
+    "brand": {
+     "primary": "#C8161E",
+     "secondary": "#003B71",
+     "tint": "#F8E3E4",
+     "deep": "#740D11"
+    },
+    "colorSource": "学校视觉识别系统（交大红），由需求方预先确认",
+    "colorCalibrated": true,
+    "links": [
+     {
+      "label": "学校官网",
+      "url": "https://www.sjtu.edu.cn/"
+     },
+     {
+      "label": "研究生招生网",
+      "url": "https://yzb.sjtu.edu.cn/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "中南大学",
+   "id": "csu",
+   "disciplineLevel": "A-",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 12,
+    "bcsr": 12,
+    "gras": 9,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "standard"
+   },
+   "ruanke": {
+    "rank": 12,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": {
+    "id": "csu",
+    "enName": "Central South University",
+    "motto": "知行合一，经世致用",
+    "location": "湖南·长沙",
+    "qsRank": null,
+    "qsRankBand": null,
+    "brand": {
+     "primary": null,
+     "secondary": null,
+     "tint": null,
+     "deep": null
+    },
+    "colorSource": null,
+    "colorCalibrated": false,
+    "links": [
+     {
+      "label": "学校官网",
+      "url": "https://www.csu.edu.cn/"
+     },
+     {
+      "label": "研究生院",
+      "url": "https://gra.csu.edu.cn/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "武汉大学",
+   "id": "whu",
+   "disciplineLevel": "B+",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 13,
+    "bcsr": 17,
+    "gras": 21,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "standard"
+   },
+   "ruanke": {
+    "rank": 17,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": {
+    "id": "whu",
+    "enName": "Wuhan University",
+    "motto": "自强 弘毅 求是 拓新",
+    "location": "湖北·武汉",
+    "qsRank": 165,
+    "qsRankBand": null,
+    "brand": {
+     "primary": null,
+     "secondary": null,
+     "tint": null,
+     "deep": null
+    },
+    "colorSource": null,
+    "colorCalibrated": false,
+    "links": [
+     {
+      "label": "学校官网",
+      "url": "https://www.whu.edu.cn/"
+     },
+     {
+      "label": "研究生院",
+      "url": "https://gs.whu.edu.cn/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "北京工业大学",
+   "id": "bjut",
+   "disciplineLevel": "A",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 14,
+    "bcsr": 11,
+    "gras": 8,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "standard"
+   },
+   "ruanke": {
+    "rank": 11,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": {
+    "id": "bjut",
+    "enName": "Beijing University of Technology",
+    "motto": "不息为体，日新为道",
+    "location": "北京",
+    "qsRank": null,
+    "qsRankBand": null,
+    "brand": {
+     "primary": "#00E6CC",
+     "secondary": "#00A18F",
+     "tint": "#E6FAF7",
+     "deep": "#008A7A"
+    },
+    "colorSource": "北京工业大学视觉形象识别系统「工大蓝」：官方公布色值为 CMYK（C100 M10 Y20 K0），出处见学校官网「工大标识」页 www.bjut.edu.cn/dxwh/gdbs1.htm（该页亦载明校徽基本色命名为「工大蓝」、定义来自印刷色定量）。primary 由该 CMYK 换算，secondary / tint / deep 按主色推衍；官方未公布 HEX，本轮亦未做视觉比对，属近似值。",
+    "colorCalibrated": false,
+    "links": [
+     {
+      "label": "学校官网",
+      "url": "https://www.bjut.edu.cn/"
+     },
+     {
+      "label": "研究生招生网",
+      "url": "https://yanzhao.bjut.edu.cn/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "华中科技大学",
+   "id": "hust",
+   "disciplineLevel": "B+",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 15,
+    "bcsr": 18,
+    "gras": 17,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "standard"
+   },
+   "ruanke": {
+    "rank": 18,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": {
+    "id": "hust",
+    "enName": "Huazhong University of Science and Technology",
+    "motto": "明德厚学，求是创新",
+    "location": "湖北·武汉",
+    "qsRank": 307,
+    "qsRankBand": null,
+    "brand": {
+     "primary": null,
+     "secondary": null,
+     "tint": null,
+     "deep": null
+    },
+    "colorSource": null,
+    "colorCalibrated": false,
+    "links": [
+     {
+      "label": "学校官网",
+      "url": "https://www.hust.edu.cn/"
+     },
+     {
+      "label": "研究生招生网",
+      "url": "https://gszs.hust.edu.cn/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "北京交通大学",
+   "id": "bjtu",
+   "disciplineLevel": "B+",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 16,
+    "bcsr": 28,
+    "gras": 22,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "standard"
+   },
+   "ruanke": {
+    "rank": 28,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": {
+    "id": "bjtu",
+    "enName": "Beijing Jiaotong University",
+    "motto": "知行",
+    "location": "北京",
+    "qsRank": null,
+    "qsRankBand": "771-780",
+    "brand": {
+     "primary": "#003690",
+     "secondary": "#E03B22",
+     "tint": "#E0E7F2",
+     "deep": "#001F54"
+    },
+    "colorSource": "北京交通大学官网标准色 C100 M85 Y0 K5 / R0 G54 B144 = #003690（bjtu.edu.cn/xxgk/xxbz/index.htm），由需求方预先确认",
+    "colorCalibrated": true,
+    "links": [
+     {
+      "label": "学校官网",
+      "url": "https://www.bjtu.edu.cn/"
+     },
+     {
+      "label": "研究生院",
+      "url": "https://gs.bjtu.edu.cn/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "天津大学",
+   "id": "tju",
+   "disciplineLevel": "A-",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 17,
+    "bcsr": 23,
+    "gras": 10,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "standard"
+   },
+   "ruanke": {
+    "rank": 23,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": {
+    "id": "tju",
+    "enName": "Tianjin University",
+    "motto": "实事求是",
+    "location": "天津",
+    "qsRank": 235,
+    "qsRankBand": null,
+    "brand": {
+     "primary": "#1B3A6B",
+     "secondary": "#0D1B30",
+     "tint": "#E4E7ED",
+     "deep": "#10223E"
+    },
+    "colorSource": "天津大学视觉识别系统（北洋蓝），官方未公布标准色值，此处为近似取值。",
+    "colorCalibrated": false,
+    "links": [
+     {
+      "label": "学校官网",
+      "url": "https://www.tju.edu.cn/"
+     },
+     {
+      "label": "研究生招生网",
+      "url": "https://yzb.tju.edu.cn/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "广西大学",
+   "id": null,
+   "disciplineLevel": "B-",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 18,
+    "bcsr": 20,
+    "gras": 25,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "standard"
+   },
+   "ruanke": {
+    "rank": 20,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": null
+  },
+  {
+   "name": "重庆交通大学",
+   "id": "cqjtu",
+   "disciplineLevel": "B",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 19,
+    "bcsr": 16,
+    "gras": 33,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "standard"
+   },
+   "ruanke": {
+    "rank": 16,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": {
+    "id": "cqjtu",
+    "enName": "Chongqing Jiaotong University",
+    "motto": null,
+    "location": "重庆·南岸",
+    "qsRank": null,
+    "qsRankBand": null,
+    "brand": {
+     "primary": null,
+     "secondary": null,
+     "tint": null,
+     "deep": null
+    },
+    "colorSource": "seed",
+    "colorCalibrated": false,
+    "links": [
+     {
+      "label": "学校官网",
+      "url": "https://www.cqjtu.edu.cn/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "深圳大学",
+   "id": "szu",
+   "disciplineLevel": "C+",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 19,
+    "bcsr": 9,
+    "gras": 19,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "standard"
+   },
+   "ruanke": {
+    "rank": 9,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": {
+    "id": "szu",
+    "enName": "Shenzhen University",
+    "motto": "自立 自律 自强",
+    "location": "广东·深圳",
+    "qsRank": null,
+    "qsRankBand": null,
+    "brand": {
+     "primary": null,
+     "secondary": null,
+     "tint": null,
+     "deep": null
+    },
+    "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
+    "colorCalibrated": false,
+    "links": [
+     {
+      "label": "学校官网",
+      "url": "https://www.szu.edu.cn/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "华南理工大学",
+   "id": "scut",
+   "disciplineLevel": "B+",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 21,
+    "bcsr": 27,
+    "gras": 13,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "standard"
+   },
+   "ruanke": {
+    "rank": 27,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": {
+    "id": "scut",
+    "enName": "South China University of Technology",
+    "motto": "博学慎思，明辨笃行",
+    "location": "广东·广州",
+    "qsRank": null,
+    "qsRankBand": null,
+    "brand": {
+     "primary": null,
+     "secondary": null,
+     "tint": null,
+     "deep": null
+    },
+    "colorSource": null,
+    "colorCalibrated": false,
+    "links": [
+     {
+      "label": "学校官网",
+      "url": "https://www.scut.edu.cn/"
+     },
+     {
+      "label": "研究生招生网",
+      "url": "https://yz.scut.edu.cn/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "西安建筑科技大学",
+   "id": null,
+   "disciplineLevel": "B+",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 21,
+    "bcsr": 24,
+    "gras": 12,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "standard"
+   },
+   "ruanke": {
+    "rank": 24,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": null
+  },
+  {
+   "name": "四川大学",
+   "id": "scu",
+   "disciplineLevel": "B",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 23,
+    "bcsr": 26,
+    "gras": 26,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "standard"
+   },
+   "ruanke": {
+    "rank": 26,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": {
+    "id": "scu",
+    "enName": "Sichuan University",
+    "motto": "海纳百川，有容乃大",
+    "location": "四川·成都",
+    "qsRank": null,
+    "qsRankBand": null,
+    "brand": {
+     "primary": null,
+     "secondary": null,
+     "tint": null,
+     "deep": null
+    },
+    "colorSource": null,
+    "colorCalibrated": false,
+    "links": [
+     {
+      "label": "学校官网",
+      "url": "https://www.scu.edu.cn/"
+     },
+     {
+      "label": "研究生招生网",
+      "url": "https://yz.scu.edu.cn/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "长安大学",
+   "id": "chd",
+   "disciplineLevel": "B",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 24,
+    "bcsr": 15,
+    "gras": 20,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "standard"
+   },
+   "ruanke": {
+    "rank": 15,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": {
+    "id": "chd",
+    "enName": "Chang'an University",
+    "motto": "弘毅明德，笃学创新",
+    "location": "陕西·西安",
+    "qsRank": null,
+    "qsRankBand": null,
+    "brand": {
+     "primary": null,
+     "secondary": null,
+     "tint": null,
+     "deep": null
+    },
+    "colorSource": null,
+    "colorCalibrated": false,
+    "links": [
+     {
+      "label": "学校官网",
+      "url": "https://www.chd.edu.cn/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "广州大学",
+   "id": "gzhu",
+   "disciplineLevel": "B+",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 25,
+    "bcsr": 19,
+    "gras": 18,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "standard"
+   },
+   "ruanke": {
+    "rank": 19,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": {
+    "id": "gzhu",
+    "enName": "Guangzhou University",
+    "motto": "博学笃行，与时俱进",
+    "location": "广东·广州",
+    "qsRank": null,
+    "qsRankBand": null,
+    "brand": {
+     "primary": null,
+     "secondary": null,
+     "tint": null,
+     "deep": null
+    },
+    "colorSource": null,
+    "colorCalibrated": false,
+    "links": [
+     {
+      "label": "学校官网",
+      "url": "https://www.gzhu.edu.cn/"
+     },
+     {
+      "label": "研究生院",
+      "url": "https://yjsy.gzhu.edu.cn/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "青岛理工大学",
+   "id": null,
+   "disciplineLevel": "B",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 25,
+    "bcsr": 20,
+    "gras": 26,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "standard"
+   },
+   "ruanke": {
+    "rank": 20,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": null
+  },
+  {
+   "name": "中国矿业大学",
+   "id": "cumt",
+   "disciplineLevel": "B+",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 27,
+    "bcsr": 24,
+    "gras": 33,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "standard"
+   },
+   "ruanke": {
+    "rank": 24,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": {
+    "id": "cumt",
+    "enName": "China University of Mining and Technology",
+    "motto": "好学力行，求是创新",
+    "location": "江苏·徐州",
+    "qsRank": null,
+    "qsRankBand": null,
+    "brand": {
+     "primary": null,
+     "secondary": null,
+     "tint": null,
+     "deep": null
+    },
+    "colorSource": null,
+    "colorCalibrated": false,
+    "links": [
+     {
+      "label": "学校官网",
+      "url": "https://www.cumt.edu.cn/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "北京建筑大学",
+   "id": "bucea",
+   "disciplineLevel": "B",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 28,
+    "bcsr": 30,
+    "gras": 53,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "standard"
+   },
+   "ruanke": {
+    "rank": 30,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": {
+    "id": "bucea",
+    "enName": "Beijing University of Civil Engineering and Architecture",
+    "motto": "实事求是，精益求精",
+    "location": "北京",
+    "qsRank": null,
+    "qsRankBand": null,
+    "brand": {
+     "primary": null,
+     "secondary": null,
+     "tint": null,
+     "deep": null
+    },
+    "colorSource": null,
+    "colorCalibrated": false,
+    "links": [
+     {
+      "label": "学校官网",
+      "url": "https://www.bucea.edu.cn/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "武汉理工大学",
+   "id": "whut",
+   "disciplineLevel": "B",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 28,
+    "bcsr": 42,
+    "gras": 23,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "standard"
+   },
+   "ruanke": {
+    "rank": 42,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": {
+    "id": "whut",
+    "enName": "Wuhan University of Technology",
+    "motto": "厚德博学，追求卓越",
+    "location": "湖北·武汉",
+    "qsRank": null,
+    "qsRankBand": null,
+    "brand": {
+     "primary": null,
+     "secondary": null,
+     "tint": null,
+     "deep": null
+    },
+    "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
+    "colorCalibrated": false,
+    "links": [
+     {
+      "label": "学校官网",
+      "url": "https://www.whut.edu.cn/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "郑州大学",
+   "id": null,
+   "disciplineLevel": "B",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 30,
+    "bcsr": 33,
+    "gras": 26,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "standard"
+   },
+   "ruanke": {
+    "rank": 33,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": null
+  },
+  {
+   "name": "福州大学",
+   "id": null,
+   "disciplineLevel": "B",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 31,
+    "bcsr": 34,
+    "gras": 26,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "standard"
+   },
+   "ruanke": {
+    "rank": 34,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": null
+  },
+  {
+   "name": "石家庄铁道大学",
+   "id": null,
+   "disciplineLevel": "B+",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 32,
+    "bcsr": 32,
+    "gras": 68,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "standard"
+   },
+   "ruanke": {
+    "rank": 32,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": null
+  },
+  {
+   "name": "北京科技大学",
+   "id": "ustb",
+   "disciplineLevel": "B",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 33,
+    "bcsr": 29,
+    "gras": 33,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "standard"
+   },
+   "ruanke": {
+    "rank": 29,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": {
+    "id": "ustb",
+    "enName": "University of Science and Technology Beijing",
+    "motto": "求实鼎新",
+    "location": "北京",
+    "qsRank": null,
+    "qsRankBand": null,
+    "brand": {
+     "primary": "#004DCC",
+     "secondary": "#A10000",
+     "tint": "#E3ECFB",
+     "deep": "#00308A"
+    },
+    "colorSource": "《北京科技大学视觉形象识别系统管理办法（试行）》（校发〔2024〕38 号，vi.ustb.edu.cn/wzgg/index.htm）第八条：学校标准色为「科技蓝」C100 M70 Y20 K0、「钢铁红」C10 M100 Y100 K30、「金属灰」C0 M0 Y0 K30。官方仅公布 CMYK，primary/secondary 为标准 CMYK→RGB 换算值（#004DCC / #A10000），非官方 HEX；tint/deep 为按主色推衍，待人工按 VI 原件复核。",
+    "colorCalibrated": false,
+    "links": [
+     {
+      "label": "学校官网",
+      "url": "https://www.ustb.edu.cn/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "河北工业大学",
+   "id": null,
+   "disciplineLevel": "C+",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 33,
+    "bcsr": 43,
+    "gras": 41,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "standard"
+   },
+   "ruanke": {
+    "rank": 43,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": null
+  },
+  {
+   "name": "长沙理工大学",
+   "id": "csust",
+   "disciplineLevel": "B+",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 35,
+    "bcsr": 38,
+    "gras": 33,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "standard"
+   },
+   "ruanke": {
+    "rank": 38,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": {
+    "id": "csust",
+    "enName": "Changsha University of Science and Technology",
+    "motto": null,
+    "location": "湖南·长沙",
+    "qsRank": null,
+    "qsRankBand": null,
+    "brand": {
+     "primary": null,
+     "secondary": null,
+     "tint": null,
+     "deep": null
+    },
+    "colorSource": "seed",
+    "colorCalibrated": false,
+    "links": [
+     {
+      "label": "学校官网",
+      "url": "https://www.csust.edu.cn/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "合肥工业大学",
+   "id": "hfut",
+   "disciplineLevel": "B",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 36,
+    "bcsr": 46,
+    "gras": 41,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "standard"
+   },
+   "ruanke": {
+    "rank": 46,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": {
+    "id": "hfut",
+    "enName": "Hefei University of Technology",
+    "motto": null,
+    "location": "安徽·合肥",
+    "qsRank": null,
+    "qsRankBand": null,
+    "brand": {
+     "primary": null,
+     "secondary": null,
+     "tint": null,
+     "deep": null
+    },
+    "colorSource": "seed",
+    "colorCalibrated": false,
+    "links": [
+     {
+      "label": "学校官网",
+      "url": "https://www.hfut.edu.cn/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "中国矿业大学（北京）",
+   "id": "cumtb",
+   "disciplineLevel": "B+",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 37,
+    "bcsr": 45,
+    "gras": 53,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "standard"
+   },
+   "ruanke": {
+    "rank": 45,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": {
+    "id": "cumtb",
+    "enName": "China University of Mining and Technology, Beijing",
+    "motto": "明德至善，好学力行",
+    "location": "北京",
+    "qsRank": null,
+    "qsRankBand": null,
+    "brand": {
+     "primary": null,
+     "secondary": null,
+     "tint": null,
+     "deep": null
+    },
+    "colorSource": null,
+    "colorCalibrated": false,
+    "links": [
+     {
+      "label": "学校官网",
+      "url": "https://www.cumtb.edu.cn/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "吉林大学",
+   "id": "jlu",
+   "disciplineLevel": "C",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 38,
+    "bcsr": 40,
+    "gras": 68,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "standard"
+   },
+   "ruanke": {
+    "rank": 40,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": {
+    "id": "jlu",
+    "enName": "Jilin University",
+    "motto": "求实创新，励志图强，艰苦创业",
+    "location": "吉林·长春",
+    "qsRank": null,
+    "qsRankBand": null,
+    "brand": {
+     "primary": null,
+     "secondary": null,
+     "tint": null,
+     "deep": null
+    },
+    "colorSource": null,
+    "colorCalibrated": false,
+    "links": [
+     {
+      "label": "学校官网",
+      "url": "https://www.jlu.edu.cn/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "兰州交通大学",
+   "id": "lzjtu",
+   "disciplineLevel": "B",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 39,
+    "bcsr": 36,
+    "gras": 96,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "standard"
+   },
+   "ruanke": {
+    "rank": 36,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": {
+    "id": "lzjtu",
+    "enName": "Lanzhou Jiaotong University",
+    "motto": "尚德、励志、博学、笃行",
+    "location": "甘肃·兰州",
+    "qsRank": null,
+    "qsRankBand": null,
+    "brand": {
+     "primary": null,
+     "secondary": null,
+     "tint": null,
+     "deep": null
+    },
+    "colorSource": null,
+    "colorCalibrated": false,
+    "links": [
+     {
+      "label": "学校官网",
+      "url": "https://www.lzjtu.edu.cn/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "太原理工大学",
+   "id": "tyut",
+   "disciplineLevel": "B-",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 39,
+    "bcsr": 56,
+    "gras": 53,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "standard"
+   },
+   "ruanke": {
+    "rank": 56,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": {
+    "id": "tyut",
+    "enName": "Taiyuan University of Technology",
+    "motto": null,
+    "location": "山西·太原",
+    "qsRank": null,
+    "qsRankBand": null,
+    "brand": {
+     "primary": null,
+     "secondary": null,
+     "tint": null,
+     "deep": null
+    },
+    "colorSource": "seed",
+    "colorCalibrated": false,
+    "links": [
+     {
+      "label": "学校官网",
+      "url": "https://www.tyut.edu.cn/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "东北大学",
+   "id": "neu",
+   "disciplineLevel": "B-",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 41,
+    "bcsr": 60,
+    "gras": 33,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "standard"
+   },
+   "ruanke": {
+    "rank": 60,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": {
+    "id": "neu",
+    "enName": "Northeastern University",
+    "motto": "自强不息，知行合一",
+    "location": "辽宁·沈阳",
+    "qsRank": null,
+    "qsRankBand": null,
+    "brand": {
+     "primary": null,
+     "secondary": null,
+     "tint": null,
+     "deep": null
+    },
+    "colorSource": null,
+    "colorCalibrated": false,
+    "links": [
+     {
+      "label": "学校官网",
+      "url": "https://www.neu.edu.cn/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "华东交通大学",
+   "id": "ecjtu",
+   "disciplineLevel": "C+",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 43,
+    "bcsr": 22,
+    "gras": 68,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "standard"
+   },
+   "ruanke": {
+    "rank": 22,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": {
+    "id": "ecjtu",
+    "enName": "East China Jiaotong University",
+    "motto": "日新其德、止于至善",
+    "location": "江西·南昌",
+    "qsRank": null,
+    "qsRankBand": null,
+    "brand": {
+     "primary": null,
+     "secondary": null,
+     "tint": null,
+     "deep": null
+    },
+    "colorSource": "未取得可核查的官方配色，渲染时使用 #003690 兜底色",
+    "colorCalibrated": false,
+    "links": [
+     {
+      "label": "学校官网",
+      "url": "https://www.ecjtu.edu.cn/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "南京工业大学",
+   "id": "nanjing-tech",
+   "disciplineLevel": "B",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 44,
+    "bcsr": 52,
+    "gras": 26,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "standard"
+   },
+   "ruanke": {
+    "rank": 52,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": {
+    "id": "nanjing-tech",
+    "enName": "Nanjing Tech University",
+    "motto": null,
+    "location": "江苏·南京",
+    "qsRank": null,
+    "qsRankBand": null,
+    "brand": {
+     "primary": null,
+     "secondary": null,
+     "tint": null,
+     "deep": null
+    },
+    "colorSource": "seed",
+    "colorCalibrated": false,
+    "links": [
+     {
+      "label": "学校官网",
+      "url": "https://www.njtech.edu.cn/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "兰州理工大学",
+   "id": null,
+   "disciplineLevel": "B",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 47,
+    "bcsr": 39,
+    "gras": 53,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "standard"
+   },
+   "ruanke": {
+    "rank": 39,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": null
+  },
+  {
+   "name": "广东工业大学",
+   "id": "gdut",
+   "disciplineLevel": "C+",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 49,
+    "bcsr": 53,
+    "gras": 33,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "standard"
+   },
+   "ruanke": {
+    "rank": 53,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": {
+    "id": "gdut",
+    "enName": "Guangdong University of Technology",
+    "motto": null,
+    "location": "广东·广州",
+    "qsRank": null,
+    "qsRankBand": null,
+    "brand": {
+     "primary": null,
+     "secondary": null,
+     "tint": null,
+     "deep": null
+    },
+    "colorSource": "seed",
+    "colorCalibrated": false,
+    "links": [
+     {
+      "label": "学校官网",
+      "url": "https://www.gdut.edu.cn/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "南京林业大学",
+   "id": "njfu",
+   "disciplineLevel": "C",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 55,
+    "bcsr": 72,
+    "gras": 33,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "basic"
+   },
+   "ruanke": {
+    "rank": 72,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": {
+    "id": "njfu",
+    "enName": "Nanjing Forestry University",
+    "motto": null,
+    "location": "江苏·南京",
+    "qsRank": null,
+    "qsRankBand": null,
+    "brand": {
+     "primary": null,
+     "secondary": null,
+     "tint": null,
+     "deep": null
+    },
+    "colorSource": "seed",
+    "colorCalibrated": false,
+    "links": [
+     {
+      "label": "学校官网",
+      "url": "https://www.njfu.edu.cn/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "上海大学",
+   "id": "shu",
+   "disciplineLevel": "B-",
+   "inRotation": true,
+   "rank": {
+    "bcmr": 59,
+    "bcsr": 69,
+    "gras": 26,
+    "by": [
+     "bcmr",
+     "bcsr",
+     "gras"
+    ],
+    "tier": "basic"
+   },
+   "ruanke": {
+    "rank": 69,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": {
+    "id": "shu",
+    "enName": "Shanghai University",
+    "motto": "自强不息，道济天下",
+    "location": "上海",
+    "qsRank": null,
+    "qsRankBand": null,
+    "brand": {
+     "primary": null,
+     "secondary": null,
+     "tint": null,
+     "deep": null
+    },
+    "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
+    "colorCalibrated": false,
+    "links": [
+     {
+      "label": "学校官网",
+      "url": "https://www.shu.edu.cn/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "山东大学",
+   "id": "sdu",
+   "disciplineLevel": "B+",
+   "inRotation": true,
+   "rank": {
+    "bcmr": null,
+    "bcsr": 10,
+    "gras": 24,
+    "by": [
+     "bcsr",
+     "gras"
+    ],
+    "tier": "extended"
+   },
+   "ruanke": {
+    "rank": 10,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": {
+    "id": "sdu",
+    "enName": "Shandong University",
+    "motto": "学无止境，气有浩然",
+    "location": "山东·济南",
+    "qsRank": null,
+    "qsRankBand": null,
+    "brand": {
+     "primary": null,
+     "secondary": null,
+     "tint": null,
+     "deep": null
+    },
+    "colorSource": null,
+    "colorCalibrated": false,
+    "links": [
+     {
+      "label": "学校官网",
+      "url": "https://www.sdu.edu.cn/"
+     },
+     {
+      "label": "研究生招生网",
+      "url": "https://yz.sdu.edu.cn/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "陆军工程大学",
+   "id": "plaeu",
+   "disciplineLevel": "A-",
+   "inRotation": true,
+   "rank": {
+    "bcmr": null,
+    "bcsr": 35,
+    "gras": 96,
+    "by": [
+     "bcsr",
+     "gras"
+    ],
+    "tier": "extended"
+   },
+   "ruanke": {
+    "rank": 35,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": {
+    "id": "plaeu",
+    "enName": "Army Engineering University of PLA",
+    "motto": "厚德善工，精武强军",
+    "location": "南京",
+    "qsRank": null,
+    "qsRankBand": null,
+    "brand": {
+     "primary": null,
+     "secondary": null,
+     "tint": null,
+     "deep": null
+    },
+    "colorSource": "未取得可核查的官方配色，渲染时使用 #003690 兜底色。军队院校未公开视觉识别系统色值文件。",
+    "colorCalibrated": false,
+    "links": [
+     {
+      "label": "学校官网",
+      "url": "https://www.aeu.edu.cn/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "中山大学",
+   "id": "sysu",
+   "disciplineLevel": null,
+   "inRotation": true,
+   "rank": {
+    "bcmr": null,
+    "bcsr": 36,
+    "gras": 26,
+    "by": [
+     "bcsr",
+     "gras"
+    ],
+    "tier": "extended"
+   },
+   "ruanke": {
+    "rank": 36,
+    "percentile": null,
+    "year": 2025
+   },
+   "identity": {
+    "id": "sysu",
+    "enName": "Sun Yat-sen University",
+    "motto": "博学 审问 慎思 明辨 笃行",
+    "location": "广东·广州（另有珠海、深圳校区）",
+    "qsRank": 258,
+    "qsRankBand": null,
+    "brand": {
+     "primary": null,
+     "secondary": null,
+     "tint": null,
+     "deep": null
+    },
+    "colorSource": null,
+    "colorCalibrated": false,
+    "links": [
+     {
+      "label": "学校官网",
+      "url": "https://www.sysu.edu.cn/"
+     },
+     {
+      "label": "研究生院",
+      "url": "https://graduate.sysu.edu.cn/"
+     }
+    ]
+   }
+  }
+ ]
+}

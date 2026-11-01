@@ -11422,6 +11422,5564 @@
           "excluded": []
         }
       }
+    },
+    {
+      "code": "0802",
+      "name": "机械工程",
+      "majorName": "机械工程",
+      "majorCode": "080201",
+      "category": "工学",
+      "gras": {
+        "subject": "机械工程",
+        "nearestSubject": null,
+        "note": "世界一流学科排名（GRAS）2026 的「机械工程」（AS0201）含中国内地 91 所，本表登记其**中国内地序**（原始顺序即内地序）。",
+        "chinaMainlandOrder": [
+          {
+            "order": 1,
+            "world": "1",
+            "school": "清华大学",
+            "province": null
+          },
+          {
+            "order": 2,
+            "world": "3",
+            "school": "哈尔滨工业大学",
+            "province": null
+          },
+          {
+            "order": 3,
+            "world": "4",
+            "school": "西安交通大学",
+            "province": null
+          },
+          {
+            "order": 4,
+            "world": "8",
+            "school": "北京航空航天大学",
+            "province": null
+          },
+          {
+            "order": 5,
+            "world": "9",
+            "school": "上海交通大学",
+            "province": null
+          },
+          {
+            "order": 6,
+            "world": "12",
+            "school": "西北工业大学",
+            "province": null
+          },
+          {
+            "order": 7,
+            "world": "15",
+            "school": "浙江大学",
+            "province": null
+          },
+          {
+            "order": 8,
+            "world": "16",
+            "school": "华中科技大学",
+            "province": null
+          },
+          {
+            "order": 9,
+            "world": "17",
+            "school": "大连理工大学",
+            "province": null
+          },
+          {
+            "order": 10,
+            "world": "19",
+            "school": "天津大学",
+            "province": null
+          },
+          {
+            "order": 11,
+            "world": "20",
+            "school": "北京理工大学",
+            "province": null
+          },
+          {
+            "order": 12,
+            "world": "25",
+            "school": "中国科学技术大学",
+            "province": null
+          },
+          {
+            "order": 13,
+            "world": "30",
+            "school": "同济大学",
+            "province": null
+          },
+          {
+            "order": 14,
+            "world": "31",
+            "school": "南京航空航天大学",
+            "province": null
+          },
+          {
+            "order": 15,
+            "world": "36",
+            "school": "西南交通大学",
+            "province": null
+          },
+          {
+            "order": 16,
+            "world": "46",
+            "school": "上海大学",
+            "province": null
+          },
+          {
+            "order": 17,
+            "world": "47",
+            "school": "南方科技大学",
+            "province": null
+          },
+          {
+            "order": 18,
+            "world": "48",
+            "school": "湖南大学",
+            "province": null
+          },
+          {
+            "order": 19,
+            "world": "50",
+            "school": "北京大学",
+            "province": null
+          },
+          {
+            "order": 20,
+            "world": "51-75",
+            "school": "中南大学",
+            "province": null
+          },
+          {
+            "order": 20,
+            "world": "51-75",
+            "school": "重庆大学",
+            "province": null
+          },
+          {
+            "order": 20,
+            "world": "51-75",
+            "school": "山东大学",
+            "province": null
+          },
+          {
+            "order": 23,
+            "world": "76-100",
+            "school": "北京工业大学",
+            "province": null
+          },
+          {
+            "order": 23,
+            "world": "76-100",
+            "school": "哈尔滨工程大学",
+            "province": null
+          },
+          {
+            "order": 23,
+            "world": "76-100",
+            "school": "东北大学",
+            "province": null
+          },
+          {
+            "order": 23,
+            "world": "76-100",
+            "school": "四川大学",
+            "province": null
+          },
+          {
+            "order": 23,
+            "world": "76-100",
+            "school": "华南理工大学",
+            "province": null
+          },
+          {
+            "order": 23,
+            "world": "76-100",
+            "school": "东南大学",
+            "province": null
+          },
+          {
+            "order": 23,
+            "world": "76-100",
+            "school": "中山大学",
+            "province": null
+          },
+          {
+            "order": 30,
+            "world": "101-150",
+            "school": "北京交通大学",
+            "province": null
+          },
+          {
+            "order": 30,
+            "world": "101-150",
+            "school": "广东工业大学",
+            "province": null
+          },
+          {
+            "order": 30,
+            "world": "101-150",
+            "school": "江苏大学",
+            "province": null
+          },
+          {
+            "order": 30,
+            "world": "101-150",
+            "school": "吉林大学",
+            "province": null
+          },
+          {
+            "order": 30,
+            "world": "101-150",
+            "school": "南京理工大学",
+            "province": null
+          },
+          {
+            "order": 30,
+            "world": "101-150",
+            "school": "北京科技大学",
+            "province": null
+          },
+          {
+            "order": 30,
+            "world": "101-150",
+            "school": "武汉科技大学",
+            "province": null
+          },
+          {
+            "order": 37,
+            "world": "151-200",
+            "school": "中国石油大学（华东）",
+            "province": null
+          },
+          {
+            "order": 37,
+            "world": "151-200",
+            "school": "复旦大学",
+            "province": null
+          },
+          {
+            "order": 37,
+            "world": "151-200",
+            "school": "河海大学",
+            "province": null
+          },
+          {
+            "order": 37,
+            "world": "151-200",
+            "school": "宁波大学",
+            "province": null
+          },
+          {
+            "order": 37,
+            "world": "151-200",
+            "school": "华北电力大学",
+            "province": null
+          },
+          {
+            "order": 37,
+            "world": "151-200",
+            "school": "深圳大学",
+            "province": null
+          },
+          {
+            "order": 37,
+            "world": "151-200",
+            "school": "苏州大学",
+            "province": null
+          },
+          {
+            "order": 37,
+            "world": "151-200",
+            "school": "武汉理工大学",
+            "province": null
+          },
+          {
+            "order": 45,
+            "world": "201-300",
+            "school": "长安大学",
+            "province": null
+          },
+          {
+            "order": 45,
+            "world": "201-300",
+            "school": "长沙理工大学",
+            "province": null
+          },
+          {
+            "order": 45,
+            "world": "201-300",
+            "school": "中国地质大学（武汉）",
+            "province": null
+          },
+          {
+            "order": 45,
+            "world": "201-300",
+            "school": "中国矿业大学",
+            "province": null
+          },
+          {
+            "order": 45,
+            "world": "201-300",
+            "school": "中国石油大学（北京）",
+            "province": null
+          },
+          {
+            "order": 45,
+            "world": "201-300",
+            "school": "东华大学",
+            "province": null
+          },
+          {
+            "order": 45,
+            "world": "201-300",
+            "school": "华东理工大学",
+            "province": null
+          },
+          {
+            "order": 45,
+            "world": "201-300",
+            "school": "广西大学",
+            "province": null
+          },
+          {
+            "order": 45,
+            "world": "201-300",
+            "school": "广州大学",
+            "province": null
+          },
+          {
+            "order": 45,
+            "world": "201-300",
+            "school": "河北工业大学",
+            "province": null
+          },
+          {
+            "order": 45,
+            "world": "201-300",
+            "school": "江南大学",
+            "province": null
+          },
+          {
+            "order": 45,
+            "world": "201-300",
+            "school": "兰州大学",
+            "province": null
+          },
+          {
+            "order": 45,
+            "world": "201-300",
+            "school": "兰州理工大学",
+            "province": null
+          },
+          {
+            "order": 45,
+            "world": "201-300",
+            "school": "南京工业大学",
+            "province": null
+          },
+          {
+            "order": 45,
+            "world": "201-300",
+            "school": "国防科技大学",
+            "province": null
+          },
+          {
+            "order": 45,
+            "world": "201-300",
+            "school": "青岛理工大学",
+            "province": null
+          },
+          {
+            "order": 45,
+            "world": "201-300",
+            "school": "上海海事大学",
+            "province": null
+          },
+          {
+            "order": 45,
+            "world": "201-300",
+            "school": "汕头大学",
+            "province": null
+          },
+          {
+            "order": 45,
+            "world": "201-300",
+            "school": "太原理工大学",
+            "province": null
+          },
+          {
+            "order": 45,
+            "world": "201-300",
+            "school": "电子科技大学",
+            "province": null
+          },
+          {
+            "order": 45,
+            "world": "201-300",
+            "school": "上海理工大学",
+            "province": null
+          },
+          {
+            "order": 45,
+            "world": "201-300",
+            "school": "武汉大学",
+            "province": null
+          },
+          {
+            "order": 45,
+            "world": "201-300",
+            "school": "厦门大学",
+            "province": null
+          },
+          {
+            "order": 45,
+            "world": "201-300",
+            "school": "西安建筑科技大学",
+            "province": null
+          },
+          {
+            "order": 45,
+            "world": "201-300",
+            "school": "西安电子科技大学",
+            "province": null
+          },
+          {
+            "order": 45,
+            "world": "201-300",
+            "school": "郑州大学",
+            "province": null
+          },
+          {
+            "order": 71,
+            "world": "301-400",
+            "school": "中国人民解放军空军工程大学",
+            "province": null
+          },
+          {
+            "order": 71,
+            "world": "301-400",
+            "school": "北京化工大学",
+            "province": null
+          },
+          {
+            "order": 71,
+            "world": "301-400",
+            "school": "中国矿业大学（北京）",
+            "province": null
+          },
+          {
+            "order": 71,
+            "world": "301-400",
+            "school": "重庆交通大学",
+            "province": null
+          },
+          {
+            "order": 71,
+            "world": "301-400",
+            "school": "大连海事大学",
+            "province": null
+          },
+          {
+            "order": 71,
+            "world": "301-400",
+            "school": "东莞理工学院",
+            "province": null
+          },
+          {
+            "order": 71,
+            "world": "301-400",
+            "school": "华东交通大学",
+            "province": null
+          },
+          {
+            "order": 71,
+            "world": "301-400",
+            "school": "福州大学",
+            "province": null
+          },
+          {
+            "order": 71,
+            "world": "301-400",
+            "school": "贵州大学",
+            "province": null
+          },
+          {
+            "order": 71,
+            "world": "301-400",
+            "school": "海南大学",
+            "province": null
+          },
+          {
+            "order": 71,
+            "world": "301-400",
+            "school": "合肥工业大学",
+            "province": null
+          },
+          {
+            "order": 71,
+            "world": "301-400",
+            "school": "江苏科技大学",
+            "province": null
+          },
+          {
+            "order": 71,
+            "world": "301-400",
+            "school": "宁夏大学",
+            "province": null
+          },
+          {
+            "order": 71,
+            "world": "301-400",
+            "school": "中北大学",
+            "province": null
+          },
+          {
+            "order": 71,
+            "world": "301-400",
+            "school": "东北电力大学",
+            "province": null
+          },
+          {
+            "order": 71,
+            "world": "301-400",
+            "school": "中国海洋大学",
+            "province": null
+          },
+          {
+            "order": 71,
+            "world": "301-400",
+            "school": "西南石油大学",
+            "province": null
+          },
+          {
+            "order": 71,
+            "world": "301-400",
+            "school": "宁波诺丁汉大学",
+            "province": null
+          },
+          {
+            "order": 71,
+            "world": "301-400",
+            "school": "燕山大学",
+            "province": null
+          },
+          {
+            "order": 71,
+            "world": "301-400",
+            "school": "浙江理工大学",
+            "province": null
+          },
+          {
+            "order": 71,
+            "world": "301-400",
+            "school": "浙江工业大学",
+            "province": null
+          }
+        ]
+      },
+      "bcmr": {
+        "schoolCount": 71,
+        "aplusCutoff": 2,
+        "list": [
+          {
+            "rank": 1,
+            "school": "清华大学",
+            "score": 76.1,
+            "tier": "A+"
+          },
+          {
+            "rank": 2,
+            "school": "上海交通大学",
+            "score": 73.9,
+            "tier": "A+"
+          },
+          {
+            "rank": 3,
+            "school": "浙江大学",
+            "score": 71.9,
+            "tier": "A"
+          },
+          {
+            "rank": 4,
+            "school": "西安交通大学",
+            "score": 71.4,
+            "tier": "A"
+          },
+          {
+            "rank": 5,
+            "school": "北京理工大学",
+            "score": 67.7,
+            "tier": "A"
+          },
+          {
+            "rank": 6,
+            "school": "东南大学",
+            "score": 64.7,
+            "tier": "A"
+          },
+          {
+            "rank": 7,
+            "school": "华南理工大学",
+            "score": 62.9,
+            "tier": "A"
+          },
+          {
+            "rank": 8,
+            "school": "北京航空航天大学",
+            "score": 62.6,
+            "tier": "A"
+          },
+          {
+            "rank": 8,
+            "school": "南京航空航天大学",
+            "score": 62.6,
+            "tier": "A"
+          },
+          {
+            "rank": 10,
+            "school": "吉林大学",
+            "score": 62.2,
+            "tier": "A"
+          },
+          {
+            "rank": 11,
+            "school": "南京理工大学",
+            "score": 61.3,
+            "tier": "A"
+          },
+          {
+            "rank": 12,
+            "school": "东北大学",
+            "score": 59.1,
+            "tier": "A"
+          },
+          {
+            "rank": 13,
+            "school": "北京交通大学",
+            "score": 54.9,
+            "tier": "A"
+          },
+          {
+            "rank": 14,
+            "school": "浙江工业大学",
+            "score": 53.7,
+            "tier": "A"
+          },
+          {
+            "rank": 15,
+            "school": "北京科技大学",
+            "score": 53.1,
+            "tier": "B+"
+          },
+          {
+            "rank": 16,
+            "school": "武汉理工大学",
+            "score": 52.6,
+            "tier": "B+"
+          },
+          {
+            "rank": 17,
+            "school": "武汉科技大学",
+            "score": 50.3,
+            "tier": "B+"
+          },
+          {
+            "rank": 18,
+            "school": "北京工业大学",
+            "score": 50.1,
+            "tier": "B+"
+          },
+          {
+            "rank": 19,
+            "school": "中国矿业大学",
+            "score": 49.1,
+            "tier": "B+"
+          },
+          {
+            "rank": 20,
+            "school": "东华大学",
+            "score": 47.1,
+            "tier": "B+"
+          },
+          {
+            "rank": 21,
+            "school": "华北电力大学",
+            "score": 45.8,
+            "tier": "B+"
+          },
+          {
+            "rank": 22,
+            "school": "合肥工业大学",
+            "score": 45,
+            "tier": "B+"
+          },
+          {
+            "rank": 23,
+            "school": "河海大学",
+            "score": 43.8,
+            "tier": "B+"
+          },
+          {
+            "rank": 24,
+            "school": "北京邮电大学",
+            "score": 43.2,
+            "tier": "B+"
+          },
+          {
+            "rank": 25,
+            "school": "江南大学",
+            "score": 42.9,
+            "tier": "B+"
+          },
+          {
+            "rank": 26,
+            "school": "苏州大学",
+            "score": 42.6,
+            "tier": "B+"
+          },
+          {
+            "rank": 27,
+            "school": "华侨大学",
+            "score": 42.3,
+            "tier": "B+"
+          },
+          {
+            "rank": 28,
+            "school": "昆明理工大学",
+            "score": 42.1,
+            "tier": "B+"
+          },
+          {
+            "rank": 29,
+            "school": "天津工业大学",
+            "score": 41.7,
+            "tier": "B+"
+          },
+          {
+            "rank": 30,
+            "school": "上海大学",
+            "score": 40.7,
+            "tier": "B+"
+          },
+          {
+            "rank": 31,
+            "school": "上海工程技术大学",
+            "score": 40.6,
+            "tier": "B+"
+          },
+          {
+            "rank": 32,
+            "school": "南方科技大学",
+            "score": 40.4,
+            "tier": "B+"
+          },
+          {
+            "rank": 32,
+            "school": "新疆大学",
+            "score": 40.4,
+            "tier": "B+"
+          },
+          {
+            "rank": 34,
+            "school": "宁夏大学",
+            "score": 39.7,
+            "tier": "B+"
+          },
+          {
+            "rank": 35,
+            "school": "郑州大学",
+            "score": 39.6,
+            "tier": "B+"
+          },
+          {
+            "rank": 36,
+            "school": "西南石油大学",
+            "score": 38.7,
+            "tier": "B+"
+          },
+          {
+            "rank": 37,
+            "school": "青岛科技大学",
+            "score": 38,
+            "tier": "B+"
+          },
+          {
+            "rank": 38,
+            "school": "中国矿业大学（北京）",
+            "score": 37.1,
+            "tier": "B+"
+          },
+          {
+            "rank": 39,
+            "school": "长春工业大学",
+            "score": 35.7,
+            "tier": "B+"
+          },
+          {
+            "rank": 39,
+            "school": "南京工业大学",
+            "score": 35.7,
+            "tier": "B+"
+          },
+          {
+            "rank": 39,
+            "school": "天津理工大学",
+            "score": 35.7,
+            "tier": "B+"
+          },
+          {
+            "rank": 42,
+            "school": "中山大学",
+            "score": 33.9,
+            "tier": "B+"
+          },
+          {
+            "rank": 43,
+            "school": "成都理工大学",
+            "score": 33.1,
+            "tier": "B"
+          },
+          {
+            "rank": 44,
+            "school": "江西理工大学",
+            "score": 33,
+            "tier": "B"
+          },
+          {
+            "rank": 45,
+            "school": "大连交通大学",
+            "score": 32.4,
+            "tier": "B"
+          },
+          {
+            "rank": 46,
+            "school": "江苏科技大学",
+            "score": 32.2,
+            "tier": "B"
+          },
+          {
+            "rank": 47,
+            "school": "青岛大学",
+            "score": 32,
+            "tier": "B"
+          },
+          {
+            "rank": 48,
+            "school": "南通大学",
+            "score": 31.3,
+            "tier": "B"
+          },
+          {
+            "rank": 49,
+            "school": "沈阳建筑大学",
+            "score": 31.1,
+            "tier": "B"
+          },
+          {
+            "rank": 50,
+            "school": "北京石油化工学院",
+            "score": 30.6,
+            "tier": "B"
+          },
+          {
+            "rank": 51,
+            "school": "上海第二工业大学",
+            "score": 29.9,
+            "tier": "B"
+          },
+          {
+            "rank": 52,
+            "school": "山东建筑大学",
+            "score": 29.7,
+            "tier": "B"
+          },
+          {
+            "rank": 53,
+            "school": "安徽工业大学",
+            "score": 29.5,
+            "tier": "B"
+          },
+          {
+            "rank": 54,
+            "school": "温州大学",
+            "score": 28.9,
+            "tier": "B"
+          },
+          {
+            "rank": 55,
+            "school": "济南大学",
+            "score": 28.8,
+            "tier": "B"
+          },
+          {
+            "rank": 56,
+            "school": "南京工程学院",
+            "score": 27.9,
+            "tier": "B"
+          },
+          {
+            "rank": 56,
+            "school": "青岛理工大学",
+            "score": 27.9,
+            "tier": "B"
+          },
+          {
+            "rank": 58,
+            "school": "北京印刷学院",
+            "score": 27.8,
+            "tier": "B"
+          },
+          {
+            "rank": 58,
+            "school": "西安工程大学",
+            "score": 27.8,
+            "tier": "B"
+          },
+          {
+            "rank": 60,
+            "school": "桂林电子科技大学",
+            "score": 25.5,
+            "tier": "B"
+          },
+          {
+            "rank": 60,
+            "school": "南京农业大学",
+            "score": 25.5,
+            "tier": "B"
+          },
+          {
+            "rank": 62,
+            "school": "五邑大学",
+            "score": 25,
+            "tier": "B"
+          },
+          {
+            "rank": 63,
+            "school": "东华理工大学",
+            "score": 24.7,
+            "tier": "B"
+          },
+          {
+            "rank": 63,
+            "school": "武汉工程大学",
+            "score": 24.7,
+            "tier": "B"
+          },
+          {
+            "rank": 65,
+            "school": "长春大学",
+            "score": 23.9,
+            "tier": "B"
+          },
+          {
+            "rank": 66,
+            "school": "广西科技大学",
+            "score": 23.7,
+            "tier": "B"
+          },
+          {
+            "rank": 67,
+            "school": "北京联合大学",
+            "score": 23.5,
+            "tier": "B"
+          },
+          {
+            "rank": 68,
+            "school": "重庆文理学院",
+            "score": 23,
+            "tier": "B"
+          },
+          {
+            "rank": 69,
+            "school": "苏州工学院",
+            "score": 22.5,
+            "tier": "B"
+          },
+          {
+            "rank": 70,
+            "school": "内蒙古大学",
+            "score": 19.9,
+            "tier": "B"
+          },
+          {
+            "rank": 71,
+            "school": "大连工业大学",
+            "score": 19.4,
+            "tier": "B"
+          }
+        ],
+        "note": "BCMR 2026 机械工程本科专业榜（080201）共 71 所上榜，本表完整登记。"
+      },
+      "bcsr": {
+        "schoolCount": 115,
+        "champion": "清华大学",
+        "list": [
+          {
+            "rank": 1,
+            "school": "清华大学"
+          },
+          {
+            "rank": 2,
+            "school": "北京理工大学"
+          },
+          {
+            "rank": 3,
+            "school": "哈尔滨工业大学"
+          },
+          {
+            "rank": 4,
+            "school": "华中科技大学"
+          },
+          {
+            "rank": 5,
+            "school": "西安交通大学"
+          },
+          {
+            "rank": 6,
+            "school": "上海交通大学"
+          },
+          {
+            "rank": 7,
+            "school": "大连理工大学"
+          },
+          {
+            "rank": 8,
+            "school": "浙江大学"
+          },
+          {
+            "rank": 9,
+            "school": "南京航空航天大学"
+          },
+          {
+            "rank": 10,
+            "school": "重庆大学"
+          },
+          {
+            "rank": 11,
+            "school": "西北工业大学"
+          },
+          {
+            "rank": 12,
+            "school": "北京航空航天大学"
+          },
+          {
+            "rank": 12,
+            "school": "天津大学"
+          },
+          {
+            "rank": 14,
+            "school": "湖南大学"
+          },
+          {
+            "rank": 15,
+            "school": "西南交通大学"
+          },
+          {
+            "rank": 16,
+            "school": "燕山大学"
+          },
+          {
+            "rank": 17,
+            "school": "吉林大学"
+          },
+          {
+            "rank": 18,
+            "school": "同济大学"
+          },
+          {
+            "rank": 19,
+            "school": "广东工业大学"
+          },
+          {
+            "rank": 20,
+            "school": "中南大学"
+          },
+          {
+            "rank": 21,
+            "school": "西安电子科技大学"
+          },
+          {
+            "rank": 22,
+            "school": "华南理工大学"
+          },
+          {
+            "rank": 23,
+            "school": "东南大学"
+          },
+          {
+            "rank": 24,
+            "school": "合肥工业大学"
+          },
+          {
+            "rank": 25,
+            "school": "江苏大学"
+          },
+          {
+            "rank": 26,
+            "school": "南京理工大学"
+          },
+          {
+            "rank": 27,
+            "school": "东北大学"
+          },
+          {
+            "rank": 28,
+            "school": "浙江理工大学"
+          },
+          {
+            "rank": 29,
+            "school": "山东大学"
+          },
+          {
+            "rank": 30,
+            "school": "武汉理工大学"
+          },
+          {
+            "rank": 31,
+            "school": "中国矿业大学"
+          },
+          {
+            "rank": 32,
+            "school": "浙江工业大学"
+          },
+          {
+            "rank": 33,
+            "school": "北京科技大学"
+          },
+          {
+            "rank": 34,
+            "school": "中国科学技术大学"
+          },
+          {
+            "rank": 35,
+            "school": "上海大学"
+          },
+          {
+            "rank": 36,
+            "school": "太原理工大学"
+          },
+          {
+            "rank": 37,
+            "school": "北京交通大学"
+          },
+          {
+            "rank": 38,
+            "school": "湖南科技大学"
+          },
+          {
+            "rank": 39,
+            "school": "华侨大学"
+          },
+          {
+            "rank": 40,
+            "school": "河北工业大学"
+          },
+          {
+            "rank": 41,
+            "school": "哈尔滨工程大学"
+          },
+          {
+            "rank": 42,
+            "school": "北京工业大学"
+          },
+          {
+            "rank": 43,
+            "school": "国防科技大学"
+          },
+          {
+            "rank": 44,
+            "school": "武汉科技大学"
+          },
+          {
+            "rank": 45,
+            "school": "西安理工大学"
+          },
+          {
+            "rank": 46,
+            "school": "中国石油大学（华东）"
+          },
+          {
+            "rank": 47,
+            "school": "长安大学"
+          },
+          {
+            "rank": 48,
+            "school": "昆明理工大学"
+          },
+          {
+            "rank": 48,
+            "school": "四川大学"
+          },
+          {
+            "rank": 50,
+            "school": "中国农业大学"
+          },
+          {
+            "rank": 51,
+            "school": "电子科技大学"
+          },
+          {
+            "rank": 51,
+            "school": "河南科技大学"
+          },
+          {
+            "rank": 53,
+            "school": "上海工程技术大学"
+          },
+          {
+            "rank": 54,
+            "school": "福州大学"
+          },
+          {
+            "rank": 55,
+            "school": "华东理工大学"
+          },
+          {
+            "rank": 56,
+            "school": "青岛理工大学"
+          },
+          {
+            "rank": 57,
+            "school": "东华大学"
+          },
+          {
+            "rank": 58,
+            "school": "广西大学"
+          },
+          {
+            "rank": 59,
+            "school": "太原科技大学"
+          },
+          {
+            "rank": 60,
+            "school": "重庆理工大学"
+          },
+          {
+            "rank": 61,
+            "school": "上海理工大学"
+          },
+          {
+            "rank": 62,
+            "school": "江苏科技大学"
+          },
+          {
+            "rank": 63,
+            "school": "兰州理工大学"
+          },
+          {
+            "rank": 64,
+            "school": "哈尔滨理工大学"
+          },
+          {
+            "rank": 65,
+            "school": "贵州大学"
+          },
+          {
+            "rank": 66,
+            "school": "安徽理工大学"
+          },
+          {
+            "rank": 67,
+            "school": "长春理工大学"
+          },
+          {
+            "rank": 68,
+            "school": "河海大学"
+          },
+          {
+            "rank": 68,
+            "school": "兰州交通大学"
+          },
+          {
+            "rank": 68,
+            "school": "苏州大学"
+          },
+          {
+            "rank": 71,
+            "school": "武汉大学"
+          },
+          {
+            "rank": 71,
+            "school": "厦门大学"
+          },
+          {
+            "rank": 73,
+            "school": "宁夏大学"
+          },
+          {
+            "rank": 74,
+            "school": "中北大学"
+          },
+          {
+            "rank": 75,
+            "school": "西安工业大学"
+          },
+          {
+            "rank": 76,
+            "school": "山东科技大学"
+          },
+          {
+            "rank": 77,
+            "school": "新疆大学"
+          },
+          {
+            "rank": 78,
+            "school": "南京林业大学"
+          },
+          {
+            "rank": 78,
+            "school": "沈阳工业大学"
+          },
+          {
+            "rank": 80,
+            "school": "杭州电子科技大学"
+          },
+          {
+            "rank": 81,
+            "school": "西安科技大学"
+          },
+          {
+            "rank": 82,
+            "school": "华北电力大学"
+          },
+          {
+            "rank": 83,
+            "school": "南昌航空大学"
+          },
+          {
+            "rank": 83,
+            "school": "山东理工大学"
+          },
+          {
+            "rank": 85,
+            "school": "华东交通大学"
+          },
+          {
+            "rank": 86,
+            "school": "北京信息科技大学"
+          },
+          {
+            "rank": 86,
+            "school": "桂林电子科技大学"
+          },
+          {
+            "rank": 86,
+            "school": "青岛科技大学"
+          },
+          {
+            "rank": 89,
+            "school": "长春工业大学"
+          },
+          {
+            "rank": 90,
+            "school": "天津工业大学"
+          },
+          {
+            "rank": 91,
+            "school": "华南农业大学"
+          },
+          {
+            "rank": 91,
+            "school": "西南石油大学"
+          },
+          {
+            "rank": 93,
+            "school": "南京工业大学"
+          },
+          {
+            "rank": 94,
+            "school": "天津职业技术师范大学"
+          },
+          {
+            "rank": 95,
+            "school": "中国地质大学（武汉）"
+          },
+          {
+            "rank": 96,
+            "school": "江西理工大学"
+          },
+          {
+            "rank": 96,
+            "school": "南昌大学"
+          },
+          {
+            "rank": 98,
+            "school": "深圳大学"
+          },
+          {
+            "rank": 98,
+            "school": "西南科技大学"
+          },
+          {
+            "rank": 100,
+            "school": "陕西科技大学"
+          },
+          {
+            "rank": 101,
+            "school": "武汉纺织大学"
+          },
+          {
+            "rank": 101,
+            "school": "郑州大学"
+          },
+          {
+            "rank": 103,
+            "school": "沈阳航空航天大学"
+          },
+          {
+            "rank": 103,
+            "school": "沈阳建筑大学"
+          },
+          {
+            "rank": 103,
+            "school": "西安建筑科技大学"
+          },
+          {
+            "rank": 106,
+            "school": "长沙理工大学"
+          },
+          {
+            "rank": 107,
+            "school": "天津理工大学"
+          },
+          {
+            "rank": 107,
+            "school": "中国人民解放军空军工程大学"
+          },
+          {
+            "rank": 109,
+            "school": "内蒙古工业大学"
+          },
+          {
+            "rank": 110,
+            "school": "江南大学"
+          },
+          {
+            "rank": 110,
+            "school": "齐鲁工业大学"
+          },
+          {
+            "rank": 112,
+            "school": "安徽工业大学"
+          },
+          {
+            "rank": 112,
+            "school": "北京建筑大学"
+          },
+          {
+            "rank": 112,
+            "school": "湘潭大学"
+          },
+          {
+            "rank": 115,
+            "school": "北京化工大学"
+          }
+        ],
+        "listIsComplete": true,
+        "completenessNote": "BCSR 2025 机械工程学科榜共 115 所上榜，榜单完整（实测 115 条全部可取）。"
+      },
+      "selection": {
+        "phase1Cutoff": 29,
+        "phase2Cutoff": 29,
+        "phase1": {
+          "cutoff": 29,
+          "counts": {
+            "total": 50,
+            "core": 2,
+            "standard": 12,
+            "basic": 17,
+            "program101": 0,
+            "extended": 19
+          },
+          "schools": [
+            {
+              "school": "清华大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 1,
+              "bcmr": 1,
+              "bcsr": 1,
+              "tier": "core"
+            },
+            {
+              "school": "上海交通大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 5,
+              "bcmr": 2,
+              "bcsr": 6,
+              "tier": "core"
+            },
+            {
+              "school": "浙江大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 7,
+              "bcmr": 3,
+              "bcsr": 8,
+              "tier": "standard"
+            },
+            {
+              "school": "西安交通大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 3,
+              "bcmr": 4,
+              "bcsr": 5,
+              "tier": "standard"
+            },
+            {
+              "school": "北京理工大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 11,
+              "bcmr": 5,
+              "bcsr": 2,
+              "tier": "standard"
+            },
+            {
+              "school": "东南大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 23,
+              "bcmr": 6,
+              "bcsr": 23,
+              "tier": "standard"
+            },
+            {
+              "school": "华南理工大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 23,
+              "bcmr": 7,
+              "bcsr": 22,
+              "tier": "standard"
+            },
+            {
+              "school": "北京航空航天大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 4,
+              "bcmr": 8,
+              "bcsr": 12,
+              "tier": "standard"
+            },
+            {
+              "school": "南京航空航天大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 14,
+              "bcmr": 8,
+              "bcsr": 9,
+              "tier": "standard"
+            },
+            {
+              "school": "吉林大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 30,
+              "bcmr": 10,
+              "bcsr": 17,
+              "tier": "standard"
+            },
+            {
+              "school": "南京理工大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 30,
+              "bcmr": 11,
+              "bcsr": 26,
+              "tier": "standard"
+            },
+            {
+              "school": "东北大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 23,
+              "bcmr": 12,
+              "bcsr": 27,
+              "tier": "standard"
+            },
+            {
+              "school": "北京交通大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 30,
+              "bcmr": 13,
+              "bcsr": 37,
+              "tier": "standard"
+            },
+            {
+              "school": "浙江工业大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 71,
+              "bcmr": 14,
+              "bcsr": 32,
+              "tier": "standard"
+            },
+            {
+              "school": "北京科技大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 30,
+              "bcmr": 15,
+              "bcsr": 33,
+              "tier": "basic"
+            },
+            {
+              "school": "武汉理工大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 37,
+              "bcmr": 16,
+              "bcsr": 30,
+              "tier": "basic"
+            },
+            {
+              "school": "武汉科技大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 30,
+              "bcmr": 17,
+              "bcsr": 44,
+              "tier": "basic"
+            },
+            {
+              "school": "北京工业大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 23,
+              "bcmr": 18,
+              "bcsr": 42,
+              "tier": "basic"
+            },
+            {
+              "school": "中国矿业大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 45,
+              "bcmr": 19,
+              "bcsr": 31,
+              "tier": "basic"
+            },
+            {
+              "school": "东华大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 45,
+              "bcmr": 20,
+              "bcsr": 57,
+              "tier": "basic"
+            },
+            {
+              "school": "华北电力大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 37,
+              "bcmr": 21,
+              "bcsr": 82,
+              "tier": "basic"
+            },
+            {
+              "school": "合肥工业大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 71,
+              "bcmr": 22,
+              "bcsr": 24,
+              "tier": "basic"
+            },
+            {
+              "school": "河海大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 37,
+              "bcmr": 23,
+              "bcsr": 68,
+              "tier": "basic"
+            },
+            {
+              "school": "江南大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 45,
+              "bcmr": 25,
+              "bcsr": 110,
+              "tier": "basic"
+            },
+            {
+              "school": "苏州大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 37,
+              "bcmr": 26,
+              "bcsr": 68,
+              "tier": "basic"
+            },
+            {
+              "school": "华侨大学",
+              "by": [
+                "bcmr",
+                "bcsr"
+              ],
+              "gras": null,
+              "bcmr": 27,
+              "bcsr": 39,
+              "tier": "basic"
+            },
+            {
+              "school": "昆明理工大学",
+              "by": [
+                "bcmr",
+                "bcsr"
+              ],
+              "gras": null,
+              "bcmr": 28,
+              "bcsr": 48,
+              "tier": "basic"
+            },
+            {
+              "school": "天津工业大学",
+              "by": [
+                "bcmr",
+                "bcsr"
+              ],
+              "gras": null,
+              "bcmr": 29,
+              "bcsr": 90,
+              "tier": "basic"
+            },
+            {
+              "school": "上海大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 16,
+              "bcmr": 30,
+              "bcsr": 35,
+              "tier": "basic"
+            },
+            {
+              "school": "南方科技大学",
+              "by": [
+                "bcmr",
+                "gras"
+              ],
+              "gras": 17,
+              "bcmr": 32,
+              "bcsr": null,
+              "tier": "basic"
+            },
+            {
+              "school": "中山大学",
+              "by": [
+                "bcmr",
+                "gras"
+              ],
+              "gras": 23,
+              "bcmr": 42,
+              "bcsr": null,
+              "tier": "basic"
+            },
+            {
+              "school": "哈尔滨工业大学",
+              "by": [
+                "bcsr",
+                "gras"
+              ],
+              "gras": 2,
+              "bcmr": null,
+              "bcsr": 3,
+              "tier": "extended"
+            },
+            {
+              "school": "华中科技大学",
+              "by": [
+                "bcsr",
+                "gras"
+              ],
+              "gras": 8,
+              "bcmr": null,
+              "bcsr": 4,
+              "tier": "extended"
+            },
+            {
+              "school": "大连理工大学",
+              "by": [
+                "bcsr",
+                "gras"
+              ],
+              "gras": 9,
+              "bcmr": null,
+              "bcsr": 7,
+              "tier": "extended"
+            },
+            {
+              "school": "重庆大学",
+              "by": [
+                "bcsr",
+                "gras"
+              ],
+              "gras": 20,
+              "bcmr": null,
+              "bcsr": 10,
+              "tier": "extended"
+            },
+            {
+              "school": "西北工业大学",
+              "by": [
+                "bcsr",
+                "gras"
+              ],
+              "gras": 6,
+              "bcmr": null,
+              "bcsr": 11,
+              "tier": "extended"
+            },
+            {
+              "school": "天津大学",
+              "by": [
+                "bcsr",
+                "gras"
+              ],
+              "gras": 10,
+              "bcmr": null,
+              "bcsr": 12,
+              "tier": "extended"
+            },
+            {
+              "school": "湖南大学",
+              "by": [
+                "bcsr",
+                "gras"
+              ],
+              "gras": 18,
+              "bcmr": null,
+              "bcsr": 14,
+              "tier": "extended"
+            },
+            {
+              "school": "西南交通大学",
+              "by": [
+                "bcsr",
+                "gras"
+              ],
+              "gras": 15,
+              "bcmr": null,
+              "bcsr": 15,
+              "tier": "extended"
+            },
+            {
+              "school": "燕山大学",
+              "by": [
+                "bcsr",
+                "gras"
+              ],
+              "gras": 71,
+              "bcmr": null,
+              "bcsr": 16,
+              "tier": "extended"
+            },
+            {
+              "school": "同济大学",
+              "by": [
+                "bcsr",
+                "gras"
+              ],
+              "gras": 13,
+              "bcmr": null,
+              "bcsr": 18,
+              "tier": "extended"
+            },
+            {
+              "school": "广东工业大学",
+              "by": [
+                "bcsr",
+                "gras"
+              ],
+              "gras": 30,
+              "bcmr": null,
+              "bcsr": 19,
+              "tier": "extended"
+            },
+            {
+              "school": "中南大学",
+              "by": [
+                "bcsr",
+                "gras"
+              ],
+              "gras": 20,
+              "bcmr": null,
+              "bcsr": 20,
+              "tier": "extended"
+            },
+            {
+              "school": "西安电子科技大学",
+              "by": [
+                "bcsr",
+                "gras"
+              ],
+              "gras": 45,
+              "bcmr": null,
+              "bcsr": 21,
+              "tier": "extended"
+            },
+            {
+              "school": "江苏大学",
+              "by": [
+                "bcsr",
+                "gras"
+              ],
+              "gras": 30,
+              "bcmr": null,
+              "bcsr": 25,
+              "tier": "extended"
+            },
+            {
+              "school": "浙江理工大学",
+              "by": [
+                "bcsr",
+                "gras"
+              ],
+              "gras": 71,
+              "bcmr": null,
+              "bcsr": 28,
+              "tier": "extended"
+            },
+            {
+              "school": "山东大学",
+              "by": [
+                "bcsr",
+                "gras"
+              ],
+              "gras": 20,
+              "bcmr": null,
+              "bcsr": 29,
+              "tier": "extended"
+            },
+            {
+              "school": "中国科学技术大学",
+              "by": [
+                "bcsr",
+                "gras"
+              ],
+              "gras": 12,
+              "bcmr": null,
+              "bcsr": 34,
+              "tier": "extended"
+            },
+            {
+              "school": "哈尔滨工程大学",
+              "by": [
+                "bcsr",
+                "gras"
+              ],
+              "gras": 23,
+              "bcmr": null,
+              "bcsr": 41,
+              "tier": "extended"
+            },
+            {
+              "school": "四川大学",
+              "by": [
+                "bcsr",
+                "gras"
+              ],
+              "gras": 23,
+              "bcmr": null,
+              "bcsr": 48,
+              "tier": "extended"
+            }
+          ]
+        },
+        "phase2": {
+          "cutoff": 29,
+          "status": "already-applied",
+          "note": "阶段二与 phase1 合并；本字段仅保留历史记录。",
+          "counts": {
+            "total": 50,
+            "core": 2,
+            "standard": 12,
+            "basic": 17,
+            "program101": 0,
+            "extended": 19
+          },
+          "deltaFromPhase1": 0
+        },
+        "rotation": {
+          "count": 50,
+          "schools": [
+            "清华大学",
+            "上海交通大学",
+            "浙江大学",
+            "西安交通大学",
+            "北京理工大学",
+            "东南大学",
+            "华南理工大学",
+            "北京航空航天大学",
+            "南京航空航天大学",
+            "吉林大学",
+            "南京理工大学",
+            "东北大学",
+            "北京交通大学",
+            "浙江工业大学",
+            "北京科技大学",
+            "武汉理工大学",
+            "武汉科技大学",
+            "北京工业大学",
+            "中国矿业大学",
+            "东华大学",
+            "华北电力大学",
+            "合肥工业大学",
+            "河海大学",
+            "江南大学",
+            "苏州大学",
+            "华侨大学",
+            "昆明理工大学",
+            "天津工业大学",
+            "上海大学",
+            "南方科技大学",
+            "中山大学",
+            "哈尔滨工业大学",
+            "华中科技大学",
+            "大连理工大学",
+            "重庆大学",
+            "西北工业大学",
+            "天津大学",
+            "湖南大学",
+            "西南交通大学",
+            "燕山大学",
+            "同济大学",
+            "广东工业大学",
+            "中南大学",
+            "西安电子科技大学",
+            "江苏大学",
+            "浙江理工大学",
+            "山东大学",
+            "中国科学技术大学",
+            "哈尔滨工程大学",
+            "四川大学"
+          ],
+          "excluded": []
+        }
+      }
+    },
+    {
+      "code": "0814",
+      "name": "土木工程",
+      "majorName": "土木工程",
+      "majorCode": "081001",
+      "category": "工学",
+      "gras": {
+        "subject": "土木工程",
+        "nearestSubject": null,
+        "note": "世界一流学科排名（GRAS）2026 的「土木工程」（AS0211）含中国内地 125 所，本表登记其**中国内地序**（原始顺序即内地序）。",
+        "chinaMainlandOrder": [
+          {
+            "order": 1,
+            "world": "1",
+            "school": "同济大学",
+            "province": null
+          },
+          {
+            "order": 2,
+            "world": "2",
+            "school": "东南大学",
+            "province": null
+          },
+          {
+            "order": 3,
+            "world": "4",
+            "school": "清华大学",
+            "province": null
+          },
+          {
+            "order": 4,
+            "world": "5",
+            "school": "重庆大学",
+            "province": null
+          },
+          {
+            "order": 5,
+            "world": "6",
+            "school": "哈尔滨工业大学",
+            "province": null
+          },
+          {
+            "order": 6,
+            "world": "7",
+            "school": "湖南大学",
+            "province": null
+          },
+          {
+            "order": 7,
+            "world": "8",
+            "school": "浙江大学",
+            "province": null
+          },
+          {
+            "order": 8,
+            "world": "9",
+            "school": "北京工业大学",
+            "province": null
+          },
+          {
+            "order": 9,
+            "world": "10",
+            "school": "中南大学",
+            "province": null
+          },
+          {
+            "order": 10,
+            "world": "13",
+            "school": "天津大学",
+            "province": null
+          },
+          {
+            "order": 11,
+            "world": "14",
+            "school": "大连理工大学",
+            "province": null
+          },
+          {
+            "order": 12,
+            "world": "15",
+            "school": "西安建筑科技大学",
+            "province": null
+          },
+          {
+            "order": 13,
+            "world": "16",
+            "school": "华南理工大学",
+            "province": null
+          },
+          {
+            "order": 14,
+            "world": "18",
+            "school": "上海交通大学",
+            "province": null
+          },
+          {
+            "order": 15,
+            "world": "19",
+            "school": "河海大学",
+            "province": null
+          },
+          {
+            "order": 16,
+            "world": "20",
+            "school": "西南交通大学",
+            "province": null
+          },
+          {
+            "order": 17,
+            "world": "22",
+            "school": "华中科技大学",
+            "province": null
+          },
+          {
+            "order": 18,
+            "world": "23",
+            "school": "广州大学",
+            "province": null
+          },
+          {
+            "order": 19,
+            "world": "24",
+            "school": "深圳大学",
+            "province": null
+          },
+          {
+            "order": 20,
+            "world": "27",
+            "school": "长安大学",
+            "province": null
+          },
+          {
+            "order": 21,
+            "world": "34",
+            "school": "武汉大学",
+            "province": null
+          },
+          {
+            "order": 22,
+            "world": "35",
+            "school": "北京交通大学",
+            "province": null
+          },
+          {
+            "order": 23,
+            "world": "42",
+            "school": "武汉理工大学",
+            "province": null
+          },
+          {
+            "order": 24,
+            "world": "45",
+            "school": "山东大学",
+            "province": null
+          },
+          {
+            "order": 25,
+            "world": "49",
+            "school": "广西大学",
+            "province": null
+          },
+          {
+            "order": 26,
+            "world": "51-75",
+            "school": "福州大学",
+            "province": null
+          },
+          {
+            "order": 26,
+            "world": "51-75",
+            "school": "南京工业大学",
+            "province": null
+          },
+          {
+            "order": 26,
+            "world": "51-75",
+            "school": "青岛理工大学",
+            "province": null
+          },
+          {
+            "order": 26,
+            "world": "51-75",
+            "school": "上海大学",
+            "province": null
+          },
+          {
+            "order": 26,
+            "world": "51-75",
+            "school": "四川大学",
+            "province": null
+          },
+          {
+            "order": 26,
+            "world": "51-75",
+            "school": "中山大学",
+            "province": null
+          },
+          {
+            "order": 26,
+            "world": "51-75",
+            "school": "郑州大学",
+            "province": null
+          },
+          {
+            "order": 33,
+            "world": "76-100",
+            "school": "长沙理工大学",
+            "province": null
+          },
+          {
+            "order": 33,
+            "world": "76-100",
+            "school": "中国矿业大学",
+            "province": null
+          },
+          {
+            "order": 33,
+            "world": "76-100",
+            "school": "重庆交通大学",
+            "province": null
+          },
+          {
+            "order": 33,
+            "world": "76-100",
+            "school": "广东工业大学",
+            "province": null
+          },
+          {
+            "order": 33,
+            "world": "76-100",
+            "school": "南京林业大学",
+            "province": null
+          },
+          {
+            "order": 33,
+            "world": "76-100",
+            "school": "东北大学",
+            "province": null
+          },
+          {
+            "order": 33,
+            "world": "76-100",
+            "school": "电子科技大学",
+            "province": null
+          },
+          {
+            "order": 33,
+            "world": "76-100",
+            "school": "北京科技大学",
+            "province": null
+          },
+          {
+            "order": 41,
+            "world": "101-150",
+            "school": "安徽建筑大学",
+            "province": null
+          },
+          {
+            "order": 41,
+            "world": "101-150",
+            "school": "北京航空航天大学",
+            "province": null
+          },
+          {
+            "order": 41,
+            "world": "101-150",
+            "school": "北京理工大学",
+            "province": null
+          },
+          {
+            "order": 41,
+            "world": "101-150",
+            "school": "中国地质大学（武汉）",
+            "province": null
+          },
+          {
+            "order": 41,
+            "world": "101-150",
+            "school": "大连海事大学",
+            "province": null
+          },
+          {
+            "order": 41,
+            "world": "101-150",
+            "school": "哈尔滨工程大学",
+            "province": null
+          },
+          {
+            "order": 41,
+            "world": "101-150",
+            "school": "河北工业大学",
+            "province": null
+          },
+          {
+            "order": 41,
+            "world": "101-150",
+            "school": "合肥工业大学",
+            "province": null
+          },
+          {
+            "order": 41,
+            "world": "101-150",
+            "school": "西北工业大学",
+            "province": null
+          },
+          {
+            "order": 41,
+            "world": "101-150",
+            "school": "南方科技大学",
+            "province": null
+          },
+          {
+            "order": 41,
+            "world": "101-150",
+            "school": "西安交通大学",
+            "province": null
+          },
+          {
+            "order": 41,
+            "world": "101-150",
+            "school": "扬州大学",
+            "province": null
+          },
+          {
+            "order": 53,
+            "world": "151-200",
+            "school": "北京师范大学",
+            "province": null
+          },
+          {
+            "order": 53,
+            "world": "151-200",
+            "school": "北京建筑大学",
+            "province": null
+          },
+          {
+            "order": 53,
+            "world": "151-200",
+            "school": "中国矿业大学（北京）",
+            "province": null
+          },
+          {
+            "order": 53,
+            "world": "151-200",
+            "school": "江苏科技大学",
+            "province": null
+          },
+          {
+            "order": 53,
+            "world": "151-200",
+            "school": "兰州理工大学",
+            "province": null
+          },
+          {
+            "order": 53,
+            "world": "151-200",
+            "school": "南京大学",
+            "province": null
+          },
+          {
+            "order": 53,
+            "world": "151-200",
+            "school": "南京航空航天大学",
+            "province": null
+          },
+          {
+            "order": 53,
+            "world": "151-200",
+            "school": "南京信息工程大学",
+            "province": null
+          },
+          {
+            "order": 53,
+            "world": "151-200",
+            "school": "宁波大学",
+            "province": null
+          },
+          {
+            "order": 53,
+            "world": "151-200",
+            "school": "中国海洋大学",
+            "province": null
+          },
+          {
+            "order": 53,
+            "world": "151-200",
+            "school": "北京大学",
+            "province": null
+          },
+          {
+            "order": 53,
+            "world": "151-200",
+            "school": "太原理工大学",
+            "province": null
+          },
+          {
+            "order": 53,
+            "world": "151-200",
+            "school": "中国科学技术大学",
+            "province": null
+          },
+          {
+            "order": 53,
+            "world": "151-200",
+            "school": "西安理工大学",
+            "province": null
+          },
+          {
+            "order": 53,
+            "world": "151-200",
+            "school": "浙江工业大学",
+            "province": null
+          },
+          {
+            "order": 68,
+            "world": "201-300",
+            "school": "中国石油大学（华东）",
+            "province": null
+          },
+          {
+            "order": 68,
+            "world": "201-300",
+            "school": "东莞理工学院",
+            "province": null
+          },
+          {
+            "order": 68,
+            "world": "201-300",
+            "school": "华东交通大学",
+            "province": null
+          },
+          {
+            "order": 68,
+            "world": "201-300",
+            "school": "福建理工大学",
+            "province": null
+          },
+          {
+            "order": 68,
+            "world": "201-300",
+            "school": "桂林理工大学",
+            "province": null
+          },
+          {
+            "order": 68,
+            "world": "201-300",
+            "school": "贵州大学",
+            "province": null
+          },
+          {
+            "order": 68,
+            "world": "201-300",
+            "school": "海南大学",
+            "province": null
+          },
+          {
+            "order": 68,
+            "world": "201-300",
+            "school": "河南理工大学",
+            "province": null
+          },
+          {
+            "order": 68,
+            "world": "201-300",
+            "school": "湖南科技大学",
+            "province": null
+          },
+          {
+            "order": 68,
+            "world": "201-300",
+            "school": "江苏大学",
+            "province": null
+          },
+          {
+            "order": 68,
+            "world": "201-300",
+            "school": "吉林大学",
+            "province": null
+          },
+          {
+            "order": 68,
+            "world": "201-300",
+            "school": "暨南大学",
+            "province": null
+          },
+          {
+            "order": 68,
+            "world": "201-300",
+            "school": "南京理工大学",
+            "province": null
+          },
+          {
+            "order": 68,
+            "world": "201-300",
+            "school": "华北电力大学",
+            "province": null
+          },
+          {
+            "order": 68,
+            "world": "201-300",
+            "school": "华北水利水电大学",
+            "province": null
+          },
+          {
+            "order": 68,
+            "world": "201-300",
+            "school": "西北农林科技大学",
+            "province": null
+          },
+          {
+            "order": 68,
+            "world": "201-300",
+            "school": "山东建筑大学",
+            "province": null
+          },
+          {
+            "order": 68,
+            "world": "201-300",
+            "school": "山东科技大学",
+            "province": null
+          },
+          {
+            "order": 68,
+            "world": "201-300",
+            "school": "上海海事大学",
+            "province": null
+          },
+          {
+            "order": 68,
+            "world": "201-300",
+            "school": "绍兴大学",
+            "province": null
+          },
+          {
+            "order": 68,
+            "world": "201-300",
+            "school": "沈阳建筑大学",
+            "province": null
+          },
+          {
+            "order": 68,
+            "world": "201-300",
+            "school": "石家庄铁道大学",
+            "province": null
+          },
+          {
+            "order": 68,
+            "world": "201-300",
+            "school": "西南石油大学",
+            "province": null
+          },
+          {
+            "order": 68,
+            "world": "201-300",
+            "school": "苏州科技大学",
+            "province": null
+          },
+          {
+            "order": 68,
+            "world": "201-300",
+            "school": "天津城建大学",
+            "province": null
+          },
+          {
+            "order": 68,
+            "world": "201-300",
+            "school": "上海理工大学",
+            "province": null
+          },
+          {
+            "order": 68,
+            "world": "201-300",
+            "school": "厦门大学",
+            "province": null
+          },
+          {
+            "order": 68,
+            "world": "201-300",
+            "school": "西安电子科技大学",
+            "province": null
+          },
+          {
+            "order": 96,
+            "world": "301-400",
+            "school": "陆军工程大学",
+            "province": null
+          },
+          {
+            "order": 96,
+            "world": "301-400",
+            "school": "北京林业大学",
+            "province": null
+          },
+          {
+            "order": 96,
+            "world": "301-400",
+            "school": "成都理工大学",
+            "province": null
+          },
+          {
+            "order": 96,
+            "world": "301-400",
+            "school": "三峡大学",
+            "province": null
+          },
+          {
+            "order": 96,
+            "world": "301-400",
+            "school": "中国地质大学（北京）",
+            "province": null
+          },
+          {
+            "order": 96,
+            "world": "301-400",
+            "school": "东华大学",
+            "province": null
+          },
+          {
+            "order": 96,
+            "world": "301-400",
+            "school": "华东师范大学",
+            "province": null
+          },
+          {
+            "order": 96,
+            "world": "301-400",
+            "school": "复旦大学",
+            "province": null
+          },
+          {
+            "order": 96,
+            "world": "301-400",
+            "school": "浙大城市学院",
+            "province": null
+          },
+          {
+            "order": 96,
+            "world": "301-400",
+            "school": "河南工业大学",
+            "province": null
+          },
+          {
+            "order": 96,
+            "world": "301-400",
+            "school": "华侨大学",
+            "province": null
+          },
+          {
+            "order": 96,
+            "world": "301-400",
+            "school": "湖北工业大学",
+            "province": null
+          },
+          {
+            "order": 96,
+            "world": "301-400",
+            "school": "昆明理工大学",
+            "province": null
+          },
+          {
+            "order": 96,
+            "world": "301-400",
+            "school": "兰州交通大学",
+            "province": null
+          },
+          {
+            "order": 96,
+            "world": "301-400",
+            "school": "南昌大学",
+            "province": null
+          },
+          {
+            "order": 96,
+            "world": "301-400",
+            "school": "南京师范大学",
+            "province": null
+          },
+          {
+            "order": 96,
+            "world": "301-400",
+            "school": "南开大学",
+            "province": null
+          },
+          {
+            "order": 96,
+            "world": "301-400",
+            "school": "东北林业大学",
+            "province": null
+          },
+          {
+            "order": 96,
+            "world": "301-400",
+            "school": "青岛大学",
+            "province": null
+          },
+          {
+            "order": 96,
+            "world": "301-400",
+            "school": "汕头大学",
+            "province": null
+          },
+          {
+            "order": 96,
+            "world": "301-400",
+            "school": "西南大学",
+            "province": null
+          },
+          {
+            "order": 96,
+            "world": "301-400",
+            "school": "西南科技大学",
+            "province": null
+          },
+          {
+            "order": 96,
+            "world": "301-400",
+            "school": "济南大学",
+            "province": null
+          },
+          {
+            "order": 96,
+            "world": "301-400",
+            "school": "宁波诺丁汉大学",
+            "province": null
+          },
+          {
+            "order": 96,
+            "world": "301-400",
+            "school": "武汉科技大学",
+            "province": null
+          },
+          {
+            "order": 96,
+            "world": "301-400",
+            "school": "西交利物浦大学",
+            "province": null
+          },
+          {
+            "order": 96,
+            "world": "301-400",
+            "school": "西安科技大学",
+            "province": null
+          },
+          {
+            "order": 96,
+            "world": "301-400",
+            "school": "西华大学",
+            "province": null
+          },
+          {
+            "order": 96,
+            "world": "301-400",
+            "school": "燕山大学",
+            "province": null
+          },
+          {
+            "order": 96,
+            "world": "301-400",
+            "school": "浙江理工大学",
+            "province": null
+          }
+        ]
+      },
+      "bcmr": {
+        "schoolCount": 273,
+        "aplusCutoff": 10,
+        "list": [
+          {
+            "rank": 1,
+            "school": "同济大学",
+            "score": 73.6,
+            "tier": "A+"
+          },
+          {
+            "rank": 2,
+            "school": "重庆大学",
+            "score": 72.5,
+            "tier": "A+"
+          },
+          {
+            "rank": 3,
+            "school": "东南大学",
+            "score": 71.8,
+            "tier": "A+"
+          },
+          {
+            "rank": 4,
+            "school": "清华大学",
+            "score": 69.2,
+            "tier": "A+"
+          },
+          {
+            "rank": 5,
+            "school": "浙江大学",
+            "score": 68.7,
+            "tier": "A+"
+          },
+          {
+            "rank": 6,
+            "school": "哈尔滨工业大学",
+            "score": 67.8,
+            "tier": "A+"
+          },
+          {
+            "rank": 7,
+            "school": "湖南大学",
+            "score": 65.3,
+            "tier": "A+"
+          },
+          {
+            "rank": 8,
+            "school": "大连理工大学",
+            "score": 64.5,
+            "tier": "A+"
+          },
+          {
+            "rank": 9,
+            "school": "西南交通大学",
+            "score": 62.7,
+            "tier": "A+"
+          },
+          {
+            "rank": 10,
+            "school": "河海大学",
+            "score": 62,
+            "tier": "A+"
+          },
+          {
+            "rank": 11,
+            "school": "上海交通大学",
+            "score": 61.3,
+            "tier": "A"
+          },
+          {
+            "rank": 12,
+            "school": "中南大学",
+            "score": 61.2,
+            "tier": "A"
+          },
+          {
+            "rank": 13,
+            "school": "武汉大学",
+            "score": 60,
+            "tier": "A"
+          },
+          {
+            "rank": 14,
+            "school": "北京工业大学",
+            "score": 59.4,
+            "tier": "A"
+          },
+          {
+            "rank": 15,
+            "school": "华中科技大学",
+            "score": 57.9,
+            "tier": "A"
+          },
+          {
+            "rank": 16,
+            "school": "北京交通大学",
+            "score": 57.6,
+            "tier": "A"
+          },
+          {
+            "rank": 17,
+            "school": "天津大学",
+            "score": 56.5,
+            "tier": "A"
+          },
+          {
+            "rank": 18,
+            "school": "广西大学",
+            "score": 56.4,
+            "tier": "A"
+          },
+          {
+            "rank": 19,
+            "school": "重庆交通大学",
+            "score": 55.1,
+            "tier": "A"
+          },
+          {
+            "rank": 19,
+            "school": "深圳大学",
+            "score": 55.1,
+            "tier": "A"
+          },
+          {
+            "rank": 21,
+            "school": "华南理工大学",
+            "score": 54.5,
+            "tier": "A"
+          },
+          {
+            "rank": 21,
+            "school": "西安建筑科技大学",
+            "score": 54.5,
+            "tier": "A"
+          },
+          {
+            "rank": 23,
+            "school": "四川大学",
+            "score": 53.8,
+            "tier": "A"
+          },
+          {
+            "rank": 24,
+            "school": "长安大学",
+            "score": 53.3,
+            "tier": "A"
+          },
+          {
+            "rank": 25,
+            "school": "广州大学",
+            "score": 52.1,
+            "tier": "A"
+          },
+          {
+            "rank": 25,
+            "school": "青岛理工大学",
+            "score": 52.1,
+            "tier": "A"
+          },
+          {
+            "rank": 27,
+            "school": "中国矿业大学",
+            "score": 51.9,
+            "tier": "A"
+          },
+          {
+            "rank": 28,
+            "school": "北京建筑大学",
+            "score": 51.2,
+            "tier": "A"
+          },
+          {
+            "rank": 28,
+            "school": "武汉理工大学",
+            "score": 51.2,
+            "tier": "A"
+          },
+          {
+            "rank": 30,
+            "school": "郑州大学",
+            "score": 51.1,
+            "tier": "A"
+          },
+          {
+            "rank": 31,
+            "school": "福州大学",
+            "score": 51,
+            "tier": "A"
+          },
+          {
+            "rank": 32,
+            "school": "石家庄铁道大学",
+            "score": 50.7,
+            "tier": "A"
+          },
+          {
+            "rank": 33,
+            "school": "北京科技大学",
+            "score": 50.6,
+            "tier": "A"
+          },
+          {
+            "rank": 33,
+            "school": "河北工业大学",
+            "score": 50.6,
+            "tier": "A"
+          },
+          {
+            "rank": 35,
+            "school": "长沙理工大学",
+            "score": 49.1,
+            "tier": "A"
+          },
+          {
+            "rank": 36,
+            "school": "合肥工业大学",
+            "score": 48.6,
+            "tier": "A"
+          },
+          {
+            "rank": 37,
+            "school": "中国矿业大学（北京）",
+            "score": 47.6,
+            "tier": "A"
+          },
+          {
+            "rank": 38,
+            "school": "吉林大学",
+            "score": 47.3,
+            "tier": "A"
+          },
+          {
+            "rank": 39,
+            "school": "兰州交通大学",
+            "score": 47.2,
+            "tier": "A"
+          },
+          {
+            "rank": 39,
+            "school": "太原理工大学",
+            "score": 47.2,
+            "tier": "A"
+          },
+          {
+            "rank": 41,
+            "school": "东北大学",
+            "score": 46.2,
+            "tier": "A"
+          },
+          {
+            "rank": 42,
+            "school": "中国地质大学（武汉）",
+            "score": 46.1,
+            "tier": "A"
+          },
+          {
+            "rank": 43,
+            "school": "华东交通大学",
+            "score": 46,
+            "tier": "A"
+          },
+          {
+            "rank": 44,
+            "school": "南京工业大学",
+            "score": 45.9,
+            "tier": "A"
+          },
+          {
+            "rank": 45,
+            "school": "三峡大学",
+            "score": 45.7,
+            "tier": "A"
+          },
+          {
+            "rank": 46,
+            "school": "哈尔滨工程大学",
+            "score": 45.3,
+            "tier": "A"
+          },
+          {
+            "rank": 47,
+            "school": "兰州理工大学",
+            "score": 44.8,
+            "tier": "A"
+          },
+          {
+            "rank": 48,
+            "school": "宁波大学",
+            "score": 44.6,
+            "tier": "A"
+          },
+          {
+            "rank": 49,
+            "school": "广东工业大学",
+            "score": 44,
+            "tier": "A"
+          },
+          {
+            "rank": 49,
+            "school": "浙江工业大学",
+            "score": 44,
+            "tier": "A"
+          },
+          {
+            "rank": 51,
+            "school": "海南大学",
+            "score": 43.3,
+            "tier": "A"
+          },
+          {
+            "rank": 52,
+            "school": "西安科技大学",
+            "score": 42.6,
+            "tier": "A"
+          },
+          {
+            "rank": 53,
+            "school": "南昌大学",
+            "score": 42.4,
+            "tier": "A"
+          },
+          {
+            "rank": 53,
+            "school": "西安理工大学",
+            "score": 42.4,
+            "tier": "A"
+          },
+          {
+            "rank": 55,
+            "school": "南京林业大学",
+            "score": 42.1,
+            "tier": "B+"
+          },
+          {
+            "rank": 56,
+            "school": "温州大学",
+            "score": 42,
+            "tier": "B+"
+          },
+          {
+            "rank": 57,
+            "school": "暨南大学",
+            "score": 41.9,
+            "tier": "B+"
+          },
+          {
+            "rank": 58,
+            "school": "扬州大学",
+            "score": 41.6,
+            "tier": "B+"
+          },
+          {
+            "rank": 59,
+            "school": "上海大学",
+            "score": 41.5,
+            "tier": "B+"
+          },
+          {
+            "rank": 60,
+            "school": "福建理工大学",
+            "score": 41.2,
+            "tier": "B+"
+          },
+          {
+            "rank": 60,
+            "school": "厦门大学",
+            "score": 41.2,
+            "tier": "B+"
+          },
+          {
+            "rank": 60,
+            "school": "中国地质大学（北京）",
+            "score": 41.2,
+            "tier": "B+"
+          },
+          {
+            "rank": 63,
+            "school": "苏州科技大学",
+            "score": 41,
+            "tier": "B+"
+          },
+          {
+            "rank": 64,
+            "school": "山东建筑大学",
+            "score": 40.9,
+            "tier": "B+"
+          },
+          {
+            "rank": 65,
+            "school": "沈阳建筑大学",
+            "score": 40.7,
+            "tier": "B+"
+          },
+          {
+            "rank": 66,
+            "school": "安徽建筑大学",
+            "score": 40.5,
+            "tier": "B+"
+          },
+          {
+            "rank": 67,
+            "school": "中国农业大学",
+            "score": 40.3,
+            "tier": "B+"
+          },
+          {
+            "rank": 68,
+            "school": "山东科技大学",
+            "score": 40.2,
+            "tier": "B+"
+          },
+          {
+            "rank": 69,
+            "school": "湖南科技大学",
+            "score": 40.1,
+            "tier": "B+"
+          },
+          {
+            "rank": 70,
+            "school": "湖北工业大学",
+            "score": 40,
+            "tier": "B+"
+          },
+          {
+            "rank": 71,
+            "school": "安徽理工大学",
+            "score": 39.4,
+            "tier": "B+"
+          },
+          {
+            "rank": 72,
+            "school": "东北林业大学",
+            "score": 39.1,
+            "tier": "B+"
+          },
+          {
+            "rank": 72,
+            "school": "西北农林科技大学",
+            "score": 39.1,
+            "tier": "B+"
+          },
+          {
+            "rank": 74,
+            "school": "南京航空航天大学",
+            "score": 39,
+            "tier": "B+"
+          },
+          {
+            "rank": 75,
+            "school": "贵州大学",
+            "score": 38.9,
+            "tier": "B+"
+          },
+          {
+            "rank": 76,
+            "school": "华侨大学",
+            "score": 38.8,
+            "tier": "B+"
+          },
+          {
+            "rank": 77,
+            "school": "南京理工大学",
+            "score": 38.7,
+            "tier": "B+"
+          },
+          {
+            "rank": 78,
+            "school": "中国海洋大学",
+            "score": 38.5,
+            "tier": "B+"
+          },
+          {
+            "rank": 79,
+            "school": "沈阳工业大学",
+            "score": 38.3,
+            "tier": "B+"
+          },
+          {
+            "rank": 80,
+            "school": "河南理工大学",
+            "score": 38.2,
+            "tier": "B+"
+          },
+          {
+            "rank": 81,
+            "school": "兰州大学",
+            "score": 38.1,
+            "tier": "B+"
+          },
+          {
+            "rank": 82,
+            "school": "成都理工大学",
+            "score": 37.9,
+            "tier": "B+"
+          },
+          {
+            "rank": 82,
+            "school": "汕头大学",
+            "score": 37.9,
+            "tier": "B+"
+          },
+          {
+            "rank": 84,
+            "school": "大连海事大学",
+            "score": 37.6,
+            "tier": "B+"
+          },
+          {
+            "rank": 84,
+            "school": "天津城建大学",
+            "score": 37.6,
+            "tier": "B+"
+          },
+          {
+            "rank": 86,
+            "school": "昆明理工大学",
+            "score": 37.5,
+            "tier": "B+"
+          },
+          {
+            "rank": 86,
+            "school": "宁夏大学",
+            "score": 37.5,
+            "tier": "B+"
+          },
+          {
+            "rank": 88,
+            "school": "西南科技大学",
+            "score": 37.3,
+            "tier": "B+"
+          },
+          {
+            "rank": 89,
+            "school": "武汉工程大学",
+            "score": 36.3,
+            "tier": "B+"
+          },
+          {
+            "rank": 90,
+            "school": "江苏大学",
+            "score": 35.9,
+            "tier": "B+"
+          },
+          {
+            "rank": 90,
+            "school": "武汉科技大学",
+            "score": 35.9,
+            "tier": "B+"
+          },
+          {
+            "rank": 92,
+            "school": "河南大学",
+            "score": 35.8,
+            "tier": "B+"
+          },
+          {
+            "rank": 93,
+            "school": "北京林业大学",
+            "score": 35.6,
+            "tier": "B+"
+          },
+          {
+            "rank": 93,
+            "school": "燕山大学",
+            "score": 35.6,
+            "tier": "B+"
+          },
+          {
+            "rank": 95,
+            "school": "新疆大学",
+            "score": 35.5,
+            "tier": "B+"
+          },
+          {
+            "rank": 96,
+            "school": "上海理工大学",
+            "score": 35.3,
+            "tier": "B+"
+          },
+          {
+            "rank": 96,
+            "school": "湘潭大学",
+            "score": 35.3,
+            "tier": "B+"
+          },
+          {
+            "rank": 98,
+            "school": "西安工业大学",
+            "score": 35.2,
+            "tier": "B+"
+          },
+          {
+            "rank": 99,
+            "school": "西南石油大学",
+            "score": 35,
+            "tier": "B+"
+          },
+          {
+            "rank": 100,
+            "school": "浙江理工大学",
+            "score": 34.9,
+            "tier": "B+"
+          },
+          {
+            "rank": 101,
+            "school": "东华大学",
+            "score": 34.8,
+            "tier": "B+"
+          },
+          {
+            "rank": 102,
+            "school": "东北电力大学",
+            "score": 34.3,
+            "tier": "B+"
+          },
+          {
+            "rank": 102,
+            "school": "青海大学",
+            "score": 34.3,
+            "tier": "B+"
+          },
+          {
+            "rank": 104,
+            "school": "辽宁工程技术大学",
+            "score": 33.8,
+            "tier": "B+"
+          },
+          {
+            "rank": 105,
+            "school": "成都大学",
+            "score": 33.7,
+            "tier": "B+"
+          },
+          {
+            "rank": 106,
+            "school": "南华大学",
+            "score": 33.5,
+            "tier": "B+"
+          },
+          {
+            "rank": 107,
+            "school": "四川农业大学",
+            "score": 33.4,
+            "tier": "B+"
+          },
+          {
+            "rank": 108,
+            "school": "江苏科技大学",
+            "score": 33.2,
+            "tier": "B+"
+          },
+          {
+            "rank": 109,
+            "school": "内蒙古大学",
+            "score": 32.8,
+            "tier": "B+"
+          },
+          {
+            "rank": 110,
+            "school": "济南大学",
+            "score": 32.7,
+            "tier": "B+"
+          },
+          {
+            "rank": 111,
+            "school": "桂林理工大学",
+            "score": 32.6,
+            "tier": "B+"
+          },
+          {
+            "rank": 112,
+            "school": "安徽工业大学",
+            "score": 32.5,
+            "tier": "B+"
+          },
+          {
+            "rank": 112,
+            "school": "宁波诺丁汉大学",
+            "score": 32.5,
+            "tier": "B+"
+          },
+          {
+            "rank": 114,
+            "school": "河南工业大学",
+            "score": 32.4,
+            "tier": "B+"
+          },
+          {
+            "rank": 115,
+            "school": "华北水利水电大学",
+            "score": 32.1,
+            "tier": "B+"
+          },
+          {
+            "rank": 115,
+            "school": "山西大学",
+            "score": 32.1,
+            "tier": "B+"
+          },
+          {
+            "rank": 115,
+            "school": "石河子大学",
+            "score": 32.1,
+            "tier": "B+"
+          },
+          {
+            "rank": 118,
+            "school": "常州大学",
+            "score": 32,
+            "tier": "B+"
+          },
+          {
+            "rank": 119,
+            "school": "厦门理工学院",
+            "score": 31.9,
+            "tier": "B+"
+          },
+          {
+            "rank": 119,
+            "school": "延边大学",
+            "score": 31.9,
+            "tier": "B+"
+          },
+          {
+            "rank": 121,
+            "school": "南昌航空大学",
+            "score": 31.6,
+            "tier": "B+"
+          },
+          {
+            "rank": 122,
+            "school": "云南大学",
+            "score": 31.5,
+            "tier": "B+"
+          },
+          {
+            "rank": 123,
+            "school": "江西理工大学",
+            "score": 31.3,
+            "tier": "B+"
+          },
+          {
+            "rank": 123,
+            "school": "山东理工大学",
+            "score": 31.3,
+            "tier": "B+"
+          },
+          {
+            "rank": 125,
+            "school": "大连交通大学",
+            "score": 31.2,
+            "tier": "B+"
+          },
+          {
+            "rank": 125,
+            "school": "河北大学",
+            "score": 31.2,
+            "tier": "B+"
+          },
+          {
+            "rank": 125,
+            "school": "绍兴大学",
+            "score": 31.2,
+            "tier": "B+"
+          },
+          {
+            "rank": 128,
+            "school": "华南农业大学",
+            "score": 31.1,
+            "tier": "B+"
+          },
+          {
+            "rank": 129,
+            "school": "福建农林大学",
+            "score": 30.5,
+            "tier": "B+"
+          },
+          {
+            "rank": 129,
+            "school": "吉林建筑大学",
+            "score": 30.5,
+            "tier": "B+"
+          },
+          {
+            "rank": 129,
+            "school": "上海应用技术大学",
+            "score": 30.5,
+            "tier": "B+"
+          },
+          {
+            "rank": 129,
+            "school": "烟台大学",
+            "score": 30.5,
+            "tier": "B+"
+          },
+          {
+            "rank": 133,
+            "school": "中北大学",
+            "score": 30.4,
+            "tier": "B+"
+          },
+          {
+            "rank": 134,
+            "school": "浙大城市学院",
+            "score": 30.3,
+            "tier": "B+"
+          },
+          {
+            "rank": 135,
+            "school": "北方工业大学",
+            "score": 30.1,
+            "tier": "B+"
+          },
+          {
+            "rank": 135,
+            "school": "华北理工大学",
+            "score": 30.1,
+            "tier": "B+"
+          },
+          {
+            "rank": 137,
+            "school": "东北石油大学",
+            "score": 30,
+            "tier": "B+"
+          },
+          {
+            "rank": 138,
+            "school": "浙江科技大学",
+            "score": 29.9,
+            "tier": "B+"
+          },
+          {
+            "rank": 139,
+            "school": "西华大学",
+            "score": 29.8,
+            "tier": "B+"
+          },
+          {
+            "rank": 140,
+            "school": "哈尔滨理工大学",
+            "score": 29.7,
+            "tier": "B+"
+          },
+          {
+            "rank": 141,
+            "school": "中南林业科技大学",
+            "score": 29.5,
+            "tier": "B+"
+          },
+          {
+            "rank": 142,
+            "school": "东北农业大学",
+            "score": 29.4,
+            "tier": "B+"
+          },
+          {
+            "rank": 143,
+            "school": "沈阳大学",
+            "score": 29.2,
+            "tier": "B+"
+          },
+          {
+            "rank": 143,
+            "school": "沈阳农业大学",
+            "score": 29.2,
+            "tier": "B+"
+          },
+          {
+            "rank": 145,
+            "school": "东莞理工学院",
+            "score": 29.1,
+            "tier": "B+"
+          },
+          {
+            "rank": 145,
+            "school": "宁波工程学院",
+            "score": 29.1,
+            "tier": "B+"
+          },
+          {
+            "rank": 147,
+            "school": "河北工程大学",
+            "score": 29,
+            "tier": "B+"
+          },
+          {
+            "rank": 147,
+            "school": "上海师范大学",
+            "score": 29,
+            "tier": "B+"
+          },
+          {
+            "rank": 149,
+            "school": "佛山大学",
+            "score": 28.9,
+            "tier": "B+"
+          },
+          {
+            "rank": 149,
+            "school": "内蒙古工业大学",
+            "score": 28.9,
+            "tier": "B+"
+          },
+          {
+            "rank": 151,
+            "school": "辽宁科技大学",
+            "score": 28.8,
+            "tier": "B+"
+          },
+          {
+            "rank": 152,
+            "school": "长江大学",
+            "score": 28.6,
+            "tier": "B+"
+          },
+          {
+            "rank": 152,
+            "school": "嘉兴大学",
+            "score": 28.6,
+            "tier": "B+"
+          },
+          {
+            "rank": 154,
+            "school": "广西科技大学",
+            "score": 28.5,
+            "tier": "B+"
+          },
+          {
+            "rank": 155,
+            "school": "武汉轻工大学",
+            "score": 28.4,
+            "tier": "B+"
+          },
+          {
+            "rank": 155,
+            "school": "五邑大学",
+            "score": 28.4,
+            "tier": "B+"
+          },
+          {
+            "rank": 155,
+            "school": "盐城工学院",
+            "score": 28.4,
+            "tier": "B+"
+          },
+          {
+            "rank": 158,
+            "school": "重庆科技大学",
+            "score": 28,
+            "tier": "B+"
+          },
+          {
+            "rank": 158,
+            "school": "桂林电子科技大学",
+            "score": 28,
+            "tier": "B+"
+          },
+          {
+            "rank": 160,
+            "school": "河北农业大学",
+            "score": 27.9,
+            "tier": "B+"
+          },
+          {
+            "rank": 160,
+            "school": "黑龙江大学",
+            "score": 27.9,
+            "tier": "B+"
+          },
+          {
+            "rank": 162,
+            "school": "辽宁工业大学",
+            "score": 27.8,
+            "tier": "B+"
+          },
+          {
+            "rank": 162,
+            "school": "南京工程学院",
+            "score": 27.8,
+            "tier": "B+"
+          },
+          {
+            "rank": 164,
+            "school": "山东农业大学",
+            "score": 27.4,
+            "tier": "B"
+          },
+          {
+            "rank": 165,
+            "school": "安徽工程大学",
+            "score": 27.3,
+            "tier": "B"
+          },
+          {
+            "rank": 165,
+            "school": "金陵科技学院",
+            "score": 27.3,
+            "tier": "B"
+          },
+          {
+            "rank": 167,
+            "school": "江苏海洋大学",
+            "score": 27.2,
+            "tier": "B"
+          },
+          {
+            "rank": 167,
+            "school": "内蒙古科技大学",
+            "score": 27.2,
+            "tier": "B"
+          },
+          {
+            "rank": 169,
+            "school": "河北建筑工程学院",
+            "score": 27.1,
+            "tier": "B"
+          },
+          {
+            "rank": 169,
+            "school": "山东交通学院",
+            "score": 27.1,
+            "tier": "B"
+          },
+          {
+            "rank": 171,
+            "school": "河北科技大学",
+            "score": 27,
+            "tier": "B"
+          },
+          {
+            "rank": 172,
+            "school": "湖南工业大学",
+            "score": 26.9,
+            "tier": "B"
+          },
+          {
+            "rank": 172,
+            "school": "南通大学",
+            "score": 26.9,
+            "tier": "B"
+          },
+          {
+            "rank": 172,
+            "school": "浙江海洋大学",
+            "score": 26.9,
+            "tier": "B"
+          },
+          {
+            "rank": 175,
+            "school": "东华理工大学",
+            "score": 26.7,
+            "tier": "B"
+          },
+          {
+            "rank": 175,
+            "school": "中国民航大学",
+            "score": 26.7,
+            "tier": "B"
+          },
+          {
+            "rank": 177,
+            "school": "合肥大学",
+            "score": 26.6,
+            "tier": "B"
+          },
+          {
+            "rank": 178,
+            "school": "内蒙古农业大学",
+            "score": 26.1,
+            "tier": "B"
+          },
+          {
+            "rank": 178,
+            "school": "西交利物浦大学",
+            "score": 26.1,
+            "tier": "B"
+          },
+          {
+            "rank": 180,
+            "school": "西安石油大学",
+            "score": 26,
+            "tier": "B"
+          },
+          {
+            "rank": 181,
+            "school": "长春工程学院",
+            "score": 25.8,
+            "tier": "B"
+          },
+          {
+            "rank": 181,
+            "school": "四川轻化工大学",
+            "score": 25.8,
+            "tier": "B"
+          },
+          {
+            "rank": 181,
+            "school": "浙江农林大学",
+            "score": 25.8,
+            "tier": "B"
+          },
+          {
+            "rank": 184,
+            "school": "徐州工程学院",
+            "score": 25.6,
+            "tier": "B"
+          },
+          {
+            "rank": 185,
+            "school": "贵州民族大学",
+            "score": 25.4,
+            "tier": "B"
+          },
+          {
+            "rank": 185,
+            "school": "临沂大学",
+            "score": 25.4,
+            "tier": "B"
+          },
+          {
+            "rank": 187,
+            "school": "大连大学",
+            "score": 25.2,
+            "tier": "B"
+          },
+          {
+            "rank": 187,
+            "school": "淮安大学",
+            "score": 25.2,
+            "tier": "B"
+          },
+          {
+            "rank": 189,
+            "school": "河南科技大学",
+            "score": 25,
+            "tier": "B"
+          },
+          {
+            "rank": 190,
+            "school": "大连海洋大学",
+            "score": 24.9,
+            "tier": "B"
+          },
+          {
+            "rank": 190,
+            "school": "鲁东大学",
+            "score": 24.9,
+            "tier": "B"
+          },
+          {
+            "rank": 192,
+            "school": "湖南城市学院",
+            "score": 24.8,
+            "tier": "B"
+          },
+          {
+            "rank": 192,
+            "school": "辽宁石油化工大学",
+            "score": 24.8,
+            "tier": "B"
+          },
+          {
+            "rank": 194,
+            "school": "西北民族大学",
+            "score": 24.7,
+            "tier": "B"
+          },
+          {
+            "rank": 195,
+            "school": "黑龙江科技大学",
+            "score": 24.6,
+            "tier": "B"
+          },
+          {
+            "rank": 196,
+            "school": "江西水利电力大学",
+            "score": 24.5,
+            "tier": "B"
+          },
+          {
+            "rank": 197,
+            "school": "河南城建学院",
+            "score": 24.4,
+            "tier": "B"
+          },
+          {
+            "rank": 197,
+            "school": "台州学院",
+            "score": 24.4,
+            "tier": "B"
+          },
+          {
+            "rank": 199,
+            "school": "湖南农业大学",
+            "score": 24.3,
+            "tier": "B"
+          },
+          {
+            "rank": 199,
+            "school": "攀枝花学院",
+            "score": 24.3,
+            "tier": "B"
+          },
+          {
+            "rank": 201,
+            "school": "河北地质大学",
+            "score": 24.2,
+            "tier": "B"
+          },
+          {
+            "rank": 201,
+            "school": "青岛农业大学",
+            "score": 24.2,
+            "tier": "B"
+          },
+          {
+            "rank": 203,
+            "school": "聊城大学",
+            "score": 24.1,
+            "tier": "B"
+          },
+          {
+            "rank": 204,
+            "school": "重庆三峡科技大学",
+            "score": 24,
+            "tier": "B"
+          },
+          {
+            "rank": 204,
+            "school": "贵州师范大学",
+            "score": 24,
+            "tier": "B"
+          },
+          {
+            "rank": 206,
+            "school": "郑州航空工业管理学院",
+            "score": 23.8,
+            "tier": "B"
+          },
+          {
+            "rank": 207,
+            "school": "西南林业大学",
+            "score": 23.7,
+            "tier": "B"
+          },
+          {
+            "rank": 207,
+            "school": "西藏大学",
+            "score": 23.7,
+            "tier": "B"
+          },
+          {
+            "rank": 209,
+            "school": "浙大宁波理工学院",
+            "score": 23.5,
+            "tier": "B"
+          },
+          {
+            "rank": 210,
+            "school": "浙江水利水电学院",
+            "score": 23.4,
+            "tier": "B"
+          },
+          {
+            "rank": 211,
+            "school": "常州工学院",
+            "score": 23.2,
+            "tier": "B"
+          },
+          {
+            "rank": 212,
+            "school": "湖南理工大学",
+            "score": 23,
+            "tier": "B"
+          },
+          {
+            "rank": 213,
+            "school": "黑龙江八一农垦大学",
+            "score": 22.8,
+            "tier": "B"
+          },
+          {
+            "rank": 213,
+            "school": "湖北文理学院",
+            "score": 22.8,
+            "tier": "B"
+          },
+          {
+            "rank": 215,
+            "school": "大连民族大学",
+            "score": 22.7,
+            "tier": "B"
+          },
+          {
+            "rank": 215,
+            "school": "江西科技师范大学",
+            "score": 22.7,
+            "tier": "B"
+          },
+          {
+            "rank": 217,
+            "school": "陕西理工大学",
+            "score": 22.6,
+            "tier": "B"
+          },
+          {
+            "rank": 218,
+            "school": "昆明学院",
+            "score": 22.4,
+            "tier": "B"
+          },
+          {
+            "rank": 218,
+            "school": "云南农业大学",
+            "score": 22.4,
+            "tier": "B"
+          },
+          {
+            "rank": 220,
+            "school": "延安大学",
+            "score": 22.2,
+            "tier": "B"
+          },
+          {
+            "rank": 221,
+            "school": "温州理工学院",
+            "score": 22.1,
+            "tier": "B"
+          },
+          {
+            "rank": 222,
+            "school": "长沙学院",
+            "score": 21.8,
+            "tier": "B"
+          },
+          {
+            "rank": 222,
+            "school": "中原工学院",
+            "score": 21.8,
+            "tier": "B"
+          },
+          {
+            "rank": 224,
+            "school": "陇东学院",
+            "score": 21.3,
+            "tier": "B"
+          },
+          {
+            "rank": 224,
+            "school": "莆田学院",
+            "score": 21.3,
+            "tier": "B"
+          },
+          {
+            "rank": 226,
+            "school": "西藏民族大学",
+            "score": 21.2,
+            "tier": "B"
+          },
+          {
+            "rank": 227,
+            "school": "北华航天工业学院",
+            "score": 20.5,
+            "tier": "B"
+          },
+          {
+            "rank": 228,
+            "school": "吉首大学",
+            "score": 20.4,
+            "tier": "B"
+          },
+          {
+            "rank": 228,
+            "school": "青海民族大学",
+            "score": 20.4,
+            "tier": "B"
+          },
+          {
+            "rank": 228,
+            "school": "衢州学院",
+            "score": 20.4,
+            "tier": "B"
+          },
+          {
+            "rank": 231,
+            "school": "山东航空学院",
+            "score": 20.2,
+            "tier": "B"
+          },
+          {
+            "rank": 232,
+            "school": "榆林大学",
+            "score": 20.1,
+            "tier": "B"
+          },
+          {
+            "rank": 233,
+            "school": "北方民族大学",
+            "score": 20,
+            "tier": "B"
+          },
+          {
+            "rank": 233,
+            "school": "湖北工程学院",
+            "score": 20,
+            "tier": "B"
+          },
+          {
+            "rank": 233,
+            "school": "惠州学院",
+            "score": 20,
+            "tier": "B"
+          },
+          {
+            "rank": 233,
+            "school": "新疆农业大学",
+            "score": 20,
+            "tier": "B"
+          },
+          {
+            "rank": 237,
+            "school": "湖北理工学院",
+            "score": 19.6,
+            "tier": "B"
+          },
+          {
+            "rank": 238,
+            "school": "遵义师范学院",
+            "score": 19.5,
+            "tier": "B"
+          },
+          {
+            "rank": 239,
+            "school": "湖南工学院",
+            "score": 19.4,
+            "tier": "B"
+          },
+          {
+            "rank": 240,
+            "school": "嘉兴南湖学院",
+            "score": 19.2,
+            "tier": "B"
+          },
+          {
+            "rank": 240,
+            "school": "喀什大学",
+            "score": 19.2,
+            "tier": "B"
+          },
+          {
+            "rank": 242,
+            "school": "福建江夏学院",
+            "score": 19.1,
+            "tier": "B"
+          },
+          {
+            "rank": 242,
+            "school": "洛阳理工学院",
+            "score": 19.1,
+            "tier": "B"
+          },
+          {
+            "rank": 242,
+            "school": "天水师范大学",
+            "score": 19.1,
+            "tier": "B"
+          },
+          {
+            "rank": 245,
+            "school": "甘肃农业大学",
+            "score": 19,
+            "tier": "B"
+          },
+          {
+            "rank": 245,
+            "school": "宿迁学院",
+            "score": 19,
+            "tier": "B"
+          },
+          {
+            "rank": 247,
+            "school": "安徽农业大学",
+            "score": 18.9,
+            "tier": "B"
+          },
+          {
+            "rank": 248,
+            "school": "重庆文理学院",
+            "score": 18.7,
+            "tier": "B"
+          },
+          {
+            "rank": 248,
+            "school": "西京学院",
+            "score": 18.7,
+            "tier": "B"
+          },
+          {
+            "rank": 250,
+            "school": "山西工程技术学院",
+            "score": 18.3,
+            "tier": "B"
+          },
+          {
+            "rank": 251,
+            "school": "贵州工程应用技术学院",
+            "score": 18.2,
+            "tier": "B"
+          },
+          {
+            "rank": 251,
+            "school": "齐齐哈尔大学",
+            "score": 18.2,
+            "tier": "B"
+          },
+          {
+            "rank": 251,
+            "school": "西藏农牧大学",
+            "score": 18.2,
+            "tier": "B"
+          },
+          {
+            "rank": 251,
+            "school": "郑州工业应用技术学院",
+            "score": 18.2,
+            "tier": "B"
+          },
+          {
+            "rank": 255,
+            "school": "滁州学院",
+            "score": 18.1,
+            "tier": "B"
+          },
+          {
+            "rank": 256,
+            "school": "湖南文理学院",
+            "score": 18,
+            "tier": "B"
+          },
+          {
+            "rank": 257,
+            "school": "北华大学",
+            "score": 17.9,
+            "tier": "B"
+          },
+          {
+            "rank": 258,
+            "school": "湖南科技学院",
+            "score": 17.8,
+            "tier": "B"
+          },
+          {
+            "rank": 258,
+            "school": "武夷学院",
+            "score": 17.8,
+            "tier": "B"
+          },
+          {
+            "rank": 260,
+            "school": "哈尔滨学院",
+            "score": 17.7,
+            "tier": "B"
+          },
+          {
+            "rank": 261,
+            "school": "河北水利电力学院",
+            "score": 17.3,
+            "tier": "B"
+          },
+          {
+            "rank": 261,
+            "school": "佳木斯大学",
+            "score": 17.3,
+            "tier": "B"
+          },
+          {
+            "rank": 261,
+            "school": "皖西学院",
+            "score": 17.3,
+            "tier": "B"
+          },
+          {
+            "rank": 264,
+            "school": "山西农业大学",
+            "score": 17.2,
+            "tier": "B"
+          },
+          {
+            "rank": 264,
+            "school": "枣庄学院",
+            "score": 17.2,
+            "tier": "B"
+          },
+          {
+            "rank": 266,
+            "school": "安徽科技工程大学",
+            "score": 17,
+            "tier": "B"
+          },
+          {
+            "rank": 266,
+            "school": "凯里学院",
+            "score": 17,
+            "tier": "B"
+          },
+          {
+            "rank": 268,
+            "school": "广西民族大学",
+            "score": 16.9,
+            "tier": "B"
+          },
+          {
+            "rank": 268,
+            "school": "廊坊师范学院",
+            "score": 16.9,
+            "tier": "B"
+          },
+          {
+            "rank": 268,
+            "school": "许昌学院",
+            "score": 16.9,
+            "tier": "B"
+          },
+          {
+            "rank": 271,
+            "school": "安阳工学院",
+            "score": 16.8,
+            "tier": "B"
+          },
+          {
+            "rank": 272,
+            "school": "湖北第二师范学院",
+            "score": 16.6,
+            "tier": "B"
+          },
+          {
+            "rank": 272,
+            "school": "新乡学院",
+            "score": 16.6,
+            "tier": "B"
+          }
+        ],
+        "note": "BCMR 2026 土木工程本科专业榜（081001）共 273 所上榜，本表完整登记。"
+      },
+      "bcsr": {
+        "schoolCount": 83,
+        "champion": "同济大学",
+        "list": [
+          {
+            "rank": 1,
+            "school": "同济大学"
+          },
+          {
+            "rank": 2,
+            "school": "东南大学"
+          },
+          {
+            "rank": 3,
+            "school": "重庆大学"
+          },
+          {
+            "rank": 4,
+            "school": "清华大学"
+          },
+          {
+            "rank": 5,
+            "school": "浙江大学"
+          },
+          {
+            "rank": 6,
+            "school": "西南交通大学"
+          },
+          {
+            "rank": 7,
+            "school": "湖南大学"
+          },
+          {
+            "rank": 8,
+            "school": "哈尔滨工业大学"
+          },
+          {
+            "rank": 9,
+            "school": "深圳大学"
+          },
+          {
+            "rank": 10,
+            "school": "山东大学"
+          },
+          {
+            "rank": 11,
+            "school": "北京工业大学"
+          },
+          {
+            "rank": 12,
+            "school": "中南大学"
+          },
+          {
+            "rank": 13,
+            "school": "大连理工大学"
+          },
+          {
+            "rank": 14,
+            "school": "河海大学"
+          },
+          {
+            "rank": 15,
+            "school": "长安大学"
+          },
+          {
+            "rank": 16,
+            "school": "重庆交通大学"
+          },
+          {
+            "rank": 17,
+            "school": "武汉大学"
+          },
+          {
+            "rank": 18,
+            "school": "华中科技大学"
+          },
+          {
+            "rank": 19,
+            "school": "广州大学"
+          },
+          {
+            "rank": 20,
+            "school": "广西大学"
+          },
+          {
+            "rank": 20,
+            "school": "青岛理工大学"
+          },
+          {
+            "rank": 22,
+            "school": "华东交通大学"
+          },
+          {
+            "rank": 23,
+            "school": "天津大学"
+          },
+          {
+            "rank": 24,
+            "school": "西安建筑科技大学"
+          },
+          {
+            "rank": 24,
+            "school": "中国矿业大学"
+          },
+          {
+            "rank": 26,
+            "school": "四川大学"
+          },
+          {
+            "rank": 27,
+            "school": "华南理工大学"
+          },
+          {
+            "rank": 28,
+            "school": "北京交通大学"
+          },
+          {
+            "rank": 29,
+            "school": "北京科技大学"
+          },
+          {
+            "rank": 30,
+            "school": "北京建筑大学"
+          },
+          {
+            "rank": 31,
+            "school": "上海交通大学"
+          },
+          {
+            "rank": 32,
+            "school": "石家庄铁道大学"
+          },
+          {
+            "rank": 33,
+            "school": "郑州大学"
+          },
+          {
+            "rank": 34,
+            "school": "福州大学"
+          },
+          {
+            "rank": 35,
+            "school": "陆军工程大学"
+          },
+          {
+            "rank": 36,
+            "school": "兰州交通大学"
+          },
+          {
+            "rank": 36,
+            "school": "中山大学"
+          },
+          {
+            "rank": 38,
+            "school": "长沙理工大学"
+          },
+          {
+            "rank": 39,
+            "school": "兰州理工大学"
+          },
+          {
+            "rank": 40,
+            "school": "吉林大学"
+          },
+          {
+            "rank": 41,
+            "school": "中国地质大学（武汉）"
+          },
+          {
+            "rank": 42,
+            "school": "武汉理工大学"
+          },
+          {
+            "rank": 43,
+            "school": "河北工业大学"
+          },
+          {
+            "rank": 44,
+            "school": "浙江工业大学"
+          },
+          {
+            "rank": 45,
+            "school": "中国矿业大学（北京）"
+          },
+          {
+            "rank": 46,
+            "school": "合肥工业大学"
+          },
+          {
+            "rank": 47,
+            "school": "温州大学"
+          },
+          {
+            "rank": 48,
+            "school": "三峡大学"
+          },
+          {
+            "rank": 48,
+            "school": "山东建筑大学"
+          },
+          {
+            "rank": 50,
+            "school": "天津城建大学"
+          },
+          {
+            "rank": 51,
+            "school": "湖北工业大学"
+          },
+          {
+            "rank": 52,
+            "school": "南京工业大学"
+          },
+          {
+            "rank": 53,
+            "school": "广东工业大学"
+          },
+          {
+            "rank": 54,
+            "school": "宁波大学"
+          },
+          {
+            "rank": 55,
+            "school": "沈阳工业大学"
+          },
+          {
+            "rank": 56,
+            "school": "太原理工大学"
+          },
+          {
+            "rank": 56,
+            "school": "西安交通大学"
+          },
+          {
+            "rank": 58,
+            "school": "山东科技大学"
+          },
+          {
+            "rank": 59,
+            "school": "西安理工大学"
+          },
+          {
+            "rank": 60,
+            "school": "东北大学"
+          },
+          {
+            "rank": 60,
+            "school": "西安科技大学"
+          },
+          {
+            "rank": 62,
+            "school": "辽宁科技大学"
+          },
+          {
+            "rank": 63,
+            "school": "绍兴文理学院"
+          },
+          {
+            "rank": 64,
+            "school": "湖南科技大学"
+          },
+          {
+            "rank": 65,
+            "school": "海南大学"
+          },
+          {
+            "rank": 66,
+            "school": "福建理工大学"
+          },
+          {
+            "rank": 66,
+            "school": "苏州科技大学"
+          },
+          {
+            "rank": 68,
+            "school": "吉林建筑大学"
+          },
+          {
+            "rank": 69,
+            "school": "上海大学"
+          },
+          {
+            "rank": 70,
+            "school": "东莞理工学院"
+          },
+          {
+            "rank": 71,
+            "school": "河南理工大学"
+          },
+          {
+            "rank": 72,
+            "school": "桂林理工大学"
+          },
+          {
+            "rank": 72,
+            "school": "南京林业大学"
+          },
+          {
+            "rank": 74,
+            "school": "安徽理工大学"
+          },
+          {
+            "rank": 75,
+            "school": "西南科技大学"
+          },
+          {
+            "rank": 76,
+            "school": "哈尔滨工程大学"
+          },
+          {
+            "rank": 77,
+            "school": "安徽建筑大学"
+          },
+          {
+            "rank": 77,
+            "school": "暨南大学"
+          },
+          {
+            "rank": 79,
+            "school": "扬州大学"
+          },
+          {
+            "rank": 80,
+            "school": "宁夏大学"
+          },
+          {
+            "rank": 81,
+            "school": "大连海事大学"
+          },
+          {
+            "rank": 81,
+            "school": "华侨大学"
+          },
+          {
+            "rank": 81,
+            "school": "沈阳建筑大学"
+          }
+        ],
+        "listIsComplete": true,
+        "completenessNote": "BCSR 2025 土木工程学科榜共 83 所上榜，榜单完整（实测 83 条全部可取）。"
+      },
+      "selection": {
+        "phase1Cutoff": 39,
+        "phase2Cutoff": 39,
+        "phase1": {
+          "cutoff": 39,
+          "counts": {
+            "total": 50,
+            "core": 10,
+            "standard": 35,
+            "basic": 2,
+            "program101": 0,
+            "extended": 3
+          },
+          "schools": [
+            {
+              "school": "同济大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 1,
+              "bcmr": 1,
+              "bcsr": 1,
+              "tier": "core"
+            },
+            {
+              "school": "重庆大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 4,
+              "bcmr": 2,
+              "bcsr": 3,
+              "tier": "core"
+            },
+            {
+              "school": "东南大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 2,
+              "bcmr": 3,
+              "bcsr": 2,
+              "tier": "core"
+            },
+            {
+              "school": "清华大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 3,
+              "bcmr": 4,
+              "bcsr": 4,
+              "tier": "core"
+            },
+            {
+              "school": "浙江大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 7,
+              "bcmr": 5,
+              "bcsr": 5,
+              "tier": "core"
+            },
+            {
+              "school": "哈尔滨工业大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 5,
+              "bcmr": 6,
+              "bcsr": 8,
+              "tier": "core"
+            },
+            {
+              "school": "湖南大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 6,
+              "bcmr": 7,
+              "bcsr": 7,
+              "tier": "core"
+            },
+            {
+              "school": "大连理工大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 11,
+              "bcmr": 8,
+              "bcsr": 13,
+              "tier": "core"
+            },
+            {
+              "school": "西南交通大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 16,
+              "bcmr": 9,
+              "bcsr": 6,
+              "tier": "core"
+            },
+            {
+              "school": "河海大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 15,
+              "bcmr": 10,
+              "bcsr": 14,
+              "tier": "core"
+            },
+            {
+              "school": "上海交通大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 14,
+              "bcmr": 11,
+              "bcsr": 31,
+              "tier": "standard"
+            },
+            {
+              "school": "中南大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 9,
+              "bcmr": 12,
+              "bcsr": 12,
+              "tier": "standard"
+            },
+            {
+              "school": "武汉大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 21,
+              "bcmr": 13,
+              "bcsr": 17,
+              "tier": "standard"
+            },
+            {
+              "school": "北京工业大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 8,
+              "bcmr": 14,
+              "bcsr": 11,
+              "tier": "standard"
+            },
+            {
+              "school": "华中科技大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 17,
+              "bcmr": 15,
+              "bcsr": 18,
+              "tier": "standard"
+            },
+            {
+              "school": "北京交通大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 22,
+              "bcmr": 16,
+              "bcsr": 28,
+              "tier": "standard"
+            },
+            {
+              "school": "天津大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 10,
+              "bcmr": 17,
+              "bcsr": 23,
+              "tier": "standard"
+            },
+            {
+              "school": "广西大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 25,
+              "bcmr": 18,
+              "bcsr": 20,
+              "tier": "standard"
+            },
+            {
+              "school": "重庆交通大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 33,
+              "bcmr": 19,
+              "bcsr": 16,
+              "tier": "standard"
+            },
+            {
+              "school": "深圳大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 19,
+              "bcmr": 19,
+              "bcsr": 9,
+              "tier": "standard"
+            },
+            {
+              "school": "华南理工大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 13,
+              "bcmr": 21,
+              "bcsr": 27,
+              "tier": "standard"
+            },
+            {
+              "school": "西安建筑科技大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 12,
+              "bcmr": 21,
+              "bcsr": 24,
+              "tier": "standard"
+            },
+            {
+              "school": "四川大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 26,
+              "bcmr": 23,
+              "bcsr": 26,
+              "tier": "standard"
+            },
+            {
+              "school": "长安大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 20,
+              "bcmr": 24,
+              "bcsr": 15,
+              "tier": "standard"
+            },
+            {
+              "school": "广州大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 18,
+              "bcmr": 25,
+              "bcsr": 19,
+              "tier": "standard"
+            },
+            {
+              "school": "青岛理工大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 26,
+              "bcmr": 25,
+              "bcsr": 20,
+              "tier": "standard"
+            },
+            {
+              "school": "中国矿业大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 33,
+              "bcmr": 27,
+              "bcsr": 24,
+              "tier": "standard"
+            },
+            {
+              "school": "北京建筑大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 53,
+              "bcmr": 28,
+              "bcsr": 30,
+              "tier": "standard"
+            },
+            {
+              "school": "武汉理工大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 23,
+              "bcmr": 28,
+              "bcsr": 42,
+              "tier": "standard"
+            },
+            {
+              "school": "郑州大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 26,
+              "bcmr": 30,
+              "bcsr": 33,
+              "tier": "standard"
+            },
+            {
+              "school": "福州大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 26,
+              "bcmr": 31,
+              "bcsr": 34,
+              "tier": "standard"
+            },
+            {
+              "school": "石家庄铁道大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 68,
+              "bcmr": 32,
+              "bcsr": 32,
+              "tier": "standard"
+            },
+            {
+              "school": "北京科技大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 33,
+              "bcmr": 33,
+              "bcsr": 29,
+              "tier": "standard"
+            },
+            {
+              "school": "河北工业大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 41,
+              "bcmr": 33,
+              "bcsr": 43,
+              "tier": "standard"
+            },
+            {
+              "school": "长沙理工大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 33,
+              "bcmr": 35,
+              "bcsr": 38,
+              "tier": "standard"
+            },
+            {
+              "school": "合肥工业大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 41,
+              "bcmr": 36,
+              "bcsr": 46,
+              "tier": "standard"
+            },
+            {
+              "school": "中国矿业大学（北京）",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 53,
+              "bcmr": 37,
+              "bcsr": 45,
+              "tier": "standard"
+            },
+            {
+              "school": "吉林大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 68,
+              "bcmr": 38,
+              "bcsr": 40,
+              "tier": "standard"
+            },
+            {
+              "school": "兰州交通大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 96,
+              "bcmr": 39,
+              "bcsr": 36,
+              "tier": "standard"
+            },
+            {
+              "school": "太原理工大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 53,
+              "bcmr": 39,
+              "bcsr": 56,
+              "tier": "standard"
+            },
+            {
+              "school": "东北大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 33,
+              "bcmr": 41,
+              "bcsr": 60,
+              "tier": "standard"
+            },
+            {
+              "school": "华东交通大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 68,
+              "bcmr": 43,
+              "bcsr": 22,
+              "tier": "standard"
+            },
+            {
+              "school": "南京工业大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 26,
+              "bcmr": 44,
+              "bcsr": 52,
+              "tier": "standard"
+            },
+            {
+              "school": "兰州理工大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 53,
+              "bcmr": 47,
+              "bcsr": 39,
+              "tier": "standard"
+            },
+            {
+              "school": "广东工业大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 33,
+              "bcmr": 49,
+              "bcsr": 53,
+              "tier": "standard"
+            },
+            {
+              "school": "南京林业大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 33,
+              "bcmr": 55,
+              "bcsr": 72,
+              "tier": "basic"
+            },
+            {
+              "school": "上海大学",
+              "by": [
+                "bcmr",
+                "bcsr",
+                "gras"
+              ],
+              "gras": 26,
+              "bcmr": 59,
+              "bcsr": 69,
+              "tier": "basic"
+            },
+            {
+              "school": "山东大学",
+              "by": [
+                "bcsr",
+                "gras"
+              ],
+              "gras": 24,
+              "bcmr": null,
+              "bcsr": 10,
+              "tier": "extended"
+            },
+            {
+              "school": "陆军工程大学",
+              "by": [
+                "bcsr",
+                "gras"
+              ],
+              "gras": 96,
+              "bcmr": null,
+              "bcsr": 35,
+              "tier": "extended"
+            },
+            {
+              "school": "中山大学",
+              "by": [
+                "bcsr",
+                "gras"
+              ],
+              "gras": 26,
+              "bcmr": null,
+              "bcsr": 36,
+              "tier": "extended"
+            }
+          ]
+        },
+        "phase2": {
+          "cutoff": 39,
+          "status": "already-applied",
+          "note": "阶段二与 phase1 合并；本字段仅保留历史记录。",
+          "counts": {
+            "total": 50,
+            "core": 10,
+            "standard": 35,
+            "basic": 2,
+            "program101": 0,
+            "extended": 3
+          },
+          "deltaFromPhase1": 0
+        },
+        "rotation": {
+          "count": 49,
+          "schools": [
+            "同济大学",
+            "重庆大学",
+            "东南大学",
+            "清华大学",
+            "浙江大学",
+            "哈尔滨工业大学",
+            "湖南大学",
+            "大连理工大学",
+            "西南交通大学",
+            "河海大学",
+            "上海交通大学",
+            "中南大学",
+            "武汉大学",
+            "北京工业大学",
+            "华中科技大学",
+            "北京交通大学",
+            "天津大学",
+            "广西大学",
+            "重庆交通大学",
+            "深圳大学",
+            "华南理工大学",
+            "西安建筑科技大学",
+            "四川大学",
+            "长安大学",
+            "广州大学",
+            "青岛理工大学",
+            "中国矿业大学",
+            "北京建筑大学",
+            "武汉理工大学",
+            "郑州大学",
+            "福州大学",
+            "石家庄铁道大学",
+            "北京科技大学",
+            "河北工业大学",
+            "长沙理工大学",
+            "合肥工业大学",
+            "中国矿业大学（北京）",
+            "吉林大学",
+            "兰州交通大学",
+            "太原理工大学",
+            "东北大学",
+            "华东交通大学",
+            "南京工业大学",
+            "兰州理工大学",
+            "广东工业大学",
+            "南京林业大学",
+            "上海大学",
+            "山东大学",
+            "中山大学"
+          ],
+          "excluded": [
+            "陆军工程大学"
+          ]
+        }
+      }
     }
   ],
   "selfCheck": {
@@ -11450,6 +17008,6 @@
     },
     "2026-10-02 规模与口径修正": "本轮将名次线由「0810 取 20 / 其余取 15」统一放宽到四专业 N = 20，并新增 B+ 门槛（实测剔除 0 所）与 0812 的 101 计划 33 所补充（实到 12 所增量）。最终 122 所（0810 31 / 0812 35 / 0839 31 / 0816 25），档位分布 core 36 / standard 35 / basic 10 / program101 12 / extended 29。上方「北京交通大学（用户所在校）在四个学科的位次」为 2026-10-01 记录的原始证据，未随本轮改名/改序，仍可直接引用；其中 0812 的「BCMR A 第 29」在 N=20 口径下并不满足名次线，该校进入 0812 名单的依据是 101 计划补充规则（tier = program101），属预期行为。",
     "2026-10-05 规模扩容（四专业各 50 所上下）": "用户要求把每个专业的院校库扩充到 50 所。本轮把入选名次线由「0810 / 0812 / 0839 = 20、0816 = 40」改为四专业各自取**达到 ≥50 所所需的最小名次线**：0810 = 35、0812 = 44、0839 = 33、0816 = 44；0812 的 GRAS 内地序上限同步由 23 放宽到 44。最终 202 所 = 0810 51 / 0812 51 / 0839 50 / 0816 50，档位分布 core 36 / standard 74 / basic 47 / program101 2 / extended 43。B+ 门槛仍然生效：凡有 BCMR 评级者一律 ≥ B+（本轮实际剔除 0 所不合格项；0839 的中央财经大学 BCSR 第 28 落在名次线内、但 BCMR 第 46 评级 B，低于门槛，故不入选）。新增条目的软科名次均取自 BCMR2026 / BCSR2025 榜单原文；第四轮学科评估档位按教育部学位中心官方名单逐校核对（0810 / 0812 有可核查官方页；0816 只公布前 70% 共 23 所，未收录者置 null；0839 无第四轮官方结果，全库置 null）。上方「2026-10-02 规模与口径修正」与「北京交通大学在四个学科的位次」两段为历史记录，未随本轮改写。",
-    "2026-10-31 新增三专业（0808/0811/1401）": "本轮新增电气工程（0808）、控制科学与工程（0811）、集成电路科学与工程（1401）三个专业，共 142 所院校。名次线按「各专业达到 ≥50 所所需的最小名次线」实测确定：0808 = N46（51 所）、0811 = N39（51 所）、1401 = N50（50 所），与既有四专业统一 N=20 的口径**不同**（新专业按相近规模定档，非放宽旧规则）。★ 关键差异（必须知悉）：① 0808 电气工程在 GRAS 57 学科中无对应学科，最近邻 AS0202「电力电子工程」为子方向、口径不等同，故不并入国内序；② 1401 集成电路科学与工程为**单榜专业**——BCSR 2025 未发布交叉学科门类榜单、GRAS 无对应学科，名单与档位全部来自 BCMR2026「微电子科学与工程」专业榜，无交叉校验腿；③ 0811 三榜齐备（GRAS AS0205 精确对应）。轮播池沿用「凡入选都进池、只排除军队院校」规则。"
+    "2026-10-31 新增三专业（0808/0811/1401）": "本轮新增电气工程（0808）、控制科学与工程（0811）、集成电路科学与工程（1401）三个专业，共 242 所院校。名次线按「各专业达到 ≥50 所所需的最小名次线」实测确定：0808 = N46（51 所）、0811 = N39（51 所）、1401 = N50（50 所），与既有四专业统一 N=20 的口径**不同**（新专业按相近规模定档，非放宽旧规则）。★ 关键差异（必须知悉）：① 0808 电气工程在 GRAS 57 学科中无对应学科，最近邻 AS0202「电力电子工程」为子方向、口径不等同，故不并入国内序；② 1401 集成电路科学与工程为**单榜专业**——BCSR 2025 未发布交叉学科门类榜单、GRAS 无对应学科，名单与档位全部来自 BCMR2026「微电子科学与工程」专业榜，无交叉校验腿；③ 0811 三榜齐备（GRAS AS0205 精确对应）。轮播池沿用「凡入选都进池、只排除军队院校」规则。"
   }
 }

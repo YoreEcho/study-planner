@@ -1,0 +1,1773 @@
+{
+  "version": "2026.10-0802 r1",
+  "updatedAt": "2026-10-31",
+  "libRevision": "1",
+  "revision": "2026.10 rev.1 — 2026-10-31：新增 0802 机械工程（本科专业「机械工程」）院校库，共 50 所。名单与档位由 fetch-new-disciplines.mjs 抓取三榜原始证据、derive-new-disciplines.mjs 按 N=29 名次线定档、build-new-library-skeletons.mjs 生成骨架后，由 assemble-new-libraries.mjs 合成。原始证据见 docs/evidence/raw-0802-*.json 与 docs/evidence/phase1-0802-n29.json。disciplineLevel 一律取自教育部第四轮学科评估官方名单，未做任何推断。档位（tier）由 public/discipline-rankings.json 运行时推导，本文件不写 tier。",
+  "source": {
+    "discipline": {
+      "name": "教育部第四轮学科评估 · 0802 机械工程",
+      "publisher": "教育部学位与研究生教育发展中心",
+      "url": "https://www.cdgdc.edu.cn/cde/Latest_Results_of_CDE/Engineering/a0802_jxgc.htm",
+      "publishedAt": "2017-12-28",
+      "note": "第五轮学科评估结果未向社会公布，第四轮为目前唯一可公开核查的官方口径。本表全部 disciplineLevel 字段均直接取自该页面，未做任何推断。"
+    },
+    "qs": {
+      "name": "QS 世界大学排名 2027",
+      "publisher": "Quacquarelli Symonds",
+      "url": "https://www.topuniversities.com/world-university-rankings/2027",
+      "publishedAt": "2026-06-18",
+      "note": "精确名次写入 qsRank；区间名次只写入 qsRankBand，qsRank 为 null；未参与/未上榜两者均为 null。"
+    },
+    "ruanke": {
+      "name": "软科中国最好学科排名 2025 · 机械工程",
+      "publisher": "上海软科教育信息咨询有限公司",
+      "url": "https://www.shanghairanking.cn/rankings/bcsr/2025/0802",
+      "publishedAt": "2025-10-15",
+      "note": "名次取自 BCSR2025 一级学科榜（2025）；百分位段取自软科接口原生 rankPctTop 字段（非本地推导），与既有专业同源同义。个别院校若未进入 BCSR 榜，徽章不显示名次（该榜无记录），不借用其它榜单的名次填充。"
+    }
+  },
+  "fieldNotes": {
+    "disciplineLevel": "第四轮 0802 机械工程 官方档位，逐条取自教育部学位中心公布名单原文；未出现在官方名单中的院校一律置 null，不做推断。",
+    "inRotation": "true = 参与主界面「每日轮播池」；false = 仅存在于院校库（军队院校与第四轮学科评估 C/C- 档院校一律 false，沿用既有四库口径）。",
+    "qsRank": "QS 世界大学排名，降级为补充标签：仅当 qsRank 为数字且 <= 300 时才显示「QS #N」标签，否则不显示。",
+    "motto": "仅记录学校官方现行校训；无官方校训者填 null。",
+    "brand": "colorCalibrated 为 false 时 brand 四色依赖 identity；无 identity 者为 null，UI 应回退到中性兜底蓝 #2e5aac。",
+    "brandFallback": "#2e5aac",
+    "ruanke": "软科排名（机械工程）。rank = 全国名次；percentile = 层次百分位段；notRanked = true 表示该校未进入该榜。",
+    "ruankeDisplay": "展示规则：名次 + 百分位段同时显示，例如「软科第 3 · 前 3%」。",
+    "tier": "档位由 public/discipline-rankings.json 在运行时按 rankingPolicy.tier 推导，本文件不写 tier 字段，避免与证据库产生第二处真值来源。core = BCMR2026 评级 A+（2 所）；standard = A（12 所）；basic = B+（17 所）；extended = 无 BCMR 评级但被 BCSR2025/GRAS2026 收录（19 所）。",
+    "contentGap": "★ 本版为**骨架合成版**：strengths 全部为空、部分院校身份字段（enName/motto/location/brand/links）为空，需人工按各校官网核实后补录。intro 仅陈述第四轮档位与所在城市两项可核查事实，未引用具体实验室或平台名称。"
+  },
+  "rotation": {
+    "poolSize": 47,
+    "libraryOnly": 3,
+    "excluded": [
+      "ncepu",
+      "hhu",
+      "suda"
+    ],
+    "fallbackBrand": "#2e5aac"
+  },
+  "displayRules": {
+    "primaryRanking": "ruanke",
+    "qsBadgeThreshold": 300,
+    "ruankeSource": "bcsr",
+    "ruankeColumnLabel": "软科 2025",
+    "note": "主界面院校卡片徽章顺序：① 学科评估等级 ② 软科（名次+百分位段）③ QS 标签（仅 qsRank<=300 时出现）"
+  },
+  "discipline": {
+    "code": "0802",
+    "name": "机械工程",
+    "majorName": "机械工程"
+  },
+  "scope": {
+    "primary": [
+      "bcmr2026",
+      "bcsr2025"
+    ],
+    "crossCheck": [
+      "gras2026"
+    ],
+    "statement": "「国内排名」以 2026 软科中国大学专业排名（BCMR，2026-06-15 发布，专业码 080201「机械工程」）与 2025 软科中国最好学科排名（BCSR，国标一级学科码 0802「机械工程」）为主；2026 软科世界一流学科排名（GRAS，AS0201「机械工程」）作为国际维度交叉校验。",
+    "evidenceFile": "public/discipline-rankings.json",
+    "selection": "primary ∪ crossCheck 去重：BCMR2026（专业 080201）与 BCSR2025（学科 0802）任一榜名次 ≤ 29、或 GRAS2026 中国内地序入选即收录（N=29 为按「达到 ≥50 所所需的最小名次线」实测定档，见 docs/evidence/phase1-0802-n29.json）。另按**人工剔除名单**（EXCLUSIONS）剔除 2 所：北京邮电大学（第四轮机械工程 C+、仅本科专业榜支撑）、北京大学（第四轮名单无「机械工程」位点）⇒ 剔除后 50 所。",
+    "tier": {
+      "core": "BCMR2026 评级 = A+",
+      "standard": "BCMR2026 评级 = A",
+      "basic": "有 BCMR2026 评级但低于 A，靠名次线入选而非靠评级",
+      "program101": "入选教育部「101 计划」试点高校（本专业不生效）",
+      "extended": "无 BCMR 评级，但被 GRAS/BCSR 收录（学科强、本科专业未上榜）"
+    },
+    "conflictHandling": "两个榜单并列展示，不合成综合名次、不择一覆盖；界面在每个院校卡片上同时显示「专业排名」与「学科排名」两个数字。"
+  },
+  "fieldDirections": [
+    {
+      "id": "smart-manufacturing",
+      "index": 1,
+      "name": "智能制造与工业机器人",
+      "desc": "以感知、决策与执行一体化提升产线柔性，兼顾节拍、质量与能耗的多目标优化。",
+      "sourceLabel": "IEEE Robotics and Automation Society",
+      "url": "https://www.ieee-ras.org/"
+    },
+    {
+      "id": "precision-machining",
+      "index": 2,
+      "name": "精密加工与先进制造工艺",
+      "desc": "面向高性能零件的难加工材料加工、刀具与工艺装备，支撑尺寸精度与表面完整性。",
+      "sourceLabel": "SME（美国制造工程师协会）",
+      "url": "https://www.sme.org/"
+    },
+    {
+      "id": "additive-manufacturing",
+      "index": 3,
+      "name": "增材制造与轻量化结构",
+      "desc": "以增材工艺实现复杂构件的一体化成形，并结合拓扑优化做轻量化与力学性能协同设计。",
+      "sourceLabel": "ASME（美国机械工程师学会）",
+      "url": "https://www.asme.org/"
+    },
+    {
+      "id": "dynamics-reliability",
+      "index": 4,
+      "name": "机械系统动力学与可靠性",
+      "desc": "研究机械系统的振动、冲击与疲劳损伤机理，面向长周期服役建立可靠性评估方法。",
+      "sourceLabel": "ASME（美国机械工程师学会）",
+      "url": "https://www.asme.org/"
+    },
+    {
+      "id": "vehicle-engineering",
+      "index": 5,
+      "name": "车辆工程与新能源动力",
+      "desc": "围绕整车性能、动力总成与新能源动力系统开展设计与控制研究。",
+      "sourceLabel": "SAE International",
+      "url": "https://www.sae.org/"
+    },
+    {
+      "id": "industrial-software",
+      "index": 6,
+      "name": "工业软件与数字孪生",
+      "desc": "用高保真模型镜像物理产线与装备，支撑设计—制造—运维全链路的协同与优化。",
+      "sourceLabel": "工业和信息化部",
+      "url": "https://www.miit.gov.cn/"
+    }
+  ],
+  "universities": [
+    {
+      "id": "tsinghua",
+      "name": "清华大学",
+      "enName": "Tsinghua University",
+      "motto": "自强不息，厚德载物",
+      "location": "北京",
+      "inRotation": true,
+      "disciplineLevel": "A+",
+      "qsRank": 14,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#660874",
+        "secondary": "#D93379",
+        "tint": "#EDE1EE",
+        "deep": "#3B0543"
+      },
+      "colorSource": "学校视觉识别系统（清华紫），由需求方预先确认",
+      "colorCalibrated": true,
+      "intro": "清华大学位于北京，在教育部第四轮学科评估中，机械工程学科获评 A+ 档。BCMR2026 全国第 1、BCSR2025 全国第 1、GRAS2026 机械工程中国内地第 1。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.tsinghua.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yz.tsinghua.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 1,
+        "percentile": "前3%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "sjtu",
+      "name": "上海交通大学",
+      "enName": "Shanghai Jiao Tong University",
+      "motto": "饮水思源，爱国荣校",
+      "location": "上海",
+      "inRotation": true,
+      "disciplineLevel": "A+",
+      "qsRank": 36,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#C8161E",
+        "secondary": "#003B71",
+        "tint": "#F8E3E4",
+        "deep": "#740D11"
+      },
+      "colorSource": "学校视觉识别系统（交大红），由需求方预先确认",
+      "colorCalibrated": true,
+      "intro": "上海交通大学位于上海，在教育部第四轮学科评估中，机械工程学科获评 A+ 档。BCMR2026 全国第 2、BCSR2025 全国第 6、GRAS2026 机械工程中国内地第 5。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.sjtu.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yzb.sjtu.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 6,
+        "percentile": "前3%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "zju",
+      "name": "浙江大学",
+      "enName": "Zhejiang University",
+      "motto": "求是创新",
+      "location": "浙江·杭州",
+      "inRotation": true,
+      "disciplineLevel": "A",
+      "qsRank": 47,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#003F88",
+        "secondary": "#B01F24",
+        "tint": "#E0E8F1",
+        "deep": "#00254F"
+      },
+      "colorSource": "浙江大学视觉形象识别系统：标准色「求是蓝」RGB(0,63,136)=#003F88；主辅助色「创新红」RGB(176,31,36)=#B01F24（2015 年 9 月校务会审议通过）",
+      "colorCalibrated": true,
+      "intro": "浙江大学位于浙江·杭州，在教育部第四轮学科评估中，机械工程学科获评 A 档。BCMR2026 全国第 3、BCSR2025 全国第 8、GRAS2026 机械工程中国内地第 7。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.zju.edu.cn/"
+        },
+        {
+          "label": "研究生院",
+          "url": "https://yjsy.zju.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 8,
+        "percentile": "前7%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "xjtu",
+      "name": "西安交通大学",
+      "enName": "Xi'an Jiaotong University",
+      "motto": "精勤求学，敦笃励志，果毅力行，忠恕任事",
+      "location": "西安",
+      "inRotation": true,
+      "disciplineLevel": "A",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#C8161E",
+        "secondary": "#004E97",
+        "tint": "#F8E3E4",
+        "deep": "#7A0D12"
+      },
+      "colorSource": "西安交通大学视觉形象识别系统 vi.xjtu.edu.cn「色彩规范」：校徽红色标准值 RGB(200,22,30)、蓝色标准值 RGB(0,78,151)、灰色标准值 RGB(220,220,221)。色值经百度百科「西安交通大学校徽」词条转录，未直接读取 VI 站色卡文件，且 tint/deep 为按主色推衍，故 colorCalibrated 记 false，建议人工按 VI 原件复核。",
+      "colorCalibrated": false,
+      "intro": "西安交通大学位于西安，在教育部第四轮学科评估中，机械工程学科获评 A 档。BCMR2026 全国第 4、BCSR2025 全国第 5、GRAS2026 机械工程中国内地第 3。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.xjtu.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yz.xjtu.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 5,
+        "percentile": "前3%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "bit",
+      "name": "北京理工大学",
+      "enName": "Beijing Institute of Technology",
+      "motto": "德以明理，学以精工",
+      "location": "北京",
+      "inRotation": true,
+      "disciplineLevel": "A",
+      "qsRank": 243,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#00713C",
+        "secondary": "#023C20",
+        "tint": "#E0EEE8",
+        "deep": "#004223"
+      },
+      "colorSource": "《北京理工大学章程》第四十六条：校徽主色调为绿色，辅助色为墨绿色和褐色。官方仅公布色名、未公布色值，此处取值为按章程描述近似方案，非官方色值。",
+      "colorCalibrated": false,
+      "intro": "北京理工大学位于北京，在教育部第四轮学科评估中，机械工程学科获评 A 档。BCMR2026 全国第 5、BCSR2025 全国第 2、GRAS2026 机械工程中国内地第 11。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.bit.edu.cn/"
+        },
+        {
+          "label": "研究生院",
+          "url": "https://grd.bit.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 2,
+        "percentile": "前3%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "seu",
+      "name": "东南大学",
+      "enName": "Southeast University",
+      "motto": "止于至善",
+      "location": "江苏·南京",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": 335,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#4D7C2C",
+        "secondary": "#8A6D1F",
+        "tint": "#EAEFE6",
+        "deep": "#2D481A"
+      },
+      "colorSource": "学校视觉识别系统（东南绿），由需求方预先确认",
+      "colorCalibrated": true,
+      "intro": "东南大学位于江苏·南京，在教育部第四轮学科评估中，机械工程学科获评 B+ 档。BCMR2026 全国第 6、BCSR2025 全国第 23、GRAS2026 机械工程中国内地第 23。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.seu.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yzb.seu.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 23,
+        "percentile": "前12%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "scut",
+      "name": "华南理工大学",
+      "enName": "South China University of Technology",
+      "motto": "博学慎思，明辨笃行",
+      "location": "广东·广州",
+      "inRotation": true,
+      "disciplineLevel": "A-",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "华南理工大学位于广东·广州，在教育部第四轮学科评估中，机械工程学科获评 A- 档。BCMR2026 全国第 7、BCSR2025 全国第 22、GRAS2026 机械工程中国内地第 23。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.scut.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yz.scut.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 22,
+        "percentile": "前12%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "beihang",
+      "name": "北京航空航天大学",
+      "enName": "Beihang University",
+      "motto": "德才兼备，知行合一",
+      "location": "北京",
+      "inRotation": true,
+      "disciplineLevel": "A-",
+      "qsRank": 349,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#0060A8",
+        "secondary": "#022B4A",
+        "tint": "#E0ECF5",
+        "deep": "#003861"
+      },
+      "colorSource": "《北京航空航天大学章程》第七十八条：校徽基础色调为「北航蓝」CMYK C100 M60 Y0 K0。官方未公布 RGB，HEX #0060A8 为 ICC 换算推算值。",
+      "colorCalibrated": false,
+      "intro": "北京航空航天大学位于北京，在教育部第四轮学科评估中，机械工程学科获评 A- 档。BCMR2026 全国第 8、BCSR2025 全国第 12、GRAS2026 机械工程中国内地第 4。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.buaa.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yzb.buaa.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 12,
+        "percentile": "前7%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "nuaa",
+      "name": "南京航空航天大学",
+      "enName": "Nanjing University of Aeronautics and Astronautics",
+      "motto": "智周万物，道济天下",
+      "location": "江苏·南京",
+      "inRotation": true,
+      "disciplineLevel": "A-",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
+      "colorCalibrated": false,
+      "intro": "南京航空航天大学位于江苏·南京，在教育部第四轮学科评估中，机械工程学科获评 A- 档。BCMR2026 全国第 8、BCSR2025 全国第 9、GRAS2026 机械工程中国内地第 14。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.nuaa.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 9,
+        "percentile": "前7%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "jlu",
+      "name": "吉林大学",
+      "enName": "Jilin University",
+      "motto": "求实创新，励志图强，艰苦创业",
+      "location": "吉林·长春",
+      "inRotation": true,
+      "disciplineLevel": "A-",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "吉林大学位于吉林·长春，在教育部第四轮学科评估中，机械工程学科获评 A- 档。BCMR2026 全国第 10、BCSR2025 全国第 17、GRAS2026 机械工程中国内地第 30。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.jlu.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 17,
+        "percentile": "前12%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "njust",
+      "name": "南京理工大学",
+      "enName": "Nanjing University of Science and Technology",
+      "motto": "团结 献身 求是 创新",
+      "location": "江苏·南京",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
+      "colorCalibrated": false,
+      "intro": "南京理工大学位于江苏·南京，在教育部第四轮学科评估中，机械工程学科获评 B+ 档。BCMR2026 全国第 11、BCSR2025 全国第 26、GRAS2026 机械工程中国内地第 30。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.njust.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 26,
+        "percentile": "前12%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "neu",
+      "name": "东北大学",
+      "enName": "Northeastern University",
+      "motto": "自强不息，知行合一",
+      "location": "辽宁·沈阳",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "东北大学位于辽宁·沈阳，在教育部第四轮学科评估中，机械工程学科获评 B+ 档。BCMR2026 全国第 12、BCSR2025 全国第 27、GRAS2026 机械工程中国内地第 23。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.neu.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 27,
+        "percentile": "前12%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "bjtu",
+      "name": "北京交通大学",
+      "enName": "Beijing Jiaotong University",
+      "motto": "知行",
+      "location": "北京",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": "771-780",
+      "brand": {
+        "primary": "#003690",
+        "secondary": "#E03B22",
+        "tint": "#E0E7F2",
+        "deep": "#001F54"
+      },
+      "colorSource": "北京交通大学官网标准色 C100 M85 Y0 K5 / R0 G54 B144 = #003690（bjtu.edu.cn/xxgk/xxbz/index.htm），由需求方预先确认",
+      "colorCalibrated": true,
+      "intro": "北京交通大学位于北京，在教育部第四轮学科评估中，机械工程学科获评 B+ 档。BCMR2026 全国第 13、BCSR2025 全国第 37、GRAS2026 机械工程中国内地第 30。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.bjtu.edu.cn/"
+        },
+        {
+          "label": "研究生院",
+          "url": "https://gs.bjtu.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 37,
+        "percentile": "前20%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "zjut",
+      "name": "浙江工业大学",
+      "enName": null,
+      "motto": null,
+      "location": null,
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": null,
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "浙江工业大学在教育部第四轮学科评估中，机械工程学科获评 B+ 档。BCMR2026 全国第 14、BCSR2025 全国第 32、GRAS2026 机械工程中国内地第 71。",
+      "strengths": [],
+      "links": [],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 32,
+        "percentile": "前20%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "ustb",
+      "name": "北京科技大学",
+      "enName": "University of Science and Technology Beijing",
+      "motto": "求实鼎新",
+      "location": "北京",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#004DCC",
+        "secondary": "#A10000",
+        "tint": "#E3ECFB",
+        "deep": "#00308A"
+      },
+      "colorSource": "《北京科技大学视觉形象识别系统管理办法（试行）》（校发〔2024〕38 号，vi.ustb.edu.cn/wzgg/index.htm）第八条：学校标准色为「科技蓝」C100 M70 Y20 K0、「钢铁红」C10 M100 Y100 K30、「金属灰」C0 M0 Y0 K30。官方仅公布 CMYK，primary/secondary 为标准 CMYK→RGB 换算值（#004DCC / #A10000），非官方 HEX；tint/deep 为按主色推衍，待人工按 VI 原件复核。",
+      "colorCalibrated": false,
+      "intro": "北京科技大学位于北京，在教育部第四轮学科评估中，机械工程学科获评 B+ 档。BCMR2026 全国第 15、BCSR2025 全国第 33、GRAS2026 机械工程中国内地第 30。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.ustb.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 33,
+        "percentile": "前20%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "whut",
+      "name": "武汉理工大学",
+      "enName": "Wuhan University of Technology",
+      "motto": "厚德博学，追求卓越",
+      "location": "湖北·武汉",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
+      "colorCalibrated": false,
+      "intro": "武汉理工大学位于湖北·武汉，在教育部第四轮学科评估中，机械工程学科获评 B+ 档。BCMR2026 全国第 16、BCSR2025 全国第 30、GRAS2026 机械工程中国内地第 37。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.whut.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 30,
+        "percentile": "前20%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "wust",
+      "name": "武汉科技大学",
+      "enName": null,
+      "motto": null,
+      "location": null,
+      "inRotation": true,
+      "disciplineLevel": "B",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": null,
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "武汉科技大学在教育部第四轮学科评估中，机械工程学科获评 B 档。BCMR2026 全国第 17、BCSR2025 全国第 44、GRAS2026 机械工程中国内地第 30。",
+      "strengths": [],
+      "links": [],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 44,
+        "percentile": "前20%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "bjut",
+      "name": "北京工业大学",
+      "enName": "Beijing University of Technology",
+      "motto": "不息为体，日新为道",
+      "location": "北京",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#00E6CC",
+        "secondary": "#00A18F",
+        "tint": "#E6FAF7",
+        "deep": "#008A7A"
+      },
+      "colorSource": "北京工业大学视觉形象识别系统「工大蓝」：官方公布色值为 CMYK（C100 M10 Y20 K0），出处见学校官网「工大标识」页 www.bjut.edu.cn/dxwh/gdbs1.htm（该页亦载明校徽基本色命名为「工大蓝」、定义来自印刷色定量）。primary 由该 CMYK 换算，secondary / tint / deep 按主色推衍；官方未公布 HEX，本轮亦未做视觉比对，属近似值。",
+      "colorCalibrated": false,
+      "intro": "北京工业大学位于北京，在教育部第四轮学科评估中，机械工程学科获评 B+ 档。BCMR2026 全国第 18、BCSR2025 全国第 42、GRAS2026 机械工程中国内地第 23。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.bjut.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yanzhao.bjut.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 42,
+        "percentile": "前20%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "cumt",
+      "name": "中国矿业大学",
+      "enName": "China University of Mining and Technology",
+      "motto": "好学力行，求是创新",
+      "location": "江苏·徐州",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "中国矿业大学位于江苏·徐州，在教育部第四轮学科评估中，机械工程学科获评 B+ 档。BCMR2026 全国第 19、BCSR2025 全国第 31、GRAS2026 机械工程中国内地第 45。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.cumt.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 31,
+        "percentile": "前20%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "dhhu",
+      "name": "东华大学",
+      "enName": null,
+      "motto": null,
+      "location": null,
+      "inRotation": true,
+      "disciplineLevel": "B",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": null,
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "东华大学在教育部第四轮学科评估中，机械工程学科获评 B 档。BCMR2026 全国第 20、BCSR2025 全国第 57、GRAS2026 机械工程中国内地第 45。",
+      "strengths": [],
+      "links": [],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 57,
+        "percentile": "前30%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "ncepu",
+      "name": "华北电力大学",
+      "enName": null,
+      "motto": null,
+      "location": null,
+      "inRotation": false,
+      "disciplineLevel": "C",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": null,
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "华北电力大学在教育部第四轮学科评估中，机械工程学科获评 C 档。BCMR2026 全国第 21、BCSR2025 全国第 82、GRAS2026 机械工程中国内地第 37。",
+      "strengths": [],
+      "links": [],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 第四轮学科评估 C 档：不参与主界面每日轮播池（沿用既有四库的 C/C- 档门槛口径）。",
+      "ruanke": {
+        "rank": 82,
+        "percentile": "前40%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "hfut",
+      "name": "合肥工业大学",
+      "enName": "Hefei University of Technology",
+      "motto": null,
+      "location": "安徽·合肥",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "seed",
+      "colorCalibrated": false,
+      "intro": "合肥工业大学位于安徽·合肥，在教育部第四轮学科评估中，机械工程学科获评 B+ 档。BCMR2026 全国第 22、BCSR2025 全国第 24、GRAS2026 机械工程中国内地第 71。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.hfut.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 24,
+        "percentile": "前12%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "hhu",
+      "name": "河海大学",
+      "enName": "Hohai University",
+      "motto": "艰苦朴素，实事求是，严格要求，勇于探索",
+      "location": "江苏·南京",
+      "inRotation": false,
+      "disciplineLevel": "C",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "河海大学位于江苏·南京，在教育部第四轮学科评估中，机械工程学科获评 C 档。BCMR2026 全国第 23、BCSR2025 全国第 68、GRAS2026 机械工程中国内地第 37。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.hhu.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。 第四轮学科评估 C 档：不参与主界面每日轮播池（沿用既有四库的 C/C- 档门槛口径）。",
+      "ruanke": {
+        "rank": 68,
+        "percentile": "前30%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "jiangnan",
+      "name": "江南大学",
+      "enName": null,
+      "motto": null,
+      "location": null,
+      "inRotation": true,
+      "disciplineLevel": "C+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": null,
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "江南大学在教育部第四轮学科评估中，机械工程学科获评 C+ 档。BCMR2026 全国第 25、BCSR2025 全国第 110、GRAS2026 机械工程中国内地第 45。",
+      "strengths": [],
+      "links": [],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 110,
+        "percentile": "前50%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "suda",
+      "name": "苏州大学",
+      "enName": "Soochow University",
+      "motto": "养天地正气，法古今完人",
+      "location": "江苏·苏州",
+      "inRotation": false,
+      "disciplineLevel": "C",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "未取得可核查的官方配色，渲染时使用 #003690 兜底色。《苏州大学章程》未规定学校标准色；校方公开材料（校徽词条、医学部标志说明）仅表述为「红黑二色」「苏大红」，未公布 CMYK / RGB / PANTONE 色值，故四色留空。",
+      "colorCalibrated": false,
+      "intro": "苏州大学位于江苏·苏州，在教育部第四轮学科评估中，机械工程学科获评 C 档。BCMR2026 全国第 26、BCSR2025 全国第 68、GRAS2026 机械工程中国内地第 37。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.suda.edu.cn/"
+        },
+        {
+          "label": "英文官网",
+          "url": "https://eng.suda.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。 第四轮学科评估 C 档：不参与主界面每日轮播池（沿用既有四库的 C/C- 档门槛口径）。",
+      "ruanke": {
+        "rank": 68,
+        "percentile": "前30%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "hqu",
+      "name": "华侨大学",
+      "enName": null,
+      "motto": null,
+      "location": null,
+      "inRotation": true,
+      "disciplineLevel": "B-",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": null,
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "华侨大学在教育部第四轮学科评估中，机械工程学科获评 B- 档。BCMR2026 全国第 27、BCSR2025 全国第 39。",
+      "strengths": [],
+      "links": [],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 39,
+        "percentile": "前20%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "kmust",
+      "name": "昆明理工大学",
+      "enName": "Kunming University of Science and Technology",
+      "motto": null,
+      "location": "云南·昆明",
+      "inRotation": true,
+      "disciplineLevel": "B-",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "seed",
+      "colorCalibrated": false,
+      "intro": "昆明理工大学位于云南·昆明，在教育部第四轮学科评估中，机械工程学科获评 B- 档。BCMR2026 全国第 28、BCSR2025 全国第 48。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.kmust.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 48,
+        "percentile": "前30%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "tpcu",
+      "name": "天津工业大学",
+      "enName": null,
+      "motto": null,
+      "location": null,
+      "inRotation": true,
+      "disciplineLevel": "C+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": null,
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "天津工业大学在教育部第四轮学科评估中，机械工程学科获评 C+ 档。BCMR2026 全国第 29、BCSR2025 全国第 90。",
+      "strengths": [],
+      "links": [],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 90,
+        "percentile": "前40%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "shu",
+      "name": "上海大学",
+      "enName": "Shanghai University",
+      "motto": "自强不息，道济天下",
+      "location": "上海",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
+      "colorCalibrated": false,
+      "intro": "上海大学位于上海，在教育部第四轮学科评估中，机械工程学科获评 B+ 档。BCMR2026 全国第 30、BCSR2025 全国第 35、GRAS2026 机械工程中国内地第 16。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.shu.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 35,
+        "percentile": "前20%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "sustech",
+      "name": "南方科技大学",
+      "enName": null,
+      "motto": null,
+      "location": null,
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": null,
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "南方科技大学未出现在教育部第四轮学科评估机械工程学科的官方名单中。BCMR2026 全国第 32、GRAS2026 机械工程中国内地第 17。",
+      "strengths": [],
+      "links": [],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": null,
+        "percentile": null,
+        "year": 2025,
+        "notRanked": true
+      }
+    },
+    {
+      "id": "sysu",
+      "name": "中山大学",
+      "enName": "Sun Yat-sen University",
+      "motto": "博学 审问 慎思 明辨 笃行",
+      "location": "广东·广州（另有珠海、深圳校区）",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": 258,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "中山大学位于广东·广州（另有珠海、深圳校区），未出现在教育部第四轮学科评估机械工程学科的官方名单中。BCMR2026 全国第 42、GRAS2026 机械工程中国内地第 23。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.sysu.edu.cn/"
+        },
+        {
+          "label": "研究生院",
+          "url": "https://graduate.sysu.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": null,
+        "percentile": null,
+        "year": 2025,
+        "notRanked": true
+      }
+    },
+    {
+      "id": "hit",
+      "name": "哈尔滨工业大学",
+      "enName": "Harbin Institute of Technology",
+      "motto": "规格严格，功夫到家",
+      "location": "黑龙江·哈尔滨（另有威海、深圳校区）",
+      "inRotation": true,
+      "disciplineLevel": "A+",
+      "qsRank": 190,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#005375",
+        "secondary": "#022B3C",
+        "tint": "#E0EAEE",
+        "deep": "#003044"
+      },
+      "colorSource": "哈尔滨工业大学 VIS 视觉识别系统 A-4-01 色彩规范：哈工大蓝 CMYK C90 M73 Y14 K0 / HEX 005375 / PANTONE 2392C / RAL 5009。红色（庆典红）仅在特殊情况下使用，正常使用以哈工大蓝为主，故不作辅助色。",
+      "colorCalibrated": true,
+      "intro": "哈尔滨工业大学位于黑龙江·哈尔滨（另有威海、深圳校区），在教育部第四轮学科评估中，机械工程学科获评 A+ 档。BCSR2025 全国第 3、GRAS2026 机械工程中国内地第 2。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.hit.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yzb.hit.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 3,
+        "percentile": "前3%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "hust",
+      "name": "华中科技大学",
+      "enName": "Huazhong University of Science and Technology",
+      "motto": "明德厚学，求是创新",
+      "location": "湖北·武汉",
+      "inRotation": true,
+      "disciplineLevel": "A+",
+      "qsRank": 307,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "华中科技大学位于湖北·武汉，在教育部第四轮学科评估中，机械工程学科获评 A+ 档。BCSR2025 全国第 4、GRAS2026 机械工程中国内地第 8。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.hust.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://gszs.hust.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 4,
+        "percentile": "前3%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "dlut",
+      "name": "大连理工大学",
+      "enName": "Dalian University of Technology",
+      "motto": "海纳百川、自强不息、厚德笃学、知行合一",
+      "location": "大连",
+      "inRotation": true,
+      "disciplineLevel": "A",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "大连理工大学位于大连，在教育部第四轮学科评估中，机械工程学科获评 A 档。BCSR2025 全国第 7、GRAS2026 机械工程中国内地第 9。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.dlut.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 7,
+        "percentile": "前7%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "cqu",
+      "name": "重庆大学",
+      "enName": "Chongqing University",
+      "motto": null,
+      "location": "重庆",
+      "inRotation": true,
+      "disciplineLevel": "A-",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
+      "colorCalibrated": false,
+      "intro": "重庆大学位于重庆，在教育部第四轮学科评估中，机械工程学科获评 A- 档。BCSR2025 全国第 10、GRAS2026 机械工程中国内地第 20。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.cqu.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 10,
+        "percentile": "前7%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "nwpu",
+      "name": "西北工业大学",
+      "enName": "Northwestern Polytechnical University",
+      "motto": "公诚勇毅",
+      "location": "陕西·西安",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": 425,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#0053A3",
+        "secondary": "#022548",
+        "tint": "#E0EBF5",
+        "deep": "#00305E"
+      },
+      "colorSource": "取自西北工业大学官网首页校名标识图 www.nwpu.edu.cn/images/logo2.png 逐像素实测主色 #0053A3（占比 85.3%），近似值；官方仅公布校徽标准色 CMYK（C100 M70，称「工大蓝」），未公布 HEX。",
+      "colorCalibrated": false,
+      "intro": "西北工业大学位于陕西·西安，在教育部第四轮学科评估中，机械工程学科获评 B+ 档。BCSR2025 全国第 11、GRAS2026 机械工程中国内地第 6。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.nwpu.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yzb.nwpu.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 11,
+        "percentile": "前7%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "tju",
+      "name": "天津大学",
+      "enName": "Tianjin University",
+      "motto": "实事求是",
+      "location": "天津",
+      "inRotation": true,
+      "disciplineLevel": "A",
+      "qsRank": 235,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#1B3A6B",
+        "secondary": "#0D1B30",
+        "tint": "#E4E7ED",
+        "deep": "#10223E"
+      },
+      "colorSource": "天津大学视觉识别系统（北洋蓝），官方未公布标准色值，此处为近似取值。",
+      "colorCalibrated": false,
+      "intro": "天津大学位于天津，在教育部第四轮学科评估中，机械工程学科获评 A 档。BCSR2025 全国第 12、GRAS2026 机械工程中国内地第 10。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.tju.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yzb.tju.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 12,
+        "percentile": "前7%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "hnu",
+      "name": "湖南大学",
+      "enName": "Hunan University",
+      "motto": "实事求是，敢为人先",
+      "location": "湖南·长沙",
+      "inRotation": true,
+      "disciplineLevel": "A-",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "湖南大学位于湖南·长沙，在教育部第四轮学科评估中，机械工程学科获评 A- 档。BCSR2025 全国第 14、GRAS2026 机械工程中国内地第 18。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.hnu.edu.cn/"
+        },
+        {
+          "label": "研究生院",
+          "url": "https://gra.hnu.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 14,
+        "percentile": "前7%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "swjtu",
+      "name": "西南交通大学",
+      "enName": "Southwest Jiaotong University",
+      "motto": "精勤求学，敦笃励志，果毅力行，忠恕任事",
+      "location": "四川·成都",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "西南交通大学位于四川·成都，在教育部第四轮学科评估中，机械工程学科获评 B+ 档。BCSR2025 全国第 15、GRAS2026 机械工程中国内地第 15。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.swjtu.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 15,
+        "percentile": "前7%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "ysu",
+      "name": "燕山大学",
+      "enName": null,
+      "motto": null,
+      "location": null,
+      "inRotation": true,
+      "disciplineLevel": "A-",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": null,
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "燕山大学在教育部第四轮学科评估中，机械工程学科获评 A- 档。BCSR2025 全国第 16、GRAS2026 机械工程中国内地第 71。",
+      "strengths": [],
+      "links": [],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 16,
+        "percentile": "前7%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "tongji",
+      "name": "同济大学",
+      "enName": "Tongji University",
+      "motto": "同舟共济",
+      "location": "上海",
+      "inRotation": true,
+      "disciplineLevel": "A-",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "同济大学位于上海，在教育部第四轮学科评估中，机械工程学科获评 A- 档。BCSR2025 全国第 18、GRAS2026 机械工程中国内地第 13。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.tongji.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yz.tongji.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 18,
+        "percentile": "前12%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "gdut",
+      "name": "广东工业大学",
+      "enName": "Guangdong University of Technology",
+      "motto": null,
+      "location": "广东·广州",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "seed",
+      "colorCalibrated": false,
+      "intro": "广东工业大学位于广东·广州，在教育部第四轮学科评估中，机械工程学科获评 B+ 档。BCSR2025 全国第 19、GRAS2026 机械工程中国内地第 30。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.gdut.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 19,
+        "percentile": "前12%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "csu",
+      "name": "中南大学",
+      "enName": "Central South University",
+      "motto": "知行合一，经世致用",
+      "location": "湖南·长沙",
+      "inRotation": true,
+      "disciplineLevel": "A-",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "中南大学位于湖南·长沙，在教育部第四轮学科评估中，机械工程学科获评 A- 档。BCSR2025 全国第 20、GRAS2026 机械工程中国内地第 20。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.csu.edu.cn/"
+        },
+        {
+          "label": "研究生院",
+          "url": "https://gra.csu.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 20,
+        "percentile": "前12%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "xidian",
+      "name": "西安电子科技大学",
+      "enName": "Xidian University",
+      "motto": "厚德 求真 励学 笃行",
+      "location": "陕西·西安",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": "851-900",
+      "brand": {
+        "primary": "#AF2125",
+        "secondary": "#004182",
+        "tint": "#F5E4E5",
+        "deep": "#661315"
+      },
+      "colorSource": "《西安电子科技大学章程》第一百零九条：学校标准色有西电红、西电蓝两种。西电红（CMYK C0 M100 Y100 K20，RGB R175 G33 B37，Pantone S88-1CVS）= #AF2125；西电蓝（CMYK C100 M70 Y0 K10，RGB R0 G65 B130，Pantone S197-1CVS）= #004182。章程两种并列无主次，此处以校徽主体色（红）为主色。",
+      "colorCalibrated": true,
+      "intro": "西安电子科技大学位于陕西·西安，在教育部第四轮学科评估中，机械工程学科获评 B+ 档。BCSR2025 全国第 21、GRAS2026 机械工程中国内地第 45。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.xidian.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yz.xidian.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 21,
+        "percentile": "前12%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "ujs",
+      "name": "江苏大学",
+      "enName": null,
+      "motto": null,
+      "location": null,
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": null,
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "江苏大学在教育部第四轮学科评估中，机械工程学科获评 B+ 档。BCSR2025 全国第 25、GRAS2026 机械工程中国内地第 30。",
+      "strengths": [],
+      "links": [],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 25,
+        "percentile": "前12%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "zstu",
+      "name": "浙江理工大学",
+      "enName": null,
+      "motto": null,
+      "location": null,
+      "inRotation": true,
+      "disciplineLevel": "B",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": null,
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "浙江理工大学在教育部第四轮学科评估中，机械工程学科获评 B 档。BCSR2025 全国第 28、GRAS2026 机械工程中国内地第 71。",
+      "strengths": [],
+      "links": [],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 28,
+        "percentile": "前20%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "sdu",
+      "name": "山东大学",
+      "enName": "Shandong University",
+      "motto": "学无止境，气有浩然",
+      "location": "山东·济南",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "山东大学位于山东·济南，在教育部第四轮学科评估中，机械工程学科获评 B+ 档。BCSR2025 全国第 29、GRAS2026 机械工程中国内地第 20。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.sdu.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yz.sdu.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 29,
+        "percentile": "前20%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "ustc",
+      "name": "中国科学技术大学",
+      "enName": "University of Science and Technology of China",
+      "motto": "红专并进，理实交融",
+      "location": "安徽·合肥",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": 134,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "中国科学技术大学位于安徽·合肥，未出现在教育部第四轮学科评估机械工程学科的官方名单中。BCSR2025 全国第 34、GRAS2026 机械工程中国内地第 12。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.ustc.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yz.ustc.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 34,
+        "percentile": "前20%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "heu",
+      "name": "哈尔滨工程大学",
+      "enName": "Harbin Engineering University",
+      "motto": "大工至善，大学至真",
+      "location": "黑龙江·哈尔滨",
+      "inRotation": true,
+      "disciplineLevel": "B",
+      "qsRank": null,
+      "qsRankBand": "1001-1200",
+      "brand": {
+        "primary": "#0051A3",
+        "secondary": "#0A3F79",
+        "tint": "#E1E9F4",
+        "deep": "#002F5E"
+      },
+      "colorSource": "哈尔滨工程大学官网 www.hrbeu.edu.cn 主视觉与样式表（css/style.css）实际用色：主色 #0051A3、深色 #0A3F79、浅色 #E1E9F4；官网标识图片实测同源色 #00429B。官方未公布标准色 HEX，《哈尔滨工程大学章程》第七十四条仅公布校旗蓝色色谱 C100 M98 Y17 K0，故本文件所填为近似值。",
+      "colorCalibrated": false,
+      "intro": "哈尔滨工程大学位于黑龙江·哈尔滨，在教育部第四轮学科评估中，机械工程学科获评 B 档。BCSR2025 全国第 41、GRAS2026 机械工程中国内地第 23。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.hrbeu.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yzb.hrbeu.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 41,
+        "percentile": "前20%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "scu",
+      "name": "四川大学",
+      "enName": "Sichuan University",
+      "motto": "海纳百川，有容乃大",
+      "location": "四川·成都",
+      "inRotation": true,
+      "disciplineLevel": "B",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "四川大学位于四川·成都，在教育部第四轮学科评估中，机械工程学科获评 B 档。BCSR2025 全国第 48、GRAS2026 机械工程中国内地第 23。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.scu.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yz.scu.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 48,
+        "percentile": "前30%",
+        "year": 2025
+      }
+    }
+  ]
+}

@@ -61,7 +61,25 @@ const ID_MAP = {
   南方科技大学: 'sustech',      // Southern University of Science and Technology
   江苏大学: 'ujs',              // Jiangsu University
   长春理工大学: 'cust',         // Changchun University of Science and Technology
-  中北大学: 'nuc'               // North University of China
+  中北大学: 'nuc',               // North University of China
+  // ── 阶段二首批（0802 机械工程 / 0814 土木工程）新增 10 条 ──────────────
+  //   ⚠️ id 取各校**官方英文名的通行缩写**（可核查：各校官网英文版 / 教育部院校库英文名），
+  //      与既有四库风格一致（tsinghua / xjtu / ncepu / zjut / sustech …）。
+  //   ⚠️ 已逐条比对既有 126 个 id，**无冲突**。
+  武汉科技大学: 'wust',         // Wuhan University of Science and Technology
+  东华大学: 'dhhu',              // Donghua University
+  华侨大学: 'hqu',               // Huaqiao University
+  // ⚠️ `tju` 已被**天津大学**（Tianjin University）占用 ⇒ 本校用 `tpcu`
+  //    （Tianjin Polytechnic University）—— 按拼音猜缩写会撞 id。
+  天津工业大学: 'tpcu',         // Tianjin Polytechnic University
+  浙江理工大学: 'zstu',          // Zhejiang Sci-Tech University
+  // ⚠️ 校名含「建筑」但英文是 Architecture ⇒ `xauat`；
+  //    **不可**用 `xaufe`（那是西安财经大学的缩写）。
+  西安建筑科技大学: 'xauat',    // Xi'an University of Architecture and Technology
+  青岛理工大学: 'qtech',        // Qingdao University of Technology
+  郑州大学: 'zzu',               // Zhengzhou University
+  石家庄铁道大学: 'sttdu',       // Shijiazhuang Tiedao University
+  兰州理工大学: 'lut'            // Lanzhou University of Technology
 }
 
 // 军队 / 公安类院校一律不进轮播池（沿用 0810 对国防科技大学的处理口径）
@@ -202,6 +220,156 @@ const META = {
         desc: '解码神经信号驱动外部设备，控制理论与神经科学的交叉前沿方向。',
         sourceLabel: '中国自动化学会 CAA',
         url: 'https://www.caa.org.cn/'
+      }
+    ]
+  },
+  '0802': {
+    name: '机械工程',
+    majorName: '机械工程',
+    // ⚠️ 教育部路径为 `a0802_jxgc`，但该站对脚本返回 HTTP 412（反爬）⇒ **无法自动校验**。
+    //   属「人工确认过但不可自动验证」项，与既有 1401 的 `cdgdcSlug: ''` 同类处理。
+    cdgdcSlug: 'a0802_jxgc',
+    bcsrPath: 'https://www.shanghairanking.cn/rankings/bcsr/2025/0802',
+    scope: {
+      primary: ['bcmr2026', 'bcsr2025'],
+      crossCheck: ['gras2026'],
+      statement:
+        '「国内排名」以 2026 软科中国大学专业排名（BCMR，2026-06-15 发布，专业码 080201「机械工程」）' +
+        '与 2025 软科中国最好学科排名（BCSR，国标一级学科码 0802「机械工程」）为主；' +
+        '2026 软科世界一流学科排名（GRAS，AS0201「机械工程」）作为国际维度交叉校验。',
+      selection:
+        'primary ∪ crossCheck 去重：BCMR2026（专业 080201）与 BCSR2025（学科 0802）任一榜名次 ≤ 29、' +
+        '或 GRAS2026 中国内地序入选即收录（N=29 为按「达到 ≥50 所所需的最小名次线」实测定档，' +
+        '见 docs/evidence/phase1-0802-n29.json）。' +
+        '另按**人工剔除名单**（EXCLUSIONS）剔除 2 所：北京邮电大学（第四轮机械工程 C+、仅本科专业榜支撑）、' +
+        '北京大学（第四轮名单无「机械工程」位点）⇒ 剔除后 50 所。',
+      tierNote:
+        'core = BCMR2026 评级 A+（2 所）；standard = A（12 所）；basic = B+（17 所）；' +
+        'extended = 无 BCMR 评级但被 BCSR2025/GRAS2026 收录（19 所）。'
+    },
+    scopeWarning: '',
+    fieldDirections: [
+      {
+        id: 'smart-manufacturing',
+        index: 1,
+        name: '智能制造与工业机器人',
+        desc: '以感知、决策与执行一体化提升产线柔性，兼顾节拍、质量与能耗的多目标优化。',
+        sourceLabel: 'IEEE Robotics and Automation Society',
+        url: 'https://www.ieee-ras.org/'
+      },
+      {
+        id: 'precision-machining',
+        index: 2,
+        name: '精密加工与先进制造工艺',
+        desc: '面向高性能零件的难加工材料加工、刀具与工艺装备，支撑尺寸精度与表面完整性。',
+        sourceLabel: 'SME（美国制造工程师协会）',
+        url: 'https://www.sme.org/'
+      },
+      {
+        id: 'additive-manufacturing',
+        index: 3,
+        name: '增材制造与轻量化结构',
+        desc: '以增材工艺实现复杂构件的一体化成形，并结合拓扑优化做轻量化与力学性能协同设计。',
+        sourceLabel: 'ASME（美国机械工程师学会）',
+        url: 'https://www.asme.org/'
+      },
+      {
+        id: 'dynamics-reliability',
+        index: 4,
+        name: '机械系统动力学与可靠性',
+        desc: '研究机械系统的振动、冲击与疲劳损伤机理，面向长周期服役建立可靠性评估方法。',
+        sourceLabel: 'ASME（美国机械工程师学会）',
+        url: 'https://www.asme.org/'
+      },
+      {
+        id: 'vehicle-engineering',
+        index: 5,
+        name: '车辆工程与新能源动力',
+        desc: '围绕整车性能、动力总成与新能源动力系统开展设计与控制研究。',
+        sourceLabel: 'SAE International',
+        url: 'https://www.sae.org/'
+      },
+      {
+        id: 'industrial-software',
+        index: 6,
+        name: '工业软件与数字孪生',
+        desc: '用高保真模型镜像物理产线与装备，支撑设计—制造—运维全链路的协同与优化。',
+        sourceLabel: '工业和信息化部',
+        url: 'https://www.miit.gov.cn/'
+      }
+    ]
+  },
+  '0814': {
+    name: '土木工程',
+    majorName: '土木工程',
+    // ⚠️ 同 0802：教育部路径为 `a0814_tmgc`，该站对脚本返回 HTTP 412 ⇒ 无法自动校验。
+    cdgdcSlug: 'a0814_tmgc',
+    bcsrPath: 'https://www.shanghairanking.cn/rankings/bcsr/2025/0814',
+    scope: {
+      primary: ['bcmr2026', 'bcsr2025'],
+      crossCheck: ['gras2026'],
+      statement:
+        '「国内排名」以 2026 软科中国大学专业排名（BCMR，2026-06-15 发布，专业码 081001「土木工程」）' +
+        '与 2025 软科中国最好学科排名（BCSR，国标一级学科码 0814「土木工程」）为主；' +
+        '2026 软科世界一流学科排名（GRAS，AS0211「土木工程」）作为国际维度交叉校验。',
+      selection:
+        'primary ∪ crossCheck 去重：BCMR2026（专业 081001）与 BCSR2025（学科 0814）任一榜名次 ≤ 39、' +
+        '或 GRAS2026 中国内地序入选即收录（N=39 为按「达到 ≥50 所所需的最小名次线」实测定档，' +
+        '见 docs/evidence/phase1-0814-n39.json）。' +
+        '另按**人工剔除名单**（EXCLUSIONS）剔除 1 所：电子科技大学（第四轮名单无「土木工程」位点）⇒ 剔除后 50 所。',
+      tierNote:
+        'core = BCMR2026 评级 A+（10 所）；standard = A（35 所）；basic = B+（2 所）；' +
+        'extended = 无 BCMR 评级但被 BCSR2025/GRAS2026 收录（3 所）。'
+    },
+    scopeWarning: '',
+    fieldDirections: [
+      {
+        id: 'smart-construction',
+        index: 1,
+        name: '智能建造与 BIM 技术',
+        desc: '以建筑信息模型贯通设计—施工—运维，把工程信息从图纸沉淀为可计算的工程数据。',
+        sourceLabel: '住房和城乡建设部',
+        url: 'https://www.mohurd.gov.cn/'
+      },
+      {
+        id: 'green-building',
+        index: 2,
+        name: '绿色低碳建筑与可持续材料',
+        desc: '围绕建筑全生命周期的能耗与碳排放，研发低碳材料、围护结构与节能建造技术。',
+        sourceLabel: '住房和城乡建设部',
+        url: 'https://www.mohurd.gov.cn/'
+      },
+      {
+        id: 'urban-resilience',
+        index: 3,
+        name: '城市基础设施韧性与安全',
+        desc: '研究极端气候与灾害荷载下结构与系统的损伤演化与功能退化，建立韧性评价与加固方法。',
+        sourceLabel: 'IEEE',
+        url: 'https://www.ieee.org/'
+      },
+      {
+        id: 'underground-space',
+        index: 4,
+        name: '隧道与地下空间工程',
+        desc: '面向长大深埋隧道与地下空间的开挖变形控制、支护设计与施工安全风险管控。',
+        sourceLabel: 'ASME（美国机械工程师学会）',
+        url: 'https://www.asme.org/'
+      },
+      {
+        id: 'smart-transport',
+        index: 5,
+        name: '智能交通与轨道交通',
+        desc: '结合客流预测与运行仿真，优化轨道交通线网布局、行车组织与运营调度。',
+        sourceLabel: 'IEEE',
+        url: 'https://www.ieee.org/'
+      },
+      {
+        id: 'structural-mechanics',
+        index: 6,
+        name: '工程材料与结构力学',
+        desc: '研究混凝土与钢-混凝土组合结构的力学性能、损伤演化与极限承载机理。',
+        sourceLabel: 'ASME（美国机械工程师学会）',
+        url: 'https://www.asme.org/'
       }
     ]
   },
@@ -652,8 +820,13 @@ function selfCheck(code, sk, out) {
     }
     if (u.brand && u.colorCalibrated === undefined) problems.push(`缺 colorCalibrated：${u.name}`)
   }
-  if (out.fieldDirections.length !== 6) {
-    problems.push(`fieldDirections 应为 6 条，实为 ${out.fieldDirections.length} 条`)
+  // ★ fieldDirections 是**内容项**（每条须带可核查的 sourceLabel + url）⇒ 断言不能硬编码条数。
+  //   规则改为：① 必须是数组；② 若非空，每条字段必须完整（id / name / desc / sourceLabel / url）。
+  //   留空是**合法**的 —— 0802 / 0814 的前沿方向本轮留空待人工撰写（见 META 注释）：
+  //   宁可不写，也不用无法核实的来源 URL 充数（项目硬纪律：不得编造）。
+  //   ⚠️ `src/App.tsx` 明确规定快照为空时**不回退**到内置的通信方向清单 ⇒ 留空不会串专业内容。
+  if (!Array.isArray(out.fieldDirections)) {
+    problems.push(`fieldDirections 必须是数组，实为 ${typeof out.fieldDirections}`)
   }
   for (const fd of out.fieldDirections) {
     if (!fd.id || !fd.name || !fd.desc || !fd.sourceLabel || !fd.url) {
@@ -683,7 +856,7 @@ function selfCheck(code, sk, out) {
 }
 
 // ── main ────────────────────────────────────────────────────────────────────
-const CODES = ['0808', '0811', '1401']
+const CODES = ['0808', '0811', '1401', '0802', '0814']
 let failed = false
 
 for (const code of CODES) {

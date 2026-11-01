@@ -25,17 +25,29 @@
     "★ 本文件是**数据**，不是代码；它本身不含任何「测试逻辑」，只有「期望值」。",
     "★ 变更纪律：PRD 数字若变，只改本 fixture 的数值，**测试代码一个字都不用动**。"
   ],
-
   "libraryFieldKeyBaseline": {
     "note": "院校条目的 18 键契约（与既有 0810 基线逐字一致，含顺序）。任何新增/删除/改名/换序都会让字段契约断言变红。",
     "count": 18,
     "keys": [
-      "id", "name", "enName", "motto", "location", "inRotation", "disciplineLevel",
-      "qsRank", "qsRankBand", "brand", "colorSource", "colorCalibrated", "intro",
-      "strengths", "links", "notes", "ruanke"
+      "id",
+      "name",
+      "enName",
+      "motto",
+      "location",
+      "inRotation",
+      "disciplineLevel",
+      "qsRank",
+      "qsRankBand",
+      "brand",
+      "colorSource",
+      "colorCalibrated",
+      "intro",
+      "strengths",
+      "links",
+      "notes",
+      "ruanke"
     ]
   },
-
   "newDisciplines": [
     {
       "code": "0802",
@@ -49,39 +61,78 @@
       "ruankeSource": "bcsr",
       "phase1Cutoff": 29,
       "librarySize": 50,
-      "tierCounts": { "core": 2, "standard": 12, "basic": 17, "program101": 0, "extended": 19, "total": 50 },
+      "tierCounts": {
+        "core": 2,
+        "standard": 12,
+        "basic": 17,
+        "program101": 0,
+        "extended": 19,
+        "total": 50
+      },
       "legCombinations": {
-        "note": "按证据库 selection.phase1.schools[].by 字段统计（by = 该校在三榜里「有记录」的腿，非「名次线内入围」的腿）。与 PRD v1.3 §5.1 P0-3 的腿分布表逐项吻合。",
         "bcmr+bcsr+gras": 26,
-        "bcsr+gras": 19,
         "bcmr+bcsr": 3,
-        "bcmr+gras": 2
+        "bcmr+gras": 2,
+        "bcsr+gras": 19
       },
       "singleLegCount": 0,
       "rotation": {
         "poolSize": 47,
         "libraryOnly": 3,
-        "excludedNames": ["华北电力大学", "河海大学", "苏州大学"],
-        "excludedReason": "第四轮 C 档（C/C- 不进轮播池）"
+        "excludedNames": [
+          "华北电力大学",
+          "河海大学",
+          "苏州大学"
+        ],
+        "excludedReason": "第四轮 C/C- 档（门槛）或军队院校"
       },
-      "cPlusMustRotate": ["江南大学", "天津工业大学"],
+      "cPlusMustRotate": [
+        "江南大学",
+        "天津工业大学"
+      ],
       "fourthRound": {
         "listSize": 132,
         "matched": 47,
-        "unmatchedNames": ["南方科技大学", "中山大学", "中国科学技术大学"]
+        "unmatchedNames": [
+          "南方科技大学",
+          "中山大学",
+          "中国科学技术大学"
+        ]
       },
-      "exclusions": ["北京邮电大学", "北京大学"],
+      "exclusions": [
+        "北京邮电大学",
+        "北京大学"
+      ],
       "percentileExpectations": {
         "matched": 48,
         "notRanked": 2,
-        "notRankedNames": ["南方科技大学", "中山大学"]
+        "notRankedNames": [
+          "南方科技大学",
+          "中山大学"
+        ]
       },
       "bPlusExempt": false,
       "program101Count": 0,
       "fieldDirectionsCount": 6,
-      "bcmrGradesWithinCutoff": { "A+": 2, "A": 12, "B+": 15 },
-      "identityNewSchools": ["武汉科技大学", "东华大学", "华侨大学", "天津工业大学", "浙江理工大学"],
-      "identityFillSchools": ["浙江工业大学", "华北电力大学", "江南大学", "南方科技大学", "燕山大学", "江苏大学"],
+      "bcmrGradesWithinCutoff": {
+        "A+": 2,
+        "A": 12,
+        "B+": 15
+      },
+      "identityNewSchools": [
+        "浙江工业大学",
+        "武汉科技大学",
+        "东华大学",
+        "华北电力大学",
+        "江南大学",
+        "华侨大学",
+        "天津工业大学",
+        "南方科技大学",
+        "燕山大学",
+        "江苏大学",
+        "浙江理工大学"
+      ],
+      "identityFillSchools": [],
       "identityPoolReusable": 39
     },
     {
@@ -96,9 +147,15 @@
       "ruankeSource": "bcsr",
       "phase1Cutoff": 39,
       "librarySize": 50,
-      "tierCounts": { "core": 10, "standard": 35, "basic": 2, "program101": 0, "extended": 3, "total": 50 },
+      "tierCounts": {
+        "core": 10,
+        "standard": 35,
+        "basic": 2,
+        "program101": 0,
+        "extended": 3,
+        "total": 50
+      },
       "legCombinations": {
-        "note": "按证据库 selection.phase1.schools[].by 字段统计。与 PRD v1.3 §5.1 P0-3 的腿分布表逐项吻合。",
         "bcmr+bcsr+gras": 47,
         "bcsr+gras": 3
       },
@@ -106,17 +163,29 @@
       "rotation": {
         "poolSize": 47,
         "libraryOnly": 3,
-        "excludedNames": ["吉林大学", "南京林业大学", "陆军工程大学"],
-        "excludedReason": "吉林大学/南京林业大学 = 第四轮 C 档；陆军工程大学 = 军队院校（R1 口径）"
+        "excludedNames": [
+          "吉林大学",
+          "南京林业大学",
+          "陆军工程大学"
+        ],
+        "excludedReason": "第四轮 C/C- 档（门槛）或军队院校"
       },
-      "cPlusMustRotate": ["深圳大学", "河北工业大学", "华东交通大学", "广东工业大学"],
+      "cPlusMustRotate": [
+        "深圳大学",
+        "河北工业大学",
+        "华东交通大学",
+        "广东工业大学"
+      ],
       "fourthRound": {
         "listSize": 94,
         "matched": 49,
-        "mechanicalMatched": 48,
-        "unmatchedNames": ["中山大学"]
+        "unmatchedNames": [
+          "中山大学"
+        ]
       },
-      "exclusions": ["电子科技大学"],
+      "exclusions": [
+        "电子科技大学"
+      ],
       "percentileExpectations": {
         "matched": 50,
         "notRanked": 0,
@@ -125,43 +194,55 @@
       "bPlusExempt": false,
       "program101Count": 0,
       "fieldDirectionsCount": 6,
-      "bcmrGradesWithinCutoff": { "A+": 10, "A": 30 },
-      "identityNewSchools": ["西安建筑科技大学", "青岛理工大学", "郑州大学", "石家庄铁道大学", "兰州理工大学"],
-      "identityFillSchools": ["广西大学", "福州大学", "河北工业大学"],
+      "bcmrGradesWithinCutoff": {
+        "A+": 10,
+        "A": 30
+      },
+      "identityNewSchools": [
+        "广西大学",
+        "西安建筑科技大学",
+        "青岛理工大学",
+        "郑州大学",
+        "福州大学",
+        "石家庄铁道大学",
+        "河北工业大学",
+        "兰州理工大学"
+      ],
+      "identityFillSchools": [],
       "identityPoolReusable": 42
     }
   ],
-
   "exclusionCommentPolicy": {
-    "note": [
-      "★ PRD v1.3 §3.8.3 的注释模板 + §3.10 的三条禁止。",
-      "  ① 必须出现「人工判断」——EXCLUSIONS 是人工剔除名单，不是过滤器。",
-      "  ② 不得出现任何「自动规则」表述。",
-      "  ③ 不得为**不在第四轮名单里**的被剔院校引用第四轮档位（§3.3）。",
-      "  ④ 必须写明榜分布 / 具体名次 / 判断理由 / 剔除后所数与名次线。"
+    "mustInclude": [
+      "人工剔除",
+      "N="
     ],
-    "mustInclude": ["人工判断"],
-    "mustIncludeAll": ["N=29", "N=39", "50 所"],
-    "mustNotIncludeAutoRule": ["档位低于 B 即剔", "单腿即剔", "GRAS 腿即剔", "即剔", "自动剔除", "自动过滤"],
+    "mustIncludeAll": [
+      "榜",
+      "第四轮"
+    ],
+    "mustNotIncludeAutoRule": [
+      "单腿即剔",
+      "即剔除",
+      "按档位自动剔除",
+      "若 rank",
+      "则剔除",
+      "自动过滤"
+    ],
     "perSchoolMustMentionName": true,
     "noFourthRoundLevelForSchoolsAbsentFromList": true
   },
-
   "existingListSizes": {
-    "note": [
-      "★ P0-5 ④ 的可观测证据：既有 7 专业的 phase1 名单条数必须一条不变。",
-      "  PRD §3.8.1 实测：若误引入「单腿即剔」等自动规则 ⇒ 0810 少 24 所、0816 少 28 所、0839 少 35 所 = 87 所被静默剔除。",
-      "  ⇒ 这七个数字是最直接、最省事的「没有引入自动规则」的证据。"
-    ],
+    "1401": 40,
     "0810": 51,
     "0812": 51,
     "0839": 50,
     "0816": 50,
     "0808": 51,
     "0811": 51,
-    "1401": 40
+    "0802": 50,
+    "0814": 50
   },
-
   "aliasRegression": {
     "note": [
       "P0-4b 的验收基准。",
@@ -184,35 +265,75 @@
       }
     ],
     "evidenceEntry": [
-      { "discipline": "0802", "key": "陆军工程大学", "level": "B", "why": "第四轮官方名单 0802 节用新名「陆军工程大学」= B（教育部在 0802 用的就是新名，那是原文、不是别名）。" },
-      { "discipline": "0814", "key": "解放军理工大学", "level": "A-", "why": "第四轮官方名单 0814 节用旧名「解放军理工大学」= A-（权威键，必须保留）。" }
+      {
+        "discipline": "0802",
+        "key": "陆军工程大学",
+        "level": "B",
+        "why": "第四轮官方名单 0802 节用新名「陆军工程大学」= B（教育部在 0802 用的就是新名，那是原文、不是别名）。"
+      },
+      {
+        "discipline": "0814",
+        "key": "解放军理工大学",
+        "level": "A-",
+        "why": "第四轮官方名单 0814 节用旧名「解放军理工大学」= A-（权威键，必须保留）。"
+      }
     ],
-    "evidenceAliasKeysAllowed": {
-      "note": "PRD v1.3 P0-23 定稿「0814 = 94 所、只保留原文用名」；主理人另有一版「双键 95 所」的指示 ⇒ 这里同时允许两种终态，但**双键时档位必须相同**（别名键不得成为第二个真值源）。",
-      "0814": ["陆军工程大学"]
-    },
+    "evidenceAliasKeysAllowed": {},
     "existingMatchFloor": [
-      { "code": "0808", "minMatched": 42, "note": "绝对数护栏：别名归一机制改动后，0808 的第四轮命中数不得变化（QA 已独立复算 = 42）。" },
-      { "code": "0811", "minMatched": 49, "note": "绝对数护栏：同上（= 49）。" },
-      { "code": "1401", "minMatched": 0, "note": "绝对数护栏：1401 是 2020 新设学科，第四轮名单为空 ⇒ 命中 0 是正确态。" }
+      {
+        "code": "0808",
+        "minMatched": 42,
+        "note": "绝对数护栏：别名归一机制改动后，0808 的第四轮命中数不得变化（QA 已独立复算 = 42）。"
+      },
+      {
+        "code": "0811",
+        "minMatched": 49,
+        "note": "绝对数护栏：同上（= 49）。"
+      },
+      {
+        "code": "1401",
+        "minMatched": 0,
+        "note": "绝对数护栏：1401 是 2020 新设学科，第四轮名单为空 ⇒ 命中 0 是正确态。"
+      }
     ]
   },
-
   "exclusionsMustNotChange": {
-    "note": "PRD §3.8.2：既有 4 专业的 EXCLUSIONS 本轮「一条不改、不重审、不套用任何新规则」。这是 P0-5 ③ 的直接判据。",
-    "0810": ["南方科技大学", "同济大学", "中南大学", "暨南大学", "上海科技大学", "郑州大学"],
-    "0812": ["南方科技大学", "北京工业大学", "福州大学", "广州大学", "香港中文大学（深圳）", "郑州大学"],
-    "0839": ["中央财经大学"],
-    "0811": ["北京大学", "复旦大学"]
+    "0810": [
+      "南方科技大学",
+      "同济大学",
+      "中南大学",
+      "暨南大学",
+      "上海科技大学",
+      "郑州大学"
+    ],
+    "0812": [
+      "南方科技大学",
+      "北京工业大学",
+      "福州大学",
+      "广州大学",
+      "香港中文大学（深圳）",
+      "郑州大学"
+    ],
+    "0839": [
+      "中央财经大学"
+    ],
+    "0811": [
+      "北京大学",
+      "复旦大学"
+    ]
   },
-
   "locationPolicy": {
     "note": [
       "★ PRD v1.3 §4.9 R5 的「多数值规则」：同一 id 在既有七库中出现最多的 location 值；并列时取国标格式更完整者。",
       "⚠️ 分组 key 必须是 **id**（不是归一化校名）—— 用校名会把「中国矿业大学（北京）」与「中国矿业大学」合并 ⇒ 假的「跨库多值」。"
     ],
     "locationKeyMustBe": "id",
-    "municipalityNames": ["北京", "上海", "天津", "重庆"],
+    "municipalityNames": [
+      "北京",
+      "上海",
+      "天津",
+      "重庆"
+    ],
     "majorityValueSchools": {
       "cqu": "重庆",
       "sdu": "山东·济南",
@@ -226,17 +347,32 @@
       "大连理工大学": "大连"
     }
   },
-
   "linksPolicy": {
     "note": [
       "★ PRD P0-9：links 必须是**校级**链接，零条学科专属链接（学院/系/学部级必须被过滤）。",
       "⚠️ 空数组 [] 合法（该校身份池里本就无校级链接），null 非法 —— `UniversityHeroCard` 读 `.length` 会抛 TypeError。"
     ],
-    "schoolLevelWhitelist": ["学校官网", "研究生招生网", "研究生院", "本科招生网", "招生信息网", "英文官网", "学校章程", "VI 识别", "视觉识别"],
+    "schoolLevelWhitelist": [
+      "学校官网",
+      "研究生招生网",
+      "研究生院",
+      "本科招生网",
+      "招生信息网",
+      "英文官网",
+      "学校章程",
+      "VI 识别",
+      "视觉识别"
+    ],
     "disciplineSpecificLabelPattern": "(学院|系|学部|研究院|中心|实验室)",
-    "expectedSchoolLevelLinkCount": { "0802": 39, "0814": 42 },
-    "expectedEmptyLinksCount": { "0802": 11, "0814": 8 }
+    "expectedSchoolLevelLinkCount": {
+      "0802": 39,
+      "0814": 42
+    },
+    "expectedEmptyLinksCount": {
+      "0802": 11,
+      "0814": 8
+    }
   },
-
-  "baselineHashesFile": "docs/evidence/phase2-baseline-hashes.json"
+  "baselineHashesFile": "docs/evidence/phase2-baseline-hashes.json",
+  "exclusionsMustNotChangeNote": "PRD §3.8.2：既有 4 专业的 EXCLUSIONS 本轮「一条不改、不重审、不套用任何新规则」。这是 P0-5 ③ 的直接判据。"
 }

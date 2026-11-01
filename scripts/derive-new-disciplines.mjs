@@ -1,41 +1,44 @@
 #!/usr/bin/env node
 /**
- * 新增三专业：阶段一名单派生 + cutoff 选定（**只读，不写 public/**）。
+ * 新增专业的阶段一名单派生 + cutoff 选定（**只读，不写 public/**）。
  *
  * 用 rankingSync.computePhase1（唯一实现）派生名单与五态档位，
  * 逐个 cutoff 打印入选数量，便于按「各专业取达到 ≥50 所所需的最小名次线」定档。
  *
- * 用法：node scripts/derive-new-disciplines.mjs [0807|0805|0811] [--json]
+ * 用法：node scripts/derive-new-disciplines.mjs [0808|0811|1401|0802|0814] [--json]
+ *
+ * ── 专业清单的来源（阶段二首批 · 改造点⑥「单一配置源」）────────────────────
+ *   此前本脚本内联了一份 `FILES = { '0808': 'raw-0808-080601.json', … }`，
+ *   与 `build-new-library-skeletons.mjs` / `merge-new-disciplines.mjs` / 目录 /
+ *   `rankingSync.ts` 的端点表合计 **8 处**描述同一个专业 ⇒ 每加一个专业要改 8 个文件。
+ *   ⇒ 现在统一从 `src/lib/disciplineSpecs.ts` 派生。
+ *
+ * ⚠️ **执行顺序（硬要求）**：`computePhase1` 的顺序是「规则 2 候选 → **规则 3 剔除**
+ *   → 规则 4 档位派生」，而本脚本的 cutoff sweep **直接调用** `computePhase1`
+ *   ⇒ `EXCLUSIONS` 必须**先**写进 `src/lib/rankingSync.ts`，再跑本脚本。
+ *   顺序反了不会报错，只会**静默多出几所**（实测 0802：未剔 52 所 / 剔后 50 所）。
  */
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import * as esbuild from 'esbuild'
+import { loadLibModule, REPO_ROOT } from './load-ts-module.mjs'
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const ROOT = REPO_ROOT
 const EVID = path.join(ROOT, 'docs', 'evidence')
 
-async function loadSyncModule() {
-  const entry = path.join(ROOT, 'src', 'lib', 'rankingSync.ts')
-  const out = await esbuild.build({
-    entryPoints: [entry],
-    bundle: true,
-    format: 'esm',
-    write: false,
-    platform: 'neutral',
-    target: 'es2022'
-  })
-  const url = 'data:text/javascript;base64,' + Buffer.from(out.outputFiles[0].text).toString('base64')
-  return await import(url)
-}
+const sync = await loadLibModule('rankingSync')
+const specs = await loadLibModule('disciplineSpecs')
 
-const sync = await loadSyncModule()
-const FILES = { '0808': 'raw-0808-080601.json', '0811': 'raw-0811-080801.json', '1401': 'raw-1401-080704.json' }
-const want = process.argv[2] && FILES[process.argv[2]] ? process.argv[2] : null
+/** 走「五段链路」的专业（既有四专业为手工维护，不在此列） */
+const CHAIN = specs.chainDisciplineSpecs()
+
+const want = process.argv[2] && CHAIN.some((s) => s.code === process.argv[2]) ? process.argv[2] : null
 const asJson = process.argv.includes('--json')
 
-for (const [code, file] of Object.entries(FILES)) {
+for (const spec of CHAIN) {
+  const code = spec.code
   if (want && code !== want) continue
+  const file = specs.rawFileFor(spec)
   const raw = JSON.parse(fs.readFileSync(path.join(EVID, file), 'utf-8'))
   console.log(`\n=== ${code} ${raw.discipline.name}（${raw.discipline.majorName}）`)
   console.log(`原始条数：BCMR ${raw.counts.bcmr} / BCSR ${raw.counts.bcsr} / GRAS ${raw.counts.gras}`)
@@ -95,5 +98,15 @@ for (const [code, file] of Object.entries(FILES)) {
     }
     fs.writeFileSync(outFile, JSON.stringify(payload, null, 1), 'utf-8')
     console.log(`  → ${path.relative(ROOT, outFile)}`)
+    // ⚠️ 名次线是**清单里的事实**（`disciplineSpecs.ts`），实测定档结果必须与它一致 ——
+    //   不一致说明「清单」与「证据」脱节了（例如 EXCLUSIONS 改动后 N 变了）。
+    //   ⇒ 显式报错，而不是让两个数字各说各话。
+    if (spec.chain && best.n !== spec.chain.cutoff) {
+      console.error(
+        `  ✗ 名次线与清单不一致：实测定档 N=${best.n}，但 disciplineSpecs 声明 N=${spec.chain.cutoff}。` +
+          `请同步更新 src/lib/disciplineSpecs.ts（并重跑后续链路）。`
+      )
+      process.exitCode = 1
+    }
   }
 }

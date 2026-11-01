@@ -38,6 +38,9 @@ export const TIER_VALUES = ['core', 'standard', 'basic', 'program101', 'extended
 export interface CatalogDiscipline {
   code: string
   name: string
+  majorName?: string
+  majorCode?: string
+  category?: string
   library: string
   enabled: boolean
   order: number
@@ -50,6 +53,14 @@ export interface CatalogDiscipline {
    * 否则「规则与实现脱节」的病根只是从代码挪到了测试，且无人能查。
    */
   bPlusExempt?: boolean
+  /**
+   * ★ 阶段二首批（QA 追加）：软科名次口径声明。
+   * 目录是**唯一真值源** —— 库内 `displayRules.ruankeSource` 必须与它一致。
+   * 缺省视为 `'bcsr'`（与既有四专业一致，向后兼容旧目录）。
+   */
+  ruankeSource?: string
+  /** 目录备注（P1-1 要求写明三榜口径 / 名次线 / 实到所数 / 剔除数） */
+  note?: string
 }
 
 /** 读取 `public/disciplines.json` 的原始形状（只声明本 helper 真正用到的字段） */
