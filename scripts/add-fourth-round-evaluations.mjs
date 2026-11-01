@@ -338,19 +338,13 @@ function main() {
       process.exit(1)
     }
 
-    // ★ 改名实体：教育部原文用旧名 ⇒ 补一份「项目现行名」的别名条目
-    //   （同一所院校两个键 ⇒ 榜单侧用「陆军工程大学」也能查到档位）
-    //   ⚠️ 教育部原文在**不同学科里用名不一致**（实测）：
-    //     0802 机械工程 用新名「陆军工程大学 = B」；0814 土木工程 用旧名「解放军理工大学 = A-」
-    //   ⇒ 别名归一按「该学科原文里实际出现的是哪个名字」决定，不硬套。
-    const aliasAdded = []
-    for (const [oldName, newName] of Object.entries(RENAMED)) {
-      if (schools[oldName] && !schools[newName]) {
-        schools[newName] = schools[oldName]
-        aliasAdded.push(`${oldName} → ${newName} = ${schools[oldName]}`)
-      }
-    }
-    for (const line of aliasAdded) console.log(`   ↻ 别名归一：${line}`)
+    // ⚠️ 改名实体**不写进证据文件**（PM 要求：证据文件须忠实于教育部原文）
+    //   实测：教育部原文在不同学科用名不一致 ——
+    //     0802 机械工程 用新名「陆军工程大学 = B」
+    //     0814 土木工程 用旧名「解放军理工大学 = A-」
+    //   而榜单侧统一用「中国人民解放军陆军工程大学」。
+    //   ⇒ 归一在**骨架层**解决（build-new-library-skeletons.mjs 的 normSchool），
+    //     证据文件保持原样 ⇒ 第三方复核时与教育部原文逐字一致。
 
     const dist = {}
     for (const g of Object.values(schools)) dist[g] = (dist[g] || 0) + 1
@@ -358,7 +352,9 @@ function main() {
       `✓ ${code} ${spec.name}：${Object.keys(schools).length} 所 | 档位分布 ${JSON.stringify(dist)}`
     )
     if (renamed.length) {
-      console.log(`    ⚠️ 教育部原文用旧名：${renamed.join('、')} → 已补项目现行名别名（${renamed.map((s) => RENAMED[s]).join('、')}）`)
+      console.log(
+        `    ⚠️ 教育部原文用旧名：${renamed.join('、')} ⇒ 归一由骨架层 normSchool() 负责（证据文件保持教育部原文）`
+      )
     }
 
     raw.disciplines[code] = {
