@@ -1,0 +1,544 @@
+%% 阶段二首批 · 增量系统设计 —— 类图 + 时序图 + 依赖图
+%% 依据：docs/phase2-首批-增量设计.md（v1.1，2026-11-01，架构师 高见远）
+%% 上游：docs/phase2-首批-增量需求.md（PM v1.3）＋ docs/system_design.md（v1.0）
+%% ⚠️ 本文件由 docs/phase2-首批-增量设计.md 的 5 个 mermaid 块原样导出
+%%    解析校验：mermaid@11 `parse()` 5/5 通过（2026-11-01）
+
+%% ──────────────────────────────────────────────────────────────────────
+% 图 1 / 5 —— classDiagram
+%% ──────────────────────────────────────────────────────────────────────
+classDiagram
+    direction LR
+
+    class BcmrInput {
+        +BcmrRow[] list
+    }
+    class BcsrInput {
+        +BcsrRow[] list
+    }
+    class GrasInput {
+        +string subject
+        +ChinaMainlandOrderEntry[] chinaMainlandOrder
+    }
+    class SelectionInput {
+        +number phase1Cutoff
+    }
+    class RankBundle {
+        +number bcmr
+        +number bcsr
+        +number gras
+        +string[] by
+        +SyncTier tier
+    }
+    class DisciplineRef {
+        +string code
+        +string name
+        +string majorName
+    }
+    class GrasEvidence {
+        +string subject
+        +NearestSubject nearestSubject
+        +string note
+        +ChinaMainlandOrderEntry[] chinaMainlandOrder
+    }
+    class BcmrEvidence {
+        +number schoolCount
+        +number aplusCutoff
+        +BcmrRow[] list
+        +string note
+    }
+    class BcsrEvidence {
+        +number schoolCount
+        +string champion
+        +BcsrRow[] list
+        +boolean listIsComplete
+        +string completenessNote
+    }
+    class Phase1Result {
+        +number cutoff
+        +Record~string, number~ counts
+        +Phase1School[] schools
+    }
+    class Phase2Result {
+        +number cutoff
+        +string status
+        +string note
+        +Record~string, number~ counts
+        +number deltaFromPhase1
+    }
+    class RotationEvidence {
+        +number count
+        +string[] schools
+        +string[] excluded
+    }
+    class ChinaMainlandOrderEntry {
+        +number order
+        +string world
+        +string school
+        +string province
+    }
+    class BcmrRow {
+        +number rank
+        +string school
+        +number score
+        +string tier
+    }
+    class BcsrRow {
+        +number rank
+        +string school
+    }
+    class NearestSubject {
+        +string subject
+        +number worldNo1_2026
+    }
+    class UiCopy {
+        +string switchTitle
+        +string switchHint
+        +string missingGras
+    }
+    class Brand {
+        +string primary
+        +string secondary
+        +string accent
+        +string neutral
+    }
+    class FieldDirection {
+        +string id
+        +number index
+        +string name
+        +string desc
+        +string sourceLabel
+        +string url
+    }
+    class FieldNotes {
+        +string disciplineLevel
+        +string inRotation
+        +string qsRank
+        +string motto
+        +string brand
+        +string brandFallback
+        +string ruanke
+        +string ruankeDisplay
+        +string tier
+        +string contentGap
+    }
+    class LibrarySource {
+        +SourceDiscipline discipline
+        +SourceQs qs
+        +SourceRuanke ruanke
+    }
+    class SourceDiscipline {
+        +string name
+        +string publisher
+        +string url
+        +string publishedAt
+        +string note
+    }
+    class SourceQs {
+        +string name
+        +string publisher
+        +string url
+        +string publishedAt
+        +string note
+    }
+    class SourceRuanke {
+        +string name
+        +string publisher
+        +string url
+        +string publishedAt
+        +string note
+    }
+    class Program101 {
+        +string name
+        +string abbr
+        +string publisher
+        +string launchedAt
+        +string leadSchool
+        +string[] appliesTo
+        +number schoolCount
+        +string[] schools
+    }
+
+    class DisciplineSpecs {
+        <<module · 单一配置源>>
+        +readonly DisciplineSpec[] NEW_DISCIPLINE_SPECS
+        +newDisciplineSpec(code) DisciplineSpec
+        +newDisciplineCodes() string[]
+    }
+
+    class DisciplineSpec {
+        +string code
+        +string name
+        +string majorName
+        +string majorCode
+        +string bcsrSubjCode
+        +string grasSubjectCode
+        +string rawFile
+        +string phase1File
+        +string skeletonFile
+        +number cutoff
+        +readonly string[] exclusions
+    }
+
+    class RankingEndpoint {
+        +string code
+        +string majorName
+        +string majorCode
+        +string bcmrUrl
+        +string bcsrUrl
+        +string bcsrSubjCode
+        +string grasUrl
+        +string grasSubjectCode
+    }
+
+    class SyncDisciplineInput {
+        +string code
+        +boolean bPlusExempt
+        +BcmrInput bcmr
+        +BcsrInput bcsr
+        +GrasInput gras
+        +SelectionInput selection
+    }
+
+    class Phase1School {
+        +string school
+        +string[] by
+        +number gras
+        +number bcmr
+        +number bcsr
+        +SyncTier tier
+    }
+
+    class SyncTier {
+        <<enumeration>>
+        core
+        standard
+        basic
+        program101
+        extended
+    }
+
+    class Exclusions {
+        <<代码常量 · 规则3>>
+        +Record~string, readonly string[]~ EXCLUSIONS
+        -exclusionSetFor(code) Set~string~
+    }
+
+    class SkeletonEntry {
+        +string name
+        +string id
+        +string disciplineLevel
+        +boolean inRotation
+        +RankBundle rank
+        +Ruanke ruanke
+        +IdentityFields identity
+    }
+
+    class IdentityFields {
+        +string id
+        +string enName
+        +string motto
+        +string location
+        +number qsRank
+        +string qsRankBand
+        +Brand brand
+        +string colorSource
+        +boolean colorCalibrated
+        +UniversityLink[] links
+    }
+
+    class UniversityLink {
+        +string label
+        +string url
+    }
+
+    class University {
+        +string id
+        +string name
+        +string enName
+        +string motto
+        +string location
+        +boolean inRotation
+        +string disciplineLevel
+        +number qsRank
+        +string qsRankBand
+        +Brand brand
+        +string colorSource
+        +boolean colorCalibrated
+        +string intro
+        +string[] strengths
+        +UniversityLink[] links
+        +string notes
+        +Ruanke ruanke
+    }
+
+    class Ruanke {
+        +number rank
+        +string percentile
+        +number year
+        +boolean notRanked
+    }
+
+    class DisciplineCatalog {
+        +string defaultCode
+        +RankingPolicy rankingPolicy
+        +CatalogDiscipline[] disciplines
+        +UiCopy uiCopy
+    }
+
+    class CatalogDiscipline {
+        +string code
+        +string name
+        +string majorName
+        +string majorCode
+        +string category
+        +string library
+        +string grasSubject
+        +boolean grasSubjectAvailable
+        +number order
+        +boolean enabled
+        +boolean isDefault
+        +string note
+        +'bcsr' 或 'bcmr' ruankeSource
+        +boolean bPlusExempt
+    }
+
+    class RankingPolicy {
+        +string[] primary
+        +string[] crossCheck
+        +string statement
+        +string selection
+        +Record~DisciplineTier, string~ tier
+        +string conflictHandling
+    }
+
+    class UniversityLibrary {
+        +string version
+        +string updatedAt
+        +string libRevision
+        +string revision
+        +LibrarySource source
+        +FieldNotes fieldNotes
+        +Rotation rotation
+        +DisplayRules displayRules
+        +DisciplineRef discipline
+        +Scope scope
+        +FieldDirection[] fieldDirections
+        +University[] universities
+    }
+
+    class Rotation {
+        +number poolSize
+        +number libraryOnly
+        +string[] excluded
+        +string fallbackBrand
+    }
+
+    class DisplayRules {
+        +string primaryRanking
+        +number qsBadgeThreshold
+        +'bcsr' 或 'bcmr' ruankeSource
+        +string ruankeColumnLabel
+        +string note
+    }
+
+    class Scope {
+        +string[] primary
+        +string[] crossCheck
+        +string statement
+        +string selection
+        +Record~DisciplineTier, string~ tier
+        +string conflictHandling
+        +string warning
+    }
+
+    class DisciplineRankings {
+        +string updatedAt
+        +RankingDiscipline[] disciplines
+        +Program101 program101
+        +Record~string, string~ selfCheck
+    }
+
+    class RankingDiscipline {
+        +string code
+        +string name
+        +string majorName
+        +string majorCode
+        +string category
+        +GrasEvidence gras
+        +BcmrEvidence bcmr
+        +BcsrEvidence bcsr
+        +Selection selection
+    }
+
+    class Selection {
+        +number phase1Cutoff
+        +number phase2Cutoff
+        +Phase1Result phase1
+        +Phase2Result phase2
+        +RotationEvidence rotation
+    }
+
+    SyncDisciplineInput --> BcmrInput : bcmr
+    SyncDisciplineInput --> BcsrInput : bcsr
+    SyncDisciplineInput --> GrasInput : gras
+    SyncDisciplineInput --> SelectionInput : selection
+    BcmrInput --> BcmrRow : list
+    BcsrInput --> BcsrRow : list
+    GrasInput --> ChinaMainlandOrderEntry : chinaMainlandOrder
+    SkeletonEntry --> RankBundle : rank
+    RankingDiscipline --> GrasEvidence : gras
+    RankingDiscipline --> BcmrEvidence : bcmr
+    RankingDiscipline --> BcsrEvidence : bcsr
+    Selection --> Phase1Result : phase1
+    Selection --> Phase2Result : phase2
+    Selection --> RotationEvidence : rotation
+    UniversityLibrary --> FieldNotes : fieldNotes
+    UniversityLibrary --> LibrarySource : source
+    UniversityLibrary --> FieldDirection : fieldDirections
+    UniversityLibrary --> DisciplineRef : discipline
+    University --> Brand : brand
+    DisciplineCatalog --> UiCopy : uiCopy
+    DisciplineRankings --> Program101 : program101
+    GrasEvidence --> NearestSubject : nearestSubject
+
+    DisciplineSpecs ..> DisciplineSpec : 收录
+    DisciplineSpecs ..> RankingEndpoint : 派生
+    RankingEndpoint ..> SyncDisciplineInput : 构成抓取入参
+    SyncDisciplineInput ..> Phase1School : 产出
+    Phase1School --> SyncTier : 档位
+    Exclusions ..> SyncDisciplineInput : 规则3 剔除
+    SkeletonEntry --> IdentityFields : 复用（池命中）
+    IdentityFields --> UniversityLink : 过滤后保留
+    SkeletonEntry ..> Phase1School : 来自 phase1
+    University --> Ruanke : 软科徽章
+    University --> UniversityLink : 链接
+    UniversityLibrary --> University : 收录
+    UniversityLibrary --> Rotation : 轮播池
+    UniversityLibrary --> DisplayRules : 展示规则
+    UniversityLibrary --> Scope : 口径
+    DisciplineCatalog --> CatalogDiscipline : 目录
+    DisciplineCatalog --> RankingPolicy : 策略
+    DisciplineRankings --> RankingDiscipline : 收录
+    RankingDiscipline --> Selection : 派生结果
+    Selection --> Phase1School : 名单
+    CatalogDiscipline ..> UniversityLibrary : library 文件名
+    DisciplineSpecs ..> CatalogDiscipline : 与目录对齐（断言）
+
+%% ──────────────────────────────────────────────────────────────────────
+% 图 2 / 5 —— sequenceDiagram
+%% ──────────────────────────────────────────────────────────────────────
+sequenceDiagram
+    autonumber
+    participant Eng as 工程师
+    participant SPEC as disciplineSpecs.ts<br/>（单一配置源）
+    participant SYNC as src/lib/rankingSync.ts<br/>（规则2/3/4 唯一实现）
+    participant EVID as docs/evidence/
+    participant PUB as public/
+    participant CAT as public/disciplines.json
+
+    Note over Eng,SYNC: ⛔ 执行顺序铁律：EXCLUSIONS 必须先于 cutoff sweep 落地
+
+    Eng->>SYNC: ① 写入 EXCLUSIONS['0802']=['北京邮电大学','北京大学']<br/>EXCLUSIONS['0814']=['电子科技大学']<br/>（★ 人工判断名单注释，禁写自动规则）
+    Eng->>SYNC: ② RANKING_ENDPOINTS 追加 0802/0814（从 SPECS 派生）<br/>SCHOOL_ALIASES 加 '解放军理工大学'→'陆军工程大学'（P0-24）
+
+    Eng->>SPEC: ③ 写入 DisciplineSpec × 2（含 endpoints/rawFile/phase1File/skeletonFile/cutoff）
+    Eng->>EVID: ④ fetch-new-disciplines.mjs<br/>（SPECS 从 SPEC 派生）→ raw-0802-080201.json / raw-0814-081001.json
+    Note right of EVID: GRAS 内地序已派生<br/>（order 连续：0802 = 91 条/25 档，0814 = 125 条/31 档）<br/>⚠️ world 必须是字符串，region 必须 '中国'
+
+    Eng->>SYNC: ⑤ derive-new-disciplines.mjs --json 0802
+    SYNC->>SYNC: computePhase1(input, null)<br/>规则2候选 → 规则3剔EXCLUSIONS → 规则4档位
+    SYNC-->>Eng: schools[] × 50（core2/std12/basic17/ext19）
+    Eng->>EVID: phase1-0802-n29.json
+
+    Eng->>SYNC: ⑥ derive-new-disciplines.mjs --json 0814
+    SYNC-->>Eng: schools[] × 50（core10/std35/basic2/ext3）
+    Eng->>EVID: phase1-0814-n39.json
+
+    Eng->>PUB: ⑦ build-new-library-skeletons.mjs<br/>身份池 + 链接白名单过滤（仅 0802/0814）<br/>★ 别名归一查第四轮档位（0814 陆军工程大学 → A-）
+    PUB->>EVID: skeleton-0802.json / skeleton-0814.json
+
+    Eng->>CAT: ⑧ 目录加 2 条目（order 8/9、ruankeSource=bcsr、不设 bPlusExempt）<br/>+ rankingPolicy.selection 追加（N=29/39、人工剔除 3 所）
+    Eng->>PUB: ⑨ merge-new-disciplines.mjs --write<br/>→ public/discipline-rankings.json 加 2 条
+
+    Eng->>EVID: ⑩ fetch-bcsr-percentiles.mjs<br/>→ bcsr-percentiles.json 补 0802/0814 两节
+    Note right of EVID: ★ 必须先 merge 再 fetch（否则 matched=0 且不报错）<br/>0802 = 48 条 percentile（notRanked 2 所）<br/>0814 = 50 条（notRanked 0 所）
+
+    Eng->>PUB: ⑪ assemble-new-libraries.mjs --write<br/>→ public/universities-0802.json / -0814.json
+    Eng->>PUB: ⑫ npm run typecheck && node scripts/d-drive-build.mjs test
+
+%% ──────────────────────────────────────────────────────────────────────
+% 图 3 / 5 —— sequenceDiagram
+%% ──────────────────────────────────────────────────────────────────────
+sequenceDiagram
+    autonumber
+    participant UI as 同步按钮
+    participant ES as electron/rankingSync.ts
+    participant SCRIPT_OFF as scripts/sync-rankings.mjs
+    participant SYNC as src/lib/rankingSync.ts
+    participant CAT as disciplines.json
+    participant PUB as public/discipline-rankings.json
+
+    Note over SYNC: ★ 本轮新增：0802/0814 进入 RANKING_ENDPOINTS ⇒<br/>年度同步链会真的抓这两个专业
+
+    UI->>ES: runRankingSync()
+    ES->>CAT: 读 bPlusExempt / 目录
+    loop RANKING_ENDPOINTS 每一项
+        ES->>ES: fetch BCMR(majorCode) / BCSR(bcsrSubjCode) / GRAS(grasSubjectCode)
+        ES->>SYNC: deriveChinaMainlandOrder(grasAll)<br/>⚠️ world 必须是接口原样字符串、region='中国'
+        ES->>ES: 按「该专业自己的存储形态」逐榜取边界（方案 D）
+        ES->>SYNC: computePhase1(input, program101)
+        Note right of SYNC: 规则3 用 EXCLUSIONS['0802'/'0814']<br/>（3 所：北邮/北大/电科大）<br/>⇒ 被剔院校不会写回来 ✅
+        SYNC-->>ES: schools[]（与落盘逐条相等 ⇒ 零漂移）
+    end
+    ES->>PUB: 原子写盘（先 .tmp 再 rename）
+
+    Note over SCRIPT_OFF: ⚠️ 离线脚本与 electron 路径是**两份独立实现**，<br/>必须同步改（否则口径分裂）
+
+%% ──────────────────────────────────────────────────────────────────────
+% 图 4 / 5 —— sequenceDiagram
+%% ──────────────────────────────────────────────────────────────────────
+sequenceDiagram
+    autonumber
+    participant BS as build-new-library-skeletons.mjs
+    participant POOL as 身份池（4 或 7 库，见 §10-1）
+    participant WHITE as SCHOOL_LEVEL_LINK_LABELS<br/>（校级链接白名单）
+    participant EVID as skeleton-0802.json
+
+    BS->>POOL: 读各库 universities[]
+    loop 每个候选院校
+        alt 池命中
+            POOL-->>BS: identity{ enName, location, links[], ... }
+            BS->>WHITE: 过滤 identity.links
+            WHITE-->>BS: 仅保留 label ∈ 白名单的链接<br/>（学院/系/学部级链接全部剔除）
+            Note over BS: ⚠️ 过滤**仅对 0802/0814 生效**<br/>既有 7 专业走原样复制路径 ⇒ 红线零变化
+            BS->>EVID: identity.links = 过滤后结果（可能为 []，**绝不为 null**）
+        else 池无
+            BS->>EVID: identity = null ⇒ 后续由 ID_MAP 提供 id，字段留 null
+        end
+    end
+    BS->>EVID: 写入骨架（disciplineLevel 取自第四轮官方名单，缺失 ⇒ null）
+
+%% ──────────────────────────────────────────────────────────────────────
+% 图 5 / 5 —— graph TD
+%% ──────────────────────────────────────────────────────────────────────
+graph TD
+    T01["T01 · 规则层：EXCLUSIONS + RANKING_ENDPOINTS<br/>（src/lib/rankingSync.ts）"]
+    T02["T02 · 单一配置源 + 骨架层改造<br/>（disciplineSpecs.ts / 4 个脚本）"]
+    T03["T03 · 证据链：抓取 → 派生 → 骨架<br/>（raw/phase1/skeleton 落盘）"]
+    T04["T04 · 目录 + 合并 + 百分位<br/>（disciplines.json / 证据库 / percentiles）"]
+    T05["T05 · 合成 + 护栏 + 回归<br/>（两个新库 / 测试 / 全量回归）"]
+
+    T01 --> T02
+    T02 --> T03
+    T03 --> T04
+    T04 --> T05
+
+    T01 -.->|"EXCLUSIONS 必须先于 sweep"| T03
+    T03 -.->|"骨架供合成"| T05
+
+    style T01 fill:#ffe0b2
+    style T02 fill:#fff9c4
+    style T03 fill:#c8e6c9
+    style T04 fill:#bbdefb
+    style T05 fill:#e1bee7
