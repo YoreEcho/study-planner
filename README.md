@@ -71,7 +71,7 @@ npm run dist:d-drive     # 生成 Windows NSIS 安装包（需要本机打包环
 
 ## 维护约定
 
-- 默认分支为 `master`，只接收经过 `typecheck` + `test:d-drive` + `build:d-drive` 的改动。
+- 主分支：远程默认分支为 `main`，本地对应 `master`（推送时 `master` 映射到 `main`）。只接收经过 `typecheck` + `test:d-drive` + `build:d-drive` 的改动。
 - 功能与修复使用 `feat/*`、`fix/*` 短分支，通过 Pull Request 合入。
 - 版本遵循语义化版本；tag 只在校门全过后打，不移动已推送 tag。
 - 本轮不创建 GitHub Releases，安装包与绿色版仅按本地分发流程产出。
