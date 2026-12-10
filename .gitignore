@@ -34,3 +34,18 @@ _tmp-*/
 docs/*-evidence/
 docs/widget-verify/
 docs/survey-bcmr-2026.json
+
+# 本地调试垃圾 / 阶段性取证（不入库；已跟踪的 docs/evidence/*.json 保持原状）
+.build-tmp/
+1792
+2104
+2644
+3324
+3912
+nul
+.probe-widget-motto.html
+*.bak
+*.bak-*
+.workbuddy/
+docs/evidence/
+docs/*.png
