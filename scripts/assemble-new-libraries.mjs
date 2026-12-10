@@ -383,14 +383,16 @@ const META = {
       crossCheck: [],
       statement:
         '★ 本专业为**单榜专业**：仅 2026 软科中国大学专业排名（BCMR，专业码 080704「微电子科学与工程」）提供序。BCSR 2025 未发布交叉学科门类榜单（实测返回 0 条），GRAS 57 学科中无集成电路学科。' +
-        '本库共 40 所：BCMR2026 该专业榜全榜 67 所里评级 ≥B+ 的仅 40 所（名次恰好是 1~40），' +
-        '按「有 BCMR 评级者须 ≥B+」口径只能收录这 40 所 —— 这是**榜单本身的限制**，不是产品取舍。',
+        '本库共 41 所：BCMR2026 该专业榜全榜 67 所里评级 ≥B+ 的 40 所（名次恰好是 1~40），' +
+        '按「有 BCMR 评级者须 ≥B+」口径只能收录这 40 所 —— 这是**榜单本身的限制**，不是产品取舍；' +
+        '另按需求方要求跨口径并入**东南大学** 1 所（其 IC 实力归在「电子科学与技术」0812，第四轮获评 A 档，' +
+        '不在 080704 原榜），由数据管线的 INCLUSIONS 覆盖清单强制并入，保证重跑链路不丢失 —— 共 41 所。',
       selection:
         'BCMR2026 专业 080704 名次 ≤ 80 即入选（N=80 为实测定档，见 docs/evidence/phase1-1401-n80.json；' +
         '名次线放宽到榜底也不增加院校，因为 rank>40 的全是 B 档、不达 B+ 门槛）。' +
         '名单与档位全部来自单一榜单，无交叉校验腿，可信度低于三榜齐备的专业。',
       tierNote:
-        'core = BCMR2026 评级 A+（2 所）；standard = A（11 所）；basic = 有评级但靠名次线入选（27 所）。'
+        'core = BCMR2026 评级 A+（2 所）；standard = A（12 所，含跨口径并入的东南大学）；basic = 有评级但靠名次线入选（27 所）。'
     },
     scopeWarning:
       '★ 无交叉校验：本库所有「学科排名」维度为空（bcsr / gras 恒 null），界面上的「学科排名」徽章对本专业不可用。',
@@ -468,6 +470,31 @@ function loadPercentiles() {
   }
   const raw = JSON.parse(fs.readFileSync(p, 'utf8'))
   return raw?.disciplines || {}
+}
+
+/**
+ * 载入手动覆盖层（docs/evidence/manual-overrides.json）。
+ *
+ * 用途：部分院校因**不在原始榜单**而无法由管线派生字段（如 1401 东南大学系经
+ * INCLUSIONS 跨口径并入，软科 080704 原榜无该校），其 intro/strengths/notes 等
+ * 需人工补录。把这些人工字段抽到独立覆盖层，重跑 fetch→derive→assemble 链路时不丢失。
+ *
+ * 结构：{ [disciplineCode]: { [schoolId]: { field: value, ... } } }
+ *   —— **按 school id 匹配**（不是校名），与 buildUniversity 的 entry.id 一致；
+ *      避免校名归一/别名导致的误匹配。
+ * 覆盖语义：列举的字段**整体替换**生成值（不是合并/追加），便于人工完全掌控。
+ *
+ * 缺失时**不报错**，返回 {} —— 覆盖层是可选增强，不影响无覆盖时的既有行为。
+ */
+function loadOverrides() {
+  const p = path.join(EVID, 'manual-overrides.json')
+  if (!fs.existsSync(p)) return {}
+  try {
+    const raw = JSON.parse(fs.readFileSync(p, 'utf8'))
+    return raw && typeof raw === 'object' ? raw : {}
+  } catch (e) {
+    throw new Error(`manual-overrides.json 解析失败：${e.message}`)
+  }
 }
 
 /** intro 仅陈述可核查事实：第四轮学科评估档位（官方名单）+ 所在城市 */
@@ -581,7 +608,7 @@ function buildRuanke(raw, code, ruankeSource, pctMap) {
   }
 }
 
-function buildUniversity(raw, code, meta, ruankeSource, grasSubject, pctMap) {
+function buildUniversity(raw, code, meta, ruankeSource, grasSubject, pctMap, override) {
   const id = raw.id || ID_MAP[raw.name] || null
   const ident = raw.identity || {}
   const isMilitary = MILITARY_PATTERN.test(raw.name)
@@ -596,7 +623,7 @@ function buildUniversity(raw, code, meta, ruankeSource, grasSubject, pctMap) {
   const inRotation = isMilitary || belowRotationGate ? false : raw.inRotation
 
   // 字段顺序严格对齐 public/universities-0810.json
-  return {
+  const entry = {
     id,
     name: raw.name,
     enName: ident.enName ?? null,
@@ -633,6 +660,13 @@ function buildUniversity(raw, code, meta, ruankeSource, grasSubject, pctMap) {
     // 软科名次徽章（字段位置与 0810 基线一致：排在 notes 之后）
     ruanke: buildRuanke(raw, code, ruankeSource, pctMap)
   }
+  // ★ 手动覆盖层（docs/evidence/manual-overrides.json）：按 school id 匹配，
+  //   列举的字段整体替换生成值（不合并、不追加），便于人工完全掌控。
+  //   用于「不在原始榜单、无法由管线派生」的院校（如 1401 东南大学经 INCLUSIONS 跨口径并入）。
+  if (override && typeof override === 'object') {
+    for (const [k, v] of Object.entries(override)) entry[k] = v
+  }
+  return entry
 }
 
 function assemble(code) {
@@ -648,12 +682,23 @@ function assemble(code) {
   const grasSubject = catalogMeta.grasSubject
 
   const universities = sk.universities.map((u) =>
-    buildUniversity(u, code, meta, ruankeSource, grasSubject, pctMap)
+    buildUniversity(u, code, meta, ruankeSource, grasSubject, pctMap, OVERRIDES[code]?.[u.id])
   )
 
   // 轮播池：凡入选都进池，只排除军队院校
   const excluded = universities.filter((u) => !u.inRotation).map((u) => u.id).filter(Boolean)
   const poolSize = universities.filter((u) => u.inRotation).length
+
+  // ★ 手动覆盖层提示：本库若有院校经 manual-overrides.json 手工覆盖字段，
+  //   contentGap 说明相应改写（无覆盖的库保持原措辞，避免影响零变化基线）。
+  const codeOv = OVERRIDES[code] || {}
+  const overrideSchoolCount = Object.keys(codeOv).length
+  const contentGapText = overrideSchoolCount
+    ? '★ 本版为**骨架合成版**：部分院校身份字段（enName/motto/location/brand/links）仍为空，需人工按各校官网核实后补录；' +
+      'strengths 除经 manual-overrides.json 手工覆盖的院校外均为空，待按学科特色补录。' +
+      'intro 仅陈述第四轮档位与所在城市两项可核查事实。' +
+      ` ★ 本库有 ${overrideSchoolCount} 所院校的指定字段经 manual-overrides.json 手工覆盖（重跑管线不丢失）。`
+    : '★ 本版为**骨架合成版**：strengths 全部为空、部分院校身份字段（enName/motto/location/brand/links）为空，需人工按各校官网核实后补录。intro 仅陈述第四轮档位与所在城市两项可核查事实，未引用具体实验室或平台名称。'
 
   const out = {
     version: `2026.10-${code} r1`,
@@ -721,8 +766,7 @@ function assemble(code) {
       ruanke: `软科排名（${meta.name}）。rank = 全国名次；percentile = 层次百分位段；notRanked = true 表示该校未进入该榜。`,
       ruankeDisplay: '展示规则：名次 + 百分位段同时显示，例如「软科第 3 · 前 3%」。',
       tier: `档位由 public/discipline-rankings.json 在运行时按 rankingPolicy.tier 推导，本文件不写 tier 字段，避免与证据库产生第二处真值来源。${meta.scope.tierNote}`,
-      contentGap:
-        '★ 本版为**骨架合成版**：strengths 全部为空、部分院校身份字段（enName/motto/location/brand/links）为空，需人工按各校官网核实后补录。intro 仅陈述第四轮档位与所在城市两项可核查事实，未引用具体实验室或平台名称。'
+      contentGap: contentGapText
     },
     rotation: {
       poolSize,
@@ -856,7 +900,12 @@ function selfCheck(code, sk, out) {
 }
 
 // ── main ────────────────────────────────────────────────────────────────────
-const CODES = ['0808', '0811', '1401', '0802', '0814']
+const CODE_FILTER = (process.argv.find((a) => a.startsWith('--code=')) || '').split('=')[1]
+const CODES = ['0808', '0811', '1401', '0802', '0814'].filter((c) => !CODE_FILTER || c === CODE_FILTER)
+// ★ 手动覆盖层（docs/evidence/manual-overrides.json）：disciplineCode → schoolId → 字段 覆盖。
+//   用于「不在原始榜单、无法由管线派生」的院校（如 1401 东南大学经 INCLUSIONS 跨口径并入）。
+//   缺失时为 {}，不影响无覆盖时的既有行为。
+const OVERRIDES = loadOverrides()
 let failed = false
 
 for (const code of CODES) {

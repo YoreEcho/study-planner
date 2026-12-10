@@ -2,7 +2,7 @@
   "version": "2026.10-1401 r1",
   "updatedAt": "2026-10-31",
   "libRevision": "1",
-  "revision": "2026.10 rev.1 — 2026-10-31：新增 1401 集成电路科学与工程（本科专业「集成电路科学与工程」）院校库，共 40 所。名单与档位由 fetch-new-disciplines.mjs 抓取三榜原始证据、derive-new-disciplines.mjs 按 N=80 名次线定档、build-new-library-skeletons.mjs 生成骨架后，由 assemble-new-libraries.mjs 合成。原始证据见 docs/evidence/raw-1401-*.json 与 docs/evidence/phase1-1401-n80.json。disciplineLevel 一律取自教育部第四轮学科评估官方名单，未做任何推断。档位（tier）由 public/discipline-rankings.json 运行时推导，本文件不写 tier。",
+  "revision": "2026.10 rev.1 — 2026-10-31：新增 1401 集成电路科学与工程（本科专业「集成电路科学与工程」）院校库，共 41 所。名单与档位由 fetch-new-disciplines.mjs 抓取三榜原始证据、derive-new-disciplines.mjs 按 N=80 名次线定档、build-new-library-skeletons.mjs 生成骨架后，由 assemble-new-libraries.mjs 合成。原始证据见 docs/evidence/raw-1401-*.json 与 docs/evidence/phase1-1401-n80.json。disciplineLevel 一律取自教育部第四轮学科评估官方名单，未做任何推断。档位（tier）由 public/discipline-rankings.json 运行时推导，本文件不写 tier。",
   "source": {
     "discipline": {
       "name": "教育部第四轮学科评估 · 1401 集成电路科学与工程",
@@ -35,11 +35,11 @@
     "brandFallback": "#2e5aac",
     "ruanke": "软科排名（集成电路科学与工程）。rank = 全国名次；percentile = 层次百分位段；notRanked = true 表示该校未进入该榜。",
     "ruankeDisplay": "展示规则：名次 + 百分位段同时显示，例如「软科第 3 · 前 3%」。",
-    "tier": "档位由 public/discipline-rankings.json 在运行时按 rankingPolicy.tier 推导，本文件不写 tier 字段，避免与证据库产生第二处真值来源。core = BCMR2026 评级 A+（2 所）；standard = A（11 所）；basic = 有评级但靠名次线入选（27 所）。",
-    "contentGap": "★ 本版为**骨架合成版**：strengths 全部为空、部分院校身份字段（enName/motto/location/brand/links）为空，需人工按各校官网核实后补录。intro 仅陈述第四轮档位与所在城市两项可核查事实，未引用具体实验室或平台名称。"
+    "tier": "档位由 public/discipline-rankings.json 在运行时按 rankingPolicy.tier 推导，本文件不写 tier 字段，避免与证据库产生第二处真值来源。core = BCMR2026 评级 A+（2 所）；standard = A（12 所，含跨口径并入的东南大学）；basic = 有评级但靠名次线入选（27 所）。",
+    "contentGap": "★ 本版为**骨架合成版**：部分院校身份字段（enName/motto/location/brand/links）仍为空，需人工按各校官网核实后补录；strengths 除经 manual-overrides.json 手工覆盖的院校外均为空，待按学科特色补录。intro 仅陈述第四轮档位与所在城市两项可核查事实。 ★ 本库有 1 所院校的指定字段经 manual-overrides.json 手工覆盖（重跑管线不丢失）。"
   },
   "rotation": {
-    "poolSize": 40,
+    "poolSize": 41,
     "libraryOnly": 0,
     "excluded": [],
     "fallbackBrand": "#2e5aac"
@@ -61,7 +61,7 @@
       "bcmr2026"
     ],
     "crossCheck": [],
-    "statement": "★ 本专业为**单榜专业**：仅 2026 软科中国大学专业排名（BCMR，专业码 080704「微电子科学与工程」）提供序。BCSR 2025 未发布交叉学科门类榜单（实测返回 0 条），GRAS 57 学科中无集成电路学科。本库共 40 所：BCMR2026 该专业榜全榜 67 所里评级 ≥B+ 的仅 40 所（名次恰好是 1~40），按「有 BCMR 评级者须 ≥B+」口径只能收录这 40 所 —— 这是**榜单本身的限制**，不是产品取舍。",
+    "statement": "★ 本专业为**单榜专业**：仅 2026 软科中国大学专业排名（BCMR，专业码 080704「微电子科学与工程」）提供序。BCSR 2025 未发布交叉学科门类榜单（实测返回 0 条），GRAS 57 学科中无集成电路学科。本库共 41 所：BCMR2026 该专业榜全榜 67 所里评级 ≥B+ 的 40 所（名次恰好是 1~40），按「有 BCMR 评级者须 ≥B+」口径只能收录这 40 所 —— 这是**榜单本身的限制**，不是产品取舍；另按需求方要求跨口径并入**东南大学** 1 所（其 IC 实力归在「电子科学与技术」0812，第四轮获评 A 档，不在 080704 原榜），由数据管线的 INCLUSIONS 覆盖清单强制并入，保证重跑链路不丢失 —— 共 41 所。",
     "evidenceFile": "public/discipline-rankings.json",
     "selection": "BCMR2026 专业 080704 名次 ≤ 80 即入选（N=80 为实测定档，见 docs/evidence/phase1-1401-n80.json；名次线放宽到榜底也不增加院校，因为 rank>40 的全是 B 档、不达 B+ 门槛）。名单与档位全部来自单一榜单，无交叉校验腿，可信度低于三榜齐备的专业。",
     "tier": {
@@ -1542,6 +1542,43 @@
         "percentile": null,
         "year": 2026
       }
+    },
+    {
+      "id": "seu",
+      "name": "东南大学",
+      "enName": "Southeast University",
+      "motto": "止于至善",
+      "location": "江苏·南京",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": 335,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#4D7C2C",
+        "secondary": "#8A6D1F",
+        "tint": "#EAEFE6",
+        "deep": "#2D481A"
+      },
+      "colorSource": "学校视觉识别系统（东南绿），由需求方预先确认",
+      "colorCalibrated": true,
+      "intro": "东南大学位于江苏·南京，是教育部直属、以工科见长的高水平大学（校训「止于至善」）。在集成电路领域设有微电子相关的学院与科研平台，是国内集成电路人才培养的重要基地之一。本条为占位文案，其集成电路学科的具体平台、实验室与研究方向待人工按学校官网核实后补全。（注：东南大学系按需求方要求、通过数据管线的 INCLUSIONS 覆盖清单跨口径并入本库，并非来自软科 080704 原榜。）",
+      "strengths": [
+        "集成电路设计与集成系统（具体方向待人工核实）",
+        "微电子科学与工程（具体平台待人工核实）",
+        "半导体器件与工艺（具体实验室待人工核实）"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.seu.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yzb.seu.edu.cn/"
+        }
+      ],
+      "notes": "intro / strengths 为占位文案（2026-11-01 按需求方要求补录），待人工按东南大学官网核实后替换为正式学科特色描述。",
+      "ruanke": null
     }
   ]
 }

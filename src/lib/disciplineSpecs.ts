@@ -55,6 +55,8 @@ export interface DisciplineSpec {
     cutoff: number
     /** 人工剔除名单的**镜像**（真值在 `rankingSync.EXCLUSIONS`，此处仅供自检比对） */
     exclusions: readonly string[]
+    /** 人工纳入清单的**镜像**（真值在 `rankingSync.INCLUSIONS`，此处仅供自检比对） */
+    inclusions: readonly string[]
   } | null
 }
 
@@ -91,27 +93,27 @@ export const DISCIPLINE_SPECS: readonly DisciplineSpec[] = [
   {
     code: '0808',
     majorCode: '080601',
-    chain: { cutoff: 46, exclusions: [] }
+    chain: { cutoff: 46, exclusions: [], inclusions: [] }
   },
   {
     code: '0811',
     majorCode: '080801',
-    chain: { cutoff: 39, exclusions: ['北京大学', '复旦大学'] }
+    chain: { cutoff: 39, exclusions: ['北京大学', '复旦大学'], inclusions: [] }
   },
   {
     code: '1401',
     majorCode: '080704',
-    chain: { cutoff: 80, exclusions: [] }
+    chain: { cutoff: 80, exclusions: [], inclusions: ['东南大学'] }
   },
   {
     code: '0802',
     majorCode: '080201',
-    chain: { cutoff: 29, exclusions: ['北京邮电大学', '北京大学'] }
+    chain: { cutoff: 29, exclusions: ['北京邮电大学', '北京大学'], inclusions: [] }
   },
   {
     code: '0814',
     majorCode: '081001',
-    chain: { cutoff: 39, exclusions: ['电子科技大学'] }
+    chain: { cutoff: 39, exclusions: ['电子科技大学'], inclusions: [] }
   }
 ]
 
@@ -190,6 +192,33 @@ export function exclusionsMirrorMatches(actual: Readonly<Record<string, readonly
     if (!same) {
       problems.push(
         `${spec.code}：disciplineSpecs 镜像 [${mirror.join('、')}] ≠ rankingSync.EXCLUSIONS [${truth.join('、')}]`
+      )
+    }
+  }
+  return problems
+}
+
+/**
+ * 比对 `disciplineSpecs.ts` 的**镜像**与 `rankingSync.INCLUSIONS` 的**真值**。
+ *
+ * 与 `exclusionsMirrorMatches` 完全对称 —— 真值在 `rankingSync.ts`，
+ * 本文件只放**镜像** + 一条防漂移断言。
+ *
+ * @param actual `rankingSync.INCLUSIONS`（由调用方传入，避免与 `rankingSync` 形成循环 import）
+ * @returns 空数组 = 一致；非空 = 不一致项的说明
+ */
+export function inclusionsMirrorMatches(
+  actual: Readonly<Record<string, readonly { school: string }[]>>
+): string[] {
+  const problems: string[] = []
+  for (const spec of DISCIPLINE_SPECS) {
+    if (!spec.chain || spec.chain.inclusions.length === 0) continue
+    const mirror = spec.chain.inclusions
+    const truth = (actual[spec.code] ?? []).map((e) => e.school)
+    const same = mirror.length === truth.length && mirror.every((n, i) => n === truth[i])
+    if (!same) {
+      problems.push(
+        `${spec.code}：disciplineSpecs 镜像 [${mirror.join('、')}] ≠ rankingSync.INCLUSIONS [${truth.join('、')}]`
       )
     }
   }

@@ -29,6 +29,22 @@ const EVID = path.join(ROOT, 'docs', 'evidence')
 const sync = await loadLibModule('rankingSync')
 const specs = await loadLibModule('disciplineSpecs')
 
+// ★ 防漂移自检：disciplineSpecs 的 EXCLUSIONS / INCLUSIONS 镜像必须与 rankingSync 真值一致。
+//   不一致说明「清单镜像」与「代码真值」脱节（例如改了 rankingSync 忘了同步 disciplineSpecs），
+//   ⇒ 直接报错退出，避免生成「镜像过期但管线照跑」的静默错误产物。
+{
+  const problems = [
+    ...specs.exclusionsMirrorMatches(sync.EXCLUSIONS),
+    ...specs.inclusionsMirrorMatches(sync.INCLUSIONS)
+  ]
+  if (problems.length) {
+    console.error('✗ 清单镜像漂移（disciplineSpecs ↔ rankingSync）：\n  ' + problems.join('\n  '))
+    process.exitCode = 1
+  } else {
+    console.log('✓ 清单镜像一致（EXCLUSIONS / INCLUSIONS 与 rankingSync 真值对齐）')
+  }
+}
+
 /** 走「五段链路」的专业（既有四专业为手工维护，不在此列） */
 const CHAIN = specs.chainDisciplineSpecs()
 

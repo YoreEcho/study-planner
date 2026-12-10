@@ -346,6 +346,12 @@ const INSTALLED = path.join(
 )
 const VERSION = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version
 
+// ★ 绿色版来源：默认「已安装目录」（历史约定，需先装过）；也可用环境变量
+//   GREEN_SRC 指向任意「已打包的 win-unpacked 目录」——其内容与安装目录等价
+//   （同样含 resources/app.asar、resources/uni-image-cropper、resources/tessdata、locales）。
+//   ⇒ 免去「必须先跑安装器」的依赖，也避免沙箱限制写 %LOCALAPPDATA% 的问题。
+const GREEN_SRC = process.env.GREEN_SRC ? path.resolve(process.env.GREEN_SRC) : INSTALLED
+
 const PKG_DIR = path.join(STAGING, `学习计划助手-${VERSION}-安装包`)
 const GREEN_DIR = path.join(STAGING, `学习计划助手-${VERSION}-绿色版`)
 
@@ -450,9 +456,12 @@ function writeBatChecked(file, content) {
 }
 
 console.log(`[release] 版本 = ${VERSION}`)
-console.log(`[release] 已安装目录 = ${INSTALLED}`)
-if (!fs.existsSync(INSTALLED)) {
-  console.error('[release] 已安装目录不存在，无法生成绿色版')
+console.log(
+  `[release] 绿色版来源 = ${GREEN_SRC}` +
+    (process.env.GREEN_SRC ? '（GREEN_SRC 指定：已打包 win-unpacked，等价于安装目录）' : '（已安装目录）')
+)
+if (!fs.existsSync(GREEN_SRC)) {
+  console.error('[release] 绿色版来源目录不存在，无法生成绿色版')
   process.exit(1)
 }
 
@@ -488,7 +497,7 @@ console.log('[release] ✅ 安装包目录三件套齐全')
 //   copyTree 本身就是**覆盖语义**（copyFileSync 覆盖已存在文件），
 //   目录结构固定不变 → 直接覆盖即可，无需删除。
 if (!fs.existsSync(GREEN_DIR)) fs.mkdirSync(GREEN_DIR, { recursive: true })
-copyTree(INSTALLED, GREEN_DIR, ['Uninstall 学习计划助手.exe'])
+copyTree(GREEN_SRC, GREEN_DIR, ['Uninstall 学习计划助手.exe'])
 // 打赏弹窗标记（V4.27：每次安装/首次使用都弹一次）
 fs.writeFileSync(path.join(GREEN_DIR, '.fresh-install'), '', 'utf8')
 // ★ bat/txt 必须在 copyTree **之后**生成：
@@ -536,7 +545,9 @@ function countFiles(d) {
   return n
 }
 
-const srcCount = countFiles(INSTALLED) - 1 // 减去被排除的 Uninstall exe
+// 源里可能没有 Uninstall exe（win-unpacked 就没有，只有安装目录才有）⇒ 按实际是否存在扣减
+const EXCL_UNINSTALL = 'Uninstall 学习计划助手.exe'
+const srcCount = countFiles(GREEN_SRC) - (fs.existsSync(path.join(GREEN_SRC, EXCL_UNINSTALL)) ? 1 : 0)
 const greenCount = countFiles(GREEN_DIR)
 // ★ 绿色版比已安装目录**多 3 个有意添加的文件**：
 //   .fresh-install（打赏弹窗标记）+ 运行.bat + 绿色版说明.txt

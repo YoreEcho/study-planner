@@ -2,11 +2,11 @@
  "code": "1401",
  "cutoff": 80,
  "scaleLimited": true,
- "scaleLimitedReason": "该专业在所有可用榜上、名次线拉到上限仍不足 50 所（受 B+ 门槛约束），故取可达到的最大规模 40 所；这是榜单本身的限制，非产品取舍。",
+ "scaleLimitedReason": "该专业在所有可用榜上、名次线拉到上限仍不足 50 所（受 B+ 门槛约束），故取可达到的最大规模 41 所；这是榜单本身的限制，非产品取舍。",
  "tally": {
-  "total": 40,
+  "total": 41,
   "core": 2,
-  "standard": 11,
+  "standard": 12,
   "basic": 27,
   "program101": 0,
   "extended": 0
@@ -411,6 +411,14 @@
    "bcmr": 40,
    "bcsr": null,
    "tier": "basic"
+  },
+  {
+   "school": "东南大学",
+   "by": [],
+   "gras": null,
+   "bcmr": null,
+   "bcsr": null,
+   "tier": "standard"
   }
  ]
 }

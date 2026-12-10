@@ -9,7 +9,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { app, BrowserWindow, Menu, net, Notification, protocol, screen, Tray } from 'electron'
+import { app, BrowserWindow, Menu, net, Notification, protocol, screen, Tray, dialog } from 'electron'
 import type { ReminderPayload } from '../src/types'
 import { todayStr } from '../src/lib/dateUtils'
 import { REMINDER_WIDTH, reminderHeightFor } from '../src/lib/reminderLayout'
@@ -37,6 +37,31 @@ import {
   WIDGET_MIN_W,
   type WidgetBounds
 } from '../src/lib/widgetBounds'
+
+// ===== 启动期兜底：未捕获异常 / 渲染崩溃 写日志 + 弹窗，避免“闪退无痕” =====
+function writeCrashLog(tag: string, err: unknown): void {
+  try {
+    const dir = process.env.LOCALAPPDATA || process.env.APPDATA || 'C:\\Windows\\Temp'
+    const p = path.join(dir, 'sp-crash.log')
+    const detail = err instanceof Error ? (err.stack || err.message) : String(err)
+    fs.appendFileSync(p, `[${new Date().toISOString()}] ${tag}: ${detail}\n`)
+  } catch { /* ignore */ }
+}
+process.on('uncaughtException', (err) => {
+  writeCrashLog('uncaughtException', err)
+  if (typeof dialog.showErrorBox === 'function') {
+    dialog.showErrorBox('启动异常', err instanceof Error ? (err.stack || err.message) : String(err))
+  }
+})
+process.on('unhandledRejection', (reason) => {
+  writeCrashLog('unhandledRejection', reason)
+})
+app.on('render-process-gone', (_e, _wc, details) => {
+  writeCrashLog('render-process-gone', details)
+  if (typeof dialog.showErrorBox === 'function') {
+    dialog.showErrorBox('页面崩溃', `渲染进程异常退出: ${details?.reason ?? 'unknown'}`)
+  }
+})
 
 let mainWindow: BrowserWindow | null = null
 let reminderWindow: BrowserWindow | null = null
@@ -237,13 +262,46 @@ function createMainWindow(): BrowserWindow {
     void win.loadURL('http://localhost:5173/index.html')
     win.webContents.openDevTools({ mode: 'detach' })
   } else {
-    void win.loadFile(path.join(app.getAppPath(), 'dist', 'index.html'))
+    // 鲁棒加载：依次尝试多个候选路径，避免依赖 app.getAppPath()/CWD 导致「找不到 index.html → 无窗口」
+    const htmlCandidates = [
+      path.join(app.getAppPath(), 'dist', 'index.html'),
+      path.join(__dirname, '..', 'dist', 'index.html'),
+      path.join(process.cwd(), 'dist', 'index.html')
+    ]
+    const htmlPath = htmlCandidates.find((p) => {
+      try { return fs.existsSync(p) } catch { return false }
+    })
+    if (htmlPath) {
+      void win.loadFile(htmlPath)
+    } else {
+      const msg =
+        '找不到 dist/index.html，请先运行 npm run build:d-drive。候选路径：\n' + htmlCandidates.join('\n')
+      console.error('[main] ' + msg)
+      if (typeof dialog.showErrorBox === 'function') dialog.showErrorBox('启动失败', msg)
+    }
   }
   hardenWindowNavigation(win)
 
+  // 兜底：若 4s 内未触发 ready-to-show（如渲染加载异常），仍强制显示窗口，避免「进程在但无窗口」
+  const showFallback = setTimeout(() => {
+    if (!win.isDestroyed() && !win.isVisible()) {
+      console.warn('[main] ready-to-show 未在 4s 内触发，强制显示主窗口')
+      win.show()
+    }
+  }, 4000)
+
   win.on('ready-to-show', () => {
+    clearTimeout(showFallback)
     // 开机自启（--hidden）时不弹窗，直接进托盘常驻
     if (!startHidden) win.show()
+  })
+
+  // 渲染层加载失败时弹错误框并强制显示，避免「进程在但无窗口」
+  win.webContents.on('did-fail-load', (_e, code, desc, url) => {
+    const msg = `页面加载失败 (${code}): ${desc}\n${url}`
+    console.error('[main] ' + msg)
+    if (!win.isVisible()) win.show()
+    if (typeof dialog.showErrorBox === 'function') dialog.showErrorBox('页面加载失败', msg)
   })
 
   // V3：最大化状态变化 → 推送给渲染层，用于自绘标题栏按钮「□ / ❐」图标切换

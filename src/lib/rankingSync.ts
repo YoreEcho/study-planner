@@ -61,6 +61,9 @@ export type SyncTier = 'core' | 'standard' | 'basic' | 'program101' | 'extended'
  */
 export const BCMR_MIN_GRADES: ReadonlySet<string> = new Set(['A+', 'A', 'A-', 'B+'])
 
+/** 合法的档位集合（用于 INCLUSIONS override 校验，避免非法档位静默落盘） */
+export const SYNC_TIERS: ReadonlySet<SyncTier> = new Set(['core', 'standard', 'basic', 'program101', 'extended'])
+
 /** `selection.phase1.schools[]` 的一条。**字段顺序即落盘顺序**，不可调换：
  * 数据文件里 202 条全部是 `school / by / gras / bcmr / bcsr / tier`，
  * 单测对 `Object.keys` 做精确相等断言。 */
@@ -71,6 +74,25 @@ export interface Phase1School {
   bcmr: number | null
   bcsr: number | null
   tier: SyncTier
+}
+
+/**
+ * 人工纳入清单（INCLUSIONS）的条目形态 —— 与 `Phase1School` 同构，但字段由 override 显式给定。
+ *
+ * ⚠️ override 院校（如 1401 的东南大学）在原始三榜里**无名次数据**（榜单口径未收录），
+ *   其档位/入选腿/名次不能由 computePhase1 的规则推导，只能由本条目硬声明。
+ */
+export interface InclusionEntry {
+  /** 校名（经 `normalizeSchoolName` 归一化后做去重/校验比对） */
+  school: string
+  /** 档位：必须由 override 显式给定（无法从名次派生） */
+  tier: SyncTier
+  /** 入选依据（语义标注；无真实名次时仍标注为 override 并入的腿，如 `['bcmr']`） */
+  by: string[]
+  /** 名次：override 院校多为 `null`（原始榜单无该记录） */
+  bcmr?: number | null
+  bcsr?: number | null
+  gras?: number | null
 }
 
 /* ────────────────────────────── 一、端点常量 ────────────────────────────── */
@@ -751,6 +773,48 @@ export const EXCLUSIONS: Readonly<Record<string, readonly string[]>> = {
   ]
 }
 
+/**
+ * ★ 人工纳入清单（INCLUSIONS）—— 与 `EXCLUSIONS` 对称的**强制并入**覆盖清单。
+ *
+ * ── 为什么需要（2026-11-01 · 1401 集成电路科学与工程）────────────────────────
+ *   软科把「东南大学」的集成电路/微电子实力算在「电子科学与技术」（0812，第四轮获评 A 档）
+ *   口径下，而 1401 链路只认软科本科专业码 080704「微电子科学与工程」，
+ *   ⇒ raw-1401-080704.json 的原始三榜**不含东南大学**。
+ *   但需求方明确要求把东南大学并入 1401（其 IC 为国内第一梯队，依托电子科学 A 档），
+ *   ⇒ 用本清单做**人工 override 强制并入**，保证重跑 `derive → build-skeletons →
+ *   assemble → merge` 链路时不会把它丢掉。
+ *
+ * ── 与 EXCLUSIONS 的对偶关系 ────────────────────────────────────────────────
+ *   `EXCLUSIONS`：`名单 = 候选 − EXCLUSIONS[code]`（剔除）
+ *   `INCLUSIONS`：`名单 = (候选 − EXCLUSIONS[code]) ∪ INCLUSIONS[code]`（强制并入）
+ *   两者都是**人工判定清单**，真值都在本文件（代码常量铁律 + git diff 可见），
+ *   不引入任何自动推断规则。
+ *
+ * ── 形态约束（与 `InclusionEntry` 同构）────────────────────────────────────────
+ *   `school`：校名（经 `normalizeSchoolName` 归一化后比对，去重/校验用）；
+ *   `tier`：档位**由 override 显式给定**（该校无 BCMR/BCSR/GRAS 名次数据可派生档位）；
+ *   `by`：入选依据（语义标注，无真实名次时仍标注为靠 override 并入的腿，如 `['bcmr']`）；
+ *   `bcmr / bcsr / gras`：名次，override 院校多为 `null`（原始榜单无该记录）。
+ *   ⚠️ 非法校名（归一化为空）或非法档位会在 `computePhase1` 内**抛错**，而不是静默放过。
+ */
+export const INCLUSIONS: Readonly<Record<string, readonly InclusionEntry[]>> = {
+  '1401': [
+    {
+      school: '东南大学',
+      tier: 'standard',
+      by: [],
+      bcmr: null,
+      bcsr: null,
+      gras: null
+    }
+  ]
+}
+
+/** 某专业的纳入清单（直接返回原数组，不做归一化——归一化在 computePhase1 内做） */
+function inclusionListFor(code: string): readonly InclusionEntry[] {
+  return INCLUSIONS[code] ?? []
+}
+
 /** 某专业的剔除集合（归一化后的小写集合，便于O(1) 查表） */
 function exclusionSetFor(code: string): Set<string> {
   const raw = EXCLUSIONS[code] ?? []
@@ -1043,7 +1107,7 @@ export function computePhase1(
     )
   })
 
-  return kept.map((e) => {
+  const keptMapped = kept.map((e) => {
     const key = normalizeSchoolName(e.school).toLowerCase()
     const hasBcmrGrade = typeof e.bcmrGrade === 'string' && e.bcmrGrade.trim() !== ''
     const tier: SyncTier =
@@ -1067,6 +1131,36 @@ export function computePhase1(
       tier
     }
   })
+
+  // ── 规则 3.5：人工纳入清单（INCLUSIONS，与 EXCLUSIONS 对称）────────────────
+  //   override 院校无真实名次数据 ⇒ 档位/by/ranks 全部由 INCLUSIONS 显式给定，
+  //   不进入上面的排序/派生逻辑；去重按归一化校名，避免与候选或彼此重复计入。
+  const includedMapped: Phase1School[] = []
+  for (const inc of inclusionListFor(code)) {
+    const key = normalizeSchoolName(inc.school).toLowerCase()
+    if (key === '') {
+      throw new Error(`[rankingSync] ${code} INCLUSIONS 含无法归一化的校名：${inc.school}`)
+    }
+    if (!SYNC_TIERS.has(inc.tier)) {
+      throw new Error(`[rankingSync] ${code} INCLUSIONS 的 ${inc.school} 档位非法：${inc.tier}`)
+    }
+    if (
+      keptMapped.some((s) => normalizeSchoolName(s.school).toLowerCase() === key) ||
+      includedMapped.some((s) => normalizeSchoolName(s.school).toLowerCase() === key)
+    ) {
+      continue
+    }
+    includedMapped.push({
+      school: inc.school,
+      by: Array.isArray(inc.by) ? inc.by : [],
+      gras: inc.gras ?? null,
+      bcmr: inc.bcmr ?? null,
+      bcsr: inc.bcsr ?? null,
+      tier: inc.tier
+    })
+  }
+
+  return [...keptMapped, ...includedMapped]
 }
 
 /**
