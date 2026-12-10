@@ -15,7 +15,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { createRequire } from 'node:module'
 import { setTestRoot } from './test-root'
 
-const ROOT = path.resolve(__dirname, '..', '..')
+const ROOT = path.resolve(__dirname, '..')
 const TMP = setTestRoot('sp-v4-cross-tool-university')
 /**
  * ★ electron-stub 的 app.getPath('userData') 返回 `${TEST_ROOT}/userData`，
@@ -47,7 +47,7 @@ function buildCandidates(code: string, seedDirs: string[], spData: string): stri
   return c
 }
 
-const SEED_DIRS = [path.join(ROOT, 'study-planner', 'public'), path.join(ROOT, 'study-planner', 'dist')]
+const SEED_DIRS = [path.join(ROOT, 'public'), path.join(ROOT, 'dist')]
 
 let store: import('../electron/store').StoreService
 let code = ''

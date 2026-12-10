@@ -245,7 +245,7 @@ export interface CropperPathInfo {
   /** 解析到的绝对路径；null = 没找到 */
   path: string | null
   /** 命中来源：用户记住的路径 > 同级目录 > 安装根目录 > 未找到 */
-  source: 'pref' | 'sibling' | 'resources' | 'none'
+  source: 'pref' | 'bundled' | 'sibling' | 'resources' | 'none'
   /** path 非 null 且确实存在于磁盘 */
   exists: boolean
   /** 失败原因（可选），用于界面提示 */

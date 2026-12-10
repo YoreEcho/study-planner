@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' cropimg: data:; connect-src 'self' cropimg:; style-src 'self' 'unsafe-inline'; script-src 'self'"
+    />
+    <title>院校图片裁切工具</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="logo-dot"></span>
+        <h1>院校图片裁切工具</h1>
+        <span class="muted" id="cfgDir" title="生效目录"></span>
+      </div>
+      <div class="topbar-right">
+        <span class="progress" id="progress">已完成 0/40</span>
+        <button class="btn" id="btnRefresh" type="button" title="重新读取主应用院校清单（随当前专业自动变化）并重扫已落盘的图片">刷新院校与图片</button>
+        <button class="btn" id="btnOpenDir" type="button">打开目录</button>
+      </div>
+    </header>
+
+    <!-- ================= 强制分步：未选院校 → 禁用选图入口 =================
+         三步：选院校 → 选图裁切 → 保存生效。
+         状态由 renderer.js 的 updateSaveEnabled() 依据真实 state 同步；
+         未选院校时「选择图片…」按钮与拖拽载入均被禁用/拦截（见 drop handler），
+         避免在未明确目标院校时误存图片。 -->
+    <nav class="steps" id="steps" aria-label="操作流程">
+      <span class="stp" data-step="1"><span class="no">1</span> 选院校</span>
+      <span class="stp-line" aria-hidden="true"></span>
+      <span class="stp" data-step="2"><span class="no">2</span> 选图与裁切</span>
+      <span class="stp-line" aria-hidden="true"></span>
+      <span class="stp" data-step="3"><span class="no">3</span> 保存生效</span>
+      <span class="steps-now muted" id="stepsNow">当前：第 1 步</span>
+    </nav>
+
+    <main class="layout">
+      <!-- ================= 左栏：院校列表 ================= -->
+      <aside class="col col-left">
+        <div class="col-head">
+          <!-- 数量由 renderList() 动态写入：院校清单来自主应用生效库（随专业切换而变） -->
+          <span>院校（<b id="uniCount">0</b>）</span>
+          <span class="muted" id="listHint">选中一所开始裁切</span>
+        </div>
+        <ul class="uni-list" id="uniList" role="listbox" aria-label="院校列表"></ul>
+      </aside>
+
+      <!-- ================= 中栏：裁切台 ================= -->
+      <section class="col col-center">
+        <div class="toolbar">
+          <div class="seg" id="kindSeg" role="tablist">
+            <button class="seg-btn is-active" data-kind="emblem" type="button">校徽 · 圆形 1:1</button>
+            <button class="seg-btn" data-kind="photo" type="button">背景 · 4.4:1</button>
+          </div>
+          <button class="btn primary" id="btnPick" type="button" disabled title="请先在左侧选择院校">选择图片…</button>
+          <button class="btn" id="btnAutoCrop" type="button" disabled title="不跑 AI，用透明通道/背景色检测自动框出校徽主体（仅校徽模式，1:1 方形）">自动框选</button>
+          <button class="btn" id="btnReset" type="button">重置裁切框</button>
+          <span class="muted" id="srcInfo">未载入图片</span>
+        </div>
+
+        <div class="stage-wrap" id="stageWrap">
+          <canvas id="stage"></canvas>
+          <div class="drop-hint" id="dropHint">
+            <div class="drop-hint-inner">
+              <strong>把图片拖到这里</strong>
+              <span>或点上方「选择图片…」</span>
+              <span class="muted">支持 .png .jpg .jpeg .webp .gif .bmp .svg（≤ 64 MB）</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-foot">
+          <span class="muted" id="natInfo">—</span>
+          <span class="muted" id="cropInfo">—</span>
+          <span class="muted">滚轮缩放 · 拖框内移动 · 拖手柄缩放</span>
+        </div>
+      </section>
+
+      <!-- ================= 右栏：预览与保存 ================= -->
+      <aside class="col col-right">
+        <!-- ① 圆形预览（校徽） -->
+        <section class="panel" id="panelEmblem">
+          <h2>校徽效果预览</h2>
+          <div class="plate-row">
+            <div class="emblem-plate" id="plateBig">
+              <img id="plateBigImg" alt="校徽大图预览" />
+            </div>
+            <div class="plate-col">
+              <div class="emblem-plate emblem-plate-sm" id="plateSmall">
+                <img id="plateSmallImg" alt="校徽小图预览" />
+              </div>
+              <span class="muted tiny">设置页 34px 小盘</span>
+            </div>
+          </div>
+          <!-- 结论前置：先回答「能不能用」，再给依据 -->
+          <p class="ribbon ok">
+            圆内一定完整可见 · 导出 512×512 方形 PNG（保留透明通道，不铺底）
+          </p>
+          <details class="fold">
+            <summary>精确复刻说明与四角裁切规则</summary>
+            <div class="fold-body">
+              <p class="hint">
+                1:1 复刻主应用 <code>.emblem-plate</code>（82px / padding 2 / border 2 / 圆形白底 /
+                无内侧品牌色环），内部 <code>object-fit: contain</code>。
+                圆形 = 该底盘的安全区（圆内一定完整可见）；导出仍是 512×512 方形 PNG。
+              </p>
+              <p class="hint warn">圆形安全区内一定可见；四角是否被圆盘裁掉取决于源图 —— 想要干净四角，请用纯白或自带透明的源图。</p>
+            </div>
+          </details>
+        </section>
+
+        <!-- ② 实际效果预览（背景） -->
+        <section class="panel" id="panelPhoto">
+          <h2>背景效果预览</h2>
+
+          <div class="controls">
+            <label class="ctl">
+              <span>遮罩强度 <b id="maskVal">78%</b></span>
+              <input id="maskRange" type="range" min="40" max="95" step="1" value="78" />
+            </label>
+            <label class="ctl">
+              <span>预览宽度 <b id="widthVal">1180</b>px</span>
+              <input id="widthRange" type="range" min="960" max="1800" step="20" value="1180" />
+            </label>
+          </div>
+
+          <div class="hero-preview-scaler">
+            <div class="hero-preview" id="heroPreview">
+              <img class="hero-preview-img" id="heroImg" alt="背景实际效果预览" />
+              <div class="hero-preview-mask"></div>
+              <div class="hero-half-line"><span>50% 高度</span></div>
+              <div class="hero-mask-labels">
+                <span class="ml ml-top" id="mlTop">0% 处遮盖 35.1%</span>
+                <span class="ml ml-mid" id="mlMid">45% 处遮盖 85.8%</span>
+                <span class="ml ml-bottom" id="mlBottom">100% 处遮盖 100%</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="ribbon warn">
+            底部完全不可见，约 45% 高度处仅剩约 14% 可见 —— 请把主体放在上半部
+          </p>
+          <details class="fold">
+            <summary>遮罩算法与预览宽度说明</summary>
+            <div class="fold-body">
+              <p class="hint">
+                遮罩数值由 <code>maskAlphas()</code> 直出，与主应用 <code>v3.css</code> 的
+                <code>color-mix(... calc(...))</code> 逐项一致。非默认窗口宽度会左右裁边。
+              </p>
+            </div>
+          </details>
+        </section>
+
+        <!-- ③ 已保存到主应用的图（逐项删除，进回收站） -->
+        <details class="panel fold as-panel" id="panelSaved">
+          <summary>已保存到主应用的图<span class="count muted" id="savedCount">0 张</span></summary>
+          <div class="fold-body">
+            <p class="hint">
+              删除走<b>系统回收站</b>（可在回收站原地还原），不是直接抹掉。
+              无序号的 <code>&lt;id&gt;-photo.&lt;ext&gt;</code> 在主应用里同样算<b>第 1 张</b>。
+            </p>
+            <ul class="saved-list" id="savedList"></ul>
+            <div class="saved-empty muted tiny" id="savedEmpty">该校还没有保存任何图片</div>
+          </div>
+        </details>
+
+        <section class="panel save-panel">
+          <div class="ctl" id="photoSeqCtl" hidden>
+            <span>背景序号 <b id="photoSeqVal">1</b></span>
+            <select
+              id="photoSeq"
+              title="同一院校可保存多张背景（主应用「刷新背景」逐张切换）。选「新增」追加一张，选已有序号则覆盖那一张。"
+            ></select>
+          </div>
+          <button class="btn primary big" id="btnSave" type="button" disabled>保存到生效目录</button>
+          <div class="save-msg" id="saveMsg"></div>
+          <details class="fold">
+            <summary>保存规则与文件命名</summary>
+            <div class="fold-body">
+              <p class="hint">
+                校徽保存为 <code>&lt;院校id&gt;-emblem.&lt;ext&gt;</code>（单张）；
+                背景保存为 <code>&lt;院校id&gt;-photo-&lt;序号&gt;.&lt;ext&gt;</code>（同一院校可多张，主应用「刷新背景」逐张切换）。
+                保存只清理该序号的其它扩展名残留（<code>.png</code> 优先级高于 <code>.jpg</code>），不会动其它张。
+              </p>
+            </div>
+          </details>
+        </section>
+      </aside>
+    </main>
+
+    <script src="lib/cropMath.js"></script>
+    <script src="lib/autoCrop.js"></script>
+    <script src="renderer.js"></script>
+  </body>
+</html>

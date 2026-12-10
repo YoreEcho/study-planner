@@ -1,0 +1,57 @@
+sequenceDiagram
+    actor U as 用户
+    participant R as renderer.js
+    participant P as preload.js (window.cropper)
+    participant M as main.js
+    participant ST as lib/saveTarget.js
+    participant FS as 磁盘 (%APPDATA%/uni-images)
+    participant RB as 系统回收站
+
+    rect rgb(238, 244, 255)
+    note over U,FS: 载入与裁切
+    U->>R: 拖入 / 选择图片
+    R->>P: pickImage() / getPathForFile()
+    P->>M: tool:pickImage
+    M-->>R: { path, size, name }
+    R->>P: toCropUrl(path) → cropimg://local?path=…
+    R->>M: fetch(cropimg://…) 经自定义协议读本地文件
+    M-->>R: 图片字节 → createImageBitmap(EXIF 摆正)
+    R->>R: 纯手动裁切：拖框移动 / 拖手柄缩放 / 滚轮缩放
+    end
+
+    rect rgb(238, 255, 240)
+    note over U,FS: 保存（同校多背景）
+    U->>R: 点「保存到生效目录」
+    R->>R: Canvas 导出 → blob → ArrayBuffer
+    R->>P: saveCrop({ id, kind, ext, seq, data })
+    P->>M: tool:saveCrop
+    M->>ST: resolveSaveTarget(dir, id, kind, ext, knownIds, seq)
+    ST-->>M: { stem, ext, target }（越界即抛错）
+    M->>FS: mkdir → 清同 stem 残留 → 写 .tmp → renameSync
+    M-->>R: { ok, fileName, bytes }
+    R->>P: getStatus()
+    P->>M: tool:getStatus
+    M->>M: scanStatus() 重扫（含 size / mtimeMs）
+    M-->>R: byId（左栏徽标 + 序号下拉 + 已保存列表同步刷新）
+    end
+
+    rect rgb(255, 243, 240)
+    note over U,RB: 删除已保存的图（可恢复）
+    U->>R: 在「已保存到主应用的图」点某条「删除」
+    R->>U: window.confirm（院校名 + 完整文件名）
+    U-->>R: 确认
+    R->>P: deleteImage({ id, kind, seq, file })
+    P->>M: tool:deleteImage
+    M->>ST: isSafeId(id, 院校白名单)
+    M->>ST: deleteStems(id, kind, seq)
+    ST-->>M: stem 候选（seq=1 含旧命名）
+    M->>M: 传了 file → 收敛到该文件的 stem
+    M->>ST: matchStems(readdirSync(dir), targets)
+    ST-->>M: 命中文件名（含 .tmp 残留）
+    M->>M: 兜底断言：真实路径仍在 uni-images 内
+    M->>RB: shell.trashItem(abs)（★ 非 unlinkSync）
+    M-->>R: { ok, deleted[], failed[] }
+    R->>P: getStatus()
+    P->>M: tool:getStatus
+    M-->>R: 列表重扫，删掉的条目消失
+    end

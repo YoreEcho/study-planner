@@ -1,0 +1,59 @@
+# 院校图片裁切工具 · 独立打包配置（V4）
+#
+# 为什么要独立打成 exe 而不是「目录 + 复用主应用 exe」：
+#   实测（2026-10-03）Electron 33 在 **packaged 态**（resources/app.asar 存在）下
+#   **完全忽略位置参数** —— 启动 `学习计划助手.exe <目录>` 加载的仍是它自己的 app.asar，
+#   `default_app.asar`（唯一解析 argv[1] 的组件）根本不参与。
+#   所以主应用 packaged 后无法再当 bootloader，必须让裁切工具自带 runtime。
+#
+# 产物落点：../release-cropper/win-unpacked/（随主应用仓库一起发布）
+#   → 由主应用 electron-builder.yml 的 extraResources 收进同一个安装包的
+#     resources/uni-image-cropper/ 目录。
+appId: com.foreecho.uniimagecropper
+productName: 院校图片裁切工具
+# ★ 本项目零第三方依赖、没有 node_modules/，electron-builder 无法从依赖推断 Electron 版本
+#   （会报 "Cannot compute electron version from installed node modules"）。
+#   这里显式钉住，**必须与主应用 study-planner 的 electron 版本一致**：
+#   主应用带的是它自己那份 runtime 之外的独立副本，版本不同会导致行为差异。
+electronVersion: 33.4.11
+directories:
+  output: ../release-cropper
+  buildResources: .
+asar: true
+# ★ 只打包运行时真正需要的文件：test/ docs/ 图片上传/ 备份 zip/ _tmp-e2e/
+#   全部是开发资产（含一张 4.6MB 的 png 与两个 150KB 备份包），带进安装包纯浪费体积。
+files:
+  - package.json
+  - main.js
+  - preload.js
+  - renderer.js
+  - index.html
+  - styles.css
+  - lib/**
+# ★★ 种子院校库随包兜底（V4 打包布局变更的治本修复，缺它「主应用从未运行过」时左栏必为 0 所）
+#
+# 为什么必须打进来：
+#   本工具被主应用塞进同一个安装包的 resources/uni-image-cropper/ 下，
+#   源码态「主应用与本工具父子目录（../public、../dist）」的假设在包内**已失效**，
+#   包内读不到主应用的 public/ 或 dist/ 种子库。
+#   而主应用启动过一次才会把种子物化到 %APPDATA%/study-planner/data/，
+#   所以「用户先双击本工具、主应用从未运行」→院校清单读不出 → 左栏空白且保存必然失败。
+#
+# 为什么落在 resources/ 而不是 app.asar 里：
+#   asar 是打包归档，`__dirname` 指向它内部，从里面 join 不到包外的兄弟目录；
+#   extraResources 落到 asar 外层的 resources/，主进程用 process.resourcesPath 取。
+extraResources:
+  - from: ../public
+    to: seed
+    filter:
+      - universities*.json
+win:
+  # 裁切工具界面全深色、无图标素材，沿用 Electron 默认图标即可，
+  # 不去引用主应用的 build/icon.ico（它在 study-planner/ 下，不在本项目）。
+  target:
+    - target: dir          # 只要目录形态的 win-unpacked，不要再套一层 NSIS
+      arch: [x64]
+# 主应用安装包已含完整 Electron runtime，裁切工具自己那份用于「独立启动」语义
+# （双击即可用、不依赖主应用），体积换独立性。
+npmRebuild: false
+buildDependenciesFromSource: false

@@ -550,7 +550,7 @@ function doDist() {
     [
       path.join('node_modules', 'electron-builder', 'out', 'cli', 'cli.js'),
       '--projectDir',
-      path.join('..', 'uni-image-cropper'),
+      path.join('uni-image-cropper'),
       '--win',
       'dir',
       '--x64',

@@ -1,0 +1,88 @@
+classDiagram
+    class CropMath {
+        <<module>> lib/cropMath.js（纯函数，零依赖）
+        +EMBLEM_RATIO number
+        +PHOTO_RATIO number
+        +initialCrop(natW, natH, ratio) Crop
+        +clampCrop(crop, natW, natH) Crop
+        +resizeCrop(anchor, pointer, view, ratio, minSrc, natW, natH) Crop
+        +dispToSrc(p, view) Point
+        +visibleHandles(rect, shape) Handle[]
+        +shapeOf(kind) string
+        +maskAlphas(strength) MaskAlphas
+    }
+    class SaveTarget {
+        <<module>> lib/saveTarget.js（纯函数，零依赖）
+        +USER_IMAGE_EXTS string[]
+        +isSafeId(id, knownIds) boolean
+        +normalizeExt(ext, kind) string
+        +stemOf(fileName) string
+        +resolveSaveTarget(dir, id, kind, ext, knownIds, seq) SavePath
+        +nextPhotoSeq(fileNames, id) number
+        +deleteStems(id, kind, seq) string[]
+        +matchStems(fileNames, stems) string[]
+    }
+    class AutoCrop {
+        <<module>> lib/autoCrop.js（渲染层「自动框选」+ batch-emblem.js 共用）
+        +alphaFromImage(rgba, width, height, opts) Uint8Array
+        +autoCrop(alpha, width, height, opts) Crop
+    }
+    class SavePath {
+        <<数据结构：落盘目标>>
+        +string stem
+        +string ext
+        +string target
+    }
+    class Crop {
+        <<数据结构：源图 natural 坐标框>>
+        +number x
+        +number y
+        +number w
+        +number h
+    }
+    class MainProcess {
+        <<main.js 主进程>>
+        +handleCropImgRequest(request) Response
+        +scanStatus() StatusById
+        +tool:getUniversities() University[]
+        +tool:getStatus() Status
+        +tool:pickImage() PickResult
+        +tool:saveCrop(payload) SaveResult
+        +tool:deleteImage(payload) DeleteResult
+        +tool:openDir() OpenResult
+        +tool:getConfig() Config
+    }
+    class PreloadBridge {
+        <<preload.js contextBridge>>
+        +window.cropper.getUniversities()
+        +window.cropper.getStatus()
+        +window.cropper.pickImage()
+        +window.cropper.saveCrop(payload)
+        +window.cropper.deleteImage(payload)
+        +window.cropper.openDir()
+        +window.cropper.getPathForFile(file)
+        +window.cropper.toCropUrl(absPath)
+    }
+    class Renderer {
+        <<renderer.js 渲染层>>
+        +loadFromPath(absPath, name) void
+        +draw() void
+        +save() void
+        +renderSavedList() void
+        +deleteSaved(item) void
+        +refreshStatus() void
+    }
+    class FS {
+        <<磁盘 %APPDATA%/study-planner/uni-images>>
+        +id-emblem.ext
+        +id-photo-N.ext
+    }
+
+    Renderer --> CropMath : 坐标换算 / 比例锁定
+    Renderer --> PreloadBridge : window.cropper.*
+    PreloadBridge --> MainProcess : ipcRenderer.invoke
+    MainProcess --> SaveTarget : id 净化 / 路径解析 / stem 匹配
+    MainProcess --> FS : 原子写 / trashItem 删除
+    MainProcess ..> SavePath : 返回落盘目标
+    CropMath ..> Crop : initialCrop / resizeCrop 返回
+    AutoCrop ..> Crop : autoCrop 返回（批量脚本）

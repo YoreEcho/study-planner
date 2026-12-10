@@ -136,7 +136,7 @@ describe('T1b findCropperExe：在目录里定位裁切工具自带的 exe', () 
   })
 })
 
-describe('T2 resolveCropperDir 四级兜底', () => {
+describe('T2 resolveCropperDir 五级兜底', () => {
   it('① pref（用户记住的路径）优先于同级目录', () => {
     const pref = makeTempDir(true)
     const { root, appDir } = makeApp()
@@ -168,6 +168,17 @@ describe('T2 resolveCropperDir 四级兜底', () => {
 
     const got = resolveCropperDir({ appPath: appDir, prefPath: null, exists: fs.existsSync, resourcesPath: '' })
     expect(got.source).toBe('sibling')
+    expect(got.exists).toBe(true)
+  })
+
+  it('② bundled：仓库内置目录（appPath 子目录）优先于同级命中', () => {
+    const { root, appDir } = makeApp()
+    const bundled = makeCropperDirIn(appDir) // 仓库内 uni-image-cropper/
+    makeCropperDirIn(appsOf(root)) // 旧布局的兄弟目录同时存在
+
+    const got = resolveCropperDir({ appPath: appDir, prefPath: null, exists: fs.existsSync, resourcesPath: '' })
+    expect(got.source).toBe('bundled')
+    expect(got.path).toBe(bundled)
     expect(got.exists).toBe(true)
   })
 
@@ -420,8 +431,9 @@ describe('T5 resolveElectronExe', () => {
 
   it('process.execPath 被否决时回落到 study-planner 的 electron.exe', () => {
     const installRoot = makeTempDir(false)
-    const cropperDir = path.join(installRoot, CROPPER_DIR_NAME)
-    const nested = path.join(installRoot, 'study-planner', 'node_modules', 'electron', 'dist')
+    const appDir = path.join(installRoot, 'study-planner')
+    const cropperDir = path.join(appDir, CROPPER_DIR_NAME)
+    const nested = path.join(appDir, 'node_modules', 'electron', 'dist')
     fs.mkdirSync(cropperDir, { recursive: true })
     fs.mkdirSync(nested, { recursive: true })
     const fallbackExe = path.join(nested, 'electron.exe')

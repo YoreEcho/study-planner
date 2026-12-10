@@ -37,7 +37,7 @@ import { app, dialog, BrowserWindow } from 'electron'
 import type { CropperLaunchResult, CropperPathInfo } from '../src/types'
 import { readUiPrefs } from './uiPrefs'
 
-/** 裁切工具的目录名（与本应用同级部署） */
+/** 裁切工具的目录名（dev 随仓库内置，packaged 落在 resources 同级） */
 export const CROPPER_DIR_NAME = 'uni-image-cropper'
 /** 判定依据（源码目录形态）：存在 main.js（package.json 的 main 指向它） */
 export const CROPPER_ENTRY = 'main.js'
@@ -118,16 +118,17 @@ export function looksLikeCropperDir(dir: string, exists: (p: string) => boolean 
 }
 
 /**
- * 四级兜底解析裁切工具目录，第一个「存在 && 是裁切工具」者胜出。
+ * 五级兜底解析裁切工具目录，第一个「存在 && 是裁切工具」者胜出。
  *
  *   ① pref      —— 用户手动指定过（ui-prefs.cropperPath），跨 dev / packaged 都最可靠
- *   ② sibling   —— app.getAppPath() 的同级（dev 态直接命中）
- *   ③ resources —— packaged 态：app.asar 的上两级 = 安装根目录；或 resourcesPath 的同级
- *   ④ none      —— 全部失败，界面引导手动指定
+ *   ② bundled   —— dev 态：工具随仓库内置于 appPath/uni-image-cropper/
+ *   ③ sibling   —— packaged 态：app.getAppPath() 的同级 = resources/uni-image-cropper/
+ *   ④ resources —— packaged 态：app.asar 的上两级 = 安装根目录；或 resourcesPath 的同级
+ *   ⑤ none      —— 全部失败，界面引导手动指定
  *
  * ★ V4 起 packaged 态**不再需要用户手动指定**：electron-builder 把裁切工具打好的
  *   `win-unpacked` 收进安装包 `resources/uni-image-cropper/`，而 packaged 态
- *   `app.getAppPath()` = `<安装根>/resources/app.asar`，于是规则② 的
+ *   `app.getAppPath()` = `<安装根>/resources/app.asar`，于是规则③ 的
  *   `path.resolve(appPath, '..', 'uni-image-cropper')` 正好命中该目录。
  *   「手动指定」退化为兜底（用户把工具挪走、或换用绿色版布局时才有意义）。
  */
@@ -144,14 +145,21 @@ export function resolveCropperDir(opts: ResolveOptions = {}): CropperPathInfo {
     return { path: prefPath, source: 'pref', exists: true }
   }
 
-  // ② 同级目录：dev 态是项目根的同级；packaged 态正好是 resources/uni-image-cropper
+  // ② 仓库内置目录：dev 态工具位于 appPath/uni-image-cropper/
+  //    （packaged 态 app.asar 内不会有这个真实目录，自然落空）
+  const bundled = path.resolve(appPath, CROPPER_DIR_NAME)
+  if (exists(bundled) && looksLikeCropperDir(bundled, exists)) {
+    return { path: bundled, source: 'bundled', exists: true }
+  }
+
+  // ③ 同级目录：packaged 态正好是 resources/uni-image-cropper
   //   （app.getAppPath() = resources/app.asar，其上 = resources/）
   const sibling = path.resolve(appPath, '..', CROPPER_DIR_NAME)
   if (exists(sibling) && looksLikeCropperDir(sibling, exists)) {
     return { path: sibling, source: 'sibling', exists: true }
   }
 
-  // ③ packaged 态的另两条等价路径：app.asar 的上两级 = 安装根目录；或直接用 resourcesPath 的同级
+  // ④ packaged 态的另两条等价路径：app.asar 的上两级 = 安装根目录；或直接用 resourcesPath 的同级
   const fromAppPath = path.resolve(appPath, '..', '..', CROPPER_DIR_NAME)
   if (exists(fromAppPath) && looksLikeCropperDir(fromAppPath, exists)) {
     return { path: fromAppPath, source: 'resources', exists: true }
@@ -195,7 +203,7 @@ export function resolveElectronExe(
   const appPath = opts.appPath ?? app.getAppPath()
   const candidates = [
     process.execPath,
-    path.join(cropperDir, '..', 'study-planner', 'node_modules', 'electron', 'dist', 'electron.exe'),
+    path.join(cropperDir, '..', 'node_modules', 'electron', 'dist', 'electron.exe'),
     path.join(appPath, 'node_modules', 'electron', 'dist', 'electron.exe')
   ]
   for (const c of candidates) {

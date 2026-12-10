@@ -1113,9 +1113,11 @@ const SettingsView: React.FC<SettingsViewProps> = ({
     const from =
       cropperPath.source === 'pref'
         ? '你指定的目录'
-        : cropperPath.source === 'sibling'
-          ? '与应用同级'
-          : '安装目录'
+        : cropperPath.source === 'bundled'
+          ? '随仓库内置'
+          : cropperPath.source === 'sibling'
+            ? '与应用同级'
+            : '安装目录'
     return `${from}：${cropperPath.path}`
   }, [cropperPath])
 
