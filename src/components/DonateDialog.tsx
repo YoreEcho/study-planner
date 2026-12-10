@@ -5,9 +5,9 @@
  *  1. 安装完成后首次启动（NSIS 落 `.fresh-install` 标记 → 主进程 consume → App.tsx 弹出）；
  *  2. 设置页「常规」页签的「支持作者」卡片（随时可再打开）。
  *
- * ★ 二维码走 vite 静态导入打进产物（src/assets/donate-qr.jpg）——
- *   与院校图 / 主题图（userData + IPC 读取）不同，它是应用自带资源，
- *   不依赖任何用户数据，放进 asar 才是正确归属。
+ * ★ 图片走 vite 静态导入打进产物（src/assets/donate-qr.jpg）——
+ *   与院校图 / 主题图（userData + IPC 读取）不同，它是应用自带资源。
+ *   公开仓库版本只保留中性占位图，不放个人收款码。
  * ★ C1 无涉：不新增 Settings 数据字段；「是否已弹」由安装器标记文件驱动，
  *   不落 ui-prefs.json。
  */
@@ -46,13 +46,13 @@ export default function DonateDialog({ open, onClose, fromInstall = false }: Don
       <DialogContent sx={{ pb: 0 }}>
         <Box sx={{ fontSize: 13.5, color: 'text.secondary', mb: 1.5 }}>
           {fromInstall
-            ? '如果这个应用对你的学习规划有帮助，欢迎请作者喝一杯 —— 二维码见下，微信扫一扫即可。'
-            : '如果这个应用帮到了你，欢迎请作者喝一杯 —— 微信扫一扫即可，金额随意，心意最重要。'}
+            ? '如果这个应用对你的学习规划有帮助，欢迎在仓库点 star 或提交反馈。开源版本不附带个人收款码。'
+            : '如果这个应用帮到了你，欢迎在仓库点 star 或提交反馈。开源版本不附带个人收款码。'}
         </Box>
         <Box
           component="img"
           src={qrUrl}
-          alt="微信赞赏码"
+          alt="开源版本占位图（未附带收款码）"
           sx={{
             display: 'block',
             width: '100%',
@@ -64,7 +64,7 @@ export default function DonateDialog({ open, onClose, fromInstall = false }: Don
           }}
         />
         <Box sx={{ fontSize: 12, color: 'text.disabled', mt: 1, textAlign: 'center' }}>
-          微信扫一扫 · 打赏完全自愿，不影响任何功能
+          公开仓库不收录个人收款信息 · 不影响任何功能
         </Box>
       </DialogContent>
       <DialogActions sx={{ px: 3, pb: 2 }}>
