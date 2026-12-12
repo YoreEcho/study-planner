@@ -45,7 +45,7 @@ import SyncIcon from '@mui/icons-material/Sync'
 import LockIcon from '@mui/icons-material/Lock'
 import AddIcon from '@mui/icons-material/Add'
 import CloseIcon from '@mui/icons-material/Close'
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline'
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined'
 import type {
   DisciplineTier,
   NewUniversityInput,
@@ -258,7 +258,7 @@ const BrandFieldEditor: React.FC<{
             void commit()
           }
         }}
-        inputProps={{ style: { fontFamily: 'monospace', fontSize: 11 } }}
+        slotProps={{ htmlInput: { style: { fontFamily: 'monospace', fontSize: 11 } } }}
         sx={{
           width: 96,
           flex: '0 0 auto',
@@ -1265,7 +1265,7 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
                             onChange={(e) => {
                               void handleToggleRotation(uni.id, e.target.checked)
                             }}
-                            inputProps={{ 'aria-label': `${uni.name} 参与每日轮换` }}
+                            slotProps={{ input: { 'aria-label': `${uni.name} 参与每日轮换` } }}
                           />
                         </span>
                       </Tooltip>

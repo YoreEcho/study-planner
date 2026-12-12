@@ -7,8 +7,6 @@
  * 识别中：LinearProgress（绑 ocr:progress）+ [取消]（ocr:cancel → worker.terminate → extractDoc reject('已取消') 静默回步骤①）
  */
 import React, { useEffect, useMemo, useRef, useState } from 'react'
-// React 19 起 JSX 命名空间不再全局声明，需显式从 react 取类型
-import type { JSX } from 'react'
 import Dialog from '@mui/material/Dialog'
 import DialogTitle from '@mui/material/DialogTitle'
 import DialogContent from '@mui/material/DialogContent'
@@ -33,7 +31,7 @@ import ListItem from '@mui/material/ListItem'
 import Divider from '@mui/material/Divider'
 import UploadFileIcon from '@mui/icons-material/UploadFile'
 import EditIcon from '@mui/icons-material/Edit'
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline'
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined'
 import VisibilityIcon from '@mui/icons-material/Visibility'
 import RefreshIcon from '@mui/icons-material/Refresh'
 import type { EntryType, ExtractedSchedule, OcrProgressEvent, PlanEntry, PlanInput, Weekday } from '../types'
@@ -86,7 +84,7 @@ const TYPE_OPTIONS: { value: EntryType; label: string }[] = [
 ]
 
 /** 置信度徽标三档 */
-function ConfidenceChip({ value }: { value: number }): JSX.Element {
+function ConfidenceChip({ value }: { value: number }): React.JSX.Element {
   const level = value >= 0.8 ? '高' : value >= CONF_THRESHOLD ? '中' : '低'
   const color = value >= 0.8 ? 'success' : value >= CONF_THRESHOLD ? 'info' : 'warning'
   return (
@@ -812,7 +810,7 @@ const ImportWizard: React.FC<ImportWizardProps> = ({ open, existingPlans, onClos
                       setRows((rs) => rs.map((row) => (row.tempId === r.tempId ? { ...row, checked: e.target.checked } : row)))
                     }
                     size="small"
-                    inputProps={{ 'aria-label': `取消导入「${r.title}」` }}
+                    slotProps={{ input: { 'aria-label': `取消导入「${r.title}」` } }}
                   />
                   <IconButton
                     size="small"

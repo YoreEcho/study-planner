@@ -1046,7 +1046,7 @@ const App: React.FC = () => {
           onClose={() => setSettingsOpen(false)}
           maxWidth="xl"
           fullWidth
-          PaperProps={{ sx: { height: '88vh' } }}
+          slotProps={{ paper: { sx: { height: '88vh' } } }}
         >
           <DialogTitle>设置</DialogTitle>
           {/* ★★ Paper 高度只给到 Dialog 一层，DialogContent 内还有一层内容区。

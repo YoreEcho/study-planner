@@ -69,8 +69,7 @@ const TermSettingsPanel: React.FC<TermSettingsPanelProps> = ({ defaultTerm, onSn
             size="small"
             value={startDate}
             onChange={(e) => setStartDate(e.target.value)}
-            InputLabelProps={{ shrink: true }}
-            inputProps={{ max: '2999-12-31' }}
+            slotProps={{ inputLabel: { shrink: true }, htmlInput: { max: '2999-12-31' } }}
           />
           <TextField
             select
