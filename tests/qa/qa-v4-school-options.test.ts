@@ -28,7 +28,16 @@ const PUBLIC_DIR = path.resolve(REPO_ROOT, 'public')
 function readLib(code: string): UniversityLibrary {
   return JSON.parse(fs.readFileSync(path.resolve(PUBLIC_DIR, `universities-${code}.json`), 'utf-8')) as UniversityLibrary
 }
-const namesOf = (code: string): string[] => (readLib(code).universities as University[]).map((u) => u.name)
+/** 按专业码缓存校名列表：本文件多处做 O(院校数 × 专业数) 的重名比对，
+ *  每次重读 JSON 在 vitest 3 的并行度下会把单用例顶过 5s 默认超时。 */
+const namesCache = new Map<string, string[]>()
+const namesOf = (code: string): string[] => {
+  const hit = namesCache.get(code)
+  if (hit) return hit
+  const names = (readLib(code).universities as University[]).map((u) => u.name)
+  namesCache.set(code, names)
+  return names
+}
 
 /**
  * 全部专业码（与 public/disciplines.json 的 enabled 条目一致）。
