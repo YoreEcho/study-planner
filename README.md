@@ -61,13 +61,21 @@ CI（`.github/workflows/ci.yml`）在 `windows-latest` 上依次执行 `npm ci �
 
 某些由旧 Go runtime 编译的原生 exe（`esbuild 0.21.x`、`app-builder`）在 **D 盘原位启动即崩**
 （`fatal error: winmm.dll not found`），而同一文件拷到 C 盘就正常。脚本会逐个探测工具、
-必要时拷到系统临时目录再执行，并把打包输出目录放到 C 盘规避 NSIS 收尾失败。
+必要时拷到系统临时目录再执行，并把打包输出目录与子进程临时目录挪到可写位置规避 NSIS 收尾失败。
 
 ```bash
 npm run build:d-drive    # 等价 build，带原生工具规避
 npm run test:d-drive     # 等价 test，带隔离 tmpdir
-npm run dist:d-drive     # 等价 dist
+npm run dist:d-drive     # 等价 dist（含 cropper + NSIS）
 ```
+
+`dist:d-drive` 里还有两个**必须由脚本固定**的参数，手工执行时容易漏：
+
+- `--config.npmRebuild=false`：否则 `@electron/rebuild` 会拿 `node_modules/canvas` 走 node-gyp，
+  没装 Visual Studio 的机器直接报 `Could not find any Visual Studio installation`，与打包本身无关却会阻断整条链。
+- 输出目录与子进程 `TMP/TEMP` 都指向 `SP_DIST_TMP`（默认 `os.tmpdir()`）。若本机 `%TEMP%` 被安全策略拦截，
+  原生子进程会在其中 `mkdir` 报 `Access is denied`，或更糟——静默安装返回 0 但装出空目录。
+  此时用 `SP_DIST_TMP=<可写目录> npm run dist:d-drive`。
 
 > 这组命令是**开发机环境适配**，不是发布流程的一部分。项目不在 D 盘、或用 Linux/macOS 时，
 > 直接用第 1 组通用命令，不要依赖这些变体。
@@ -85,7 +93,7 @@ OCR 训练数据由 `@tesseract.js-data/chi_sim` 生成，不随仓库提交。
 
 ## 已知限制与验证状态
 
-- **榜单同步写盘（原 P0）**：生产代码已改为写入 `userData/data/` 覆盖层，种子保持只读；已补充 packaged 态自动化模拟测试（`tests/data/ranking-packaged.test.ts`），覆盖「写覆盖层、种子零改动、读取链切换」。**真实 NSIS 安装包的人工冒烟仍待执行**（清单见 `docs/release-checklist-windows.md`），完成前不宣称安装包实测通过。
+- **榜单同步写盘（原 P0）**：生产代码已改为写入 `userData/data/` 覆盖层，种子保持只读；已补充 packaged 态自动化模拟测试（`tests/data/ranking-packaged.test.ts`），覆盖「写覆盖层、种子零改动、读取链切换」。**真实 NSIS 安装包的人工冒烟仍待执行**（清单见 `docs/release-checklist-windows.md`，§0.2 记有 2026-12-12 的实测结果：打包链已跑通、产物内容已核对、卸载保留数据已验证；安装/升级/核心功能冒烟尚未执行），完成前不宣称安装包实测通过。
 - 软科榜单同步依赖第三方站点结构，站点改版可能导致解析失败；读取与写入两侧都有结构校验，失败时保留原文件并给出可读错误（离线夹具见 `tests/fixtures/ranking/`）。
 - 数据文件带 `schemaVersion`：高于应用支持的版本会被直接拒绝并提示升级，避免旧代码误解析新格式后写坏数据。
 - **导入资源边界**（`electron/parser/limits.ts`）：单文件 ≤ 40 MB、xlsx ≤ 12 个工作表且每表 ≤ 3000 行、PDF ≤ 200 页、文档文本 ≤ 20000 行、单次 OCR 识别 ≤ 90 秒。超限给可读提示，不做静默截断（截断会悄悄丢课程）。

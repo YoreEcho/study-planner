@@ -80,6 +80,25 @@ function toolDir() {
 }
 
 /**
+ * 打包输出目录与子进程临时目录的根。
+ *
+ * 默认 `os.tmpdir()`。但 2026-12-12 实测到一种环境：%TEMP% 被安全策略拦截后，
+ * **原生子进程**（app-builder、NSIS 的 setup.exe）在其中 mkdir 报 `Access is denied`，
+ * 表现为三种互相矛盾的假象 ——
+ *   ① `dist:cropper` 阶段 `mkdir …\win-unpacked: Access is denied`；
+ *   ② 同样的输出目录换到 D 盘工作区就正常（所以不是「D 盘不能打包」）；
+ *   ③ 静默安装 `setup.exe /S` 在默认 %TEMP% 下 exit 2，改 TMP 后又变成
+ *      **exit 0 但 $INSTDIR 是空目录**（解压失败却返回成功，最难查的一种）。
+ * 排查成本很高，故留一个显式开关：`SP_DIST_TMP=<可写目录>`。
+ */
+function distTmpRoot() {
+  const override = process.env.SP_DIST_TMP
+  const d = override ? path.resolve(override) : os.tmpdir()
+  fs.mkdirSync(d, { recursive: true })
+  return d
+}
+
+/**
  * 确保有一个「能在当前环境正常运行」的 exe 副本。
  *
  * @param srcPath 原始 exe 路径（D 盘）
@@ -525,25 +544,32 @@ function doDist() {
     packEnv.USE_SYSTEM_7ZA = 'true'
     packEnv.PATH = `${sevenZipDir}${path.delimiter}${process.env.PATH ?? ''}`
   }
+  // ★ 子进程的 TMP/TEMP 一并指向打包临时根：NSIS 的 BUILD_UNINSTALLER 阶段会**执行**
+  //   临时 setup.exe，那份 exe 自己也要解压到 %TMP%。只改输出目录不改 TMP，
+  //   会得到「makensis code=0 但 electron-builder exit 2」这种半截失败。
+  const tmpRoot = distTmpRoot()
+  packEnv.TMP = tmpRoot
+  packEnv.TEMP = tmpRoot
+  console.log(`[d-drive] 打包临时根：${tmpRoot}${process.env.SP_DIST_TMP ? '（SP_DIST_TMP 覆盖）' : ''}`)
 
   // ★ 打包前先清空两个输出目录（避免 EnsureEmptyDir 与占用者抢文件）
-  const outDir = path.join(os.tmpdir(), `eb-out-${version.replace(/\./g, '')}`)
+  const outDir = path.join(tmpRoot, `eb-out-${version.replace(/\./g, '')}`)
   cleanOutDir(outDir, 'NSIS 输出目录')
 
   // 3) 裁切工具（独立 Electron 应用，产物进 release-cropper/win-unpacked）
   //    ⚠️ 裁切工具的 electron-builder 也要过 app-builder / 7za 的坑
   //
-  // ★★ 输出目录也放 C 盘（2026-10-27 实测）★★
+  // ★★ 输出目录不放 release-cropper/（2026-10-27 实测）★★
   //   D 盘的 `release-cropper/win-unpacked` 里可能残留**被进程持句柄**的
   //   `resources/app.asar`（上次打包中途失败的残骸）。该文件无法删除 →
   //   electron-builder 的 EnsureEmptyDir 删不掉 → ERR_ELECTRON_BUILDER_CANNOT_EXECUTE。
   //   实测该文件「可共享读打开、不可独占打开」→ 有进程持共享读句柄，
   //   且不是残留的 app-builder 进程（进程列表里找不到）。
-  //   → 干脆**不碰那个目录**：输出到 C 盘，打完再整体搬回 D 盘。
-  const cropperOut = path.join(os.tmpdir(), `eb-cropper-${version.replace(/\./g, '')}`)
+  //   → 干脆**不碰那个目录**：先输出到临时根，打完再整体搬回 D 盘。
+  const cropperOut = path.join(tmpRoot, `eb-cropper-${version.replace(/\./g, '')}`)
   cleanOutDir(cropperOut, '裁切工具输出目录（C 盘）')
   fs.mkdirSync(cropperOut, { recursive: true })
-  console.log(`[d-drive] 裁切工具输出目录（C 盘，绕开 D 盘被锁目录）：${cropperOut}`)
+  console.log(`[d-drive] 裁切工具输出目录（独立于 release-cropper/，绕开被锁目录）：${cropperOut}`)
 
   run(
     NODE,
@@ -587,9 +613,10 @@ function doDist() {
   }
 
   // 4) 主安装包：NSIS
-  //    输出目录放 C 盘（NSIS 收尾在 D 盘会 exit 2）
+  //    输出目录与子进程 TMP 都用 distTmpRoot()（历史上 D 盘直出会 exit 2；
+  //    而 2026-12-12 又实测到 %TEMP% 被拦时同样 exit 2 —— 两处都绕开）
   fs.mkdirSync(outDir, { recursive: true })
-  console.log(`[d-drive] electron-builder 输出目录（C 盘，绕开 NSIS 收尾 exit 2）：${outDir}`)
+  console.log(`[d-drive] electron-builder 输出目录（绕开 D 盘直出 / %TEMP% 被拦两种 exit 2）：${outDir}`)
 
   run(
     NODE,
@@ -597,6 +624,11 @@ function doDist() {
       path.join('node_modules', 'electron-builder', 'out', 'cli', 'cli.js'),
       '--win',
       'nsis',
+      // ★ 必须跳过原生模块重建：@electron/rebuild 会拿 node_modules/canvas 走 node-gyp，
+      //   本机没有 Visual Studio 就直接报「Could not find any Visual Studio installation」
+      //   —— 这个报错与打包本身无关，却会阻断整条链。canvas 只在开发期用到，
+      //   运行时不加载，故跳过重建是安全的（2026-12-12 实测）。
+      '--config.npmRebuild=false',
       '--config.directories.output',
       outDir
     ],
