@@ -22,6 +22,10 @@ _tmp-*/
 # ★ vitest 全量跑必须单独隔离 os.tmpdir()（多实例争用会造成约 40 个用例假红），
 #   隔离目录由 mkdir -p .vtmp 建立，测试完即删。别让它出现在 git status 里。
 .vtmp/
+# ★ 同上思路：本机 %TEMP% 被拦时，npm ci / vitest / electron-builder 都要把
+#   TMP/TEMP 指到仓库内可写目录（.npm-tmp、.tmp）。都是临时产物，别入库。
+.npm-tmp/
+.tmp/
 # ★ QA 硬检验（新增一个测试专业 → 全量重跑 → 删掉）用的隔离副本目录。
 #   它是 public/ 与 docs/ 的**临时拷贝**，不是构建依赖也不是设计文档。
 .f-sandbox/
