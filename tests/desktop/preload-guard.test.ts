@@ -196,11 +196,26 @@ describe('V4.28 · 真实白名单内容验证（从 electron/preload.ts 抓真�
   const eventList = extractPreloadList(preloadSrc, 'EVENT_CHANNELS')
   const v3EventList = extractPreloadList(preloadSrc, 'V3_EVENT_CHANNELS')
 
-  it('C2 计数在行为层也钉一遍：INVOKE 25 / V3_INVOKE 52 / EVENT 3 / V3_EVENT 6', () => {
-    expect(invokeList).toHaveLength(25)
-    expect(v3InvokeList).toHaveLength(52)
-    expect(eventList).toHaveLength(3)
-    expect(v3EventList).toHaveLength(6)
+  /**
+   * 计数哨兵（**不是**权威校验，权威在 `tests/qa/qa-channel-parity.test.ts` 的集合比对）。
+   *
+   * 为什么写成对象整体比对而不是四条 `toHaveLength`：分开断言时，失败信息只是
+   * 「expected 26 to be 25」，读者还得自己翻是哪一组变了；整体比对会直接给出
+   * `{INVOKE: 26, V3_INVOKE: 52, …} vs {INVOKE: 25, …}`，一眼看出变化发生在哪个桶。
+   *
+   * 提醒：这四个数字**允许**因为增删通道而变，但改数字之前必须先让 parity 测试全绿
+   * —— 否则就只是把护栏调教成它想看到的答案。
+   */
+  it('C2 计数哨兵：INVOKE 25 / V3_INVOKE 52 / EVENT 3 / V3_EVENT 6', () => {
+    expect(
+      {
+        INVOKE: invokeList.length,
+        V3_INVOKE: v3InvokeList.length,
+        EVENT: eventList.length,
+        V3_EVENT: v3EventList.length
+      },
+      'preload 通道数发生变化：先确认 qa-channel-parity 全绿，再同步本处与 qa-v2-ipc 的冻结名单'
+    ).toEqual({ INVOKE: 25, V3_INVOKE: 52, EVENT: 3, V3_EVENT: 6 })
   })
 
   it('真实清单构造的 api：plan:list（冻结区）被放行', async () => {

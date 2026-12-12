@@ -77,6 +77,8 @@ npm run dist:d-drive     # 等价 dist
 `dist` 只负责产出文件，**不等于验收通过**。每次发布按下表逐项打勾：
 [`docs/release-checklist-windows.md`](docs/release-checklist-windows.md)
 （全新安装、覆盖升级、安装目录权限、裁切工具、离线启动、卸载后数据保留、核心功能冒烟、异常与安全）。
+清单 §0.1 另有**覆盖矩阵**：区分「可用脚本验」「逻辑层已有测试覆盖」「只能人工点」三类，
+用来判断某个未勾选项到底是「没跑」还是「跑不了」。
 
 `.npmrc` 指向 npmmirror.com 国内镜像，便于国内构建；外部贡献者可删除该文件，自行保证依赖可达。
 OCR 训练数据由 `@tesseract.js-data/chi_sim` 生成，不随仓库提交。
@@ -90,7 +92,8 @@ OCR 训练数据由 `@tesseract.js-data/chi_sim` 生成，不随仓库提交。
 - OCR 对图片质量敏感，复杂版式可能静默降级，建议配合裁切工具使用。
 - 打包产物仅覆盖 Windows x64 NSIS；无自动更新机制。
 - 阶段性取证截图与 JSON 不作为构建依赖，按 `.gitignore` 排除。
-- 渲染层可调用的 IPC 通道由 `electron/preload.ts` 白名单 + `tests/qa/qa-channel-parity.test.ts` 双重守护；新增通道若只改一侧，测试会直接失败。
+- 渲染层可调用的 IPC 通道由 `electron/preload.ts` 白名单 + `tests/qa/qa-channel-parity.test.ts` 双重守护；新增通道若只改一侧，测试会直接失败。白名单**刻意不抽成共享常量**：守卫的价值来自「白名单」与「handler 注册」两处独立来源互相印证，合并成一个来源会让这条测试退化成同义反复。
+- 数据来源台账（`docs/data-provenance.md`）中**可机器判定**的部分由 `tests/data/data-provenance.test.ts` 校验（来源字段完整、`verified` 必须带链接与核验日期、待发布榜单不得填发布日）。台账里剩下的缺口是不可自动补的：第三方排名的再分发许可需逐家谈，不做臆断填写。
 
 ## 数据来源声明
 

@@ -9,7 +9,14 @@
 | --- | --- | --- | --- | --- | --- |
 | `public/disciplines.json` | 9 个专业的目录（代码、名称、收录口径 `rankingPolicy`、UI 文案） | `version`（如 `2026.11-r4`） | `updatedAt` | 顶层 `source`（见下方说明） | 手工维护 |
 | `public/universities-<code>.json` | 各专业的院校库（档位、校名、画像、前沿方向、轮播规则） | `version` / `libRevision` / `revision` | `updatedAt` | 顶层 `source`，逐数据集分 `discipline` / `qs` / `ruanke` 等键 | 手工维护 + 设置页导入 JSON |
-| `public/university-photos.json` | 院校背景图元数据 | — | — | 无（图片为本地生成/裁切产物） | 裁切工具产出 |
+| `public/university-photos.json` | 院校背景图与校徽的**取图参考**（20 所院校：20 条背景 + 20 条校徽，共 40 条） | — | — | 逐条 `sources[]`，每条含 `url` / `attribution` / `license` | 手工维护 |
+
+> **关于院校图片**（2026-12-12 实测核对，纠正本文件早期表述）：仓库内**不含**任何院校图片，
+> `public/` 下只有 `icon.png` 与 `src/assets/donate-qr.jpg`。院校图片由用户放在
+> `userData/uni-images/`（命名约定 `<universityId>-photo[-N].<ext>` / `<universityId>-emblem.<ext>`），
+> 主进程 `electron/universityImage.ts` 只读本地、**绝不联网**。
+> 因此 `university-photos.json` 是「去哪找图」的索引，不是随包分发的素材；
+> 40 条记录（20 校 × 背景/校徽）均带 `attribution` 与 `license`，覆盖率 100%。
 | `public/discipline-rankings.json` | 软科三榜排名证据库（院校库「国内排名」口径的唯一依据） | `schemaVersion` + `version`（如 `2026.10-r3`） | `updatedAt` | 顶层 `sources`（`gras2026` / `bcmr2026` / `bcsr2025`，含 `url`、`publishedAt`、`usage`；同步后追加 `lastFetchedAt`） | 手工维护 + 设置页「同步院校数据」（联网） |
 | `public/holidays-cn.json` | 国家法定节假日 + 校历层调整 | `version` | `updatedAt` | 顶层 `source`（`national` / `school` / `legalBasis`，含 `url` 与原文引用） | 手工维护 |
 
@@ -52,11 +59,19 @@
 
 | 项 | 现状 | 影响 |
 | --- | --- | --- |
-| `public/disciplines.json` 的 `source.url` | 字段已建（`publisher` / `document` / `collectedAt` / `urlStatus: "unverified"`），但 `url` 为 `null` | 用户暂时无法一键核对专业代码口径，只能按文件里写的目录名自行检索 |
 | 榜单 `sources.*.collectedAt` | 字段已建但值为 `null`（历史上未逐条登记采集日）。**本机联网核对成功后**会写 `lastFetchedAt`（见 `stampSyncMetadata`）与 `sync.lastRunAt` | 只装了随包种子的用户看到的是「榜单发布日 + 文件定稿日」，不是采集日 |
-| 各院校库 `source` 的授权字段 | 有 `publisher` / `url` / `publishedAt`，无 `license` | 再分发前仍需人工判断（QS 等第三方排名限制较严） |
-| 背景图与校徽素材 | 图片来源与授权未逐张登记 | 公开分发存在版权风险 |
+| 各院校库 `source` 的授权字段 | 有 `publisher` / `url` / `publishedAt`，无 `license` | 再分发前仍需人工判断（QS 等第三方排名限制较严）。**这一项无法自动补齐**：第三方排名的再分发许可需逐家谈判，不做臆断填写 |
+| 背景图与校徽的 `license` 语义 | 字段已 100% 填写，但值为「校方官网」——这是**出处标注**，不是法律意义上的许可 | 若日后改为随包分发这些图片，需逐张取得授权；当前不随包，故不构成分发风险 |
 
-> 已落地的部分：`public/discipline-rankings.json` 的三个 `sources` 条目均已有
-> `url` / `publishedAt` / `usage`（使用限制声明）/ `collectedAt`（当前为 `null`）；
-> 数据文件还带 `schemaVersion`，高于应用支持版本时会被直接拒绝读取。
+> 已落地的部分：
+> - `public/discipline-rankings.json` 的三个 `sources` 条目均已有
+>   `url` / `publishedAt` / `usage`（使用限制声明）/ `collectedAt`（当前为 `null`）；
+>   数据文件还带 `schemaVersion`，高于应用支持版本时会被直接拒绝读取。
+> - `public/disciplines.json` 的 `source.url` 已补录并实测打开核验（2026-12-12）：
+>   指向学位〔2022〕15 号附件 1《研究生教育学科专业目录（2022 年）》PDF 正文，
+>   `urlStatus` 已由 `unverified` 改为 `verified`，并记录 `urlCheckedAt` 与核验口径。
+> - `public/university-photos.json` 的 40 条素材记录均含 `attribution` + `license`；
+>   院校图片本身不随仓库分发（见第一节说明）。
+>
+> 上述三条由 `tests/data/data-provenance.test.ts` 机器校验，防止文档写了、数据却漂移。
+
