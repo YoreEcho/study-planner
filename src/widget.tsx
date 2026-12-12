@@ -22,9 +22,7 @@ import './widget.css'
 // 深浅色令牌 + Liquid Glass 由这一份独立覆盖；只改颜色，不碰被 QA 锁定的几何。
 import './theme/apple-widget.css'
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-// React 19 起 JSX 命名空间不再全局声明，需显式从 react 取类型
-import type { JSX } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type JSX } from 'react'
 import { createRoot } from 'react-dom/client'
 import { applyUiPrefs } from './theme/uiPrefs'
 // V4.26：首帧折叠态取自 query（主进程建窗时传），消除「首帧展开态误报」竞态

@@ -32,7 +32,7 @@ import Tooltip from '@mui/material/Tooltip'
 import DonateDialog from './DonateDialog'
 import PlayArrowIcon from '@mui/icons-material/PlayArrow'
 import AddIcon from '@mui/icons-material/Add'
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline'
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined'
 import FolderOpenIcon from '@mui/icons-material/FolderOpen'
 import DriveFileMoveOutlinedIcon from '@mui/icons-material/DriveFileMoveOutlined'
 import TuneIcon from '@mui/icons-material/Tune'
@@ -2269,8 +2269,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                       size="small"
                       value={holidayDate}
                       onChange={(e) => setHolidayDate(e.target.value)}
-                      InputLabelProps={{ shrink: true }}
-                      inputProps={{ min: termBounds.start, max: termBounds.end }}
+                      slotProps={{ inputLabel: { shrink: true }, htmlInput: { min: termBounds.start, max: termBounds.end } }}
                     />
                     <NativeSelect
                       value={holidayKind}

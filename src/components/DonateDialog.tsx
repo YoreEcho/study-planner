@@ -38,7 +38,7 @@ export default function DonateDialog({ open, onClose, fromInstall = false }: Don
       maxWidth="xs"
       fullWidth
       // 与 App.tsx 设置弹窗同款：不点遮罩误关（首启弹窗尤其不该一碰就没）
-      PaperProps={{ sx: { borderRadius: 2 } }}
+      slotProps={{ paper: { sx: { borderRadius: 2 } } }}
     >
       <DialogTitle sx={{ pb: 1 }}>
         {fromInstall ? '感谢安装 学习计划助手 🎉' : '支持作者'}
