@@ -1,7 +1,8 @@
 /**
- * 图片 OCR 解析器（V2 F23 / 架构 v2 §4）—— tesseract.js v5 纯离线
+ * 图片 OCR 解析器（V2 F23 / 架构 v2 §4）—— tesseract.js v7 纯离线
  * - 单例 worker 懒创建（首次 ~1-2s，后续识别复用；取消后重建）
  * - 只产 textLines: string[]，与 pdfParser 同构；业务解析归 RuleEngine（共享知识 §8.3）
+ * - 词元：v6+ 移除了 data.words，改为在 recognize 时请求 blocks 输出再展平（flattenBlockWords）
  * - 禁止 import electron：langPath / workerPath / corePath 由调用方（ipc.ts）注入
  * - 禁 CDN：langPath 显式指向本地 tessdata，workerPath/corePath 打包态显式指向 asar.unpacked
  */
@@ -26,7 +27,15 @@ export interface OcrRuntimeOptions {
 
 /** tesseract.js Worker 的最小类型面（避免在类型层引入整包依赖树） */
 interface TesseractWorkerLike {
-  recognize(image: string | Buffer | Uint8Array): Promise<{ data: TesseractData }>
+  /**
+   * v6+ 起 recognize 的 output 参数显式声明要哪些输出格式（除 text 外默认全关），
+   * 读 blocks 必须传第三个参数，否则拿不到任何带坐标的结构。
+   */
+  recognize(
+    image: string | Buffer | Uint8Array,
+    options?: Record<string, unknown>,
+    output?: { blocks?: boolean }
+  ): Promise<{ data: TesseractData }>
   terminate(): Promise<unknown>
 }
 
@@ -39,9 +48,15 @@ export interface TesseractWord {
 }
 export interface TesseractData {
   text: string
-  /** ★ v5 才有 words；缺失时降级为纯文本行（表格重建不可用） */
-  words?: TesseractWord[]
+  /**
+   * ★ v5 直接给 words；v6+ 移除该字段，改为 blocks 树（page→block→paragraph→line→words），
+   * 未显式请求 blocks 输出时为 null/undefined。词元需由 flattenBlockWords 展平得到。
+   */
+  blocks?: TesseractBlock[] | null
 }
+export interface TesseractLine { words?: TesseractWord[] }
+export interface TesseractParagraph { lines?: TesseractLine[] }
+export interface TesseractBlock { paragraphs?: TesseractParagraph[] }
 
 interface LoggerMessageLike {
   status: string
@@ -228,7 +243,8 @@ export async function ocrImage (filePath: string, opts: OcrRuntimeOptions): Prom
       // ★ 图片体积也过一道闸：长截图常见 10~30 MB，超出后 OCR 会长时间无响应。
       //   这里用「已读入的 Buffer 长度」而不是再 stat 一次 —— 两者必然一致，少一次 IO。
       checkImportFileSize(imgBuf.length, baseName(filePath))
-      data = (await withOcrTimeout(w.recognize(imgBuf))).data
+      // v6+：除 text 外的输出格式默认全关，必须显式请求 blocks 才能拿回词元坐标
+      data = (await withOcrTimeout(w.recognize(imgBuf, {}, { blocks: true }))).data
     } catch (err) {
       // 顺序不能反：超时也会把 cancelled 置 true，必须让超时文案优先
       if (timedOut) {
@@ -244,14 +260,35 @@ export async function ocrImage (filePath: string, opts: OcrRuntimeOptions): Prom
     if (cancelled) throw new Error('已取消')
     // ★ 只保留有坐标的词元：置信度过低的（表格线、边框被当成字）留在这里只会
     //   污染列聚类。阈值 30 与 tesseract 默认可用下限一致。
-    const words = (data.words ?? [])
-      .filter((x) => x.text.trim() !== '' && typeof x.bbox?.x0 === 'number')
-      .map((x) => ({ text: x.text, bbox: x.bbox, confidence: x.confidence }))
+    const words = flattenBlockWords(data)
     return { textLines: splitTextLines(data.text), words }
   } finally {
     activeOnProgress = null
     busy = false
   }
+}
+
+/**
+ * 把 v6+ 的 blocks 树（block → paragraph → line → words）展平成词元数组。
+ *
+ * 背景：v5 的 `data.words` 在 v6 被移除，官方改成「只返回 blocks 数组，其余层级由用户
+ * 自行展开」。表格重建（ocrGrid.rebuildTimetableGrid）依赖 word 级 bbox，所以这里保持
+ * 与 v5 相同的过滤口径：空文本丢弃、无 bbox 丢弃，confidence 原样透传。
+ */
+export function flattenBlockWords (page: Pick<TesseractData, 'blocks'>): TesseractWord[] {
+  const out: TesseractWord[] = []
+  for (const block of page.blocks ?? []) {
+    for (const para of block.paragraphs ?? []) {
+      for (const line of para.lines ?? []) {
+        for (const w of line.words ?? []) {
+          if (!w.text || w.text.trim() === '') continue
+          if (typeof w.bbox?.x0 !== 'number') continue
+          out.push({ text: w.text, bbox: w.bbox, confidence: w.confidence })
+        }
+      }
+    }
+  }
+  return out
 }
 
 /**
