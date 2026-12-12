@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>学习计划助手 · 浏览器预览</title>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script type="module">
+      // 仅用于浏览器预览：preload 在纯浏览器里不存在，这里提供最小 mock。
+      import { fieldDirections } from '/src/data/fieldDirections.ts'
+
+      const settings = {
+        remindAdvanceMinutes: 10,
+        soundEnabled: true,
+        soundId: 'ding',
+        trayEnabled: true,
+        periodTimes: [
+          { periods: [1, 2], start: '08:00', end: '09:50' },
+          { periods: [3, 4], start: '10:10', end: '12:00' },
+          { periods: [5, 6], start: '12:10', end: '14:00' },
+          { periods: [7, 8], start: '14:10', end: '16:00' },
+          { periods: [9, 10], start: '16:20', end: '18:10' },
+          { periods: [11, 12], start: '19:00', end: '20:50' },
+          { periods: [13, 14], start: '21:00', end: '21:50' }
+        ],
+        theme: {
+          bgType: 'gradient',
+          gradientId: 'g1',
+          customBgPath: undefined,
+          customBgDark: false,
+          motto: '自强不息',
+          logoPath: undefined
+        }
+      }
+
+      const uiPrefs = {
+        version: 1,
+        colorMode: 'follow',
+        fixedColor: null,
+        cardAlpha: 92,
+        blurPx: 10,
+        maskDepth: 78,
+        widgetAlpha: 92,
+        bgImageEnabled: true,
+        customBgPath: null,
+        bgAutoCarousel: false,
+        bgCarouselSeconds: 60,
+        courseAdvanceMinutes: 10,
+        cropperPath: null,
+        school: '',
+        schoolGuideDone: true,
+        widgetEnabled: true,
+        widgetCollapsed: true,
+        widgetPos: { x: 1268, y: 40, w: 320, h: 94 },
+        widgetSections: { schedule: true, countdown: true, focus: true },
+        widgetFocusMinutes: 25
+      }
+
+      const discSnapshot = {
+        current: { code: 'telecom', name: '通信工程' },
+        today: null,
+        fieldDirections,
+        schoolLayerSchool: ''
+      }
+
+      const responses = {
+        'settings:get': settings,
+        'ui:getPrefs': uiPrefs,
+        'term:get': { startDate: '2026-09-07', weeks: 18, updatedAt: '' },
+        'disc:get': discSnapshot,
+        'disc:list': { current: discSnapshot.current, catalog: [] },
+        'uni:today': null,
+        'uni:list': [],
+        'uni:listAllNames': [],
+        'focus:list': {},
+        'holiday:get': { overrides: [] },
+        'fav:list': [],
+        'plan:list': [],
+        'course:list': [],
+        'days:list': [],
+        'ranking:status': null,
+        'app:getAutoLaunch': false,
+        'app:consumeInstallDonateFlag': false,
+        'win:isMaximized': false,
+        'cropper:getPath': { bundled: false, path: '' }
+      }
+
+      window.api = {
+        invoke: async (channel) => {
+          if (channel in responses) return responses[channel]
+          if (channel.endsWith(':list')) return []
+          if (channel.startsWith('ui:set') || channel.startsWith('settings:set')) return settings
+          return null
+        },
+        on: () => () => {},
+        getPathForFile: () => ''
+      }
+
+      await import('/src/main.tsx')
+    </script>
+  </body>
+</html>

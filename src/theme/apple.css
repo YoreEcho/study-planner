@@ -170,3 +170,106 @@
 @media (prefers-contrast: more) {
   .card { border-width: 1px; }
 }
+
+/* =============================================================
+ * Liquid Glass 落地层（2026-12-12）
+ * ---------------------------------------------------------------
+ * 把 study-planner-UI-gallery.html 展示的苹果液态玻璃语言落到真实组件。
+ * 依据 apple-design skill › materials.md / liquid-glass.md：
+ *   · 玻璃只进功能层：标题栏、工具栏、分段控件、弹窗；
+ *   · 内容层（卡片 / 课表 / 列表）保持不透明，保住阅读对比度；
+ *   · 深浅色跟随系统（dark-mode.md），不在应用内再放一个切换。
+ *
+ * ⚠️ 变量写在 :root 而不是 .glass-light：MUI Dialog 会 portal 到 <body>，
+ *    不在 .glass-light 作用域内；写在 :root 才能被弹窗继承。
+ * ⚠️ 数值是 Skill suggestion / 本地近似（跨平台 backdrop-filter 无精确兑现），
+ *    不是 Apple 官方发布值。
+ * ============================================================= */
+:root {
+  --lg-fill: rgba(255, 255, 255, 0.72);
+  --lg-fill-strong: rgba(255, 255, 255, 0.86);
+  --lg-border: rgba(255, 255, 255, 0.62);
+  --lg-shadow: 0 12px 32px rgba(24, 24, 40, 0.13);
+  --lg-blur: 24px;
+  --lg-blur-strong: 28px;
+  --lg-saturate: 1.4;
+  --lg-highlight: rgba(255, 255, 255, 0.32);
+}
+
+/* 标题栏是功能层：品牌深色玻璃 + 内高光边。
+   保留品牌深底而非换浅色玻璃——栏内格言/按钮是白字，浅底会掉到 1:1 不可读。
+   这是针对本产品的取舍，不是 Apple 规定。 */
+.v3-titlebar {
+  background: color-mix(in srgb, var(--brand-deep) 86%, transparent);
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  box-shadow:
+    inset 0 1px 0 var(--lg-highlight),
+    inset 0 -1px 0 rgba(60, 60, 67, 0.18);
+}
+
+/* 工具栏（hero 与主体之间的统一操作条）：通透玻璃条 */
+.action-bar {
+  background: var(--lg-fill);
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  box-shadow: inset 0 1px 0 var(--lg-highlight);
+}
+
+/* 分段控件：灰轨道 + 白色选中片（延续 apple.css 上半段），补玻璃边与内高光 */
+.seg {
+  border: 1px solid var(--line-2);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  backdrop-filter: blur(12px) saturate(1.2);
+}
+.seg > span.on {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* 弹窗：MUI 把 Dialog portal 到 body，emotion 注入的 background 特异性高，
+   这里对 background 用 !important 覆盖；模糊与边框走普通层叠即可。 */
+.MuiDialog-paper,
+.tt-zoom-dialog .MuiPaper-root {
+  background: var(--lg-fill-strong) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur-strong)) saturate(var(--lg-saturate));
+  backdrop-filter: blur(var(--lg-blur-strong)) saturate(var(--lg-saturate));
+  border: 1px solid var(--lg-border);
+  box-shadow: var(--lg-shadow) !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --lg-fill: rgba(28, 28, 30, 0.70);
+    --lg-fill-strong: rgba(28, 28, 30, 0.88);
+    --lg-border: rgba(255, 255, 255, 0.12);
+    --lg-shadow: 0 12px 34px rgba(0, 0, 0, 0.44);
+    --lg-highlight: rgba(255, 255, 255, 0.10);
+  }
+
+  :root:not([data-theme='light']) .seg > span.on {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  }
+}
+
+/* 降级：系统要求减少透明 / 提高对比时退回实底，模糊不再参与 */
+@media (prefers-reduced-transparency: reduce) {
+  .v3-titlebar,
+  .action-bar,
+  .MuiDialog-paper,
+  .tt-zoom-dialog .MuiPaper-root,
+  .seg {
+    background: var(--card) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+  }
+  .v3-titlebar { background: var(--brand-deep) !important; }
+}
+
+@media (prefers-contrast: more) {
+  .action-bar,
+  .MuiDialog-paper,
+  .tt-zoom-dialog .MuiPaper-root {
+    border-color: var(--line-4);
+  }
+}
