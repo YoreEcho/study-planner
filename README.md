@@ -27,7 +27,9 @@ study-planner/
 ├── electron/                # 主进程、IPC、解析、调度、存储
 ├── public/                  # 种子数据 JSON 与静态资源
 ├── scripts/                 # 构建、测试、打包辅助脚本
-├── tests/                   # Vitest 用例与 QA 守卫
+├── tests/                   # Vitest 用例与 QA 守卫（按功能域分目录，见 tests/README.md）
+│   ├── core/ data/ import/ ui/ desktop/   # 业务域用例（纯逻辑 / 数据 / 导入 / 渲染 / 主进程）
+│   └── qa/                  # 契约与卫生守卫（字节级断言、IPC 通道比对、目录分层与隔离护栏）
 ├── docs/                    # 设计与验收文档（阶段性取证 JSON 不入库）
 ├── uni-image-cropper/       # 独立的院校图片裁切工具源码（MIT）
 ├── assets/tessdata/         # OCR 训练数据（由依赖生成，不入库）
@@ -81,7 +83,7 @@ OCR 训练数据由 `@tesseract.js-data/chi_sim` 生成，不随仓库提交。
 
 ## 已知限制与验证状态
 
-- **榜单同步写盘（原 P0）**：生产代码已改为写入 `userData/data/` 覆盖层，种子保持只读；已补充 packaged 态自动化模拟测试（`tests/v4-19-ranking-packaged.test.ts`），覆盖「写覆盖层、种子零改动、读取链切换」。**真实 NSIS 安装包的人工冒烟仍待执行**（清单见 `docs/release-checklist-windows.md`），完成前不宣称安装包实测通过。
+- **榜单同步写盘（原 P0）**：生产代码已改为写入 `userData/data/` 覆盖层，种子保持只读；已补充 packaged 态自动化模拟测试（`tests/data/v4-19-ranking-packaged.test.ts`），覆盖「写覆盖层、种子零改动、读取链切换」。**真实 NSIS 安装包的人工冒烟仍待执行**（清单见 `docs/release-checklist-windows.md`），完成前不宣称安装包实测通过。
 - 软科榜单同步依赖第三方站点结构，站点改版可能导致解析失败；读取与写入两侧都有结构校验，失败时保留原文件并给出可读错误（离线夹具见 `tests/fixtures/ranking/`）。
 - 数据文件带 `schemaVersion`：高于应用支持的版本会被直接拒绝并提示升级，避免旧代码误解析新格式后写坏数据。
 - **导入资源边界**（`electron/parser/limits.ts`）：单文件 ≤ 40 MB、xlsx ≤ 12 个工作表且每表 ≤ 3000 行、PDF ≤ 200 页、文档文本 ≤ 20000 行、单次 OCR 识别 ≤ 90 秒。超限给可读提示，不做静默截断（截断会悄悄丢课程）。
