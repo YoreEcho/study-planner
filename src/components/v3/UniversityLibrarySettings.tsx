@@ -86,6 +86,18 @@ interface UniversityLibrarySettingsProps {
    */
   lastLibraryUpdatedAt: string | null
   /**
+   * 榜单证据库版本取证（来自 uniToday，2026-12 新增）。
+   *
+   * 三者含义**各不相同**，UI 上不得混用：
+   *   · `libraryDataVersion`    —— 数据文件的内容版本（如 '2026.10-r3'）
+   *   · `libraryDataUpdatedAt`  —— 该文件内容的定稿日（榜单发布 + 人工核对后的日期）
+   *   · `libraryLastSyncedAt`   —— **应用**本机最近一次成功联网核对该文件的时间戳
+   * 全部可选：读不到时整行不渲染，而不是显示「未知」占位 —— 占位会被误读成「数据坏了」。
+   */
+  libraryDataVersion?: string | null
+  libraryDataUpdatedAt?: string | null
+  libraryLastSyncedAt?: string | null
+  /**
    * V4.18 第 2 期：「同步院校数据」按钮 → 主进程 ranking:sync（联网核对三榜）。
    *
    * V4.19 两步确认：
@@ -378,6 +390,9 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
   pinExpiresOn,
   qsRefreshDue,
   lastLibraryUpdatedAt,
+  libraryDataVersion,
+  libraryDataUpdatedAt,
+  libraryLastSyncedAt,
   onSyncRankings,
   brandOverrides,
   tierMap,
@@ -800,6 +815,28 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
             重新读取图片
           </Button>
         </Box>
+
+        {/* ---------- 数据来源取证：版本 / 榜单定稿日 / 本机上次同步 ----------
+            三者含义不同，分两段显示：
+              · 左侧 = 数据文件自己的版本与定稿日（与「本机做过什么」无关）
+              · 右侧 = 本机上次成功联网核对的时间（ISO → 截到分钟）
+            缺失项直接不渲染，不写「未知」占位（占位会被读成数据损坏）。 */}
+        {(libraryDataVersion || libraryDataUpdatedAt || libraryLastSyncedAt) && (
+          <Typography
+            variant="caption"
+            component="div"
+            color="text.secondary"
+            sx={{ mb: 1.5, display: 'flex', flexWrap: 'wrap', gap: 1.5 }}
+          >
+            {libraryDataVersion ? <span>数据版本 {libraryDataVersion}</span> : null}
+            {libraryDataUpdatedAt ? <span>榜单定稿 {libraryDataUpdatedAt}</span> : null}
+            {libraryLastSyncedAt ? (
+              <span>本机上次同步 {libraryLastSyncedAt.replace('T', ' ').slice(0, 16)}</span>
+            ) : (
+              <span>本机尚未联网核对过</span>
+            )}
+          </Typography>
+        )}
 
         {/* ---------- V4.19：两步确认写入 · diff 核对清单 ---------- */}
         {pendingDiff && (

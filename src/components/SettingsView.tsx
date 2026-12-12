@@ -385,6 +385,13 @@ const SettingsView: React.FC<SettingsViewProps> = ({
    * null（从未更新过）时提示条**删掉日期文字**，不留假数据。
    */
   const [lastLibraryUpdatedAt, setLastLibraryUpdatedAt] = useState<string | null>(null)
+  /**
+   * 榜单证据库版本取证（2026-12）：版本号 / 内容定稿日 / 本机上次同步时间。
+   * 只在「院校库」面板做只读展示，用于回答「我看到的名次是哪一版、什么时候采的」。
+   */
+  const [libraryDataVersion, setLibraryDataVersion] = useState<string | null>(null)
+  const [libraryDataUpdatedAt, setLibraryDataUpdatedAt] = useState<string | null>(null)
+  const [libraryLastSyncedAt, setLibraryLastSyncedAt] = useState<string | null>(null)
   const [termSettings, setTermSettings] = useState<TermSettings | null>(null)
   const [todayUniversity, setTodayUniversity] = useState<University | null>(null)
   /**
@@ -543,11 +550,17 @@ const SettingsView: React.FC<SettingsViewProps> = ({
         setPinExpiresOn(pid ? today.pinnedExpiresOn ?? today.pinExpiresOn : null)
         setQsRefreshDue(today.qsRefreshDue)
         setLastLibraryUpdatedAt(today.lastLibraryUpdatedAt ?? null)
+        setLibraryDataVersion(today.libraryDataVersion ?? null)
+        setLibraryDataUpdatedAt(today.libraryDataUpdatedAt ?? null)
+        setLibraryLastSyncedAt(today.libraryLastSyncedAt ?? null)
       } else {
         setPinnedId(null)
         setPinExpiresOn(null)
         setQsRefreshDue(false)
         setLastLibraryUpdatedAt(null)
+        setLibraryDataVersion(null)
+        setLibraryDataUpdatedAt(null)
+        setLibraryLastSyncedAt(null)
       }
       setTermSettings(term)
     } catch (err) {
@@ -1807,6 +1820,9 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 pinExpiresOn={pinExpiresOn}
                 qsRefreshDue={qsRefreshDue}
                 lastLibraryUpdatedAt={lastLibraryUpdatedAt}
+                libraryDataVersion={libraryDataVersion}
+                libraryDataUpdatedAt={libraryDataUpdatedAt}
+                libraryLastSyncedAt={libraryLastSyncedAt}
                 onSyncRankings={handleRankingSync}
                 brandOverrides={brandOverrides}
                 onPin={handlePin}

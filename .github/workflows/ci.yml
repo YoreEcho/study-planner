@@ -1,0 +1,51 @@
+# CI：类型检查 → 全量测试 → 构建
+#
+# 目的（对应 2026-12 静态审查第 4 条：发布流程耦合较多）：
+#   把「合并前必须全过」的三道门禁固化到 CI，不再依赖维护者记得手打命令；
+#   同时把「本地 D 盘 workaround（scripts/d-drive-build.mjs）」与「通用命令」彻底分开 ——
+#   CI 跑的是 package.json 里的通用命令，任何人 fork 后行为一致。
+#
+# ⚠️ 本工作流**不产出安装包**：NSIS 打包需要 tools/winCodeSign 等本地二进制与
+#   镜像配置，且真实安装包的验收是人工流程，见 docs/release-checklist-windows.md。
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: typecheck / test / build
+    runs-on: windows-latest
+    timeout-minutes: 40
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        # postinstall 会执行 gen-assets / gen-fixtures（纯本地生成，不联网）
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Test
+        # 用通用 `npm test`，而不是本地 D 盘专用的 `test:d-drive`
+        run: npm test
+
+      - name: Build
+        # build:electron + 几何校验 + vite build
+        run: npm run build

@@ -1,5 +1,7 @@
 # study-planner（学习计划助手）
 
+[![CI](https://github.com/YoreEcho/study-planner/actions/workflows/ci.yml/badge.svg)](https://github.com/YoreEcho/study-planner/actions/workflows/ci.yml)
+
 本地优先的 Windows 桌面学习计划工具：周时间表 + 准点提醒 + 课程表文档解析 + 倒计日 + 桌面挂件 + 院校库 / 专业库 + 软科榜单同步。当前版本 `4.6.0`。
 
 ## 运行边界（重要）
@@ -37,32 +39,63 @@ study-planner/
 
 ## 开发环境与命令
 
-需要 Node.js 22 与 npm。首次安装依赖会执行 `postinstall`，生成资源与测试夹具。
+需要 Node.js 22 与 npm。首次安装依赖会执行 `postinstall`，在本机生成提示音、图标与测试夹具（不联网）。
+
+### 1. 通用命令（任何环境都应能跑，CI 用的就是这一组）
 
 ```bash
 npm ci
-npm run dev              # 启动 Vite + Electron 开发模式
-npm run typecheck        # TypeScript 类型检查
-npm run test:d-drive     # 全量 Vitest
-npm run build:d-drive    # 构建渲染进程与主进程
-npm run dist:d-drive     # 生成 Windows NSIS 安装包（需要本机打包环境）
+npm run dev          # 启动 Vite + Electron 开发模式
+npm run typecheck    # TypeScript 类型检查
+npm test             # 全量 Vitest
+npm run build        # 主进程 esbuild + 几何校验 + 渲染进程 vite build
+npm run dist         # 生成 Windows NSIS 安装包与裁切工具产物
 ```
 
-> D 盘项目必须使用 `:d-drive` 变体。普通 `build` / `test` / `dist` 在部分环境会因原生工具（esbuild / app-builder）的文件句柄问题崩溃。
->
-> `.npmrc` 指向 npmmirror.com 国内镜像，便于国内构建；外部贡献者可删除该文件，自行保证依赖可达。OCR 训练数据由 `@tesseract.js-data/chi_sim` 生成，不随仓库提交。
+CI（`.github/workflows/ci.yml`）在 `windows-latest` 上依次执行 `npm ci → typecheck → test → build`，
+任何一步失败即红灯。**合并前请确保 CI 通过**，不要用本地 `:d-drive` 变体的绿灯替代它。
+
+### 2. 本机 workaround：`scripts/d-drive-build.mjs`（仅限把项目放在 D 盘的 Windows）
+
+某些由旧 Go runtime 编译的原生 exe（`esbuild 0.21.x`、`app-builder`）在 **D 盘原位启动即崩**
+（`fatal error: winmm.dll not found`），而同一文件拷到 C 盘就正常。脚本会逐个探测工具、
+必要时拷到系统临时目录再执行，并把打包输出目录放到 C 盘规避 NSIS 收尾失败。
+
+```bash
+npm run build:d-drive    # 等价 build，带原生工具规避
+npm run test:d-drive     # 等价 test，带隔离 tmpdir
+npm run dist:d-drive     # 等价 dist
+```
+
+> 这组命令是**开发机环境适配**，不是发布流程的一部分。项目不在 D 盘、或用 Linux/macOS 时，
+> 直接用第 1 组通用命令，不要依赖这些变体。
+
+### 3. 发布流程：真实安装包必须人工验收
+
+`dist` 只负责产出文件，**不等于验收通过**。每次发布按下表逐项打勾：
+[`docs/release-checklist-windows.md`](docs/release-checklist-windows.md)
+（全新安装、覆盖升级、安装目录权限、裁切工具、离线启动、卸载后数据保留、核心功能冒烟、异常与安全）。
+
+`.npmrc` 指向 npmmirror.com 国内镜像，便于国内构建；外部贡献者可删除该文件，自行保证依赖可达。
+OCR 训练数据由 `@tesseract.js-data/chi_sim` 生成，不随仓库提交。
 
 ## 已知限制与验证状态
 
-- **榜单同步写盘（原 P0）**：生产代码已改为写入 `userData/data/` 覆盖层，种子保持只读；已补充 packaged 态自动化模拟测试（`tests/v4-19-ranking-packaged.test.ts`），覆盖「写覆盖层、种子零改动、读取链切换」。**真实 NSIS 安装包的人工冒烟仍待执行**，完成前不宣称安装包实测通过。
-- 软科榜单同步依赖第三方站点结构，站点改版可能导致解析失败；应用会保留原文件并给出可读错误。
+- **榜单同步写盘（原 P0）**：生产代码已改为写入 `userData/data/` 覆盖层，种子保持只读；已补充 packaged 态自动化模拟测试（`tests/v4-19-ranking-packaged.test.ts`），覆盖「写覆盖层、种子零改动、读取链切换」。**真实 NSIS 安装包的人工冒烟仍待执行**（清单见 `docs/release-checklist-windows.md`），完成前不宣称安装包实测通过。
+- 软科榜单同步依赖第三方站点结构，站点改版可能导致解析失败；读取与写入两侧都有结构校验，失败时保留原文件并给出可读错误（离线夹具见 `tests/fixtures/ranking/`）。
+- 数据文件带 `schemaVersion`：高于应用支持的版本会被直接拒绝并提示升级，避免旧代码误解析新格式后写坏数据。
+- **导入资源边界**（`electron/parser/limits.ts`）：单文件 ≤ 40 MB、xlsx ≤ 12 个工作表且每表 ≤ 3000 行、PDF ≤ 200 页、文档文本 ≤ 20000 行、单次 OCR 识别 ≤ 90 秒。超限给可读提示，不做静默截断（截断会悄悄丢课程）。
 - OCR 对图片质量敏感，复杂版式可能静默降级，建议配合裁切工具使用。
 - 打包产物仅覆盖 Windows x64 NSIS；无自动更新机制。
 - 阶段性取证截图与 JSON 不作为构建依赖，按 `.gitignore` 排除。
+- 渲染层可调用的 IPC 通道由 `electron/preload.ts` 白名单 + `tests/qa/qa-channel-parity.test.ts` 双重守护；新增通道若只改一侧，测试会直接失败。
 
 ## 数据来源声明
 
-项目内置的部分院校、专业与榜单数据来自公开渠道，仅供个人学习与研究用途，版权归原权利人所有。如需用于商业或再分发，请自行核实相应授权；如有异议，请通过仓库 Issue 联系维护者处理。
+项目内置的院校、专业、节假日与榜单数据均来自公开渠道，仅供个人学习与研究用途，版权归原权利人所有。
+逐份数据的来源 URL、版本、更新日期、再分发风险与**尚未补录的缺口**统一登记在
+[`docs/data-provenance.md`](docs/data-provenance.md)。如需用于商业或再分发，请先自行核实相应授权；
+如有异议，请通过仓库 Issue 联系维护者处理。
 
 ## 许可与致谢
 
@@ -71,7 +104,7 @@ npm run dist:d-drive     # 生成 Windows NSIS 安装包（需要本机打包环
 
 ## 维护约定
 
-- 主分支：远程默认分支为 `main`，本地对应 `master`（推送时 `master` 映射到 `main`）。只接收经过 `typecheck` + `test:d-drive` + `build:d-drive` 的改动。
+- 主分支：远程默认分支为 `main`，本地对应 `master`（推送时 `master` 映射到 `main`）。只接收 CI（`typecheck` + `test` + `build`）全过的改动。
 - 功能与修复使用 `feat/*`、`fix/*` 短分支，通过 Pull Request 合入。
 - 版本遵循语义化版本；tag 只在校门全过后打，不移动已推送 tag。
 - 本轮不创建 GitHub Releases，安装包与绿色版仅按本地分发流程产出。

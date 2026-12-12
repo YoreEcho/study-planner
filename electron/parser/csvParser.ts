@@ -5,11 +5,14 @@
  * 纯核心模块，禁止 import electron
  */
 import type { XlsxParseResult } from '../../src/types'
+import { assertSheetRows } from './limits'
 
 export async function parseCsv(filePath: string): Promise<XlsxParseResult> {
   const fs = await import('node:fs/promises')
   const content = await fs.readFile(filePath, 'utf-8')
   const rows = parseCsvRows(content)
+  // 与 xlsx 同一条行数闸：csv 是纯文本，展开后同样是二维数组，量级控制一致
+  assertSheetRows('Sheet1', rows.length)
   return { sheets: [{ name: 'Sheet1', rows }] }
 }
 

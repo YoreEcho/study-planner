@@ -700,6 +700,15 @@ export interface TodayUniversity {
    * 从未更新过为 null。可选字段：老调用方不读它，缺省视为 null。
    */
   lastLibraryUpdatedAt?: string | null
+  /**
+   * 榜单证据库版本号（`discipline-rankings.json` 的 version，如 '2026.10-r3'）。
+   * 可选：读不到（文件缺失 / 老版本不返回）时为 null 或省略，UI 据此整行不显示。
+   */
+  libraryDataVersion?: string | null
+  /** 榜单证据库内容定稿日（'YYYY-MM-DD'）；含义与「应用何时同步过」不同 */
+  libraryDataUpdatedAt?: string | null
+  /** 应用侧最近一次成功同步榜单的时间戳（ISO）；从未同步过为 null */
+  libraryLastSyncedAt?: string | null
 }
 
 // ===================== 软科三榜年度同步（主进程 net.fetch；IPC 结果契约）=====================

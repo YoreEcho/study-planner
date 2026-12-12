@@ -132,6 +132,9 @@
       "publisher": "上海软科",
       "publishedAt": "2026-09-15",
       "url": "https://www.shanghairanking.cn/rankings/gras/2026",
+      "collectedAt": null,
+      "collectedAtNote": "采集日期未逐条登记，请以文件级 updatedAt 为准；应用联网核对成功后会写入本键",
+      "usage": "仅供个人学习与研究用途；商业使用或再分发需自行取得上海软科授权。",
       "unit": "全球名次（区间制：51-75 / 76-100 …）",
       "coverage": "全球 96 个国家/地区 2000 余所高校（57 个学科）"
     },
@@ -141,6 +144,9 @@
       "publisher": "上海软科",
       "publishedAt": "2026-06-15",
       "url": "https://www.shanghairanking.cn/rankings/bcmr/2026",
+      "collectedAt": null,
+      "collectedAtNote": "采集日期未逐条登记，请以文件级 updatedAt 为准；应用联网核对成功后会写入本键",
+      "usage": "仅供个人学习与研究用途；商业使用或再分发需自行取得上海软科授权。",
       "unit": "全国名次（本科专业口径）",
       "grading": "A+ = 前 2% 或前 2 名；A = 2%–10%；B+ = 10%–30%；B = 30%–50%"
     },
@@ -150,6 +156,9 @@
       "publisher": "上海软科",
       "publishedAt": "2025-10-15",
       "url": "https://www.shanghairanking.cn/rankings/bcsr/2025",
+      "collectedAt": null,
+      "collectedAtNote": "采集日期未逐条登记，请以文件级 updatedAt 为准；应用联网核对成功后会写入本键",
+      "usage": "仅供个人学习与研究用途；商业使用或再分发需自行取得上海软科授权。",
       "unit": "全国名次（一级学科口径）",
       "staleness": "2026 版按惯例于每年 10 月 15 日发布；本文件成稿于 2026-10-01，2026 版尚未发布，故此处为 2025 版。发布后按同一结构替换即可。"
     },

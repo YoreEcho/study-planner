@@ -37,12 +37,16 @@ docs/survey-bcmr-2026.json
 
 # 本地调试垃圾 / 阶段性取证（不入库；已跟踪的 docs/evidence/*.json 保持原状）
 .build-tmp/
-1792
-2104
-2644
-3324
-3912
-nul
+# 一次 shell 重定向写错的产物（Electron 的 stderr 被重定向到以数字/设备名命名的文件，
+# 共 6 个 0~99 B 的垃圾）。它们与构建无关，保留忽略规则以免误提交；
+# 随时可手动删除，删了也不影响任何命令。
+/nul
+/1792
+/2104
+/2644
+/3324
+/3912
+# 探针脚本（scripts/probe-widget-motto.cjs）运行时生成的临时页面
 .probe-widget-motto.html
 *.bak
 *.bak-*

@@ -4,6 +4,7 @@
  * 兼容说明：动态 import + default 互操作，同时适配 esbuild CJS 打包（→ require）与 vitest ESM（→ CJS 命名空间）
  */
 import type { PdfParseResult } from '../../src/types'
+import { assertPdfPages } from './limits'
 
 interface TextItem {
   str: string
@@ -38,6 +39,9 @@ export async function parsePdf(filePath: string): Promise<PdfParseResult> {
   }
 
   const doc = await pdfjs.getDocument({ data }).promise
+  // ★ 页数闸在逐页循环之前：pdfjs 的 getTextContent 是逐页真解析，
+  //   300 页扫描件会在这一步把主进程按在地上摩擦好几分钟。
+  assertPdfPages(doc.numPages)
   const textLines: string[] = []
 
   for (let pageNum = 1; pageNum <= doc.numPages; pageNum++) {

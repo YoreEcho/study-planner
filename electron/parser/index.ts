@@ -11,6 +11,7 @@ import { parseDocx } from './docxParser'
 import { parseXlsx } from './xlsxParser'
 import { parseCsv } from './csvParser'
 import { parsePdf } from './pdfParser'
+import { assertImportFileSize, assertTextLines } from './limits'
 import type { OcrRuntimeOptions } from './imageParser'
 
 export interface ParsedContent {
@@ -32,8 +33,14 @@ export type OcrRouteOptions = OcrRuntimeOptions & {
 export async function parseByExt(filePath: string, ocrOpts?: OcrRouteOptions): Promise<ParsedContent> {
   const ext = filePath.toLowerCase().split('.').pop() ?? ''
 
+  // ★★ 体积闸必须在**任何解析器读盘之前**：xlsx / pdf / docx 三路都是 readFile 全量载入，
+  //    一旦让超大文件进了解析器，再拦就已经把内存吃掉了（见 limits.ts 的设计取舍）。
+  //    放在此处而不是各解析器内部，是为了「所有格式一条线，新增格式忘不了」。
+  assertImportFileSize(filePath)
+
   if (ext === 'docx') {
     const r: DocxParseResult = await parseDocx(filePath)
+    assertTextLines(r.textLines.length)
     return { textLines: r.textLines, tables: r.tables, sheets: [], kind: 'docx' }
   }
   if (ext === 'xlsx' || ext === 'xls' || ext === 'xlsm' || ext === 'csv') {

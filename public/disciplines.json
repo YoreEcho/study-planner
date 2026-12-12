@@ -2,6 +2,14 @@
   "schemaVersion": 2,
   "version": "2026.11-r4",
   "updatedAt": "2026-11-01",
+  "source": {
+    "publisher": "教育部",
+    "document": "研究生教育学科专业目录（2022 年）",
+    "collectedAt": "2026-11-01",
+    "url": null,
+    "urlStatus": "unverified",
+    "note": "专业代码（0810 / 0812 / 0839 / 0816 / 0808 / 0811 / 0802 / 0814 / 1401）与门类归属依据该目录；本文件只登记代码与名称，不复制目录原文。url 暂缺：维护者需补录可核实的官方链接后再填，不使用猜测网址占位。"
+  },
   "defaultCode": "0810",
   "rankingPolicy": {
     "primary": [

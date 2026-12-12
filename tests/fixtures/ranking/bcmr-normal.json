@@ -1,0 +1,12 @@
+{
+  "_note": "最小合法 BCMR 响应（离线样本）。字段名与软科 2026 实际响应一致：data.rankings[] 每项含 univNameCn / ranking / grade / score。仅用于测试，不代表真实榜单完整规模。",
+  "code": 0,
+  "msg": "success",
+  "data": {
+    "rankings": [
+      { "univCode": "RC00001", "univNameCn": "北京交通大学", "ranking": "11", "grade": "A+", "score": 71.2 },
+      { "univCode": "RC00002", "univNameCn": "西安电子科技大学", "ranking": "1", "grade": "A+", "score": 76.8 },
+      { "univCode": "RC00003", "univNameCn": "中国人民解放军国防科技大学", "ranking": "5", "grade": "A", "score": 73.4 }
+    ]
+  }
+}

@@ -10,6 +10,7 @@ import os from 'node:os'
 import path from 'node:path'
 import zlib from 'node:zlib'
 import type { OcrProgressEvent } from '../../src/types'
+import { OCR_RECOGNIZE_TIMEOUT_MS, baseName, checkImportFileSize } from './limits'
 
 /** OCR 运行时配置（由 ipc 层从 main.ts 注入，保持本模块 electron-free） */
 export interface OcrRuntimeOptions {
@@ -68,6 +69,13 @@ let worker: TesseractWorkerLike | null = null
 let workerPromise: Promise<TesseractWorkerLike> | null = null
 let busy = false
 let cancelled = false
+/**
+ * 是否因超时而中止（与「用户取消」分开记，否则超时会被下面的 catch 误报成「已取消」）。
+ * 根因：超时处理内部会调用 cancelOcr() 把 worker 杀掉，而 cancelOcr 会把 cancelled 置 true；
+ * 若不复用这个独立标记，`if (cancelled) throw new Error('已取消')` 会先命中，
+ * 用户看到的就变成「已取消」—— 而他并没有取消，是识别卡住了。
+ */
+let timedOut = false
 /** 当前活跃回调（logger 在 worker 创建时闭包绑定，per-call 回调经由此转发） */
 let activeOnProgress: ((stage: OcrProgressEvent['stage'], progress: number, message?: string) => void) | null = null
 
@@ -161,6 +169,34 @@ export interface OcrImageResult {
 }
 
 /**
+ * 给 recognize 套一层超时闸。
+ *
+ * ★ 为什么必须自己实现而不是依赖 tesseract 的超时选项：worker 的 recognize 没有可用的
+ *   timeout 参数，卡住时它会一直占着 worker 线程且**不报错**，UI 只能看到进度条不动。
+ *   Promise.race 保证调用方一定能在有限时间内拿到结果或错误。
+ * ★ 超时后**必须真的把 worker 杀掉**（cancelOcr → terminate）：只 reject 不终止的话，
+ *   识别仍在后台吃 CPU，用户会看到「已中止」但风扇还在响，下次识别还会撞上 busy。
+ * ★ 竞速失败的那一侧（recognize）之后仍可能 reject，先挂一个空 catch 防止
+ *   unhandled rejection 把主进程进程级日志刷满。
+ */
+async function withOcrTimeout<T>(work: Promise<T>): Promise<T> {
+  work.catch(() => {})
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const timeout = new Promise<never>((_resolve, reject) => {
+    timer = setTimeout(() => {
+      timedOut = true
+      void cancelOcr()
+      reject(new Error('OCR 超时'))
+    }, OCR_RECOGNIZE_TIMEOUT_MS)
+  })
+  try {
+    return await Promise.race([work, timeout])
+  } finally {
+    if (timer) clearTimeout(timer)
+  }
+}
+
+/**
  * OCR 一张图片 → 文本行（+ 带坐标的词元）
  * @param filePath jpg/jpeg/png 绝对路径
  * @param opts langPath 必填（禁 CDN）；taskId 用于取消语义
@@ -178,6 +214,7 @@ export async function ocrImage (filePath: string, opts: OcrRuntimeOptions): Prom
 
   busy = true
   cancelled = false
+  timedOut = false
   activeOnProgress = opts.onProgress ?? null
   try {
     const w = await ensureWorker(opts)
@@ -188,9 +225,18 @@ export async function ocrImage (filePath: string, opts: OcrRuntimeOptions): Prom
       // 不会因 is-url 把本地路径 / file:// URL 误判为 URL 再交给 node-fetch
       // （否则会抛 "Only absolute URLs are supported"，Electron 端实际触发过的崩溃）。
       const imgBuf = fs.readFileSync(filePath)
-      const r = await w.recognize(imgBuf)
-      data = r.data
+      // ★ 图片体积也过一道闸：长截图常见 10~30 MB，超出后 OCR 会长时间无响应。
+      //   这里用「已读入的 Buffer 长度」而不是再 stat 一次 —— 两者必然一致，少一次 IO。
+      checkImportFileSize(imgBuf.length, baseName(filePath))
+      data = (await withOcrTimeout(w.recognize(imgBuf))).data
     } catch (err) {
+      // 顺序不能反：超时也会把 cancelled 置 true，必须让超时文案优先
+      if (timedOut) {
+        throw new Error(
+          `图片识别超时（>${Math.round(OCR_RECOGNIZE_TIMEOUT_MS / 1000)}s），已中止。` +
+            `请裁小图片范围或降低分辨率后重试。`
+        )
+      }
       // 取消导致的 recognize 失败统一为『已取消』（预期流程）
       if (cancelled) throw new Error('已取消')
       throw err

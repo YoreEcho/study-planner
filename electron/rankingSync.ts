@@ -125,10 +125,27 @@ interface RawDiscipline {
 
 /** 数据文件整体形状（只声明本模块真正读到的字段） */
 interface RawRankingsFile {
+  /**
+   * 数据文件格式版本（种子文件当前为 1）。
+   *
+   * ★ 为什么要在读盘时判它：本模块会**写回**用户覆盖层。若用户从新版应用
+   *   （schemaVersion=2，比如新增了 tier 之外的分档字段）退回到旧版应用，
+   *   旧代码会把 v2 文件读进来、只认识自己那几个字段，再原样写回 —— 结果是
+   *   **不认识的新字段被静默丢弃**，数据被旧版本「降级」而用户毫无感知。
+   *   宁可明确拒绝并提示升级应用，也不做这种破坏性降级。
+   */
+  schemaVersion?: number
   disciplines?: RawDiscipline[]
   program101?: unknown
   updatedAt?: string
+  /** 数据来源台账（含各榜 url / publishedAt 等）；本模块只往里补 lastFetchedAt，不读其他键 */
+  sources?: Record<string, unknown>
+  /** 应用侧最近一次成功同步的取证（本模块写入；种子文件没有此键） */
+  sync?: Record<string, unknown>
 }
+
+/** 本应用能安全读写的最高数据文件格式版本 */
+export const SUPPORTED_RANKINGS_SCHEMA_VERSION = 1
 
 /** 名单里一所学校的旧形态（diff 只用到 school / tier 两个字段） */
 interface OldSchool {
@@ -326,6 +343,50 @@ function diffSchools(
   return { code, name, added, removed, tierChanged }
 }
 
+/** 数据来源台账里三榜的键名（与种子文件 sources 下的现有键一致） */
+export type RankingSourceKey = 'bcmr2026' | 'bcsr2025' | 'gras2026'
+
+/** stampSyncMetadata 需要的最小形状（结构性约束，便于单测直接传普通对象） */
+export interface SyncStampTarget {
+  sources?: Record<string, unknown>
+  sync?: Record<string, unknown>
+}
+
+/**
+ * 在数据文件里补「这数据是什么时候采的」取证。
+ *
+ * ★ 为什么需要：文件原本只有 `updatedAt`（内容定稿日）与各榜 `publishedAt`（榜单发布日），
+ *   两者都不能回答「我们什么时候真的去核对过线上榜单」。用户在设置页看到「上次更新」
+ *   也只到日期粒度，无法判断是刚同步过还是三个月前的旧数据。
+ * 追写两层：
+ *   · `sources.<key>.lastFetchedAt` —— 逐榜抓取日期（只给**本次真的抓成功**的榜写）；
+ *   · `sync` —— 最近一次同步的完整时间戳与来源清单。
+ *
+ * ★ 为什么写进同一个文件而不是旁挂一个 .log：既有测试与运维约定都要求
+ *   「备份只有一个 .bak-<时间戳>，绝不留多余 sidecar」（见 ranking-sync-main 的 sidecars 断言）。
+ *   旁挂日志会让「同步一次」在磁盘上多出第二个文件，破坏这条纪律。
+ *
+ * ⚠️ 幂等 + 前向兼容：已有 `sync` 里的未知键原样保留（未来版本加的字段不会被本版本抹掉）。
+ */
+export function stampSyncMetadata(
+  target: SyncStampTarget,
+  nowIso: string,
+  fetched: readonly RankingSourceKey[]
+): void {
+  const today = nowIso.slice(0, 10)
+  if (target.sources && typeof target.sources === 'object') {
+    for (const key of fetched) {
+      const entry = target.sources[key]
+      // 种子文件里 sources 的每一项都是对象；形状不对就跳过，绝不凭空造一个
+      if (entry && typeof entry === 'object' && !Array.isArray(entry)) {
+        ;(entry as Record<string, unknown>).lastFetchedAt = today
+      }
+    }
+  }
+  const prev = target.sync && typeof target.sync === 'object' ? target.sync : {}
+  target.sync = { ...prev, lastRunAt: nowIso, fetchedSources: [...fetched] }
+}
+
 /**
  * 备份 + 原子写盘。**写目标与读来源可以不同**（生产：读种子/覆盖层 → 写覆盖层）。
  *
@@ -333,13 +394,15 @@ function diffSchools(
  * 而种子文件自始至终未被触碰，没有可备份的对象；凭空造一个 `.bak` 只会误导用户。
  *
  * @param writePath 实际写盘目标（userData 覆盖层；测试可注入临时路径）
+ * @param fetchedSources 本次真正抓取成功的榜（用于写入 sources.*.lastFetchedAt）
  */
 function writeDataFile(
   writePath: string,
   raw: RawRankingsFile,
   outcomes: ReadonlyArray<{ code: string; schools: Phase1School[]; counts: Record<string, number> }>,
   nowIso: string,
-  io: RankingSyncIo
+  io: RankingSyncIo,
+  fetchedSources: readonly RankingSourceKey[]
 ): void {
   const stamp = nowIso.replace(/[:.]/g, '-')
 
@@ -360,6 +423,8 @@ function writeDataFile(
     d.updatedAt = today
   }
   next.updatedAt = today
+  // 取证：逐榜抓取日期 + 本次同步时间戳（同文件内，不产生额外 sidecar）
+  stampSyncMetadata(next, nowIso, fetchedSources)
 
   // ② 临时文件 → rename 原子替换
   try {
@@ -418,6 +483,8 @@ async function runRankingSyncInner(options: RankingSyncOptions): Promise<Ranking
 
   const errors: string[] = []
   const details: DisciplineDiff[] = []
+  /** 本次**真的抓取成功**的榜（用于回写 sources.*.lastFetchedAt，失败的榜不写） */
+  const fetchedSources = new Set<RankingSourceKey>()
 
   // ① 读数据文件（失败 → 保留原文件，可读错误）
   let raw: RawRankingsFile
@@ -426,6 +493,20 @@ async function runRankingSyncInner(options: RankingSyncOptions): Promise<Ranking
     const parsed = JSON.parse(text) as unknown
     if (!parsed || typeof parsed !== 'object' || !Array.isArray((parsed as RawRankingsFile).disciplines)) {
       return fail('数据文件结构异常（缺 disciplines 数组），已保留原文件', errors, now)
+    }
+    // ★ 格式版本前向不兼容：**拒绝而不是硬读**（理由见 RawRankingsFile.schemaVersion 注释）。
+    //   缺省（undefined）视为 v1：老文件没有这个字段，不能因此拒之门外。
+    const rawSchema = (parsed as RawRankingsFile).schemaVersion
+    if (rawSchema !== undefined && (typeof rawSchema !== 'number' || !Number.isFinite(rawSchema))) {
+      return fail(`数据文件 schemaVersion 非法（${JSON.stringify(rawSchema)}），已保留原文件`, errors, now)
+    }
+    if (typeof rawSchema === 'number' && rawSchema > SUPPORTED_RANKINGS_SCHEMA_VERSION) {
+      return fail(
+        `数据文件 schemaVersion=${rawSchema} 高于当前应用支持的 ${SUPPORTED_RANKINGS_SCHEMA_VERSION}，` +
+          `请先升级应用再同步（已保留原文件，未做任何写入）`,
+        errors,
+        now
+      )
     }
     raw = parsed as RawRankingsFile
   } catch (err) {
@@ -452,6 +533,7 @@ async function runRankingSyncInner(options: RankingSyncOptions): Promise<Ranking
       bcmrAll = normalizeBcmr(
         await fetchRanking(fetchImpl, 'BCMR', fillUrl(ep.bcmrUrl, YEAR, BCSR_BASELINE_YEAR), timeoutMs)
       )
+      fetchedSources.add('bcmr2026')
     } catch (err) {
       errors.push(`${ep.code} BCMR：${errText(err)}`)
     }
@@ -466,6 +548,7 @@ async function runRankingSyncInner(options: RankingSyncOptions): Promise<Ranking
         bcsrAll = normalizeBcsr(
           await fetchRanking(fetchImpl, 'BCSR', fillUrl(ep.bcsrUrl, BCSR_TARGET_YEAR, BCSR_BASELINE_YEAR), timeoutMs)
         )
+        fetchedSources.add('bcsr2025')
       } catch (err) {
         errors.push(`${ep.code} BCSR：${errText(err)}`)
       }
@@ -480,6 +563,7 @@ async function runRankingSyncInner(options: RankingSyncOptions): Promise<Ranking
         )
         // 不传 mode → 走默认的 'mainland' 口径（中国内地累计序号，见第 1 期注释）
         grasList = deriveChinaMainlandOrder(grasAll)
+        fetchedSources.add('gras2026')
       } catch (err) {
         errors.push(`${ep.code} GRAS：${errText(err)}`)
       }
@@ -612,7 +696,7 @@ async function runRankingSyncInner(options: RankingSyncOptions): Promise<Ranking
 
   // ⑥ 零差异或已人工确认 → 备份 + 原子写（写覆盖层，种子不触碰）
   try {
-    writeDataFile(writePath, raw, outcomes, base.finishedAt, io)
+    writeDataFile(writePath, raw, outcomes, base.finishedAt, io, [...fetchedSources])
   } catch (err) {
     return {
       ...base,

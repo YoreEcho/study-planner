@@ -1,0 +1,10 @@
+{
+  "_note": "站点/接口改版样本：HTTP 200、code 正常，但原先的 data.rankings 被改名成 data.rankingList。这是最危险的一类变化——它不会触发 HTTP 错误，也不会触发 code<0 的业务错误，只看状态码的实现会把「0 条榜单」当成「今年这榜就是没数据」静默写盘。应用必须报结构异常并保留原文件。",
+  "code": 0,
+  "msg": "success",
+  "data": {
+    "rankingList": [
+      { "univCode": "RC00001", "univNameCn": "北京交通大学", "ranking": "11", "grade": "A+" }
+    ]
+  }
+}

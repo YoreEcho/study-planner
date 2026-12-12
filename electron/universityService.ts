@@ -28,6 +28,7 @@ import type {
   UniversityState
 } from '../src/types'
 import { EMPTY_PIN, normalizeDayPick, type StoreService } from './store'
+import { readRankingsMeta } from './rankingsMeta'
 import { ensureImage } from './universityImage'
 import { runDailyJobs } from './universityUpdater'
 
@@ -341,6 +342,8 @@ export async function buildTodayUniversity(
   const emblem: UniversityImage | null = await ensureImage(store, university, 'emblem', { today }, resolved)
 
   const latestState = store.readUniversityState(resolved)
+  // 榜单数据版本取证（只读，失败返回 null 三元组，绝不因它导致院校卡片渲染失败）
+  const rankingsMeta = readRankingsMeta()
   return {
     university,
     brand: resolveBrand(university.brand),
@@ -359,7 +362,12 @@ export async function buildTodayUniversity(
     qsRefreshDue: latestState.qsRefreshDue,
     // V4.18 第 2 期：院校数据上次更新日期（提示条此前硬编码 2026-09-30，现改真实字段）。
     // 从未更新过为 null —— 调用方据此**删掉日期文字**，不留假数据。
-    lastLibraryUpdatedAt: latestState.lastLibraryUpdatedAt ?? null
+    lastLibraryUpdatedAt: latestState.lastLibraryUpdatedAt ?? null,
+    // 2026-12：榜单证据库的版本取证，供设置页显示「数据版本 / 榜单日 / 上次同步」。
+    // 读不到就是 null，UI 整行不渲染 —— 不编造版本号。
+    libraryDataVersion: rankingsMeta.version,
+    libraryDataUpdatedAt: rankingsMeta.updatedAt,
+    libraryLastSyncedAt: rankingsMeta.lastSyncedAt
   }
 }
 
