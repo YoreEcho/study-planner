@@ -1,0 +1,172 @@
+/* =============================================================
+ * Apple Design 适配层（2026-12-12）
+ * ---------------------------------------------------------------
+ * 来源：用户级技能 apple-design（dickwu/apple-design-skill, MIT）。
+ * 本文件在 tokens.css / glass.css / v3.css **之后**加载，只做增量覆盖；
+ * 不修改那三个文件，因为它们被 tests/qa/* 逐字断言（QA-V2-theme、
+ * qa-design-tokens、v3-ui-prefs-inject 等）。
+ *
+ * 适用判断（事实）：本项目是 Windows Electron 桌面应用。
+ *   按 SKILL.md / cross-platform.md 的要求，移植的是「原则 + 基础层」：
+ *   accessibility / color / typography / layout / dark-mode / designing-for-macos。
+ *   macOS 专属的菜单栏、红绿灯窗口控件不照搬（在 Windows 上反而不熟悉）。
+ *
+ * 数值来源分级见 apple-design/references/tokens.md：
+ *   - Apple text：字号、对比度、控件尺寸、深色/浅色语义
+ *   - Skill suggestion：圆角、间距、模糊时长、焦点环颜色
+ *   - Not verifiable here：系统色精确 hex（Apple 以图片发布）
+ * 本文件的 hex 均为「Skill suggestion / 本地选定」，不是 Apple 官方值。
+ * ============================================================= */
+
+:root {
+  /* 让 Chromium/Electron 的原生滚动条等跟随系统深浅色 */
+  color-scheme: light dark;
+
+  /* —— 语义前景：三级层次，且三级都满足 4.5:1 ——
+     依据 accessibility.md › Vision：≤17pt 文本 4.5:1；
+     tokens.md：本技能对全部文本统一按 4.5:1 自查（严于 Apple 对大字的 3:1）。 */
+  --ink: #1d1d1f;                  /* 主标签 · Apple 语义 label */
+  --ink-2: #3c3c43;                /* 次级标签 */
+  --muted: #6e6e73;                /* 三级标签 · 实测在白底与 #f5f5f7 底均 ≥4.5:1 */
+  --placeholder: #6e6e73;
+
+  /* —— 语义背景与分隔线 ——
+     依据 color.md › Platform considerations › macOS：
+     用语义背景层级而非裸色；分隔线只做分隔，不作为文字色。 */
+  --bg: #f5f5f7;
+  --card: #ffffff;
+  --line: rgba(60, 60, 67, 0.18);
+  --line-2: rgba(60, 60, 67, 0.10);
+  --line-3: rgba(120, 120, 128, 0.08);
+  --line-4: rgba(120, 120, 128, 0.28);
+  --hover-wash: rgba(120, 120, 128, 0.08);
+
+  /* —— 圆角：同心节奏 ——
+     依据 tokens.md › Radii（Skill suggestion：10/14/22）与
+     layout.md › Visual hierarchy（用容器和负空间分组）。 */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 22px;
+  --r-full: 999px;
+
+  /* —— 阴影：浅、少、只表达层级 ——
+     依据 web-build.md › What does not look like Apple：禁止重阴影。 */
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --shadow-win: 0 20px 56px rgba(0, 0, 0, 0.18);
+
+  /* —— 键盘焦点环 ——
+     依据 accessibility.md › Speech：键盘可达；color.md › Desktop：
+     焦点指示色是独立的语义角色。蓝色为 Skill suggestion。 */
+  --focus-ring: 0 0 0 3px rgba(0, 122, 255, 0.55);
+
+  /* 功能层填充（分段控件、轻量按钮底） */
+  --apple-fill: rgba(120, 120, 128, 0.12);
+}
+
+/* =============================================================
+ * 组件层：用系统模式替换「模板感」画法
+ * ---------------------------------------------------------------
+ * 应用保持院校品牌色（--brand / --brand-deep 由 brand.ts 注入）。
+ * Apple 的做法是「熟悉组件承载导航、品牌退到内容与强调」：
+ *   branding.md › Best practices；buttons.md › Style。
+ * 因此这里只把渐变改成平实填充，不把品牌色替换成固定蓝色。
+ * ============================================================= */
+
+/* 卡片：分组背景 + 细分隔，去掉模板式重阴影 */
+.card {
+  border: 0.5px solid var(--line);
+  box-shadow: var(--shadow-card);
+}
+.card-hd {
+  border-bottom-color: var(--line-2);
+}
+.card-hd h3 {
+  font-weight: 600;              /* Apple: Headline 用 Semibold，不用 Bold */
+  letter-spacing: -0.01em;
+}
+
+/* 按钮：次要按钮是「带边框的中性控件」，主按钮是单色强调（不刷渐变） */
+.btn {
+  border-color: var(--line);
+  font-weight: 500;
+}
+.btn.primary {
+  background: var(--brand-deep);
+  border-color: transparent;
+  font-weight: 600;
+  box-shadow: none;
+}
+.btn.primary:hover {
+  background: var(--brand-deep);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+
+/* 分段控件：灰色轨道 + 白色选中片（Apple segmented control 的 web 近似） */
+.seg {
+  background: var(--apple-fill, rgba(120, 120, 128, 0.12));
+  border-radius: 9px;
+}
+.seg > span {
+  border-radius: 7px;
+  font-weight: 500;
+}
+.seg > span.on {
+  background: #ffffff;
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+/* 列表行：分隔线是语义分隔，不靠颜色重复表达状态 */
+.sched-row + .sched-row {
+  border-top-color: var(--line-2);
+}
+
+/* 标题栏是功能层：可轻微模糊，但模糊只在控件层，不在正文层。
+   保留品牌深色，去掉三段渐变（web-build.md: 禁止霓虹/重渐变）。 */
+.v3-titlebar {
+  background: color-mix(in srgb, var(--brand-deep) 92%, transparent);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+}
+
+/* 深色下的分段选中片必须由系统级深色背景提供，而不是固定白底 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --ink: #ffffff;
+    --ink-2: #ebebf5;
+    --muted: #b2b2b8;              /* 实测在 #1c1c1e 上 ≥4.5:1 */
+    --placeholder: #b2b2b8;
+    --bg: #000000;
+    --card: #1c1c1e;
+    --line: rgba(235, 235, 245, 0.20);
+    --line-2: rgba(235, 235, 245, 0.12);
+    --line-3: rgba(255, 255, 255, 0.06);
+    --line-4: rgba(255, 255, 255, 0.22);
+    --hover-wash: rgba(255, 255, 255, 0.08);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.40);
+    --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.50);
+    --focus-ring: 0 0 0 3px rgba(10, 132, 255, 0.65);
+  }
+
+  /* 根节点始终带 .glass-light，深色时改为深色玻璃，且保留用户透明度滑块 */
+  .glass-light {
+    --glass-bg-rgb: 28, 28, 30;
+    --glass-bg: rgba(var(--glass-bg-rgb), var(--glass-bg-alpha, 0.86));
+    --glass-text: #ffffff;
+    --glass-border: rgba(255, 255, 255, 0.12);
+  }
+
+  .seg > span.on {
+    background: #636366;
+    color: #ffffff;
+  }
+}
+
+/* 无障碍：高对比度与减少动态效果沿用 v3.css / apple-design 的建议，
+   这里只补深色玻璃在 prefers-contrast 下的边框强度。 */
+@media (prefers-contrast: more) {
+  .card { border-width: 1px; }
+}

@@ -85,7 +85,7 @@ export function createAppTheme(brand: ResolvedBrand): Theme {
     },
     typography: {
       fontFamily:
-        '"Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, "Segoe UI", sans-serif'
+        '-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif'
     }
   })
 }

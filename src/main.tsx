@@ -10,6 +10,7 @@ import App from './App'
 import './theme/tokens.css'
 import './theme/glass.css'
 import './theme/v3.css'
+import './theme/apple.css'
 
 const theme = createTheme(
   {
@@ -21,7 +22,7 @@ const theme = createTheme(
       background: { default: '#f6f8fc' }
     },
     typography: {
-      fontFamily: '"Microsoft YaHei", "PingFang SC", "Noto Sans SC", -apple-system, "Segoe UI", sans-serif',
+      fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif',
       // 与 src/theme/tokens.css 的字号刻度保持一致（MUI 组件不走 v3.css，需在此对齐）
       fontSize: 13
     },
