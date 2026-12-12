@@ -19,7 +19,11 @@
  * ============================================================= */
 
 :root {
-  /* 让 Chromium/Electron 的原生滚动条等跟随系统深浅色 */
+  /* 锁定浅色：本应用是「固定浅色」产品决策，不跟随系统深色。
+     color-scheme: light 让 Chromium/Electron 的原生控件（滚动条、表单、
+     Dialog 遮罩下的原生元素）与锁定后的配色保持一致——它**不是**「跟随系统」。
+     降级路径不靠这里，见文末 prefers-reduced-transparency / forced-colors /
+     [data-reduce-transparency] 三处。 */
   color-scheme: light;
 
   /* —— 语义前景：三级层次，且三级都满足 4.5:1 ——
@@ -139,19 +143,25 @@
 }
 
 /* =============================================================
- * 固定浅色内容层（用户决策：彻底移除深浅模式）
+ * 内容层不做硬编码实底：卡片必须继续消费 --glass-bg / --glass-blur
  * ---------------------------------------------------------------
- * 应用现在永远使用上面 :root 的浅色语义令牌；系统深色不再覆盖任何颜色。
- * 内容卡片改用 var(--card) 实底，与 UI 画廊「玻璃只在功能层」一致。
- * 代价：卡片不透明度 / 毛玻璃滑块对 .card / .cd-card 不再产生可见效果
- * （它们仍对 MUI 的 .glass-card 生效）。
+ * 依据 apple-design skill › settings.md / materials.md：
+ * 用户可调的设置不得被样式层静默覆盖。
+ *
+ * 真实回归（2026-12-12 审查 P1-1）：这里曾把 `.card, .cd-card` 写成
+ *   background: var(--card); backdrop-filter: none;
+ * 于是在「卡片不透明度」「毛玻璃模糊强度」两个滑块写入
+ * `--glass-bg-alpha` / `--glass-blur-user` 之后，v3.css 的 .card 消费点
+ * 被这层覆盖彻底掐断 —— 拖动滑块零反馈，界面上看不到任何异常。
+ *
+ * 现在只保留「边框 / 阴影」这类非可调外观，background 与 backdrop-filter
+ * 一律交还给 v3.css + glass.css（滑块 → 变量 → .card 的链路完整）。
+ * 需要实底时不要覆盖卡片，改走文末的降级路径：
+ *   · 系统偏好 prefers-reduced-transparency
+ *   · 高对比 forced-colors
+ *   · 应用内开关 [data-reduce-transparency]（设置 → 外观 → 减少透明效果）
  * ============================================================= */
-.card,
-.cd-card {
-  background: var(--card);
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
+
 
 /* 无障碍：高对比度与减少动态效果沿用 v3.css / apple-design 的建议，
    这里只补深色玻璃在 prefers-contrast 下的边框强度。 */
@@ -225,19 +235,46 @@
   box-shadow: var(--lg-shadow) !important;
 }
 
-/* 降级：系统要求减少透明 / 提高对比时退回实底，模糊不再参与 */
+/* ==========================================================================
+   无障碍降级：三条路径，全部只改「材质」，不改布局尺寸
+   --------------------------------------------------------------------------
+   ① 系统 prefers-reduced-transparency: reduce
+   ② 应用内「减少透明效果」开关（<html data-reduce-transparency>）
+      —— Windows/Electron 上 ① 并不可靠触发，用户也可能找不到系统开关，
+         所以必须有一个可点的出口（2026-12-12 审查 P1-2）。
+   ③ Windows 高对比度 forced-colors: active —— 交给系统配色，保边框与焦点可见。
+
+   注意：路径 ①② 会让「卡片不透明度 / 毛玻璃模糊强度」两个滑块不再产生视觉差异，
+   这是**显式降级**而不是空转 —— 设置页在这两种状态下会禁用这两个滑块并写明原因
+   （见 SettingsView.tsx 的 SLIDER_META.disabledWhen）。
+   ========================================================================== */
 @media (prefers-reduced-transparency: reduce) {
-  .v3-titlebar,
-  .action-bar,
-  .MuiDialog-paper,
-  .tt-zoom-dialog .MuiPaper-root,
-  .seg {
+  :is(.card, .cd-card, .glass-card, .action-bar, .seg, .MuiDialog-paper, .tt-zoom-dialog .MuiPaper-root) {
     background: var(--card) !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
     box-shadow: none !important;
   }
-  .v3-titlebar { background: var(--brand-deep) !important; }
+  .v3-titlebar {
+    background: var(--brand-deep) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+  }
+}
+
+/* 应用内开关：属性在 <html> 上，故用 html[data-reduce-transparency] 前缀 */
+html[data-reduce-transparency] :is(.card, .cd-card, .glass-card, .action-bar, .seg, .MuiDialog-paper, .tt-zoom-dialog .MuiPaper-root) {
+  background: var(--card) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+html[data-reduce-transparency] .v3-titlebar {
+  background: var(--brand-deep) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
 }
 
 @media (prefers-contrast: more) {
@@ -245,6 +282,22 @@
   .MuiDialog-paper,
   .tt-zoom-dialog .MuiPaper-root {
     border-color: var(--line-4);
+  }
+}
+
+@media (forced-colors: active) {
+  :is(.card, .cd-card, .glass-card, .v3-titlebar, .action-bar, .seg, .MuiDialog-paper, .tt-zoom-dialog .MuiPaper-root) {
+    background: Canvas !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+    border-color: CanvasText !important;
+  }
+  .v3-titlebar { color: CanvasText !important; }
+  :is(button, [role='button'], input, .nav-item):focus-visible {
+    outline: 2px solid Highlight !important;
+    outline-offset: 2px;
+    box-shadow: none !important;
   }
 }
 
@@ -269,6 +322,45 @@
   gap: 9px;
   border-radius: 7px;
   transition: background-color 0.15s ease;
+}
+
+/* 导航项是原生 <button type="button">（审查 P1-3：语义导航不用 div role="button"）。
+   button 自带的行内排版/边框/底要清掉，其余外观沿用 v3.css 的 .set-nav .nav-item；
+   这里显式给出字号与颜色，避免 `font: inherit` 把 nav 文字放大到 body 基准。 */
+[data-pane-nav] .nav-item {
+  appearance: none;
+  width: 100%;
+  margin: 0;
+  padding: 8px 10px;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: var(--fs-base);
+  font-weight: var(--fw-normal);
+  line-height: inherit;
+  color: var(--ink-2);
+  text-align: left;
+  cursor: pointer;
+}
+[data-pane-nav] .nav-item.active {
+  font-weight: var(--fw-bold);
+}
+[data-pane-nav] .nav-item:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* 「减少透明效果」接管透明类滑块时的视觉状态（设置 → 外观 → 卡片与背景）：
+   滑块本身用 disabled 属性，这里只补灰化与后缀，避免浏览器默认样式与 v3 轨道冲突。 */
+.slider-row input[type='range']:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.slider-row .vl-off {
+  margin-left: 6px;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-normal);
 }
 [data-pane-nav] .nav-item .ic {
   display: inline-flex;

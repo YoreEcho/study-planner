@@ -256,11 +256,19 @@ interface SliderMeta {
   step: number
   /** 值格式化：unit 为 '%' 时输出 `92%`；'px' 时输出 `10 px` */
   unit: '%' | 'px'
+  /**
+   * 是否属于「透明类」调节（卡片不透明度 / 毛玻璃模糊强度）。
+   * 这类滑块调的是被「减少透明效果」整体关掉的那组效果，
+   * 于是 reduceTransparency=true 时必须禁用 —— 否则就是审查 P1-1 那种
+   * 「拖了没反应、界面也不提示」的空转控件。
+   * 遮罩深度（只作用于顶部通栏）与挂件透明度不受影响，不标此字段。
+   */
+  transparency?: boolean
 }
 
 const SLIDER_META: SliderMeta[] = [
-  { key: 'cardAlpha', label: '卡片不透明度', min: 60, max: 100, step: 1, unit: '%' },
-  { key: 'blurPx', label: '毛玻璃模糊强度', min: 0, max: 24, step: 1, unit: 'px' },
+  { key: 'cardAlpha', label: '卡片不透明度', min: 60, max: 100, step: 1, unit: '%', transparency: true },
+  { key: 'blurPx', label: '毛玻璃模糊强度', min: 0, max: 24, step: 1, unit: 'px', transparency: true },
   { key: 'maskDepth', label: '背景图遮罩深度', min: 40, max: 95, step: 1, unit: '%' },
   { key: 'widgetAlpha', label: '挂件透明度', min: 50, max: 100, step: 1, unit: '%' }
 ]
@@ -1314,25 +1322,20 @@ const SettingsView: React.FC<SettingsViewProps> = ({
               {navItems
                 .filter((item) => item.group === g.key)
                 .map((item) => (
-                  <div
+                  // 原生 button：读屏按「按钮/导航项」播报，Tab 顺序即 DOM 顺序，
+                  // 不再需要手工 Enter/Space 键处理（浏览器自带），也不用显式焦点序号模拟。
+                  <button
                     key={item.key}
+                    type="button"
                     className={`nav-item${tab === item.key ? ' active' : ''}`}
-                    role="button"
-                    tabIndex={0}
                     aria-current={tab === item.key ? 'page' : undefined}
                     data-tab={item.key}
                     onClick={() => setTab(item.key)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault()
-                        setTab(item.key)
-                      }
-                    }}
                   >
                     <span className="ic">{item.icon}</span>
                     {item.label}
                     {item.count !== undefined && <span className="cnt">{item.count}</span>}
-                  </div>
+                  </button>
                 ))}
             </React.Fragment>
           ))}
@@ -1518,6 +1521,32 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 <span>卡片与背景</span>
               </div>
               <div className="panel">
+                {/* ---------- 无障碍：减少透明效果 ----------
+                    审查 P1-2：Windows/Electron 上 prefers-reduced-transparency 不可靠，
+                    必须给出应用内出口。开启后由 apple.css 的 html[data-reduce-transparency]
+                    把卡片/工具条/弹窗改为实底，并关闭模糊；此时下方两个「透明类」滑块
+                    被显式禁用并注明原因 —— 它们是同一组效果的调节器，不能一边关掉效果
+                    一边让滑块看起来还能用。 */}
+                <div className="set-row tight">
+                  <span className="lb">
+                    <span className="t">减少透明效果</span>
+                    <span className="d">
+                      开启后卡片、工具条、弹窗一律改为<b>不透明实底</b>并关闭毛玻璃；适合看不清半透明文字、
+                      或系统已开启高对比度/减少透明时使用。开启期间下方「卡片不透明度」「毛玻璃模糊强度」
+                      不生效（它们调节的正是被关闭的透明效果），关闭本开关即恢复原有观感。
+                    </span>
+                  </span>
+                  <span className="ctl">
+                    <Switch
+                      size="small"
+                      checked={uiPrefs?.reduceTransparency ?? false}
+                      // MUI 9 移除了 inputProps，改 slotProps.input（同本文件其它 Switch 的迁移口径）
+                      slotProps={{ input: { 'aria-label': '减少透明效果' } }}
+                      onChange={(e) => void saveUiPrefs({ reduceTransparency: e.target.checked })}
+                    />
+                  </span>
+                </div>
+                <div className="hr" />
                 {/* ★ 加载期（uiPrefs 为 null）不得把滑块伪装成 meta.min：
                     真实默认是 92/ 10 / 78 / 92，而 meta.min 是 60 / 0 / 40 / 50。
                     原实现在 IPC 返回前就显示 min 值，用户若此时触碰滑块，
@@ -1530,6 +1559,8 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 )}
                 {SLIDER_META.map((meta) => {
                   const value = uiPrefs ? uiPrefs[meta.key] : (undefined as unknown as number)
+                  // 透明类滑块在「减少透明效果」开启时没有可见作用：禁用而不是留一个空转控件
+                  const blockedByReduce = meta.transparency === true && uiPrefs?.reduceTransparency === true
                   return (
                     <div className="slider-row" key={meta.key}>
                       <span className="lb">{meta.label}</span>
@@ -1539,19 +1570,24 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                         max={meta.max}
                         step={meta.step}
                         value={value ?? meta.min}
-                        disabled={!uiPrefs}
+                        disabled={!uiPrefs || blockedByReduce}
                         aria-label={meta.label}
                         // 读屏播报裸数字不够，补「百分号 / 像素」单位
                         aria-valuetext={
                           value == null
                             ? '读取中'
-                            : meta.unit === '%'
-                              ? `${value}%`
-                              : `${value} 像素`
+                            : blockedByReduce
+                              ? `${value}${meta.unit}，已由「减少透明效果」关闭`
+                              : meta.unit === '%'
+                                ? `${value}%`
+                                : `${value} 像素`
                         }
                         onChange={(e) => void saveUiPrefs({ [meta.key]: Number(e.target.value) } as Partial<UiPrefs>)}
                       />
-                      <span className="vl">{uiPrefs ? formatSliderValue(value ?? meta.min, meta.unit) : '--'}</span>
+                      <span className="vl">
+                        {uiPrefs ? formatSliderValue(value ?? meta.min, meta.unit) : '--'}
+                        {blockedByReduce && <span className="vl-off"> 已关闭</span>}
+                      </span>
                     </div>
                   )
                 })}
@@ -1563,6 +1599,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 若当前无任何背景图（未上传 / 已关闭上方开关），卡片背后是纯色，
                 此时模糊强度在任何数值下都看不出差别，属正常现象而非失效。
                 「背景图遮罩深度」只作用于顶部院校通栏。
+                系统开启「减少透明效果」或「高对比度」时，上述半透明效果会自动改为实底（无需设置）。
               </div>
             </div>
 
