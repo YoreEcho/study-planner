@@ -18,10 +18,13 @@
 import './theme/tokens.css'
 import './theme/v3.css'
 import './widget.css'
+// Apple 适配层（最后加载）：挂件独立文档拿不到主窗口的 apple.css，
+// 深浅色令牌 + Liquid Glass 由这一份独立覆盖；只改颜色，不碰被 QA 锁定的几何。
+import './theme/apple-widget.css'
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { applyUiPrefs } from './theme/uiPrefs'
+import { applyAppearance, applyUiPrefs } from './theme/uiPrefs'
 // V4.26：首帧折叠态取自 query（主进程建窗时传），消除「首帧展开态误报」竞态
 import { parseInitialCollapsed } from './lib/widgetBounds'
 import {
@@ -422,6 +425,8 @@ function App(): JSX.Element {
 
       // --widget-alpha 注入（.v3-widget 消费）；顺带拿到用户勾选的模块
       applyUiPrefs(prefs)
+      // 深浅色：挂件是独立文档，无法继承主窗口的 data-theme，须自己写一份
+      applyAppearance(prefs)
       setAlpha(prefs.widgetAlpha / 100)
       setCollapsed(prefs.widgetCollapsed)
       // 老档没有 widgetFocusMinutes → undefined → snapFocusMinutes 补 25，不会算出 NaN:00
@@ -1387,6 +1392,7 @@ function App(): JSX.Element {
 
 /** 挂载并把 --widget-alpha 默认值先注上，避免首帧闪一次不透明 */
 applyUiPrefs(null)
+applyAppearance(null)
 
 const el = document.getElementById('app')
 if (el) {

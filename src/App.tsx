@@ -76,7 +76,7 @@ import {
  */
 import { fieldDirections as fallbackFieldDirections } from './data/fieldDirections'
 import { applyBrandTheme, createAppTheme, DEFAULT_RESOLVED_BRAND } from './theme/brand'
-import { applyUiPrefs } from './theme/uiPrefs'
+import { applyAppearance, applyUiPrefs } from './theme/uiPrefs'
 import { todayStr, formatChineseDate } from './lib/dateUtils'
 import { selectTodayPlans } from './lib/today'
 import { currentTermWeek, termWeekText } from './lib/termWeek'
@@ -414,6 +414,7 @@ const App: React.FC = () => {
   // ② 外观质感 + （fixed 时）品牌色：uiPrefs 变更即注入 CSS 变量（首帧由 v3.css 兜底）
   useLayoutEffect(() => {
     applyUiPrefs(uiPrefs)
+    applyAppearance(uiPrefs)
   }, [uiPrefs])
 
   // ===== M→R：院校变更（pin/取消/导入/换图）→ 重新拉取并换肤 =====
@@ -1059,7 +1060,7 @@ const App: React.FC = () => {
               settings={settings}
               onRefresh={refreshAll}
               onSnackbar={showSnackbar}
-              initialTab={settingsSection === 'widget' ? 'gen' : 'skin'}
+              initialTab={settingsSection === 'widget' ? 'widget' : 'general'}
               focusSection={settingsSection}
             />
           </DialogContent>

@@ -35,6 +35,13 @@ import AddIcon from '@mui/icons-material/Add'
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline'
 import FolderOpenIcon from '@mui/icons-material/FolderOpen'
 import DriveFileMoveOutlinedIcon from '@mui/icons-material/DriveFileMoveOutlined'
+import TuneIcon from '@mui/icons-material/Tune'
+import PaletteIcon from '@mui/icons-material/Palette'
+import SchoolIcon from '@mui/icons-material/School'
+import WidgetsIcon from '@mui/icons-material/Widgets'
+import CalendarMonthIcon from '@mui/icons-material/CalendarMonth'
+import StorageIcon from '@mui/icons-material/Storage'
+import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined'
 import type {
   ColorMode,
   CropperPathInfo,
@@ -111,7 +118,7 @@ interface SettingsViewProps {
   onRefresh: () => Promise<void>
   onSnackbar: (msg: string, severity?: 'success' | 'error' | 'info') => void
   /**
-   * ★ V4.11：初始页签（挂件 ⚙ 直达「常规」页用）。
+   * ★ V4.11：初始 pane（挂件 ⚙ 直达「桌面挂件」pane 用）。
    *
    * 为什么用「初始值」而不是把 tab 完全受控：
    *   受控意味着页签状态的所有权从组件内部转移到 App.tsx，而设置页里
@@ -128,8 +135,40 @@ interface SettingsViewProps {
   focusSection?: 'widget' | null
 }
 
-/** 页签标识 */
-type SettingsTab = 'skin' | 'lib' | 'gen'
+/**
+ * 设置页分区（pane）标识。
+ *
+ * ★ 苹果风格重分类（2026-12-12）：原为 skin/lib/gen 三页签，「常规」堆了 11 个分区。
+ *   按 Apple `settings.md › Desktop (macOS)` 的做法改为多 pane（每组一类不常改的设置），
+ *   左侧边栏导航始终可见并高亮当前 pane（`sidebars.md › Best practices`）。
+ *   实现上不移动任何业务 JSX：给每个 `.sec` / 附属块加 `data-pane`，由 CSS 过滤显示，
+ *   因此所有分区 id、handler、数据契约（含挂件 ⚙ 用的 #sec-widget 锚点）全部保留。
+ */
+type SettingsTab = 'general' | 'appearance' | 'university' | 'widget' | 'calendar' | 'data' | 'about'
+
+/** 外观模式三态选项（与 AppearanceMode 对应；默认 system 遵循 HIG） */
+const APPEARANCE_OPTIONS: { value: 'system' | 'light' | 'dark'; label: string; hint: string }[] = [
+  { value: 'system', label: '跟随系统', hint: '随 Windows 外观自动切换（推荐）' },
+  { value: 'light', label: '浅色', hint: '始终使用浅色外观' },
+  { value: 'dark', label: '深色', hint: '始终使用深色外观' }
+]
+
+/** 每个 pane 的标题与说明（Apple settings.md：标题反映当前 pane） */
+const PANE_META: Record<SettingsTab, { title: string; desc: string }> = {
+  general: { title: '通用', desc: '启动与常驻、提醒节奏——不常改的常规选项。' },
+  appearance: { title: '外观', desc: '深浅色、主题配色与背景。配色随「今日院校」自动换肤，也可锁定固定色。' },
+  university: {
+    title: '院校库',
+    desc: '院校数据与图片全部保存在本机、不会自动联网刷新；联网仅用于你主动点开的官网链接。'
+  },
+  calendar: { title: '学期与校历', desc: '学期起止、节次映射、节假日与所在学校——决定课表按哪套校历显示。' },
+  widget: { title: '桌面挂件', desc: '常驻桌面的悬浮信息窗：下一节 / 倒计日 / 专注计时。' },
+  data: { title: '数据', desc: '院校数据更新、存储位置与备份恢复，全部离线完成。' },
+  about: { title: '关于', desc: '图片署名与合规、格言收藏、支持作者与版本信息。' }
+}
+
+/** 由「常规」页拆出的 pane；这些 pane 共用 #page-gen 容器，内部各 .sec 由 data-pane 过滤 */
+const GEN_PANES: SettingsTab[] = ['general', 'widget', 'calendar', 'data', 'about']
 
 /** focusSection → 分区 DOM id 的唯一映射（新增分区只改这里，别散落成硬编码字符串） */
 const SECTION_ANCHOR: Record<'widget', string> = { widget: 'sec-widget' }
@@ -295,7 +334,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
   settings,
   onRefresh,
   onSnackbar,
-  initialTab = 'skin',
+  initialTab = 'general',
   focusSection = null
 }) => {
   // ===== 当前页签 =====
@@ -1230,38 +1269,69 @@ const SettingsView: React.FC<SettingsViewProps> = ({
     )
   }
 
-  /** 左侧导航项定义（三个可切换页签：外观 / 院校库 / 常规） */
-  const navItems: { key: SettingsTab; icon: string; label: string; count?: number }[] = [
-    { key: 'skin', icon: '🎨', label: '外观' },
-    { key: 'lib', icon: '🎓', label: '院校库', count: universities.length },
-    { key: 'gen', icon: '🧩', label: '常规' }
+  /** 当前外观模式（由 uiPrefs.appearance 驱动；缺省 system） */
+  const appearance = uiPrefs?.appearance ?? 'system'
+
+  /**
+   * 左侧导航项定义（7 个 pane，Apple 风格分组）。
+   * ★ 图标用 MUI SVG 图标而非 emoji：emoji 是多色位图，在各主题下与文字不等重、
+   *   且无法跟随强调色（icons.md / sf-symbols.md：图标应与相邻文字同色同重）。
+   */
+  const navItems: {
+    key: SettingsTab
+    icon: React.ReactNode
+    label: string
+    count?: number
+    group: 'customize' | 'content' | 'system'
+  }[] = [
+    { key: 'general', icon: <TuneIcon fontSize="small" />, label: '通用', group: 'customize' },
+    { key: 'appearance', icon: <PaletteIcon fontSize="small" />, label: '外观', group: 'customize' },
+    { key: 'university', icon: <SchoolIcon fontSize="small" />, label: '院校库', count: universities.length, group: 'content' },
+    { key: 'calendar', icon: <CalendarMonthIcon fontSize="small" />, label: '学期与校历', group: 'content' },
+    { key: 'widget', icon: <WidgetsIcon fontSize="small" />, label: '桌面挂件', group: 'system' },
+    { key: 'data', icon: <StorageIcon fontSize="small" />, label: '数据', group: 'system' },
+    { key: 'about', icon: <InfoOutlinedIcon fontSize="small" />, label: '关于', group: 'system' }
+  ]
+
+  /** 按 group 渲染导航，分组标题简短（sidebars.md：两级以内、标题简洁） */
+  const navGroups: { key: 'customize' | 'content' | 'system'; label: string }[] = [
+    { key: 'customize', label: '个性化' },
+    { key: 'content', label: '内容' },
+    { key: 'system', label: '系统' }
   ]
 
   return (
     <div className="v3-settings">
       <div className="set-body">
         {/* ===================== 左侧导航 ===================== */}
-        <nav className="set-nav">
-          <div className="grp">V3 新增</div>
-          {navItems.map((item) => (
-            <div
-              key={item.key}
-              className={`nav-item${tab === item.key ? ' active' : ''}`}
-              role="button"
-              tabIndex={0}
-              data-tab={item.key}
-              onClick={() => setTab(item.key)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault()
-                  setTab(item.key)
-                }
-              }}
-            >
-              <span className="ic">{item.icon}</span>
-              {item.label}
-              {item.count !== undefined && <span className="cnt">{item.count}</span>}
-            </div>
+        <nav className="set-nav" data-pane-nav>
+          {navGroups.map((g) => (
+            <React.Fragment key={g.key}>
+              <div className="grp">{g.label}</div>
+              {navItems
+                .filter((item) => item.group === g.key)
+                .map((item) => (
+                  <div
+                    key={item.key}
+                    className={`nav-item${tab === item.key ? ' active' : ''}`}
+                    role="button"
+                    tabIndex={0}
+                    aria-current={tab === item.key ? 'page' : undefined}
+                    data-tab={item.key}
+                    onClick={() => setTab(item.key)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault()
+                        setTab(item.key)
+                      }
+                    }}
+                  >
+                    <span className="ic">{item.icon}</span>
+                    {item.label}
+                    {item.count !== undefined && <span className="cnt">{item.count}</span>}
+                  </div>
+                ))}
+            </React.Fragment>
           ))}
 
           <div className="nav-foot">
@@ -1274,12 +1344,46 @@ const SettingsView: React.FC<SettingsViewProps> = ({
         </nav>
 
         {/* ===================== 右侧内容 ===================== */}
-        <div className="content">
+        <div className="content" data-pane-content data-active={tab}>
+          {/* 统一分区标题：随 pane 变化；原来的三个 .page-hd 由 CSS 隐藏，避免三处标题并存 */}
+          <div className="page-hd" data-pane-header>
+            <h2>{PANE_META[tab].title}</h2>
+            <p>{PANE_META[tab].desc}</p>
+          </div>
+
           {/* ========================= 外观 ========================= */}
-          <div className={`page${tab === 'skin' ? ' active' : ''}`} id="page-skin">
-            <div className="page-hd">
-              <h2>外观</h2>
-              <p>主题配色随「今日院校」自动换肤；需要稳定可读性时可一键锁定固定色。</p>
+          <div className={`page${tab === 'appearance' ? ' active' : ''}`} id="page-skin" data-pane="appearance">
+            {/* ---------- 深浅外观（用户显式要求的应用内开关；默认跟随系统） ---------- */}
+            <div className="sec" id="sec-appearance">
+              <div className="sec-t">
+                <span>深浅外观</span>
+                <span className="sp" />
+                <span className="sub">默认跟随系统；也可固定浅色或深色</span>
+              </div>
+              <div className="panel">
+                <div className="appearance-seg" role="radiogroup" aria-label="深浅外观">
+                  {APPEARANCE_OPTIONS.map((opt) => (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      role="radio"
+                      aria-checked={appearance === opt.value}
+                      className={`appearance-seg-btn${appearance === opt.value ? ' on' : ''}`}
+                      data-appearance={opt.value}
+                      title={opt.hint}
+                      onClick={() => void saveUiPrefs({ appearance: opt.value })}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+                <div className="set-row">
+                  <span className="lb">
+                    <span className="t">当前效果</span>
+                    <span className="d">{APPEARANCE_OPTIONS.find((o) => o.value === appearance)?.hint}</span>
+                  </span>
+                </div>
+              </div>
             </div>
 
             {/* ---------- 主题配色 ---------- */}
@@ -1612,7 +1716,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
           </div>
 
           {/* ========================= 院校库 ========================= */}
-          <div className={`page${tab === 'lib' ? ' active' : ''}`} id="page-lib">
+          <div className={`page${tab === 'university' ? ' active' : ''}`} id="page-lib" data-pane="university">
             <div className="page-hd">
               <h2>院校库</h2>
               <p>
@@ -1786,14 +1890,9 @@ const SettingsView: React.FC<SettingsViewProps> = ({
           </div>
 
           {/* ========================= 常规 ========================= */}
-          <div className={`page${tab === 'gen' ? ' active' : ''}`} id="page-gen">
-            <div className="page-hd">
-              <h2>常规</h2>
-              <p>启动与常驻、院校数据维护、提醒节奏与合规署名。</p>
-            </div>
-
+          <div className={`page${GEN_PANES.includes(tab) ? ' active' : ''}`} id="page-gen" data-pane="gen">
             {/* ---------- 启动与常驻 ---------- */}
-            <div className="sec">
+            <div className="sec" data-pane="general">
               <div className="sec-t">
                 <span>启动与常驻</span>
               </div>
@@ -1826,7 +1925,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
             {/* ★ id="sec-widget"：挂件头部 ⚙ 跳转的滚动锚点（V4.11）。
                做法照抄下方 #sec-discipline 的既有约定，不另立一套机制。
                滚动容器是 .content（v3.css 的 overflow:auto），见 tab/section 的 useEffect。 */}
-            <div className="sec" id="sec-widget">
+            <div className="sec" id="sec-widget" data-pane="widget">
               <div className="sec-t">
                 <span>桌面挂件</span>
                 <span className="sp" />
@@ -1912,7 +2011,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
             </div>
 
             {/* ---------- 院校数据更新 ---------- */}
-            <div className="sec">
+            <div className="sec" data-pane="data">
               <div className="sec-t">
                 <span>院校数据更新</span>
               </div>
@@ -1957,7 +2056,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
             </div>
 
             {/* ---------- 所在学校（P0-①：校级假日层按校名生效） ---------- */}
-            <div className="sec">
+            <div className="sec" data-pane="calendar">
               <div className="sec-t">
                 <span>所在学校</span>
               </div>
@@ -1983,7 +2082,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
             </div>
 
             {/* ---------- 提醒 ---------- */}
-            <div className="sec">
+            <div className="sec" data-pane="general">
               <div className="sec-t">
                 <span>提醒</span>
               </div>
@@ -2048,7 +2147,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
             </div>
 
             {/* ---------- 学期设置（自院校库页迁入，避免两处维护） ---------- */}
-            <div className="sec">
+            <div className="sec" data-pane="calendar">
               <div className="sec-t">
                 <span>学期设置</span>
                 <span className="sp" />
@@ -2062,7 +2161,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
             </div>
 
             {/* ---------- 节假日与校历（V4 新增） ---------- */}
-            <div className="sec">
+            <div className="sec" data-pane="calendar">
               <div className="sec-t">
                 <span>节假日与校历</span>
                 <span className="sp" />
@@ -2241,7 +2340,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
             </div>
 
             {/* ---------- 节次映射（保留原功能） ---------- */}
-            <div className="sec">
+            <div className="sec" data-pane="calendar">
               <div className="sec-t">
                 <span>节次-时间映射</span>
                 <span className="sp" />
@@ -2325,7 +2424,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
             </div>
 
             {/* ---------- 图片署名与合规 ---------- */}
-            <div className="sec">
+            <div className="sec" data-pane="about">
               <div className="sec-t">
                 <span>图片署名与合规</span>
               </div>
@@ -2355,7 +2454,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
             </div>
 
             {/* ---------- 数据（保留） ---------- */}
-            <div className="sec">
+            <div className="sec" data-pane="data">
               <div className="sec-t">
                 <span>数据</span>
               </div>
@@ -2401,7 +2500,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
             </div>
 
             {/* ---------- 格言收藏（保留） ---------- */}
-            <div className="sec">
+            <div className="sec" data-pane="about">
               <div className="sec-t">
                 <span>格言收藏</span>
               </div>
@@ -2442,10 +2541,12 @@ const SettingsView: React.FC<SettingsViewProps> = ({
               </div>
             </div>
 
-            <Divider sx={{ my: 1.5 }} />
+            <div data-pane="about">
+              <Divider sx={{ my: 1.5 }} />
+            </div>
 
             {/* ---------- 支持作者（打赏，V4.27） ---------- */}
-            <div className="sec" id="sec-donate">
+            <div className="sec" id="sec-donate" data-pane="about">
               <div className="sec-t">
                 <span>支持作者</span>
                 <span className="sp" />
@@ -2468,8 +2569,8 @@ const SettingsView: React.FC<SettingsViewProps> = ({
               </div>
             </div>
 
-            <div className="tip">
-              <b>提示：</b>本页为 v3 预览稿；提醒、数据备份、格言收藏、关于等内容已并入「常规」页，可在左侧导航切换查看。
+            <div className="tip" data-pane="about">
+              <b>提示：</b>提醒、数据备份、格言收藏与关于等内容已按类别拆到左侧对应分区，可切换查看。
             </div>
           </div>
         </div>

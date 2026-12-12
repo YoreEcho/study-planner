@@ -907,7 +907,10 @@ describe('QA-V4.3.3 挂件常驻三行轮盘 · TSX 与 CSS 几何必须同步',
     // App.tsx 必须把 section 透传给 SettingsView
     const appTsx = read('../../src/App.tsx')
     expect(appTsx).toContain('focusSection={settingsSection}')
-    expect(appTsx).toMatch(/initialTab=\{settingsSection === 'widget' \? 'gen' : 'skin'\}/)
+    // 7-pane 重分类后：挂件直达 'widget' pane，其余落在 'general'；
+    // 旧断言锁定的是三页签时代的 'gen'/'skin' 字面量，pane 改名后同步更新，
+    // 但「section=widget → 直达挂件分区」这一行为契约完全不变。
+    expect(appTsx).toMatch(/initialTab=\{settingsSection === 'widget' \? 'widget' : 'general'\}/)
   })
 
   /* =============================================================

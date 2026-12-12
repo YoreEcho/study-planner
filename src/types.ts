@@ -113,6 +113,16 @@ export interface Settings {
 /** 配色方案：follow=跟随今日院校标准色；fixed=固定手选色卡 */
 export type ColorMode = 'follow' | 'fixed'
 
+/**
+ * 应用外观模式：system=跟随系统深浅色；light=强制浅色；dark=强制深色。
+ *
+ * ★ 设计取舍（不是 HIG 要求，是用户显式决策）：Apple `settings.md › Best practices`
+ *   明确反对在应用内重复提供系统级外观开关（"avoid including redundant versions of
+ *   systemwide settings"）。但用户明确要求应用内可切浅色，故提供三态开关，且**默认 system**
+ *   ——保持 HIG 的默认值，只是把覆盖权交给用户。老配置缺此字段时同样回落 system。
+ */
+export type AppearanceMode = 'system' | 'light' | 'dark'
+
 /** 固定色卡（来自设计稿 .sw-card 的 data-* 四值；用于 colorMode==='fixed' 时注入 CSS 变量） */
 export interface UiColorCard {
   hex: string // 主色，如 #660874
@@ -158,6 +168,13 @@ export interface UiPrefs {
   // —— 外观 · 配色方案 ——
   colorMode: ColorMode // 默认 'follow'
   fixedColor: UiColorCard | null // 默认 null；colorMode==='fixed' 时生效
+
+  /**
+   * 应用外观模式（system/light/dark）。
+   * ★ 可选字段：老配置 ui-prefs.json 没有它，**省略即视为 'system'**（跟随系统）——
+   *   这样既兼容已有用户数据，也不破坏 BASE_PREFS 等测试中的完整字面量。
+   */
+  appearance?: AppearanceMode
 
   // —— 外观 · 卡片与背景（4 个滑块） ——
   cardAlpha: number // 卡片不透明度 %   min60 max100 默认92 step1

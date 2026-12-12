@@ -132,7 +132,15 @@
   -webkit-backdrop-filter: blur(20px) saturate(160%);
 }
 
-/* 深色下的分段选中片必须由系统级深色背景提供，而不是固定白底 */
+/* =============================================================
+ * 深浅色切换机制（三态）
+ * ---------------------------------------------------------------
+ * - system（默认，HIG 建议）：不写 data-theme，走下方 @media 跟随系统；
+ * - light：data-theme='light' → 两个深色块的 :not() 守卫均不成立 → 浅色；
+ * - dark：data-theme='dark'  → 下方新增的显式选择器命中 → 深色（即使系统是浅色）。
+ * 应用内开关由 applyAppearance() 写 data-theme；用户决策偏离 HIG，但默认仍是 system。
+ * ============================================================= */
+/* 深色令牌抽成一份，供「系统深色」与「用户强制深色」两处复用（避免两处漂移） */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     --ink: #ffffff;
@@ -164,6 +172,37 @@
     color: #ffffff;
   }
 }
+
+/* 用户强制深色：与系统深色令牌逐项一致，但不受 prefers-color-scheme 限制 */
+:root[data-theme='dark'] {
+  --ink: #ffffff;
+  --ink-2: #ebebf5;
+  --muted: #b2b2b8;
+  --placeholder: #b2b2b8;
+  --bg: #000000;
+  --card: #1c1c1e;
+  --line: rgba(235, 235, 245, 0.20);
+  --line-2: rgba(235, 235, 245, 0.12);
+  --line-3: rgba(255, 255, 255, 0.06);
+  --line-4: rgba(255, 255, 255, 0.22);
+  --hover-wash: rgba(255, 255, 255, 0.08);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.40);
+  --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.50);
+  --focus-ring: 0 0 0 3px rgba(10, 132, 255, 0.65);
+  color-scheme: dark;
+}
+:root[data-theme='dark'] .glass-light {
+  --glass-bg-rgb: 28, 28, 30;
+  --glass-bg: rgba(var(--glass-bg-rgb), var(--glass-bg-alpha, 0.86));
+  --glass-text: #ffffff;
+  --glass-border: rgba(255, 255, 255, 0.12);
+}
+:root[data-theme='dark'] .seg > span.on {
+  background: #636366;
+  color: #ffffff;
+}
+/* 用户强制浅色：明确 color-scheme，覆盖 :root 的 light dark 声明 */
+:root[data-theme='light'] { color-scheme: light; }
 
 /* 无障碍：高对比度与减少动态效果沿用 v3.css / apple-design 的建议，
    这里只补深色玻璃在 prefers-contrast 下的边框强度。 */
@@ -251,6 +290,18 @@
   }
 }
 
+/* 用户强制深色的液态玻璃令牌（与系统深色块逐项一致） */
+:root[data-theme='dark'] {
+  --lg-fill: rgba(28, 28, 30, 0.70);
+  --lg-fill-strong: rgba(28, 28, 30, 0.88);
+  --lg-border: rgba(255, 255, 255, 0.12);
+  --lg-shadow: 0 12px 34px rgba(0, 0, 0, 0.44);
+  --lg-highlight: rgba(255, 255, 255, 0.10);
+}
+:root[data-theme='dark'] .seg > span.on {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
 /* 降级：系统要求减少透明 / 提高对比时退回实底，模糊不再参与 */
 @media (prefers-reduced-transparency: reduce) {
   .v3-titlebar,
@@ -272,4 +323,96 @@
   .tt-zoom-dialog .MuiPaper-root {
     border-color: var(--line-4);
   }
+}
+
+/* ==========================================================================
+   设置页苹果风格重分类（2026-12-12）
+   --------------------------------------------------------------------------
+   设计依据：Apple HIG `settings.md`（按类别分组、标题反映当前 pane）、
+   `sidebars.md`（导航常驻、两级以内）、`segmented-controls.md`（灰轨道白滑块）。
+
+   实现策略：不移动任何业务 JSX —— 给每个 .sec 打 data-pane，由本节 CSS 过滤
+   显示。所有 section id / handler / IPC 契约原样保留（挂件 ⚙ 的 #sec-widget 锚点仍有效）。
+   ========================================================================== */
+
+/* 统一标题：三个 .page 内的旧 .page-hd 隐藏，只显示 content 顶部的动态标题 */
+[data-pane-content] > .page .page-hd { display: none; }
+[data-pane-header] { margin-bottom: var(--sp-4); }
+
+/* --- 左侧分组导航 --- */
+[data-pane-nav] .nav-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border-radius: 7px;
+  transition: background-color 0.15s ease;
+}
+[data-pane-nav] .nav-item .ic {
+  display: inline-flex;
+  width: 18px;
+  justify-content: center;
+  color: var(--muted);
+}
+[data-pane-nav] .nav-item.active .ic { color: var(--brand); }
+[data-pane-nav] .nav-item.active .cnt { color: var(--brand); }
+[data-pane-nav] .grp {
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+/* --- pane 过滤：gen 容器内按 data-active 显示命中的 sec --- */
+[data-pane-content][data-active] .page[data-pane='gen'] > [data-pane] {
+  display: none;
+}
+[data-pane-content][data-active='general'] .page[data-pane='gen'] > [data-pane='general'],
+[data-pane-content][data-active='widget'] .page[data-pane='gen'] > [data-pane='widget'],
+[data-pane-content][data-active='calendar'] .page[data-pane='gen'] > [data-pane='calendar'],
+[data-pane-content][data-active='data'] .page[data-pane='gen'] > [data-pane='data'],
+[data-pane-content][data-active='about'] .page[data-pane='gen'] > [data-pane='about'] {
+  display: block;
+}
+
+/* --- 深浅外观分段控件（segmented-controls.md：灰轨道 + 白色选中片） --- */
+.appearance-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--hover-wash);
+  border: 1px solid var(--line-2);
+}
+.appearance-seg-btn {
+  appearance: none;
+  border: 0;
+  margin: 0;
+  padding: 5px 14px;
+  min-width: 68px;
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--ink-2);
+  background: transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+.appearance-seg-btn:hover { color: var(--ink); }
+.appearance-seg-btn.on {
+  color: var(--ink);
+  background: var(--card);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16), inset 0 0 0 0.5px var(--line-3);
+}
+:root[data-theme='dark'] .appearance-seg-btn.on {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.36), inset 0 0 0 0.5px rgba(255, 255, 255, 0.10);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .appearance-seg-btn.on {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.36), inset 0 0 0 0.5px rgba(255, 255, 255, 0.10);
+  }
+}
+
+.appearance-seg-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
 }
