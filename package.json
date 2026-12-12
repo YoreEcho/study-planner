@@ -30,8 +30,8 @@
     "@mui/material": "^5.16.7",
     "mammoth": "^1.8.0",
     "pdfjs-dist": "^3.11.174",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "tesseract.js": "^5.1.1",
     "tesseract.js-core": "^5.0.0",
     "xlsx": "^0.18.5"
@@ -39,8 +39,8 @@
   "devDependencies": {
     "@tesseract.js-data/chi_sim": "^1.0.0",
     "@types/node": "^26.6.11",
-    "@types/react": "^18.3.10",
-    "@types/react-dom": "^18.3.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^4.3.1",
     "concurrently": "^9.0.1",
     "cross-env": "^7.0.3",
