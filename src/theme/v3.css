@@ -205,7 +205,7 @@ html, body {
 }
 .badge.ghost   { background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.38); color: #fff; }
 .badge.solid   { background: var(--brand-accent); color: #fff; }
-.badge.tint    { background: var(--brand-tint); color: var(--brand); }
+.badge.tint    { background: var(--brand-tint); color: var(--brand-on-tint, var(--brand-deep)); }
 .badge.gray    { background: var(--line-3); color: var(--ink-2); }
 .badge.ok      { background: rgba(46, 158, 107, 0.12); color: var(--ok); }
 .badge.warn    { background: rgba(224, 133, 43, 0.13); color: var(--warn); }
@@ -937,7 +937,7 @@ html, body {
 /* ============================ 徽章 data-tone 选择器（T04：渲染层直出） ============================ */
 .badge[data-tone="ghost"] { background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.38); color: #fff; }
 .badge[data-tone="solid"] { background: var(--brand-accent); color: #fff; }
-.badge[data-tone="tint"]  { background: var(--brand-tint); color: var(--brand); }
+.badge[data-tone="tint"]  { background: var(--brand-tint); color: var(--brand-on-tint, var(--brand-deep)); }
 .badge[data-tone="gray"]  { background: var(--line-3); color: var(--ink-2); }
 
 /* ============================ hero 卡片内容（T04） ============================ */
@@ -1216,7 +1216,7 @@ button.strength-chip:focus-visible {
 .set-nav .nav-item:hover { background: var(--hover-wash); }
 .set-nav .nav-item.active {
   background: var(--brand-tint);
-  color: var(--brand);
+  color: var(--brand-on-tint, var(--brand-deep));
   font-weight: 700;
 }
 .set-nav .nav-item.muted { color: var(--muted); cursor: default; }
@@ -1331,7 +1331,7 @@ button.strength-chip:focus-visible {
   border: 1.5px dashed var(--brand);
   border-radius: var(--r-md);
   background: var(--brand-tint);
-  color: var(--brand);
+  color: var(--brand-on-tint, var(--brand-deep));
   font-size: var(--fs-sm);
   font-weight: 700;
   font-family: var(--font);
@@ -1363,7 +1363,7 @@ button.strength-chip:focus-visible {
   font-size: var(--fs-micro);
   font-weight: 700;
   background: var(--brand-tint);
-  color: var(--brand);
+  color: var(--brand-on-tint, var(--brand-deep));
 }
 
 /* ---------- 外观 · 滑块 ---------- */
@@ -1779,7 +1779,7 @@ select.sel:disabled, input.inp:disabled { color: var(--muted); background: var(-
   padding: 0 8px;
   background: var(--brand-tint);
   border-color: var(--brand);
-  color: var(--brand);
+  color: var(--brand-on-tint, var(--brand-deep));
   font-weight: 700;
 }
 .tt-note .wk-nav .wk-now {
@@ -1984,7 +1984,7 @@ select.sel:disabled, input.inp:disabled { color: var(--muted); background: var(-
 .cd-badge { font-size: var(--fs-micro); font-weight: 800; padding: 1px 6px; border-radius: var(--r-xs); letter-spacing: .5px; }
 .cd-badge.urgent { background: var(--danger-wash); color: var(--danger-fg); }
 .cd-badge.warn   { background: var(--warn-wash); color: var(--warn-fg); }
-.cd-badge.calm   { background: var(--brand-tint); color: var(--brand); }
+.cd-badge.calm   { background: var(--brand-tint); color: var(--brand-on-tint, var(--brand-deep)); }
 .cd-badge.past   { background: var(--line-3); color: var(--muted); }
 
 .cd-add {

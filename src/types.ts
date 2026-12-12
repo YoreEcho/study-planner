@@ -164,6 +164,18 @@ export interface UiPrefs {
   blurPx: number // 毛玻璃模糊强度 px min0  max24  默认10 step1
   maskDepth: number // 背景图遮罩深度 %  min40 max95  默认78 step1
   widgetAlpha: number // 挂件透明度 %      min50 max100 默认92 step1
+  /**
+   * 减少透明效果（默认 false）。
+   *
+   * true 时：`<html>` 上出现 `data-reduce-transparency` 属性，卡片与功能层
+   * （标题栏 / 工具条 / Dialog / 分段控件 / 挂件根）退回实底并关闭 backdrop-filter。
+   *
+   * 为什么要有应用内开关而不只靠媒体查询：`prefers-reduced-transparency`
+   * 在 Windows/Electron 上并不可靠触发（用户也可能根本找不到系统开关），
+   * 而「半透明文字看不清」「低性能设备掉帧」是真实诉求，必须有可点的出口。
+   * 系统层面的 `prefers-reduced-transparency` / `forced-colors` 仍然生效（CSS 双路径）。
+   */
+  reduceTransparency: boolean
 
   // —— 外观 · 背景图 ——
   bgImageEnabled: boolean // 「使用今日院校校园图作为背景图」默认 true

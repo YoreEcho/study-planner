@@ -219,6 +219,11 @@ export function applyUiPrefs(prefs: UiPrefs | null | undefined): void {
   root.style.setProperty('--hero-mask-strength', String(vars.heroMaskStrength))
   root.style.setProperty('--widget-alpha', String(vars.widgetAlpha))
 
+  // 「减少透明效果」：属性写在 <html> 上，apple.css / apple-widget.css 用
+  //   [data-reduce-transparency] 选择器退回实底。用 toggleAttribute 而非
+  //   dataset.x = 'true'，是为了让 CSS 只判「存在」，关掉时属性彻底移除、无残留值。
+  root.toggleAttribute('data-reduce-transparency', prefs?.reduceTransparency === true)
+
   if (vars.fixedBrand) {
     // fixed 模式：品牌变量交由 applyBrandTheme 统一写入（复用同一实现，避免两套逻辑漂移）
     applyBrandTheme(vars.fixedBrand)

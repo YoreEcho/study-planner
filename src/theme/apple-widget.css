@@ -42,13 +42,24 @@
   border-color: var(--line-2);
 }
 
-/* ---------- 降级：减少透明 / 高对比 / 减少动态 ---------- */
+/* ---------- 降级：减少透明 / 高对比 / 减少动态 ----------
+   两条路径：系统偏好（prefers-reduced-transparency）与应用内开关
+   （<html data-reduce-transparency>，设置 → 外观 → 减少透明效果）。
+   都只改材质，不动 --wg-* 几何（92/84/94px 等宽度护栏不受影响）。 */
 @media (prefers-reduced-transparency: reduce) {
   .wg-root {
     background: var(--card) !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
+}
+html[data-reduce-transparency] .wg-root {
+  background: var(--card) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html[data-reduce-transparency] .wg-root .panel {
+  background: var(--card);
 }
 @media (prefers-contrast: more) {
   .wg-root { outline-color: var(--muted); }

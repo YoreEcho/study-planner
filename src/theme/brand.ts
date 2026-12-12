@@ -24,6 +24,30 @@ export const DEFAULT_RESOLVED_BRAND: ResolvedBrand = {
 }
 
 /**
+ * MUI 字号刻度的**唯一来源**（审查 P2-4）
+ *
+ * 背景：`src/main.tsx` 的启动主题写 fontSize:13（那是 --fs-base「紧凑表格单元」的尺寸），
+ * 而 App 挂载后真正生效的是 `createAppTheme()` —— 它只覆盖了 fontFamily，没给 fontSize，
+ * 于是 MUI 回落到默认 16px。结果同一屏里存在 13 / 16 两套基准，而 tokens.css 的正文本体
+ * 是 --fs-md 14px。两处主题各自为政，改哪一处都可能只改到「首帧」或「运行期」之一。
+ *
+ * 现在把刻度集中在这里，`createAppTheme()` 与 `src/main.tsx` 的启动主题都引用它：
+ *   body1   = 14px  （--fs-md 正文基准）
+ *   body2   = 12px  （--fs-sm 辅助说明）
+ *   button  = 13px  （--fs-base，MUI 默认 0.875rem 会随 fontSize 漂移，这里钉死）
+ *   caption = 11px  （--fs-micro 下限）
+ */
+export const APP_TYPOGRAPHY = {
+  fontFamily:
+    '-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif',
+  fontSize: 14,
+  body1: { fontSize: '14px' },
+  body2: { fontSize: '12px' },
+  button: { fontSize: '13px' },
+  caption: { fontSize: '11px' }
+} as const
+
+/**
  * 把院校品牌色注入到 document.documentElement 的 CSS 变量。
  * 设置的变量：4 品牌 + 1 点缀 + 3 类型色 + 2 组课表格子派生色。
  *
@@ -38,6 +62,12 @@ export function applyBrandTheme(brand: ResolvedBrand): void {
   root.style.setProperty('--brand-accent', brand.accent)
   root.style.setProperty('--brand-tint', brand.tint)
   root.style.setProperty('--brand-deep', brand.deep)
+  // 语义色：品牌色作为**小字文本**、且底色是 --brand-tint 时的前景色（审查 P2-4）。
+  // 为什么不能直接用 --brand：品牌主色是按「大面积/图形」选的，拿来写 11–13px 正文
+  // 时对比度不达标（实测东南绿 #4D7C2C 压在自家 tint #EDF4E6 上只有 4.41:1 < 4.5）。
+  // deep 是同源加深色，天然满足；品牌主色本身仍用于边框、描边、图标、实心块。
+  // 命名带 on-tint：只允许用在 tint 底上，白底仍用 --brand（不受本令牌影响）。
+  root.style.setProperty('--brand-on-tint', brand.deep)
 
   // 三色规则（§5.5）：课程=品牌主色，任务=辅助色，考试=警告色（不随换肤）
   root.style.setProperty('--type-course', brand.primary)
@@ -83,9 +113,6 @@ export function createAppTheme(brand: ResolvedBrand): Theme {
       secondary: { main: brand.secondary },
       background: { default: '#f6f8fc' }
     },
-    typography: {
-      fontFamily:
-        '-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif'
-    }
+    typography: APP_TYPOGRAPHY
   })
 }

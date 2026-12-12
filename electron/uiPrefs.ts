@@ -41,6 +41,8 @@ export const DEFAULT_UI_PREFS: UiPrefs = {
   blurPx: 10,
   maskDepth: 78,
   widgetAlpha: 92,
+  /** 减少透明效果：默认关闭（保留默认的毛玻璃观感），用户可在设置页显式开启 */
+  reduceTransparency: false,
   bgImageEnabled: true,
   customBgPath: null,
   bgAutoCarousel: false,
@@ -175,6 +177,9 @@ export function normalizeUiPrefs(raw: unknown): UiPrefs {
       UI_PREFS_RANGES.widgetAlpha.max,
       DEFAULT_UI_PREFS.widgetAlpha
     ),
+    // 减少透明效果：老 ui-prefs.json 没有该字段 → 补默认 false（不改变既有观感）
+    reduceTransparency:
+      typeof p.reduceTransparency === 'boolean' ? p.reduceTransparency : DEFAULT_UI_PREFS.reduceTransparency,
     bgImageEnabled: typeof p.bgImageEnabled === 'boolean' ? p.bgImageEnabled : DEFAULT_UI_PREFS.bgImageEnabled,
     customBgPath:
       typeof p.customBgPath === 'string' && p.customBgPath.trim() !== '' ? p.customBgPath.trim() : null,

@@ -25,6 +25,7 @@ import {
   MASK_DEPTH_MIN,
   WIDGET_ALPHA_MAX,
   WIDGET_ALPHA_MIN,
+  applyUiPrefs,
   blurPxToCss,
   cardAlphaToGlassAlpha,
   colorCardToBrand,
@@ -48,6 +49,7 @@ const BASE_PREFS: UiPrefs = {
   blurPx: 10,
   maskDepth: 78,
   widgetAlpha: 92,
+  reduceTransparency: false,
   bgImageEnabled: true,
   customBgPath: null,
   bgAutoCarousel: false,
@@ -497,7 +499,7 @@ describe('V3.3 UiPrefs · courseAdvanceMinutes 默认值与归一化（越界钳
   })
 })
 
-describe('深浅模式已彻底移除（用户决策：应用固定浅色）', () => {
+describe('固定浅色（产品决策）与内容层材质真实生效', () => {
   const appleCss = fs.readFileSync(path.resolve(REPO_ROOT, 'src/theme/apple.css'), 'utf-8')
   const appleWidgetCss = fs.readFileSync(path.resolve(REPO_ROOT, 'src/theme/apple-widget.css'), 'utf-8')
   const typesSrc = fs.readFileSync(path.resolve(REPO_ROOT, 'src/types.ts'), 'utf-8')
@@ -519,8 +521,110 @@ describe('深浅模式已彻底移除（用户决策：应用固定浅色）', (
     expect(widgetSrc).not.toContain('applyAppearance')
   })
 
-  it('内容层改为固定浅色实底，不随系统外观变化', () => {
-    expect(appleCss).toMatch(/\.card,\s*\.cd-card \{[^}]*background: var\(--card\)/)
+  it('内容层不得被 apple.css 钉成实底（否则卡片透明度/模糊滑块空转）', () => {
+    // 反向护栏：审查 P1-1 的回归点就是这两条声明（旧测试曾把它们当成「固定浅色」的证据锁定）
+    expect(appleCss).not.toMatch(/\.card,\s*\.cd-card \{[^}]*background: var\(--card\)/)
+    expect(appleCss).not.toMatch(/\.card,\s*\.cd-card \{[^}]*backdrop-filter: none/)
+    // 滑块链路必须由 v3.css / glass.css 承担，apple.css 只负责覆盖层外观
+    expect(v3Css).toMatch(/\.card \{[^}]*var\(--glass-bg\)/)
+    // color-scheme: light 是产品决策（固定浅色），不是「跟随系统」
     expect(appleCss).toContain('color-scheme: light')
+  })
+})
+
+describe('无障碍降级：系统偏好 / 应用内开关 / 高对比度', () => {
+  const appleCss = fs.readFileSync(path.resolve(REPO_ROOT, 'src/theme/apple.css'), 'utf-8')
+  const appleWidgetCss = fs.readFileSync(path.resolve(REPO_ROOT, 'src/theme/apple-widget.css'), 'utf-8')
+  const mainSrc = fs.readFileSync(path.resolve(REPO_ROOT, 'src/main.tsx'), 'utf-8')
+  const settingsSrc = fs.readFileSync(path.resolve(REPO_ROOT, 'src/components/SettingsView.tsx'), 'utf-8')
+
+  it('reduceTransparency 默认 false，老档缺字段补 false，非布尔值不得渗入', () => {
+    expect(DEFAULT_UI_PREFS.reduceTransparency).toBe(false)
+    expect(normalizeUiPrefs({}).reduceTransparency).toBe(false)
+    expect(normalizeUiPrefs(undefined).reduceTransparency).toBe(false)
+    expect(normalizeUiPrefs({ reduceTransparency: true }).reduceTransparency).toBe(true)
+    expect(normalizeUiPrefs({ reduceTransparency: 'yes' as unknown as boolean }).reduceTransparency).toBe(false)
+    expect(normalizeUiPrefs({ reduceTransparency: 1 as unknown as boolean }).reduceTransparency).toBe(false)
+  })
+
+  it('applyUiPrefs 把开关写成 <html data-reduce-transparency>（CSS 只判属性存在）', () => {
+    // 接线：设置 → 属性 → CSS，任一环断了降级都不生效
+    expect(uiPrefsSrc).toContain("root.toggleAttribute('data-reduce-transparency'")
+    expect(uiPrefsSrc).toContain('prefs?.reduceTransparency === true')
+  })
+
+  it('三条降级路径都覆盖卡片与挂件，不是只给标题栏降级', () => {
+    const media = appleCss.match(/@media \(prefers-reduced-transparency: reduce\) \{[\s\S]*?\n\}/)![0]
+    expect(media).toContain('.card')
+    expect(media).toContain('.cd-card')
+    const attr = appleCss.match(/html\[data-reduce-transparency\] :is\([^)]*\) \{[\s\S]*?\n\}/)![0]
+    expect(attr).toContain('.card')
+    expect(attr).toContain('backdrop-filter: none !important')
+    expect(appleCss).toContain('@media (forced-colors: active)')
+    expect(appleWidgetCss).toContain('html[data-reduce-transparency] .wg-root')
+  })
+
+  it('设置页提供应用内出口，透明类滑块在开关打开时被禁用（不留空转控件）', () => {
+    expect(settingsSrc).toContain('减少透明效果')
+    expect(settingsSrc).toContain('reduceTransparency')
+    expect(settingsSrc).toMatch(/transparency: true/)
+    expect(settingsSrc).toContain('blockedByReduce')
+  })
+
+  it('MUI 字号刻度只有一处来源：启动主题与 createAppTheme 共用 APP_TYPOGRAPHY', () => {
+    const brandSrc = fs.readFileSync(path.resolve(REPO_ROOT, 'src/theme/brand.ts'), 'utf-8')
+    // 真实行为断言在 tests/ui/theme-typography.test.ts（构造主题读 typography）；
+    // 这里只守接线：启动主题必须 import 同一份刻度，不能再各写一套 fontSize。
+    expect(mainSrc).toContain("import { APP_TYPOGRAPHY } from './theme/brand'")
+    expect(mainSrc).toContain('...APP_TYPOGRAPHY')
+    expect(mainSrc).not.toMatch(/fontSize:\s*1[36]/)
+    expect(brandSrc).toContain('typography: APP_TYPOGRAPHY')
+  })
+
+  it('导航项是原生 button（语义 + 键盘内建），不再是 div role=button', () => {
+    const nav = settingsSrc.match(/data-pane-nav[\s\S]*?<div className="nav-foot"/)![0]
+    expect(nav).toContain('<button')
+    expect(nav).toContain('type="button"')
+    expect(nav).not.toContain('role="button"')
+    expect(nav).not.toContain('tabIndex')
+  })
+})
+
+describe('applyUiPrefs 的 DOM 副作用（document 桩，不引 jsdom）', () => {
+  it('写入四个 CSS 变量，并按开关增删 data-reduce-transparency', () => {
+    const vars = new Map<string, string>()
+    const attrs = new Set<string>()
+    const fakeRoot = {
+      style: { setProperty: (k: string, v: string) => void vars.set(k, v) },
+      toggleAttribute: (name: string, force?: boolean) => {
+        if (force) attrs.add(name)
+        else attrs.delete(name)
+        return attrs.has(name)
+      }
+    }
+    const g = globalThis as { document?: unknown }
+    const prev = g.document
+    g.document = { documentElement: fakeRoot }
+    try {
+      applyUiPrefs({
+        ...BASE_PREFS,
+        cardAlpha: 90,
+        blurPx: 12,
+        maskDepth: 70,
+        widgetAlpha: 60,
+        reduceTransparency: true
+      })
+      expect(vars.get('--glass-bg-alpha')).toBe(String(cardAlphaToGlassAlpha(90)))
+      expect(vars.get('--glass-blur-user')).toBe('12px')
+      expect(vars.get('--hero-mask-strength')).toBe(String(maskDepthToStrength(70)))
+      expect(vars.get('--widget-alpha')).toBe(String(widgetAlphaToOpacity(60)))
+      expect(attrs.has('data-reduce-transparency')).toBe(true)
+
+      applyUiPrefs({ ...BASE_PREFS, reduceTransparency: false })
+      // 关掉时必须彻底移除属性，而不是留下 ="false"（CSS 判存在，会误降级）
+      expect(attrs.has('data-reduce-transparency')).toBe(false)
+    } finally {
+      g.document = prev
+    }
   })
 })
