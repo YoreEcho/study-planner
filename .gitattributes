@@ -1,0 +1,21 @@
+# 统一换行：仓库内 blob 是 LF，检出也必须是 LF。
+#
+# 为什么必须钉死（2026-12-12 首次 CI 的真实失败）：
+#   CI 跑在 windows-latest，runner 的全局 git 配置 core.autocrlf=true，默认把检出转成 CRLF。
+#   而本仓库有两类按**字节**判定的测试：
+#     · tests/qa/qa-v4-phase2-disciplines.test.ts —— 对院校库 JSON 计算 SHA-256 指纹；
+#     · tests/qa/qa-v415-strength-search.test.ts —— 用 `\n}\n` 这类正则切 CSS 块。
+#   检出一旦变成 CRLF，前者哈希不符、后者正则以 `}` 后缺 `\n` 而失配，
+#   表现为「本地全绿、CI 全红」，且报错信息完全指向无关的文件内容变化。
+#
+# 本文件不影响已提交的 blob（历史内容本来就是 LF），只约束**检出**行为。
+* text=auto eol=lf
+
+# 二进制资源：text=auto 已能自动识别，这里显式声明是为了不让后来者误以为它们该被转换
+*.png binary
+*.ico binary
+*.wav binary
+*.gz binary
+*.exe binary
+*.dll binary
+*.node binary
