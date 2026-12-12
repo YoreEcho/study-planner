@@ -7,6 +7,8 @@
  * 识别中：LinearProgress（绑 ocr:progress）+ [取消]（ocr:cancel → worker.terminate → extractDoc reject('已取消') 静默回步骤①）
  */
 import React, { useEffect, useMemo, useRef, useState } from 'react'
+// React 19 起 JSX 命名空间不再全局声明，需显式从 react 取类型
+import type { JSX } from 'react'
 import Dialog from '@mui/material/Dialog'
 import DialogTitle from '@mui/material/DialogTitle'
 import DialogContent from '@mui/material/DialogContent'
