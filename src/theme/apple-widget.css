@@ -3,13 +3,9 @@
  * ---------------------------------------------------------------
  * 挂件是独立 BrowserWindow + 独立 document，只 import
  * tokens.css / v3.css / widget.css，**不加载 apple.css**。
- * 因此主窗口那套深浅色令牌与 Liquid Glass 变量在挂件里都不存在：
- *   · v3.css 的 :root 只有浅色 --ink/--card/--muted，没有 @media 深色；
- *   · widget.tsx 里 applyAppearance() 写入的 data-theme 此前无人消费。
- * 本文件补上这一层，让挂件：
- *   1) 跟随系统深浅色（prefers-color-scheme），
- *   2) 响应应用内外观开关（data-theme=light/dark），
- *   3) 主体卡片获得克制的 Liquid Glass 质感（半透明 + 模糊 + 高光描边）。
+ * 应用已彻底移除深浅模式：挂件固定浅色，不受系统外观影响。
+ * 本文件负责让挂件主体卡片获得克制的 Liquid Glass 质感
+ * （实底 + 模糊边界 + 高光描边）。
  *
  * ★ 几何护栏（tests/qa/qa-v4-ipc-disc）：92/84/94px 高度恒等式、等宽描边、
  *   320px 锁宽是硬约束。本文件**只改颜色 / 背景 / 阴影 / backdrop-filter**，
@@ -19,68 +15,17 @@
  * ============================================================= */
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
-  /* 挂件玻璃令牌：浅色态（系统与卡片同族，避免与主窗口漂移） */
-  --wg-glass-bg: rgba(255, 255, 255, 0.82);
+  /* 挂件玻璃令牌：固定浅色（与主窗口内容层同族） */
   --wg-glass-border: rgba(255, 255, 255, 0.55);
   --wg-glass-highlight: rgba(255, 255, 255, 0.65);
   --wg-glass-blur: 18px;
 }
 
-/* ---------- 系统深色：只替换颜色令牌，几何一律不动 ---------- */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --ink: #ffffff;
-    --ink-2: #ebebf5;
-    --muted: #b2b2b8;
-    --placeholder: #b2b2b8;
-    --bg: #000000;
-    --card: #1c1c1e;
-    --line: rgba(235, 235, 245, 0.20);
-    --line-2: rgba(235, 235, 245, 0.12);
-    --line-3: rgba(255, 255, 255, 0.06);
-    --line-4: rgba(255, 255, 255, 0.22);
-    --hover-wash: rgba(255, 255, 255, 0.08);
-    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.40);
-    --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.50);
-
-    --wg-glass-bg: rgba(28, 28, 30, 0.80);
-    --wg-glass-border: rgba(255, 255, 255, 0.14);
-    --wg-glass-highlight: rgba(255, 255, 255, 0.10);
-  }
-}
-
-/* ---------- 应用内强制深色：与系统深色逐项一致，不受媒体查询限制 ---------- */
-:root[data-theme='dark'] {
-  --ink: #ffffff;
-  --ink-2: #ebebf5;
-  --muted: #b2b2b8;
-  --placeholder: #b2b2b8;
-  --bg: #000000;
-  --card: #1c1c1e;
-  --line: rgba(235, 235, 245, 0.20);
-  --line-2: rgba(235, 235, 245, 0.12);
-  --line-3: rgba(255, 255, 255, 0.06);
-  --line-4: rgba(255, 255, 255, 0.22);
-  --hover-wash: rgba(255, 255, 255, 0.08);
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.40);
-  --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.50);
-  color-scheme: dark;
-
-  --wg-glass-bg: rgba(28, 28, 30, 0.80);
-  --wg-glass-border: rgba(255, 255, 255, 0.14);
-  --wg-glass-highlight: rgba(255, 255, 255, 0.10);
-}
-
-/* 应用内强制浅色：覆盖 :root 的 light dark 声明 */
-:root[data-theme='light'] {
-  color-scheme: light;
-}
-
 /* ---------- 主体卡片：克制的 Liquid Glass（只改背景/描边/阴影） ---------- */
 .wg-root {
-  background: var(--wg-glass-bg);
+  background: var(--card);
   -webkit-backdrop-filter: blur(var(--wg-glass-blur)) saturate(1.4);
   backdrop-filter: blur(var(--wg-glass-blur)) saturate(1.4);
   /* 1px 内描边保持等宽（QA 护栏）：只换颜色，不改宽度/offset */

@@ -191,7 +191,7 @@ describe('源码静态断言：App.tsx railMode 与三卡 display', () => {
 describe('源码静态断言：railItems 头条值口径', () => {
   it('倒计日条与卡片同源：buildCountdownItems(days, today, 5)[0]，分档阈值走导出常量', () => {
     expect(appSrc).toContain('buildCountdownItems(days, today, 5)[0]')
-    expect(appSrc).toContain("value: '就是今天'")
+    expect(appSrc).toContain("value: '今天'")
     expect(appSrc).toContain("value: '未添加'")
     expect(appSrc).toContain('URGENT_MAX_DAYS')
     expect(appSrc).toContain('WARN_MAX_DAYS')
@@ -435,7 +435,7 @@ describe('tone 一致性：头条 tone 阈值与 countdownUrgency 分档', () =>
   it('分档边界值即头条 tone 映射用的常量（≤7 urgent / ≤30 warn / >30 calm）', () => {
     expect(URGENT_MAX_DAYS).toBe(7)
     expect(WARN_MAX_DAYS).toBe(30)
-    expect(resolveCountdownTier(0)).toBe('today') // → tone brand（「就是今天」）
+    expect(resolveCountdownTier(0)).toBe('today') // → tone brand（「今天」）
     expect(resolveCountdownTier(7)).toBe('urgent') // → tone danger
     expect(resolveCountdownTier(8)).toBe('warn') // → tone warn
     expect(resolveCountdownTier(30)).toBe('warn') // → tone warn

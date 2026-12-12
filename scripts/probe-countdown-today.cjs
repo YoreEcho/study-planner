@@ -242,15 +242,15 @@ async function main() {
   /**
    * 折叠态真实 DOM（照抄 widget.tsx:790-804）：
    *   .wg-root.wg-cb > .wg-collapsed > .wg-cd-stack(.up + .dn(.nm + .n + .u)) + button.wg-exp
-   * 四组样本：remain=0（就是今天）、remain=5（对照组）、超长倒计日名（压力组）+ 其对照。
+   * 四组样本：remain=0（今天）、remain=5（对照组）、超长倒计日名（压力组）+ 其对照。
    * 窗口宽度按 CSS 注释「V4.2 起窗口宽度锁死 320」取 320。
    * ★ .wg-collapsed 是 height:56px; flex:none 定高 —— 折叠态窗口高与内容无关，
    *   故本轮只验宽度，不验高度。
    */
   const cases = [
-    { key: 'today', name: '期末考试', num: '就是今天', unit: '' },
+    { key: 'today', name: '期末考试', num: '今天', unit: '' },
     { key: 'n5', name: '期末考试', num: '5', unit: '天' },
-    { key: 'long', name: '全国大学生数学建模竞赛决赛', num: '就是今天', unit: '' },
+    { key: 'long', name: '全国大学生数学建模竞赛决赛', num: '今天', unit: '' },
     { key: 'long365', name: '全国大学生数学建模竞赛决赛', num: '365', unit: '天' }
   ]
 
@@ -354,7 +354,7 @@ ${css}
     })
     const rows = JSON.parse(res.result.result.value)
 
-    console.log('=== 折叠态 .wg-cd-stack .dn .n 「就是今天」溢出实测（headless Edge / Blink，320px 窗口，DPR=1）===')
+    console.log('=== 折叠态 .wg-cd-stack .dn .n 「今天」溢出实测（headless Edge / Blink，320px 窗口，DPR=1）===')
     for (const r of rows) {
       console.log(`\n[${r.key}] name=${r.name} num=${r.num} unit=${r.unit || '(空)'}`)
       console.log(`  .n  computed font-size=${r.fontSize} weight=${r.fontWeight} ls=${r.letterSpacing}`)
@@ -378,7 +378,7 @@ ${css}
     const dayScript = `
       (() => {
         const cases = [
-          { key: 'today',  label: 'remain=0（就是今天）', name: '期末考试',               mode: 'today' },
+          { key: 'today',  label: 'remain=0（今天）', name: '期末考试',               mode: 'today' },
           { key: 'n5',     label: 'remain>0（还有 N 天）', name: '期末考试',               mode: 'n' },
           { key: 'todayL', label: 'remain=0 + 13字超长名', name: '全国大学生数学建模竞赛决赛', mode: 'today' },
           { key: 'n5L',    label: 'remain>0 + 13字超长名', name: '全国大学生数学建模竞赛决赛', mode: 'n' },
@@ -388,7 +388,7 @@ ${css}
         const app = document.getElementById('app');
         const out = [];
         for (const c of cases) {
-          const inner = c.mode === 'today' ? '<b>就是今天</b>' : '还有 <b>5</b> 天';
+          const inner = c.mode === 'today' ? '<b>今天</b>' : '还有 <b>5</b> 天';
           app.innerHTML =
             '<div class="wg-root" style="opacity:1"><div class="wg-bd">' +
               '<div class="wg-day"><span class="n">' + c.name + '</span>' +

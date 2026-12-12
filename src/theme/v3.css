@@ -1905,6 +1905,10 @@ select.sel:disabled, input.inp:disabled { color: var(--muted); background: var(-
   align-items: center;
   justify-content: center;
   padding: var(--sp-5) var(--sp-3);
+  /* 固定高度账：数字行 40px + 单位行（12px×1.5 + 4px 间距）+ 上下内距 2×20px。
+     今天态把单位行移出布局后，靠这个 min-height 保持与其他卡片等高。 */
+  --cd-unit-h: calc(1.5 * var(--fs-sm) + var(--sp-1));
+  min-height: calc(var(--fs-4xl) + var(--cd-unit-h) + 2 * var(--sp-5));
   background: linear-gradient(160deg, var(--brand-tint) 0%, #fff 100%);
   border-right: 1px solid var(--line-2);
 }
@@ -1927,7 +1931,7 @@ select.sel:disabled, input.inp:disabled { color: var(--muted); background: var(-
   background-clip: text;
   color: transparent;
 }
-.cd-num .u { font-size: var(--fs-sm); font-weight: 700; color: var(--brand); margin-top: var(--sp-1); letter-spacing: .5px; }
+.cd-num .u { font-size: var(--fs-sm); line-height: 1.5; font-weight: 700; color: var(--brand); margin-top: var(--sp-1); letter-spacing: .5px; }
 .cd-info {
   flex: 1;
   min-width: 0;
@@ -1959,6 +1963,8 @@ select.sel:disabled, input.inp:disabled { color: var(--muted); background: var(-
 .cd-card.warn   { border-left: 4px solid var(--warn-edge); }
 .cd-card.calm   { border-left: 4px solid var(--brand); }
 .cd-card.past   { border-left: 4px solid var(--line-4); }
+/* today 也走同款左侧色条（品牌色），与其余倒计日卡片格式一致 */
+.cd-card.today  { border-left: 4px solid var(--brand); }
 .cd-card.urgent .cd-num { background: linear-gradient(160deg, var(--danger-wash) 0%, var(--card) 100%); }
 .cd-card.warn   .cd-num { background: linear-gradient(160deg, var(--warn-wash) 0%, var(--card) 100%); }
 .cd-card.past   .cd-num { background: linear-gradient(160deg, var(--line-3) 0%, var(--card) 100%); }
@@ -1966,11 +1972,14 @@ select.sel:disabled, input.inp:disabled { color: var(--muted); background: var(-
 .cd-card.warn   .cd-num .n { background: none; -webkit-text-fill-color: var(--warn-fg); color: var(--warn-fg); }
 .cd-card.past   .cd-num .n { background: none; -webkit-text-fill-color: var(--muted); color: var(--muted); }
 .cd-card.past   .cd-num .u { color: var(--muted); }
-.cd-card.today  .cd-num { background: linear-gradient(160deg, var(--brand) 0%, var(--brand-2) 100%); }
-/* today 态的 .n 内容是「今天」两字（不是数字），44px 下两字约 88px 会顶满 108px
-   定宽块并触发换行。此处降到 --fs-3xl(36px)：仍是全界面最强音，但能稳妥容纳。 */
-.cd-card.today  .cd-num .n { background: none; -webkit-text-fill-color: #fff; color: #fff; font-size: var(--fs-today); letter-spacing: 0; }
-.cd-card.today  .cd-num .u { color: rgba(255, 255, 255, .88); }
+/* today 态背景恢复为 .cd-num 默认的浅色渐变（白底），与其余卡片一致；
+   只保留 position:relative 供不可见的单位占位节点绝对定位。 */
+.cd-card.today  .cd-num { position: relative; background: linear-gradient(160deg, var(--brand-tint) 0%, #fff 100%); }
+/* 「今天」不再写死白色：继承 .cd-num .n 的品牌渐变文字色，与其他倒计数字同色。
+   字号 28px（用户反馈 36px 偏大），行盒仍钉到 --fs-4xl(40px) 保持等高；
+   单位占位行绝对定位不参与 flex，所以文字在数字块内真正垂直居中。 */
+.cd-card.today  .cd-num .n { font-size: var(--fs-today); line-height: var(--fs-4xl); letter-spacing: 0; }
+.cd-card.today  .cd-num .u { position: absolute; visibility: hidden; color: var(--brand); }
 
 .cd-badge { font-size: var(--fs-micro); font-weight: 800; padding: 1px 6px; border-radius: var(--r-xs); letter-spacing: .5px; }
 .cd-badge.urgent { background: var(--danger-wash); color: var(--danger-fg); }

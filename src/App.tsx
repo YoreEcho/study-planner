@@ -76,7 +76,7 @@ import {
  */
 import { fieldDirections as fallbackFieldDirections } from './data/fieldDirections'
 import { applyBrandTheme, createAppTheme, DEFAULT_RESOLVED_BRAND } from './theme/brand'
-import { applyAppearance, applyUiPrefs } from './theme/uiPrefs'
+import { applyUiPrefs } from './theme/uiPrefs'
 import { todayStr, formatChineseDate } from './lib/dateUtils'
 import { selectTodayPlans } from './lib/today'
 import { currentTermWeek, termWeekText } from './lib/termWeek'
@@ -414,7 +414,6 @@ const App: React.FC = () => {
   // ② 外观质感 + （fixed 时）品牌色：uiPrefs 变更即注入 CSS 变量（首帧由 v3.css 兜底）
   useLayoutEffect(() => {
     applyUiPrefs(uiPrefs)
-    applyAppearance(uiPrefs)
   }, [uiPrefs])
 
   // ===== M→R：院校变更（pin/取消/导入/换图）→ 重新拉取并换肤 =====
@@ -704,7 +703,7 @@ const App: React.FC = () => {
    *   · 专注：今日分钟（formatFocusMinutes(log[today])，0<秒<60 → 「＜1 分钟」）；
    *     全表 0 → 「暂无记录」muted
    *   · 倒计日：buildCountdownItems(days, today, 5)[0]（与 CountdownSection 同一函数）
-   *     → 「N 天后」，tone 随紧急度：今天「就是今天」brand / ≤7 danger /
+   *     → 「N 天后」，tone 随紧急度：今天「今天」brand / ≤7 danger /
    *       ≤30 warn / >30 brand；无条目「未添加」muted
    *   · 前沿：「N 个方向」brand（口径同卡内副标题「内置 N 个方向」）
    */
@@ -721,7 +720,7 @@ const App: React.FC = () => {
     if (!next) {
       items.push({ key: 'countdown', title: '倒计日', value: '未添加', tone: 'muted' })
     } else if (next.remain === 0) {
-      items.push({ key: 'countdown', title: '倒计日', value: '就是今天', tone: 'brand' })
+      items.push({ key: 'countdown', title: '倒计日', value: '今天', tone: 'brand' })
     } else {
       const tone: RailTone =
         next.remain <= URGENT_MAX_DAYS ? 'danger' : next.remain <= WARN_MAX_DAYS ? 'warn' : 'brand'

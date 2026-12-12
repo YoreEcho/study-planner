@@ -11,7 +11,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { app } from 'electron'
-import type { AppearanceMode, ColorMode, UiColorCard, UiPrefs, WidgetSections } from '../src/types'
+import type { ColorMode, UiColorCard, UiPrefs, WidgetSections } from '../src/types'
 import { normalizeWidgetBounds, reconcileWidgetCollapsed } from '../src/lib/widgetBounds'
 import { writeJsonAtomic } from './store'
 
@@ -37,8 +37,6 @@ export const DEFAULT_UI_PREFS: UiPrefs = {
   version: 1,
   colorMode: 'follow',
   fixedColor: null,
-  /** 默认跟随系统深浅色；用户可在设置页覆盖为 light / dark */
-  appearance: 'system',
   cardAlpha: 92,
   blurPx: 10,
   maskDepth: 78,
@@ -160,9 +158,6 @@ export function normalizeUiPrefs(raw: unknown): UiPrefs {
   }
   const p = raw as Partial<UiPrefs>
   const colorMode: ColorMode = p.colorMode === 'fixed' ? 'fixed' : 'follow'
-  // 外观模式：只认三个合法值；老配置缺字段 / 脏数据一律回落 'system'（跟随系统）。
-  const appearance: AppearanceMode =
-    p.appearance === 'light' || p.appearance === 'dark' ? p.appearance : 'system'
   // ★ 归一化必须**先于**折叠态纠正：reconcileWidgetCollapsed 以「归一化后的尺寸」
   //   为权威去判 flag（见 widgetBounds.ts 的说明）。顺序反了就会拿未夹过的旧高度
   //   去判折叠态，脏数据纠正就失效了。
@@ -171,7 +166,6 @@ export function normalizeUiPrefs(raw: unknown): UiPrefs {
     version: UI_PREFS_VERSION,
     colorMode,
     fixedColor: normalizeColorCard(p.fixedColor),
-    appearance,
     cardAlpha: clampInt(p.cardAlpha, UI_PREFS_RANGES.cardAlpha.min, UI_PREFS_RANGES.cardAlpha.max, DEFAULT_UI_PREFS.cardAlpha),
     blurPx: clampInt(p.blurPx, UI_PREFS_RANGES.blurPx.min, UI_PREFS_RANGES.blurPx.max, DEFAULT_UI_PREFS.blurPx),
     maskDepth: clampInt(p.maskDepth, UI_PREFS_RANGES.maskDepth.min, UI_PREFS_RANGES.maskDepth.max, DEFAULT_UI_PREFS.maskDepth),

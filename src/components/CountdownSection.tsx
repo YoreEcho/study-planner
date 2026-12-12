@@ -221,7 +221,9 @@ const handleDelete = async (): Promise<void> => {
                 <Box className="n">
                   {remain === 0 ? '今天' : remain > 0 ? remain : Math.abs(remain)}
                 </Box>
-                <Box className="u">{remain === 0 ? '就是今天' : remain > 0 ? '天后' : '天前'}</Box>
+                {/* 今天态：文字已删；保留不可见单位节点供 CSS 定位，等高由 .cd-num 的
+                    min-height 兜住，aria-hidden 让读屏不读出这个空节点。 */}
+                <Box className="u" aria-hidden="true">{remain === 0 ? '\u00A0' : remain > 0 ? '天后' : '天前'}</Box>
               </Box>
               <Box className="cd-info">
                 <Box className="nm">

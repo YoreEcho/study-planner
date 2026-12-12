@@ -497,3 +497,31 @@ describe('V3.3 UiPrefs · courseAdvanceMinutes 默认值与归一化（越界钳
     }
   })
 })
+
+describe('深浅模式已彻底移除（用户决策：应用固定浅色）', () => {
+  const appleCss = fs.readFileSync(path.resolve(here, '../src/theme/apple.css'), 'utf-8')
+  const appleWidgetCss = fs.readFileSync(path.resolve(here, '../src/theme/apple-widget.css'), 'utf-8')
+  const typesSrc = fs.readFileSync(path.resolve(here, '../src/types.ts'), 'utf-8')
+  const electronPrefsSrc = fs.readFileSync(path.resolve(here, '../electron/uiPrefs.ts'), 'utf-8')
+  const widgetSrc = fs.readFileSync(path.resolve(here, '../src/widget.tsx'), 'utf-8')
+
+  it('主窗口与挂件 CSS 不再含系统深色媒体查询、data-theme 或外观分段控件', () => {
+    for (const css of [appleCss, appleWidgetCss]) {
+      expect(css).not.toContain('prefers-color-scheme: dark')
+      expect(css).not.toContain('data-theme')
+      expect(css).not.toContain('appearance-seg')
+    }
+  })
+
+  it('类型与偏好层不再有 AppearanceMode / appearance 字段', () => {
+    expect(typesSrc).not.toContain('AppearanceMode')
+    expect(electronPrefsSrc).not.toContain('appearance')
+    expect(uiPrefsSrc).not.toContain('applyAppearance')
+    expect(widgetSrc).not.toContain('applyAppearance')
+  })
+
+  it('内容层改为固定浅色实底，不随系统外观变化', () => {
+    expect(appleCss).toMatch(/\.card,\s*\.cd-card \{[^}]*background: var\(--card\)/)
+    expect(appleCss).toContain('color-scheme: light')
+  })
+})

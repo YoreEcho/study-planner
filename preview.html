@@ -66,6 +66,14 @@
         schoolLayerSchool: ''
       }
 
+      // 预览专用：注入一条“今天”的倒计日，便于直接验收今天态卡片的小字已删除。
+      const now = new Date()
+      const todayStr = [
+        now.getFullYear(),
+        String(now.getMonth() + 1).padStart(2, '0'),
+        String(now.getDate()).padStart(2, '0')
+      ].join('-')
+
       const responses = {
         'settings:get': settings,
         'ui:getPrefs': uiPrefs,
@@ -80,7 +88,10 @@
         'fav:list': [],
         'plan:list': [],
         'course:list': [],
-        'days:list': [],
+        'days:list': [
+          { id: 'preview-today', name: '四级', date: todayStr, repeatYearly: false, createdAt: todayStr },
+          { id: 'preview-next', name: '期末考试', date: '2026-12-20', repeatYearly: false, createdAt: todayStr }
+        ],
         'ranking:status': null,
         'app:getAutoLaunch': false,
         'app:consumeInstallDonateFlag': false,

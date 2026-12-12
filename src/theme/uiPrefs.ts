@@ -17,7 +17,7 @@
  *   `--brand-2` 在本工程的含义是「大面积第二色（渐变伙伴）」，**不是**设计稿里的
  *   「院校辅助色（玫红）」；官方辅助色在本工程叫 `--brand-accent`。本文件一律沿用真实名。
  */
-import type { AppearanceMode, ResolvedBrand, UiColorCard, UiPrefs } from '../types'
+import type { ResolvedBrand, UiColorCard, UiPrefs } from '../types'
 import { resolveBrand } from '../lib/brand'
 import { applyBrandTheme } from './brand'
 
@@ -222,35 +222,5 @@ export function applyUiPrefs(prefs: UiPrefs | null | undefined): void {
   if (vars.fixedBrand) {
     // fixed 模式：品牌变量交由 applyBrandTheme 统一写入（复用同一实现，避免两套逻辑漂移）
     applyBrandTheme(vars.fixedBrand)
-  }
-}
-
-// ------------------------------------------------------------------ 外观模式（深浅色覆盖）
-
-/** 从偏好里安全读出外观模式；老配置 / 脏数据缺字段时一律 'system' */
-export function resolveAppearance(prefs: UiPrefs | null | undefined): AppearanceMode {
-  const a = prefs?.appearance
-  return a === 'light' || a === 'dark' ? a : 'system'
-}
-
-/**
- * 把外观模式写成 `document.documentElement.dataset.theme`，驱动 apple.css 的深浅色变量。
- *
- * 三态语义：
- *   - 'system' → 删除 data-theme，让 `@media (prefers-color-scheme: dark)` 生效（HIG 默认）；
- *   - 'light'  → `data-theme="light"`，apple.css 的 `:not([data-theme='light'])` 守卫关闭深色块；
- *   - 'dark'   → `data-theme="dark"`，需要在 apple.css 增加显式深色选择器（本轮补上）。
- *
- * 为什么用 data-theme 属性而不是直接写样式：apple.css 的深色变量写在 `:root`，
- * 与 JS 写入的是同一个 `<html>` 元素；用属性选择器切换整组变量，避免 JS 逐条覆写十几个变量。
- * 幂等：同值重复写入不产生副作用。
- */
-export function applyAppearance(prefs: UiPrefs | null | undefined): void {
-  const mode = resolveAppearance(prefs)
-  const root = document.documentElement
-  if (mode === 'system') {
-    root.removeAttribute('data-theme')
-  } else {
-    root.setAttribute('data-theme', mode)
   }
 }

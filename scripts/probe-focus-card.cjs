@@ -575,7 +575,7 @@ function focusBodyPlain() {
 function countdownBody() {
   return `<div class="cd-wrap">
             <div class="cd-card urgent" role="button" tabindex="0" title="点击编辑"><div class="cd-num"><div class="n">12</div><div class="u">天后</div></div><div class="cd-info"><div class="nm"><span class="nm-text">高等数学期末考试</span><span class="cd-badge urgent">紧急</span></div><div class="dt">2026年10月30日</div></div></div>
-            <div class="cd-card today" role="button" tabindex="0" title="点击编辑"><div class="cd-num"><div class="n">今天</div><div class="u">就是今天</div></div><div class="cd-info"><div class="nm"><span class="nm-text">英语四级笔试</span></div><div class="dt">2026年10月18日</div></div></div>
+            <div class="cd-card today" role="button" tabindex="0" title="点击编辑"><div class="cd-num"><div class="n">今天</div><div class="u">今天</div></div><div class="cd-info"><div class="nm"><span class="nm-text">英语四级笔试</span></div><div class="dt">2026年10月18日</div></div></div>
             <div class="cd-add" role="button" tabindex="0">＋ 添加日子</div>
           </div>`
 }

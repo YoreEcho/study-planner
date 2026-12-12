@@ -292,7 +292,7 @@
      若不采纳，删掉 nowrap/flex:none 两个声明即可，其余不受影响。 */
 .wg-day .d { font-size: var(--fs-sm); color: var(--brand); white-space: nowrap; flex: none; }
 /* 用户反馈「有点小」：16 → 20（--fs-lg → --fs-xl），只升一档，不跳到 --fs-2xl。
-   ★ 「就是今天」与「还有 N 天」两态都命中本规则（数字位同样是 <b>），
+   ★ 今天态与「还有 N 天」两态都命中本规则（数字位同样是 <b>），
      故盒高同步变化、不会在跨过 0 点时跳高（已实测）。 */
 .wg-day .d b { font-size: var(--fs-xl); font-weight: 700; }
 

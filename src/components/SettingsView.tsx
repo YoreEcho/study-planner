@@ -146,17 +146,10 @@ interface SettingsViewProps {
  */
 type SettingsTab = 'general' | 'appearance' | 'university' | 'widget' | 'calendar' | 'data' | 'about'
 
-/** 外观模式三态选项（与 AppearanceMode 对应；默认 system 遵循 HIG） */
-const APPEARANCE_OPTIONS: { value: 'system' | 'light' | 'dark'; label: string; hint: string }[] = [
-  { value: 'system', label: '跟随系统', hint: '随 Windows 外观自动切换（推荐）' },
-  { value: 'light', label: '浅色', hint: '始终使用浅色外观' },
-  { value: 'dark', label: '深色', hint: '始终使用深色外观' }
-]
-
 /** 每个 pane 的标题与说明（Apple settings.md：标题反映当前 pane） */
 const PANE_META: Record<SettingsTab, { title: string; desc: string }> = {
   general: { title: '通用', desc: '启动与常驻、提醒节奏——不常改的常规选项。' },
-  appearance: { title: '外观', desc: '深浅色、主题配色与背景。配色随「今日院校」自动换肤，也可锁定固定色。' },
+  appearance: { title: '外观', desc: '主题配色与背景。配色随「今日院校」自动换肤，也可锁定固定色。' },
   university: {
     title: '院校库',
     desc: '院校数据与图片全部保存在本机、不会自动联网刷新；联网仅用于你主动点开的官网链接。'
@@ -1269,9 +1262,6 @@ const SettingsView: React.FC<SettingsViewProps> = ({
     )
   }
 
-  /** 当前外观模式（由 uiPrefs.appearance 驱动；缺省 system） */
-  const appearance = uiPrefs?.appearance ?? 'system'
-
   /**
    * 左侧导航项定义（7 个 pane，Apple 风格分组）。
    * ★ 图标用 MUI SVG 图标而非 emoji：emoji 是多色位图，在各主题下与文字不等重、
@@ -1353,39 +1343,6 @@ const SettingsView: React.FC<SettingsViewProps> = ({
 
           {/* ========================= 外观 ========================= */}
           <div className={`page${tab === 'appearance' ? ' active' : ''}`} id="page-skin" data-pane="appearance">
-            {/* ---------- 深浅外观（用户显式要求的应用内开关；默认跟随系统） ---------- */}
-            <div className="sec" id="sec-appearance">
-              <div className="sec-t">
-                <span>深浅外观</span>
-                <span className="sp" />
-                <span className="sub">默认跟随系统；也可固定浅色或深色</span>
-              </div>
-              <div className="panel">
-                <div className="appearance-seg" role="radiogroup" aria-label="深浅外观">
-                  {APPEARANCE_OPTIONS.map((opt) => (
-                    <button
-                      key={opt.value}
-                      type="button"
-                      role="radio"
-                      aria-checked={appearance === opt.value}
-                      className={`appearance-seg-btn${appearance === opt.value ? ' on' : ''}`}
-                      data-appearance={opt.value}
-                      title={opt.hint}
-                      onClick={() => void saveUiPrefs({ appearance: opt.value })}
-                    >
-                      {opt.label}
-                    </button>
-                  ))}
-                </div>
-                <div className="set-row">
-                  <span className="lb">
-                    <span className="t">当前效果</span>
-                    <span className="d">{APPEARANCE_OPTIONS.find((o) => o.value === appearance)?.hint}</span>
-                  </span>
-                </div>
-              </div>
-            </div>
-
             {/* ---------- 主题配色 ---------- */}
             <div className="sec">
               <div className="sec-t">

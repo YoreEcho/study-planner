@@ -20,7 +20,7 @@
 
 :root {
   /* 让 Chromium/Electron 的原生滚动条等跟随系统深浅色 */
-  color-scheme: light dark;
+  color-scheme: light;
 
   /* —— 语义前景：三级层次，且三级都满足 4.5:1 ——
      依据 accessibility.md › Vision：≤17pt 文本 4.5:1；
@@ -81,6 +81,12 @@
 }
 .card-hd {
   border-bottom-color: var(--line-2);
+  /* v3.css 的 800 字重 / 1.5px 字距 / 重 text-shadow 是早期模板画法，
+     Apple 风格标题用 Semibold + 紧凑字距 + 无阴影；两态都适用。 */
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-shadow: none;
 }
 .card-hd h3 {
   font-weight: 600;              /* Apple: Headline 用 Semibold，不用 Bold */
@@ -133,76 +139,19 @@
 }
 
 /* =============================================================
- * 深浅色切换机制（三态）
+ * 固定浅色内容层（用户决策：彻底移除深浅模式）
  * ---------------------------------------------------------------
- * - system（默认，HIG 建议）：不写 data-theme，走下方 @media 跟随系统；
- * - light：data-theme='light' → 两个深色块的 :not() 守卫均不成立 → 浅色；
- * - dark：data-theme='dark'  → 下方新增的显式选择器命中 → 深色（即使系统是浅色）。
- * 应用内开关由 applyAppearance() 写 data-theme；用户决策偏离 HIG，但默认仍是 system。
+ * 应用现在永远使用上面 :root 的浅色语义令牌；系统深色不再覆盖任何颜色。
+ * 内容卡片改用 var(--card) 实底，与 UI 画廊「玻璃只在功能层」一致。
+ * 代价：卡片不透明度 / 毛玻璃滑块对 .card / .cd-card 不再产生可见效果
+ * （它们仍对 MUI 的 .glass-card 生效）。
  * ============================================================= */
-/* 深色令牌抽成一份，供「系统深色」与「用户强制深色」两处复用（避免两处漂移） */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --ink: #ffffff;
-    --ink-2: #ebebf5;
-    --muted: #b2b2b8;              /* 实测在 #1c1c1e 上 ≥4.5:1 */
-    --placeholder: #b2b2b8;
-    --bg: #000000;
-    --card: #1c1c1e;
-    --line: rgba(235, 235, 245, 0.20);
-    --line-2: rgba(235, 235, 245, 0.12);
-    --line-3: rgba(255, 255, 255, 0.06);
-    --line-4: rgba(255, 255, 255, 0.22);
-    --hover-wash: rgba(255, 255, 255, 0.08);
-    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.40);
-    --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.50);
-    --focus-ring: 0 0 0 3px rgba(10, 132, 255, 0.65);
-  }
-
-  /* 根节点始终带 .glass-light，深色时改为深色玻璃，且保留用户透明度滑块 */
-  .glass-light {
-    --glass-bg-rgb: 28, 28, 30;
-    --glass-bg: rgba(var(--glass-bg-rgb), var(--glass-bg-alpha, 0.86));
-    --glass-text: #ffffff;
-    --glass-border: rgba(255, 255, 255, 0.12);
-  }
-
-  .seg > span.on {
-    background: #636366;
-    color: #ffffff;
-  }
+.card,
+.cd-card {
+  background: var(--card);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
-
-/* 用户强制深色：与系统深色令牌逐项一致，但不受 prefers-color-scheme 限制 */
-:root[data-theme='dark'] {
-  --ink: #ffffff;
-  --ink-2: #ebebf5;
-  --muted: #b2b2b8;
-  --placeholder: #b2b2b8;
-  --bg: #000000;
-  --card: #1c1c1e;
-  --line: rgba(235, 235, 245, 0.20);
-  --line-2: rgba(235, 235, 245, 0.12);
-  --line-3: rgba(255, 255, 255, 0.06);
-  --line-4: rgba(255, 255, 255, 0.22);
-  --hover-wash: rgba(255, 255, 255, 0.08);
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.40);
-  --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.50);
-  --focus-ring: 0 0 0 3px rgba(10, 132, 255, 0.65);
-  color-scheme: dark;
-}
-:root[data-theme='dark'] .glass-light {
-  --glass-bg-rgb: 28, 28, 30;
-  --glass-bg: rgba(var(--glass-bg-rgb), var(--glass-bg-alpha, 0.86));
-  --glass-text: #ffffff;
-  --glass-border: rgba(255, 255, 255, 0.12);
-}
-:root[data-theme='dark'] .seg > span.on {
-  background: #636366;
-  color: #ffffff;
-}
-/* 用户强制浅色：明确 color-scheme，覆盖 :root 的 light dark 声明 */
-:root[data-theme='light'] { color-scheme: light; }
 
 /* 无障碍：高对比度与减少动态效果沿用 v3.css / apple-design 的建议，
    这里只补深色玻璃在 prefers-contrast 下的边框强度。 */
@@ -217,7 +166,7 @@
  * 依据 apple-design skill › materials.md / liquid-glass.md：
  *   · 玻璃只进功能层：标题栏、工具栏、分段控件、弹窗；
  *   · 内容层（卡片 / 课表 / 列表）保持不透明，保住阅读对比度；
- *   · 深浅色跟随系统（dark-mode.md），不在应用内再放一个切换。
+ *   · 固定浅色（用户决策），不再提供深浅模式切换。
  *
  * ⚠️ 变量写在 :root 而不是 .glass-light：MUI Dialog 会 portal 到 <body>，
  *    不在 .glass-light 作用域内；写在 :root 才能被弹窗继承。
@@ -274,32 +223,6 @@
   backdrop-filter: blur(var(--lg-blur-strong)) saturate(var(--lg-saturate));
   border: 1px solid var(--lg-border);
   box-shadow: var(--lg-shadow) !important;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --lg-fill: rgba(28, 28, 30, 0.70);
-    --lg-fill-strong: rgba(28, 28, 30, 0.88);
-    --lg-border: rgba(255, 255, 255, 0.12);
-    --lg-shadow: 0 12px 34px rgba(0, 0, 0, 0.44);
-    --lg-highlight: rgba(255, 255, 255, 0.10);
-  }
-
-  :root:not([data-theme='light']) .seg > span.on {
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.10);
-  }
-}
-
-/* 用户强制深色的液态玻璃令牌（与系统深色块逐项一致） */
-:root[data-theme='dark'] {
-  --lg-fill: rgba(28, 28, 30, 0.70);
-  --lg-fill-strong: rgba(28, 28, 30, 0.88);
-  --lg-border: rgba(255, 255, 255, 0.12);
-  --lg-shadow: 0 12px 34px rgba(0, 0, 0, 0.44);
-  --lg-highlight: rgba(255, 255, 255, 0.10);
-}
-:root[data-theme='dark'] .seg > span.on {
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.10);
 }
 
 /* 降级：系统要求减少透明 / 提高对比时退回实底，模糊不再参与 */
@@ -372,47 +295,3 @@
   display: block;
 }
 
-/* --- 深浅外观分段控件（segmented-controls.md：灰轨道 + 白色选中片） --- */
-.appearance-seg {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  padding: 2px;
-  border-radius: 8px;
-  background: var(--hover-wash);
-  border: 1px solid var(--line-2);
-}
-.appearance-seg-btn {
-  appearance: none;
-  border: 0;
-  margin: 0;
-  padding: 5px 14px;
-  min-width: 68px;
-  font: inherit;
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  color: var(--ink-2);
-  background: transparent;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
-}
-.appearance-seg-btn:hover { color: var(--ink); }
-.appearance-seg-btn.on {
-  color: var(--ink);
-  background: var(--card);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16), inset 0 0 0 0.5px var(--line-3);
-}
-:root[data-theme='dark'] .appearance-seg-btn.on {
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.36), inset 0 0 0 0.5px rgba(255, 255, 255, 0.10);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .appearance-seg-btn.on {
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.36), inset 0 0 0 0.5px rgba(255, 255, 255, 0.10);
-  }
-}
-
-.appearance-seg-btn:focus-visible {
-  outline: none;
-  box-shadow: var(--focus-ring);
-}

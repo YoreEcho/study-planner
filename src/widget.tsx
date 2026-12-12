@@ -24,7 +24,7 @@ import './theme/apple-widget.css'
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { applyAppearance, applyUiPrefs } from './theme/uiPrefs'
+import { applyUiPrefs } from './theme/uiPrefs'
 // V4.26：首帧折叠态取自 query（主进程建窗时传），消除「首帧展开态误报」竞态
 import { parseInitialCollapsed } from './lib/widgetBounds'
 import {
@@ -425,8 +425,6 @@ function App(): JSX.Element {
 
       // --widget-alpha 注入（.v3-widget 消费）；顺带拿到用户勾选的模块
       applyUiPrefs(prefs)
-      // 深浅色：挂件是独立文档，无法继承主窗口的 data-theme，须自己写一份
-      applyAppearance(prefs)
       setAlpha(prefs.widgetAlpha / 100)
       setCollapsed(prefs.widgetCollapsed)
       // 老档没有 widgetFocusMinutes → undefined → snapFocusMinutes 补 25，不会算出 NaN:00
@@ -900,12 +898,10 @@ function App(): JSX.Element {
           mode: '',
           up: '今日无课 · 距离',
           name: c.day.name,
-          // ★ remain === 0 → 数字位显示「就是今天」、单位位留空（用户：「倒计时0天时，
-          //   修改为今日」）。「就是今天」是四个汉字而非数字，.n 位虽按 --fs-2xl(28px)
-          //   排版，但该位 flex:none + 无定宽，容器又靠 .nm 的 min-width:0/ellipsis
-          //   吸收富余宽度，故不会溢出（实测见交付报告）。判据用原值 c.remain。
-          //   remain > 0 的分支逐字保持原样。
-          num: c.remain === 0 ? '就是今天' : String(Math.max(0, c.remain)),
+          // ★ remain === 0 → 数字位显示「今天」、单位位留空：用户要求删掉旧四字文案，
+          //   但今天态仍需有可见标识，故用两字「今天」。
+          //   判据用原值 c.remain；remain > 0 的分支逐字保持原样。
+          num: c.remain === 0 ? '今天' : String(Math.max(0, c.remain)),
           unit: c.remain === 0 ? '' : '天'
         }
       }
@@ -981,7 +977,7 @@ function App(): JSX.Element {
             </button>
           </div>
           {/* 信息带：名称 + 焦点数字 + 单位同一 baseline 行。名字再长也由 CSS ellipsis
-              兜住（min-width:0）；remain===0 时数字位显示「就是今天」、单位位留空
+              兜住（min-width:0）；remain===0 时数字位显示「今天」、单位位留空
               （判据见 collapsedView 的 countdown 分支）。 */}
           <div className="wg-info-band">
             {collapsedView.name !== '' && <span className="nm">{collapsedView.name}</span>}
@@ -1163,20 +1159,14 @@ function App(): JSX.Element {
           countdown && (
             <div className="wg-day">
               <span className="n">{countdown.day.name}</span>
-              {/* ★ remain === 0 → 「就是今天」（用户：「倒计时0天时，修改为今日」）
-                  中文「还有 0 天」不成句。判据用**夹取前的原值** countdown.remain ——
-                  Math.max(0, ·) 只是防御性夹取，语义上的「是否今天」应判原值；
-                  且 pickCountdown 已保证 remain >= 0（widgetData.ts:156）。
-                  ★「就是今天」包在<b> 里而非纯文本：挂件窗口高由内容 autoFit 贴合，
-                  实测（headless Edge / Blink，320px 窗口）纯文本态 .wg-day 盒高
-                  39px、remain>0 基线 41px —— 模块矮 2px 等于整个窗口矮 2px，
-                  正是 V4.5-C 注释里「卡片忽然塌下去」那条同根因。
-                  包<b> 后盒高回到与 remain>0 一致，且命中 .wg-day .d b 规则
-                  （本轮已从 --fs-lg/16px 提到 --fs-xl/20px），不新增任何 CSS。
+              {/* ★ remain === 0 → 显示「今天」（用户要求删掉旧四字文案，
+                  但今天态仍需可见标识，故用两字）。判据用**夹取前的原值**
+                  countdown.remain —— Math.max(0, ·) 只是防御性夹取。
+                  <b> 保留：命中 .wg-day .d b 既有字号规则，挂件窗口高不因文案变化而抖动。
                   remain > 0 的分支逐字保持原样。 */}
               <span className="d">
                 {countdown.remain === 0 ? (
-                  <b>就是今天</b>
+                  <b>今天</b>
                 ) : (
                   <>
                     还有 <b>{Math.max(0, countdown.remain)}</b> 天
@@ -1392,7 +1382,6 @@ function App(): JSX.Element {
 
 /** 挂载并把 --widget-alpha 默认值先注上，避免首帧闪一次不透明 */
 applyUiPrefs(null)
-applyAppearance(null)
 
 const el = document.getElementById('app')
 if (el) {
