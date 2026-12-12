@@ -13,7 +13,6 @@ import { setTestRoot } from '../test-root'
 import { afterAll, beforeEach, describe, expect, it } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 import { normalizeBcmr, detectApiError } from '../../src/lib/rankingSync'
 import {
   SUPPORTED_RANKINGS_SCHEMA_VERSION,
@@ -23,11 +22,11 @@ import {
 } from '../../electron/rankingSync'
 import { readRankingsMeta } from '../../electron/rankingsMeta'
 
+import { REPO_ROOT, TESTS_DIR } from '../paths'
 setTestRoot('ranking-sync-schema')
 
-const here = path.dirname(fileURLToPath(import.meta.url))
-const ROOT = path.resolve(here, '..', '..')
-const FIXTURES = path.join(here, '..', 'fixtures', 'ranking')
+const ROOT = REPO_ROOT
+const FIXTURES = path.join(TESTS_DIR, 'fixtures', 'ranking')
 const REAL_DATA = path.join(ROOT, 'public', 'discipline-rankings.json')
 const WORK = path.join(process.env.STUDY_PLANNER_TEST_ROOT!, 'work')
 

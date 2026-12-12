@@ -9,7 +9,7 @@
  *   窗口还没动（或反之）就会看到「空窗一闪」，两边各写各的必然漂移。
  *
  * ★ 与 src/theme/tokens.css 的 --dur-fast / --dur-base 是同一事实的两份字面量
- *   （CSS 消费令牌、本文件供 setTimeout 消费）。tests/v4-widget.test.ts 的
+ *   （CSS 消费令牌、本文件供 setTimeout 消费）。tests/desktop/widget.test.ts 的
  *   V4.24 用例把两边钉在一起：改一边会红，不许静默漂移。
  *
  * ★★ 窗口高本身做不了动画 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

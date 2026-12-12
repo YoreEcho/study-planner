@@ -42,7 +42,8 @@ import {
 import { computeSlots } from '../../electron/scheduler'
 import type { PlanEntry, Settings } from '../../src/types'
 
-const ROOT = path.resolve(__dirname, '..', '..')
+import { REPO_ROOT } from '../paths'
+const ROOT = REPO_ROOT
 const reminderSrc = readFileSync(path.join(ROOT, 'src', 'reminder.ts'), 'utf8')
 const mainSrc = readFileSync(path.join(ROOT, 'electron', 'main.ts'), 'utf8')
 

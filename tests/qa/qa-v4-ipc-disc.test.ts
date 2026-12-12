@@ -21,16 +21,15 @@
 import { describe, expect, it } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 
-const qaRoot = path.dirname(fileURLToPath(import.meta.url))
-const read = (rel: string): string => fs.readFileSync(path.resolve(qaRoot, rel), 'utf-8')
-const preloadSrc = read('../../electron/preload.ts')
-const rendererSrc = read('../../src/ipc.ts')
-const mainSrc = read('../../electron/ipc.ts')
+import { REPO_ROOT } from '../paths'
+const read = (rel: string): string => fs.readFileSync(path.resolve(REPO_ROOT, rel), 'utf-8')
+const preloadSrc = read('electron/preload.ts')
+const rendererSrc = read('src/ipc.ts')
+const mainSrc = read('electron/ipc.ts')
 /** electron/main.ts 源（注意：上面的 mainSrc 命名有历史包袱，指的是 ipc.ts） */
-const mainProcessSrc = read('../../electron/main.ts')
-const typesSrc = read('../../src/types.ts')
+const mainProcessSrc = read('electron/main.ts')
+const typesSrc = read('src/types.ts')
 
 const DISC_CHANNELS = ['disc:list', 'disc:get', 'disc:switch'] as const
 
@@ -167,7 +166,7 @@ describe('QA-V4-ipc V3 可追加清单', () => {
     // ③ 渲染层：src/ipc.ts 有 onDataUpdated 封装，App.tsx 真的订阅了
     expect(rendererSrc).toContain('export function onDataUpdated')
     expect(rendererSrc).toMatch(/api\(\)\.on\(['"]data:updated['"]/)
-    const appTsx = read('../../src/App.tsx')
+    const appTsx = read('src/App.tsx')
     expect(appTsx, 'App.tsx 应订阅 onDataUpdated 并重拉').toMatch(/onDataUpdated\(\(\) => \{\s*void refreshAll\(\)\s*\}\)/)
   })
 
@@ -545,8 +544,8 @@ describe('QA-V4-ipc 硬约束 C2 与事件契约', () => {
  *   而tsc 与纯函数测试**一个都不会红**（V4.2踩过的坑）。
  * ============================================================= */
 describe('QA-V4.3.3 挂件常驻三行轮盘 · TSX 与 CSS 几何必须同步', () => {
-  const widgetTsx = read('../../src/widget.tsx')
-  const widgetCss = readCss('../../src/widget.css')
+  const widgetTsx = read('src/widget.tsx')
+  const widgetCss = readCss('src/widget.css')
 
   const rowH = Number(widgetTsx.match(/const WHEEL_ROW_H = (\d+)/)?.[1])
   /** V4.4：可视高84 = 行高 × 3，真正装下三整行（邻行不再被裁） */
@@ -898,14 +897,14 @@ describe('QA-V4.3.3 挂件常驻三行轮盘 · TSX 与 CSS 几何必须同步',
     // ★ 底栏「主界面」是 target='main'，方向相反，**绝不能**也传 section
     expect(widgetTsx).toMatch(/widgetOpenSettings\('main'\)/)
     // 分区锚点必须存在，否则 scrollIntoView 静默失败
-    const settingsTsx = read('../../src/components/SettingsView.tsx')
+    const settingsTsx = read('src/components/SettingsView.tsx')
     expect(settingsTsx, '常规页桌面挂件分区应有 id="sec-widget"').toContain('id="sec-widget"')
     expect(settingsTsx, '必须有 scrollIntoView 定位').toContain('scrollIntoView')
     // ★ 滚动必须依赖 [tab, focusSection]：分区是条件渲染的，
     //   挂载同一 tick 内元素还不存在 → getElementById 返回 null → 静默失败。
     expect(settingsTsx).toMatch(/\}, \[tab, focusSection\]\)/)
     // App.tsx 必须把 section 透传给 SettingsView
-    const appTsx = read('../../src/App.tsx')
+    const appTsx = read('src/App.tsx')
     expect(appTsx).toContain('focusSection={settingsSection}')
     // 7-pane 重分类后：挂件直达 'widget' pane，其余落在 'general'；
     // 旧断言锁定的是三页签时代的 'gen'/'skin' 字面量，pane 改名后同步更新，
@@ -924,7 +923,7 @@ describe('QA-V4.3.3 挂件常驻三行轮盘 · TSX 与 CSS 几何必须同步',
    *   所以这三条只能把「窗口控制代码必须存在」写进断言。
    * ============================================================= */
   it('★★ 托盘必须同时有「打开」与「关闭」两个入口，且按窗口真实存在性切换（V4.12）', () => {
-    const mainTs = read('../../electron/main.ts')
+    const mainTs = read('electron/main.ts')
     expect(mainTs, '托盘应有「关闭桌面挂件」').toContain('关闭桌面挂件')
     expect(mainTs, '托盘应有「打开桌面挂件」').toContain('打开桌面挂件')
     // ★ 判据必须是「窗口此刻是否真的存在」，而不是只看 widgetEnabled ——
@@ -941,7 +940,7 @@ describe('QA-V4.3.3 挂件常驻三行轮盘 · TSX 与 CSS 几何必须同步',
   })
 
   it('★★ 设置里关掉 widgetEnabled 必须真正销毁挂件窗口（V4.12）', () => {
-    const ipcTs = read('../../electron/ipc.ts')
+    const ipcTs = read('electron/ipc.ts')
     // 判据必须是「合并后的结果」而非 partial.widgetEnabled ——
     //   后者在「不传该字段」时是 undefined，会误判成关闭。
     expect(ipcTs).toMatch(/if \(result\.widgetEnabled !== current\.widgetEnabled\)/)
@@ -951,7 +950,7 @@ describe('QA-V4.3.3 挂件常驻三行轮盘 · TSX 与 CSS 几何必须同步',
     expect(seg, '关闭时应调 widgetOps.close()').toContain('widgetOps.close()')
     expect(seg, '打开时应调 widgetOps.openFromSettings()').toContain('widgetOps.openFromSettings()')
     // ★ close() 必须 destroy 而非 hide
-    const mainTs = read('../../electron/main.ts')
+    const mainTs = read('electron/main.ts')
     const closeIdx = mainTs.indexOf('close: () => {')
     const cseg = mainTs.slice(closeIdx, closeIdx + 320)
     expect(cseg, 'widgetOps.close 应 destroy').toContain('win.destroy()')
@@ -959,7 +958,7 @@ describe('QA-V4.3.3 挂件常驻三行轮盘 · TSX 与 CSS 几何必须同步',
   })
 
   it('★★ uni:updated 必须发给挂件，且 uni:next 必须广播（V4.12）', () => {
-    const ipcTs = read('../../electron/ipc.ts')
+    const ipcTs = read('electron/ipc.ts')
     // ① 广播要同时发给主窗口与挂件（挂件是独立 BrowserWindow，拿不到返回值）
     // ★ 切片必须卡在**下一个顶层函数**之前：早先按固定 +1000 字符切，
     //   会把紧跟其后的 ensureWidgetWindow 相关代码一起扫进来 → 假红。
@@ -986,7 +985,7 @@ describe('QA-V4.3.3 挂件常驻三行轮盘 · TSX 与 CSS 几何必须同步',
     // ensureWidgetWindow(false) 的语义是「确保存在」= 凭空创建。
     // 「给挂件发消息 / 查状态」这类只读用途绝不能走它，
     // 否则用户关了挂件，切个院校就被悄悄建出来。
-    const mainTs = read('../../electron/main.ts')
+    const mainTs = read('electron/main.ts')
     const pk = mainTs.slice(
       mainTs.indexOf('function peekWidgetWindow'),
       mainTs.indexOf('function peekWidgetWindow') + 400
@@ -996,7 +995,7 @@ describe('QA-V4.3.3 挂件常驻三行轮盘 · TSX 与 CSS 几何必须同步',
     )
     expect(pk, 'peekWidgetWindow 绝不能创建窗口').not.toContain('createWidgetWindow')
     // 必须被注入到 ipc 层，且类型与 ensureWidgetWindow 并列
-    const ipcTs = read('../../electron/ipc.ts')
+    const ipcTs = read('electron/ipc.ts')
     expect(ipcTs).toContain('peekWidgetWindow: () => BrowserWindow | null')
   })
 
@@ -1005,8 +1004,8 @@ describe('QA-V4.3.3 挂件常驻三行轮盘 · TSX 与 CSS 几何必须同步',
     // 本轮只改了 main.ts 就跑 tsc，报「Expected 0-1 arguments, but got 2」。
     // 这类「接口副本漂移」tsc 能抓到（算真正的价值），但报错信息完全指不到
     // 「你漏改了另一份声明」，所以在这里显式断言两处同步。
-    const mainTs = read('../../electron/main.ts')
-    const ipcTs = read('../../electron/ipc.ts')
+    const mainTs = read('electron/main.ts')
+    const ipcTs = read('electron/ipc.ts')
     const sig = "openSettings: (target?: 'settings' | 'main', section?: 'widget') => void"
     expect(mainTs, 'main.ts 的 WidgetOps 声明').toContain(sig)
     expect(ipcTs, 'ipc.ts 的 WidgetOps 副本').toContain(sig)
@@ -1058,7 +1057,7 @@ describe('QA-V4.3.3 挂件常驻三行轮盘 · TSX 与 CSS 几何必须同步',
  *   补丁式写法会让人读CSS 时看到两处矛盾值，是 V4.3.2 留下的技术债。
  * ============================================================= */
 describe('QA-V4.3.3 高度回收护栏（超 WIDGET_MAX_H 就会被裁底栏）', () => {
-  const widgetCss = readCss('../../src/widget.css')
+  const widgetCss = readCss('src/widget.css')
   const ruleBody = (sel: string): string => cssRuleBody(widgetCss, sel)
 
   it('★ 高度回收的下调都落在基础规则里（环已于 V4.5 移除，其 8px 回收转为 Permanently 省下）', () => {
@@ -1231,7 +1230,7 @@ describe('QA-V4.3.3 高度回收护栏（超 WIDGET_MAX_H 就会被裁底栏）'
  * 表现是「连滚十几格 → 十几次同步写 ui-prefs.json」，tsc 与纯函数测试都不会红。
  * ============================================================= */
 describe('QA-V4.3.3 轮盘草稿态：picking 的语义是「有未落盘改动」', () => {
-  const widgetTsx = read('../../src/widget.tsx')
+  const widgetTsx = read('src/widget.tsx')
 
   it('picking 初始为 false，且不再有 startPicking（没有「进入选择态」这一步）', () => {
     expect(widgetTsx).toContain('const [picking, setPicking] = useState(false)')
@@ -1295,8 +1294,8 @@ describe('QA-V4.3.3 轮盘草稿态：picking 的语义是「有未落盘改动�
 })
 
 describe('QA-V4.3 挂件专注模块 · 旧整屏轮盘已彻底移除', () => {
-  const widgetTsx = read('../../src/widget.tsx')
-  const widgetCss = readCss('../../src/widget.css')
+  const widgetTsx = read('src/widget.tsx')
+  const widgetCss = readCss('src/widget.css')
 
   it('TSX 不再引用整屏版遗留物（wheelOpen / confirmWheel / cancelWheel / openWheel）', () => {
     for (const dead of ['wheelOpen', 'wheelDraft', 'confirmWheel', 'cancelWheel', 'openWheel']) {

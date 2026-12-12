@@ -11,7 +11,6 @@
 import { describe, expect, it } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 import type { UiColorCard, UiPrefs } from '../../src/types'
 import {
   BLUR_PX_MAX,
@@ -35,10 +34,10 @@ import {
 } from '../../src/theme/uiPrefs'
 import { DEFAULT_UI_PREFS, normalizeUiPrefs } from '../../electron/uiPrefs'
 
-const here = path.dirname(fileURLToPath(import.meta.url))
-const glassCss = fs.readFileSync(path.resolve(here, '../../src/theme/glass.css'), 'utf-8')
-const v3Css = fs.readFileSync(path.resolve(here, '../../src/theme/v3.css'), 'utf-8')
-const uiPrefsSrc = fs.readFileSync(path.resolve(here, '../../src/theme/uiPrefs.ts'), 'utf-8')
+import { REPO_ROOT } from '../paths'
+const glassCss = fs.readFileSync(path.resolve(REPO_ROOT, 'src/theme/glass.css'), 'utf-8')
+const v3Css = fs.readFileSync(path.resolve(REPO_ROOT, 'src/theme/v3.css'), 'utf-8')
+const uiPrefsSrc = fs.readFileSync(path.resolve(REPO_ROOT, 'src/theme/uiPrefs.ts'), 'utf-8')
 
 /** 合法基准 UiPrefs（各字段均为合法值） */
 const BASE_PREFS: UiPrefs = {
@@ -348,7 +347,7 @@ describe('T04 回归 · 卡片不透明度/ 模糊强度滑块的真实消费点
   })
 
   it('App.tsx 挂载 BodyBackdrop 且传入背景图（接线到渲染层）', () => {
-    const app = fs.readFileSync(path.resolve(here, '../../src/App.tsx'), 'utf-8')
+    const app = fs.readFileSync(path.resolve(REPO_ROOT, 'src/App.tsx'), 'utf-8')
     expect(app).toContain('<BodyBackdrop src={bodyBackdropSrc} />')
     // 背景图来源须复用 hero 的优先级口径，避免两处观感分裂
     expect(app).toContain('customBgPath')
@@ -368,7 +367,7 @@ describe('T04 回归 · 卡片不透明度/ 模糊强度滑块的真实消费点
  * 只有量高度才能发现 —— 所以此处对 flex 契约做静态断言。
  */
 describe('右栏高度分配（倒计时卡不得挤扁前沿方向卡）', () => {
-  const app = fs.readFileSync(path.resolve(here, '../../src/App.tsx'), 'utf-8')
+  const app = fs.readFileSync(path.resolve(REPO_ROOT, 'src/App.tsx'), 'utf-8')
 
   it('倒计时卡可收缩且限高（不再是 flex:0 0 auto 的刚性 auto 高度）', () => {
     // 定位倒计时卡：右栏内第一个 .card
@@ -499,11 +498,11 @@ describe('V3.3 UiPrefs · courseAdvanceMinutes 默认值与归一化（越界钳
 })
 
 describe('深浅模式已彻底移除（用户决策：应用固定浅色）', () => {
-  const appleCss = fs.readFileSync(path.resolve(here, '../../src/theme/apple.css'), 'utf-8')
-  const appleWidgetCss = fs.readFileSync(path.resolve(here, '../../src/theme/apple-widget.css'), 'utf-8')
-  const typesSrc = fs.readFileSync(path.resolve(here, '../../src/types.ts'), 'utf-8')
-  const electronPrefsSrc = fs.readFileSync(path.resolve(here, '../../electron/uiPrefs.ts'), 'utf-8')
-  const widgetSrc = fs.readFileSync(path.resolve(here, '../../src/widget.tsx'), 'utf-8')
+  const appleCss = fs.readFileSync(path.resolve(REPO_ROOT, 'src/theme/apple.css'), 'utf-8')
+  const appleWidgetCss = fs.readFileSync(path.resolve(REPO_ROOT, 'src/theme/apple-widget.css'), 'utf-8')
+  const typesSrc = fs.readFileSync(path.resolve(REPO_ROOT, 'src/types.ts'), 'utf-8')
+  const electronPrefsSrc = fs.readFileSync(path.resolve(REPO_ROOT, 'electron/uiPrefs.ts'), 'utf-8')
+  const widgetSrc = fs.readFileSync(path.resolve(REPO_ROOT, 'src/widget.tsx'), 'utf-8')
 
   it('主窗口与挂件 CSS 不再含系统深色媒体查询、data-theme 或外观分段控件', () => {
     for (const css of [appleCss, appleWidgetCss]) {

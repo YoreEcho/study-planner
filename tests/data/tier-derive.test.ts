@@ -13,14 +13,13 @@
 import { describe, expect, it } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 import type { DisciplineRankings } from '../../src/types'
 import { tierOf } from '../../src/lib/discipline'
 import { BCMR_MIN_GRADES, bcmrGradeToTier } from '../../src/lib/rankingSync'
 import { allDisciplineCodes, evidenceTotalSchools, TIER_VALUES } from '../helpers/discipline-expectations'
 
-const here = path.dirname(fileURLToPath(import.meta.url))
-const publicDir = path.resolve(here, '../../public')
+import { REPO_ROOT } from '../paths'
+const publicDir = path.resolve(REPO_ROOT, 'public')
 
 function readJson<T>(rel: string): T {
   return JSON.parse(fs.readFileSync(path.resolve(publicDir, rel), 'utf-8')) as T

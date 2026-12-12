@@ -16,14 +16,14 @@ import { describe, expect, it } from 'vitest'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 import {
   consumeInstallDonateFlag,
   installMarkerPath,
   INSTALL_MARKER_NAME
 } from '../../electron/installMarker'
 
-const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
+import { REPO_ROOT } from '../paths'
+const REPO = path.resolve(REPO_ROOT)
 const read = (rel: string): string => fs.readFileSync(path.join(REPO, rel), 'utf-8')
 
 /** 抓 preload 里指定数组的字符串字面量（剥 // 注释后数引号，与 qa-v4-ipc-disc 同思路） */

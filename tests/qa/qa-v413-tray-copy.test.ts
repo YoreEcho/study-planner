@@ -27,11 +27,10 @@
  */
 import fs from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 import { describe, it, expect } from 'vitest'
 
-const qaRoot = path.dirname(fileURLToPath(import.meta.url))
-const projRoot = path.resolve(qaRoot, '../../')
+import { REPO_ROOT } from '../paths'
+const projRoot = REPO_ROOT
 const readSrc = (rel: string): string => fs.readFileSync(path.resolve(projRoot, rel), 'utf-8')
 
 const mainSrc = readSrc('electron/main.ts')

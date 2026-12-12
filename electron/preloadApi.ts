@@ -9,7 +9,7 @@
  *   没人验证过行为。
  *
  *   本模块把 api 对象的构造逻辑抽成**依赖注入**的工厂：判定逻辑与 electron 完全解耦，
- *   单测能在 node 环境用假 deps 真跑它（tests/v4-28-preload-guard.test.ts）。
+ *   单测能在 node 环境用假 deps 真跑它（tests/desktop/preload-guard.test.ts）。
  *
  * ⚠️ 本模块**不 import electron**（import 了就没法在 node 环境单测了）。
  * ⚠️ 本模块**不含任何通道名**：通道清单是冻结契约，只存在于 electron/preload.ts。

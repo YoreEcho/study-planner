@@ -27,10 +27,9 @@
 import { describe, expect, it } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 
-const here = path.dirname(fileURLToPath(import.meta.url))
-const ROOT = path.resolve(here, '../..')
+import { REPO_ROOT } from '../paths'
+const ROOT = REPO_ROOT
 
 /** 读源码并剥掉块注释与行注释（保留代码行结构） */
 function readStripped(rel: string): string {

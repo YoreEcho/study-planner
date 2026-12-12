@@ -11,7 +11,6 @@
 import { describe, expect, it } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 import {
   WIDGET_BARE_H,
   WIDGET_COLLAPSED_H,
@@ -61,6 +60,7 @@ import type {
   WidgetSections
 } from '../../src/types'
 
+import { REPO_ROOT } from '../paths'
 /** 常见显示器工作区（本机 1920×1080，任务栏 48px） */
 const AREA = { x: 0, y: 0, width: 1920, height: 1032 }
 
@@ -819,7 +819,7 @@ function expectMarginLeft(rule: string, px: number, token: string): void {
  *
  * 渲染层（widget.tsx）依赖 React/浏览器环境，而本项目**刻意没装** jsdom /
  * @testing-library（离线桌面应用，测试全在 Node 环境跑）——故沿用项目既有的
- * **QA 静态源码断言** 口径（见 tests/p2-1-modules.test.ts 的 useWindowState）：
+ * **QA 静态源码断言** 口径（见 tests/desktop/main-process-services.test.ts 的 useWindowState）：
  * 断言源码确实具备需求点名的每一件事，而不是跑不起来却假装绿的渲染测试。
  * 几何（单行不换行、无裁切、无重叠、三带总高 94）由 scripts/probe-widget-motto.cjs
  * 用 headless Edge + CDP 实测，见该脚本的 PASS/FAIL 断言。
@@ -842,25 +842,25 @@ describe('V4.20 · 挂件激励语「为了没有泪水的明天」（静态源�
   const countMottoEl = (src: string): number => [...src.matchAll(MOTTO_EL_RE)].length
   const mottoElIndex = (src: string): number => src.search(new RegExp(MOTTO_EL_PAT))
   const widgetTsx = fs.readFileSync(
-    path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'src', 'widget.tsx'),
+    path.resolve(REPO_ROOT, 'src', 'widget.tsx'),
     'utf-8'
   )
   const widgetCss = fs.readFileSync(
-    path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'src', 'widget.css'),
+    path.resolve(REPO_ROOT, 'src', 'widget.css'),
     'utf-8'
   )
   /** v3.css：--grad-motto 令牌的定义处（V4.25 激励语渐变改引该令牌） */
   const v3Css = fs.readFileSync(
-    path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'src', 'theme', 'v3.css'),
+    path.resolve(REPO_ROOT, 'src', 'theme', 'v3.css'),
     'utf-8'
   )
   /** brand.ts：院校色注入层（V4.25.2 艺术字派生色的唯一产地） */
   const brandTs = fs.readFileSync(
-    path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'src', 'theme', 'brand.ts'),
+    path.resolve(REPO_ROOT, 'src', 'theme', 'brand.ts'),
     'utf-8'
   )
   const boundsSrc = fs.readFileSync(
-    path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'src', 'lib', 'widgetBounds.ts'),
+    path.resolve(REPO_ROOT, 'src', 'lib', 'widgetBounds.ts'),
     'utf-8'
   )
   /** 剥注释后的 CSS：断言「旧类已删除」用（注释里提旧类名是合法的历史记述） */
@@ -1236,10 +1236,7 @@ describe('V4.20 · 挂件激励语「为了没有泪水的明天」（静态源�
   })
 
   it('探针脚本就位：scripts/probe-widget-motto.cjs（几何实测 PASS/FAIL 由它断言）', () => {
-    const probe = path.resolve(
-      path.dirname(fileURLToPath(import.meta.url)),
-      '..',
-      '..',
+    const probe = path.resolve(REPO_ROOT,
       'scripts',
       'probe-widget-motto.cjs'
     )
@@ -1265,15 +1262,15 @@ describe('V4.20 · 挂件激励语「为了没有泪水的明天」（静态源�
  */
 describe('V4.24 · 折叠/展开过渡与两态控件（静态源码断言）', () => {
   const widgetTsx = fs.readFileSync(
-    path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'src', 'widget.tsx'),
+    path.resolve(REPO_ROOT, 'src', 'widget.tsx'),
     'utf-8'
   )
   const widgetCss = fs.readFileSync(
-    path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'src', 'widget.css'),
+    path.resolve(REPO_ROOT, 'src', 'widget.css'),
     'utf-8'
   )
   const tokensCss = fs.readFileSync(
-    path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'src', 'theme', 'tokens.css'),
+    path.resolve(REPO_ROOT, 'src', 'theme', 'tokens.css'),
     'utf-8'
   )
   /** 折叠态分支 = `if (collapsed) {` 到「快捷添加态」注释之间 */
@@ -1405,7 +1402,7 @@ describe('V4.24 · 折叠/展开过渡与两态控件（静态源码断言）', 
     // 静态断言钉源码、探针量产物 —— 探针若没同步，构建产物里的动画/降级
     // 就是无人验证的状态（V4.23 的教训：探针不随源码自动跑）。
     const probe = fs.readFileSync(
-      path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'scripts', 'probe-widget-motto.cjs'),
+      path.resolve(REPO_ROOT, 'scripts', 'probe-widget-motto.cjs'),
       'utf-8'
     )
     expect(probe).toContain('wg-caret')
@@ -1520,7 +1517,7 @@ function findStaleAutoFitClaims(src: string): string[] {
  *   不要宽而脆 —— 宽了会误伤合法表述，让这条护栏自己变成噪声。
  */
 describe('V4.21 · 注释防漂移：不再声称「autoFit 对折叠态直接 return」', () => {
-  const SRC_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'src')
+  const SRC_ROOT = path.resolve(REPO_ROOT, 'src')
   const TARGETS: Array<[string, string]> = [
     ['src/widget.tsx', path.join(SRC_ROOT, 'widget.tsx')],
     ['src/lib/widgetBounds.ts', path.join(SRC_ROOT, 'lib', 'widgetBounds.ts')]
@@ -1575,8 +1572,7 @@ describe('V4.21 · 注释防漂移：不再声称「autoFit 对折叠态直接 r
  * 而竞态在离屏探针里量不到（探针不起主进程）—— 只能靠源码护栏。
  */
 describe('V4.26 · 启动竞态修复接线：query 传参 + 折叠档双向贴合', () => {
-  const SRC_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'src')
-  const REPO_ROOT = path.resolve(SRC_ROOT, '..')
+  const SRC_ROOT = path.resolve(REPO_ROOT, 'src')
   const mainTs = fs.readFileSync(path.join(REPO_ROOT, 'electron', 'main.ts'), 'utf-8')
   const widgetTsx = fs.readFileSync(path.join(SRC_ROOT, 'widget.tsx'), 'utf-8')
 

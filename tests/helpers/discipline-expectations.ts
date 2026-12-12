@@ -22,11 +22,10 @@
  */
 import fs from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { REPO_ROOT } from '../paths'
 
-const here = path.dirname(fileURLToPath(import.meta.url))
-/** 仓库根（tests/helpers/ 的上两级） */
-export const REPO_ROOT = path.resolve(here, '..', '..')
+/** 仓库根统一来自 tests/paths.ts（不再手数 .. 层数） */
+export { REPO_ROOT }
 /** public/ 种子目录 */
 export const PUBLIC_DIR = path.join(REPO_ROOT, 'public')
 

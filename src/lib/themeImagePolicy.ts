@@ -13,7 +13,7 @@
  *   - 把 `r + path.sep` 改成 `r`（部分命中 /user-data 被 /user 命中），文本断言看不出差别；
  *   - 把 `size > THEME_IMG_MAX_BYTES` 改成 `>=`（边界差一字节），文本断言同样全绿。
  * 因此把「可脱离 electron 独立验证」的判定逻辑搬进本模块，
- * 由 tests/v4-28-themeimg-policy.test.ts **真跑**这些边界。
+ * 由 tests/desktop/theme-image-policy.test.ts **真跑**这些边界。
  *
  * ✅ 为什么本模块可以 import node:fs / node:path
  * ------------------------------------------------------------
@@ -51,7 +51,7 @@ export const THEME_IMG_MAX_BYTES = 16 * 1024 * 1024
  *
  * ⚠️ electron/main.ts 里有一份字面量相同的副本（QA 护栏按源码文本钉住那四个字符串，
  *   所以 main.ts 侧必须自己写出来，不能只 import）。两份副本必须始终一致 ——
- *   tests/v4-28-themeimg-policy.test.ts 有一条用例专门比对两者，
+ *   tests/desktop/theme-image-policy.test.ts 有一条用例专门比对两者，
  *   防止「改了一处忘了另一处」导致线上文案与判定结果对不上。
  */
 export const THEME_IMG_REASON_TEXT = {

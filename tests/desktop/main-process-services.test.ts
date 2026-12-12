@@ -15,7 +15,6 @@ import { setTestRoot } from '../test-root'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 import { app } from 'electron'
 import { runDailyJobs, clearRefreshDue } from '../../electron/universityUpdater'
 import type { UniversityStateStore } from '../../electron/universityUpdater'
@@ -28,6 +27,7 @@ import {
 } from '../../src/lib/migrationChecks'
 import type { UniversityState } from '../../src/types'
 
+import { REPO_ROOT } from '../paths'
 // 独占隔离根（qa-test-isolation 断言各测试文件的 STUDY_PLANNER_TEST_ROOT 互不重复）
 setTestRoot('p2-modules')
 
@@ -330,7 +330,7 @@ describe('P2-1 · migrationChecks · 场景 D（种子升版后再迁移）', ()
  */
 describe('P2-1 · useWindowState · 行为契约（静态源码断言）', () => {
   const hookSrc = fs.readFileSync(
-    path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'src', 'hooks', 'useWindowState.ts'),
+    path.resolve(REPO_ROOT, 'src', 'hooks', 'useWindowState.ts'),
     'utf-8'
   )
 

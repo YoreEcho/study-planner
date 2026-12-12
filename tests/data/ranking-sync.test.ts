@@ -18,7 +18,6 @@
 import { describe, expect, it } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 import {
   computePhase1,
   summarizePhase1,
@@ -53,11 +52,11 @@ import {
   evidenceTotalSchools
 } from '../helpers/discipline-expectations'
 
+import { REPO_ROOT } from '../paths'
 /** 两种派生口径都逐一跑过，防止将来改默认值时只跑通一条 */
 const ALL_MODES: GrasOrderMode[] = ['world', 'mainland']
 
-const here = path.dirname(fileURLToPath(import.meta.url))
-const PUBLIC_DIR = path.resolve(here, '../../public')
+const PUBLIC_DIR = path.resolve(REPO_ROOT, 'public')
 
 /** 证据库原始结构（只声明测试读到的字段） */
 interface RawRankings {
@@ -735,7 +734,7 @@ describe('normalizeSchoolName 与「匹配失败必须抛错」', () => {
 /* ══════════════════════ 纯度护栏 ══════════════════════ */
 
 describe('纯函数层护栏：rankingSync.ts 不得引入 DOM / React / Electron / node 模块', () => {
-  const src = fs.readFileSync(path.resolve(here, '../../src/lib/rankingSync.ts'), 'utf-8')
+  const src = fs.readFileSync(path.resolve(REPO_ROOT, 'src/lib/rankingSync.ts'), 'utf-8')
 
   /** 剥掉块注释与行注释后再扫描 —— 否则「注释里提到node:fs」会被误判为真引入 */
   const codeOnly = src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')
@@ -1304,7 +1303,7 @@ describe('第二轮·端点常量已按实测参数固化', () => {
   })
 
   it('源码中不再残留「待实测 / 待联调」字样', () => {
-    const src = fs.readFileSync(path.resolve(here, '../../src/lib/rankingSync.ts'), 'utf-8')
+    const src = fs.readFileSync(path.resolve(REPO_ROOT, 'src/lib/rankingSync.ts'), 'utf-8')
     for (const bad of ['待实测', '待联调', 'TODO', 'FIXME']) {
       expect(src.includes(bad), `不应残留：${bad}`).toBe(false)
     }

@@ -56,7 +56,7 @@ export const app = {
    * 于是 N 个 worker 同时读同一份种子、同时往同一目标写，
    * 谁先写完谁赢，后来者读到的是别人写下的库，断言随即随机失败。
    *
-   * 这正是 tests/v4-rotation-gate.test.ts 的「C+ 及以上全部放行」用例
+   * 这正是 tests/data/rotation-gate.test.ts 的「C+ 及以上全部放行」用例
    * 在全量并发下偶发失败、重跑即恢复的根因（该用例耗时 300ms+，恰好最容易被并发压到）。
    *
    * 修法：getAppPath 跟随 testRoot()，使 appPath 与 userData 落在**同一隔离根**下——

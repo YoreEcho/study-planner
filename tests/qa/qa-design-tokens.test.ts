@@ -17,10 +17,9 @@
 import { describe, expect, it } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 
-const qaRoot = path.dirname(fileURLToPath(import.meta.url))
-const readSrc = (rel: string): string => fs.readFileSync(path.resolve(qaRoot, '../../', rel), 'utf-8')
+import { REPO_ROOT } from '../paths'
+const readSrc = (rel: string): string => fs.readFileSync(path.resolve(REPO_ROOT, rel), 'utf-8')
 
 const tokensCss = readSrc('src/theme/tokens.css')
 const v3Css = readSrc('src/theme/v3.css')

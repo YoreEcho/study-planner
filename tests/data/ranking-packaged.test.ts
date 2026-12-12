@@ -1,7 +1,7 @@
 /**
  * V4.19 · P0 收口证据：packaged 态榜单同步写盘走 userData 覆盖层。
  *
- * 与 tests/v4-19-ranking-overlay.test.ts 的分工：
+ * 与 tests/data/ranking-overlay.test.ts 的分工：
  *   - 那份注入 dataFilePath / writeFilePath，验证「读写分离」的单元语义；
  *   - 本份**不注入任何路径**，运行时把 electron-stub 的 app.isPackaged 翻成 true，
  *     模拟 asar 只读的 packaged 态，验证生产默认路径：
@@ -17,16 +17,15 @@ import { setTestRoot } from '../test-root'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 import { app } from 'electron'
 import { runRankingSync } from '../../electron/rankingSync'
 import { getUserDataPath, resolveReadablePath } from '../../electron/store'
 import { deriveChinaMainlandOrder, RANKING_ENDPOINTS } from '../../src/lib/rankingSync'
 
+import { REPO_ROOT } from '../paths'
 setTestRoot('v419-packaged')
 
-const HERE = path.dirname(fileURLToPath(import.meta.url))
-const REPO = path.resolve(HERE, '..', '..')
+const REPO = REPO_ROOT
 const REAL_DATA = path.join(REPO, 'public', 'discipline-rankings.json')
 const TEST_ROOT = process.env.STUDY_PLANNER_TEST_ROOT!
 /** 模拟 packaged 态的种子位置：<app.asar 所在 appPath>/dist/ */

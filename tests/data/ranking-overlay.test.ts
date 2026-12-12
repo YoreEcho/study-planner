@@ -15,16 +15,15 @@ import { setTestRoot } from '../test-root'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 import { deriveChinaMainlandOrder, RANKING_ENDPOINTS } from '../../src/lib/rankingSync'
 import { runRankingSync } from '../../electron/rankingSync'
 import { getUserDataPath, resolveReadablePath } from '../../electron/store'
 
+import { REPO_ROOT } from '../paths'
 // 独占隔离根（qa-test-isolation 断言各测试文件的 STUDY_PLANNER_TEST_ROOT 互不重复）
 setTestRoot('v419-overlay')
 
-const here = path.dirname(fileURLToPath(import.meta.url))
-const ROOT = path.resolve(here, '..', '..')
+const ROOT = REPO_ROOT
 const REAL_DATA = path.join(ROOT, 'public', 'discipline-rankings.json')
 
 const WORK = path.join(process.env.STUDY_PLANNER_TEST_ROOT!, 'work')

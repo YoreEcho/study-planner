@@ -19,9 +19,9 @@
 import { describe, expect, it } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
+import { REPO_ROOT } from '../paths'
+const ROOT = path.resolve(REPO_ROOT)
 const mainSrc = fs.readFileSync(path.join(ROOT, 'electron', 'main.ts'), 'utf8')
 const preloadSrc = fs.readFileSync(path.join(ROOT, 'electron', 'preload.ts'), 'utf8')
 const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')) as {

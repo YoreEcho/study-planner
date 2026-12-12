@@ -1,6 +1,6 @@
 /**
  * QA V2 补充测试：收藏存储层（F22）
- * 与工程师 tests/v2-favorites.test.ts 互补：幂等交错操作终态、add 顺序语义、
+ * 与工程师 tests/data/favorites.test.ts 互补：幂等交错操作终态、add 顺序语义、
  * 原子写文件细节（2 空格缩进规范化）、no-op 不改写文件（字节级）、createdAt ISO 合法性、
  * writeFavorites 直写 roundtrip。
  * 说明：ipc 层 quoteId 正整数校验由 qa-v2-ipc.test.ts 静态一致性用例覆盖（store 层不做数值校验，属架构约定）。
@@ -13,7 +13,7 @@ import { app } from 'electron'
 import { StoreService } from '../../electron/store'
 
 /**
- * 隔离数据目录：工程师 v2-favorites.test.ts 与本文件在 vitest 多 worker 下并行运行，
+ * 隔离数据目录：工程师 favorites.test.ts 与本文件在 vitest 多 worker 下并行运行，
  * 若共用同一 favorites.json 会产生 Windows rename EPERM 竞态 → 本文件改用独立 userData。
  */
 const QA_USER_DATA = path.join(os.tmpdir(), 'study-planner-qa-v2-favorites')

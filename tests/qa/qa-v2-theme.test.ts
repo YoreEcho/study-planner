@@ -1,19 +1,18 @@
 /**
  * QA V2 补充测试：主题系统（F21）
- * 与工程师 tests/v2-theme.test.ts 互补：normalizeTheme 逐字段隔离兜底（坏一个字段不影响其他字段）、
+ * 与工程师 tests/ui/theme.test.ts 互补：normalizeTheme 逐字段隔离兜底（坏一个字段不影响其他字段）、
  * motto 50 字截断与纯空白回落、大小写敏感白名单、store 白名单 ⊇ GRADIENTS 跨模块一致性、
  * glass.css 两套毛玻璃参数静态校验（架构 v2 §2.3：仅浅/深两套）、themeimg:// URL 编码往返。
  */
 import { describe, expect, it } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 import { DEFAULT_THEME, normalizeTheme } from '../../electron/store'
 import { GRADIENTS, getGradient } from '../../src/theme/gradients'
 import { themeImageUrl } from '../../src/ipc'
 
-const qaRoot = path.dirname(fileURLToPath(import.meta.url))
-const glassCss = fs.readFileSync(path.resolve(qaRoot, '../../src/theme/glass.css'), 'utf-8')
+import { REPO_ROOT } from '../paths'
+const glassCss = fs.readFileSync(path.resolve(REPO_ROOT, 'src/theme/glass.css'), 'utf-8')
 
 /** 合法基准主题（各字段均为合法值，用于逐字段注入坏值） */
 const BASE = {

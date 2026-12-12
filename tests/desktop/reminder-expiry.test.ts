@@ -29,7 +29,6 @@
 import { describe, expect, it, vi, afterEach } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 import {
   REMINDER_ADVANCE_GRACE_MS,
   REMINDER_DEFAULT_TTL_MS,
@@ -48,12 +47,12 @@ import {
 } from '../../electron/reminderExpiry'
 import type { ReminderLine, ReminderPayload } from '../../src/types'
 
-const here = path.dirname(fileURLToPath(import.meta.url))
-const mainSrc = fs.readFileSync(path.resolve(here, '../../electron/main.ts'), 'utf-8')
-const reminderSrc = fs.readFileSync(path.resolve(here, '../../src/reminder.ts'), 'utf-8')
-const typesSrc = fs.readFileSync(path.resolve(here, '../../src/types.ts'), 'utf-8')
-const schedulerSrc = fs.readFileSync(path.resolve(here, '../../electron/scheduler.ts'), 'utf-8')
-const ipcSrc = fs.readFileSync(path.resolve(here, '../../electron/ipc.ts'), 'utf-8')
+import { REPO_ROOT } from '../paths'
+const mainSrc = fs.readFileSync(path.resolve(REPO_ROOT, 'electron/main.ts'), 'utf-8')
+const reminderSrc = fs.readFileSync(path.resolve(REPO_ROOT, 'src/reminder.ts'), 'utf-8')
+const typesSrc = fs.readFileSync(path.resolve(REPO_ROOT, 'src/types.ts'), 'utf-8')
+const schedulerSrc = fs.readFileSync(path.resolve(REPO_ROOT, 'electron/scheduler.ts'), 'utf-8')
+const ipcSrc = fs.readFileSync(path.resolve(REPO_ROOT, 'electron/ipc.ts'), 'utf-8')
 
 // ============================================================
 // 零、测试夹具

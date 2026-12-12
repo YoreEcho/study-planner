@@ -21,7 +21,7 @@
  *
  * ★ V4.28 补记：①（themeimg）的**前三道闸**（扩展名 / 根目录 / 体积）
  *    已抽离到 src/lib/themeImagePolicy.ts，并有**真跑**的行为测试
- *    （tests/v4-28-themeimg-policy.test.ts）—— 因为「造符号链接 / 造越界路径」
+ *    （tests/desktop/theme-image-policy.test.ts）—— 因为「造符号链接 / 造越界路径」
  *    在策略模块上完全可行（不需要真起 Electron 主进程），
  *    而静态断言只能证明「代码没变」，证明不了「行为对」。
  *    因此下面 ① 组里与这三道闸相关的断言，读取来源放宽为
@@ -33,14 +33,15 @@ import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 
-const ROOT = path.resolve(__dirname, '..', '..')
+import { REPO_ROOT } from '../paths'
+const ROOT = REPO_ROOT
 const mainSrc = readFileSync(path.join(ROOT, 'electron', 'main.ts'), 'utf8')
 const ipcSrc = readFileSync(path.join(ROOT, 'electron', 'ipc.ts'), 'utf8')
 const preloadSrc = readFileSync(path.join(ROOT, 'electron', 'preload.ts'), 'utf8')
 /**
  * ★ V4.28：themeimg 的前三道闸（扩展名 / 根目录 / 体积）已抽离到 src/lib/themeImagePolicy.ts
  *   —— 此前这几条判定逻辑只有源码文本断言保护（= 只能证明「代码没变」），
- *   现已由 tests/v4-28-themeimg-policy.test.ts 做**真跑**的行为测试。
+ *   现已由 tests/desktop/theme-image-policy.test.ts 做**真跑**的行为测试。
  *   因此下面凡是判定「这些安全判定是否存在」的断言，读取来源放宽为
  *   「main.ts 源码 + 抽离后的策略模块源码」的拼接文本。
  *

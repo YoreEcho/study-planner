@@ -12,7 +12,6 @@
  */
 import fs from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
@@ -22,11 +21,11 @@ import { weekDateRange } from '../../src/lib/termWeek'
 import TimetableMatrix from '../../src/components/v3/TimetableMatrix'
 import TodaySchedulePane from '../../src/components/v3/TodaySchedulePane'
 
-const here = path.dirname(fileURLToPath(import.meta.url))
+import { REPO_ROOT } from '../paths'
 
 /** 真实种子（与主进程 getSeedPath('holidays-cn.json') 同一文件） */
 const seed = JSON.parse(
-  fs.readFileSync(path.resolve(here, '../../public/holidays-cn.json'), 'utf-8')
+  fs.readFileSync(path.resolve(REPO_ROOT, 'public/holidays-cn.json'), 'utf-8')
 ) as unknown
 
 /** 与 electron/store.ts 的 readHolidaySnapshot() 完全同构的调用（学期 2026-09-07 / 18 周；默认学校=北京交通大学） */

@@ -5,12 +5,11 @@
 import { describe, expect, it } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 import type { University, UniversityLibrary } from '../../src/types'
 import { buildBadges } from '../../electron/universityService'
 
-const here = path.dirname(fileURLToPath(import.meta.url))
-const raw = fs.readFileSync(path.resolve(here, '../../public/universities.json'), 'utf-8')
+import { REPO_ROOT } from '../paths'
+const raw = fs.readFileSync(path.resolve(REPO_ROOT, 'public/universities.json'), 'utf-8')
 const lib = JSON.parse(raw) as UniversityLibrary
 
 const byId = (id: string): University => {

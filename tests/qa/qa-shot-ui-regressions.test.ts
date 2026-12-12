@@ -18,10 +18,9 @@
 import { describe, expect, it } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 
-const here = path.dirname(fileURLToPath(import.meta.url))
-const projRoot = path.resolve(here, '..', '..')
+import { REPO_ROOT } from '../paths'
+const projRoot = REPO_ROOT
 const read = (rel: string): string => fs.readFileSync(path.join(projRoot, rel), 'utf-8')
 
 const shotScript = read('scripts/shot-ui.cjs')

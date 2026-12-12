@@ -8,13 +8,12 @@
 import { describe, expect, it } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 
-const qaRoot = path.dirname(fileURLToPath(import.meta.url))
-const read = (rel: string): string => fs.readFileSync(path.resolve(qaRoot, rel), 'utf-8')
-const preloadSrc = read('../../electron/preload.ts')
-const rendererSrc = read('../../src/ipc.ts')
-const mainSrc = read('../../electron/ipc.ts')
+import { REPO_ROOT } from '../paths'
+const read = (rel: string): string => fs.readFileSync(path.resolve(REPO_ROOT, rel), 'utf-8')
+const preloadSrc = read('electron/preload.ts')
+const rendererSrc = read('src/ipc.ts')
+const mainSrc = read('electron/ipc.ts')
 
 const NEW_INVOKE = ['ocr:cancel', 'app:importImage', 'fav:list', 'fav:add', 'fav:remove'] as const
 const NEW_EVENT = ['ocr:progress'] as const

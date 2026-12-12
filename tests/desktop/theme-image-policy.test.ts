@@ -32,7 +32,6 @@ import { describe, expect, it } from 'vitest'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 import {
   THEME_IMG_MAX_BYTES,
   THEME_IMG_MIME,
@@ -40,8 +39,8 @@ import {
   evaluateThemeImage
 } from '../../src/lib/themeImagePolicy'
 
-const here = path.dirname(fileURLToPath(import.meta.url))
-const projRoot = path.resolve(here, '..', '..')
+import { REPO_ROOT } from '../paths'
+const projRoot = REPO_ROOT
 
 /** 单个用例用的临时沙箱：base/ 下有允许根 root/、越界目标 outside/、兄弟目录 rootevil/ */
 interface Sandbox {

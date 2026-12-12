@@ -21,7 +21,6 @@
 import { describe, expect, it } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 import { normalizeUiPrefs } from '../../electron/uiPrefs'
 import {
   WIDGET_BARE_H,
@@ -35,8 +34,8 @@ import {
   reconcileWidgetCollapsed
 } from '../../src/lib/widgetBounds'
 
-const here = path.dirname(fileURLToPath(import.meta.url))
-const mainSrc = fs.readFileSync(path.resolve(here, '../../electron/main.ts'), 'utf-8')
+import { REPO_ROOT } from '../paths'
+const mainSrc = fs.readFileSync(path.resolve(REPO_ROOT, 'electron/main.ts'), 'utf-8')
 
 /** 构造一份「其他字段都正常」的 prefs，只关心折叠态与位置 */
 function basePrefs(over: Record<string, unknown> = {}): Record<string, unknown> {

@@ -37,7 +37,8 @@ import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 
-const ROOT = path.resolve(__dirname, '..', '..')
+import { REPO_ROOT } from '../paths'
+const ROOT = REPO_ROOT
 
 const widgetCss = readFileSync(path.join(ROOT, 'src', 'widget.css'), 'utf8')
 const typesSrc = readFileSync(path.join(ROOT, 'src', 'types.ts'), 'utf8')

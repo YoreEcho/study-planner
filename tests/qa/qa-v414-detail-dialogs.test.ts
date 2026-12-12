@@ -20,7 +20,8 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs'
 import { resolve, join } from 'node:path'
 import { describe, it, expect } from 'vitest'
 
-const ROOT = resolve(__dirname, '../..')
+import { REPO_ROOT } from '../paths'
+const ROOT = REPO_ROOT
 const read = (rel: string): string => readFileSync(resolve(ROOT, rel), 'utf8')
 
 /** 剥注释：块注释 + 行注释。护栏扫源码时先剥，避免把「解释为什么不能写死」的注释本身当成违规 */

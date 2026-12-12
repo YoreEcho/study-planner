@@ -41,7 +41,7 @@
  * （UUID 生成改为注入），否则渲染层构建会因 node: 内置模块而失败。
  *
  * 本模块是**纯函数**：无 electron 依赖、无 IO、无全局可变状态，
- * 因此可以被单测直接真跑（见 tests/v4-28-course-validation.test.ts）。
+ * 因此可以被单测直接真跑（见 tests/core/course-validation.test.ts）。
  */
 import { randomUUID } from 'node:crypto'
 import type { CourseEntry, Weekday } from '../types'

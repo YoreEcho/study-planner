@@ -9,7 +9,7 @@
  * 两侧必须一致的正则：
  *   - 主应用：本文件的 UNIVERSITY_ID_RE
  *   - 裁切工具：uni-image-cropper/lib/saveTarget.js 的 ID_RE
- *   tests/v4-university-id.test.ts 里有交叉断言防止单边漂移。
+ *   tests/data/university-id.test.ts 里有交叉断言防止单边漂移。
  */
 
 /**
@@ -17,7 +17,7 @@
  *
  * ★ 为什么禁止尾连字符：`abc-` 拼出来的文件名是 `abc--photo-1.jpg`，
  *   而裁切工具用 `^<id>-photo-(\d+)$` 匹配时前缀成了 `abc--photo` —— 图能存进去却读不出来。
- *   两侧正则同步修改为 `(?:[a-z0-9-]*[a-z0-9])?`，交叉断言见 tests/v4-university-id.test.ts。
+ *   两侧正则同步修改为 `(?:[a-z0-9-]*[a-z0-9])?`，交叉断言见 tests/data/university-id.test.ts。
  */
 export const UNIVERSITY_ID_RE = /^[a-z](?:[a-z0-9-]*[a-z0-9])?$/i
 

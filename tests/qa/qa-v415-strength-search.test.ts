@@ -16,7 +16,8 @@ import { resolve } from 'node:path'
 import { describe, it, expect } from 'vitest'
 import { buildStrengthSearchUrl, DEFAULT_STRENGTH_SEARCH_ENGINE } from '../../src/lib/strengthSearch'
 
-const ROOT = resolve(__dirname, '../..')
+import { REPO_ROOT } from '../paths'
+const ROOT = REPO_ROOT
 const read = (rel: string): string => readFileSync(resolve(ROOT, rel), 'utf8')
 
 /** 剥注释：避免把「解释为什么不能写死」的注释本身当成违规 */

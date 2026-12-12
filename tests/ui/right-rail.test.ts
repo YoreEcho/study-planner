@@ -8,7 +8,7 @@
  * .fc-wrap.fill 填充规则）。
  *
  * ★ 为什么是「纯函数真跑 + 源码正则静态断言」两层 ━━━━━━━━━━━━━━━━━━━━━━━━━
- *   与 tests/v4-16-focus-card.test.ts 同一套策略：vitest 是 node 环境
+ *   与 tests/ui/focus-card.test.ts 同一套策略：vitest 是 node 环境
  *   （vite.config.ts，无 jsdom/happy-dom），组件级 DOM 行为测不了。
  *     ① focusStats 纯函数（chartH 入参的几何）→ 真跑，断言数值与边界；
  *     ② 渲染层与接线的**显式契约**（import、display 条件、ref 模式、
@@ -49,7 +49,8 @@ import {
 // tone 一致性核实（第九节）：分档阈值唯一来源
 import { URGENT_MAX_DAYS, WARN_MAX_DAYS, resolveCountdownTier } from '../../src/lib/countdownUrgency'
 
-const ROOT = path.resolve(__dirname, '..', '..')
+import { REPO_ROOT } from '../paths'
+const ROOT = REPO_ROOT
 const read = (rel: string): string => readFileSync(path.join(ROOT, rel), 'utf-8')
 
 /** 剥掉注释，避免断言命中注释里的同名字符串（与 v4-16 同款，qa-v413 已验证过这个坑） */

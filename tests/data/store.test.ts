@@ -13,7 +13,6 @@ import { setTestRoot } from '../test-root'
 import { beforeAll, describe, expect, it } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 import type { UniversityLibrary } from '../../src/types'
 import {
   DEFAULT_TERM,
@@ -24,8 +23,8 @@ import {
   normalizeUniversityState
 } from '../../electron/store'
 
-const here = path.dirname(fileURLToPath(import.meta.url))
-const lib = JSON.parse(fs.readFileSync(path.resolve(here, '../../public/universities.json'), 'utf-8')) as UniversityLibrary
+import { REPO_ROOT } from '../paths'
+const lib = JSON.parse(fs.readFileSync(path.resolve(REPO_ROOT, 'public/universities.json'), 'utf-8')) as UniversityLibrary
 
 // 独占 userData 目录，避免与并行跑的其他测试文件互相覆盖
 setTestRoot('v3-store')

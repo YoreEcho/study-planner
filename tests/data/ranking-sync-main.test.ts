@@ -24,7 +24,6 @@ import { setTestRoot } from '../test-root'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 import { ipcMain, net } from 'electron'
 import {
   RANKING_ENDPOINTS,
@@ -42,6 +41,7 @@ import type { StoreService } from '../../electron/store'
 import type { RankingSyncResult } from '../../src/types'
 import { countEndpointUrls, endpointCodesWithSlot } from '../helpers/discipline-expectations'
 
+import { REPO_ROOT } from '../paths'
 /**
  * 端点派生量（缺陷 E · 2026-10-31）：把「10 个 URL」「4 个专业」这类
  * **随专业增减而变的事实**改成从 `RANKING_ENDPOINTS` 现场推导。
@@ -70,8 +70,7 @@ const runRankingSyncMock = vi.mocked(runRankingSync)
 // 独占隔离根（qa-test-isolation 断言各测试文件的 STUDY_PLANNER_TEST_ROOT 互不重复）
 setTestRoot('ranking-sync-main')
 
-const here = path.dirname(fileURLToPath(import.meta.url))
-const ROOT = path.resolve(here, '..', '..')
+const ROOT = REPO_ROOT
 /** 仓库里的真实数据文件（只读基准；本测试绝不写它） */
 const REAL_DATA = path.join(ROOT, 'public', 'discipline-rankings.json')
 const WORK = path.join(process.env.STUDY_PLANNER_TEST_ROOT!, 'work')

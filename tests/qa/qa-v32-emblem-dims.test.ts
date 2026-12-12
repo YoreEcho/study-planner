@@ -1,7 +1,7 @@
 /**
  * V3.2 · 校徽裁切适配 · QA 独立复核（Edward）
  *
- * 与 tests/v3-2-emblem-fit.test.ts 的关系：那份是**实现方**写的纯函数契约，
+ * 与 tests/ui/emblem-fit.test.ts 的关系：那份是**实现方**写的纯函数契约，
  * 本份是**验证方**独立取证的「真实像素 → 裁切档」快照，两者不共用数据，互为交叉验证。
  *
  * 数据来源（非推测、非复用实现方数字，全部由本人逐字节解析图片头测得）：
@@ -26,6 +26,7 @@ import {
   resolveMeasuredRatio
 } from '../../src/lib/emblemFit'
 
+import { REPO_ROOT } from '../paths'
 /** 真实测得：横版组合标识（左圆徽 + 右校名），判定应全为 .emblem-fit-left */
 const WIDE_MEASURED: { id: string; w: number; h: number; src: string }[] = [
   { id: 'ustc', w: 470, h: 90, src: 'ustc-emblem.svg(viewBox)' }, // 5.2222
@@ -84,7 +85,7 @@ describe('QA · 真实像素快照（18 张入库校徽，逐字节解析图像�
 })
 
 describe('QA · 交叉验证实现方已写死的 8 个像素常数', () => {
-  /** 实现方 tests/v3-2-emblem-fit.test.ts 里写死的实测值，逐条与本人独立测量结果比对 */
+  /** 实现方 tests/ui/emblem-fit.test.ts 里写死的实测值，逐条与本人独立测量结果比对 */
   const ENGINEER_CLAIMS: { id: string; w: number; h: number }[] = [
     { id: 'ustc', w: 470, h: 90 },
     { id: 'hit', w: 2914, h: 678 },
@@ -134,7 +135,7 @@ describe('QA · 阈值稳定裕度（脏数据/轻微缩放不得误翻档）', 
 })
 
 describe('QA · 硬约束 C3：裁切判定必须是纯函数，不得写回任何数据', () => {
-  const src = fs.readFileSync(path.resolve(__dirname, '../../src/lib/emblemFit.ts'), 'utf8')
+  const src = fs.readFileSync(path.resolve(REPO_ROOT, 'src/lib/emblemFit.ts'), 'utf8')
 
   it('emblemFit.ts 零 import（无 fs / electron / IPC 依赖）', () => {
     const imports = src.match(/^\s*import\s.+$/gm) ?? []
@@ -231,8 +232,8 @@ describe('QA-J · resolveMeasuredRatio · 竞态加固后的派生语义', () =>
  * 现全应用仅剩 UniversityHeroCard 一处消费点，相关护栏随之收敛为单点校验。
  * ================================================================================= */
 describe('QA-K · 消费点结构护栏（src 必须同源 + 不得再有 reset effect）', () => {
-  const heroPath = path.resolve(__dirname, '../../src/components/v3/UniversityHeroCard.tsx')
-  const setPath = path.resolve(__dirname, '../../src/components/SettingsView.tsx')
+  const heroPath = path.resolve(REPO_ROOT, 'src/components/v3/UniversityHeroCard.tsx')
+  const setPath = path.resolve(REPO_ROOT, 'src/components/SettingsView.tsx')
   const hero = fs.readFileSync(heroPath, 'utf8')
   const set = fs.readFileSync(setPath, 'utf8')
   /** 压平空白，避免格式调整造成假红 */
@@ -240,7 +241,7 @@ describe('QA-K · 消费点结构护栏（src 必须同源 + 不得再有 reset 
 
   it('全 src/ 目录内已无旧的「单存 ratio」state 复位写法', () => {
     for (const rel of ['src/lib/emblemFit.ts', 'src/components/v3/UniversityHeroCard.tsx', 'src/components/SettingsView.tsx']) {
-      const t = fs.readFileSync(path.resolve(__dirname, '../../', rel), 'utf8')
+      const t = fs.readFileSync(path.resolve(REPO_ROOT, rel), 'utf8')
       expect(t.includes('setEmblemRatio'), `${rel} 仍存在 setEmblemRatio`).toBe(false)
     }
   })
@@ -315,7 +316,7 @@ describe('QA-K · 消费点结构护栏（src 必须同源 + 不得再有 reset 
 })
 
 describe('QA · CSS 覆盖顺序（同优先级靠声明顺序取胜）', () => {
-  const cssPath = path.resolve(__dirname, '../../src/theme/v3.css')
+  const cssPath = path.resolve(REPO_ROOT, 'src/theme/v3.css')
   const css = fs.existsSync(cssPath) ? fs.readFileSync(cssPath, 'utf8') : ''
 
   it('v3.css 存在且含两条定向裁切规则', () => {
@@ -344,7 +345,7 @@ describe('QA · CSS 覆盖顺序（同优先级靠声明顺序取胜）', () => 
 })
 
 describe('QA · SVG 内在尺寸取值口径（naturalWidth 的来源）', () => {
-  const imgsDir = path.resolve(__dirname, '../../../.workbuddy/tmp-imgs')
+  const imgsDir = path.resolve(REPO_ROOT, '../.workbuddy/tmp-imgs')
   const readSvgTag = (f: string): string | null => {
     const p = path.join(imgsDir, f)
     if (!fs.existsSync(p)) return null

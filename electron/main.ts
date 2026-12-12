@@ -148,7 +148,7 @@ protocol.registerSchemesAsPrivileged([
  * ★ V4.28：判定逻辑（前 3 道闸）已抽离到 src/lib/themeImagePolicy.ts ——
  *   此前这三条闸只有「源码文本断言」保护（tests/qa/qa-v413-security-hardening.test.ts
  *   全文是 readFileSync + toContain），只能证明「代码没变」，不能证明「行为对」。
- *   抽离后由 tests/v4-28-themeimg-policy.test.ts 真跑行为用例（部分命中 / `..` 穿越 /
+ *   抽离后由 tests/desktop/theme-image-policy.test.ts 真跑行为用例（部分命中 / `..` 穿越 /
  *   符号链接逃逸 / 体积边界 / 404）。本文件保留：
  *     ① 允许根目录的来源（app.getPath('userData')，依赖 electron，故不能抽离）；
  *     ② 响应文案与响应头（第 4 道闸依赖 electron 的 net）。
@@ -401,7 +401,7 @@ function showReminderWindowAtBottomRight(win: BrowserWindow): void {
  *   到点移除该行并重绘（不播声），全部行退场才隐藏窗口。
  *
  * 依赖注入而非直接用 electron：控制器只 import type，运行时零 electron 依赖
- * → vitest 可在 node 环境真跑整个退场流程（见 tests/v4-30-reminder-expiry.test.ts）。
+ * → vitest 可在 node 环境真跑整个退场流程（见 tests/desktop/reminder-expiry.test.ts）。
  */
 const reminderExpiry = new ReminderExpiryController({
   getWindow: () => reminderWindow,

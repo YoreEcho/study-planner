@@ -1,6 +1,6 @@
 /**
  * QA V2 补充测试：格言库（F22）
- * 与工程师 tests/v2-quotes.test.ts 互补：全库 306 条完整性（id 唯一/字段非空/topic 合法）、
+ * 与工程师 tests/core/quotes.test.ts 互补：全库 306 条完整性（id 唯一/字段非空/topic 合法）、
  * FNV-1a 选取公式逐日交叉验证（quoteOfDay ≡ quotes[fnv1a % len]）、全年分布抽样、
  * pickRandomExcept 全库遍历、同日确定性。
  */

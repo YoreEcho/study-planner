@@ -19,12 +19,12 @@ import {
   ensureUniqueId
 } from '../../src/lib/universityId'
 
-const HERE = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'))
+import { REPO_ROOT } from '../paths'
 
 describe('T1 跨程序契约：本文件正则必须与裁切工具 saveTarget.js 的 ID_RE 逐字一致', () => {
   it('两侧正则完全相同（防止单边修改导致 id 合法但写不了图）', () => {
     const cropperSrc = fs.readFileSync(
-      path.resolve(HERE, '../../uni-image-cropper/lib/saveTarget.js'),
+      path.resolve(REPO_ROOT, 'uni-image-cropper/lib/saveTarget.js'),
       'utf8'
     )
     const m = cropperSrc.match(/const ID_RE = (\/\^\[a-z\].*?\/i)/)

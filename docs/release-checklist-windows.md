@@ -2,7 +2,7 @@
 
 > 适用对象：每个对外分发的 NSIS 安装包（`study-planner-setup-<version>.exe`）与绿色版 zip。
 >
-> **为什么需要这份清单**：仓库里的自动化测试（含 `tests/data/v4-19-ranking-packaged.test.ts`）只
+> **为什么需要这份清单**：仓库里的自动化测试（含 `tests/data/ranking-packaged.test.ts`）只
 > **模拟**打包态路径与读写逻辑，它不等同于「真的装一次」。在清单全部打勾之前，README 与
 > Release 说明都不得出现「安装包已验证」一类表述。
 

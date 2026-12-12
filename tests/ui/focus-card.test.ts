@@ -8,7 +8,7 @@
  * ★ 为什么是「纯函数真跑 + 源码正则静态断言 + IPC 三侧」三层 ━━━━━━━━━━━━━━━
  *   vitest 环境是 `environment: 'node'`（见 vite.config.ts），仓库未装 jsdom /
  *   happy-dom，`document` 在测试里不存在 → 组件级 DOM 行为测不了。
- *   故采取与 tests/v4-14-reminder-card.test.ts 同一套策略：
+ *   故采取与 tests/ui/reminder-card.test.ts 同一套策略：
  *     ① focusStats 纯函数（序列/几何/格式化）→ 真跑，断言数值与边界；
  *     ② 渲染层与接线的**显式契约**（import、守卫、clamp、viewBox 常量）→ 静态断言；
  *     ③ IPC 三侧（preload 白名单 / main handler / store / 渲染层封装）→ 静态断言。
@@ -41,7 +41,8 @@ import {
 } from '../../src/lib/focusStats'
 import type { FocusDayLog } from '../../src/types'
 
-const ROOT = path.resolve(__dirname, '..', '..')
+import { REPO_ROOT } from '../paths'
+const ROOT = REPO_ROOT
 const read = (rel: string): string => readFileSync(path.join(ROOT, rel), 'utf-8')
 
 /** 剥掉注释，避免断言命中注释里的同名字符串（qa-v413 已验证过这个坑） */

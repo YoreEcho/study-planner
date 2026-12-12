@@ -3,7 +3,7 @@
  * ------------------------------------------------------------
  * 背景：本文件针对一个**已真实发生**的并发竞态。
  *
- *   现象：tests/v4-rotation-gate.test.ts 的「C+ 及以上全部放行」用例
+ *   现象：tests/data/rotation-gate.test.ts 的「C+ 及以上全部放行」用例
  *   单跑 17/17 全过，全量并发时偶发失败（连跑三次才复现一次）。
  *   根因：tests/electron-stub.ts 的 `app.getAppPath()` 曾**硬编码**
  *   `/tmp/study-planner-test`，与各文件设置的 STUDY_PLANNER_TEST_ROOT 无关。
@@ -21,12 +21,11 @@ import { describe, expect, it } from 'vitest'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 import { testRoot } from '../electron-stub'
 
-const here = path.dirname(fileURLToPath(import.meta.url))
+import { REPO_ROOT } from '../paths'
 /** 项目根（tests/qa/ 上溯两级）：electron-stub.ts 在 tests/ 下，测试文件在 tests/qa/ 下 */
-const projRoot = path.resolve(here, '..', '..')
+const projRoot = REPO_ROOT
 const read = (rel: string): string => fs.readFileSync(path.join(projRoot, rel), 'utf-8')
 
 const stub = read('tests/electron-stub.ts')

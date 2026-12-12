@@ -1,6 +1,6 @@
 /**
  * QA V2 补充测试：OCR 管线边界（F23）
- * 与工程师 tests/v2-imageParser.test.ts 互补：ocrImage 校验链顺序（格式先于存在性）、
+ * 与工程师 tests/import/image-parser.test.ts 互补：ocrImage 校验链顺序（格式先于存在性）、
  * 空路径/无扩展名边界、真实存在文件的格式拒绝（不触发 tesseract）、langPath 守卫变体
  * （对象缺字段 / 空字符串，防静默回退 CDN）、splitTextLines Unicode 空白、
  * 取消语义幂等且不破坏后续校验、纯核心架构红线（禁 import electron）。
@@ -9,18 +9,17 @@ import { describe, expect, it, vi } from 'vitest'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 import { app } from 'electron'
 import { cancelOcr, ocrImage, splitTextLines } from '../../electron/parser/imageParser'
 import { parseByExt, type OcrRouteOptions } from '../../electron/parser'
 
+import { REPO_ROOT } from '../paths'
 /** 隔离 userData（防御性：与其他测试文件并行时不共享临时目录，规避 Windows rename 竞态） */
 vi.spyOn(app, 'getPath').mockImplementation((name: string): string => {
   if (name === 'userData') return path.join(os.tmpdir(), 'study-planner-qa-v2-image')
   return path.join(os.tmpdir(), 'study-planner-qa-v2-image')
 })
 
-const qaRoot = path.dirname(fileURLToPath(import.meta.url))
 
 describe('QA-V2-imageParser ocrImage 校验链顺序与边界', () => {
   it('空路径 → 扩展名校验先行（报「不支持的图片格式」而非「文件不存在」）', async () => {
@@ -96,8 +95,8 @@ describe('QA-V2-imageParser 取消语义', () => {
 
 describe('QA-V2-imageParser 纯核心架构红线（禁 import electron）', () => {
   it('imageParser.ts 与 parser/index.ts 源码均无 electron 导入（架构 §8.3）', () => {
-    const imgSrc = fs.readFileSync(path.resolve(qaRoot, '../../electron/parser/imageParser.ts'), 'utf-8')
-    const idxSrc = fs.readFileSync(path.resolve(qaRoot, '../../electron/parser/index.ts'), 'utf-8')
+    const imgSrc = fs.readFileSync(path.resolve(REPO_ROOT, 'electron/parser/imageParser.ts'), 'utf-8')
+    const idxSrc = fs.readFileSync(path.resolve(REPO_ROOT, 'electron/parser/index.ts'), 'utf-8')
     for (const src of [imgSrc, idxSrc]) {
       expect(src).not.toMatch(/from\s+'electron'/)
       expect(src).not.toMatch(/require\(\s*'electron'\s*\)/)

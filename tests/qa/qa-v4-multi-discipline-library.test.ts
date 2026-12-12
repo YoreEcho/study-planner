@@ -30,12 +30,11 @@
 import { describe, expect, it } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 import type { DisciplineTier, University, UniversityLibrary } from '../../src/types'
 import { TIER_FALLBACK_TEXT } from '../../src/lib/discipline'
 
-const qaRoot = path.dirname(fileURLToPath(import.meta.url))
-const PUBLIC_DIR = path.resolve(qaRoot, '../../public')
+import { REPO_ROOT } from '../paths'
+const PUBLIC_DIR = path.resolve(REPO_ROOT, 'public')
 
 /** `src/types.ts` 的 DisciplineTier 五态 */
 const VALID_TIERS: readonly DisciplineTier[] = ['core', 'standard', 'basic', 'program101', 'extended']

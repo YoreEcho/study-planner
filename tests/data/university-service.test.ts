@@ -5,7 +5,6 @@ import { setTestRoot } from '../test-root'
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 import type { UniversityLibrary } from '../../src/types'
 import { StoreService } from '../../electron/store'
 import {
@@ -19,8 +18,8 @@ import {
   unpinUniversity
 } from '../../electron/universityService'
 
-const here = path.dirname(fileURLToPath(import.meta.url))
-const lib = JSON.parse(fs.readFileSync(path.resolve(here, '../../public/universities.json'), 'utf-8')) as UniversityLibrary
+import { REPO_ROOT } from '../paths'
+const lib = JSON.parse(fs.readFileSync(path.resolve(REPO_ROOT, 'public/universities.json'), 'utf-8')) as UniversityLibrary
 
 // 独占 userData 目录，避免与并行跑的其他测试文件互相覆盖
 setTestRoot('v3-uni')
@@ -43,7 +42,7 @@ function reset(): void {
 }
 
 /**
- * 与 v3-store.test.ts 同款处理：先把 legacy 库的**完整内容（含 rotation.poolSize=18 元信息）**
+ * 与 store.test.ts 同款处理：先把 legacy 库的**完整内容（含 rotation.poolSize=18 元信息）**
  * 铺到「默认专业」的用户库文件上。否则 V4 会直接物化 0810 种子（rotation.poolSize=30），
  * 使 poolSize 断言取决于「上一次运行残留在磁盘上的文件」，干净目录下必然失真。
  */

@@ -10,13 +10,13 @@
  *     本文件的 `./preloadApi` 依赖 esbuild --bundle 在编译期内联 → 产物里不存在
  *     本地 require，产物为 CJS（--format=cjs）→ 满足 sandbox 的 CJS 限制。
  *     ⚠️ 若将来改构建链（去掉 --bundle 或把 --format 改成 esm），sandbox 会直接崩。
- *     该约束已由 tests/v4-31-sandbox.test.ts 钉为护栏。
+ *     该约束已由 tests/desktop/sandbox.test.ts 钉为护栏。
  *
  * ★ V4.28：判定逻辑抽到 electron/preloadApi.ts（依赖注入的工厂），
  *   本文件只负责「接线」：注入 ipcRenderer / webUtils 与白名单。
  *   原因：本文件 import electron，vitest（environment:node）无法 import 它，
  *   导致「非白名单通道真的会被拒」此前只有源码文本断言、没有行为验证。
- *   抽出去之后 tests/v4-28-preload-guard.test.ts 能在 node 环境真跑这些守卫。
+ *   抽出去之后 tests/desktop/preload-guard.test.ts 能在 node 环境真跑这些守卫。
  *   ⚠️ 通道清单（下面四个数组）仍然只在本文件里，是冻结契约。
  */
 import { contextBridge, ipcRenderer, webUtils } from 'electron'
@@ -61,7 +61,7 @@ const INVOKE_CHANNELS = [
  * + 节假日 holiday:* 3
  * + 专业 disc:* 3 + 新增院校 uni:* 1 +裁切工具 cropper:* 3 + 院校管理 uni:* 2
  * + 桌面挂件 widget:* 10 + 专注统计 focus:* 2 + 软科三榜同步 ranking:* 2）。
- * ⚠️ 数量并非无人看守：tests/qa/qa-v4-ipc-disc.test.ts 与 tests/v4-16-focus-card.test.ts
+ * ⚠️ 数量并非无人看守：tests/qa/qa-v4-ipc-disc.test.ts 与 tests/ui/focus-card.test.ts
  *   都对它做硬断言（追加通道必须同步改这两处的期望数），本注释与实际数组要一起改。
  *   上方 INVOKE_CHANNELS（25 项）仍是不可增删的冻结契约。
  */

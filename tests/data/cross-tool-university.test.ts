@@ -15,7 +15,8 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { createRequire } from 'node:module'
 import { setTestRoot } from '../test-root'
 
-const ROOT = path.resolve(__dirname, '..', '..')
+import { REPO_ROOT } from '../paths'
+const ROOT = REPO_ROOT
 const TMP = setTestRoot('sp-v4-cross-tool-university')
 /**
  * ★ electron-stub 的 app.getPath('userData') 返回 `${TEST_ROOT}/userData`，
@@ -137,9 +138,15 @@ describe('跨工具契约 · 新增院校对 cropper 立即可见', () => {
     expect(cropperTarget.nextPhotoSeq(hasPhoto ? [{ num: 1, file: 'x.jpg' }] : [])).toBe(1)
   })
 
-  it('★ 真实用户库未被本测试触碰', () => {
+  it('★ 真实用户库未被本测试触碰', (ctx) => {
     const real = path.join(process.env.APPDATA ?? '', 'study-planner', 'data', `universities-${CODE}.json`)
-    if (!fs.existsSync(real)) return // 非本机环境（CI）跳过
+    if (!fs.existsSync(real)) {
+      // ★ 2026-12-12：原为 `return` 静默跳过 —— 在 CI（无本机用户库）上会伪装成
+      //   「真实用户库检查已通过」，而实际上一次都没读。改成显式 skip，
+      //   让 vitest 汇总里出现 skipped 计数，环境缺条件可被看见。
+      ctx.skip()
+      return
+    }
     const raw = JSON.parse(fs.readFileSync(real, 'utf8')) as {
       universities: { name: string }[]
     }

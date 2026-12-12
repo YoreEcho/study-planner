@@ -21,10 +21,10 @@
 import { describe, it, expect, vi } from 'vitest'
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 import { createRendererApi, type PreloadApiDeps, type PreloadApiOptions } from '../../electron/preloadApi'
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
+import { REPO_ROOT } from '../paths'
+const ROOT = path.resolve(REPO_ROOT)
 
 /**
  * 从 electron/preload.ts 源码抓指定常量数组的字符串字面量列表。

@@ -9,12 +9,13 @@ import { parseByExt } from '../../electron/parser'
 import { parseCourseTable } from '../../electron/courseTableParser'
 import { extract } from '../../electron/ruleEngine'
 import type { PeriodMapping } from '../../src/types'
+import { testsPath } from '../paths'
 
 // ★ 2026-12-12：用例迁入 tests/import/ 后此处曾少写一级，指向不存在的 tests/import/fixtures，
 //   而下方每个用例都有 `if (!existsSync) return`，于是 docx/xlsx/pdf 六个冒烟用例**静默全部跳过**、
 //   测试仍然全绿 —— 这是本轮迁移里唯一的「假绿」，靠肉眼没人能发现。
 //   故目录级缺失直接抛错（单文件缺失仍按原逻辑跳过），把「路径指错」变成可读失败。
-const FIXTURES = path.resolve(import.meta.dirname, '..', 'fixtures')
+const FIXTURES = testsPath('fixtures')
 if (!fs.existsSync(FIXTURES)) {
   throw new Error(`解析夹具目录不存在：${FIXTURES}（应运行 npm run gen:fixtures 生成）`)
 }

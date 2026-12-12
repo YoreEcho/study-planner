@@ -35,12 +35,11 @@
 import { describe, expect, it } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 import type { FieldDirection, University, UniversityLibrary } from '../../src/types'
 import { evidenceCodes, evidenceTotalSchools, readEvidence } from '../helpers/discipline-expectations'
 
-const qaRoot = path.dirname(fileURLToPath(import.meta.url))
-const PUBLIC_DIR = path.resolve(qaRoot, '../../public')
+import { REPO_ROOT } from '../paths'
+const PUBLIC_DIR = path.resolve(REPO_ROOT, 'public')
 
 function readLib(code: string): UniversityLibrary {
   return JSON.parse(fs.readFileSync(path.resolve(PUBLIC_DIR, `universities-${code}.json`), 'utf-8')) as UniversityLibrary
