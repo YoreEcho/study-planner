@@ -57,7 +57,11 @@ test('capture the desktop UI screens', async () => {
     await capture(page, 'import-document-wizard')
 
     await page.evaluate(async () => {
-      await window.api.invoke('widget:show')
+      const api = (window as Window & {
+        api?: { invoke: (channel: string, ...args: unknown[]) => Promise<unknown> }
+      }).api
+      if (!api) throw new Error('The preload API is unavailable')
+      await api.invoke('widget:show')
     })
     await expect.poll(async () => (await app.windows()).some((candidate) => candidate.url().includes('widget.html')), { timeout: 15_000 }).toBe(true)
     const widget = (await app.windows()).find((candidate) => candidate.url().includes('widget.html'))
