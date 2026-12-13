@@ -1759,14 +1759,19 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 {/* 数据口径：默认折叠，只留一行摘要。
                     原先「收录口径」是 15 行 11px 密集正文，直接摆在「当前专业」下拉旁边，
                     把页面上唯一可操作的那一项压成了配角。依据仍逐字保留在折叠区内，不删。
-                    摘要里刻意不再复述版本号：本页下方已有院校库自己的
-                    「数据版本 / 榜单定稿 / 本机上次同步」取证行，
-                    而 libraryVersion 是「专业库快照」版本，两者并排只会让人分不清哪个是哪个。 */}
+                    摘要行右端另挂「专业库 <版本>」尾标（.fv）：本页下方还有院校库自己的
+                    「数据版本 / 榜单定稿 / 本机上次同步」取证行，两者是**两份不同的文件**
+                    （libraryVersion 是当前专业的院校名单快照），故尾标必须带「专业库」前缀，
+                    且只出现在行尾、不与描述句混读——否则又回到「哪个版本是哪个」的混淆。 */}
                 <details className="set-fold" data-fold="data-policy">
                   <summary>
                     <span className="ft">数据口径</span>
                     <span className="fd">
                       {currentDiscipline?.name ?? '当前专业'} · {universities.length} 所 · 收录、排名与排除规则
+                    </span>
+                    {/* 尾标：行尾单列，靠「专业库」前缀与下方院校库数据版本区分 */}
+                    <span className="fv" title="专业库快照版本（与页面下方「院校库数据版本」是两份不同的文件）">
+                      专业库 {libraryVersion ?? UNI_DATA_VERSION_FALLBACK}
                     </span>
                   </summary>
                   <div className="set-fold-body">

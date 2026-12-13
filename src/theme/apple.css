@@ -1155,6 +1155,18 @@ html[data-reduce-transparency] .v3-titlebar {
   font-size: var(--fs-sm);
   color: var(--muted);
 }
+/* 摘要行右端的版本尾标：不参与换行竞争（nowrap），等宽数字避免版本号抖动时宽度跳变 */
+.set-fold .fv {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+/* 展开后折叠体内已有「专业库快照版本」整行（还带解释），
+   摘要尾标同时隐藏，避免同一屏把同一个版本号念两遍。
+   注：隐藏只让 .fd 的剩余宽度变大，文本左对齐，不产生可见重排。 */
+.set-fold[open] > summary .fv { display: none; }
 .set-fold-body { padding: 2px 0 8px; }
 /* 折叠体内第一行不再需要上分隔线（外层已有 border-top） */
 .set-fold-body .set-row:first-child { border-top: 0; }
