@@ -361,11 +361,20 @@ html[data-reduce-transparency] .v3-titlebar {
   opacity: 0.45;
   cursor: not-allowed;
 }
+/* 值列：v3.css 给的是固定 52px，带「受限 / 已关闭」后缀时会把「24 px」拆成两行。
+   改为「至少 52px、按内容生长」，滑块是 flex:1 会自行让位。 */
+.settings-dialog .slider-row .vl {
+  flex: 0 0 auto;
+  min-width: 52px;
+  white-space: nowrap;
+}
 .slider-row .vl-off {
   margin-left: 6px;
   color: var(--muted);
   font-size: var(--fs-sm);
   font-weight: var(--fw-normal);
+  /* 「受限 / 已关闭」是两字后缀，列宽不够时不得折成竖排（实测被拆成「受」「限」两行） */
+  white-space: nowrap;
 }
 [data-pane-nav] .nav-item .ic {
   display: inline-flex;
@@ -491,7 +500,21 @@ html[data-reduce-transparency] .v3-titlebar {
   padding: 20px 24px 28px;
   background: transparent;
 }
-.settings-dialog .page { max-width: 720px; }
+/* 内容宽度：普通窗口按舒适阅读宽度居中；宽屏（弹窗被拉到接近全屏）时把内容放宽，
+   而不是继续钉在 720px 让右侧空出一大片。
+   —— 为什么不直接放开到 100%：设置页正文是成段的规则说明，
+      行宽超过约 90 个汉字就会「换行找不到下一行」；此处以 1000px 封顶（约 60–70 汉字/行），
+      余下空间用左右对称的外边距吸收，视觉上是一栏居中内容，而不是靠左的窄条。 */
+.settings-dialog .page {
+  max-width: 720px;
+  margin-inline: auto;
+}
+@media (min-width: 1180px) {
+  .settings-dialog .page { max-width: 860px; }
+}
+@media (min-width: 1440px) {
+  .settings-dialog .page { max-width: 1000px; }
+}
 .settings-dialog .page-hd { margin-bottom: 18px; }
 .settings-dialog .page-hd h2 {
   font-size: 22px;
@@ -769,248 +792,6 @@ html[data-reduce-transparency] .v3-titlebar {
      ④ 右栏略收窄，把宽度让给「今日安排」。
    ========================================================================== */
 
-/* --- ① 标题栏：浅色功能层，深色文字 ---
-   注：本规则在级联上晚于 `.v3-titlebar` 的暗色品牌玻璃基线，属**有意的方向覆盖**
-   （任务书要求把品牌色从大面积背景退回按钮/选中态）。但「玻璃强度跟随滑块」
-   这一条是上一轮成果，不能被一起废掉 —— 故模糊/饱和度仍取滑块派生的 --lg-blur /
-   --lg-saturate，只把底色与文字色换掉。 */
-.v3-titlebar {
-  height: 40px;
-  flex: 0 0 40px;
-  background: color-mix(in srgb, var(--card) 84%, transparent);
-  color: var(--ink);
-  border-bottom: 1px solid var(--line);
-  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
-  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
-}
-.v3-titlebar .tb-motto {
-  background: transparent;
-  border-color: transparent;
-  padding-left: 4px;
-}
-.v3-titlebar .tb-motto .qm { color: var(--line-4); }
-.v3-titlebar .tb-motto .qt { color: var(--ink-2); max-width: 40vw; }
-.v3-titlebar .tb-motto .qa { color: var(--muted); }
-.v3-titlebar .tb-motto .qswap {
-  color: var(--ink-2);
-  border-color: var(--line);
-  height: 20px;
-}
-.v3-titlebar .tb-motto .qswap:hover { background: var(--hover-wash); color: var(--ink); }
-.v3-titlebar .tb-btn { color: var(--ink-2); }
-.v3-titlebar .tb-btn:hover { background: var(--hover-wash); }
-.v3-titlebar .tb-btn.wide {
-  background: var(--apple-fill);
-  color: var(--ink-2);
-  font-weight: 500;
-}
-.v3-titlebar .tb-btn.wide:hover { background: var(--hover-wash); }
-.v3-titlebar .tb-sep { background: var(--line); }
-.v3-titlebar .wc-btn { color: var(--ink-2); }
-.v3-titlebar .wc-btn:hover { background: var(--hover-wash); }
-.v3-titlebar .wc-btn.wc-close:hover { background: #e81123; color: #fff; }
-
-/* 减少透明效果 / 高对比：覆盖前面「品牌深底」的 !important，保持浅底深字可读 */
-@media (prefers-reduced-transparency: reduce) {
-  .v3-titlebar { background: var(--card) !important; color: var(--ink) !important; }
-}
-html[data-reduce-transparency] .v3-titlebar {
-  background: var(--card) !important;
-  color: var(--ink) !important;
-}
-@media (forced-colors: active) {
-  .v3-titlebar { color: CanvasText !important; }
-}
-
-/* --- ② hero：紧凑身份区 --- */
-.hero.hero-identity {
-  flex: 0 0 clamp(104px, 15vh, 132px);
-  height: clamp(104px, 15vh, 132px);
-  background: var(--card);
-  color: var(--ink);
-  border-bottom: 1px solid var(--line);
-  overflow: hidden;
-}
-.hero-identity .hero-inner {
-  display: flex;
-  flex-direction: column;
-  padding: 12px 20px;
-  justify-content: center;
-}
-.hero-identity .hero-left { width: 100%; }
-.hero-identity .hero-left { justify-content: center; gap: 6px; }
-.hero-identity .hero-head { align-items: center; gap: 12px; }
-.hero-identity .emblem-plate {
-  width: 52px;
-  height: 52px;
-  padding: 2px;
-  border-color: rgba(0, 0, 0, 0.08);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-}
-.hero-identity .emblem-badge {
-  width: 52px;
-  height: 52px;
-  filter: none;
-}
-.hero-identity .emblem-badge .emblem-text { font-size: 15px; letter-spacing: 0.5px; }
-.hero-identity .uni-name { gap: 2px; }
-.hero-identity .uni-name .cn {
-  font-size: 22px;
-  font-weight: 650;
-  letter-spacing: 0.2px;
-  line-height: 1.2;
-  color: var(--ink);
-  text-shadow: none;
-}
-.hero-identity .uni-name .en {
-  font-size: var(--fs-micro);
-  letter-spacing: 0.4px;
-  color: var(--muted);
-}
-.hero-identity .motto { margin-top: 2px; gap: 6px; }
-.hero-identity .motto .bar { width: 2px; height: 14px; background: var(--brand); }
-.hero-identity .motto .txt {
-  font-size: var(--fs-base);
-  letter-spacing: 0.6px;
-  color: var(--ink-2);
-}
-.hero-identity .hero-actions {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex: 0 0 auto;
-}
-.hero-identity .hero-refresh {
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--muted);
-}
-.hero-identity .hero-refresh:hover { background: var(--hover-wash); color: var(--ink); }
-.hero-more {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 30px;
-  padding: 0 10px;
-  border-radius: 8px;
-  border: 1px solid var(--line);
-  background: transparent;
-  color: var(--ink-2);
-  font-family: var(--font);
-  font-size: var(--fs-sm);
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
-}
-.hero-more:hover { background: var(--hover-wash); border-color: var(--line-4); }
-.hero-more[aria-expanded='true'] { background: var(--apple-fill); }
-.hero-more .chev { font-size: 10px; color: var(--muted); }
-
-.hero-identity .hero-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 8px;
-  padding-left: 64px;
-  color: var(--muted);
-  font-size: var(--fs-sm);
-  line-height: 1.4;
-}
-.hero-meta-item[data-tone='accent'],
-.hero-meta-item[data-tone='solid'] { color: var(--brand-deep); font-weight: 600; }
-.hero-meta-item + .hero-meta-item::before,
-.hero-meta-more::before {
-  content: '·';
-  margin-right: 8px;
-  color: var(--line-4);
-}
-.hero-meta-more { color: var(--muted); }
-.hero-empty-note { margin-top: 4px; color: var(--muted); font-size: var(--fs-sm); }
-
-/* 背景图：保留「校园图」能力，但降为低透明度底纹，不再压过文字 */
-.hero-identity.has-image .hero-img {
-  opacity: 0.16;
-  filter: saturate(0.85);
-}
-.hero-identity.has-image .hero-mask {
-  background: linear-gradient(
-    90deg,
-    var(--card) 0%,
-    color-mix(in srgb, var(--card) 86%, transparent) 54%,
-    color-mix(in srgb, var(--card) 56%, transparent) 100%
-  );
-}
-.hero-identity .credit {
-  right: 12px;
-  bottom: 6px;
-  color: var(--muted);
-  background: transparent;
-  text-shadow: none;
-  font-size: var(--fs-micro);
-}
-
-/* --- 院校详情浮层：低频信息分层展示 --- */
-.hero-details-paper {
-  max-width: 420px;
-  border-radius: 14px;
-  box-shadow: var(--shadow-pop);
-}
-.hero-details {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding: 16px 18px;
-  max-height: min(58vh, 520px);
-  overflow: auto;
-}
-.hd-section { display: flex; flex-direction: column; gap: 6px; }
-.hd-title {
-  margin: 0;
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  color: var(--muted);
-}
-.hd-intro { margin: 0; font-size: var(--fs-md); line-height: 1.65; color: var(--ink-2); }
-/* 图片署名降级为浮层脚注：字号与分隔线都收一档，不参与主信息流但随时可查 */
-.hd-credit {
-  margin: 2px 0 0;
-  padding-top: 10px;
-  border-top: 1px solid var(--line);
-  font-size: var(--fs-micro);
-  color: var(--muted);
-  overflow-wrap: anywhere;
-}
-.hd-badges { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.hd-badge {
-  padding: 2px 9px;
-  border-radius: var(--r-full);
-  background: var(--apple-fill);
-  color: var(--ink-2);
-  font-size: var(--fs-sm);
-}
-.hd-badge[data-tone='accent'],
-.hd-badge[data-tone='solid'] {
-  background: color-mix(in srgb, var(--brand) 12%, transparent);
-  color: var(--brand-deep);
-}
-.hd-strengths .chip,
-.hd-links .hero-link {
-  background: var(--apple-fill);
-  border-color: transparent;
-  color: var(--ink-2);
-  backdrop-filter: none;
-}
-.hd-strengths .chip:hover {
-  background: color-mix(in srgb, var(--brand) 14%, transparent);
-  color: var(--brand-deep);
-}
-.hd-links .hero-link:hover { background: var(--hover-wash); color: var(--ink); }
-
 /* --- ③ 空状态：给出下一步 --- */
 .sched-empty-block {
   display: flex;
@@ -1035,10 +816,28 @@ html[data-reduce-transparency] .v3-titlebar {
 .sched-empty-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
   gap: 8px;
   margin-top: 10px;
 }
+/* 次级入口：与主按钮同排但不抢视觉权重（无边框、品牌色文字）。
+   与顶部操作条的「导入课表」是同一个动作，故文案以「或」承接主按钮。 */
+.sched-empty-link {
+  height: 30px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--brand);
+  font-family: var(--font);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+.sched-empty-link:hover { background: var(--brand-tint); }
+.sched-empty-link:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .tt-empty {
   display: flex;
   align-items: center;
@@ -1097,9 +896,6 @@ html[data-reduce-transparency] .v3-titlebar {
 .card-bd .cd-root > .cd-wrap { flex: 1 1 auto; min-height: 0; }
 .cd-wrap .cd-add { margin-top: auto; }
 
-/* 背景图降为底纹：可读性优先于装饰 */
-.hero-identity.has-image .hero-img { opacity: 0.1; }
-.body-bg-veil { opacity: 0.86; }
 
 /* ============================================================================
    第二阶段：设置窗口
@@ -1179,3 +975,119 @@ html[data-reduce-transparency] .v3-titlebar {
    透明底，且左侧导航页脚才有版本号）。这里不再另立一套 min-height 与字号，
    只补一条它没覆盖的防守：小圆点在长文案旁会被 flex 压扁。 */
 .statusbar .dot { flex: 0 0 auto; }
+
+/* ============================================================================
+   材质可见性修复（2026-12-14）
+   ----------------------------------------------------------------------------
+   用户反馈：设置页拖「卡片不透明度 / 毛玻璃模糊强度」，关掉设置页后主界面看不出变化。
+   实测（真实 Electron + CDP）后发现两条独立成因：
+
+   ① 系统级无障碍降级（本机命中）：Windows「透明效果」关闭 → EnableTransparency=0
+      → Chromium 报 prefers-reduced-transparency: reduce → 上方那条降级规则把
+      .card 钉成 var(--card) 实底并清掉 backdrop-filter。滑块因此**必然**空转。
+      行为本身正确，缺的是告知：见 SettingsView 的 .set-note 与档位后缀「受限」。
+   ② 主界面背景遮罩过实：.body-bg-veil 的 0.72 只让 28% 图像透过，
+      卡片再叠 55% 白，背后参照物几乎消失 → 透明与模糊都无从对比。
+      遮罩值在 v3.css 里下调，本文件只补卡片侧的 saturate，让透过来的图像保持彩度。
+
+   以下两条只服务于「预览」与「告知」，不改任何主界面布局。
+   ========================================================================== */
+
+/* 系统降级时，预览也必须一起变实底 —— 否则预览「很通透」而主界面「一片白」，
+   等于用一套演示样式冒充真实效果（正是任务书点名禁止的做法）。 */
+@media (prefers-reduced-transparency: reduce) {
+  .mat-preview-card {
+    background: var(--set-card);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+html[data-reduce-transparency] .mat-preview-card {
+  background: var(--set-card);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+@media (forced-colors: active) {
+  .mat-preview-card {
+    background: Canvas;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* 设置页内的行内警示（系统透明/高对比生效时）：
+   macOS 的设置里这类「当前状态 + 去处」是带底色的一小段，不是一句灰色小字。 */
+.settings-dialog .set-note {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 10px 0 4px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: color-mix(in srgb, #ff9f0a 9%, transparent);
+  border: 1px solid color-mix(in srgb, #ff9f0a 26%, transparent);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.settings-dialog .set-note b { font-size: 12px; font-weight: 600; color: var(--ink); }
+.settings-dialog .set-note span { color: var(--ink-2); }
+
+/* 材质预览：把「卡片 / 变量 / 背后的图」这三件事缩到 150px 高的一小块里。
+   卡片本体读的是与 .card 完全相同的两个变量；变量在弹窗作用域里不存在（
+   弹窗 portal 到 body，不在 .glass-light 子树内），故在此按同一定义补出派生值。 */
+.mat-preview {
+  --glass-bg: rgba(var(--glass-bg-rgb), var(--glass-bg-alpha, 0.55));
+  --glass-blur: var(--glass-blur-user, 14px);
+  position: relative;
+  height: 150px;
+  margin-top: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--set-line);
+  overflow: hidden;
+  isolation: isolate;
+}
+/* 示例背景：几何色块 + 细纹，保证任何 blur 档位都有可比较的边缘 */
+.mat-preview-scene {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.5) 0 6px, rgba(255, 255, 255, 0) 6px 12px),
+    linear-gradient(120deg, #1f6feb 0%, #3aa0ff 38%, #7ad1c8 68%, #ffb347 100%);
+}
+.mat-preview-scene .p1,
+.mat-preview-scene .p2,
+.mat-preview-scene .p3 {
+  position: absolute;
+  border-radius: 50%;
+  mix-blend-mode: soft-light;
+}
+.mat-preview-scene .p1 { width: 120px; height: 120px; left: -20px; top: 46px; background: #ff375f; }
+.mat-preview-scene .p2 { width: 96px; height: 96px; right: 24px; top: -18px; background: #30d158; }
+.mat-preview-scene .p3 { width: 150px; height: 150px; right: -40px; bottom: -60px; background: #bf5af2; }
+.mat-preview-card {
+  position: absolute;
+  inset: 26px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding: 12px 14px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  box-shadow: var(--shadow-card);
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.mat-preview-card b { font-size: 13px; font-weight: 600; }
+.mat-preview-card .ln { color: var(--ink-2); }
+.mat-preview-card .dim { color: var(--muted); font-size: 11.5px; }
+.mat-preview-cap {
+  margin-top: 6px;
+  padding: 0 2px;
+  font-size: 11.5px;
+  color: var(--muted);
+}

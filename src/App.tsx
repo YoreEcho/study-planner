@@ -78,7 +78,7 @@ import { fieldDirections as fallbackFieldDirections } from './data/fieldDirectio
 import { applyBrandTheme, createAppTheme, DEFAULT_RESOLVED_BRAND } from './theme/brand'
 import { applyUiPrefs } from './theme/uiPrefs'
 import { todayStr, formatChineseDate } from './lib/dateUtils'
-import { todayScheduleRows } from './lib/courseSchedule'
+import { todayScheduleRows, countTodayRows } from './lib/courseSchedule'
 import { currentTermWeek, termWeekText } from './lib/termWeek'
 import { buildSchoolOptions } from './lib/schoolOptions'
 import { quoteOfDay, pickRandomExcept } from './data/quotes'
@@ -658,10 +658,7 @@ const App: React.FC = () => {
       ),
     [plans, courses, today, term, uiPrefs?.courseAdvanceMinutes, holidayDays]
   )
-  const todayCourseCount = useMemo(
-    () => todayRows.filter((r) => r.id.startsWith('course:')).length,
-    [todayRows]
-  )
+  const todayCourseCount = useMemo(() => countTodayRows(todayRows).course, [todayRows])
   const todayPlanCount = todayRows.length - todayCourseCount
   const termInfo = term ? currentTermWeek(term.startDate, today, term.weeks) : null
 
@@ -797,16 +794,6 @@ const App: React.FC = () => {
             <button type="button" className="qswap" title="换一条格言" onClick={handleNextQuote}>
               <RefreshIcon sx={{ fontSize: 12 }} />换一条
             </button>
-            {/* 格言收藏：原入口在 hero 右列，hero 压缩为身份区后移到标题栏，功能不丢 */}
-            <button
-              type="button"
-              className="qswap"
-              aria-pressed={favIds.includes(displayQuote.id)}
-              title={favIds.includes(displayQuote.id) ? '取消收藏这条格言' : '收藏这条格言'}
-              onClick={() => void handleToggleFavorite()}
-            >
-              {favIds.includes(displayQuote.id) ? '★ 已收藏' : '☆ 收藏'}
-            </button>
           </Box>
 
           {/* 右：切换院校 + 分隔线 + 设置 + ─ □ ✕ */}
@@ -850,6 +837,11 @@ const App: React.FC = () => {
           bgEnabled={uiPrefs?.bgImageEnabled ?? true}
           customBgPath={uiPrefs?.customBgPath ?? null}
           onNextBackground={() => void handleNextBackground()}
+          quoteText={displayQuote.text}
+          quoteAuthor={displayQuote.author}
+          isFavorite={favIds.includes(displayQuote.id)}
+          onToggleFavorite={() => void handleToggleFavorite()}
+          onNextQuote={handleNextQuote}
         />
 
         {/* ===== 方案 B：统一操作条（集中所有创建/导入入口；左栏头只留分段切换） ===== */}
@@ -1106,6 +1098,8 @@ const App: React.FC = () => {
               onSnackbar={showSnackbar}
               initialTab={settingsSection === 'widget' ? 'widget' : 'general'}
               focusSection={settingsSection}
+              // 设置页内改「卡片不透明度 / 毛玻璃模糊强度」→ 立刻回传，无需关窗即生效
+              onUiPrefsSaved={setUiPrefs}
             />
           </DialogContent>
         </Dialog>

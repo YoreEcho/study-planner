@@ -13,7 +13,7 @@
 import React, { useMemo } from 'react'
 import type { CourseEntry, EntryType, HolidayDay, PlanEntry, TermSettings } from '../../types'
 import { hmToMinutes, nowHM, weekdayName } from '../../lib/dateUtils'
-import { todayScheduleRows } from '../../lib/courseSchedule'
+import { todayScheduleRows, isCourseRow } from '../../lib/courseSchedule'
 import { holidayOf } from '../../lib/holiday'
 
 interface TodaySchedulePaneProps {
@@ -86,12 +86,13 @@ const TodaySchedulePane: React.FC<TodaySchedulePaneProps> = ({
   }
 
   if (rows.length === 0) {
-    // 空状态不是「终点」：给出明确的下一步入口（新建计划 / 导入课表）。
+    // 空状态不是「终点」：给出明确的下一步入口。
     // 依据 HIG feedback.md：空屏应邀请下一步动作，而不是只报告「没有内容」。
+    // ★ 层级（2026-12-14 审查）：顶部操作条已有「新建计划 / 导入课表 / 导入日程…」三个入口，
+    //   空态再造两个同等份量的按钮，等于同一屏出现两套主操作。这里只保留一个主按钮
+    //   （新建计划）+ 一个次级文本入口（导入课表），说明文字压到一句，不再复述顶部功能。
     const emptyTitle = isOff ? (todayDay?.name ? `今日放假 · ${todayDay.name}` : '今日放假') : '今天还没有安排'
-    const emptyDesc = isOff
-      ? '今天按节假日处理。你仍可以新建一条计划，或导入课表让之后的日程自动出现。'
-      : '新建一条计划，或导入课表；当天的课程与安排会显示在这里。'
+    const emptyDesc = isOff ? '节假日按放假处理，课程不会出现在今日。' : '新建一条计划，或导入课表让课程自动出现。'
     return (
       <div className="sched-empty-block">
         <svg className="sched-empty-ic" width="44" height="44" viewBox="0 0 24 24" fill="none"
@@ -109,8 +110,8 @@ const TodaySchedulePane: React.FC<TodaySchedulePaneProps> = ({
             </button>
           )}
           {onImportSchedule && (
-            <button type="button" className="btn" onClick={onImportSchedule}>
-              导入课表
+            <button type="button" className="sched-empty-link" onClick={onImportSchedule}>
+              或导入课表
             </button>
           )}
         </div>
@@ -139,8 +140,10 @@ const TodaySchedulePane: React.FC<TodaySchedulePaneProps> = ({
         const now = isNow(p)
         const highlighted = highlightEntryId === p.id
         const colorVar = TYPE_COLOR_VAR[p.type]
-        // 课程行由 coursesAsReminderPlans 现算，id 固定带 'course:' 前缀（见 courseToPlanEntry）
-        const isCourse = p.id.startsWith('course:')
+        // 课程行由 coursesAsReminderPlans 现算，id 带 'course:' 前缀（见 courseToPlanEntry）。
+        // 用 isCourseRow 而非裸前缀：判定口径集中在 lib 层，且 type==='course' 不可靠
+        // （用户手工新建「课程」类计划时 type 也是 course，但它不该跳课表）。
+        const isCourse = isCourseRow(p)
         return (
           <div
             key={p.id}
