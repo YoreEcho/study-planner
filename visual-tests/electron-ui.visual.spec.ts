@@ -2,7 +2,6 @@ import { _electron as electron, expect, test } from '@playwright/test'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 
 const screenshotDir = path.resolve('artifacts/ui-screenshots')
 const capture = async (page: import('@playwright/test').Page, name: string): Promise<void> => {
@@ -102,7 +101,7 @@ test('capture the desktop UI screens', async () => {
 test('capture the university image cropper', async () => {
   fs.mkdirSync(screenshotDir, { recursive: true })
   const isolatedProfile = fs.mkdtempSync(path.join(os.tmpdir(), 'study-planner-cropper-visual-'))
-  const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+  const repoRoot = process.cwd()
   const app = await electron.launch({
     args: ['.'],
     cwd: path.join(repoRoot, 'uni-image-cropper'),
