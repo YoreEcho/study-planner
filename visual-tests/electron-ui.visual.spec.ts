@@ -29,6 +29,11 @@ test('capture the desktop UI screens', async () => {
     if (!page) throw new Error('Main window was not created')
     await page.setViewportSize({ width: 1180, height: 760 })
     await expect(page.locator('.action-bar')).toBeVisible({ timeout: 30_000 })
+    const firstRunGuide = page.getByRole('heading', { name: '选择你的就读院校' })
+    if (await firstRunGuide.isVisible().catch(() => false)) {
+      await capture(page, '00-first-run-school-guide')
+      await page.getByRole('button', { name: '暂不设置' }).click()
+    }
     await page.waitForTimeout(800)
     await capture(page, '01-home-today')
 
