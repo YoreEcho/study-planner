@@ -49,8 +49,7 @@ test('capture the desktop UI screens', async () => {
     await page.getByRole('button', { name: '导入课表' }).click()
     await expect(page.getByText('导入课表 · 结构化解析')).toBeVisible()
     await capture(page, 'import-course-dialog')
-    const closeButtons = page.getByRole('button', { name: /关闭|取消/ })
-    if (await closeButtons.count()) await closeButtons.last().click()
+    await page.keyboard.press('Escape')
 
     await page.getByRole('button', { name: '导入日程' }).click()
     await expect(page.getByText('导入日程 · 提取时间安排')).toBeVisible()
