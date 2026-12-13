@@ -254,7 +254,7 @@
    （见 SettingsView.tsx 的 SLIDER_META.disabledWhen）。
    ========================================================================== */
 @media (prefers-reduced-transparency: reduce) {
-  :is(.card, .cd-card, .glass-card, .action-bar, .seg, .MuiDialog-paper, .tt-zoom-dialog .MuiPaper-root) {
+  :is(.card, .cd-card, .glass-card, .action-bar, .seg, .MuiDialog-paper, .tt-zoom-dialog .MuiPaper-root, .mat-preview-card) {
     background: var(--card) !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
@@ -269,7 +269,7 @@
 }
 
 /* 应用内开关：属性在 <html> 上，故用 html[data-reduce-transparency] 前缀 */
-html[data-reduce-transparency] :is(.card, .cd-card, .glass-card, .action-bar, .seg, .MuiDialog-paper, .tt-zoom-dialog .MuiPaper-root) {
+html[data-reduce-transparency] :is(.card, .cd-card, .glass-card, .action-bar, .seg, .MuiDialog-paper, .tt-zoom-dialog .MuiPaper-root, .mat-preview-card) {
   background: var(--card) !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
@@ -291,7 +291,7 @@ html[data-reduce-transparency] .v3-titlebar {
 }
 
 @media (forced-colors: active) {
-  :is(.card, .cd-card, .glass-card, .v3-titlebar, .action-bar, .seg, .MuiDialog-paper, .tt-zoom-dialog .MuiPaper-root) {
+  :is(.card, .cd-card, .glass-card, .v3-titlebar, .action-bar, .seg, .MuiDialog-paper, .tt-zoom-dialog .MuiPaper-root, .mat-preview-card) {
     background: Canvas !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
@@ -993,27 +993,14 @@ html[data-reduce-transparency] .v3-titlebar {
    以下两条只服务于「预览」与「告知」，不改任何主界面布局。
    ========================================================================== */
 
-/* 系统降级时，预览也必须一起变实底 —— 否则预览「很通透」而主界面「一片白」，
-   等于用一套演示样式冒充真实效果（正是任务书点名禁止的做法）。 */
-@media (prefers-reduced-transparency: reduce) {
-  .mat-preview-card {
-    background: var(--set-card);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-}
-html[data-reduce-transparency] .mat-preview-card {
-  background: var(--set-card);
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-@media (forced-colors: active) {
-  .mat-preview-card {
-    background: Canvas;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-}
+/* ⚠️ 预览的降级**不再单独写一份**（2026-12-14 修复）：
+   这里原本有三小段独立的 `.mat-preview-card` 降级覆盖（各自声明 background + 清空
+   backdrop-filter），而 `.mat-preview-card` 的基础样式（含 background + backdrop-filter）
+   写在本节**更靠后**处，同特异性、后出现者胜 —— 结果系统降级与高对比两条被基础样式直接压掉：
+   主界面卡片已变实底，预览却仍是毛玻璃（应用内开关那条因多一个 html 属性前缀特异性更高，侥幸活着）。
+   修法不是挪顺序（顺序会随下次编辑再被破坏），而是把 `.mat-preview-card` 直接并进
+   上面三条降级规则的 `:is()` 列表 —— 与 `.card` 共用同一条声明、同一个 `!important`，
+   从根上消除漂移。 */
 
 /* 设置页内的行内警示（系统透明/高对比生效时）：
    macOS 的设置里这类「当前状态 + 去处」是带底色的一小段，不是一句灰色小字。 */
@@ -1075,8 +1062,11 @@ html[data-reduce-transparency] .mat-preview-card {
   border-radius: 9px;
   border: 1px solid var(--line);
   background: var(--glass-bg);
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  backdrop-filter: blur(var(--glass-blur));
+  /* 与 v3.css `.card` **逐字相同**的滤镜（含 saturate）：
+     只写 blur 时预览偏灰、主界面偏彩，同一档位看起来像两种材质。
+     共用变量 `--glass-blur` 由 .mat-preview 在本作用域内补出，与 .card 同源。 */
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.35);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.35);
   box-shadow: var(--shadow-card);
   color: var(--ink);
   font-size: 12px;
