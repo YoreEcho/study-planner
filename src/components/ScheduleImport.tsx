@@ -193,6 +193,22 @@ export const ScheduleImportWizard: React.FC<ScheduleImportWizardProps> = ({
   }
 
   const fileName = filePath.split(/[\\/]/).pop() ?? ''
+  /** 选中的文件是什么类型 —— 用扩展名回答，比「已选择文件」有用 */
+  const fileExtLabel = (() => {
+    const m = /\.([A-Za-z0-9]+)$/.exec(fileName)
+    if (!m) return '未识别扩展名'
+    const ext = m[1].toLowerCase()
+    const map: Record<string, string> = {
+      xlsx: 'Excel 工作簿',
+      xls: 'Excel 工作簿（旧格式）',
+      xlsm: 'Excel 工作簿（含宏）',
+      csv: 'CSV 表格',
+      docx: 'Word 文档',
+      doc: 'Word 文档（旧格式）',
+      pdf: 'PDF 文档'
+    }
+    return map[ext] ?? `${ext.toUpperCase()} 文件`
+  })()
 
   return (
     <Dialog
@@ -270,21 +286,38 @@ export const ScheduleImportWizard: React.FC<ScheduleImportWizardProps> = ({
                 <Typography noWrap title={filePath} sx={{ maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   {fileName}
                 </Typography>
+                {/* 选中后要能回答三件事：这是什么类型的文件、还能不能换、怎么撤回 */}
+                <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.5 }}>
+                  {fileExtLabel} · 点击此处更换文件
+                </Typography>
+                <Button
+                  size="small"
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    setFilePath('')
+                  }}
+                  sx={{ mt: 0.5 }}
+                >
+                  移除
+                </Button>
               </Box>
             ) : (
               <Box>
                 <UploadFileIcon color="action" sx={{ fontSize: 40, mb: 1 }} />
                 <Typography>将课表文件拖到此处，或点击浏览</Typography>
-                <Typography variant="body2" color="text.secondary">
-                  兼容教务系统 Excel / 普通课表模板 / docx 表格 / pdf 文本（仅支持含文本层的文件）
-                </Typography>
-                <Typography variant="caption" color="text.secondary">
-                  也可以直接 Ctrl+V 粘贴表格文件 · 课表截图请用「导入日程」
+                <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+                  支持 Excel · 课表模板 · docx 表格 · pdf 文本（pdf 需含文本层）
                 </Typography>
               </Box>
             )}
           </Box>
         )}
+        {step === 0 && !filePath && (
+          <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 1 }}>
+            也可以直接 Ctrl+V 粘贴表格文件；课表截图请用「导入日程」。
+          </Typography>
+        )}
+
         {/* 拖入图片时就地说明，不用等解析失败后才弹 snackbar */}
         {step === 0 && dropHint && (
           <Alert severity="info" sx={{ mt: 1 }} onClose={() => setDropHint('')}>
@@ -393,8 +426,18 @@ export const ScheduleImportWizard: React.FC<ScheduleImportWizardProps> = ({
       </DialogContent>
       <DialogActions>
         <Button onClick={handleClose}>取消</Button>
+        {step === 0 && !filePath && !parsing && (
+          <Typography variant="caption" color="text.secondary" sx={{ alignSelf: 'center', mr: 1 }}>
+            先选择或拖入一个文件
+          </Typography>
+        )}
         {step === 0 && (
-          <Button variant="contained" disabled={!filePath || parsing} onClick={() => void handleParse()}>
+          <Button
+            variant="contained"
+            disabled={!filePath || parsing}
+            title={!filePath ? '先选择或拖入一个文件' : parsing ? '正在解析，请稍候' : ''}
+            onClick={() => void handleParse()}
+          >
             {parsing ? '解析中…' : '开始解析 →'}
           </Button>
         )}

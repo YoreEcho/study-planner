@@ -39,7 +39,8 @@ import { weekdayName, isValidDateStr, isValidHM } from '../lib/dateUtils'
 import { findExactDuplicates, findTimeOverlaps } from '../lib/conflict'
 import { appSelectFile, importExtractDoc, ocrCancel, onOcrProgress, planBulkCreate, ipcErrorMessage } from '../ipc'
 
-const STEPS = ['选择文件', '解析预览', '确认入库']
+// 与「导入课表」向导使用同一套步骤名：同一件事在两个入口叫不同名字，用户会以为流程不同
+const STEPS = ['选择文件', '预览', '确认导入']
 const CONF_THRESHOLD = 0.6
 
 interface ImportWizardProps {
@@ -451,15 +452,19 @@ const ImportWizard: React.FC<ImportWizardProps> = ({ open, existingPlans, onClos
                 <Box>
                   <UploadFileIcon color="action" sx={{ fontSize: 40, mb: 1 }} />
                   <Typography>将文件拖到此处，或点击浏览</Typography>
-                  <Typography variant="body2" color="text.secondary">
-                    支持 .docx / .xlsx / .xls / .csv / .pdf / .jpg / .png（完全离线解析；图片将离线 OCR 识别）
-                  </Typography>
-                  <Typography variant="caption" color="text.secondary">
-                    也可以直接 Ctrl+V 粘贴截图 · 已知限制：手写体 / 低分辨率照片识别率有限
+                  {/* 文件类型只留一行：原来三行字号各异的小字堆在投放区里，读起来像说明书 */}
+                  <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+                    支持 docx · xlsx / xls · csv · pdf · jpg / png（全程离线，图片走 OCR）
                   </Typography>
                 </Box>
               )}
             </Box>
+            {step === 0 && !filePath && (
+              <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 1 }}>
+                也可以直接 Ctrl+V 粘贴截图。已知限制：手写体与低分辨率照片识别率有限。
+              </Typography>
+            )}
+
             {/* 拖入不支持类型时就地报错，不再只靠 snackbar 一闪而过 */}
             {dropError && (
               <Alert severity="error" sx={{ mt: 1 }} onClose={() => setDropError('')}>
@@ -829,7 +834,18 @@ const ImportWizard: React.FC<ImportWizardProps> = ({ open, existingPlans, onClos
         <Button onClick={handleClose}>取消</Button>
         {step === 0 && (
           <>
-            <Button variant="contained" disabled={!filePath || parsing} onClick={() => void handleParse()}>
+            {/* 禁用必须说清缺什么：只把按钮调淡，用户只能靠猜 */}
+            {!filePath && !parsing && (
+              <Typography variant="caption" color="text.secondary" sx={{ alignSelf: 'center', mr: 1 }}>
+                先选择或拖入一个文件
+              </Typography>
+            )}
+            <Button
+              variant="contained"
+              disabled={!filePath || parsing}
+              title={!filePath ? '先选择或拖入一个文件' : parsing ? '正在解析，请稍候' : ''}
+              onClick={() => void handleParse()}
+            >
               {parsing ? '解析中…' : '开始解析 →'}
             </Button>
           </>
