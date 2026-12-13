@@ -391,4 +391,365 @@ html[data-reduce-transparency] .v3-titlebar {
 [data-pane-content][data-active='about'] .page[data-pane='gen'] > [data-pane='about'] {
   display: block;
 }
+/* ==========================================================================
+ * 设置窗口：macOS「系统设置」形态（2026-12-13 重做）
+ * --------------------------------------------------------------------------
+ * 设计依据：Apple HIG settings.md（设置是独立窗口，分组=一组不常改的选项）、
+ * sidebars.md（侧栏导航、13px 行、选中态浅强调底）、
+ * liquid-glass.md（玻璃只属于浮动功能层，窗口本体是不透明的内容面）。
+ *
+ * 为什么要单独覆盖 .MuiDialog-paper：全站那条规则读 --lg-fill-strong，
+ * 也就是「卡片不透明度」。设置窗口不是浮在内容上的玻璃工具条，而是一整面内容——
+ * 跟着卡片不透明度降到 20% 时，背后主界面的照片会整片透出来，工具栏与正文全掉对比。
+ * 这里把它钉成不透明面、取消 blur，并换成窗口级圆角与阴影。
+ * ========================================================================== */
 
+.settings-dialog.MuiDialog-paper {
+  --set-surface: #f2f2f7;
+  --set-sidebar: #eaeaef;
+  --set-card: #ffffff;
+  --set-line: rgba(60, 60, 67, 0.12);
+  --set-hair: rgba(60, 60, 67, 0.1);
+
+  background: var(--set-surface) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border: 1px solid var(--set-line);
+  border-radius: 12px;
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.22),
+    0 2px 6px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+/* --- 工具栏：13px 窗口名 + 右侧「关闭」（替换原先浮在纸上的底部按钮条） --- */
+.settings-dialog .MuiDialogTitle-root {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  flex: 0 0 52px;
+  padding: 0 10px 0 20px;
+  background: rgba(246, 246, 248, 0.92);
+  border-bottom: 1px solid var(--set-hair);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+.settings-dialog .MuiDialogTitle-root .sp { flex: 1; }
+.settings-dialog .MuiDialogTitle-root .set-close {
+  min-width: 0;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--brand);
+  background: transparent;
+}
+.settings-dialog .MuiDialogTitle-root .set-close:hover {
+  background: var(--brand-tint);
+}
+
+/* --- 侧栏 --- */
+.settings-dialog .v3-settings { background: transparent; }
+.settings-dialog .set-nav {
+  flex: 0 0 216px;
+  background: var(--set-sidebar);
+  border-right: 1px solid var(--set-hair);
+  padding: 6px 8px 10px;
+  gap: 1px;
+}
+.settings-dialog .set-nav .grp {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--muted);
+  padding: 16px 10px 6px;
+}
+.settings-dialog [data-pane-nav] .nav-item {
+  height: 30px;
+  padding: 0 8px;
+  gap: 8px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.settings-dialog [data-pane-nav] .nav-item .ic { width: 16px; }
+.settings-dialog .set-nav .nav-foot {
+  margin-top: auto;
+  padding: 10px;
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--muted);
+  border-top: 1px solid var(--set-hair);
+}
+
+/* --- 内容面：浅灰底 + 白色分组卡 + 22px pane 标题 --- */
+.settings-dialog .content {
+  padding: 20px 24px 28px;
+  background: transparent;
+}
+.settings-dialog .page { max-width: 720px; }
+.settings-dialog .page-hd { margin-bottom: 18px; }
+.settings-dialog .page-hd h2 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+.settings-dialog .page-hd p {
+  margin-top: 4px;
+  font-size: 13px;
+}
+.settings-dialog .sec { margin-bottom: 22px; }
+.settings-dialog .sec > .sec-t {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 0 2px 8px;
+}
+.settings-dialog .panel {
+  background: var(--set-card);
+  border: 1px solid var(--set-line);
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  padding: 0 16px;
+}
+.settings-dialog .set-row {
+  padding: 12px 0;
+  min-height: 44px;
+}
+.settings-dialog .set-row .lb .t { font-size: 13px; font-weight: 600; }
+.settings-dialog .set-row .lb .d { font-size: 12px; }
+
+/* --- iOS/macOS 比例的开关（MUI small 默认 26×10 的细轨不像苹果控件） --- */
+.settings-dialog .MuiSwitch-sizeSmall { width: 44px; height: 28px; padding: 0; }
+.settings-dialog .MuiSwitch-sizeSmall .MuiSwitch-switchBase {
+  width: 44px;
+  height: 28px;
+  padding: 0;
+  /* MUI v9 的 switchBase 是 flex 容器，默认把 thumb 居中；
+     苹果开关的 knob 未选中时贴左，所以改成左对齐 + 选中态平移。 */
+  justify-content: flex-start;
+}
+.settings-dialog .MuiSwitch-sizeSmall .MuiSwitch-thumb {
+  width: 24px;
+  height: 24px;
+  margin: 2px;
+  background-color: #fff !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18), 0 0 1px rgba(0, 0, 0, 0.12);
+}
+.settings-dialog .MuiSwitch-sizeSmall .MuiSwitch-track {
+  width: 44px;
+  height: 28px;
+  border-radius: 14px;
+  opacity: 1 !important;
+  background: rgba(120, 120, 128, 0.32);
+}
+.settings-dialog .MuiSwitch-sizeSmall .MuiSwitch-switchBase.Mui-checked { transform: translateX(16px); }
+.settings-dialog .MuiSwitch-sizeSmall .MuiSwitch-switchBase.Mui-checked .MuiSwitch-track { background: var(--brand); }
+
+/* --- 底部说明：11px 注释行，不再是一条灰色横带 --- */
+.settings-dialog .statusbar {
+  height: 30px;
+  flex: 0 0 30px;
+  padding: 0 20px;
+  background: transparent;
+  border-top: 1px solid var(--set-hair);
+  font-size: 11px;
+  color: var(--muted);
+}
+.settings-dialog .statusbar .dot { width: 6px; height: 6px; box-shadow: none; }
+
+/* ==========================================================================
+ * 设置窗口内部件：把 Material 味的控件收成 macOS 设置的样子
+ * --------------------------------------------------------------------------
+ * · 单选组（.opt）：从「描边卡片」变回分组里的行——白底 + 1px 发丝线，
+ *   选中态只换成品牌描边（macOS 单选项不会整行铺色）。
+ * · 色卡选中态：白色 2px 缝隙 + 2px 品牌外环（Apple 的选择框），
+ *   替掉原来贴边的 3px 光晕——光晕与卡片描边连成一片，像描边加粗。
+ * · 「+ 添加…」虚线按钮 → 常规次级按钮（虚线框是网页表单语言，不是 macOS）。
+ * · 下拉选择统一到 28px 高、7px 圆角。
+ * ========================================================================== */
+
+.settings-dialog .opt {
+  border: 1px solid var(--set-line);
+  border-radius: 10px;
+  padding: 13px 16px;
+  margin-bottom: 10px;
+  background: var(--set-card);
+}
+.settings-dialog .opt.sel {
+  border: 1.5px solid var(--brand);
+  background: var(--set-card);
+}
+.settings-dialog .opt .tt { font-size: 13px; font-weight: 600; }
+.settings-dialog .opt .ds { font-size: 12px; }
+
+.settings-dialog .sw-card {
+  border: 1px solid var(--set-line);
+  border-radius: 10px;
+  padding: 9px;
+  background: var(--set-card);
+}
+.settings-dialog .sw-card.sel {
+  border-color: var(--sw-sel, var(--brand));
+  box-shadow:
+    0 0 0 2px var(--set-card),
+    0 0 0 4px var(--sw-sel, var(--brand));
+}
+.settings-dialog .sw-card .nm { font-size: 12px; font-weight: 600; }
+
+.settings-dialog .btn-add {
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--set-line);
+  border-radius: 7px;
+  background: var(--set-card);
+  color: var(--brand);
+  font-size: 13px;
+  font-weight: 500;
+}
+.settings-dialog .btn-add:hover { background: var(--brand-tint); border-color: var(--brand-tint); }
+
+.settings-dialog .set-row select.sel,
+.settings-dialog .set-row .MuiSelect-select {
+  min-height: 28px;
+  height: 28px;
+  padding: 0 28px 0 10px;
+  border: 1px solid var(--set-line);
+  border-radius: 7px;
+  background-color: var(--set-card);
+  font-size: 13px;
+}
+.settings-dialog .set-row .MuiOutlinedInput-root { border-radius: 7px; }
+.settings-dialog .set-row .MuiOutlinedInput-notchedOutline { border-color: var(--set-line); }
+
+/* ==========================================================================
+ * 设置窗口第三轮：说明文字、徽标与长正文限宽
+ * --------------------------------------------------------------------------
+ * 1. 「提示：…」原来是虚线框 + 灰底，像表单校验警告；macOS 的说明是分组下方的
+ *    一行弱化文字，没有容器。改成纯文字。
+ * 2. 徽标（仅本地手动 / 今日：…）用 999px 胶囊是 iOS 语言；macOS 设置里的状态
+ *    标记是 6px 圆角的小标签，字号不变、只收窄内边距。
+ * 3. 院校库的「收录口径 / 排名口径」是逐字引用的政策原文，塞在 .lb .d 里，
+ *    900px 窗格下会排成 60+ 字一行；给说明文字一个 66ch 的阅读上限。
+ *    （只限 .d，不动 .t 标题与 .ctl 控件列）
+ * ========================================================================== */
+
+.settings-dialog .tip {
+  margin-top: 16px;
+  padding: 0 2px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.settings-dialog .badge {
+  border-radius: 6px;
+  padding: 1.5px 7px;
+  font-size: 12px;
+}
+
+.settings-dialog .set-row .lb .d {
+  /* 注意：ch 对中文字体只有 6~7px，66ch 反而会把普通两行说明提前折行；用 px 上限。 */
+  max-width: 560px;
+}
+
+.settings-dialog .page .sec .panel .set-row:last-child { border-bottom: 0; }
+
+/* ==========================================================================
+ * 设置窗口第四轮：空状态
+ * --------------------------------------------------------------------------
+ * 「暂无收藏；在今日视图点击格言卡的 ⭐ 即可收藏」是 <div class="panel"><p>一句</p></div>，
+ * 于是画出一张 30px 高的全宽白卡 —— 远看像失效的输入框。
+ * macOS 的空状态是纯文字，没有容器：只针对「panel 里只有一个 <p>」这种形态去掉底与框。
+ * ========================================================================== */
+.settings-dialog .page .sec .panel:has(> p:only-child) {
+  padding: 0 2px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.settings-dialog .page .sec .panel:has(> p:only-child) > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+ * 设置窗口第五轮：内嵌的学期设置表单 + 复选框
+ * --------------------------------------------------------------------------
+ * 「学期与校历」把 <SemesterSettings/> 整个组件塞进了 .set-embed，于是出现
+ * 白卡里套白卡，而内层 MuiPaper 的 overflow:hidden 又把浮动标签「开学日期 /
+ * 学期周数」的上半截裁掉了。这里把内层卡片摊平，并让输入框按 28px 行高统一。
+ * ========================================================================== */
+
+.settings-dialog .set-embed .MuiPaper-root {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+}
+.settings-dialog .set-embed .MuiCardContent-root { padding: 0; }
+
+/* 内嵌表单的输入框：与下拉同样 28px / 7px 圆角 / 13px 字号 */
+.settings-dialog .set-embed .MuiInputBase-root {
+  height: 30px;
+  border-radius: 7px;
+  background: var(--set-card);
+}
+.settings-dialog .set-embed .MuiInputBase-input {
+  padding: 4px 10px;
+  font-size: 13px;
+}
+.settings-dialog .set-embed .MuiOutlinedInput-notchedOutline {
+  border-color: var(--set-line);
+  border-radius: 7px;
+}
+.settings-dialog .set-embed .MuiInputLabel-root {
+  display: none;
+}
+.settings-dialog .set-embed .MuiOutlinedInput-root .MuiSelect-select {
+  min-height: 30px;
+  height: 30px;
+  padding: 0 30px 0 10px;
+  font-size: 13px;
+}
+.settings-dialog .set-embed legend > span {
+  font-size: 11px;
+  padding: 0 4px;
+  color: var(--muted);
+}
+
+/* 内嵌表单里的主按钮：与其它次级按钮同一 30px 高度 */
+.settings-dialog .set-embed .MuiButton-root {
+  min-width: 56px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: none;
+}
+
+/* 周次预览条：macOS 的提示条是浅色圆角条 + 弱化文字，不用 14px 正文 */
+.settings-dialog .set-embed .MuiBox-root:last-child {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* 复选框：Material 默认 24px 图形在 13px 正文旁偏大 */
+.settings-dialog .MuiCheckbox-root { padding: 4px; color: var(--muted); }
+.settings-dialog .MuiCheckbox-root svg { width: 16px; height: 16px; }
+.settings-dialog .MuiCheckbox-root.Mui-checked { color: var(--brand); }

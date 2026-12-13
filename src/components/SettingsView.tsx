@@ -1937,9 +1937,8 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                滚动容器是 .content（v3.css 的 overflow:auto），见 tab/section 的 useEffect。 */}
             <div className="sec" id="sec-widget" data-pane="widget">
               <div className="sec-t">
-                <span>桌面挂件</span>
+                <span>显示</span>
                 <span className="sp" />
-                <span className="sub">常驻桌面的悬浮信息窗：下一节 / 倒计日 / 专注计时</span>
               </div>
               <div className="panel">
                 <div className="set-row">
