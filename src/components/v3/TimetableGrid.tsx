@@ -39,6 +39,8 @@ interface TimetableGridProps {
   onWeekChange: (week: number) => void
   /** 整表点击回调（点击即打开放大浮层）；缺省时表体不可点击 */
   onClick?: () => void
+  /** 空课表：导入课表入口（缺省时不渲染空态提示条） */
+  onImportCourse?: () => void
   /** V4：节假日稀疏表（键 'YYYY-MM-DD'）；缺省 = 无节假日信息，行为与改造前完全一致 */
   holidayDays?: Record<string, HolidayDay>
 }
@@ -51,6 +53,7 @@ const TimetableGrid: React.FC<TimetableGridProps> = ({
   week,
   onWeekChange,
   onClick,
+  onImportCourse,
   holidayDays
 }) => {
   const clickable = typeof onClick === 'function'
@@ -101,6 +104,15 @@ const TimetableGrid: React.FC<TimetableGridProps> = ({
 
   return (
     <div className="tt-wrap">
+      {/* 空课表：一条克制的说明 + 一个明确入口，不用插画填满空表格 */}
+      {courses.length === 0 && onImportCourse && (
+        <div className="tt-empty" role="status">
+          <span className="tt-empty-text">还没有课程。导入课表文件后，课程会按周显示在这里。</span>
+          <button type="button" className="btn primary" onClick={onImportCourse}>
+            导入课表
+          </button>
+        </div>
+      )}
       <div
         className={`tt-grid-shell${clickable ? ' tt-clickable' : ''}`}
         {...(clickable

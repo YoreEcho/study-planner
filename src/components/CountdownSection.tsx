@@ -197,7 +197,10 @@ const handleDelete = async (): Promise<void> => {
   }
 
   return (
-    <Box>
+    // .cd-root 是「卡片可视高度 → 列表」的高度链中间层：
+    // 没有它，.cd-wrap 的 100% 会落到一个高度为 auto 的匿名 Box 上而失效，
+    // 结果就是「添加日子」贴不到卡片底部（实测卡片高 425，按钮停在 549，下方留白 91px）。
+    <Box className="cd-root">
       <Box className="cd-wrap">
         {upcoming.map(({ day, target, remain, tier }) => {
           // 今天：整块品牌渐变实底，不渲染徽章（卡片本身已足够表意）
@@ -237,6 +240,14 @@ const handleDelete = async (): Promise<void> => {
           )
         })}
 
+        {/* 空态：说明这个区域是做什么的，再给出添加入口；不用装饰图填满 */}
+        {upcoming.length === 0 && (
+          <Box className="cd-empty">
+            <div className="cd-empty-title">还没有倒计日</div>
+            <div className="cd-empty-desc">添加考试、假期或截止日期，剩余天数会自动计算。</div>
+          </Box>
+        )}
+
         {/* 全部条目管理入口 */}
         <Box
           className="cd-add"
@@ -250,8 +261,9 @@ const handleDelete = async (): Promise<void> => {
             }
           }}
         >
-          <AddIcon fontSize="small" />
-          ＋ 添加日子
+          <AddIcon fontSize="small" aria-hidden="true" />
+          {/* 图标已表意，文案不再重复「＋」（原写法渲染成「＋ ＋ 添加日子」） */}
+          添加日子
         </Box>
       </Box>
 

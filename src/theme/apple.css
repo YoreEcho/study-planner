@@ -753,3 +753,346 @@ html[data-reduce-transparency] .v3-titlebar {
 .settings-dialog .MuiCheckbox-root { padding: 4px; color: var(--muted); }
 .settings-dialog .MuiCheckbox-root svg { width: 16px; height: 16px; }
 .settings-dialog .MuiCheckbox-root.Mui-checked { color: var(--brand); }
+
+
+/* ==========================================================================
+   2026-12-13 · 主页层级重构（Apple HIG：layout › Visual hierarchy / branding）
+   --------------------------------------------------------------------------
+   截图实测（1180×760，真实 Electron）：
+     · .hero 182px（clamp 26vh），首屏 24% 被院校海报占据；
+     · .col-left 468px 高，仅 1 条日程 → 约 380px 空白；
+     · 标题栏与 hero 两块高饱和品牌色上下叠加，日程卡反而最轻。
+   本层只做「层级与材质」，不动业务组件结构：
+     ① 标题栏 → 浅色工具栏（品牌色退回按钮/选中态）；
+     ② hero → 104–132px 身份区；品牌色只在徽章与主按钮出现；
+     ③ 空状态 → 居中的下一步动作，而不是一句灰字 + 大片空白；
+     ④ 右栏略收窄，把宽度让给「今日安排」。
+   ========================================================================== */
+
+/* --- ① 标题栏：浅色功能层，深色文字 --- */
+.v3-titlebar {
+  height: 40px;
+  flex: 0 0 40px;
+  background: color-mix(in srgb, var(--card) 84%, transparent);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.v3-titlebar .tb-motto {
+  background: transparent;
+  border-color: transparent;
+  padding-left: 4px;
+}
+.v3-titlebar .tb-motto .qm { color: var(--line-4); }
+.v3-titlebar .tb-motto .qt { color: var(--ink-2); max-width: 40vw; }
+.v3-titlebar .tb-motto .qa { color: var(--muted); }
+.v3-titlebar .tb-motto .qswap {
+  color: var(--ink-2);
+  border-color: var(--line);
+  height: 20px;
+}
+.v3-titlebar .tb-motto .qswap:hover { background: var(--hover-wash); color: var(--ink); }
+.v3-titlebar .tb-btn { color: var(--ink-2); }
+.v3-titlebar .tb-btn:hover { background: var(--hover-wash); }
+.v3-titlebar .tb-btn.wide {
+  background: var(--apple-fill);
+  color: var(--ink-2);
+  font-weight: 500;
+}
+.v3-titlebar .tb-btn.wide:hover { background: var(--hover-wash); }
+.v3-titlebar .tb-sep { background: var(--line); }
+.v3-titlebar .wc-btn { color: var(--ink-2); }
+.v3-titlebar .wc-btn:hover { background: var(--hover-wash); }
+.v3-titlebar .wc-btn.wc-close:hover { background: #e81123; color: #fff; }
+
+/* 减少透明效果 / 高对比：覆盖前面「品牌深底」的 !important，保持浅底深字可读 */
+@media (prefers-reduced-transparency: reduce) {
+  .v3-titlebar { background: var(--card) !important; color: var(--ink) !important; }
+}
+html[data-reduce-transparency] .v3-titlebar {
+  background: var(--card) !important;
+  color: var(--ink) !important;
+}
+@media (forced-colors: active) {
+  .v3-titlebar { color: CanvasText !important; }
+}
+
+/* --- ② hero：紧凑身份区 --- */
+.hero.hero-identity {
+  flex: 0 0 clamp(104px, 15vh, 132px);
+  height: clamp(104px, 15vh, 132px);
+  background: var(--card);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+.hero-identity .hero-inner {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 20px;
+  justify-content: center;
+}
+.hero-identity .hero-left { width: 100%; }
+.hero-identity .hero-left { justify-content: center; gap: 6px; }
+.hero-identity .hero-head { align-items: center; gap: 12px; }
+.hero-identity .emblem-plate {
+  width: 52px;
+  height: 52px;
+  padding: 2px;
+  border-color: rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+.hero-identity .emblem-badge {
+  width: 52px;
+  height: 52px;
+  filter: none;
+}
+.hero-identity .emblem-badge .emblem-text { font-size: 15px; letter-spacing: 0.5px; }
+.hero-identity .uni-name { gap: 2px; }
+.hero-identity .uni-name .cn {
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: 0.2px;
+  line-height: 1.2;
+  color: var(--ink);
+  text-shadow: none;
+}
+.hero-identity .uni-name .en {
+  font-size: var(--fs-micro);
+  letter-spacing: 0.4px;
+  color: var(--muted);
+}
+.hero-identity .motto { margin-top: 2px; gap: 6px; }
+.hero-identity .motto .bar { width: 2px; height: 14px; background: var(--brand); }
+.hero-identity .motto .txt {
+  font-size: var(--fs-base);
+  letter-spacing: 0.6px;
+  color: var(--ink-2);
+}
+.hero-identity .hero-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+.hero-identity .hero-refresh {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+}
+.hero-identity .hero-refresh:hover { background: var(--hover-wash); color: var(--ink); }
+.hero-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-2);
+  font-family: var(--font);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+.hero-more:hover { background: var(--hover-wash); border-color: var(--line-4); }
+.hero-more[aria-expanded='true'] { background: var(--apple-fill); }
+.hero-more .chev { font-size: 10px; color: var(--muted); }
+
+.hero-identity .hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+  padding-left: 64px;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+}
+.hero-meta-item[data-tone='accent'],
+.hero-meta-item[data-tone='solid'] { color: var(--brand-deep); font-weight: 600; }
+.hero-meta-item + .hero-meta-item::before,
+.hero-meta-more::before {
+  content: '·';
+  margin-right: 8px;
+  color: var(--line-4);
+}
+.hero-meta-more { color: var(--muted); }
+.hero-empty-note { margin-top: 4px; color: var(--muted); font-size: var(--fs-sm); }
+
+/* 背景图：保留「校园图」能力，但降为低透明度底纹，不再压过文字 */
+.hero-identity.has-image .hero-img {
+  opacity: 0.16;
+  filter: saturate(0.85);
+}
+.hero-identity.has-image .hero-mask {
+  background: linear-gradient(
+    90deg,
+    var(--card) 0%,
+    color-mix(in srgb, var(--card) 86%, transparent) 54%,
+    color-mix(in srgb, var(--card) 56%, transparent) 100%
+  );
+}
+.hero-identity .credit {
+  right: 12px;
+  bottom: 6px;
+  color: var(--muted);
+  background: transparent;
+  text-shadow: none;
+  font-size: var(--fs-micro);
+}
+
+/* --- 院校详情浮层：低频信息分层展示 --- */
+.hero-details-paper {
+  max-width: 420px;
+  border-radius: 14px;
+  box-shadow: var(--shadow-pop);
+}
+.hero-details {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 18px;
+  max-height: min(58vh, 520px);
+  overflow: auto;
+}
+.hd-section { display: flex; flex-direction: column; gap: 6px; }
+.hd-title {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--muted);
+}
+.hd-intro { margin: 0; font-size: var(--fs-md); line-height: 1.65; color: var(--ink-2); }
+/* 图片署名降级为浮层脚注：字号与分隔线都收一档，不参与主信息流但随时可查 */
+.hd-credit {
+  margin: 2px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-micro);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.hd-badges { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.hd-badge {
+  padding: 2px 9px;
+  border-radius: var(--r-full);
+  background: var(--apple-fill);
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+.hd-badge[data-tone='accent'],
+.hd-badge[data-tone='solid'] {
+  background: color-mix(in srgb, var(--brand) 12%, transparent);
+  color: var(--brand-deep);
+}
+.hd-strengths .chip,
+.hd-links .hero-link {
+  background: var(--apple-fill);
+  border-color: transparent;
+  color: var(--ink-2);
+  backdrop-filter: none;
+}
+.hd-strengths .chip:hover {
+  background: color-mix(in srgb, var(--brand) 14%, transparent);
+  color: var(--brand-deep);
+}
+.hd-links .hero-link:hover { background: var(--hover-wash); color: var(--ink); }
+
+/* --- ③ 空状态：给出下一步 --- */
+.sched-empty-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 100%;
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--muted);
+}
+.sched-empty-ic { color: var(--line-4); margin-bottom: 2px; }
+.sched-empty-title { font-size: var(--fs-lg); font-weight: 600; color: var(--ink); }
+.sched-empty-desc {
+  margin: 0;
+  max-width: 360px;
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: var(--muted);
+}
+.sched-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.tt-empty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border-radius: var(--r-sm);
+  background: var(--apple-fill);
+}
+.tt-empty-text { font-size: var(--fs-sm); color: var(--ink-2); }
+.cd-empty { padding: 8px 2px 2px; }
+.cd-empty-title { font-size: var(--fs-md); font-weight: 600; color: var(--ink-2); }
+.cd-empty-desc { margin-top: 2px; font-size: var(--fs-sm); color: var(--muted); line-height: 1.55; }
+
+/* --- ④ 右栏收窄，宽度让给日程；卡片内边距略增 --- */
+.col-right { flex: 0 0 clamp(300px, 30%, 372px); }
+.col-left { padding: 16px 10px 16px 16px; }
+.col-right { padding: 16px 16px 16px 10px; }
+
+/* --- 留白的落点：列表底部的「再加一条」与添加日子 --- */
+.sched-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 100%;
+}
+.sched-add-row {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 38px;
+  margin-bottom: 2px;
+  border: 1px dashed var(--line);
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--brand);
+  font-family: var(--font);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+.sched-add-row:hover { border-color: var(--brand); background: var(--brand-tint); }
+.sched-add-row:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+/* 倒计日：添加行吸底，中间的空白成为「列表还能长」的暗示，而不是卡片漏了一块。
+   高度链必须是 .card-bd(定高) → .cd-root(100%) → .cd-wrap(flex:1) → .cd-add(margin-top:auto)；
+   旧写法直接给 .cd-wrap 设 min-height:100%，但它的父级是高度 auto 的匿名 Box，
+   百分比 min-height 在 auto 容器上不生效，按钮因此停在半空（实测差 91px）。 */
+.card-bd .cd-root { height: 100%; display: flex; flex-direction: column; min-height: 0; }
+.card-bd .cd-root > .cd-wrap { flex: 1 1 auto; min-height: 0; }
+.cd-wrap .cd-add { margin-top: auto; }
+
+/* 背景图降为底纹：可读性优先于装饰 */
+.hero-identity.has-image .hero-img { opacity: 0.1; }
+.body-bg-veil { opacity: 0.86; }

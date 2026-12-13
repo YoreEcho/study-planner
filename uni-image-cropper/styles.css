@@ -14,17 +14,31 @@
   /* hero 遮罩深度系数：40%→0.40 … 95%→0.95，默认 78%→0.78 */
   --hero-mask-strength: 0.78;
 
-  --bg: #0f1115;
-  --bg-2: #161a21;
-  --bg-3: #1c222b;
-  --line: #2a323d;
-  --ink: #e8ecf3;
-  --ink-2: #9aa6b6;
-  --muted: #6b7686;
-  --accent: #4d8dff;
-  --ok: #2fbf71;
-  --warn: #ffb020;
-  --danger: #ff5c5c;
+  /* ==========================================================================
+   * 表层色：与主应用 apple.css 同一套浅色语言（2026-12-13）
+   * 本工具此前是纯深色皮肤，与主应用并列在桌面上像两套产品。
+   * 现改为「浅色导航/面板 + 深色裁切画布」：
+   *   · 导航、控件、信息面板 = 浅色（--bg / --bg-2 / --line / --ink …）
+   *   · 中间裁切画布 = 深色（--canvas*），因为判断图像边缘与白底校徽时，
+   *     深色底比浅色底可靠得多，这是功能需要而非风格选择。
+   * ========================================================================== */
+  --bg: #f5f5f7;
+  --bg-2: #ffffff;
+  --bg-3: #ffffff;
+  --line: #e3e3e8;
+  --ink: #1d1d1f;
+  --ink-2: #3a3a3c;
+  --muted: #6e6e73;
+  --accent: #007aff;
+  --ok: #1d7d3f;
+  --warn: #8a5200;
+  --danger: #c9252d;
+
+  /* —— 深色裁切画布（本工具唯一保留的深色面） —— */
+  --canvas: #14171c;
+  --canvas-2: #101318;
+  --canvas-tile: #1c222b;
+  --canvas-ink: #e8ecf3;
 
   /* ========================================================================
    * 统一设计令牌（与主应用 src/theme/tokens.css 同构，2026-10-03）
@@ -82,11 +96,11 @@
   --focus-ring: 0 0 0 2px var(--bg-2), 0 0 0 4px var(--accent);
   --hit-min: 28px;
 
-  /* —— 深色主题下的表层与悬停底（补齐主应用同名层级） —— */
-  --line-2: #212832;
-  --line-3: #232a35;
-  --line-4: #2f3844;
-  --hover-wash: #1e242e;
+  /* —— 层级底与悬停底（浅色下的层次靠极浅灰与描边，不靠亮度差） —— */
+  --line-2: #ececf0;
+  --line-3: #f0f0f2;
+  --line-4: #d9d9de;
+  --hover-wash: #f0f0f2;
 }
 
 /* 键盘导航焦点环（与主应用一致） */
@@ -138,17 +152,17 @@ body { display: flex; flex-direction: column; }
 .topbar-left h1 { font-size: var(--fs-md); margin: 0; letter-spacing: 0.5px; }
 .logo-dot {
   width: 10px; height: 10px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent), #8f5cff);
-  box-shadow: 0 0 10px rgba(77, 141, 255, 0.7);
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.16);
 }
 .topbar-right { display: flex; align-items: center; gap: 8px; }
 .progress {
   font-weight: 700;
   padding: 4px 10px;
   border-radius: var(--r-full);
-  background: rgba(47, 191, 113, 0.14);
+  background: rgba(29, 125, 63, 0.10);
   color: var(--ok);
-  border: 1px solid rgba(47, 191, 113, 0.35);
+  border: 1px solid rgba(29, 125, 63, 0.28);
 }
 #cfgDir { font-size: var(--fs-micro); max-width: 46vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
@@ -220,7 +234,7 @@ body { display: flex; flex-direction: column; }
 .uni-item .uni-name { display: flex; align-items: center; gap: 6px; }
 .uni-item .uni-name b { font-size: var(--fs-base); }
 .uni-item .uni-en { font-size: var(--fs-micro); color: var(--ink-2); margin: 1px 0 5px; }
-.uni-swatch { width: 10px; height: 10px; border-radius: var(--r-xs); flex: 0 0 auto; border: 1px solid rgba(255,255,255,.25); }
+.uni-swatch { width: 10px; height: 10px; border-radius: var(--r-xs); flex: 0 0 auto; border: 1px solid rgba(0,0,0,.16); }
 /* 左栏空态（院校清单 0 条）：只用既有令牌，不另造一套配色 */
 .uni-empty {
   margin: var(--sp-2) var(--sp-1);
@@ -238,15 +252,15 @@ body { display: flex; flex-direction: column; }
   padding: 2px 6px;
   border-radius: var(--r-full);
   border: 1px solid var(--line);
-  background: #1a1f27;
+  background: var(--line-3);
   color: var(--ink-2);
   max-width: 100%;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .badge.hit {
-  background: rgba(47, 191, 113, 0.16);
-  border-color: rgba(47, 191, 113, 0.5);
-  color: #7ff0b0;
+  background: rgba(29, 125, 63, 0.12);
+  border-color: rgba(29, 125, 63, 0.34);
+  color: #14602f;
 }
 .badge.miss { opacity: 0.55; }
 
@@ -274,11 +288,11 @@ body { display: flex; flex-direction: column; }
   border-radius: var(--r-md);
   overflow: hidden;
   background:
-    linear-gradient(45deg, #14181e 25%, transparent 25%) 0 0/24px 24px,
-    linear-gradient(-45deg, #14181e 25%, transparent 25%) 0 12px/24px 24px,
-    linear-gradient(45deg, transparent 75%, #14181e 75%) 12px -12px/24px 24px,
-    linear-gradient(-45deg, transparent 75%, #14181e 75%) -12px 0/24px 24px,
-    #10141a;
+    linear-gradient(45deg, var(--canvas-tile) 25%, transparent 25%) 0 0/24px 24px,
+    linear-gradient(-45deg, var(--canvas-tile) 25%, transparent 25%) 0 12px/24px 24px,
+    linear-gradient(45deg, transparent 75%, var(--canvas-tile) 75%) 12px -12px/24px 24px,
+    linear-gradient(-45deg, transparent 75%, var(--canvas-tile) 75%) -12px 0/24px 24px,
+    var(--canvas-2);
 }
 #stage { display: block; width: 100%; height: 100%; cursor: crosshair; }
 
@@ -293,13 +307,16 @@ body { display: flex; flex-direction: column; }
 .drop-hint-inner {
   display: flex; flex-direction: column; align-items: center; gap: 6px;
   padding: 22px 30px;
-  border: 2px dashed var(--line);
+  border: 2px dashed var(--line-4);
   border-radius: var(--r-lg);
   text-align: center;
+  /* 拖放提示压深色裁切画布上：文字必须显式取亮色，
+     否则会继承浅色主题的 --ink（近黑），在深色画布上等于隐形。 */
+  color: var(--canvas-ink);
 }
 .drop-hint.is-over .drop-hint-inner { border-color: var(--accent); }
-.drop-hint-inner strong { font-size: var(--fs-md); }
-.drop-hint-inner span { font-size: var(--fs-sm); color: var(--ink-2); }
+.drop-hint-inner strong { font-size: var(--fs-md); color: var(--canvas-ink); }
+.drop-hint-inner span { font-size: var(--fs-sm); color: rgba(232, 236, 243, 0.72); }
 
 .stage-foot {
   flex: 0 0 auto;
@@ -310,7 +327,19 @@ body { display: flex; flex-direction: column; }
 
 /* ---------------------------------------------------------------- 右栏面板 */
 
-.col-right { overflow-y: auto; padding: 10px; gap: 10px; }
+/* 右栏 = 可滚动内容区 + 独立吸底操作条。
+   原先保存面板用 position:sticky 浮在滚动区底部，滚动到顶时会盖住上方内容
+   （实测把背景占位文案拦腰截断）。改成真正的上下两段后，操作条常驻且永不遮挡。 */
+.col-right { overflow: hidden; padding: 0; gap: 0; }
+.col-right-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+}
 .panel {
   background: var(--bg-2);
   border: 1px solid var(--line);
@@ -320,12 +349,17 @@ body { display: flex; flex-direction: column; }
 }
 .panel h2 { font-size: var(--fs-base); margin: 0 0 8px; }
 .hint { font-size: var(--fs-micro); color: var(--ink-2); margin: 8px 0 0; line-height: 1.6; }
-.hint code { background: #10141a; padding: 1px 4px; border-radius: var(--r-xs); font-size: var(--fs-micro); }
+.hint code {
+  background: var(--line-3);
+  border: 1px solid var(--line-2);
+  padding: 1px 4px; border-radius: var(--r-xs); font-size: var(--fs-micro);
+  color: var(--ink);
+}
 .hint.warn { color: var(--warn); }
 .hint.danger {
-  color: #ffd9d9;
-  background: rgba(255, 92, 92, 0.14);
-  border: 1px solid rgba(255, 92, 92, 0.45);
+  color: var(--danger);
+  background: rgba(201, 37, 45, 0.08);
+  border: 1px solid rgba(201, 37, 45, 0.30);
   border-radius: var(--r-sm);
   padding: 8px 10px;
   font-weight: 700;
@@ -348,6 +382,10 @@ body { display: flex; flex-direction: column; }
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3);
   display: grid; place-items: center;
   overflow: hidden;
+  /* 浅色面板上，纯白圆盘会与白底粘连：加一道极细中性描边维持边界，
+     不改白盘本身（白盘是主应用的复刻对象，不能动）。 */
+  outline: 1px solid rgba(0, 0, 0, 0.08);
+  outline-offset: -1px;
 }
 /* 默认 contain 保证完整可见 */
 .emblem-plate img {
@@ -363,6 +401,86 @@ body { display: flex; flex-direction: column; }
   border-width: 1.5px;
   border-color: rgba(0, 0, 0, 0.12);
   box-shadow: none;
+}
+
+/* ---------- 预览三态：empty / ready / error ----------
+   缺陷：无图时 <img> 没有 src，Chromium 会画出破图图标与裸露的 alt 文本，
+   这在两处圆形预览里尤其刺眼。现在只有 ready 才渲染真实图片，
+   empty 与 error 一律用设计过的占位图形，且不显示任何 alt 文本。
+   状态由 renderer.js 的 setPreviewState() 写入容器 data-pv。 */
+.emblem-plate > * { grid-area: 1 / 1; }        /* img 与占位图标叠放，不占两行 */
+.emblem-plate[data-pv="empty"] img,
+.emblem-plate[data-pv="error"] img { display: none; }
+.emblem-plate[data-pv="ready"] .pv-ic { display: none; }
+
+.pv-ic {
+  width: 26px; height: 26px;
+  fill: none;
+  stroke: #c7c7cc;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+.emblem-plate-sm .pv-ic { width: 14px; height: 14px; stroke-width: 1.6; }
+
+/* 错误态用危险色：把「这里本来就没图」和「图加载失败」在视觉上分开 */
+.emblem-plate[data-pv="error"] .pv-ic,
+.hero-preview-scaler[data-pv="error"] .pv-ic { stroke: var(--danger); }
+
+.pv-note {
+  margin: 10px 0 0;
+  font-size: var(--fs-micro);
+  line-height: var(--lh-base);
+  color: var(--ink-2);
+}
+.pv-note[data-tone="empty"] { color: var(--muted); }
+
+/* 背景大预览的空态：占位居中、两行文案，不铺装饰。
+   用 :has() 从 .hero-preview 的状态派生，避免在两处各存一份状态导致分叉。
+   注意：有图时 .hero-preview 被 JS 按 268×scale 压到 ~73px 高，装不下占位文案，
+   所以空态下直接把它藏掉，改由 scaler 自己当占位面板（min-height 覆盖内联 height）。 */
+.hero-preview-scaler:has(.hero-preview[data-pv="empty"]),
+.hero-preview-scaler:has(.hero-preview[data-pv="error"]) {
+  min-height: 112px;
+  border-radius: var(--r-md);
+  background: linear-gradient(135deg, var(--brand-deep) 0%, var(--brand) 60%, var(--brand-2) 100%);
+}
+.hero-preview-scaler:has(.hero-preview[data-pv="error"]) {
+  background: linear-gradient(135deg, #6b1a1f 0%, #8f2429 100%);
+}
+.hero-preview-scaler:has(.hero-preview[data-pv="empty"]) .hero-preview,
+.hero-preview-scaler:has(.hero-preview[data-pv="error"]) .hero-preview { display: none; }
+
+.pv-empty {
+  position: absolute; inset: 0;
+  display: none;
+  flex-direction: column; align-items: center; justify-content: center;
+  gap: 4px; padding: 14px;
+  text-align: center;
+  border-radius: var(--r-md);
+  pointer-events: none;
+}
+.hero-preview-scaler:has(.hero-preview[data-pv="empty"]) .pv-empty,
+.hero-preview-scaler:has(.hero-preview[data-pv="error"]) .pv-empty { display: flex; }
+
+.hero-preview[data-pv="empty"] .hero-preview-img,
+.hero-preview[data-pv="error"] .hero-preview-img { display: none; }
+/* 无图时不显示遮罩与刻度线：遮罩是给「图」看的，空态上只会盖住占位文案 */
+.hero-preview[data-pv="empty"] .hero-preview-mask,
+.hero-preview[data-pv="empty"] .hero-half-line,
+.hero-preview[data-pv="empty"] .hero-mask-labels { display: none; }
+
+.pv-empty .pv-ic {
+  width: 26px; height: 26px;
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 1.2;
+  margin-bottom: 2px;
+}
+.pv-empty strong { font-size: var(--fs-sm); font-weight: var(--fw-bold); color: #fff; }
+.pv-empty span {
+  font-size: var(--fs-micro);
+  line-height: var(--lh-base);
+  color: rgba(255, 255, 255, 0.74);
+  max-width: 32em;
 }
 
 /* ---------- ② hero 实际效果预览 ---------- */
@@ -439,35 +557,76 @@ body { display: flex; flex-direction: column; }
   padding: 6px 8px;
   border: 1px solid var(--line);
   border-radius: var(--r-sm);
-  background: #161b22;
+  background: var(--bg-2);
 }
 .saved-tag {
   font-size: var(--fs-micro); font-weight: 700;
   padding: 2px 7px; border-radius: var(--r-full);
-  background: rgba(77, 141, 255, 0.16);
-  border: 1px solid rgba(77, 141, 255, 0.45);
-  color: #a9c8ff;
+  background: rgba(0, 122, 255, 0.12);
+  border: 1px solid rgba(0, 122, 255, 0.30);
+  color: #0056b3;
   white-space: nowrap;
 }
 .saved-file {
   font-size: var(--fs-micro);
-  background: #10141a; padding: 2px 6px; border-radius: var(--r-xs);
+  background: var(--line-3); border: 1px solid var(--line-2); padding: 2px 6px; border-radius: var(--r-xs);
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .saved-size { font-size: var(--fs-micro); white-space: nowrap; }
 .btn-del {
   padding: 3px 10px;
   font-size: var(--fs-micro);
-  color: #ffd9d9;
-  background: rgba(255, 92, 92, 0.14);
-  border: 1px solid rgba(255, 92, 92, 0.45);
+  color: var(--danger);
+  background: rgba(201, 37, 45, 0.08);
+  border: 1px solid rgba(201, 37, 45, 0.28);
 }
-.btn-del:hover { background: rgba(255, 92, 92, 0.28); border-color: rgba(255, 92, 92, 0.7); }
+.btn-del:hover { background: rgba(201, 37, 45, 0.16); border-color: rgba(201, 37, 45, 0.55); }
 .saved-empty { font-size: var(--fs-micro); padding: 6px 2px; }
 .saved-empty[hidden] { display: none; }
 
-.save-panel { position: sticky; bottom: 0; }
+/* 吸底操作条：位于滚动区之外，用上边框与内容区分隔，不覆盖任何内容 */
+.save-panel {
+  position: static;
+  flex: 0 0 auto;
+  margin: 0;
+  border-radius: 0;
+  border-left: 0;
+  border-right: 0;
+  border-bottom: 0;
+  padding: 10px 12px 12px;
+  background: var(--bg-2);
+}
 .save-msg { font-size: var(--fs-sm); margin-top: 8px; min-height: 18px; }
+/* 下拉框统一到按钮的语言：同圆角、同描边、同字号，箭头用内联 SVG（无网络依赖） */
+.ctl select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-height: var(--hit-min);
+  padding: 6px 28px 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background-color: var(--bg-2);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  font-family: inherit;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5L6 8l3.5-3.5' fill='none' stroke='%236e6e73' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 9px center;
+  transition: border-color var(--dur-fast) var(--ease);
+}
+.ctl select:hover { border-color: var(--line-4); }
+.ctl select:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+/* 禁用原因：紧贴按钮、比正文低一档，但不是「浅到看不见」的灰 */
+.save-reason {
+  margin: 6px 0 0;
+  font-size: var(--fs-micro);
+  line-height: var(--lh-snug);
+  color: var(--muted);
+  text-align: center;
+}
+.save-reason[hidden] { display: none; }
 .save-msg.ok { color: var(--ok); }
 .save-msg.warn { color: var(--warn); }
 .save-msg.err { color: var(--danger); }
@@ -525,7 +684,7 @@ body { display: flex; flex-direction: column; }
 
 /* 已完成步：绿色实心（仅表示「该步条件已具备」，不代表用户做过该操作） */
 .stp.is-done { color: var(--ink-2); }
-.stp.is-done .no { background: var(--ok); border-color: var(--ok); color: #06281a; }
+.stp.is-done .no { background: var(--ok); border-color: var(--ok); color: #fff; }
 
 .steps-now { margin-left: auto; font-size: var(--fs-micro); }
 
@@ -541,9 +700,9 @@ body { display: flex; flex-direction: column; }
   font-size: var(--fs-sm);
   line-height: var(--lh-snug);
 }
-.ribbon.ok { border-color: rgba(47, 191, 113, 0.42); background: rgba(47, 191, 113, 0.1); color: #8fe0b4; }
-.ribbon.warn { border-color: rgba(255, 176, 32, 0.42); background: rgba(255, 176, 32, 0.1); color: #ffd28a; }
-.ribbon.err { border-color: rgba(255, 92, 92, 0.45); background: rgba(255, 92, 92, 0.12); color: #ffd9d9; }
+.ribbon.ok { border-color: rgba(29, 125, 63, 0.30); background: rgba(29, 125, 63, 0.08); color: #14602f; }
+.ribbon.warn { border-color: rgba(138, 82, 0, 0.30); background: rgba(180, 120, 0, 0.10); color: var(--warn); }
+.ribbon.err { border-color: rgba(201, 37, 45, 0.30); background: rgba(201, 37, 45, 0.08); color: var(--danger); }
 
 /* ---------- ③ 技术说明折叠区 ---------- */
 

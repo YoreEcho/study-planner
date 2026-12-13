@@ -29,6 +29,9 @@ interface TodaySchedulePaneProps {
   onEditEntry: (entry: PlanEntry) => void
   /** 点击课程行 → 打开课程表（绝不触发 onEditEntry） */
   onOpenCourse: () => void
+  /** 空状态：新建计划 / 导入课表（只新增入口，不改变任何数据逻辑） */
+  onNewEntry?: () => void
+  onImportSchedule?: () => void
   /** V4：节假日稀疏表（键 'YYYY-MM-DD'）；缺省 = 无节假日信息，行为与改造前完全一致 */
   holidayDays?: Record<string, HolidayDay>
 }
@@ -57,6 +60,8 @@ const TodaySchedulePane: React.FC<TodaySchedulePaneProps> = ({
   highlightEntryId,
   onEditEntry,
   onOpenCourse,
+  onNewEntry,
+  onImportSchedule,
   holidayDays
 }) => {
   const nowHm = nowHM()
@@ -81,11 +86,40 @@ const TodaySchedulePane: React.FC<TodaySchedulePaneProps> = ({
   }
 
   if (rows.length === 0) {
-    return <div className="sched-empty">{isOff ? (todayDay?.name ? `今日放假 · ${todayDay.name}` : '今日放假') : '今日暂无计划'}</div>
+    // 空状态不是「终点」：给出明确的下一步入口（新建计划 / 导入课表）。
+    // 依据 HIG feedback.md：空屏应邀请下一步动作，而不是只报告「没有内容」。
+    const emptyTitle = isOff ? (todayDay?.name ? `今日放假 · ${todayDay.name}` : '今日放假') : '今天还没有安排'
+    const emptyDesc = isOff
+      ? '今天按节假日处理。你仍可以新建一条计划，或导入课表让之后的日程自动出现。'
+      : '新建一条计划，或导入课表；当天的课程与安排会显示在这里。'
+    return (
+      <div className="sched-empty-block">
+        <svg className="sched-empty-ic" width="44" height="44" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="3" y="4.5" width="18" height="16" rx="3" />
+          <path d="M3 9.5h18M8 2.8v3.4M16 2.8v3.4" />
+          <path d="M8.5 13.5h2M13.5 13.5h2M8.5 16.8h2M13.5 16.8h2" />
+        </svg>
+        <div className="sched-empty-title">{emptyTitle}</div>
+        <p className="sched-empty-desc">{emptyDesc}</p>
+        <div className="sched-empty-actions">
+          {onNewEntry && (
+            <button type="button" className="btn primary" onClick={onNewEntry}>
+              ＋ 新建计划
+            </button>
+          )}
+          {onImportSchedule && (
+            <button type="button" className="btn" onClick={onImportSchedule}>
+              导入课表
+            </button>
+          )}
+        </div>
+      </div>
+    )
   }
 
   return (
-    <>
+    <div className="sched-body">
       {todayDay ? (
         <div className={`sched-holi${isOff ? ' off' : ' work'}`}>
           <b>{isOff ? '今日放假' : '调休上课日'}</b>
@@ -133,7 +167,13 @@ const TodaySchedulePane: React.FC<TodaySchedulePaneProps> = ({
             </div>
         )
       })}
-    </>
+      {/* 列表底部的「再加一条」：把剩余留白变成可操作的落点，而不是无意义空白 */}
+      {onNewEntry && (
+        <button type="button" className="sched-add-row" onClick={onNewEntry}>
+          ＋ 新建计划
+        </button>
+      )}
+    </div>
   )
 }
 
