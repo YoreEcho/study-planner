@@ -10,8 +10,19 @@
  * 不变的行为：订阅 reminder:show → 渲染 + 播声；点行 → reminderFocusEntry；关闭 → reminderClose。
  */
 import type { ReminderLine, ReminderPayload } from './types'
-import { ipcErrorMessage, onReminderShow, reminderClose, reminderFocusEntry, settingsGet } from './ipc'
+import {
+  ipcErrorMessage,
+  onReminderShow,
+  reminderClose,
+  reminderFocusEntry,
+  settingsGet,
+  uiGetPrefs,
+  uniToday
+} from './ipc'
 import { REMINDER_BIG_FONT, REMINDER_FOOTER_H, REMINDER_LEAD_FONT, REMINDER_LEAD_GAP, REMINDER_LEFT_PAD_Y, REMINDER_ROW_H } from './lib/reminderLayout'
+import { resolveBrand } from './lib/brand'
+import { applyReminderTheme, buildReminderTheme } from './lib/reminderTheme'
+import { todayStr } from './lib/dateUtils'
 
 interface AudioBridge {
   play(src: string): Promise<void>
@@ -33,6 +44,52 @@ if (app) {
   // ★ 必须显式 overflow:hidden —— 否则卡片的 margin-top 会与 #app 发生外边距折叠，
   //   卡片被顶出内容区，实际占高与 reminderHeightFor 的算式对不上。
   app.style.cssText = 'height:100vh; box-sizing:border-box; overflow:hidden;'
+}
+
+// ===== 主题（品牌色 + 减少透明效果）=====
+/** 主题样式表挂在 <head>；颜色全部走 --rm-* 变量，见 src/lib/reminderTheme.ts */
+const THEME_STYLE_ID = 'reminder-theme'
+
+function themeStyleEl(): HTMLStyleElement | null {
+  if (!document.head) return null
+  const existing = document.getElementById(THEME_STYLE_ID)
+  if (existing instanceof HTMLStyleElement) return existing
+  const el = document.createElement('style')
+  el.id = THEME_STYLE_ID
+  document.head.appendChild(el)
+  return el
+}
+
+/**
+ * 同步主题。优先级：今日院校品牌色 → 「减少透明效果」开关。
+ * ★ 失败时保留上一份主题并继续渲染 —— 提醒窗是定时弹出的，绝不能因为
+ *   一次 IPC 抖动就整窗空白（宁可颜色旧一点）。
+ */
+async function syncTheme(): Promise<void> {
+  const style = themeStyleEl()
+  if (!style || !document.documentElement) return
+  let theme = buildReminderTheme(resolveBrand(null))
+  let reduce = false
+  try {
+    const [today, prefs] = await Promise.all([uniToday(todayStr()), uiGetPrefs()])
+    theme = buildReminderTheme(today?.brand ?? resolveBrand(null))
+    reduce = prefs?.reduceTransparency === true
+  } catch (err) {
+    console.error(ipcErrorMessage(err))
+  }
+  applyReminderTheme({ root: document.documentElement, style }, theme, reduce)
+}
+
+// 首帧先落一份默认主题，避免首次弹出时变量为空
+{
+  const style = themeStyleEl()
+  if (style && document.documentElement) {
+    applyReminderTheme(
+      { root: document.documentElement, style },
+      buildReminderTheme(resolveBrand(null)),
+      false
+    )
+  }
 }
 
 // ===== 视觉常量（与 src/lib/reminderLayout.ts 的算式配套）=====
@@ -61,8 +118,8 @@ function leadOf(line: ReminderLine): string {
 function createCard(): HTMLDivElement {
   const card = document.createElement('div')
   card.style.cssText = `
-    margin: ${CARD_MARGIN}; border-radius: 10px; background: #ffffff;
-    border: 1px solid rgba(0,0,0,0.16); box-shadow: 0 8px 32px rgba(0,0,0,0.28);
+    margin: ${CARD_MARGIN}; border-radius: 10px; background: var(--rm-card);
+    border: 1px solid var(--rm-border); box-shadow: var(--rm-shadow);
     overflow: hidden; font-family: "Microsoft YaHei","PingFang SC",sans-serif;
   `
   return card
@@ -76,7 +133,7 @@ function createCloseButton(payloadId: string): HTMLButtonElement {
   btn.setAttribute('aria-label', '关闭提醒')
   btn.style.cssText = `
     position:absolute; top:6px; right:6px; width:${CLOSE_BOX}px; height:${CLOSE_BOX}px;
-    background:transparent; border:none; color:#8a8a8a; cursor:pointer;
+    background:transparent; border:none; color:var(--rm-close); cursor:pointer;
     font-size:14px; line-height:1; padding:0; border-radius:4px;
   `
   btn.addEventListener('mouseenter', () => (btn.style.background = 'rgba(0,0,0,0.06)'))
@@ -105,16 +162,16 @@ function renderSingle(card: HTMLDivElement, payload: ReminderPayload, line: Remi
   //   不会出现「内容总高 > 行高 → 被 overflow:hidden 裁掉『分钟后』」且无测试变红。
   const left = document.createElement('div')
   left.style.cssText = `
-    flex:0 0 ${LEFT_COL_W}px; width:${LEFT_COL_W}px; background:#2e5aac;
+    flex:0 0 ${LEFT_COL_W}px; width:${LEFT_COL_W}px; background:var(--rm-block);
     display:flex; flex-direction:column; align-items:center; justify-content:center;
     padding:${REMINDER_LEFT_PAD_Y}px 0; box-sizing:border-box;
   `
   const bigTime = document.createElement('div')
   bigTime.textContent = bigTimeOf(line)
-  bigTime.style.cssText = `color:#ffffff; font-size:${REMINDER_BIG_FONT}px; font-weight:500; line-height:1;`
+  bigTime.style.cssText = `color:var(--rm-block-fg); font-size:${REMINDER_BIG_FONT}px; font-weight:500; line-height:1;`
   const lead = document.createElement('div')
   lead.textContent = leadOf(line)
-  lead.style.cssText = `color:#c6d4ee; font-size:${REMINDER_LEAD_FONT}px; line-height:1; margin-top:${REMINDER_LEAD_GAP}px;`
+  lead.style.cssText = `color:var(--rm-block-lead); font-size:${REMINDER_LEAD_FONT}px; line-height:1; margin-top:${REMINDER_LEAD_GAP}px;`
   left.appendChild(bigTime)
   left.appendChild(lead)
 
@@ -129,7 +186,7 @@ function renderSingle(card: HTMLDivElement, payload: ReminderPayload, line: Remi
   title.textContent = line.title
   title.title = line.title // hover 显示全文
   title.style.cssText = `
-    font-size:15px; font-weight:500; color:#1a1a1a; line-height:1.3;
+    font-size:15px; font-weight:500; color:var(--rm-ink); line-height:1.3;
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
   `
   right.appendChild(title)
@@ -138,7 +195,7 @@ function renderSingle(card: HTMLDivElement, payload: ReminderPayload, line: Remi
     const loc = document.createElement('div')
     loc.textContent = line.location
     loc.style.cssText = `
-      font-size:12px; color:#188038; line-height:1.3; margin-top:3px;
+      font-size:12px; color:var(--rm-ink-2); line-height:1.3; margin-top:3px;
       white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
     `
     right.appendChild(loc)
@@ -146,7 +203,7 @@ function renderSingle(card: HTMLDivElement, payload: ReminderPayload, line: Remi
   right.appendChild(createCloseButton(payload.id))
 
   // hover 只染右栏浅底，左栏实心色块保持不动
-  row.addEventListener('mouseenter', () => (right.style.background = '#f5f8ff'))
+  row.addEventListener('mouseenter', () => (right.style.background = 'var(--rm-hover)'))
   row.addEventListener('mouseleave', () => (right.style.background = 'transparent'))
 
   row.appendChild(left)
@@ -162,18 +219,18 @@ function renderMulti(card: HTMLDivElement, payload: ReminderPayload): void {
   // 左栏：浅色聚合栏，顶部「即将开始」+ 每行一个开始时间
   const left = document.createElement('div')
   left.style.cssText = `
-    flex:0 0 ${LEFT_COL_W}px; width:${LEFT_COL_W}px; background:#eef2f9;
-    border-right:1px solid #dde4ef; box-sizing:border-box;
+    flex:0 0 ${LEFT_COL_W}px; width:${LEFT_COL_W}px; background:var(--rm-tint);
+    border-right:1px solid var(--rm-tint-line); box-sizing:border-box;
     display:flex; flex-direction:column; align-items:center; padding:12px 0;
   `
   const leftHead = document.createElement('div')
   leftHead.textContent = '即将开始'
-  leftHead.style.cssText = 'color:#2e5aac; font-size:11px; font-weight:500; line-height:1.2;'
+  leftHead.style.cssText = 'color:var(--rm-accent); font-size:11px; font-weight:500; line-height:1.2;'
   left.appendChild(leftHead)
   for (const line of payload.lines) {
     const t = document.createElement('div')
     t.textContent = bigTimeOf(line)
-    t.style.cssText = 'color:#5f6368; font-size:12px; line-height:1.5;'
+    t.style.cssText = 'color:var(--rm-ink-2); font-size:12px; line-height:1.5;'
     left.appendChild(t)
   }
 
@@ -188,7 +245,7 @@ function renderMulti(card: HTMLDivElement, payload: ReminderPayload): void {
     row.style.cssText = `
       display:flex; align-items:center; box-sizing:border-box;
       height:${REMINDER_ROW_H}px; padding:0 ${CLOSE_GUTTER}px 0 12px; cursor:pointer;
-      ${isLast ? '' : `border-bottom:1px solid #f0f2f6;`}
+      ${isLast ? '' : `border-bottom:1px solid var(--rm-tint-line);`}
     `
     row.addEventListener('click', () => {
       void reminderFocusEntry(line.entryId).catch((err) => console.error(ipcErrorMessage(err)))
@@ -200,7 +257,7 @@ function renderMulti(card: HTMLDivElement, payload: ReminderPayload): void {
     title.textContent = line.title
     title.title = line.title
     title.style.cssText = `
-      font-size:14px; font-weight:500; color:#1a1a1a; line-height:1.3;
+      font-size:14px; font-weight:500; color:var(--rm-ink); line-height:1.3;
       white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
     `
     main.appendChild(title)
@@ -208,7 +265,7 @@ function renderMulti(card: HTMLDivElement, payload: ReminderPayload): void {
       const loc = document.createElement('div')
       loc.textContent = line.location
       loc.style.cssText = `
-        font-size:12px; color:#188038; line-height:1.3; margin-top:3px;
+        font-size:12px; color:var(--rm-ink-2); line-height:1.3; margin-top:3px;
         white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
       `
       main.appendChild(loc)
@@ -219,12 +276,12 @@ function renderMulti(card: HTMLDivElement, payload: ReminderPayload): void {
     tail.textContent = leadOf(line)
     tail.style.cssText = `
       flex:0 0 auto; flex-shrink:0; margin-left:10px;
-      color:#2e5aac; font-size:11px; line-height:1;
+      color:var(--rm-accent); font-size:11px; line-height:1;
     `
 
     row.appendChild(main)
     row.appendChild(tail)
-    row.addEventListener('mouseenter', () => (row.style.background = '#f5f8ff'))
+    row.addEventListener('mouseenter', () => (row.style.background = 'var(--rm-hover)'))
     row.addEventListener('mouseleave', () => (row.style.background = 'transparent'))
     list.appendChild(row)
   })
@@ -235,17 +292,17 @@ function renderMulti(card: HTMLDivElement, payload: ReminderPayload): void {
   footer.style.cssText = `
     display:flex; align-items:center; box-sizing:border-box;
     height:${REMINDER_FOOTER_H}px; padding-left:12px; cursor:pointer;
-    color:#8a8a8a; font-size:11px; line-height:1;
+    color:var(--rm-close); font-size:11px; line-height:1;
   `
   footer.title = '关闭全部提醒'
   footer.addEventListener('click', () => {
     void reminderClose(payload.id).catch((err) => console.error(ipcErrorMessage(err)))
   })
-  footer.addEventListener('mouseenter', () => (footer.style.background = '#f5f8ff'))
+  footer.addEventListener('mouseenter', () => (footer.style.background = 'var(--rm-hover)'))
   footer.addEventListener('mouseleave', () => (footer.style.background = 'transparent'))
   const footIcon = document.createElement('span')
   footIcon.textContent = '✕'
-  footIcon.style.cssText = 'font-size:12px; color:#8a8a8a; margin-right:6px;'
+  footIcon.style.cssText = 'font-size:12px; color:var(--rm-close); margin-right:6px;'
   const footText = document.createElement('span')
   footText.textContent = '关闭全部'
   footer.appendChild(footIcon)
@@ -288,10 +345,14 @@ async function playSound(): Promise<void> {
   }
 }
 
-// 主流程：订阅 reminder:show → 渲染 + 播声
+// 主流程：订阅 reminder:show → 同步主题 → 渲染 + 播声
+// ★ 每次弹出都重新同步：品牌色卡/减少透明开关可能在两次提醒之间被改过
 // ★ V4.30：`noSound` = 本次推送是「自动退场裁剪后的重绘」，不是新提醒 → 不该再「叮」一声
 onReminderShow((payload) => {
-  render(payload)
-  if (payload.noSound) return
-  void playSound()
+  void (async () => {
+    await syncTheme()
+    render(payload)
+    if (payload.noSound) return
+    void playSound()
+  })()
 })
