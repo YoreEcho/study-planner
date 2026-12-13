@@ -9,6 +9,7 @@ on:
       - 'index.html'
       - 'widget.html'
       - 'reminder.html'
+      - 'uni-image-cropper/**'
       - 'playwright.config.ts'
       - 'visual-tests/**'
       - 'package.json'
