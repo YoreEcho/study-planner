@@ -2,6 +2,7 @@ import { _electron as electron, expect, test } from '@playwright/test'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 const screenshotDir = path.resolve('artifacts/ui-screenshots')
 const capture = async (page: import('@playwright/test').Page, name: string): Promise<void> => {
@@ -88,6 +89,34 @@ test('capture the desktop UI screens', async () => {
     if (!reminder) throw new Error('Reminder window was not found')
     await reminder.waitForTimeout(500)
     await capture(reminder, 'reminder-window')
+  } finally {
+    await app.close()
+    fs.rmSync(isolatedProfile, { recursive: true, force: true })
+  }
+})
+
+test('capture the university image cropper', async () => {
+  fs.mkdirSync(screenshotDir, { recursive: true })
+  const isolatedProfile = fs.mkdtempSync(path.join(os.tmpdir(), 'study-planner-cropper-visual-'))
+  const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+  const app = await electron.launch({
+    args: ['.'],
+    cwd: path.join(repoRoot, 'uni-image-cropper'),
+    env: {
+      ...process.env,
+      APPDATA: isolatedProfile,
+      LOCALAPPDATA: isolatedProfile,
+      ELECTRON_DISABLE_SECURITY_WARNINGS: 'true'
+    },
+    timeout: 60_000
+  })
+
+  try {
+    const page = await app.firstWindow()
+    await expect(page.getByRole('heading', { name: '院校图片裁切工具' })).toBeVisible({ timeout: 30_000 })
+    await expect(page.locator('#steps')).toBeVisible()
+    await page.waitForTimeout(500)
+    await capture(page, 'university-image-cropper')
   } finally {
     await app.close()
     fs.rmSync(isolatedProfile, { recursive: true, force: true })
