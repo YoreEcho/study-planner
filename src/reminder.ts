@@ -97,8 +97,13 @@ async function syncTheme(): Promise<void> {
 const LEFT_COL_W = 84
 /** 卡片上下外边距合计 19px + 上下边框 2px = REMINDER_CARD_PAD(21) */
 const CARD_MARGIN = '10px 10px 9px 10px'
-/** 右栏关闭 × 的点击热区（px） */
-const CLOSE_BOX = 20
+/**
+ * 右栏关闭 × 的点击热区（px）。
+ * 20px 在高 DPI（125% / 150%）下缩到掌心只有十几像素，按不中；
+ * 与 --hit-min(28px) 对齐。视觉上的 ✕ 仍按原位置居中，热区向外扩 4px 不外溢：
+ * top/right 从 6 收到 2，抵消一半的扩张，字形位置与原先一致。
+ */
+const CLOSE_BOX = 28
 /** 右栏为关闭 × 预留的右侧内边距（px） */
 const CLOSE_GUTTER = 28
 
@@ -132,7 +137,8 @@ function createCloseButton(payloadId: string): HTMLButtonElement {
   btn.title = '关闭'
   btn.setAttribute('aria-label', '关闭提醒')
   btn.style.cssText = `
-    position:absolute; top:6px; right:6px; width:${CLOSE_BOX}px; height:${CLOSE_BOX}px;
+    position:absolute; top:2px; right:2px; width:${CLOSE_BOX}px; height:${CLOSE_BOX}px;
+    display:flex; align-items:center; justify-content:center;
     background:transparent; border:none; color:var(--rm-close); cursor:pointer;
     font-size:14px; line-height:1; padding:0; border-radius:4px;
   `

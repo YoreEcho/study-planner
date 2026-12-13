@@ -825,7 +825,8 @@ function App(): JSX.Element {
         <div className="wg-empty">
           <div className="ic">◔</div>
           <div className="t">今日暂无安排</div>
-          <div className="s">点下方按钮快速添加一条</div>
+          {/* 说清是哪个按钮：挂件底部还有一个「开始专注」，只说「下方按钮」会指错 */}
+          <div className="s">点下方「＋ 快捷添加」记一条</div>
         </div>
       )
     }
