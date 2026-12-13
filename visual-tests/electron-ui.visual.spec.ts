@@ -50,8 +50,27 @@ test('capture the desktop UI screens', async () => {
       await expect(nav).toHaveAttribute('aria-current', 'page')
       await page.waitForTimeout(150)
       await capture(page, `settings-${String(index + 1).padStart(2, '0')}-${pane}`)
+      const content = page.locator('.settings-dialog .content')
+      const metrics = await content.evaluate((el) => ({ height: el.clientHeight, scrollHeight: el.scrollHeight }))
+      if (metrics.scrollHeight > metrics.height + 80) {
+        for (const [position, ratio] of [['middle', 0.5], ['bottom', 1]] as const) {
+          await content.evaluate((el, value) => { el.scrollTop = (el.scrollHeight - el.clientHeight) * value }, ratio)
+          await page.waitForTimeout(100)
+          await capture(page, `settings-${String(index + 1).padStart(2, '0')}-${pane}-${position}`)
+        }
+        await content.evaluate((el) => { el.scrollTop = 0 })
+      }
     }
     await page.getByRole('button', { name: '关闭' }).click()
+
+    await page.getByRole('button', { name: /新建计划/ }).click()
+    await expect(page.getByRole('heading', { name: '新建条目' })).toBeVisible()
+    await capture(page, 'plan-create-weekly-default')
+    await page.getByRole('button', { name: '保存', exact: true }).click()
+    await capture(page, 'plan-create-validation-errors')
+    await page.getByText('仅一次', { exact: true }).click()
+    await capture(page, 'plan-create-once-date')
+    await page.keyboard.press('Escape')
 
     await page.getByRole('button', { name: '导入课表' }).click()
     await expect(page.getByText('导入课表 · 结构化解析')).toBeVisible()
@@ -75,6 +94,16 @@ test('capture the desktop UI screens', async () => {
     await widget.waitForLoadState('domcontentloaded')
     await widget.waitForTimeout(600)
     await capture(widget, 'desktop-widget')
+    await widget.getByRole('button', { name: /快捷添加/ }).click()
+    await widget.waitForTimeout(150)
+    await capture(widget, 'desktop-widget-quick-add')
+    await widget.keyboard.press('Escape')
+    const collapse = widget.getByRole('button', { name: '折叠挂件' })
+    if (await collapse.isVisible().catch(() => false)) {
+      await collapse.click()
+      await widget.waitForTimeout(450)
+      await capture(widget, 'desktop-widget-collapsed')
+    }
 
     await app.evaluate(({ BrowserWindow }) => {
       const reminder = BrowserWindow.getAllWindows().find((candidate) => candidate.webContents.getURL().includes('reminder.html'))
