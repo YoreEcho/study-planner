@@ -1046,15 +1046,23 @@ const App: React.FC = () => {
           onClose={() => setSettingsOpen(false)}
           maxWidth="xl"
           fullWidth
-          slotProps={{ paper: { sx: { height: '88vh' } } }}
+          slotProps={{ paper: { className: 'settings-dialog', sx: { height: '88vh' } } }}
         >
-          <DialogTitle>设置</DialogTitle>
+          {/* 工具栏（macOS 设置窗口形态）：13px 窗口名 + 右侧「关闭」；
+              原先底部 DialogActions 的蓝字按钮浮在半透明纸上，是「不好看」的主要来源之一。 */}
+          <DialogTitle className="set-toolbar">
+            <span className="tt">设置</span>
+            <span className="sp" />
+            <Button size="small" className="set-close" onClick={() => setSettingsOpen(false)}>
+              关闭
+            </Button>
+          </DialogTitle>
           {/* ★★ Paper 高度只给到 Dialog 一层，DialogContent 内还有一层内容区。
               这层必须 display:flex + flexDirection:column，否则子元素 .v3-settings
               的 flex:1 没有参照系，高度约束落空（这正是 v3-settings 双重算高的根因）。
               同时关掉 DialogContent 自带的 overflow:auto —— 滚动已由
               .v3-settings 内部各页签负责，外层再滚会出现双滚动条。 */}
-          <DialogContent dividers sx={{ p: 0, display: 'flex', flexDirection: 'column', minHeight: 0, overflow: 'hidden' }}>
+          <DialogContent sx={{ p: 0, display: 'flex', flexDirection: 'column', minHeight: 0, overflow: 'hidden' }}>
             <SettingsView
               settings={settings}
               onRefresh={refreshAll}
@@ -1063,9 +1071,6 @@ const App: React.FC = () => {
               focusSection={settingsSection}
             />
           </DialogContent>
-          <DialogActions>
-            <Button onClick={() => setSettingsOpen(false)}>关闭</Button>
-          </DialogActions>
         </Dialog>
 
         {/* ===== 导入日程向导 ===== */}
