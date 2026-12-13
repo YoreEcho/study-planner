@@ -41,6 +41,11 @@
 .glass-light { --glass-bg-rgb: 255, 255, 255; }
 .glass-dark  { --glass-bg-rgb: 17, 24, 39; }
 
+/* 兜底：MUI Dialog / Drawer 会 portal 到 <body>，不在 .glass-light 作用域内。
+   把浅色基准放到 :root，保证 apple.css 里 `--lg-fill(-strong)` 的
+   rgba(var(--glass-bg-rgb), …) 在任何挂载点都能解析（否则弹窗会退成透明底）。 */
+:root { --glass-bg-rgb: 255, 255, 255; }
+
 /* =============================================================
  * V3 T04 · 毛玻璃模糊强度可覆写（UiPrefs.blurPx）
  *

@@ -252,3 +252,46 @@ export function resolveBrand(brand: BrandTheme | null | undefined): ResolvedBran
 
   return { primary, secondary, accent, tint, deep, isFallback }
 }
+
+/**
+ * WCAG 2.1 相对亮度（sRGB 先线性化再加权）。
+ * 非法颜色返回 0（黑），调用方一律与 contrastRatio 一起用，不单独当颜色使用。
+ */
+export function relativeLuminance(hex: unknown): number {
+  const c = parseHex(hex)
+  if (!c) return 0
+  const lin = (v: number): number => {
+    const s = v / 255
+    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4
+  }
+  return 0.2126 * lin(c.r) + 0.7152 * lin(c.g) + 0.0722 * lin(c.b)
+}
+
+/** WCAG 2.1 对比度（1–21，越大越清晰）。只用于判定，不参与配色生成 */
+export function contrastRatio(a: unknown, b: unknown): number {
+  const la = relativeLuminance(a)
+  const lb = relativeLuminance(b)
+  const hi = Math.max(la, lb)
+  const lo = Math.min(la, lb)
+  return Number(((hi + 0.05) / (lo + 0.05)).toFixed(2))
+}
+
+/**
+ * 从候选前景色里挑第一个达到 `min` 对比度的；都不达标时取对比度最高的那个。
+ * 用于「品牌色深浅不定，但小字必须可读」的场景（如提醒窗左栏浅色小字）。
+ */
+export function pickContrasting(candidates: unknown[], bg: unknown, min: number): string {
+  const valid = candidates.filter(isHexColor)
+  if (valid.length === 0) return FALLBACK_BRAND
+  let best = valid[0]
+  let bestRatio = -1
+  for (const c of valid) {
+    const r = contrastRatio(c, bg)
+    if (r >= min) return c
+    if (r > bestRatio) {
+      bestRatio = r
+      best = c
+    }
+  }
+  return best
+}

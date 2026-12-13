@@ -175,7 +175,8 @@
  * 把 study-planner-UI-gallery.html 展示的苹果液态玻璃语言落到真实组件。
  * 依据 apple-design skill › materials.md / liquid-glass.md：
  *   · 玻璃只进功能层：标题栏、工具栏、分段控件、弹窗；
- *   · 内容层（卡片 / 课表 / 列表）保持不透明，保住阅读对比度；
+ *   · 内容层（卡片 / 课表 / 列表）不做重模糊，只用较高不透明度（86%）的浅玻璃，
+ *     保住阅读对比度；
  *   · 固定浅色（用户决策），不再提供深浅模式切换。
  *
  * ⚠️ 变量写在 :root 而不是 .glass-light：MUI Dialog 会 portal 到 <body>，
@@ -184,12 +185,16 @@
  *    不是 Apple 官方发布值。
  * ============================================================= */
 :root {
-  --lg-fill: rgba(255, 255, 255, 0.72);
-  --lg-fill-strong: rgba(255, 255, 255, 0.86);
+  /* ★ 功能层玻璃与「卡片与背景」两个滑块同源（V4.x 修复）：
+     - 不透明度：0.72/0.86 ≈ 0.84 倍基准，0.86 即基准倍 —— 弹窗最实、工具栏次之；
+     - 模糊：24/14 ≈ 1.71 倍、28/14 = 2 倍基准，保持「弹窗 > 工具栏 > 卡片」的层级。
+     此前这四个值是写死字面量，导致滑块只改卡片、弹窗与操作条纹丝不动。 */
+  --lg-fill: rgba(var(--glass-bg-rgb, 255, 255, 255), calc(var(--glass-bg-alpha, 0.86) * 0.84));
+  --lg-fill-strong: rgba(var(--glass-bg-rgb, 255, 255, 255), var(--glass-bg-alpha, 0.86));
   --lg-border: rgba(255, 255, 255, 0.62);
   --lg-shadow: 0 12px 32px rgba(24, 24, 40, 0.13);
-  --lg-blur: 24px;
-  --lg-blur-strong: 28px;
+  --lg-blur: calc(var(--glass-blur-user, 14px) * 1.71);
+  --lg-blur-strong: calc(var(--glass-blur-user, 14px) * 2);
   --lg-saturate: 1.4;
   --lg-highlight: rgba(255, 255, 255, 0.32);
 }
