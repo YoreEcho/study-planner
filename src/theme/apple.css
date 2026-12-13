@@ -769,15 +769,19 @@ html[data-reduce-transparency] .v3-titlebar {
      ④ 右栏略收窄，把宽度让给「今日安排」。
    ========================================================================== */
 
-/* --- ① 标题栏：浅色功能层，深色文字 --- */
+/* --- ① 标题栏：浅色功能层，深色文字 ---
+   注：本规则在级联上晚于 `.v3-titlebar` 的暗色品牌玻璃基线，属**有意的方向覆盖**
+   （任务书要求把品牌色从大面积背景退回按钮/选中态）。但「玻璃强度跟随滑块」
+   这一条是上一轮成果，不能被一起废掉 —— 故模糊/饱和度仍取滑块派生的 --lg-blur /
+   --lg-saturate，只把底色与文字色换掉。 */
 .v3-titlebar {
   height: 40px;
   flex: 0 0 40px;
   background: color-mix(in srgb, var(--card) 84%, transparent);
   color: var(--ink);
   border-bottom: 1px solid var(--line);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
-  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
 }
 .v3-titlebar .tb-motto {
@@ -1106,12 +1110,12 @@ html[data-reduce-transparency] .v3-titlebar {
    ③ 底部状态栏降密度，不再与左侧页脚重复版本信息。
    ========================================================================== */
 
-/* ① 设置行的说明文字：12px muted → 13px 次级墨色。
-   实测 #6e6e73 在 12px 下虽然刚过 AA（4.75:1），但作为规则说明读起来发虚。 */
-.set-row .lb .d {
-  font-size: var(--fs-base);
-  color: var(--ink-2);
-}
+/* ① 设置行的说明文字：只提对比度，不动字号。
+   —— 字号归设置窗口层（`.settings-dialog .set-row .lb .d` 12px，属 macOS「系统设置」
+      的 11–12px 次级文字尺度）；这里若再声明 font-size，会因作用域少一级而被静默压掉，
+      变成「写了不生效」的假修复。真正的问题是 --muted(#6e6e73) 在 12px 下发虚，
+      故只把颜色提到二级墨色。 */
+.set-row .lb .d { color: var(--ink-2); }
 .set-row .lb .d + .d { margin-top: 6px; }
 
 /* ② 可折叠的「数据口径」：与裁切工具、导入流程共用同一套折叠语言 */
@@ -1171,20 +1175,7 @@ html[data-reduce-transparency] .v3-titlebar {
 /* 折叠体内第一行不再需要上分隔线（外层已有 border-top） */
 .set-fold-body .set-row:first-child { border-top: 0; }
 
-/* ③ 状态栏：单行、低密度。版本号已由左侧导航页脚承担，此处不重复。 */
-.statusbar {
-  min-height: 30px;
-  padding: 0 14px;
-  font-size: var(--fs-sm);
-  color: var(--ink-2);
-  gap: 8px;
-}
+/* ③ 状态栏：密度已由设置窗口层处理（`.settings-dialog .statusbar` 30px / 11px /
+   透明底，且左侧导航页脚才有版本号）。这里不再另立一套 min-height 与字号，
+   只补一条它没覆盖的防守：小圆点在长文案旁会被 flex 压扁。 */
 .statusbar .dot { flex: 0 0 auto; }
-
-/* 内嵌卡片（学期设置）不能裁掉浮动标签：
-   内层 MuiPaper 带 overflow:hidden 且顶部内边距为 0，把「开学日期 / 学期周数」
-   两个 outline 输入框的浮动标签上半截切掉了（实测标签 y=426，卡片 y=435）。 */
-.set-embed > .MuiPaper-root,
-.set-embed .MuiCard-root {
-  overflow: visible !important;
-}
