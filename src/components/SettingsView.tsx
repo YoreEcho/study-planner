@@ -1341,11 +1341,9 @@ const SettingsView: React.FC<SettingsViewProps> = ({
           ))}
 
           <div className="nav-foot">
-            学习计划助手 {APP_VERSION_SHORT}
+            {APP_VERSION_LABEL}
             <br />
             纯本地离线运行 · 数据存于本机
-            <br />
-            院校数据版本 {libraryVersion ?? UNI_DATA_VERSION_FALLBACK}
           </div>
         </nav>
 
@@ -1736,7 +1734,9 @@ const SettingsView: React.FC<SettingsViewProps> = ({
               <div className="sec-t">
                 <span>{catalog ? catalog.uiCopy.switchTitle : '切换专业'}</span>
                 <span className="sp" />
-                <span className="sub">当前：{currentDiscipline?.name ?? '—'}</span>
+                {/* 不再重复「当前：xxx」：下方的下拉框已经显示了当前值，
+                    同一事实在一行里说两遍只会稀释标题。 */}
+                <span className="sub">只改院校库、前沿方向与配色</span>
               </div>
               <div className="panel">
                 {/* 当前专业（下拉：四个 enabled 专业，不用分段控件 —— 中文专业名过长会换行挤压） */}
@@ -1756,24 +1756,49 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                   </span>
                 </div>
 
-                {/* 收录口径：逐字取自 disciplines.json 的 rankingPolicy */}
-                <div className="set-row">
-                  <span className="lb">
-                    <span className="t">收录口径</span>
-                    <span className="d">{selectionText(catalog)}</span>
-                    <span className="d">{policyStatement(catalog)}</span>
-                  </span>
-                </div>
-
-                {/* 排名口径：仅在该学科缺 GRAS 时渲染（0839 / 0816 命中） */}
-                {disciplineGrasNotice ? (
-                  <div className="set-row">
-                    <span className="lb">
-                      <span className="t">排名口径</span>
-                      <span className="d">{disciplineGrasNotice}</span>
+                {/* 数据口径：默认折叠，只留一行摘要。
+                    原先「收录口径」是 15 行 11px 密集正文，直接摆在「当前专业」下拉旁边，
+                    把页面上唯一可操作的那一项压成了配角。依据仍逐字保留在折叠区内，不删。
+                    摘要里刻意不再复述版本号：本页下方已有院校库自己的
+                    「数据版本 / 榜单定稿 / 本机上次同步」取证行，
+                    而 libraryVersion 是「专业库快照」版本，两者并排只会让人分不清哪个是哪个。 */}
+                <details className="set-fold" data-fold="data-policy">
+                  <summary>
+                    <span className="ft">数据口径</span>
+                    <span className="fd">
+                      {currentDiscipline?.name ?? '当前专业'} · {universities.length} 所 · 收录、排名与排除规则
                     </span>
+                  </summary>
+                  <div className="set-fold-body">
+                    <div className="set-row tight">
+                      <span className="lb">
+                        <span className="t">专业库快照版本</span>
+                        <span className="d">
+                          {libraryVersion ?? UNI_DATA_VERSION_FALLBACK}
+                          ：当前专业的院校名单快照，与页面下方「院校库数据版本」指的是两份不同的文件。
+                        </span>
+                      </span>
+                    </div>
+
+                    <div className="set-row">
+                      <span className="lb">
+                        <span className="t">收录口径</span>
+                        <span className="d">{selectionText(catalog)}</span>
+                        <span className="d">{policyStatement(catalog)}</span>
+                      </span>
+                    </div>
+
+                    {/* 排名口径：仅在该学科缺 GRAS 时渲染（0839 / 0816 命中） */}
+                    {disciplineGrasNotice ? (
+                      <div className="set-row">
+                        <span className="lb">
+                          <span className="t">排名口径</span>
+                          <span className="d">{disciplineGrasNotice}</span>
+                        </span>
+                      </div>
+                    ) : null}
                   </div>
-                ) : null}
+                </details>
               </div>
             </div>
 
@@ -2177,46 +2202,61 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 <span className="sub">放假当日课程灰显留位、调休按指定星期上课；数据全部离线内置，可对单日手动调整</span>
               </div>
               <div className="panel">
+                {/* 一支摘要 + 一条折叠：数据版本、更新日期、覆盖年份、学期跨度原本是四行平铺，
+                    四个日期挤在同一层级，读的人分不清哪个是「关于假日的」、哪个是「关于学期的」。 */}
                 <div className="set-row tight">
                   <span className="lb">
-                    <span className="t">数据版本</span>
+                    <span className="t">节假日数据</span>
                     <span className="d">
                       {holiday?.version || '—'}
-                      {holiday?.updatedAt ? ` · 更新于 ${holiday.updatedAt}` : ''}
+                      {holiday?.updatedAt ? ` · 更新于 ${holiday.updatedAt}` : ''} · 每个学期只用本机内置的一份
                     </span>
                   </span>
                   <span className="ctl">
                     <span className="badge tint">离线内置</span>
                   </span>
                 </div>
-                <div className="set-row tight">
-                  <span className="lb">
-                    <span className="t">官方来源</span>
-                    <span className="d">{holiday?.source || '—'}</span>
-                  </span>
-                  <span className="ctl">
-                    <Button
-                      size="small"
-                      variant="outlined"
-                      onClick={() => {
-                        void uniOpenLink('https://www.gov.cn/zhengce/content/202511/content_7048000.htm').catch((err) => {
-                          onSnackbar(`打开通知原文失败：${ipcErrorMessage(err)}`, 'error')
-                        })
-                      }}
-                    >
-                      查看通知原文
-                    </Button>
-                  </span>
-                </div>
-                <div className="set-row tight">
-                  <span className="lb">
-                    <span className="t">已覆盖年份 / 学期跨度</span>
-                    <span className="d">
-                      已覆盖年份：{holiday?.coveredYears.join('、') || '—'} · 本学期跨度：{termBounds.start} ~{' '}
-                      {termBounds.end}
+
+                <details className="set-fold" data-fold="holiday-meta">
+                  <summary>
+                    <span className="ft">来源与覆盖范围</span>
+                    <span className="fd">
+                      {holiday?.coveredYears.join('、') || '—'} 年 · 本学期 {termBounds.start} ~ {termBounds.end}
                     </span>
-                  </span>
-                </div>
+                  </summary>
+                  <div className="set-fold-body">
+                    <div className="set-row tight">
+                      <span className="lb">
+                        <span className="t">官方来源</span>
+                        <span className="d">{holiday?.source || '—'}</span>
+                      </span>
+                      <span className="ctl">
+                        <Button
+                          size="small"
+                          variant="outlined"
+                          onClick={() => {
+                            void uniOpenLink('https://www.gov.cn/zhengce/content/202511/content_7048000.htm').catch(
+                              (err) => {
+                                onSnackbar(`打开通知原文失败：${ipcErrorMessage(err)}`, 'error')
+                              }
+                            )
+                          }}
+                        >
+                          查看通知原文
+                        </Button>
+                      </span>
+                    </div>
+                    <div className="set-row tight">
+                      <span className="lb">
+                        <span className="t">覆盖范围</span>
+                        <span className="d">
+                          已覆盖年份：{holiday?.coveredYears.join('、') || '—'} · 本学期跨度：{termBounds.start} ~{' '}
+                          {termBounds.end}
+                        </span>
+                      </span>
+                    </div>
+                  </div>
+                </details>
 
                 {holiday && holiday.fallbackYears.length > 0 ? (
                   <div style={{ marginTop: 6 }}>
@@ -2437,6 +2477,17 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 <span>图片署名与合规</span>
               </div>
               <div className="panel">
+                {/* 版本号归位到「关于」：这才是用户会来找版本的地方，
+                    此前它被塞在每页都可见的状态栏右端，属于用页脚重复页面内容。 */}
+                <div className="set-row tight">
+                  <span className="lb">
+                    <span className="t">应用版本</span>
+                    <span className="d">{APP_VERSION_LABEL} · 版本号取自安装包，不写死在界面里</span>
+                  </span>
+                  <span className="ctl">
+                    <span className="badge gray">{APP_VERSION_SHORT}</span>
+                  </span>
+                </div>
                 <div className="set-row">
                   <span className="lb">
                     <span className="t">图片来源署名（常开）</span>
@@ -2588,8 +2639,11 @@ const SettingsView: React.FC<SettingsViewProps> = ({
       </div>
 
       {/* ===================== 底部状态栏 ===================== */}
+      {/* 只留一句真正需要一直可见的规则说明：
+          「哪些改动即时生效、哪些必须点保存」——这决定用户会不会丢改动。
+          版本号与「纯本地离线」已由左侧导航页脚承担，此处不再重复。 */}
       <div className="statusbar">
-        <span className="dot" />
+        <span className="dot" aria-hidden="true" />
         {/*
           ★ 文案不能说「已自动保存」：本页存在**显式提交**控件 ——
           节次映射的增删行、节假日单日覆盖、学期设置都要点「保存」才落盘。
@@ -2597,9 +2651,6 @@ const SettingsView: React.FC<SettingsViewProps> = ({
           改为中性描述：说明「即时生效」的与「需点保存」的各是什么。
         */}
         <span>外观与开关即时生效；节次 / 节假日 / 学期等表格类改动需点各自「保存」</span>
-        <span className="sb-right">
-          {APP_VERSION_LABEL} · 纯本地离线运行
-        </span>
       </div>
     </div>
   )

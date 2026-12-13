@@ -1096,3 +1096,83 @@ html[data-reduce-transparency] .v3-titlebar {
 /* 背景图降为底纹：可读性优先于装饰 */
 .hero-identity.has-image .hero-img { opacity: 0.1; }
 .body-bg-veil { opacity: 0.86; }
+
+/* ============================================================================
+   第二阶段：设置窗口
+   ----------------------------------------------------------------------------
+   ① 说明文字不再用「极浅灰 + 小字号」——它承载的是规则（哪些生效、哪些要保存），
+      属正文级信息，不是装饰；
+   ② 长文口径折叠：默认只留一行摘要 + 数据版本；
+   ③ 底部状态栏降密度，不再与左侧页脚重复版本信息。
+   ========================================================================== */
+
+/* ① 设置行的说明文字：12px muted → 13px 次级墨色。
+   实测 #6e6e73 在 12px 下虽然刚过 AA（4.75:1），但作为规则说明读起来发虚。 */
+.set-row .lb .d {
+  font-size: var(--fs-base);
+  color: var(--ink-2);
+}
+.set-row .lb .d + .d { margin-top: 6px; }
+
+/* ② 可折叠的「数据口径」：与裁切工具、导入流程共用同一套折叠语言 */
+.set-fold {
+  border-top: 1px solid var(--line-2);
+  padding: 4px 0 2px;
+}
+.set-fold > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 8px 8px;
+  margin: 0 -8px;
+  border-radius: var(--r-sm);
+  transition: background-color var(--dur-fast) var(--ease);
+}
+.set-fold > summary::-webkit-details-marker { display: none; }
+.set-fold > summary::before {
+  content: "▸";
+  flex: 0 0 auto;
+  font-size: 9px;
+  line-height: 1;
+  color: var(--muted);
+  transform: translateY(-1px);
+  transition: transform var(--dur-fast) var(--ease);
+}
+.set-fold[open] > summary::before { transform: translateY(-1px) rotate(90deg); }
+.set-fold > summary:hover { background: var(--apple-fill); }
+.set-fold > summary:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.set-fold .ft {
+  flex: 0 0 auto;
+  font-size: var(--fs-base);
+  font-weight: 600;
+  color: var(--ink);
+}
+.set-fold .fd {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.set-fold-body { padding: 2px 0 8px; }
+/* 折叠体内第一行不再需要上分隔线（外层已有 border-top） */
+.set-fold-body .set-row:first-child { border-top: 0; }
+
+/* ③ 状态栏：单行、低密度。版本号已由左侧导航页脚承担，此处不重复。 */
+.statusbar {
+  min-height: 30px;
+  padding: 0 14px;
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+  gap: 8px;
+}
+.statusbar .dot { flex: 0 0 auto; }
+
+/* 内嵌卡片（学期设置）不能裁掉浮动标签：
+   内层 MuiPaper 带 overflow:hidden 且顶部内边距为 0，把「开学日期 / 学期周数」
+   两个 outline 输入框的浮动标签上半截切掉了（实测标签 y=426，卡片 y=435）。 */
+.set-embed > .MuiPaper-root,
+.set-embed .MuiCard-root {
+  overflow: visible !important;
+}
