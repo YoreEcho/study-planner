@@ -24,7 +24,9 @@ test('capture the desktop UI screens', async () => {
   })
 
   try {
-    const page = await app.firstWindow()
+    await expect.poll(async () => (await app.windows()).some((candidate) => candidate.url().includes('index.html')), { timeout: 30_000 }).toBe(true)
+    const page = (await app.windows()).find((candidate) => candidate.url().includes('index.html'))
+    if (!page) throw new Error('Main window was not created')
     await page.setViewportSize({ width: 1180, height: 760 })
     await expect(page.locator('.action-bar')).toBeVisible({ timeout: 30_000 })
     await page.waitForTimeout(800)
