@@ -126,3 +126,32 @@ export function todayScheduleRows(
     return am - bm
   })
 }
+
+/**
+ * 课程行的 id 前缀（`courseToPlanEntry` 写入 `course:<CourseEntry.id>`）。
+ *
+ * ⚠️ 为什么这里不用 `PlanEntry.type === 'course'` 判定课程行：
+ *    `type` 是**用户可选的语义分类**（EntryDialog / ImportWizard 的 TYPE_OPTIONS 都含
+ *    「课程」），用户手工新建一条「课程」类计划时 type 同样是 'course'，
+ *    但它并不来自课表、也不该点进课表，`id` 前缀才是「这一行是现算出来的课程行」的
+ *    唯一可靠标记。
+ *    因此把前缀收敛成常量 + 守卫，避免 `startsWith('course:')` 散落各处被写错。
+ */
+export const COURSE_ROW_PREFIX = 'course:'
+
+/** 该行是否由课表现算而来（点击应切到课程表，而不是进计划编辑） */
+export function isCourseRow(row: Pick<PlanEntry, 'id'>): boolean {
+  return row.id.startsWith(COURSE_ROW_PREFIX)
+}
+
+/**
+ * 今日日程行的分类计数（供左栏副标题使用）。
+ *
+ * 与面板渲染同源：`TodaySchedulePane` 渲染的就是 `todayScheduleRows()` 的返回值，
+ * 这里只是对同一数组做一次分组，避免「今日 0 项」下面还挂着一条课程行那种自相矛盾。
+ */
+export function countTodayRows(rows: PlanEntry[]): { course: number; plan: number } {
+  let course = 0
+  for (const r of rows) if (isCourseRow(r)) course += 1
+  return { course, plan: rows.length - course }
+}

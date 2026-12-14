@@ -254,7 +254,7 @@
    （见 SettingsView.tsx 的 SLIDER_META.disabledWhen）。
    ========================================================================== */
 @media (prefers-reduced-transparency: reduce) {
-  :is(.card, .cd-card, .glass-card, .action-bar, .seg, .MuiDialog-paper, .tt-zoom-dialog .MuiPaper-root) {
+  :is(.card, .cd-card, .glass-card, .action-bar, .seg, .MuiDialog-paper, .tt-zoom-dialog .MuiPaper-root, .mat-preview-card) {
     background: var(--card) !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
@@ -269,7 +269,7 @@
 }
 
 /* 应用内开关：属性在 <html> 上，故用 html[data-reduce-transparency] 前缀 */
-html[data-reduce-transparency] :is(.card, .cd-card, .glass-card, .action-bar, .seg, .MuiDialog-paper, .tt-zoom-dialog .MuiPaper-root) {
+html[data-reduce-transparency] :is(.card, .cd-card, .glass-card, .action-bar, .seg, .MuiDialog-paper, .tt-zoom-dialog .MuiPaper-root, .mat-preview-card) {
   background: var(--card) !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
@@ -291,7 +291,7 @@ html[data-reduce-transparency] .v3-titlebar {
 }
 
 @media (forced-colors: active) {
-  :is(.card, .cd-card, .glass-card, .v3-titlebar, .action-bar, .seg, .MuiDialog-paper, .tt-zoom-dialog .MuiPaper-root) {
+  :is(.card, .cd-card, .glass-card, .v3-titlebar, .action-bar, .seg, .MuiDialog-paper, .tt-zoom-dialog .MuiPaper-root, .mat-preview-card) {
     background: Canvas !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
@@ -361,11 +361,20 @@ html[data-reduce-transparency] .v3-titlebar {
   opacity: 0.45;
   cursor: not-allowed;
 }
+/* 值列：v3.css 给的是固定 52px，带「受限 / 已关闭」后缀时会把「24 px」拆成两行。
+   改为「至少 52px、按内容生长」，滑块是 flex:1 会自行让位。 */
+.settings-dialog .slider-row .vl {
+  flex: 0 0 auto;
+  min-width: 52px;
+  white-space: nowrap;
+}
 .slider-row .vl-off {
   margin-left: 6px;
   color: var(--muted);
   font-size: var(--fs-sm);
   font-weight: var(--fw-normal);
+  /* 「受限 / 已关闭」是两字后缀，列宽不够时不得折成竖排（实测被拆成「受」「限」两行） */
+  white-space: nowrap;
 }
 [data-pane-nav] .nav-item .ic {
   display: inline-flex;
@@ -491,7 +500,21 @@ html[data-reduce-transparency] .v3-titlebar {
   padding: 20px 24px 28px;
   background: transparent;
 }
-.settings-dialog .page { max-width: 720px; }
+/* 内容宽度：普通窗口按舒适阅读宽度居中；宽屏（弹窗被拉到接近全屏）时把内容放宽，
+   而不是继续钉在 720px 让右侧空出一大片。
+   —— 为什么不直接放开到 100%：设置页正文是成段的规则说明，
+      行宽超过约 90 个汉字就会「换行找不到下一行」；此处以 1000px 封顶（约 60–70 汉字/行），
+      余下空间用左右对称的外边距吸收，视觉上是一栏居中内容，而不是靠左的窄条。 */
+.settings-dialog .page {
+  max-width: 720px;
+  margin-inline: auto;
+}
+@media (min-width: 1180px) {
+  .settings-dialog .page { max-width: 860px; }
+}
+@media (min-width: 1440px) {
+  .settings-dialog .page { max-width: 1000px; }
+}
 .settings-dialog .page-hd { margin-bottom: 18px; }
 .settings-dialog .page-hd h2 {
   font-size: 22px;
@@ -753,3 +776,308 @@ html[data-reduce-transparency] .v3-titlebar {
 .settings-dialog .MuiCheckbox-root { padding: 4px; color: var(--muted); }
 .settings-dialog .MuiCheckbox-root svg { width: 16px; height: 16px; }
 .settings-dialog .MuiCheckbox-root.Mui-checked { color: var(--brand); }
+
+
+/* ==========================================================================
+   2026-12-13 · 主页层级重构（Apple HIG：layout › Visual hierarchy / branding）
+   --------------------------------------------------------------------------
+   截图实测（1180×760，真实 Electron）：
+     · .hero 182px（clamp 26vh），首屏 24% 被院校海报占据；
+     · .col-left 468px 高，仅 1 条日程 → 约 380px 空白；
+     · 标题栏与 hero 两块高饱和品牌色上下叠加，日程卡反而最轻。
+   本层只做「层级与材质」，不动业务组件结构：
+     ① 标题栏 → 浅色工具栏（品牌色退回按钮/选中态）；
+     ② hero → 104–132px 身份区；品牌色只在徽章与主按钮出现；
+     ③ 空状态 → 居中的下一步动作，而不是一句灰字 + 大片空白；
+     ④ 右栏略收窄，把宽度让给「今日安排」。
+   ========================================================================== */
+
+/* --- ③ 空状态：给出下一步 --- */
+.sched-empty-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 100%;
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--muted);
+}
+.sched-empty-ic { color: var(--line-4); margin-bottom: 2px; }
+.sched-empty-title { font-size: var(--fs-lg); font-weight: 600; color: var(--ink); }
+.sched-empty-desc {
+  margin: 0;
+  max-width: 360px;
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: var(--muted);
+}
+.sched-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+/* 次级入口：与主按钮同排但不抢视觉权重（无边框、品牌色文字）。
+   与顶部操作条的「导入课表」是同一个动作，故文案以「或」承接主按钮。 */
+.sched-empty-link {
+  height: 30px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--brand);
+  font-family: var(--font);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+.sched-empty-link:hover { background: var(--brand-tint); }
+.sched-empty-link:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.tt-empty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border-radius: var(--r-sm);
+  background: var(--apple-fill);
+}
+.tt-empty-text { font-size: var(--fs-sm); color: var(--ink-2); }
+.cd-empty { padding: 8px 2px 2px; }
+.cd-empty-title { font-size: var(--fs-md); font-weight: 600; color: var(--ink-2); }
+.cd-empty-desc { margin-top: 2px; font-size: var(--fs-sm); color: var(--muted); line-height: 1.55; }
+
+/* --- ④ 右栏收窄，宽度让给日程；卡片内边距略增 --- */
+.col-right { flex: 0 0 clamp(300px, 30%, 372px); }
+.col-left { padding: 16px 10px 16px 16px; }
+.col-right { padding: 16px 16px 16px 10px; }
+
+/* --- 留白的落点：列表底部的「再加一条」与添加日子 --- */
+.sched-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 100%;
+}
+.sched-add-row {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 38px;
+  margin-bottom: 2px;
+  border: 1px dashed var(--line);
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--brand);
+  font-family: var(--font);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+.sched-add-row:hover { border-color: var(--brand); background: var(--brand-tint); }
+.sched-add-row:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+/* 倒计日：添加行吸底，中间的空白成为「列表还能长」的暗示，而不是卡片漏了一块。
+   高度链必须是 .card-bd(定高) → .cd-root(100%) → .cd-wrap(flex:1) → .cd-add(margin-top:auto)；
+   旧写法直接给 .cd-wrap 设 min-height:100%，但它的父级是高度 auto 的匿名 Box，
+   百分比 min-height 在 auto 容器上不生效，按钮因此停在半空（实测差 91px）。 */
+.card-bd .cd-root { height: 100%; display: flex; flex-direction: column; min-height: 0; }
+.card-bd .cd-root > .cd-wrap { flex: 1 1 auto; min-height: 0; }
+.cd-wrap .cd-add { margin-top: auto; }
+
+
+/* ============================================================================
+   第二阶段：设置窗口
+   ----------------------------------------------------------------------------
+   ① 说明文字不再用「极浅灰 + 小字号」——它承载的是规则（哪些生效、哪些要保存），
+      属正文级信息，不是装饰；
+   ② 长文口径折叠：默认只留一行摘要 + 数据版本；
+   ③ 底部状态栏降密度，不再与左侧页脚重复版本信息。
+   ========================================================================== */
+
+/* ① 设置行的说明文字：只提对比度，不动字号。
+   —— 字号归设置窗口层（`.settings-dialog .set-row .lb .d` 12px，属 macOS「系统设置」
+      的 11–12px 次级文字尺度）；这里若再声明 font-size，会因作用域少一级而被静默压掉，
+      变成「写了不生效」的假修复。真正的问题是 --muted(#6e6e73) 在 12px 下发虚，
+      故只把颜色提到二级墨色。 */
+.set-row .lb .d { color: var(--ink-2); }
+.set-row .lb .d + .d { margin-top: 6px; }
+
+/* ② 可折叠的「数据口径」：与裁切工具、导入流程共用同一套折叠语言 */
+.set-fold {
+  border-top: 1px solid var(--line-2);
+  padding: 4px 0 2px;
+}
+.set-fold > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 8px 8px;
+  margin: 0 -8px;
+  border-radius: var(--r-sm);
+  transition: background-color var(--dur-fast) var(--ease);
+}
+.set-fold > summary::-webkit-details-marker { display: none; }
+.set-fold > summary::before {
+  content: "▸";
+  flex: 0 0 auto;
+  font-size: 9px;
+  line-height: 1;
+  color: var(--muted);
+  transform: translateY(-1px);
+  transition: transform var(--dur-fast) var(--ease);
+}
+.set-fold[open] > summary::before { transform: translateY(-1px) rotate(90deg); }
+.set-fold > summary:hover { background: var(--apple-fill); }
+.set-fold > summary:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.set-fold .ft {
+  flex: 0 0 auto;
+  font-size: var(--fs-base);
+  font-weight: 600;
+  color: var(--ink);
+}
+.set-fold .fd {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+/* 摘要行右端的版本尾标：不参与换行竞争（nowrap），等宽数字避免版本号抖动时宽度跳变 */
+.set-fold .fv {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+/* 展开后折叠体内已有「专业库快照版本」整行（还带解释），
+   摘要尾标同时隐藏，避免同一屏把同一个版本号念两遍。
+   注：隐藏只让 .fd 的剩余宽度变大，文本左对齐，不产生可见重排。 */
+.set-fold[open] > summary .fv { display: none; }
+.set-fold-body { padding: 2px 0 8px; }
+/* 折叠体内第一行不再需要上分隔线（外层已有 border-top） */
+.set-fold-body .set-row:first-child { border-top: 0; }
+
+/* ③ 状态栏：密度已由设置窗口层处理（`.settings-dialog .statusbar` 30px / 11px /
+   透明底，且左侧导航页脚才有版本号）。这里不再另立一套 min-height 与字号，
+   只补一条它没覆盖的防守：小圆点在长文案旁会被 flex 压扁。 */
+.statusbar .dot { flex: 0 0 auto; }
+
+/* ============================================================================
+   材质可见性修复（2026-12-14）
+   ----------------------------------------------------------------------------
+   用户反馈：设置页拖「卡片不透明度 / 毛玻璃模糊强度」，关掉设置页后主界面看不出变化。
+   实测（真实 Electron + CDP）后发现两条独立成因：
+
+   ① 系统级无障碍降级（本机命中）：Windows「透明效果」关闭 → EnableTransparency=0
+      → Chromium 报 prefers-reduced-transparency: reduce → 上方那条降级规则把
+      .card 钉成 var(--card) 实底并清掉 backdrop-filter。滑块因此**必然**空转。
+      行为本身正确，缺的是告知：见 SettingsView 的 .set-note 与档位后缀「受限」。
+   ② 主界面背景遮罩过实：.body-bg-veil 的 0.72 只让 28% 图像透过，
+      卡片再叠 55% 白，背后参照物几乎消失 → 透明与模糊都无从对比。
+      遮罩值在 v3.css 里下调，本文件只补卡片侧的 saturate，让透过来的图像保持彩度。
+
+   以下两条只服务于「预览」与「告知」，不改任何主界面布局。
+   ========================================================================== */
+
+/* ⚠️ 预览的降级**不再单独写一份**（2026-12-14 修复）：
+   这里原本有三小段独立的 `.mat-preview-card` 降级覆盖（各自声明 background + 清空
+   backdrop-filter），而 `.mat-preview-card` 的基础样式（含 background + backdrop-filter）
+   写在本节**更靠后**处，同特异性、后出现者胜 —— 结果系统降级与高对比两条被基础样式直接压掉：
+   主界面卡片已变实底，预览却仍是毛玻璃（应用内开关那条因多一个 html 属性前缀特异性更高，侥幸活着）。
+   修法不是挪顺序（顺序会随下次编辑再被破坏），而是把 `.mat-preview-card` 直接并进
+   上面三条降级规则的 `:is()` 列表 —— 与 `.card` 共用同一条声明、同一个 `!important`，
+   从根上消除漂移。 */
+
+/* 设置页内的行内警示（系统透明/高对比生效时）：
+   macOS 的设置里这类「当前状态 + 去处」是带底色的一小段，不是一句灰色小字。 */
+.settings-dialog .set-note {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 10px 0 4px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: color-mix(in srgb, #ff9f0a 9%, transparent);
+  border: 1px solid color-mix(in srgb, #ff9f0a 26%, transparent);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.settings-dialog .set-note b { font-size: 12px; font-weight: 600; color: var(--ink); }
+.settings-dialog .set-note span { color: var(--ink-2); }
+
+/* 材质预览：把「卡片 / 变量 / 背后的图」这三件事缩到 150px 高的一小块里。
+   卡片本体读的是与 .card 完全相同的两个变量；变量在弹窗作用域里不存在（
+   弹窗 portal 到 body，不在 .glass-light 子树内），故在此按同一定义补出派生值。 */
+.mat-preview {
+  --glass-bg: rgba(var(--glass-bg-rgb), var(--glass-bg-alpha, 0.55));
+  --glass-blur: var(--glass-blur-user, 14px);
+  position: relative;
+  height: 150px;
+  margin-top: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--set-line);
+  overflow: hidden;
+  isolation: isolate;
+}
+/* 示例背景：几何色块 + 细纹，保证任何 blur 档位都有可比较的边缘 */
+.mat-preview-scene {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.5) 0 6px, rgba(255, 255, 255, 0) 6px 12px),
+    linear-gradient(120deg, #1f6feb 0%, #3aa0ff 38%, #7ad1c8 68%, #ffb347 100%);
+}
+.mat-preview-scene .p1,
+.mat-preview-scene .p2,
+.mat-preview-scene .p3 {
+  position: absolute;
+  border-radius: 50%;
+  mix-blend-mode: soft-light;
+}
+.mat-preview-scene .p1 { width: 120px; height: 120px; left: -20px; top: 46px; background: #ff375f; }
+.mat-preview-scene .p2 { width: 96px; height: 96px; right: 24px; top: -18px; background: #30d158; }
+.mat-preview-scene .p3 { width: 150px; height: 150px; right: -40px; bottom: -60px; background: #bf5af2; }
+.mat-preview-card {
+  position: absolute;
+  inset: 26px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding: 12px 14px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--glass-bg);
+  /* 与 v3.css `.card` **逐字相同**的滤镜（含 saturate）：
+     只写 blur 时预览偏灰、主界面偏彩，同一档位看起来像两种材质。
+     共用变量 `--glass-blur` 由 .mat-preview 在本作用域内补出，与 .card 同源。 */
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.35);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.35);
+  box-shadow: var(--shadow-card);
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.mat-preview-card b { font-size: 13px; font-weight: 600; }
+.mat-preview-card .ln { color: var(--ink-2); }
+.mat-preview-card .dim { color: var(--muted); font-size: 11.5px; }
+.mat-preview-cap {
+  margin-top: 6px;
+  padding: 0 2px;
+  font-size: 11.5px;
+  color: var(--muted);
+}

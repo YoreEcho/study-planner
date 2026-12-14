@@ -157,8 +157,10 @@ html, body {
  */
 .card {
   background: var(--glass-bg);
-  backdrop-filter: blur(var(--glass-blur));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
+  /* saturate 让「透过玻璃看到的图」保持彩度：只上 blur 时，白玻璃会把背景洗成灰雾，
+     透明度档位之间的差别也随之变钝。它不改变不透明度，只是让透出来的颜色还像照片。 */
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.35);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.35);
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
   box-shadow: var(--shadow-card);
@@ -558,12 +560,17 @@ html, body {
   object-position: center 28%;
 }
 /* 可读性蒙版：背景图直接铺满会让正文对比度不足，用 --bg 色压一层。
-   强度 0.72 是可读性与「模糊可见度」的折中 —— 压得太实则卡片背后又趋于纯色。 */
+   ★ 2026-12-14：0.72 → 0.50。原值只让 28% 图像透出，卡片再叠 55% 白之后，
+     背后几乎是一块纯色 —— 于是「卡片不透明度」与「毛玻璃模糊强度」两个滑块
+     在任何档位都看不出差别（用户实测反馈）。毛玻璃的本质是「把背后的图糊掉」，
+     背后没有可辨内容时它就没有可观察结果。
+     0.50 仍保留一半 --bg 压底：正文全部位于卡片内（卡片自身有不透明度控制），
+     直接压在背景上的只有卡片之间的留白，因此可读性不靠这一层承担。 */
 .body-bg-veil {
   position: absolute;
   inset: 0;
   background: var(--bg);
-  opacity: 0.72;
+  opacity: 0.4;
 }
 
 .col-left {

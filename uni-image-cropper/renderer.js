@@ -38,7 +38,10 @@
     cropInfo: $('cropInfo'),
     plateBig: $('plateBig'),
     plateBigImg: $('plateBigImg'),
+    plateSmall: $('plateSmall'),
     plateSmallImg: $('plateSmallImg'),
+    pvNote: $('pvNote'),
+    saveReason: $('saveReason'),
     maskVal: $('maskVal'),
     maskRange: $('maskRange'),
     widthVal: $('widthVal'),
@@ -121,6 +124,9 @@
     applyMaskStrength()
     syncPreviewWidth()
     resizeCanvas()
+    // 启动即渲染一次预览空态：占位文案与实际「有没有图」必须来自同一处判断，
+    // 否则 HTML 写死的占位文案会和真实状态分叉。
+    updatePreviews()
   }
 
   async function refreshStatus() {
@@ -677,11 +683,58 @@ for (const li of el.uniList.children) {
     return cv.toDataURL(mime, quality)
   }
 
+  /**
+   * 预览容器三态：empty / ready / error。
+   * - empty：没有图（启动时、或换院校后尚无图）→ 隐藏 <img>，只显示设计过的占位图形；
+   * - ready：有真实裁切结果 → 显示 <img>；
+   * - error：有 src 但解码/加载失败 → 同样回落到占位，并让占位文案说明失败原因，
+   *          绝不把浏览器的破图图标和裸露 alt 文本丢给用户。
+   * 只操作 data-pv 与 src 属性，不参与任何裁切/保存逻辑。
+   */
+  function setPreviewState(node, next, img) {
+    if (!node) return
+    const prev = node.dataset.pv
+    if (prev === next) return
+    node.dataset.pv = next
+    if (next !== 'ready' && img) {
+      // 清空 src：否则换院校 / 换图后仍会显示上一张的残留画面
+      img.removeAttribute('src')
+    }
+  }
+
+  /** 三处预览共用的错误回落：有 src 才可能 error，空态不算错 */
+  function wirePreviewError(img, node) {
+    if (!img || !node) return
+    img.addEventListener('error', () => {
+      if (img.getAttribute('src')) setPreviewState(node, 'error', img)
+    })
+    img.addEventListener('load', () => {
+      if (img.getAttribute('src')) setPreviewState(node, 'ready', null)
+    })
+  }
+  wirePreviewError(el.plateBigImg, el.plateBig)
+  wirePreviewError(el.plateSmallImg, el.plateSmall)
+  wirePreviewError(el.heroImg, el.heroPreview)
+
   function updatePreviews() {
     const has = !!state.bitmap
 
-    // ① 圆形预览（校徽）
-    if (has) {
+    // ① 圆形预览（校徽）—— 无图时统一回落到占位，不能留一个空 <img>
+    setPreviewState(el.plateBig, has ? 'ready' : 'empty', el.plateBigImg)
+    setPreviewState(el.plateSmall, has ? 'ready' : 'empty', el.plateSmallImg)
+    // ② 实际效果预览（背景）
+    setPreviewState(el.heroPreview, has ? 'ready' : 'empty', el.heroImg)
+
+    if (el.pvNote) {
+      el.pvNote.dataset.tone = has ? 'ready' : 'empty'
+      el.pvNote.textContent = has
+        ? `已载入：${state.srcName || '当前图片'} · 导出仍为 512×512 方形 PNG（保留透明通道，不铺底）`
+        : '未载入图片 · 选中院校后点「选择图片…」，或把图片拖进中间画布'
+    }
+
+    if (!has) return
+
+    {
       const url = renderCropToDataURL(256, 256, null, 'image/png')
       if (el.plateBigImg.getAttribute('src') !== url) {
         el.plateBigImg.src = url
@@ -689,8 +742,7 @@ for (const li of el.uniList.children) {
       }
     }
 
-    // ② 实际效果预览（背景）
-    if (has) {
+    {
       const url = renderCropToDataURL(1180, 268, '#fff', 'image/jpeg', 0.85)
       if (el.heroImg.getAttribute('src') !== url) el.heroImg.src = url
     }
@@ -967,6 +1019,13 @@ if (file.type && !file.type.startsWith('image/')) {
     // 无图时禁用「重置裁切框」
     el.btnReset.disabled = !hasImg
     el.btnSave.disabled = !(hasImg && hasUni)
+    // 禁用必须给出原因：只把按钮调淡说明不了「为什么点不动」
+    const reason = !hasUni ? '先在左侧选一所院校' : !hasImg ? '载入一张图片后即可保存' : ''
+    el.btnSave.title = reason
+    if (el.saveReason) {
+      el.saveReason.textContent = reason
+      el.saveReason.hidden = !reason
+    }
     // 「自动框选」仅在载入图片且处于校徽模式时可用（输出恒为 1:1，背景模式不适用）
     el.btnAutoCrop.disabled = !hasImg || state.kind !== 'emblem'
     updateSteps()

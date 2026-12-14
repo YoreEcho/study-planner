@@ -78,7 +78,7 @@ import { fieldDirections as fallbackFieldDirections } from './data/fieldDirectio
 import { applyBrandTheme, createAppTheme, DEFAULT_RESOLVED_BRAND } from './theme/brand'
 import { applyUiPrefs } from './theme/uiPrefs'
 import { todayStr, formatChineseDate } from './lib/dateUtils'
-import { selectTodayPlans } from './lib/today'
+import { todayScheduleRows, countTodayRows } from './lib/courseSchedule'
 import { currentTermWeek, termWeekText } from './lib/termWeek'
 import { buildSchoolOptions } from './lib/schoolOptions'
 import { quoteOfDay, pickRandomExcept } from './data/quotes'
@@ -139,6 +139,19 @@ interface EntryDialogState {
  * 右栏三卡的固定顺序与滚轮阈值：已移至 src/lib/rightRail.ts（纯函数层，
  * 单测覆盖），此处仅 import 使用。顺序口径见该文件 docstring。
  */
+
+/**
+ * 左栏副标题的计数文案（纯展示，不参与任何数据推导）。
+ * 口径 = 面板实际渲染的行：课程按「节」、计划按「项」，两者都不为空时并列，
+ * 避免出现「今日 0 项」却仍列着一条课程行的矛盾。
+ */
+function todayCountText(courseCount: number, planCount: number): string {
+  if (courseCount === 0 && planCount === 0) return '今天没有安排'
+  const parts: string[] = []
+  if (courseCount > 0) parts.push(`${courseCount} 节课程`)
+  if (planCount > 0) parts.push(`${planCount} 项计划`)
+  return parts.join(' · ')
+}
 
 const App: React.FC = () => {
   // ===== 既有全局数据（计划/课程/日子/设置） =====
@@ -629,11 +642,24 @@ const App: React.FC = () => {
 
   // ===== 左栏标题文案 =====
   const holidayDays = useMemo(() => holiday?.days ?? {}, [holiday])
-  const todayPlansCount = useMemo(() => selectTodayPlans(plans, today, holidayDays).length, [
-    plans,
-    today,
-    holidayDays
-  ])
+  /**
+   * 副标题计数必须与面板实际渲染的行同源（todayScheduleRows 同时含今日计划与今日当周课程）。
+   * 旧实现只数 selectTodayPlans，导致「今日 0 项」下面还挂着一条课程行 —— 自相矛盾。
+   */
+  const todayRows = useMemo(
+    () =>
+      todayScheduleRows(
+        plans,
+        courses,
+        today,
+        term,
+        uiPrefs?.courseAdvanceMinutes ?? 10,
+        holidayDays
+      ),
+    [plans, courses, today, term, uiPrefs?.courseAdvanceMinutes, holidayDays]
+  )
+  const todayCourseCount = useMemo(() => countTodayRows(todayRows).course, [todayRows])
+  const todayPlanCount = todayRows.length - todayCourseCount
   const termInfo = term ? currentTermWeek(term.startDate, today, term.weeks) : null
 
   /** 当前教学周（null = 未开学 / 已结束 → 课表默认停在第 1 周） */
@@ -656,7 +682,7 @@ const App: React.FC = () => {
   const termMaxWeeks = termInfo ? termInfo.totalWeeks : 18
   const leftSubtitle =
     leftPane === 'today'
-      ? `${formatChineseDate(today)} · 今日 ${todayPlansCount} 项`
+      ? `${formatChineseDate(today)} · ${todayCountText(todayCourseCount, todayPlanCount)}`
       : termInfo
         ? termWeekText(termInfo, today)
         : '课程表'
@@ -863,6 +889,8 @@ const App: React.FC = () => {
                     highlightEntryId={highlightEntryId}
                     onEditEntry={openEditEntry}
                     onOpenCourse={() => setLeftPane('timetable')}
+                    onNewEntry={openNewEntry}
+                    onImportSchedule={() => setImportScheduleOpen(true)}
                     holidayDays={holidayDays}
                   />
                 ) : (
@@ -874,6 +902,7 @@ const App: React.FC = () => {
                     week={timetableWeek}
                     onWeekChange={setTimetableWeek}
                     onClick={openTimetableZoom}
+                    onImportCourse={() => setImportScheduleOpen(true)}
                     holidayDays={holidayDays}
                   />
                 )}
@@ -1069,6 +1098,8 @@ const App: React.FC = () => {
               onSnackbar={showSnackbar}
               initialTab={settingsSection === 'widget' ? 'widget' : 'general'}
               focusSection={settingsSection}
+              // 设置页内改「卡片不透明度 / 毛玻璃模糊强度」→ 立刻回传，无需关窗即生效
+              onUiPrefsSaved={setUiPrefs}
             />
           </DialogContent>
         </Dialog>

@@ -133,6 +133,16 @@ interface SettingsViewProps {
    * 空/未给 → 只切页不滚动。分区 id 见各 .sec 上的 id 属性。
    */
   focusSection?: 'widget' | null
+  /**
+   * ★ 2026-12-14：每次外观偏好落盘成功后把最新值回传给 App。
+   *
+   * 为什么必须有这条：App 原本只在「设置页关闭」时 `refreshUiPrefs()`，
+   * 也就是说拖动「卡片不透明度 / 毛玻璃模糊强度」时，主界面的 CSS 变量**整个过程中不动**，
+   * 用户只能关窗才可能看到变化（而且那一次刷新是异步的，慢一拍）。
+   * 这与设置页自己承诺的「改动即时生效」相矛盾，也是「拖了没反应」的第三个成因。
+   * 现在改为：保存成功 → 立刻回传 → App 的 uiPrefs 状态更新 → applyUiPrefs 注入变量。
+   */
+  onUiPrefsSaved?: (prefs: UiPrefs) => void
 }
 
 /**
@@ -336,11 +346,42 @@ const SettingsView: React.FC<SettingsViewProps> = ({
   onRefresh,
   onSnackbar,
   initialTab = 'general',
-  focusSection = null
+  focusSection = null,
+  onUiPrefsSaved
 }) => {
   // ===== 当前页签 =====
   // ★ V4.11：初值取 initialTab（挂件 ⚙ 用它落在「常规」页）
   const [tab, setTab] = useState<SettingsTab>(initialTab)
+
+  /**
+   * 系统层面的「减少透明 / 高对比」实时状态。
+   *
+   * 为什么必须单独读：`prefers-reduced-transparency: reduce` 在 Windows 上跟随
+   * 「设置 › 个性化 › 颜色 › 透明效果」开关（实测 EnableTransparency=0 → 该媒体查询为真）。
+   * apple.css 的两条降级规则会把卡片改成实底并清掉 backdrop-filter，于是
+   * 「卡片不透明度 / 毛玻璃模糊强度」两个滑块**必然**空转 —— 这是正确的无障碍行为，
+   * 但界面上原先只有应用内开关那一行说明，用户看到的是「拖了半天没变化」。
+   * 这里把系统状态读出来并显式告知，同时在档位后标注「受限」。
+   *
+   * 用 matchMedia 而非一次性取值：用户可能在应用运行时去改系统设置。
+   */
+  const [osReduce, setOsReduce] = useState<boolean>(false)
+  const [osForcedColors, setOsForcedColors] = useState<boolean>(false)
+  useEffect(() => {
+    const mqReduce = window.matchMedia('(prefers-reduced-transparency: reduce)')
+    const mqForced = window.matchMedia('(forced-colors: active)')
+    const sync = (): void => {
+      setOsReduce(mqReduce.matches)
+      setOsForcedColors(mqForced.matches)
+    }
+    sync()
+    mqReduce.addEventListener('change', sync)
+    mqForced.addEventListener('change', sync)
+    return () => {
+      mqReduce.removeEventListener('change', sync)
+      mqForced.removeEventListener('change', sync)
+    }
+  }, [])
 
   // ===== 打赏对话框（V4.27）=====
   // gen 页签「支持作者」卡片的入口态；安装首启弹窗走 App.tsx，两边共用同一个组件
@@ -425,6 +466,13 @@ const SettingsView: React.FC<SettingsViewProps> = ({
 
   // ===== V3 新增：ui-prefs.json（C1：独立文件）=====
   const [uiPrefs, setUiPrefs] = useState<UiPrefs | null>(null)
+
+  /**
+   * 透明效果此刻是否被降级（应用内开关 / 系统偏好 / 高对比，三路合一）。
+   * 供「卡片与背景」分区统一判定：滑块是否禁用、预览是否是实底、档位后缀怎么标。
+   * 注意三路是**并列**关系，不是互相覆盖 —— CSS 侧同样是三条独立规则。
+   */
+  const reduceActive = uiPrefs?.reduceTransparency === true || osReduce || osForcedColors
 
   // 用户手选的固定色卡（本地维护候选集；当前生效值在 uiPrefs.fixedColor）
   const [colorCards, setColorCards] = useState<UiColorCard[]>(BUILTIN_COLOR_CARDS)
@@ -686,6 +734,8 @@ const SettingsView: React.FC<SettingsViewProps> = ({
         const saved = await uiSetPrefs(patch)
         setUiPrefs(saved)
         lastPrefsRef.current = saved
+        // 立即把最新偏好回传主界面：外观质感（卡片不透明度 / 模糊）不必等关窗
+        onUiPrefsSaved?.(saved)
         // 通知挂件立即重拉（挂件未创建时内部会走懒建/静默，不影响主流程）
         void widgetNotifyRefresh().catch(() => {
           // 挂件窗口不存在属于正常情况（懒建），不必打扰用户
@@ -698,7 +748,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
         onSnackbar(ipcErrorMessage(err), 'error')
       }
     },
-    [onSnackbar, uiPrefs]
+    [onSnackbar, uiPrefs, onUiPrefsSaved]
   )
 
   // ===== P0-① 所在学校下拉项 =====
@@ -1341,11 +1391,9 @@ const SettingsView: React.FC<SettingsViewProps> = ({
           ))}
 
           <div className="nav-foot">
-            学习计划助手 {APP_VERSION_SHORT}
+            {APP_VERSION_LABEL}
             <br />
             纯本地离线运行 · 数据存于本机
-            <br />
-            院校数据版本 {libraryVersion ?? UNI_DATA_VERSION_FALLBACK}
           </div>
         </nav>
 
@@ -1547,6 +1595,27 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                   </span>
                 </div>
                 <div className="hr" />
+                {/* ★ 系统级降级的显式告知。
+                    这一条是本次修复的核心：Windows 关掉「透明效果」后
+                    prefers-reduced-transparency 变为 reduce，卡片被无障碍规则钉成实底，
+                    两个滑块静默空转。原先界面只在应用内开关旁写过一句「系统开启时也会实底」，
+                    用户既不知道当前是否命中，也不知道该去哪里改。 */}
+                {osReduce && uiPrefs?.reduceTransparency !== true && (
+                  <div className="set-note" data-tone="warn" role="status">
+                    <b>系统「透明效果」当前已关闭</b>
+                    <span>
+                      因此卡片按无障碍规则显示为不透明实底，下方两个滑块此刻不生效（数值仍会保存）。
+                      想看到毛玻璃效果，请在 Windows「设置 › 个性化 › 颜色」打开「透明效果」，
+                      回到本页即会立即生效，无需重启。
+                    </span>
+                  </div>
+                )}
+                {osForcedColors && (
+                  <div className="set-note" data-tone="warn" role="status">
+                    <b>系统高对比度模式已开启</b>
+                    <span>卡片会改用系统画布色并关闭模糊，此时两个透明度相关滑块不生效。</span>
+                  </div>
+                )}
                 {/* ★ 加载期（uiPrefs 为 null）不得把滑块伪装成 meta.min：
                     真实默认是 92/ 10 / 78 / 92，而 meta.min 是 60 / 0 / 40 / 50。
                     原实现在 IPC 返回前就显示 min 值，用户若此时触碰滑块，
@@ -1559,8 +1628,10 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 )}
                 {SLIDER_META.map((meta) => {
                   const value = uiPrefs ? uiPrefs[meta.key] : (undefined as unknown as number)
-                  // 透明类滑块在「减少透明效果」开启时没有可见作用：禁用而不是留一个空转控件
-                  const blockedByReduce = meta.transparency === true && uiPrefs?.reduceTransparency === true
+                  // 透明类滑块在「减少透明效果」（应用内开关 / 系统偏好 / 高对比）开启时
+                  // 没有可见作用：禁用而不是留一个空转控件
+                  const blockedByReduce = meta.transparency === true && reduceActive
+                  const blockedByApp = meta.transparency === true && uiPrefs?.reduceTransparency === true
                   return (
                     <div className="slider-row" key={meta.key}>
                       <span className="lb">{meta.label}</span>
@@ -1577,7 +1648,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                           value == null
                             ? '读取中'
                             : blockedByReduce
-                              ? `${value}${meta.unit}，已由「减少透明效果」关闭`
+                              ? `${value}${meta.unit}，当前由${blockedByApp ? '「减少透明效果」' : '系统透明设置'}关闭`
                               : meta.unit === '%'
                                 ? `${value}%`
                                 : `${value} 像素`
@@ -1586,18 +1657,41 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                       />
                       <span className="vl">
                         {uiPrefs ? formatSliderValue(value ?? meta.min, meta.unit) : '--'}
-                        {blockedByReduce && <span className="vl-off"> 已关闭</span>}
+                        {blockedByReduce && (
+                          <span className="vl-off"> {blockedByApp ? '已关闭' : '受限'}</span>
+                        )}
                       </span>
                     </div>
                   )
                 })}
               </div>
+
+              {/* ★ 实时材质预览：与主界面卡片读**同一组**变量（--glass-bg / --glass-blur），
+                  不是另写一套演示样式。作用有二：
+                    ① 无背景图时（卡片背后是纯色，模糊本就没有可观察内容）也能看出材质差异；
+                    ② 系统降级生效时，这里同样变成实底 —— 预览与主界面永远说同一句话。 */}
+              <div className="mat-preview" data-state={reduceActive ? 'solid' : 'glass'}>
+                <div className="mat-preview-scene" aria-hidden="true">
+                  <span className="p1" />
+                  <span className="p2" />
+                  <span className="p3" />
+                </div>
+                <div className="mat-preview-card">
+                  <b>今日日程</b>
+                  <span className="ln">08:00–09:50　工科数学分析（A）Ⅰ</span>
+                  <span className="ln dim">DQ210 · 第01-16周</span>
+                </div>
+              </div>
+              <div className="mat-preview-cap">
+                材质预览 · 与主体区卡片使用同一组变量（示例图仅用于让模糊有可观察内容）
+                {reduceActive ? '；当前为实底' : ''}
+              </div>
               <div className="tip">
                 <b>说明：</b>
                 「卡片不透明度」「毛玻璃模糊强度」作用于<b>主体区卡片</b>（今日日程 / 倒计日 / 前沿方向等），
-                视觉前提是<b>卡片背后有背景图</b> —— 毛玻璃本质是「把背后的图糊掉」，
-                若当前无任何背景图（未上传 / 已关闭上方开关），卡片背后是纯色，
-                此时模糊强度在任何数值下都看不出差别，属正常现象而非失效。
+                改动即时生效，关掉设置页后仍然保留。
+                毛玻璃本质是「把卡片背后的图糊掉」—— 主界面有背景图时效果最明显；
+                没有背景图（未上传 / 已关闭下方开关）时，可看上方材质预览。
                 「背景图遮罩深度」只作用于顶部院校通栏。
                 系统开启「减少透明效果」或「高对比度」时，上述半透明效果会自动改为实底（无需设置）。
               </div>
@@ -1736,7 +1830,9 @@ const SettingsView: React.FC<SettingsViewProps> = ({
               <div className="sec-t">
                 <span>{catalog ? catalog.uiCopy.switchTitle : '切换专业'}</span>
                 <span className="sp" />
-                <span className="sub">当前：{currentDiscipline?.name ?? '—'}</span>
+                {/* 不再重复「当前：xxx」：下方的下拉框已经显示了当前值，
+                    同一事实在一行里说两遍只会稀释标题。 */}
+                <span className="sub">只改院校库、前沿方向与配色</span>
               </div>
               <div className="panel">
                 {/* 当前专业（下拉：四个 enabled 专业，不用分段控件 —— 中文专业名过长会换行挤压） */}
@@ -1756,24 +1852,54 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                   </span>
                 </div>
 
-                {/* 收录口径：逐字取自 disciplines.json 的 rankingPolicy */}
-                <div className="set-row">
-                  <span className="lb">
-                    <span className="t">收录口径</span>
-                    <span className="d">{selectionText(catalog)}</span>
-                    <span className="d">{policyStatement(catalog)}</span>
-                  </span>
-                </div>
-
-                {/* 排名口径：仅在该学科缺 GRAS 时渲染（0839 / 0816 命中） */}
-                {disciplineGrasNotice ? (
-                  <div className="set-row">
-                    <span className="lb">
-                      <span className="t">排名口径</span>
-                      <span className="d">{disciplineGrasNotice}</span>
+                {/* 数据口径：默认折叠，只留一行摘要。
+                    原先「收录口径」是 15 行 11px 密集正文，直接摆在「当前专业」下拉旁边，
+                    把页面上唯一可操作的那一项压成了配角。依据仍逐字保留在折叠区内，不删。
+                    摘要行右端另挂「专业库 <版本>」尾标（.fv）：本页下方还有院校库自己的
+                    「数据版本 / 榜单定稿 / 本机上次同步」取证行，两者是**两份不同的文件**
+                    （libraryVersion 是当前专业的院校名单快照），故尾标必须带「专业库」前缀，
+                    且只出现在行尾、不与描述句混读——否则又回到「哪个版本是哪个」的混淆。 */}
+                <details className="set-fold" data-fold="data-policy">
+                  <summary>
+                    <span className="ft">数据口径</span>
+                    <span className="fd">
+                      {currentDiscipline?.name ?? '当前专业'} · {universities.length} 所 · 收录、排名与排除规则
                     </span>
+                    {/* 尾标：行尾单列，靠「专业库」前缀与下方院校库数据版本区分 */}
+                    <span className="fv" title="专业库快照版本（与页面下方「院校库数据版本」是两份不同的文件）">
+                      专业库 {libraryVersion ?? UNI_DATA_VERSION_FALLBACK}
+                    </span>
+                  </summary>
+                  <div className="set-fold-body">
+                    <div className="set-row tight">
+                      <span className="lb">
+                        <span className="t">专业库快照版本</span>
+                        <span className="d">
+                          {libraryVersion ?? UNI_DATA_VERSION_FALLBACK}
+                          ：当前专业的院校名单快照，与页面下方「院校库数据版本」指的是两份不同的文件。
+                        </span>
+                      </span>
+                    </div>
+
+                    <div className="set-row">
+                      <span className="lb">
+                        <span className="t">收录口径</span>
+                        <span className="d">{selectionText(catalog)}</span>
+                        <span className="d">{policyStatement(catalog)}</span>
+                      </span>
+                    </div>
+
+                    {/* 排名口径：仅在该学科缺 GRAS 时渲染（0839 / 0816 命中） */}
+                    {disciplineGrasNotice ? (
+                      <div className="set-row">
+                        <span className="lb">
+                          <span className="t">排名口径</span>
+                          <span className="d">{disciplineGrasNotice}</span>
+                        </span>
+                      </div>
+                    ) : null}
                   </div>
-                ) : null}
+                </details>
               </div>
             </div>
 
@@ -2177,46 +2303,61 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 <span className="sub">放假当日课程灰显留位、调休按指定星期上课；数据全部离线内置，可对单日手动调整</span>
               </div>
               <div className="panel">
+                {/* 一支摘要 + 一条折叠：数据版本、更新日期、覆盖年份、学期跨度原本是四行平铺，
+                    四个日期挤在同一层级，读的人分不清哪个是「关于假日的」、哪个是「关于学期的」。 */}
                 <div className="set-row tight">
                   <span className="lb">
-                    <span className="t">数据版本</span>
+                    <span className="t">节假日数据</span>
                     <span className="d">
                       {holiday?.version || '—'}
-                      {holiday?.updatedAt ? ` · 更新于 ${holiday.updatedAt}` : ''}
+                      {holiday?.updatedAt ? ` · 更新于 ${holiday.updatedAt}` : ''} · 每个学期只用本机内置的一份
                     </span>
                   </span>
                   <span className="ctl">
                     <span className="badge tint">离线内置</span>
                   </span>
                 </div>
-                <div className="set-row tight">
-                  <span className="lb">
-                    <span className="t">官方来源</span>
-                    <span className="d">{holiday?.source || '—'}</span>
-                  </span>
-                  <span className="ctl">
-                    <Button
-                      size="small"
-                      variant="outlined"
-                      onClick={() => {
-                        void uniOpenLink('https://www.gov.cn/zhengce/content/202511/content_7048000.htm').catch((err) => {
-                          onSnackbar(`打开通知原文失败：${ipcErrorMessage(err)}`, 'error')
-                        })
-                      }}
-                    >
-                      查看通知原文
-                    </Button>
-                  </span>
-                </div>
-                <div className="set-row tight">
-                  <span className="lb">
-                    <span className="t">已覆盖年份 / 学期跨度</span>
-                    <span className="d">
-                      已覆盖年份：{holiday?.coveredYears.join('、') || '—'} · 本学期跨度：{termBounds.start} ~{' '}
-                      {termBounds.end}
+
+                <details className="set-fold" data-fold="holiday-meta">
+                  <summary>
+                    <span className="ft">来源与覆盖范围</span>
+                    <span className="fd">
+                      {holiday?.coveredYears.join('、') || '—'} 年 · 本学期 {termBounds.start} ~ {termBounds.end}
                     </span>
-                  </span>
-                </div>
+                  </summary>
+                  <div className="set-fold-body">
+                    <div className="set-row tight">
+                      <span className="lb">
+                        <span className="t">官方来源</span>
+                        <span className="d">{holiday?.source || '—'}</span>
+                      </span>
+                      <span className="ctl">
+                        <Button
+                          size="small"
+                          variant="outlined"
+                          onClick={() => {
+                            void uniOpenLink('https://www.gov.cn/zhengce/content/202511/content_7048000.htm').catch(
+                              (err) => {
+                                onSnackbar(`打开通知原文失败：${ipcErrorMessage(err)}`, 'error')
+                              }
+                            )
+                          }}
+                        >
+                          查看通知原文
+                        </Button>
+                      </span>
+                    </div>
+                    <div className="set-row tight">
+                      <span className="lb">
+                        <span className="t">覆盖范围</span>
+                        <span className="d">
+                          已覆盖年份：{holiday?.coveredYears.join('、') || '—'} · 本学期跨度：{termBounds.start} ~{' '}
+                          {termBounds.end}
+                        </span>
+                      </span>
+                    </div>
+                  </div>
+                </details>
 
                 {holiday && holiday.fallbackYears.length > 0 ? (
                   <div style={{ marginTop: 6 }}>
@@ -2437,6 +2578,17 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 <span>图片署名与合规</span>
               </div>
               <div className="panel">
+                {/* 版本号归位到「关于」：这才是用户会来找版本的地方，
+                    此前它被塞在每页都可见的状态栏右端，属于用页脚重复页面内容。 */}
+                <div className="set-row tight">
+                  <span className="lb">
+                    <span className="t">应用版本</span>
+                    <span className="d">{APP_VERSION_LABEL} · 版本号取自安装包，不写死在界面里</span>
+                  </span>
+                  <span className="ctl">
+                    <span className="badge gray">{APP_VERSION_SHORT}</span>
+                  </span>
+                </div>
                 <div className="set-row">
                   <span className="lb">
                     <span className="t">图片来源署名（常开）</span>
@@ -2588,8 +2740,11 @@ const SettingsView: React.FC<SettingsViewProps> = ({
       </div>
 
       {/* ===================== 底部状态栏 ===================== */}
+      {/* 只留一句真正需要一直可见的规则说明：
+          「哪些改动即时生效、哪些必须点保存」——这决定用户会不会丢改动。
+          版本号与「纯本地离线」已由左侧导航页脚承担，此处不再重复。 */}
       <div className="statusbar">
-        <span className="dot" />
+        <span className="dot" aria-hidden="true" />
         {/*
           ★ 文案不能说「已自动保存」：本页存在**显式提交**控件 ——
           节次映射的增删行、节假日单日覆盖、学期设置都要点「保存」才落盘。
@@ -2597,9 +2752,6 @@ const SettingsView: React.FC<SettingsViewProps> = ({
           改为中性描述：说明「即时生效」的与「需点保存」的各是什么。
         */}
         <span>外观与开关即时生效；节次 / 节假日 / 学期等表格类改动需点各自「保存」</span>
-        <span className="sb-right">
-          {APP_VERSION_LABEL} · 纯本地离线运行
-        </span>
       </div>
     </div>
   )
