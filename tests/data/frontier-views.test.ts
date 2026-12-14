@@ -4,7 +4,7 @@
  * 覆盖两组：
  *  A. 内置批次 `src/data/frontier-updates/2026-11-26.json` 必须过 schema v1 校验、
  *     外链全为 https、id 唯一、日期不晚于批次 —— 数据坏了要在 CI 就红，不能等到界面空列表。
- *  B. 视图派生纯函数（`pickUpdatesForDiscipline` / `countRecentUpdates` /
+ *  B. 视图派生纯函数（`pickUpdatesForDiscipline` / `countNewSinceViewed` /
  *     `formatFrontierRailValue`）与陈旧判定 —— 这些是界面文案的唯一来源，
  *     口径改了必须有一条用例跟着改，不能只改 JSX。
  *
@@ -17,7 +17,7 @@ import path from 'node:path'
 import {
   FRONTIER_STALE_DAYS,
   computeFreshness,
-  countRecentUpdates,
+  countNewSinceViewed,
   formatFrontierRailValue,
   pickUpdatesForDiscipline,
   validateFrontierDataset
@@ -101,33 +101,36 @@ describe('pickUpdatesForDiscipline', () => {
   })
 })
 
-describe('countRecentUpdates（「N 新」的口径：近 N 天发布，无状态）', () => {
-  it('now=2026-12-14：批次已过 18 天 → 0 新', () => {
-    expect(countRecentUpdates(frontierUpdates, 7, utc('2026-12-14'))).toBe(0)
+describe('countNewSinceViewed（「N 新」= 晚于上次查看日的条目；R1 阻塞项修复）', () => {
+  it('从未查看（null / undefined）→ 当前批次全部算新', () => {
+    expect(countNewSinceViewed(frontierUpdates, null, utc('2026-12-14'))).toBe(3)
+    expect(countNewSinceViewed(frontierUpdates, undefined, utc('2026-12-14'))).toBe(3)
   })
 
-  it('now=2026-11-28：11-24 与 11-26 落在窗口内 → 2', () => {
-    expect(countRecentUpdates(frontierUpdates, 7, utc('2026-11-28'))).toBe(2)
+  it('基线 11-25 → 11-24 与 11-26 中只有 11-26 算新；09-14 不算', () => {
+    // 3 条：11-26 / 11-24 / 09-14
+    expect(countNewSinceViewed(frontierUpdates, '2026-11-25T10:00:00Z', utc('2026-12-14'))).toBe(1)
   })
 
-  it('now=2026-09-15：只有 09-14 那条 → 1', () => {
-    expect(countRecentUpdates(frontierUpdates, 7, utc('2026-09-15'))).toBe(1)
+  it('同日不算新：基线 11-26 的任意时刻 → 11-26 那条也不再算', () => {
+    expect(countNewSinceViewed(frontierUpdates, '2026-11-26T23:59:59Z', utc('2026-12-14'))).toBe(0)
   })
 
-  it('窗口边界：days=7 时下界 = 今天往前 6 天（含首尾共 7 个自然日）', () => {
-    const only = [frontierUpdates.find((x) => x.id === '2026-09-14-3gpp-ran113')!]
-    expect(countRecentUpdates(only, 7, utc('2026-09-20'))).toBe(1) // 下界 09-14，边界命中
-    expect(countRecentUpdates(only, 7, utc('2026-09-21'))).toBe(0) // 下界 09-15，滑出
+  it('基线晚于所有条目 → 0 新（看完后再进来不应该重复提示）', () => {
+    expect(countNewSinceViewed(frontierUpdates, '2026-12-14T00:00:00Z', utc('2026-12-14'))).toBe(0)
+  })
+
+  it('非法基线 → 当作从未查看（脏数据不能把全部条目静默判成 0）', () => {
+    expect(countNewSinceViewed(frontierUpdates, 'not-a-date', utc('2026-12-14'))).toBe(3)
   })
 
   it('晚于今天的日期不计入「新」（批次日期填错时不能伪装成刚发的）', () => {
     const future = [{ ...frontierUpdates[0], publishedAt: '2026-12-30' }]
-    expect(countRecentUpdates(future, 7, utc('2026-12-14'))).toBe(0)
+    expect(countNewSinceViewed(future, null, utc('2026-12-14'))).toBe(0)
   })
 
-  it('空数组 / days<=0 → 0', () => {
-    expect(countRecentUpdates([], 7, utc('2026-12-14'))).toBe(0)
-    expect(countRecentUpdates(frontierUpdates, 0, utc('2026-12-14'))).toBe(0)
+  it('空数组 → 0', () => {
+    expect(countNewSinceViewed([], null, utc('2026-12-14'))).toBe(0)
   })
 })
 

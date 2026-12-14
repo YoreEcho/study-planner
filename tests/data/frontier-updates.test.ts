@@ -19,6 +19,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 import {
+  FRONTIER_DATASET_KEYS,
   FRONTIER_SCHEMA_VERSION,
   SUMMARY_MAX_CHARS,
   belongsToDiscipline,
@@ -238,6 +239,19 @@ describe('结构版本与空批次', () => {
     expect(r.ok).toBe(false)
     expect(r.errorCount).toBe(1)
   })
+
+  it('顶层出现未知字段 → 失败（Codex 复审漏项：schema 封了但 TS 校验器没封）', () => {
+    const errs = errorsOf(dataset([item()], { surprise: 1 }))
+    expect(errs).toContain('$.surprise')
+    expect(errs).toContain('未知顶层字段')
+  })
+
+  it('顶层出现 fullText → 失败，且文案指向版权边界（不是笼统的"未知字段"）', () => {
+    const errs = errorsOf(dataset([item()], { fullText: '整篇文章' }))
+    expect(errs).toContain('$.fullText')
+    expect(errs).toContain('禁止字段 fullText')
+    expect(errs).toContain('不存全文')
+  })
 })
 
 describe('computeFreshness（陈旧提示的唯一判定）', () => {
@@ -294,5 +308,34 @@ describe('schema 文件与 TS 校验器同步', () => {
     const schema = JSON.parse(fs.readFileSync(SCHEMA, 'utf-8'))
     expect(schema.$defs.item.additionalProperties).toBe(false)
     expect(schema.properties.items.items.$ref).toBe('#/$defs/item')
+  })
+
+  it('**顶层** additionalProperties 为 false，且 TS 白名单与 schema properties 一一对应', () => {
+    // Codex 复审漏项：schema 顶层 false，但 TS 校验器原本没拒绝未知顶层字段，
+    // 于是 `fullText` 塞进数据集仍能通过 CLI。此用例把两边钉死同步。
+    const schema = JSON.parse(fs.readFileSync(SCHEMA, 'utf-8'))
+    expect(schema.additionalProperties).toBe(false)
+    expect([...FRONTIER_DATASET_KEYS].sort()).toEqual(Object.keys(schema.properties).sort())
+  })
+})
+
+describe('CI 门禁接线（Codex 复审 R5）', () => {
+  const CI = path.join(REPO_ROOT, '.github', 'workflows', 'ci.yml')
+  const PKG = path.join(REPO_ROOT, 'package.json')
+  const DATA_DIR = path.join(REPO_ROOT, 'src', 'data', 'frontier-updates')
+
+  it('ci.yml 无参数执行 verify:frontier，且排在 Build 之前', () => {
+    const ci = fs.readFileSync(CI, 'utf-8')
+    // 必须精确匹配「无参数」：带 <file> 会变成只校验夹具，真实批次反而漏检
+    expect(ci).toContain('run: npm run verify:frontier\n')
+    expect(ci.indexOf('run: npm run verify:frontier')).toBeLessThan(ci.indexOf('run: npm run build'))
+  })
+
+  it('npm script 指向校验器，且默认校验的是仓库真实数据目录', () => {
+    const pkg = JSON.parse(fs.readFileSync(PKG, 'utf-8'))
+    expect(pkg.scripts['verify:frontier']).toContain('validate-frontier-updates.mjs')
+    expect(fs.existsSync(DATA_DIR)).toBe(true)
+    const batches = fs.readdirSync(DATA_DIR).filter((f) => f.endsWith('.json'))
+    expect(batches.length).toBeGreaterThan(0)
   })
 })

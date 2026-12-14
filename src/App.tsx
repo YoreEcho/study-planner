@@ -86,7 +86,7 @@ import { buildCountdownItems, URGENT_MAX_DAYS, WARN_MAX_DAYS } from './lib/count
 import {
   FRONTIER_STALE_DAYS,
   computeFreshness,
-  countRecentUpdates,
+  countNewSinceViewed,
   formatFrontierRailValue,
   pickUpdatesForDiscipline
 } from './lib/frontierUpdates'
@@ -120,6 +120,7 @@ import BodyBackdrop from './components/v3/BodyBackdrop'
 // 2026-12-14：右栏「前沿方向」卡并入「近期动态」，由 FrontierCard 内部再分层
 // （方向视图仍复用 FieldDirectionCard，护栏 qa-v414-detail-dialogs 不动）
 import FrontierCard from './components/v3/FrontierCard'
+import { resetCardScrollToTop } from './lib/scrollReset'
 import type { FrontierView } from './components/v3/FrontierCard'
 import FocusSection from './components/v3/FocusSection'
 import RightRail from './components/v3/RightRail'
@@ -183,9 +184,39 @@ const App: React.FC = () => {
   const [fieldDirections, setFieldDirections] = useState<FieldDirection[]>(fallbackFieldDirections)
   /** 前沿卡当前视图；默认「动态」—— 会过期的那一个，才需要默认被看见 */
   const [fieldView, setFieldView] = useState<FrontierView>('updates')
+  /**
+   * Codex 复审 R10：两视图共用同一个 `.card-bd.scroll` 容器。方向视图 6 条会
+   * 溢出 226–260px，滚到底切回动态时 scrollTop 保留，短列表从中段开始甚至
+   * 看起来空白。视图变化后同步把容器滚回顶部（useLayoutEffect 在 paint 前跑，
+   * 不会闪一帧旧位置）。
+   */
+  const frontierScrollRef = useRef<HTMLDivElement | null>(null)
+  useLayoutEffect(() => {
+    resetCardScrollToTop(frontierScrollRef.current)
+  }, [fieldView])
 
   // ===== V3 T04：UI 偏好（userData/ui-prefs.json；驱动 --glass-* / --hero-mask-strength / --widget-alpha）=====
   const [uiPrefs, setUiPrefs] = useState<UiPrefs | null>(null)
+  /**
+   * 切回动态视图 = 「已看过本批」。把当前时刻写进 ui-prefs.json（R1 已读基线）。
+   * ★ 只在**用户主动切回**时写：首次启动默认就是 updates，若一启动就写 today，
+   *   首屏永远看不到「N 新」，等于没实现。反复切换会覆盖为最近一次（本就该如此）。
+   * ★ 写完同步更新本地 uiPrefs，让 fieldRecentCount 当次重算、不等重启。
+   * ★ 写盘失败不阻塞交互：下次启动基线仍是旧值，最坏是多提示一次（安全侧），
+   *   但不能让未捕获的 rejection 冒到控制台。
+   */
+  const handleFrontierViewChange = useCallback(
+    (next: FrontierView) => {
+      setFieldView(next)
+      if (next !== 'updates') return
+      const stamp = new Date().toISOString()
+      setUiPrefs((prev) => (prev ? { ...prev, frontierLastViewedAt: stamp } : prev))
+      void uiSetPrefs({ frontierLastViewedAt: stamp }).catch(() => {
+        // 只读偏好写失败不影响阅读；保留 optimistic 的本地值，下次启动从磁盘重读。
+      })
+    },
+    []
+  )
 
   // ===== V4：节假日快照（holiday:get；驱动课表停课列课程灰显 / 今日状态条 / 兜底提示）=====
   const [holiday, setHoliday] = useState<HolidaySnapshot | null>(null)
@@ -749,8 +780,14 @@ const App: React.FC = () => {
     () => pickUpdatesForDiscipline(frontierUpdates, fieldCode),
     [fieldCode]
   )
-  /** 近 7 天新增（折叠头条「6 个 · N 新」的 N）；为 0 时头条只显示方向数 */
-  const fieldRecentCount = useMemo(() => countRecentUpdates(fieldUpdates), [fieldUpdates])
+  /**
+   * 折叠头条「6 个 · N 新」的 N：发布日期晚于上次查看日的条目数。
+   * 基线来自 ui-prefs.json（重启 / 重装后仍在），切回动态视图时由 handleViewChange 写入。
+   */
+  const fieldRecentCount = useMemo(
+    () => countNewSinceViewed(fieldUpdates, uiPrefs?.frontierLastViewedAt),
+    [fieldUpdates, uiPrefs?.frontierLastViewedAt]
+  )
   /** 批次发布日算陈旧：超过 14 天必须显式提示，不得把旧内容渲染成最新 */
   const fieldFreshness = useMemo(() => computeFreshness(frontierEdition, FRONTIER_STALE_DAYS), [])
 
@@ -1059,7 +1096,7 @@ const App: React.FC = () => {
                     : `${fieldDirections.length} 个`}
                 </Box>
               </Box>
-              <Box className="card-bd scroll" sx={{ flex: 1, overflow: 'auto' }}>
+              <Box ref={frontierScrollRef} className="card-bd scroll" sx={{ flex: 1, overflow: 'auto' }}>
                 {/* 空态口径下沉到 FrontierCard：方向为空时**不回退**内置 6 条
                     （那是通信方向，跨专业显示属错误数据）；动态为空时显示「本期暂无更新」。 */}
                 <FrontierCard
@@ -1067,7 +1104,7 @@ const App: React.FC = () => {
                   directionNote={fieldNote}
                   updates={fieldUpdates}
                   view={fieldView}
-                  onViewChange={setFieldView}
+                  onViewChange={handleFrontierViewChange}
                   freshness={fieldFreshness}
                 />
               </Box>

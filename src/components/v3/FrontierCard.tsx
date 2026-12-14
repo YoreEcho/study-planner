@@ -60,40 +60,28 @@ const FrontierCard: React.FC<FrontierCardProps> = ({
           等于「必须显式提示」没有兑现。同一行则两个视图都常驻可见。
           计数直接写在标签里，省掉一行冗余计数（右栏宽度没有余量）。 */}
       <Box className="fr-head">
-        <Box className="seg fr-seg" role="tablist" aria-label="前沿内容视图">
-          <Box
-            component="span"
-            role="tab"
-            aria-selected={view === 'updates'}
-            tabIndex={view === 'updates' ? 0 : -1}
-            className={view === 'updates' ? 'on' : ''}
-            onClick={() => onViewChange('updates')}
-            onKeyDown={(e: React.KeyboardEvent) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault()
-                onViewChange('updates')
-              }
-            }}
-          >
-            动态 {updates.length}
-          </Box>
-          <Box
-            component="span"
-            role="tab"
-            aria-selected={view === 'directions'}
-            tabIndex={view === 'directions' ? 0 : -1}
-            className={view === 'directions' ? 'on' : ''}
-            onClick={() => onViewChange('directions')}
-            onKeyDown={(e: React.KeyboardEvent) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault()
-                onViewChange('directions')
-              }
-            }}
-          >
-            方向 {directions.length}
-          </Box>
-        </Box>
+      {/* Codex 复审 R4：这里原本用标签页语义，却没有对应的面板、关联属性与
+          Roving Tabindex —— 读屏用户会以为进入了标签页，但语义是断的。
+          两个视图只是同一张卡里的内容切换，不是页面级标签页，改用带名称的 group +
+          原生 button + aria-pressed：Enter/Space 由原生按钮提供，读屏能读出「已按下」。 */}
+      <Box className="seg fr-seg" role="group" aria-label="前沿内容视图">
+        <button
+          type="button"
+          aria-pressed={view === 'updates'}
+          className={view === 'updates' ? 'on' : ''}
+          onClick={() => onViewChange('updates')}
+        >
+          动态 {updates.length}
+        </button>
+        <button
+          type="button"
+          aria-pressed={view === 'directions'}
+          className={view === 'directions' ? 'on' : ''}
+          onClick={() => onViewChange('directions')}
+        >
+          方向 {directions.length}
+        </button>
+      </Box>
 
         {/* 陈旧提示只降级不隐藏（文档 §六）：内容照常可读，但必须知道自己看的是旧数据。
             颜色全局独占 warn（橙），「橙色出现 = 内容过期」一对一，不需要额外解释。 */}
@@ -122,8 +110,15 @@ const FrontierCard: React.FC<FrontierCardProps> = ({
                   </button>
                   {/* 跨学科只做 1 个字的徽标：完整代码在 title 里，不占行宽。
                       条目不复制 —— 同一条在 0810 与 0839 下命中是同一个 id。 */}
+                  {/* Codex 复审非阻塞建议 R3：title 不能作为唯一可访问名称
+                      （部分读屏不读 title，触屏也看不到），补 aria-label 明确语义。 */}
                   {u.crossDiscipline || u.disciplineCodes.length > 1 ? (
-                    <span className="fr-cross" title={`跨学科：${u.disciplineCodes.join('、')}`}>
+                    <span
+                      className="fr-cross"
+                      role="img"
+                      aria-label={`跨学科：${u.disciplineCodes.join('、')}`}
+                      title={`跨学科：${u.disciplineCodes.join('、')}`}
+                    >
                       跨
                     </span>
                   ) : null}

@@ -15,6 +15,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { REPO_ROOT } from '../paths'
+import { resetCardScrollToTop } from '../../src/lib/scrollReset'
 
 const read = (rel: string): string => fs.readFileSync(path.join(REPO_ROOT, rel), 'utf-8')
 
@@ -29,10 +30,20 @@ describe('FrontierCard：双视图', () => {
     expect(CARD).toContain('onViewChange: (view: FrontierView) => void')
   })
 
-  it('分段控件带 tablist / tab / aria-selected（键盘与读屏可用）', () => {
-    expect(CARD).toContain('role="tablist"')
-    expect(CARD.match(/role="tab"/g)?.length).toBe(2)
-    expect(CARD.match(/aria-selected=/g)?.length).toBe(2)
+  it('分段控件用 group + 原生 button + aria-pressed（Codex 复审 R4）', () => {
+    // 不再是 tablist/tab：没有 tabpanel 与 aria-controls 的 tab 是断链语义。
+    expect(CARD).toContain('role="group"')
+    expect(CARD).not.toContain('role="tablist"')
+    expect(CARD).not.toContain('role="tab"')
+    expect(CARD).not.toContain('aria-selected')
+    expect(CARD.match(/<button\s+type="button"/g)?.length).toBe(3) // 两分段 + 条目标题
+    expect(CARD.match(/aria-pressed=/g)?.length).toBe(2)
+    expect(CARD).toContain('aria-label="前沿内容视图"')
+  })
+
+  it('「跨」徽标有 aria-label，不只靠 title（Codex 复审 R3）', () => {
+    expect(CARD).toContain('role="img"')
+    expect(CARD).toContain('aria-label={`跨学科：${u.disciplineCodes.join(\'、\')}`}')
   })
 
   it('计数写在标签里（右栏没有余量再放一行冗余计数）', () => {
@@ -78,6 +89,15 @@ describe('App：接线', () => {
     expect(APP).toContain('formatFrontierRailValue(fieldDirections.length, fieldRecentCount)')
   })
 
+  it('R1：「N 新」来自持久化的已读基线，不是近 7 天（Codex 阻塞项修复）', () => {
+    expect(APP).toContain('countNewSinceViewed(fieldUpdates, uiPrefs?.frontierLastViewedAt)')
+    expect(APP).not.toContain('countRecentUpdates')
+    expect(APP).toContain('onViewChange={handleFrontierViewChange}')
+    // 切回动态视图时写入基线，且同步本地 state（当次重算，不等重启）
+    expect(APP).toContain('uiSetPrefs({ frontierLastViewedAt: stamp })')
+    expect(APP).toContain("setUiPrefs((prev) => (prev ? { ...prev, frontierLastViewedAt: stamp } : prev))")
+  })
+
   it('不再写回「N 个方向」这种只有常量的旧口径', () => {
     expect(APP).not.toContain('${fieldDirections.length} 个方向')
   })
@@ -93,6 +113,21 @@ describe('App：接线', () => {
   it('动态按当前专业过滤，且与方向列表同时同专业兜底', () => {
     expect(APP).toContain("currentDiscipline?.code ?? '0810'")
     expect(APP).toContain('pickUpdatesForDiscipline(frontierUpdates, fieldCode)')
+  })
+
+  it('视图切换时把共用滚动容器归零（R10 回归：行为测试，不是源码扫描）', () => {
+    const el = { scrollTop: 0 }
+    el.scrollTop = 260 // 方向视图滚到底的实测值
+    resetCardScrollToTop(el)
+    expect(el.scrollTop).toBe(0)
+    // 容器尚未挂载（首帧）时不能抛错
+    expect(() => resetCardScrollToTop(null)).not.toThrow()
+  })
+
+  it('归零挂在 fieldView 的 layout effect 上，且 ref 指向卡片滚动容器', () => {
+    expect(APP).toContain('resetCardScrollToTop(frontierScrollRef.current)')
+    expect(APP).toContain('}, [fieldView])')
+    expect(APP).toContain('ref={frontierScrollRef} className="card-bd scroll"')
   })
 })
 

@@ -1,4 +1,4 @@
-# CI：类型检查 → 全量测试 → 构建
+# CI：类型检查 → 全量测试 → 数据门禁 → 构建
 #
 # 目的（对应 2026-12 静态审查第 4 条：发布流程耦合较多）：
 #   把「合并前必须全过」的三道门禁固化到 CI，不再依赖维护者记得手打命令；
@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   verify:
-    name: typecheck / test / build
+    name: typecheck / test / verify data / build
     runs-on: windows-latest
     timeout-minutes: 40
 
@@ -45,6 +45,11 @@ jobs:
       - name: Test
         # 用通用 `npm test`，而不是本地 D 盘专用的 `test:d-drive`
         run: npm test
+
+      - name: Verify frontier data
+        # Codex 复审 R5：没有这一步时校验器只是手动门禁，实际批次内容不会被 CI 验证。
+        # 命令无参数 → 校验 src/data/frontier-updates/*.json（仓库内真实数据，不是测试夹具）。
+        run: npm run verify:frontier
 
       - name: Build
         # build:electron + 几何校验 + vite build

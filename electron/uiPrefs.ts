@@ -67,7 +67,9 @@ export const DEFAULT_UI_PREFS: UiPrefs = {
    * V4.1 阶段 4 · 桌面挂件专注时长（分钟）：默认 25（番茄钟的经典值，也是上一版硬编码值）。
    * 合法区间 [5, 120]、步长 5，详见悬浮窗视觉稿第 2 节「专注时长轮盘」。
    */
-  widgetFocusMinutes: 25
+  widgetFocusMinutes: 25,
+  /** 近期动态已读基线：null = 从未查看，当前批次全部算「新」 */
+  frontierLastViewedAt: null
 }
 
 /** 合法 6 位 hex 色号 */
@@ -212,7 +214,13 @@ export function normalizeUiPrefs(raw: unknown): UiPrefs {
     widgetSections: normalizeWidgetSections(p.widgetSections),
     // 老档（阶段 4 之前写的 ui-prefs.json）没有这个字段 → undefined → 回落默认 25。
     // 非法值（负数 / NaN / 字符串）同样回落 25，保证渲染层拿到的恒为合法的 5 的倍数。
-    widgetFocusMinutes: snapFocusMinutes5(p.widgetFocusMinutes, DEFAULT_UI_PREFS.widgetFocusMinutes)
+    widgetFocusMinutes: snapFocusMinutes5(p.widgetFocusMinutes, DEFAULT_UI_PREFS.widgetFocusMinutes),
+    // 已读基线：必须是可解析的 ISO 时间戳（或 null）。脏数据 → null（当作从未查看），
+    // 绝不能把非法字符串传进 countNewSinceViewed —— 字符串比较会把所有条目判成「新」。
+    frontierLastViewedAt:
+      typeof p.frontierLastViewedAt === 'string' && !Number.isNaN(Date.parse(p.frontierLastViewedAt))
+        ? p.frontierLastViewedAt
+        : null
   }
 }
 

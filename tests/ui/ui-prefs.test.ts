@@ -628,3 +628,21 @@ describe('applyUiPrefs 的 DOM 副作用（document 桩，不引 jsdom）', () =
     }
   })
 })
+
+describe('UiPrefs.frontierLastViewedAt：近期动态已读基线（R1）', () => {
+  it('缺省 / 非法 → null（当作从未查看，当前批次全部算新）', () => {
+    expect(normalizeUiPrefs({}).frontierLastViewedAt).toBeNull()
+    expect(normalizeUiPrefs(null).frontierLastViewedAt).toBeNull()
+    expect(normalizeUiPrefs({ frontierLastViewedAt: 'not-a-date' }).frontierLastViewedAt).toBeNull()
+    expect(normalizeUiPrefs({ frontierLastViewedAt: 123 }).frontierLastViewedAt).toBeNull()
+  })
+
+  it('合法 ISO 时间戳原样保留（不能被归一化改写成别的时刻）', () => {
+    const stamp = '2026-12-14T09:31:00.000Z'
+    expect(normalizeUiPrefs({ frontierLastViewedAt: stamp }).frontierLastViewedAt).toBe(stamp)
+  })
+
+  it('默认值就是 null（首次启动必须能看到「N 新」，不能一上来就标记已读）', () => {
+    expect(DEFAULT_UI_PREFS.frontierLastViewedAt).toBeNull()
+  })
+})

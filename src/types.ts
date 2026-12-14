@@ -250,6 +250,21 @@ export interface UiPrefs {
    *   渲染层拿到的一定是合法 number，不需要自己兜 `?? 25` 之外的额外防御。
    */
   widgetFocusMinutes: number
+
+  // —— V4.x · 近期动态已读基线（Codex 复审 R1：用户拍板的「上次查看时间」）——
+  /**
+   * 上次切换到「动态」视图的时刻（ISO 8601）。
+   *
+   * 「N 新」= 发布日期晚于该日期的条目数，**不是**近 7 天、更不是逐条已读标记：
+   *   · null / 缺失 = 从未查看过 → 当前批次全部算新（首屏就能看到增量）；
+   *   · 切回动态视图时写入 now，此后旧条目不再算新；
+   *   · 新批次进来后，发布日期晚于基线的条目重新显示「N 新」。
+   *
+   * ★ 为什么持久化而不存 state：state 在重装 / 换 profile / 重启后丢失，
+   *   「N 新」会在不该出现时重新出现，且无法用测试复现（Codex 复审 R1 阻塞项）。
+   * ★ 落 ui-prefs.json（硬约束 C1），复用既有 ui:getPrefs / ui:setPrefs 通道。
+   */
+  frontierLastViewedAt?: string | null
 }
 
 /** electron/cropper.ts 解析裁切工具目录的结果（渲染层共用，不 import electron） */

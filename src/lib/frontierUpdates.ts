@@ -59,6 +59,20 @@ export const FRONTIER_CONTENT_TYPES = ['paper', 'policy', 'report', 'news'] as c
 /** 摘要性质闭集：source = 来源原文摘要；editorial = 编辑概述 */
 export const FRONTIER_SUMMARY_KINDS = ['source', 'editorial'] as const
 
+/**
+ * 允许出现的**顶层**字段。
+ * Codex 复审发现：schema 顶层写了 `additionalProperties:false`，但 TS 校验器
+ * 只检查了已知字段、没拒绝未知字段 —— 给数据集加个 `fullText` 仍会 exit 0。
+ * 这就是「schema 说一套、CLI 做一套」：校验器是客户端与 CI 的单一真值源，
+ * 它必须与 schema 同步封死，否则版权边界（不存全文）只在 JSON Schema 里有意义。
+ */
+export const FRONTIER_DATASET_KEYS = [
+  'schemaVersion',
+  'edition',
+  'generatedAt',
+  'items'
+] as const
+
 /** 允许出现的条目字段（`additionalProperties: false` 的白名单形态） */
 export const FRONTIER_ITEM_KEYS = [
   'id',
@@ -171,6 +185,19 @@ export function validateFrontierDataset(
   if (!isPlainObject(input)) {
     err('$', '数据集必须是 JSON 对象')
     return finish(issues)
+  }
+
+  // 顶层字段白名单：与 schema 的 `additionalProperties:false` 对齐。
+  // 禁止字段（全文类）优先报，文案更有指导性；再从「未知字段」里排除，避免一键两报。
+  for (const k of FRONTIER_FORBIDDEN_KEYS) {
+    if (k in input) {
+      err(`$.${k}`, `禁止字段 ${k}：数据集顶层只描述批次元信息，不存全文（版权边界）`)
+    }
+  }
+  for (const k of Object.keys(input)) {
+    if ((FRONTIER_DATASET_KEYS as readonly string[]).includes(k)) continue
+    if ((FRONTIER_FORBIDDEN_KEYS as readonly string[]).includes(k)) continue
+    err(`$.${k}`, `未知顶层字段 ${k}（schema v1 不接受额外字段，防止把新结构塞进旧版本）`)
   }
 
   if (input.schemaVersion !== FRONTIER_SCHEMA_VERSION) {
@@ -399,30 +426,32 @@ export function pickUpdatesForDiscipline(
 }
 
 /**
- * 「新」的口径：**近 N 天（含今天）发布**的条数。
+ * 「N 新」= 发布日期**晚于上次查看日**的条目数（Codex 复审 R1：恢复用户拍板口径）。
  *
- * ★ 为什么不用「上次查看时间」当未读基线 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
- *   渲染进程没有 localStorage（全项目零使用），持久化必须加一对 IPC
- *   （electron/store.ts + ipc.ts + preload + src/ipc.ts，四处改动）。而基线一旦
- *   重装 / 换 profile / 切专业就会丢，于是「N 新」会在不该出现的时候重新出现，
- *   且消失时机由客户端状态决定、无法在测试里复现。
- *   近 N 天是**无状态**口径：同样随时间自然衰减，没有可错的持久化。
- *   代价要讲清：看过之后仍显示「N 新」——它的含义是「近 7 天有 N 条」，
- *   不是「未读 N 条」。若将来要真正的未读态，再补 IPC，不在这里假实现。
+ * ★ 不是「近 7 天」。上一版用无状态时间窗，看过之后仍显示「N 新」，
+ *   其含义与用户拍板的「上次查看时间」不一致 —— 复审判为阻塞。
+ * ★ 不是逐条已读标记。只存一个时间戳（ui-prefs.json 的 `frontierLastViewedAt`），
+ *   切回动态视图时写入 now；条目 publishedAt 的**日期**晚于基线日才算新。
+ *
+ * @param lastViewedAt ISO 时间戳；null / undefined / 非法 = 从未查看 → 全部算新
+ * @param now 便于测试注入；上界排除「晚于今天」的脏日期（校验器允许 ≤ edition，
+ *            但 edition 本身可能是未来批次，界面不该把未来条目算成新）
  */
-export function countRecentUpdates(
+export function countNewSinceViewed(
   items: readonly FrontierUpdate[],
-  days = 7,
+  lastViewedAt: string | null | undefined,
   now: Date = new Date()
 ): number {
-  if (items.length === 0 || days <= 0) return 0
-  const today = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()))
-  const cutoff = new Date(today.getTime() - (days - 1) * 24 * 60 * 60 * 1000)
-  const from = cutoff.toISOString().slice(0, 10)
-  const to = today.toISOString().slice(0, 10)
-  // 上界同时排除「晚于今天」的脏日期：校验器允许 publishedAt ≤ edition，
-  // 但 edition 本身可能是未来批次，界面不该把未来条目算成「新」。
-  return items.filter((it) => it.publishedAt >= from && it.publishedAt <= to).length
+  const to = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()))
+    .toISOString()
+    .slice(0, 10)
+  const from =
+    typeof lastViewedAt === 'string' && !Number.isNaN(Date.parse(lastViewedAt))
+      ? lastViewedAt.slice(0, 10) // ISO 8601 的日期段，'YYYY-MM-DD...'
+      : null
+  if (from === null) return items.filter((it) => it.publishedAt <= to).length
+  // 严格晚于基线日：同一天发布的条目在「今天看过」后不再算新。
+  return items.filter((it) => it.publishedAt > from && it.publishedAt <= to).length
 }
 
 /**
