@@ -3,11 +3,18 @@
  * 近期动态数据集 · 校验入口（CI / 本地发布前门禁）
  * ============================================================================
  * 用法：
- *   node scripts/validate-frontier-updates.mjs                     # 校验 public/frontier-updates/*.json
+ *   node scripts/validate-frontier-updates.mjs                     # 校验 src/data/frontier-updates/*.json
  *   node scripts/validate-frontier-updates.mjs <file> [file...]    # 校验指定文件
  *   npm run verify:frontier                                         # 同上（无参数）
  *
  * 退出码：0 = 全部通过（warn 不影响）；1 = 至少一处 error 或文件不可读
+ *
+ * ★ 目录为什么是 src/data 而不是 public ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ *   第一版走「内置 + 手动检查」（文档 §3.4 路线 A）：批次随应用版本发布，
+ *   数据由 `src/data/frontierUpdates.ts` 直接 import，渲染进程无需 fetch。
+ *   Electron 生产态是 file://，`fetch('./xxx.json')` 会被同源策略拦下，
+ *   放 public 反而要额外加一条 IPC —— 而路线 A 的价值正是"没有运行时读写"。
+ *   （升级到路线 B 时这里再加一个远端目录，不替换本目录。）
  *
  * ★★ 为什么规则不写在本文件里 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
  *   校验规则在 `src/lib/frontierUpdates.ts`，本文件只是 CLI 壳。
@@ -26,7 +33,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { REPO_ROOT, loadLibModule } from './load-ts-module.mjs'
 
-const PUBLISH_DIR = path.join(REPO_ROOT, 'public', 'frontier-updates')
+const PUBLISH_DIR = path.join(REPO_ROOT, 'src', 'data', 'frontier-updates')
 const DISCIPLINES = path.join(REPO_ROOT, 'public', 'disciplines.json')
 
 /** 读取合法专业代码集合（失败直接让脚本崩：没有真值源就不该宣称校验通过） */

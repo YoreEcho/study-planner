@@ -83,6 +83,15 @@ import { currentTermWeek, termWeekText } from './lib/termWeek'
 import { buildSchoolOptions } from './lib/schoolOptions'
 import { quoteOfDay, pickRandomExcept } from './data/quotes'
 import { buildCountdownItems, URGENT_MAX_DAYS, WARN_MAX_DAYS } from './lib/countdownUrgency'
+import {
+  FRONTIER_STALE_DAYS,
+  computeFreshness,
+  countRecentUpdates,
+  formatFrontierRailValue,
+  pickUpdatesForDiscipline
+} from './lib/frontierUpdates'
+// 路线 A：数据随版本发布（内置批次），见该文件头注释与 docs §3.4
+import { frontierEdition, frontierUpdates } from './data/frontierUpdates'
 import { formatFocusMinutes, totalFocusSeconds } from './lib/focusStats'
 // V4.17 E1：滚轮切换的纯函数层（RIGHT_CARDS 顺序 + 四个判据函数；阈值常量
 // WHEEL_SWITCH_ACCUM/COOLDOWN_MS 封装在 shouldSwitch 内，随函数层单测覆盖）。
@@ -108,7 +117,10 @@ import TimetableGrid from './components/v3/TimetableGrid'
 import TimetableZoomDialog from './components/v3/TimetableZoomDialog'
 import UniversityHeroCard from './components/v3/UniversityHeroCard'
 import BodyBackdrop from './components/v3/BodyBackdrop'
-import FieldDirectionCard from './components/v3/FieldDirectionCard'
+// 2026-12-14：右栏「前沿方向」卡并入「近期动态」，由 FrontierCard 内部再分层
+// （方向视图仍复用 FieldDirectionCard，护栏 qa-v414-detail-dialogs 不动）
+import FrontierCard from './components/v3/FrontierCard'
+import type { FrontierView } from './components/v3/FrontierCard'
 import FocusSection from './components/v3/FocusSection'
 import RightRail from './components/v3/RightRail'
 import type { RailItem, RailTone } from './components/v3/RightRail'
@@ -169,6 +181,8 @@ const App: React.FC = () => {
   const [currentDiscipline, setCurrentDiscipline] = useState<Discipline | null>(null)
   /** 本专业前沿方向；首帧兜底用内置 6 条（0810），避免启动瞬间空白 */
   const [fieldDirections, setFieldDirections] = useState<FieldDirection[]>(fallbackFieldDirections)
+  /** 前沿卡当前视图；默认「动态」—— 会过期的那一个，才需要默认被看见 */
+  const [fieldView, setFieldView] = useState<FrontierView>('updates')
 
   // ===== V3 T04：UI 偏好（userData/ui-prefs.json；驱动 --glass-* / --hero-mask-strength / --widget-alpha）=====
   const [uiPrefs, setUiPrefs] = useState<UiPrefs | null>(null)
@@ -723,6 +737,23 @@ const App: React.FC = () => {
     [fieldDisciplineName]
   )
 
+  // ===== 2026-12-14：前沿卡 = 方向 + 近期动态（数据为内置批次，路线 A）=====
+  /**
+   * 本专业可见的动态。
+   * ★ 首帧 `currentDiscipline` 为 null 时按 0810 兜底：这不是「猜专业」，而是与
+   *   `fallbackFieldDirections`（同为 0810 的 6 条方向）**同一时刻、同一份兜底口径**。
+   *   两者必须同专业，否则会出现「方向是通信、动态是测绘」这种自相矛盾的卡面。
+   */
+  const fieldCode = currentDiscipline?.code ?? '0810'
+  const fieldUpdates = useMemo(
+    () => pickUpdatesForDiscipline(frontierUpdates, fieldCode),
+    [fieldCode]
+  )
+  /** 近 7 天新增（折叠头条「6 个 · N 新」的 N）；为 0 时头条只显示方向数 */
+  const fieldRecentCount = useMemo(() => countRecentUpdates(fieldUpdates), [fieldUpdates])
+  /** 批次发布日算陈旧：超过 14 天必须显式提示，不得把旧内容渲染成最新 */
+  const fieldFreshness = useMemo(() => computeFreshness(frontierEdition, FRONTIER_STALE_DAYS), [])
+
   // ===== V4.17 E1：右栏迷你头条（rail 模式；顺序固定「专注→倒计日→前沿」去掉活跃者）=====
   /**
    * 头条值口径（与各卡内容同源，不另造数据）：
@@ -731,7 +762,7 @@ const App: React.FC = () => {
    *   · 倒计日：buildCountdownItems(days, today, 5)[0]（与 CountdownSection 同一函数）
    *     → 「N 天后」，tone 随紧急度：今天「今天」brand / ≤7 danger /
    *       ≤30 warn / >30 brand；无条目「未添加」muted
-   *   · 前沿：「N 个方向」brand（口径同卡内副标题「内置 N 个方向」）
+   *   · 前沿：「N 个 · M 新」brand（N=方向数，M=近 7 天新增；M=0 时只显示「N 个」）。
    */
   const railItems = useMemo((): RailItem[] => {
     const items: RailItem[] = []
@@ -760,11 +791,13 @@ const App: React.FC = () => {
     items.push({
       key: 'field',
       title: '前沿方向',
-      value: `${fieldDirections.length} 个方向`,
+      // 常量（方向数）+ 增量（近 7 天新增）：只报方向数等于永远不提示「有更新」，
+      // 折成 44px 头条后那一位数字就成了装饰（2026-12-14 拍板，格式见 lib）
+      value: formatFrontierRailValue(fieldDirections.length, fieldRecentCount),
       tone: 'brand'
     })
     return items.filter((it) => it.key !== activeCard)
-  }, [days, today, focusLog, fieldDirections.length, activeCard])
+  }, [days, today, focusLog, fieldDirections.length, fieldRecentCount, activeCard])
 
   // ===== 跟随院校品牌的 MUI 主题 =====
   const appTheme = useMemo(
@@ -1017,18 +1050,26 @@ const App: React.FC = () => {
                 <Box component="h3" sx={{ mr: 1 }}>
                   📡 {fieldTitle}
                 </Box>
-                <Box className="hd-sub">跨校通用 · 内置 {fieldDirections.length} 个方向</Box>
+                {/* 计数随视图切换：动态=条数、方向=个数。
+                    原副标题「跨校通用 · 内置 6 个方向」与分段标签的计数重复，
+                    删掉才腾得出列表高度（278px 里每一行都算过账） */}
+                <Box className="hd-right">
+                  {fieldView === 'updates'
+                    ? `${fieldUpdates.length} 条`
+                    : `${fieldDirections.length} 个`}
+                </Box>
               </Box>
               <Box className="card-bd scroll" sx={{ flex: 1, overflow: 'auto' }}>
-                {fieldDirections.length > 0 ? (
-                  <FieldDirectionCard fields={fieldDirections} note={fieldNote} />
-                ) : (
-                  // 该专业尚无前沿方向数据：显示空态，**不回退**内置 6 条（那是通信方向，跨专业显示属错误数据）。
-                  // ★ 字号原为 12.5，属阶梯外的私货档位：与 --fs-sm 只差 0.5px，
-                  //   却让「全站字号只有 11/12/13/14/16 等几档」这个约束形同虚设。
-                  //   空态提示本就是弱信息，降到 12px 无视觉损失。
-                  <Box sx={{ color: 'var(--muted)', fontSize: 'var(--fs-sm)', py: 1 }}>本专业前沿方向待录入</Box>
-                )}
+                {/* 空态口径下沉到 FrontierCard：方向为空时**不回退**内置 6 条
+                    （那是通信方向，跨专业显示属错误数据）；动态为空时显示「本期暂无更新」。 */}
+                <FrontierCard
+                  directions={fieldDirections}
+                  directionNote={fieldNote}
+                  updates={fieldUpdates}
+                  view={fieldView}
+                  onViewChange={setFieldView}
+                  freshness={fieldFreshness}
+                />
               </Box>
             </Box>
 

@@ -371,3 +371,72 @@ export function computeFreshness(
 export function asFrontierDataset(input: unknown): FrontierUpdateDataset {
   return input as FrontierUpdateDataset
 }
+
+// ============================================================================
+// 视图派生（纯函数；App / 组件 / 单测共用同一份口径，不各写一套）
+// ============================================================================
+
+/**
+ * 取某专业可见的动态，按发布日期降序（同日按 `id` 稳定排序）。
+ *
+ * ★ 跨学科条目在多个专业下都会命中，但**还是同一条**（同一个 `id`、同一份渲染），
+ *   不是为每个专业复制一条 —— 这正是 `disciplineCodes: string[]` 的落点。
+ * ★ 排序必须给同日条目一个确定次序（按 `id`）：否则 `sort` 的等价类次序
+ *   依赖输入顺序，换批次、换专业过滤后同一屏的条目会跳动。
+ */
+export function pickUpdatesForDiscipline(
+  items: readonly FrontierUpdate[],
+  code: string
+): FrontierUpdate[] {
+  return items
+    .filter((it) => belongsToDiscipline(it, code))
+    .slice()
+    .sort((a, b) =>
+      a.publishedAt === b.publishedAt
+        ? a.id.localeCompare(b.id)
+        : b.publishedAt.localeCompare(a.publishedAt)
+    )
+}
+
+/**
+ * 「新」的口径：**近 N 天（含今天）发布**的条数。
+ *
+ * ★ 为什么不用「上次查看时间」当未读基线 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ *   渲染进程没有 localStorage（全项目零使用），持久化必须加一对 IPC
+ *   （electron/store.ts + ipc.ts + preload + src/ipc.ts，四处改动）。而基线一旦
+ *   重装 / 换 profile / 切专业就会丢，于是「N 新」会在不该出现的时候重新出现，
+ *   且消失时机由客户端状态决定、无法在测试里复现。
+ *   近 N 天是**无状态**口径：同样随时间自然衰减，没有可错的持久化。
+ *   代价要讲清：看过之后仍显示「N 新」——它的含义是「近 7 天有 N 条」，
+ *   不是「未读 N 条」。若将来要真正的未读态，再补 IPC，不在这里假实现。
+ */
+export function countRecentUpdates(
+  items: readonly FrontierUpdate[],
+  days = 7,
+  now: Date = new Date()
+): number {
+  if (items.length === 0 || days <= 0) return 0
+  const today = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()))
+  const cutoff = new Date(today.getTime() - (days - 1) * 24 * 60 * 60 * 1000)
+  const from = cutoff.toISOString().slice(0, 10)
+  const to = today.toISOString().slice(0, 10)
+  // 上界同时排除「晚于今天」的脏日期：校验器允许 publishedAt ≤ edition，
+  // 但 edition 本身可能是未来批次，界面不该把未来条目算成「新」。
+  return items.filter((it) => it.publishedAt >= from && it.publishedAt <= to).length
+}
+
+/**
+ * 超过多少天没有新批次 → 界面必须显式提示陈旧（文档 §十：`staleAfterDays = 14`）。
+ * 与「近 7 天算新」是**两个不同的阈值**，不要合并：周更改为双周更时，
+ * 「新」的窗口应跟着发布节奏走，而「陈旧」的容忍度取决于读者多久会觉得不可信。
+ */
+export const FRONTIER_STALE_DAYS = 14
+
+/** 折叠头条（44px）的值：常量（方向数）+ 增量（近 N 天新增）。
+ * 0 新时只留常量 ——「6 个 · 0 新」是噪声，且会让头条每次多读一段、
+ * 在 336px 宽下挤掉标题。
+ */
+export function formatFrontierRailValue(directionCount: number, recentCount: number): string {
+  const base = `${directionCount} 个`
+  return recentCount > 0 ? `${base} · ${recentCount} 新` : base
+}

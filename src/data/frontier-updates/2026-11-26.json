@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "edition": "2026-11-26",
+  "generatedAt": "2026-11-26T10:00:00Z",
+  "items": [
+    {
+      "id": "2026-11-26-imt2030-declaration",
+      "disciplineCodes": ["0810", "0839"],
+      "crossDiscipline": true,
+      "title": "《全球 6G 发展理念宣言》发布：五大理念与全域安全",
+      "summary": "IMT-2030（6G）推进组联合国际组织与三十余家中外企业发布宣言，提出智能内生、绿色可持续、全域安全、开放合作、创新驱动五项理念，明确在 ITU、3GPP 框架下构建统一的 6G 国际标准。",
+      "summaryKind": "editorial",
+      "publishedAt": "2026-11-26",
+      "sourceName": "新华社",
+      "sourceUrl": "https://www.news.cn/info/20261126/8358879f28f64a11b38824e3827b7d66/c.html",
+      "contentType": "policy",
+      "licenseNote": "摘要为编辑概述，原文版权归原发布方"
+    },
+    {
+      "id": "2026-11-24-6g-devcon-shanghai",
+      "disciplineCodes": ["0810"],
+      "title": "2026 年 6G 发展大会：原型样机与标准研究进展集中发布",
+      "summary": "大会在沪开幕，集中展示数十 Gbps 通智基站原型、智能体核心网样机、NTN 通信载荷、千级大规模天线阵列等成果。报道提到 ITU 专家组已于 2026 年 2 月完成 6G 无线接口技术性能要求草案，3GPP 由 Rel-20 启动 6G 研究。",
+      "summaryKind": "editorial",
+      "publishedAt": "2026-11-24",
+      "sourceName": "中国新闻网",
+      "sourceUrl": "https://www.chinanews.com.cn/cj/2026/11-24/10736910.shtml",
+      "contentType": "news",
+      "licenseNote": "摘要为编辑概述，原文版权归原发布方"
+    },
+    {
+      "id": "2026-09-14-3gpp-ran113",
+      "disciplineCodes": ["0810"],
+      "title": "3GPP RAN#113：6G 无线（6GR）多项里程碑达成",
+      "summary": "RAN1 报告 6GR 在上行信道编码（BG3）、星座整形、高阶调制与同步信号块设计上取得进展；Rel-20 的 ISAC 研究（TR 38.765）与 GNSS 增强 NTN（TR 38.742）已完成。",
+      "summaryKind": "editorial",
+      "publishedAt": "2026-09-14",
+      "sourceName": "3GPP",
+      "sourceUrl": "https://www.3gpp.org/news-events/3gpp-news/ran113-reports",
+      "contentType": "report",
+      "licenseNote": "摘要为编辑概述，原文版权归 3GPP"
+    }
+  ]
+}
