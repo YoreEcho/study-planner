@@ -198,9 +198,21 @@ const App: React.FC = () => {
   // ===== V3 T04：UI 偏好（userData/ui-prefs.json；驱动 --glass-* / --hero-mask-strength / --widget-alpha）=====
   const [uiPrefs, setUiPrefs] = useState<UiPrefs | null>(null)
   /**
-   * 切回动态视图 = 「已看过本批」。把当前时刻写进 ui-prefs.json（R1 已读基线）。
+   * 当前专业代码。首帧 `currentDiscipline` 为 null 时按 0810 兜底 —— 与
+   * `fallbackFieldDirections`（同为 0810 的 6 条方向）同一时刻、同一份兜底口径。
+   *
+   * ★ 定义位置（Codex 二次复审）：必须放在 handleFrontierViewChange **之前**且
+   *   作为其依赖。原实现把 fieldCode 定义在 778 行、回调依赖数组为 []，于是回调
+   *   永远闭包捕获首帧的 '0810'：看过 A 专业再切 B，B 的基线仍写进 0810，
+   *   而 B 自己的键永不存在 → B 的动态要么全算新、要么被 A 的基线误清。
+   */
+  const fieldCode = currentDiscipline?.code ?? '0810'
+  /**
+   * 切回动态视图 = 「**本专业**已看过本批」。只写当前专业的基线（按 code 隔离）。
    * ★ 只在**用户主动切回**时写：首次启动默认就是 updates，若一启动就写 today，
    *   首屏永远看不到「N 新」，等于没实现。反复切换会覆盖为最近一次（本就该如此）。
+   * ★ 合并而非替换：uiSetPrefs 是浅合并，若整字段替换会抹掉其他专业的基线，
+   *   正是 Codex 二次复审指出的「切专业误清未读」。
    * ★ 写完同步更新本地 uiPrefs，让 fieldRecentCount 当次重算、不等重启。
    * ★ 写盘失败不阻塞交互：下次启动基线仍是旧值，最坏是多提示一次（安全侧），
    *   但不能让未捕获的 rejection 冒到控制台。
@@ -210,12 +222,24 @@ const App: React.FC = () => {
       setFieldView(next)
       if (next !== 'updates') return
       const stamp = new Date().toISOString()
-      setUiPrefs((prev) => (prev ? { ...prev, frontierLastViewedAt: stamp } : prev))
-      void uiSetPrefs({ frontierLastViewedAt: stamp }).catch(() => {
+      setUiPrefs((prev) =>
+        prev
+          ? {
+              ...prev,
+              frontierLastViewedByCode: {
+                ...(prev.frontierLastViewedByCode ?? {}),
+                [fieldCode]: stamp
+              }
+            }
+          : prev
+      )
+      void uiSetPrefs({
+        frontierLastViewedByCode: { ...(uiPrefs?.frontierLastViewedByCode ?? {}), [fieldCode]: stamp }
+      }).catch(() => {
         // 只读偏好写失败不影响阅读；保留 optimistic 的本地值，下次启动从磁盘重读。
       })
     },
-    []
+    [fieldCode, uiPrefs]
   )
 
   // ===== V4：节假日快照（holiday:get；驱动课表停课列课程灰显 / 今日状态条 / 兜底提示）=====
@@ -770,23 +794,21 @@ const App: React.FC = () => {
 
   // ===== 2026-12-14：前沿卡 = 方向 + 近期动态（数据为内置批次，路线 A）=====
   /**
-   * 本专业可见的动态。
-   * ★ 首帧 `currentDiscipline` 为 null 时按 0810 兜底：这不是「猜专业」，而是与
-   *   `fallbackFieldDirections`（同为 0810 的 6 条方向）**同一时刻、同一份兜底口径**。
-   *   两者必须同专业，否则会出现「方向是通信、动态是测绘」这种自相矛盾的卡面。
+   * 本专业可见的动态。`fieldCode` 已在上方（handleFrontierViewChange 之前）定义，
+   * 与已读基线的写入共用同一个专业口径 —— 读和写必须认同一个 code，否则基线串味。
    */
-  const fieldCode = currentDiscipline?.code ?? '0810'
   const fieldUpdates = useMemo(
     () => pickUpdatesForDiscipline(frontierUpdates, fieldCode),
     [fieldCode]
   )
   /**
-   * 折叠头条「6 个 · N 新」的 N：发布日期晚于上次查看日的条目数。
-   * 基线来自 ui-prefs.json（重启 / 重装后仍在），切回动态视图时由 handleViewChange 写入。
+   * 折叠头条「6 个 · N 新」的 N：发布日期晚于**本专业**上次查看日的条目数。
+   * 基线按专业代码取（重启 / 重装后仍在），切回动态视图时由 handleFrontierViewChange
+   * 只写当前专业的键；其他专业键缺失 → 全部算新，不会被跨专业误清。
    */
   const fieldRecentCount = useMemo(
-    () => countNewSinceViewed(fieldUpdates, uiPrefs?.frontierLastViewedAt),
-    [fieldUpdates, uiPrefs?.frontierLastViewedAt]
+    () => countNewSinceViewed(fieldUpdates, uiPrefs?.frontierLastViewedByCode?.[fieldCode]),
+    [fieldUpdates, fieldCode, uiPrefs?.frontierLastViewedByCode]
   )
   /** 批次发布日算陈旧：超过 14 天必须显式提示，不得把旧内容渲染成最新 */
   const fieldFreshness = useMemo(() => computeFreshness(frontierEdition, FRONTIER_STALE_DAYS), [])

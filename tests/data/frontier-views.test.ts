@@ -24,6 +24,7 @@ import {
 } from '../../src/lib/frontierUpdates'
 import { FRONTIER_DATASET, frontierEdition, frontierUpdates } from '../../src/data/frontierUpdates'
 import { REPO_ROOT } from '../paths'
+import { normalizeUiPrefs } from '../../electron/uiPrefs'
 
 const DISCIPLINES = path.join(REPO_ROOT, 'public', 'disciplines.json')
 /** 合法专业代码：读真实目录，新增专业时自动跟进，不在测试里手抄 */
@@ -168,5 +169,63 @@ describe('陈旧判定（FRONTIER_STALE_DAYS）', () => {
 
   it('无基线 → stale=true（没有记录就不得声称最新）', () => {
     expect(computeFreshness(undefined, 14, utc('2026-12-14'))).toEqual({ days: null, stale: true })
+  })
+})
+
+
+// ============================================================================
+// Codex 二次复审（阻塞项）：已读基线必须按专业隔离
+// 端到端串联 normalizeUiPrefs（落盘归一化）→ pickUpdatesForDiscipline（按专业过滤）
+// → countNewSinceViewed（按该专业基线计新）。这是 App.tsx 两处 useMemo 的真实链路，
+// 不依赖 Electron 主进程重建（本机沙箱拦 dist-electron 写入，交 CI 补验）。
+// ============================================================================
+describe('已读基线按专业隔离（端到端串联，Codex 二次复审阻塞项）', () => {
+  /** 模拟「切回动态视图只写当前专业键」：合并进已有映射，不替换整字段 */
+  const markViewed = (prev: Record<string, string>, code: string, stamp: string) =>
+    normalizeUiPrefs({ frontierLastViewedByCode: { ...prev, [code]: stamp } })
+      .frontierLastViewedByCode!
+
+  /** 与 App.tsx 的 fieldRecentCount 同源：按专业取基线再计新 */
+  const newCountFor = (
+    byCode: Record<string, string> | undefined,
+    code: string,
+    now: Date
+  ): number => {
+    const items = pickUpdatesForDiscipline(frontierUpdates, code)
+    return countNewSinceViewed(items, byCode?.[code], now)
+  }
+
+  const NOW = utc('2026-12-14') // 批次 11-26，均晚于「今天看过」的时间戳，不会算新
+
+  it('首屏（无基线）：0810 有 3 条新、0839 有 1 条新', () => {
+    expect(newCountFor(undefined, '0810', NOW)).toBe(3)
+    expect(newCountFor(undefined, '0839', NOW)).toBe(1)
+  })
+
+  it('★ 看过 0810 后只清 0810：0839 仍显示 1 新（Codex 指出的串味场景）', () => {
+    const after0810 = markViewed({}, '0810', '2026-12-14T09:00:00.000Z')
+    expect(newCountFor(after0810, '0810', NOW)).toBe(0)
+    expect(newCountFor(after0810, '0839', NOW)).toBe(1) // 0839 键不存在 → 全算新
+  })
+
+  it('★ 再看过 0839 后两者都为 0，且 0810 的基线未被回退', () => {
+    const after0810 = markViewed({}, '0810', '2026-12-14T09:00:00.000Z')
+    const afterBoth = markViewed(after0810, '0839', '2026-12-14T10:00:00.000Z')
+    expect(afterBoth['0810']).toBe('2026-12-14T09:00:00.000Z')
+    expect(afterBoth['0839']).toBe('2026-12-14T10:00:00.000Z')
+    expect(newCountFor(afterBoth, '0810', NOW)).toBe(0)
+    expect(newCountFor(afterBoth, '0839', NOW)).toBe(0)
+  })
+
+  it('脏值只影响本专业：0812 写入非法时间戳，0810 基线仍生效', () => {
+    const byCode = normalizeUiPrefs({
+      frontierLastViewedByCode: {
+        '0810': '2026-12-14T09:00:00.000Z',
+        '0812': 'not-a-date'
+      }
+    }).frontierLastViewedByCode!
+    expect(byCode['0812']).toBeUndefined()
+    expect(newCountFor(byCode, '0810', NOW)).toBe(0)
+    expect(newCountFor(byCode, '0839', NOW)).toBe(1)
   })
 })

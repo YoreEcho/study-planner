@@ -90,12 +90,28 @@ describe('App：接线', () => {
   })
 
   it('R1：「N 新」来自持久化的已读基线，不是近 7 天（Codex 阻塞项修复）', () => {
-    expect(APP).toContain('countNewSinceViewed(fieldUpdates, uiPrefs?.frontierLastViewedAt)')
+    expect(APP).toContain(
+      'countNewSinceViewed(fieldUpdates, uiPrefs?.frontierLastViewedByCode?.[fieldCode])'
+    )
     expect(APP).not.toContain('countRecentUpdates')
     expect(APP).toContain('onViewChange={handleFrontierViewChange}')
-    // 切回动态视图时写入基线，且同步本地 state（当次重算，不等重启）
-    expect(APP).toContain('uiSetPrefs({ frontierLastViewedAt: stamp })')
-    expect(APP).toContain("setUiPrefs((prev) => (prev ? { ...prev, frontierLastViewedAt: stamp } : prev))")
+  })
+
+  it('二次复审：已读基线按专业隔离 —— 读写都用同一个 fieldCode，且合并而非替换', () => {
+    // 读：按当前专业的键取基线（不是全局单值）
+    expect(APP).toContain('uiPrefs?.frontierLastViewedByCode?.[fieldCode]')
+    // 写：只覆盖当前专业的键，保留其他专业（... 展开在前，[fieldCode] 在后）
+    expect(APP).toContain('...(prev.frontierLastViewedByCode ?? {}),\n                [fieldCode]: stamp')
+    expect(APP).toContain('...(uiPrefs?.frontierLastViewedByCode ?? {}), [fieldCode]: stamp')
+    expect(APP).not.toContain('frontierLastViewedAt')
+    // 回调依赖 fieldCode，否则闭包永远捕获首帧的 0810（串味根因）
+    expect(APP).toMatch(/\[fieldCode, uiPrefs\]\s*\n\s*\)/m)
+    // fieldCode 必须定义在回调之前（源码顺序），保证依赖求值不失败
+    const codeIdx = APP.indexOf("const fieldCode = currentDiscipline?.code ?? '0810'")
+    const cbIdx = APP.indexOf('const handleFrontierViewChange = useCallback(')
+    expect(codeIdx).toBeGreaterThan(-1)
+    expect(cbIdx).toBeGreaterThan(-1)
+    expect(codeIdx).toBeLessThan(cbIdx)
   })
 
   it('不再写回「N 个方向」这种只有常量的旧口径', () => {

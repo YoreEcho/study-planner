@@ -430,8 +430,10 @@ export function pickUpdatesForDiscipline(
  *
  * ★ 不是「近 7 天」。上一版用无状态时间窗，看过之后仍显示「N 新」，
  *   其含义与用户拍板的「上次查看时间」不一致 —— 复审判为阻塞。
- * ★ 不是逐条已读标记。只存一个时间戳（ui-prefs.json 的 `frontierLastViewedAt`），
- *   切回动态视图时写入 now；条目 publishedAt 的**日期**晚于基线日才算新。
+ * ★ 不是逐条已读标记。每个专业存一个时间戳（ui-prefs.json 的
+ *   `frontierLastViewedByCode[code]`），切回动态视图时只写当前专业的键；
+ *   条目 publishedAt 的**日期**晚于该专业基线日才算新。调用方负责按专业取值，
+ *   本函数保持单值入参（纯函数、不感知存储结构）。
  *
  * @param lastViewedAt ISO 时间戳；null / undefined / 非法 = 从未查看 → 全部算新
  * @param now 便于测试注入；上界排除「晚于今天」的脏日期（校验器允许 ≤ edition，

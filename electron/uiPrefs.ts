@@ -68,8 +68,8 @@ export const DEFAULT_UI_PREFS: UiPrefs = {
    * 合法区间 [5, 120]、步长 5，详见悬浮窗视觉稿第 2 节「专注时长轮盘」。
    */
   widgetFocusMinutes: 25,
-  /** 近期动态已读基线：null = 从未查看，当前批次全部算「新」 */
-  frontierLastViewedAt: null
+  /** 近期动态已读基线（按专业）：空映射 = 从未查看，本专业全部算「新」 */
+  frontierLastViewedByCode: {}
 }
 
 /** 合法 6 位 hex 色号 */
@@ -111,6 +111,29 @@ function snapFocusMinutes5(v: unknown, fallback: number): number {
   if (typeof v !== 'number' || !Number.isFinite(v)) return fallback
   const { min, max } = UI_PREFS_RANGES.focusMinutes
   return Math.round(Math.min(max, Math.max(min, v)) / 5) * 5
+}
+
+/** 专业代码格式：4 位数字（0000 / 0810 / 0839 …）。同时挡掉 `__proto__` 之类的原型污染键。 */
+const DISCIPLINE_CODE_RE = /^\d{4}$/
+
+/**
+ * 近期动态「已读基线」归一化：键=专业代码，值=可解析的 ISO 时间戳。
+ *
+ * ui-prefs.json 可被手工编辑，且这份映射会随每次切视图增长，脏数据概率高于标量字段，
+ * 所以逐条校验：**非法条目只丢弃自己，不影响其他专业**（Codex 二次复审要求按专业隔离，
+ * 归一化层同样不能让一个专业的脏值污染另一个专业）。
+ *
+ * @returns 恒为普通对象；无合法条目时为 `{}`（该专业算「从未查看」→ 全部算新）
+ */
+function normalizeFrontierViewedByCode(v: unknown): Record<string, string> {
+  const out: Record<string, string> = {}
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return out
+  for (const [code, stamp] of Object.entries(v)) {
+    if (!DISCIPLINE_CODE_RE.test(code)) continue
+    if (typeof stamp !== 'string' || Number.isNaN(Date.parse(stamp))) continue
+    out[code] = stamp
+  }
+  return out
 }
 
 /** 归一化单个固定色卡；任一必填字段非法则整体丢弃（返回 null） */
@@ -215,12 +238,9 @@ export function normalizeUiPrefs(raw: unknown): UiPrefs {
     // 老档（阶段 4 之前写的 ui-prefs.json）没有这个字段 → undefined → 回落默认 25。
     // 非法值（负数 / NaN / 字符串）同样回落 25，保证渲染层拿到的恒为合法的 5 的倍数。
     widgetFocusMinutes: snapFocusMinutes5(p.widgetFocusMinutes, DEFAULT_UI_PREFS.widgetFocusMinutes),
-    // 已读基线：必须是可解析的 ISO 时间戳（或 null）。脏数据 → null（当作从未查看），
+    // 已读基线（按专业）：逐条校验，非法时间戳/非法 code 只丢自己。
     // 绝不能把非法字符串传进 countNewSinceViewed —— 字符串比较会把所有条目判成「新」。
-    frontierLastViewedAt:
-      typeof p.frontierLastViewedAt === 'string' && !Number.isNaN(Date.parse(p.frontierLastViewedAt))
-        ? p.frontierLastViewedAt
-        : null
+    frontierLastViewedByCode: normalizeFrontierViewedByCode(p.frontierLastViewedByCode)
   }
 }
 
