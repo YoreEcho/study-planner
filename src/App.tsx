@@ -83,6 +83,15 @@ import { currentTermWeek, termWeekText } from './lib/termWeek'
 import { buildSchoolOptions } from './lib/schoolOptions'
 import { quoteOfDay, pickRandomExcept } from './data/quotes'
 import { buildCountdownItems, URGENT_MAX_DAYS, WARN_MAX_DAYS } from './lib/countdownUrgency'
+import {
+  FRONTIER_STALE_DAYS,
+  computeFreshness,
+  countNewSinceViewed,
+  formatFrontierRailValue,
+  pickUpdatesForDiscipline
+} from './lib/frontierUpdates'
+// 路线 A：数据随版本发布（内置批次），见该文件头注释与 docs §3.4
+import { frontierEdition, frontierUpdates } from './data/frontierUpdates'
 import { formatFocusMinutes, totalFocusSeconds } from './lib/focusStats'
 // V4.17 E1：滚轮切换的纯函数层（RIGHT_CARDS 顺序 + 四个判据函数；阈值常量
 // WHEEL_SWITCH_ACCUM/COOLDOWN_MS 封装在 shouldSwitch 内，随函数层单测覆盖）。
@@ -108,7 +117,11 @@ import TimetableGrid from './components/v3/TimetableGrid'
 import TimetableZoomDialog from './components/v3/TimetableZoomDialog'
 import UniversityHeroCard from './components/v3/UniversityHeroCard'
 import BodyBackdrop from './components/v3/BodyBackdrop'
-import FieldDirectionCard from './components/v3/FieldDirectionCard'
+// 2026-12-14：右栏「前沿方向」卡并入「近期动态」，由 FrontierCard 内部再分层
+// （方向视图仍复用 FieldDirectionCard，护栏 qa-v414-detail-dialogs 不动）
+import FrontierCard from './components/v3/FrontierCard'
+import { resetCardScrollToTop } from './lib/scrollReset'
+import type { FrontierView } from './components/v3/FrontierCard'
 import FocusSection from './components/v3/FocusSection'
 import RightRail from './components/v3/RightRail'
 import type { RailItem, RailTone } from './components/v3/RightRail'
@@ -169,9 +182,65 @@ const App: React.FC = () => {
   const [currentDiscipline, setCurrentDiscipline] = useState<Discipline | null>(null)
   /** 本专业前沿方向；首帧兜底用内置 6 条（0810），避免启动瞬间空白 */
   const [fieldDirections, setFieldDirections] = useState<FieldDirection[]>(fallbackFieldDirections)
+  /** 前沿卡当前视图；默认「动态」—— 会过期的那一个，才需要默认被看见 */
+  const [fieldView, setFieldView] = useState<FrontierView>('updates')
+  /**
+   * Codex 复审 R10：两视图共用同一个 `.card-bd.scroll` 容器。方向视图 6 条会
+   * 溢出 226–260px，滚到底切回动态时 scrollTop 保留，短列表从中段开始甚至
+   * 看起来空白。视图变化后同步把容器滚回顶部（useLayoutEffect 在 paint 前跑，
+   * 不会闪一帧旧位置）。
+   */
+  const frontierScrollRef = useRef<HTMLDivElement | null>(null)
+  useLayoutEffect(() => {
+    resetCardScrollToTop(frontierScrollRef.current)
+  }, [fieldView])
 
   // ===== V3 T04：UI 偏好（userData/ui-prefs.json；驱动 --glass-* / --hero-mask-strength / --widget-alpha）=====
   const [uiPrefs, setUiPrefs] = useState<UiPrefs | null>(null)
+  /**
+   * 当前专业代码。首帧 `currentDiscipline` 为 null 时按 0810 兜底 —— 与
+   * `fallbackFieldDirections`（同为 0810 的 6 条方向）同一时刻、同一份兜底口径。
+   *
+   * ★ 定义位置（Codex 二次复审）：必须放在 handleFrontierViewChange **之前**且
+   *   作为其依赖。原实现把 fieldCode 定义在 778 行、回调依赖数组为 []，于是回调
+   *   永远闭包捕获首帧的 '0810'：看过 A 专业再切 B，B 的基线仍写进 0810，
+   *   而 B 自己的键永不存在 → B 的动态要么全算新、要么被 A 的基线误清。
+   */
+  const fieldCode = currentDiscipline?.code ?? '0810'
+  /**
+   * 切回动态视图 = 「**本专业**已看过本批」。只写当前专业的基线（按 code 隔离）。
+   * ★ 只在**用户主动切回**时写：首次启动默认就是 updates，若一启动就写 today，
+   *   首屏永远看不到「N 新」，等于没实现。反复切换会覆盖为最近一次（本就该如此）。
+   * ★ 合并而非替换：uiSetPrefs 是浅合并，若整字段替换会抹掉其他专业的基线，
+   *   正是 Codex 二次复审指出的「切专业误清未读」。
+   * ★ 写完同步更新本地 uiPrefs，让 fieldRecentCount 当次重算、不等重启。
+   * ★ 写盘失败不阻塞交互：下次启动基线仍是旧值，最坏是多提示一次（安全侧），
+   *   但不能让未捕获的 rejection 冒到控制台。
+   */
+  const handleFrontierViewChange = useCallback(
+    (next: FrontierView) => {
+      setFieldView(next)
+      if (next !== 'updates') return
+      const stamp = new Date().toISOString()
+      setUiPrefs((prev) =>
+        prev
+          ? {
+              ...prev,
+              frontierLastViewedByCode: {
+                ...(prev.frontierLastViewedByCode ?? {}),
+                [fieldCode]: stamp
+              }
+            }
+          : prev
+      )
+      void uiSetPrefs({
+        frontierLastViewedByCode: { ...(uiPrefs?.frontierLastViewedByCode ?? {}), [fieldCode]: stamp }
+      }).catch(() => {
+        // 只读偏好写失败不影响阅读；保留 optimistic 的本地值，下次启动从磁盘重读。
+      })
+    },
+    [fieldCode, uiPrefs]
+  )
 
   // ===== V4：节假日快照（holiday:get；驱动课表停课列课程灰显 / 今日状态条 / 兜底提示）=====
   const [holiday, setHoliday] = useState<HolidaySnapshot | null>(null)
@@ -723,6 +792,27 @@ const App: React.FC = () => {
     [fieldDisciplineName]
   )
 
+  // ===== 2026-12-14：前沿卡 = 方向 + 近期动态（数据为内置批次，路线 A）=====
+  /**
+   * 本专业可见的动态。`fieldCode` 已在上方（handleFrontierViewChange 之前）定义，
+   * 与已读基线的写入共用同一个专业口径 —— 读和写必须认同一个 code，否则基线串味。
+   */
+  const fieldUpdates = useMemo(
+    () => pickUpdatesForDiscipline(frontierUpdates, fieldCode),
+    [fieldCode]
+  )
+  /**
+   * 折叠头条「6 个 · N 新」的 N：发布日期晚于**本专业**上次查看日的条目数。
+   * 基线按专业代码取（重启 / 重装后仍在），切回动态视图时由 handleFrontierViewChange
+   * 只写当前专业的键；其他专业键缺失 → 全部算新，不会被跨专业误清。
+   */
+  const fieldRecentCount = useMemo(
+    () => countNewSinceViewed(fieldUpdates, uiPrefs?.frontierLastViewedByCode?.[fieldCode]),
+    [fieldUpdates, fieldCode, uiPrefs?.frontierLastViewedByCode]
+  )
+  /** 批次发布日算陈旧：超过 14 天必须显式提示，不得把旧内容渲染成最新 */
+  const fieldFreshness = useMemo(() => computeFreshness(frontierEdition, FRONTIER_STALE_DAYS), [])
+
   // ===== V4.17 E1：右栏迷你头条（rail 模式；顺序固定「专注→倒计日→前沿」去掉活跃者）=====
   /**
    * 头条值口径（与各卡内容同源，不另造数据）：
@@ -731,7 +821,7 @@ const App: React.FC = () => {
    *   · 倒计日：buildCountdownItems(days, today, 5)[0]（与 CountdownSection 同一函数）
    *     → 「N 天后」，tone 随紧急度：今天「今天」brand / ≤7 danger /
    *       ≤30 warn / >30 brand；无条目「未添加」muted
-   *   · 前沿：「N 个方向」brand（口径同卡内副标题「内置 N 个方向」）
+   *   · 前沿：「N 个 · M 新」brand（N=方向数，M=近 7 天新增；M=0 时只显示「N 个」）。
    */
   const railItems = useMemo((): RailItem[] => {
     const items: RailItem[] = []
@@ -760,11 +850,13 @@ const App: React.FC = () => {
     items.push({
       key: 'field',
       title: '前沿方向',
-      value: `${fieldDirections.length} 个方向`,
+      // 常量（方向数）+ 增量（近 7 天新增）：只报方向数等于永远不提示「有更新」，
+      // 折成 44px 头条后那一位数字就成了装饰（2026-12-14 拍板，格式见 lib）
+      value: formatFrontierRailValue(fieldDirections.length, fieldRecentCount),
       tone: 'brand'
     })
     return items.filter((it) => it.key !== activeCard)
-  }, [days, today, focusLog, fieldDirections.length, activeCard])
+  }, [days, today, focusLog, fieldDirections.length, fieldRecentCount, activeCard])
 
   // ===== 跟随院校品牌的 MUI 主题 =====
   const appTheme = useMemo(
@@ -1017,18 +1109,26 @@ const App: React.FC = () => {
                 <Box component="h3" sx={{ mr: 1 }}>
                   📡 {fieldTitle}
                 </Box>
-                <Box className="hd-sub">跨校通用 · 内置 {fieldDirections.length} 个方向</Box>
+                {/* 计数随视图切换：动态=条数、方向=个数。
+                    原副标题「跨校通用 · 内置 6 个方向」与分段标签的计数重复，
+                    删掉才腾得出列表高度（278px 里每一行都算过账） */}
+                <Box className="hd-right">
+                  {fieldView === 'updates'
+                    ? `${fieldUpdates.length} 条`
+                    : `${fieldDirections.length} 个`}
+                </Box>
               </Box>
-              <Box className="card-bd scroll" sx={{ flex: 1, overflow: 'auto' }}>
-                {fieldDirections.length > 0 ? (
-                  <FieldDirectionCard fields={fieldDirections} note={fieldNote} />
-                ) : (
-                  // 该专业尚无前沿方向数据：显示空态，**不回退**内置 6 条（那是通信方向，跨专业显示属错误数据）。
-                  // ★ 字号原为 12.5，属阶梯外的私货档位：与 --fs-sm 只差 0.5px，
-                  //   却让「全站字号只有 11/12/13/14/16 等几档」这个约束形同虚设。
-                  //   空态提示本就是弱信息，降到 12px 无视觉损失。
-                  <Box sx={{ color: 'var(--muted)', fontSize: 'var(--fs-sm)', py: 1 }}>本专业前沿方向待录入</Box>
-                )}
+              <Box ref={frontierScrollRef} className="card-bd scroll" sx={{ flex: 1, overflow: 'auto' }}>
+                {/* 空态口径下沉到 FrontierCard：方向为空时**不回退**内置 6 条
+                    （那是通信方向，跨专业显示属错误数据）；动态为空时显示「本期暂无更新」。 */}
+                <FrontierCard
+                  directions={fieldDirections}
+                  directionNote={fieldNote}
+                  updates={fieldUpdates}
+                  view={fieldView}
+                  onViewChange={handleFrontierViewChange}
+                  freshness={fieldFreshness}
+                />
               </Box>
             </Box>
 

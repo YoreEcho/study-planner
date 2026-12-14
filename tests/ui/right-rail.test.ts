@@ -200,10 +200,12 @@ describe('源码静态断言：railItems 头条值口径', () => {
     expect(appSrc).toMatch(/next\.remain <= URGENT_MAX_DAYS \? 'danger' : next\.remain <= WARN_MAX_DAYS \? 'warn' : 'brand'/)
   })
 
-  it('专注条：今日分钟 + 暂无记录兜底；前沿条：N 个方向', () => {
+  it('专注条：今日分钟 + 暂无记录兜底；前沿条：方向数 + 近 7 天新增', () => {
     expect(appSrc).toContain('value: focusTotal === 0 ? \'暂无记录\' : `今日 ${formatFocusMinutes(focusLog[today] ?? 0)}`')
     expect(appSrc).toContain("tone: focusTotal === 0 ? 'muted' : 'brand'")
-    expect(appSrc).toContain('value: `${fieldDirections.length} 个方向`')
+    // 2026-12-14：前沿头条从「N 个方向」（只有常量）改为「N 个 · M 新」，
+    // 常量由 formatFrontierRailValue 拼装 —— 只报方向数等于永不提示有更新。
+    expect(appSrc).toContain('value: formatFrontierRailValue(fieldDirections.length, fieldRecentCount)')
     // 顺序 = 固定 canonical 去掉活跃者
     expect(appSrc).toContain('items.filter((it) => it.key !== activeCard)')
   })

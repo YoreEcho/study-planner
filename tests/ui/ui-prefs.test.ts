@@ -628,3 +628,48 @@ describe('applyUiPrefs 的 DOM 副作用（document 桩，不引 jsdom）', () =
     }
   })
 })
+
+describe('UiPrefs.frontierLastViewedByCode：按专业隔离的已读基线（R1 + 二次复审）', () => {
+  it('缺省 / 非法容器 → 空映射（当作从未查看，本专业全部算新）', () => {
+    expect(normalizeUiPrefs({}).frontierLastViewedByCode).toEqual({})
+    expect(normalizeUiPrefs(null).frontierLastViewedByCode).toEqual({})
+    expect(normalizeUiPrefs({ frontierLastViewedByCode: null }).frontierLastViewedByCode).toEqual({})
+    expect(normalizeUiPrefs({ frontierLastViewedByCode: [] }).frontierLastViewedByCode).toEqual({})
+    expect(normalizeUiPrefs({ frontierLastViewedByCode: 123 }).frontierLastViewedByCode).toEqual({})
+  })
+
+  it('合法 ISO 时间戳按 code 原样保留（不能改写成别的时刻）', () => {
+    const stamp = '2026-12-14T09:31:00.000Z'
+    expect(normalizeUiPrefs({ frontierLastViewedByCode: { '0810': stamp } }).frontierLastViewedByCode).toEqual({
+      '0810': stamp
+    })
+  })
+
+  it('★ 多专业互不影响：一个专业的脏值不污染另一个专业', () => {
+    const good = '2026-12-14T09:31:00.000Z'
+    const out = normalizeUiPrefs({
+      frontierLastViewedByCode: {
+        '0810': good,
+        '0812': 'not-a-date', // 非法时间戳 → 只丢 0812
+        '0839': 123, // 非字符串 → 只丢 0839
+        '__proto__': good, // 原型污染键 → 丢弃
+        'abc': good, // 非 4 位数字 code → 丢弃
+        '0000': good // 默认专业代码合法
+      }
+    }).frontierLastViewedByCode!
+    expect(out).toEqual({ '0810': good, '0000': good })
+    // 用 hasOwnProperty 判定：'in' 会查原型链，普通 {} 天然继承 __proto__，
+    // 不能用它证明「没被写入」。真正的污染是自有属性，这里必须为 false。
+    expect(Object.prototype.hasOwnProperty.call(out, '__proto__')).toBe(false)
+  })
+
+  it('默认值就是空映射（首次启动必须能看到「N 新」，不能一上来就标记已读）', () => {
+    expect(DEFAULT_UI_PREFS.frontierLastViewedByCode).toEqual({})
+  })
+
+  it('旧全局字段 frontierLastViewedAt 不再被读入（避免旧档把新结构串味）', () => {
+    const out = normalizeUiPrefs({ frontierLastViewedAt: '2026-12-14T09:31:00.000Z' })
+    expect(out.frontierLastViewedByCode).toEqual({})
+    expect('frontierLastViewedAt' in out).toBe(false)
+  })
+})

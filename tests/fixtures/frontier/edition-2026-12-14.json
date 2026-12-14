@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "edition": "2026-12-14",
+  "generatedAt": "2026-12-14T08:00:00Z",
+  "items": [
+    {
+      "id": "2026-12-11-comsoc-isac-field-trial",
+      "disciplineCodes": ["0810"],
+      "crossDiscipline": false,
+      "title": "【示例】通感一体化外场试验报告",
+      "summary": "示例条目，用于验证单专业挂载与 source 类摘要。真实发布时替换为来源原文摘要，并保留原始链接。",
+      "summaryKind": "source",
+      "publishedAt": "2026-12-11",
+      "sourceName": "IEEE ComSoc",
+      "sourceUrl": "https://www.comsoc.org/",
+      "contentType": "report",
+      "licenseNote": "示例数据，非真实来源内容；真实批次须逐条注明转载条件。"
+    },
+    {
+      "id": "2026-12-12-ai-security-deepfake-governance",
+      "disciplineCodes": ["0812", "0839"],
+      "crossDiscipline": true,
+      "title": "【示例】深度伪造治理的跨学科动向",
+      "summary": "示例条目，用于验证跨学科动态只存一条、挂两个专业代码。0812 与 0839 视图下各出现一次，id 相同、状态共享。",
+      "summaryKind": "editorial",
+      "publishedAt": "2026-12-12",
+      "sourceName": "示例来源",
+      "sourceUrl": "https://example.org/ai-security",
+      "contentType": "news"
+    },
+    {
+      "id": "2026-12-13-moe-ic-discipline-policy",
+      "disciplineCodes": ["1401"],
+      "title": "【示例】集成电路学科建设政策动向",
+      "summary": "示例条目，用于验证 policy 类型与 licenseNote 缺省（该字段可选，缺失时整个字段不写，不写空串）。",
+      "summaryKind": "editorial",
+      "publishedAt": "2026-12-13",
+      "sourceName": "示例来源",
+      "sourceUrl": "https://example.org/ic-policy",
+      "contentType": "policy"
+    }
+  ]
+}

@@ -2321,3 +2321,93 @@ select.sel:disabled, input.inp:disabled { color: var(--muted); background: var(-
   /* 倒计时/进度类依赖动画表达「进行中」，降级后补一个静态标记 */
   .seg .ind { transition: none !important; }
 }
+
+/* ================================================================
+ * 前沿卡 · 方向 + 近期动态（2026-12-14 用户拍板合并进既有卡）
+ * ----------------------------------------------------------------
+ * 为什么合并不新增卡：右栏活跃卡 278px 已是三卡贴地板的高度，第 4 卡
+ * 必然溢出（高度账见 FrontierCard.tsx 头注释）。
+ * 颜色只用既有语义令牌：--ink / --muted / --brand / --line-2 / --warn-fg，
+ * 橙色全局独占「内容陈旧」一个含义，所以出现即代表过期，无需图例说明。
+ * ================================================================ */
+.fr-wrap { display: flex; flex-direction: column; gap: var(--sp-2); }
+/* 分段控件与陈旧提示同行：靠左的是「在哪个视图」，靠右的是「数据有多旧」，
+   两者都是读列表前必须先知道的信息，所以放同一条视线高度上。 */
+.fr-head { display: flex; align-items: center; gap: var(--sp-2); }
+/* 分段控件靠左：右栏窄，居中会让「动态 3 / 方向 6」漂在中间 */
+.fr-seg { align-self: flex-start; }
+/* 按钮版分段（R4 ARIA 修复）：把原生 button 重置成 .seg > span 的视觉，
+   但保留原生键盘行为（Enter/Space）与 aria-pressed 语义。只作用于本卡，
+   不改全局 .seg > span，避免影响其他仍用 span 的分段控件。 */
+.fr-seg > button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  line-height: inherit;
+}
+.fr-seg > button:hover:not(.on) { background: color-mix(in srgb, var(--brand) 10%, transparent); }
+.fr-seg > button:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
+  border-radius: var(--r-xs);
+}
+.fr-seg > button.on {
+  background: var(--card);
+  color: var(--brand);
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.09);
+}
+
+.fr-list { display: flex; flex-direction: column; }
+/* 分隔线用 border-top 而非 gap：条目高度不一致（标题一行 + 摘要一行），
+   用线切分比用空白切分更耐得住摘要被省略号收短 */
+.fr-item { padding: var(--sp-1) 0; border-top: 1px solid var(--line-2); }
+.fr-item:first-child { border-top: 0; padding-top: 0; }
+
+.fr-l1 { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+/* 标题即外链按钮：与方向视图口径一致（点标题直接开浏览器，不做弹层） */
+.fr-title {
+  flex: 1 1 auto; min-width: 0; padding: 0;
+  border: 0; background: none; text-align: left; cursor: pointer;
+  font-family: inherit; font-size: var(--fs-base); font-weight: var(--fw-bold);
+  color: var(--ink); line-height: var(--lh-snug);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.fr-title:hover { color: var(--brand); text-decoration: underline; }
+.fr-title:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+
+/* 跨学科徽标：只占 1 个字，完整代码在 title 里 */
+.fr-cross {
+  flex: 0 0 auto; font-size: var(--fs-micro); line-height: var(--lh-snug);
+  color: var(--brand); border: 1px solid var(--brand);
+  border-radius: var(--r-xs); padding: 0 3px;
+}
+/* 日期等宽数字：不同日期上下对齐靠右，避免「11-26 / 9-14」宽度差造成锯齿 */
+.fr-date {
+  flex: 0 0 auto; font-size: var(--fs-micro); color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.fr-l2 { display: flex; gap: 4px; margin-top: 2px; min-width: 0; font-size: var(--fs-sm); color: var(--muted); }
+/* 来源不参与省略号：它是「要不要点开」的判据，被截断等于判据消失 */
+.fr-src { flex: 0 0 auto; color: var(--brand); font-weight: var(--fw-medium); }
+.fr-src::after { content: '·'; margin-left: 4px; color: var(--muted); }
+.fr-sum { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.fr-empty { font-size: var(--fs-sm); color: var(--muted); padding: var(--sp-2) 0; }
+
+/* 陈旧提示：只降级不隐藏 —— 内容照常可读，但读者必须知道自己在看旧数据。
+ * ★ 位置必须在「不进滚动区」的地方：方向视图 6 条会溢出 260px，
+ *   放在列表底部会被滚出可视区，等于没有提示（实机截图确认）。
+ *   现放在 .fr-head 行尾，两个视图都常驻可见。 */
+.fr-stale {
+  display: flex; align-items: center; gap: 5px;
+  margin-left: auto;
+  font-size: var(--fs-sm); color: var(--warn-fg);
+  white-space: nowrap;
+}
+.fr-stale::before {
+  content: ''; flex: 0 0 auto; width: 6px; height: 6px;
+  border-radius: var(--r-full); background: var(--warn-edge);
+}

@@ -250,6 +250,24 @@ export interface UiPrefs {
    *   渲染层拿到的一定是合法 number，不需要自己兜 `?? 25` 之外的额外防御。
    */
   widgetFocusMinutes: number
+
+  // —— V4.x · 近期动态已读基线（Codex 复审 R1 + 二次复审：按专业隔离）——
+  /**
+   * 各专业「上次切换到动态视图」的时刻，键为专业代码（如 '0810'），值为 ISO 8601。
+   *
+   * 「N 新」= 发布日期晚于**本专业**基线的条目数，**不是**近 7 天、更不是逐条已读标记：
+   *   · 缺失该专业键 = 从未查看过 → 本专业当前批次全部算新（首屏就能看到增量）；
+   *   · 切回动态视图时只写当前专业的键，其他专业原样保留；
+   *   · 新批次进来后，发布日期晚于基线的条目重新显示「N 新」。
+   *
+   * ★ 为什么按专业隔离（Codex 二次复审阻塞项）：动态列表本身按当前专业过滤，
+   *   若基线只有一个全局时间戳，看过 A 专业再切到 B，B 从未看过的动态会被
+   *   误判为已读——「N 新」的语义与列表的过滤口径直接冲突。
+   * ★ 为什么持久化而不存 state：state 在重装 / 换 profile / 重启后丢失，
+   *   「N 新」会在不该出现时重新出现，且无法用测试复现（Codex 复审 R1 阻塞项）。
+   * ★ 落 ui-prefs.json（硬约束 C1），复用既有 ui:getPrefs / ui:setPrefs 通道。
+   */
+  frontierLastViewedByCode?: Record<string, string>
 }
 
 /** electron/cropper.ts 解析裁切工具目录的结果（渲染层共用，不 import electron） */
@@ -796,6 +814,70 @@ export interface FieldDirection {
   sourceLabel: string
   /** 系统浏览器打开的外链 */
   url: string
+}
+
+// ===================== 近期动态（frontier updates）· schema v1 =====================
+
+/**
+ * 单条近期动态（论文 / 政策 / 报告 / 行业消息）。
+ *
+ * ★ 与「前沿方向」（`FieldDirection`）是两类内容，不要合并：
+ *   方向 = 学科长期研究主题（按季度审核）；动态 = 带发布日期的单条事件（按批次发布）。
+ *
+ * ★ 为什么 `disciplineCodes` 是**数组**而不是单个 `disciplineCode`：
+ *   现库里「具身智能」同时是 0811 与 0812 的方向，「AI 安全」同属 0812 与 0839。
+ *   单值字段只有两种结局 —— 同一条内容复制成多份（`id` 撞车、去重失效），
+ *   或只挂一个专业（其他专业永远看不到）。**去重键是 `id`（全局唯一），
+ *   不是 `(code, title)`**，跨学科条目只存一条、挂多个代码。
+ */
+export interface FrontierUpdate {
+  /** 全局唯一、稳定不变（去重与收藏的唯一依据）。建议 `<publishedAt>-<source>-<slug>` */
+  id: string
+  /** 所属专业代码，至少 1 个，按主次排序；须存在于 public/disciplines.json 的 code 集合 */
+  disciplineCodes: string[]
+  /** 显式跨学科标注（仅用于 UI 徽标）。`disciplineCodes.length > 1` 时语义上已跨学科 */
+  crossDiscipline?: boolean
+  title: string
+  /** 摘要正文；上限 200 个中文字符，超长即校验失败 */
+  summary: string
+  /** 摘要性质：source = 来源原文摘要；editorial = 编辑概述（须据此署名） */
+  summaryKind: 'source' | 'editorial'
+  /** 内容发布日期 'YYYY-MM-DD'（**不是**抓取时间，不得晚于数据集 `edition`） */
+  publishedAt: string
+  sourceName: string
+  /** 原始链接；只接受 https（远端数据不接受明文 http） */
+  sourceUrl: string
+  contentType: 'paper' | 'policy' | 'report' | 'news'
+  /** 来源与转载说明（可选） */
+  licenseNote?: string
+}
+
+/** 一份「近期动态」数据集 = 一个发布批次（schema v1） */
+export interface FrontierUpdateDataset {
+  /** 结构版本；不等于 1 时客户端必须拒绝读写，避免旧代码抹掉新字段 */
+  schemaVersion: 1
+  /** 批次发布日 'YYYY-MM-DD'（不是数据覆盖的日期范围） */
+  edition: string
+  /** 生成时间，ISO 8601 */
+  generatedAt: string
+  items: FrontierUpdate[]
+}
+
+/**
+ * 单个专业的动态检查/缓存状态（路线 B 才用；路线 A 随版本发布不需要运行时写入）。
+ * ★ `autoCheck` 必须是**持久化**字段而不是 UI 开关初值：否则重装、迁移、
+ *   多 profile 场景会回到默认值，而用户以为已关闭。
+ */
+export interface FrontierUpdateState {
+  disciplineCode: string
+  /** 上次检查时间（无论成败） */
+  lastCheckedAt?: string
+  /** 上次成功更新时间（决定界面是否提示「内容已 N 天未更新」） */
+  lastSuccessfulUpdateAt?: string
+  /** 超过该天数未成功更新 → 界面显式提示陈旧（默认 14） */
+  staleAfterDays: number
+  /** 自动检查开关（持久化，默认 false） */
+  autoCheck: boolean
 }
 
 // ===================== V3 · 学期与周次 =====================
