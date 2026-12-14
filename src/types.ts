@@ -798,6 +798,70 @@ export interface FieldDirection {
   url: string
 }
 
+// ===================== 近期动态（frontier updates）· schema v1 =====================
+
+/**
+ * 单条近期动态（论文 / 政策 / 报告 / 行业消息）。
+ *
+ * ★ 与「前沿方向」（`FieldDirection`）是两类内容，不要合并：
+ *   方向 = 学科长期研究主题（按季度审核）；动态 = 带发布日期的单条事件（按批次发布）。
+ *
+ * ★ 为什么 `disciplineCodes` 是**数组**而不是单个 `disciplineCode`：
+ *   现库里「具身智能」同时是 0811 与 0812 的方向，「AI 安全」同属 0812 与 0839。
+ *   单值字段只有两种结局 —— 同一条内容复制成多份（`id` 撞车、去重失效），
+ *   或只挂一个专业（其他专业永远看不到）。**去重键是 `id`（全局唯一），
+ *   不是 `(code, title)`**，跨学科条目只存一条、挂多个代码。
+ */
+export interface FrontierUpdate {
+  /** 全局唯一、稳定不变（去重与收藏的唯一依据）。建议 `<publishedAt>-<source>-<slug>` */
+  id: string
+  /** 所属专业代码，至少 1 个，按主次排序；须存在于 public/disciplines.json 的 code 集合 */
+  disciplineCodes: string[]
+  /** 显式跨学科标注（仅用于 UI 徽标）。`disciplineCodes.length > 1` 时语义上已跨学科 */
+  crossDiscipline?: boolean
+  title: string
+  /** 摘要正文；上限 200 个中文字符，超长即校验失败 */
+  summary: string
+  /** 摘要性质：source = 来源原文摘要；editorial = 编辑概述（须据此署名） */
+  summaryKind: 'source' | 'editorial'
+  /** 内容发布日期 'YYYY-MM-DD'（**不是**抓取时间，不得晚于数据集 `edition`） */
+  publishedAt: string
+  sourceName: string
+  /** 原始链接；只接受 https（远端数据不接受明文 http） */
+  sourceUrl: string
+  contentType: 'paper' | 'policy' | 'report' | 'news'
+  /** 来源与转载说明（可选） */
+  licenseNote?: string
+}
+
+/** 一份「近期动态」数据集 = 一个发布批次（schema v1） */
+export interface FrontierUpdateDataset {
+  /** 结构版本；不等于 1 时客户端必须拒绝读写，避免旧代码抹掉新字段 */
+  schemaVersion: 1
+  /** 批次发布日 'YYYY-MM-DD'（不是数据覆盖的日期范围） */
+  edition: string
+  /** 生成时间，ISO 8601 */
+  generatedAt: string
+  items: FrontierUpdate[]
+}
+
+/**
+ * 单个专业的动态检查/缓存状态（路线 B 才用；路线 A 随版本发布不需要运行时写入）。
+ * ★ `autoCheck` 必须是**持久化**字段而不是 UI 开关初值：否则重装、迁移、
+ *   多 profile 场景会回到默认值，而用户以为已关闭。
+ */
+export interface FrontierUpdateState {
+  disciplineCode: string
+  /** 上次检查时间（无论成败） */
+  lastCheckedAt?: string
+  /** 上次成功更新时间（决定界面是否提示「内容已 N 天未更新」） */
+  lastSuccessfulUpdateAt?: string
+  /** 超过该天数未成功更新 → 界面显式提示陈旧（默认 14） */
+  staleAfterDays: number
+  /** 自动检查开关（持久化，默认 false） */
+  autoCheck: boolean
+}
+
 // ===================== V3 · 学期与周次 =====================
 
 export interface TermSettings {
