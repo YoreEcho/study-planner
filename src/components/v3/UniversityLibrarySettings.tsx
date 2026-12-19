@@ -1030,21 +1030,29 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
           </Typography>
         </Alert>
 
-        <TableContainer component={Paper} variant="outlined" sx={{ maxHeight: 460 }}>
-          <Table size="small" stickyHeader>
+        {/* 固定列宽 + 容器内部横向滚动：9 列表格在窄窗口下不能被压到每列只剩
+            一个字宽（「学科评估 / 档位 / 软科」被竖排折行、整行挤成一团）。
+            minWidth 取 9 列宽度之和，容器保留 MUI TableContainer 自己的
+            overflow:auto，固定表头与 460px 滚动裁剪才生效。 */}
+        <TableContainer
+          component={Paper}
+          variant="outlined"
+          sx={{ maxHeight: 460, '& .MuiTableCell-root': { padding: '8px' } }}
+        >
+          <Table size="small" stickyHeader sx={{ minWidth: 1052, tableLayout: 'fixed' }}>
             <TableHead>
               <TableRow>
-                <TableCell sx={{ fontWeight: 700 }}>院校</TableCell>
-                <TableCell sx={{ fontWeight: 700 }}>学科评估</TableCell>
-                <TableCell sx={{ fontWeight: 700 }}>档位</TableCell>
-                <TableCell sx={{ fontWeight: 700 }}>
+                <TableCell sx={{ fontWeight: 700, width: 180 }}>院校</TableCell>
+                <TableCell sx={{ fontWeight: 700, width: 76 }}>学科评估</TableCell>
+                <TableCell sx={{ fontWeight: 700, width: 56 }}>档位</TableCell>
+                <TableCell sx={{ fontWeight: 700, width: 96 }}>
                   {ruankeSource === 'bcmr' ? '软科专业榜 2026' : '软科 2025'}
                 </TableCell>
-                <TableCell sx={{ fontWeight: 700 }}>QS 2027</TableCell>
-                <TableCell sx={{ fontWeight: 700 }}>配色</TableCell>
-                <TableCell sx={{ fontWeight: 700 }}>轮换</TableCell>
-                <TableCell sx={{ fontWeight: 700 }}>自定义图</TableCell>
-                <TableCell sx={{ fontWeight: 700 }}>操作</TableCell>
+                <TableCell sx={{ fontWeight: 700, width: 84 }}>QS 2027</TableCell>
+                <TableCell sx={{ fontWeight: 700, width: 220 }}>配色</TableCell>
+                <TableCell sx={{ fontWeight: 700, width: 60 }}>轮换</TableCell>
+                <TableCell sx={{ fontWeight: 700, width: 136 }}>自定义图</TableCell>
+                <TableCell sx={{ fontWeight: 700, width: 144 }}>操作</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
@@ -1310,7 +1318,7 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
 
                     {/* 操作 */}
                     <TableCell>
-                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, flexWrap: 'wrap' }}>
                         {pinned ? (
                           <>
                             <Typography

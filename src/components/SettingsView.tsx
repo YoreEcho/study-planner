@@ -2040,7 +2040,6 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                   </span>
                   <span className="ctl">
                     <Switch size="small" checked={autoLaunch} onChange={(e) => void handleToggleAutoLaunch(e.target.checked)} />
-                    {autoLaunch && <span style={{ fontSize: 12, color: 'var(--brand)', fontWeight: 700 }}>已开启</span>}
                   </span>
                 </div>
                 <div className="set-row">
@@ -2289,9 +2288,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 <span className="sub">设置开学日期与学期周数；下方实时预览当前教学周次</span>
               </div>
               <div className="panel">
-                <div className="set-embed">
-                  <TermSettingsPanel defaultTerm={termSettings} onSnackbar={onSnackbar} onSave={onRefresh} />
-                </div>
+                <TermSettingsPanel defaultTerm={termSettings} onSnackbar={onSnackbar} onSave={onRefresh} />
               </div>
             </div>
 

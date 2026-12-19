@@ -707,14 +707,15 @@ html[data-reduce-transparency] .v3-titlebar {
 }
 
 /* ==========================================================================
- * 设置窗口第五轮：内嵌的学期设置表单 + 复选框
+ * 设置窗口第五轮：内嵌的院校库卡片 + 内部 MUI 控件
  * --------------------------------------------------------------------------
- * 「学期与校历」把 <SemesterSettings/> 整个组件塞进了 .set-embed，于是出现
- * 白卡里套白卡，而内层 MuiPaper 的 overflow:hidden 又把浮动标签「开学日期 /
- * 学期周数」的上半截裁掉了。这里把内层卡片摊平，并让输入框按 28px 行高统一。
+ * 只摊平 .set-embed 的直接子卡片（院校库外层 Card），不能再用后代选择器
+ * 命中其中所有 `.MuiPaper-root`：院校库的 TableContainer 本身就是 MUI Paper，
+ * 一旦被设成 overflow:visible，就会失去 460px 固定表头滚动区的裁剪与横向
+ * 滚动，整张 1000px 宽的表会溢出盖住后面的「数据版本」与「数据说明」。
  * ========================================================================== */
 
-.settings-dialog .set-embed .MuiPaper-root {
+.settings-dialog .set-embed > .MuiPaper-root {
   border: 0;
   border-radius: 0;
   background: none;
@@ -723,7 +724,7 @@ html[data-reduce-transparency] .v3-titlebar {
 }
 .settings-dialog .set-embed .MuiCardContent-root { padding: 0; }
 
-/* 内嵌表单的输入框：与下拉同样 28px / 7px 圆角 / 13px 字号 */
+/* 内嵌区域里的 MUI 输入框与按钮保持与设置行同样的紧凑尺寸 */
 .settings-dialog .set-embed .MuiInputBase-root {
   height: 30px;
   border-radius: 7px;
@@ -737,9 +738,6 @@ html[data-reduce-transparency] .v3-titlebar {
   border-color: var(--set-line);
   border-radius: 7px;
 }
-.settings-dialog .set-embed .MuiInputLabel-root {
-  display: none;
-}
 .settings-dialog .set-embed .MuiOutlinedInput-root .MuiSelect-select {
   min-height: 30px;
   height: 30px;
@@ -752,7 +750,7 @@ html[data-reduce-transparency] .v3-titlebar {
   color: var(--muted);
 }
 
-/* 内嵌表单里的主按钮：与其它次级按钮同一 30px 高度 */
+/* 内嵌区域里的按钮：与其它次级按钮同一 30px 高度 */
 .settings-dialog .set-embed .MuiButton-root {
   min-width: 56px;
   height: 30px;
@@ -763,13 +761,33 @@ html[data-reduce-transparency] .v3-titlebar {
   text-transform: none;
 }
 
-/* 周次预览条：macOS 的提示条是浅色圆角条 + 弱化文字，不用 14px 正文 */
-.settings-dialog .set-embed .MuiBox-root:last-child {
-  margin-top: 10px;
-  padding: 8px 12px;
-  border-radius: 8px;
+/* ==========================================================================
+ * 设置窗口第五轮：学期设置分组行
+ * --------------------------------------------------------------------------
+ * 不再使用内嵌的 MUI Card 表单：改为与「节假日与校历」「提醒」等条目一致的
+ * `.set-row`（左标题+说明，右控件）；当前周次预览单独占一行，保存按钮放在
+ * 分组底部。字段标题不再被 display:none 隐藏，日期/周数也不再和复选框挤在
+ * 同一行。
+ * ========================================================================== */
+
+.settings-dialog .term-settings .term-preview {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: var(--brand-tint);
+  color: var(--brand-deep);
   font-size: 12px;
-  line-height: 1.5;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.settings-dialog .term-settings .term-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 12px 0;
+  border-top: 1px solid var(--line-2);
 }
 
 /* 复选框：Material 默认 24px 图形在 13px 正文旁偏大 */
