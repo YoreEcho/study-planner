@@ -146,13 +146,10 @@ describe('P2-1 · autoLaunch（登录项读写）', () => {
   it('★ getAutoLaunch 读操作系统的实际设置', () => {
     const getSpy = vi.spyOn(app, 'getLoginItemSettings').mockReturnValue({
       openAtLogin: true,
-      openAsHidden: false,
       wasOpenedAtLogin: false,
-      wasOpenedAsHidden: false,
-      restoreState: false,
+      status: 'enabled',
       executableWillLaunchAtLogin: false,
-      launchItems: [],
-      status: 'not-launched'
+      launchItems: []
     })
     expect(getAutoLaunch()).toBe(true)
     expect(getSpy).toHaveBeenCalled()
