@@ -1,9 +1,9 @@
 /**
  * Scheduler 纯函数单测（架构 T03 验收）
- * 覆盖：computeSlots / 同分钟合并 groupSlotsByMinute / 24h 补发差集 diffMissed / 跨零点 / 去重
+ * 覆盖：computeSlots / 同分钟合并 groupSlotsByMinute / 跨零点 / 去重
  */
 import { describe, expect, it } from 'vitest'
-import { computeSlots, diffMissed, groupSlotsByMinute } from '../../electron/scheduler'
+import { computeSlots, groupSlotsByMinute } from '../../electron/scheduler'
 import type { PlanEntry, Settings } from '../../src/types'
 
 const SETTINGS: Settings = {
@@ -144,45 +144,6 @@ describe('groupSlotsByMinute（同分钟合并）', () => {
     const grouped = groupSlotsByMinute(computeSlots([e1, e2], SETTINGS, TUESDAY))
     expect(grouped.get('14:00')).toHaveLength(1)
     expect(grouped.get('14:01')).toHaveLength(1)
-  })
-})
-
-describe('diffMissed（24h 补发差集）', () => {
-  it('未 fired 的过去槽（今天）会被补发', () => {
-    const e = makeEntry({ startTime: '08:00', endTime: '09:00' })
-    const slots = computeSlots([e], SETTINGS, TUESDAY)
-    const missed = diffMissed(slots, new Set(), TUESDAY, '12:00')
-    expect(missed).toHaveLength(3) // advance 07:50 / 07:55 + start 08:00 均已过去
-  })
-
-  it('已 fired 的槽不补发（firedKeys 去重）', () => {
-    const e = makeEntry({ startTime: '08:00', endTime: '09:00' })
-    const slots = computeSlots([e], SETTINGS, TUESDAY)
-    const fired = new Set(slots.map((s) => s.key))
-    const missed = diffMissed(slots, fired, TUESDAY, '12:00')
-    expect(missed).toHaveLength(0)
-  })
-
-  it('未来的槽不算错过（留给正常 tick）', () => {
-    const e = makeEntry({ startTime: '20:00', endTime: '21:00' })
-    const slots = computeSlots([e], SETTINGS, TUESDAY)
-    const missed = diffMissed(slots, new Set(), TUESDAY, '12:00')
-    expect(missed).toHaveLength(0)
-  })
-
-  it('昨天的槽在 24h 窗口内补发、超出 24h 的不补', () => {
-    const monday = '2026-09-28'
-    const e = makeEntry({ weekday: 1, startTime: '10:00', endTime: '11:00' }) // 周一条目
-    const yesterdaySlots = computeSlots([e], SETTINGS, monday)
-    expect(yesterdaySlots).toHaveLength(3)
-
-    // 周一 10:00 距 周二 09:00 = 23h → 在窗口内，补发
-    const missed23h = diffMissed(yesterdaySlots, new Set(), TUESDAY, '09:00')
-    expect(missed23h).toHaveLength(3)
-
-    // 周一 10:00 距 周二 11:01 = 25h → 超出 24h 窗口，不补
-    const missed25h = diffMissed(yesterdaySlots, new Set(), TUESDAY, '11:01')
-    expect(missed25h).toHaveLength(0)
   })
 })
 

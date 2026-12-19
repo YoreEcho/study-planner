@@ -3,15 +3,15 @@
  * - tick 间隔 20s，分钟键去重（同一分钟只处理一次），误差 ≤1 分钟
  * - 每条目每天：1 个 start 槽 + advance 窗口内每 5 分钟一个 advance 槽；槽 key 含分钟天然去重
  * - 槽 key = entryId|YYYY-MM-DD|advance|HH:mm，持久化 reminder-log.json（48h）
- * - 同分钟合并为一个 ReminderPayload；启动 24h 差集补发（逐条）
+ * - 同分钟合并为一个 ReminderPayload；仅对当前时刻命中的槽发提醒，不补发错过的槽
  * - 跨零点条目 endTime < startTime 归属开始日，仅按 startTime 提醒
  *
  * 提醒数据源 = plans + courses 合并（V3.2 F6「导入即可提醒」）：
- *   - tick / catchUpMissed 经 slotsForDate() 统一读数据 → 合并 → computeSlots，避免两处分叉
+ *   - tick 经 slotsForDate() 统一读数据 → 合并 → computeSlots
  *   - 导入课表（courses）按周次过滤（coursesAsReminderPlans）后与 plans 一并参与提醒
  *   - 课程提前量取自 ui-prefs.json 的 UiPrefs.courseAdvanceMinutes（默认 10），独立于全局 remindAdvanceMinutes
  *
- * 可测性铁律：computeSlots / groupSlotsByMinute / diffMissed 为纯函数，不 import electron 之外的任何运行时状态
+ * 可测性铁律：computeSlots / groupSlotsByMinute 为纯函数，不 import electron 之外的任何运行时状态
  */
 import type { HolidayDay, PlanEntry, ReminderLine, ReminderPayload, ReminderSlot, Settings, UiPrefs } from '../src/types'
 import { hmToMinutes, minutesToHM, weekdayOf } from '../src/lib/dateUtils'
@@ -20,7 +20,6 @@ import { isReminderSuppressed, matchWeekday } from '../src/lib/holiday'
 import type { StoreService } from './store'
 
 export const TICK_INTERVAL_MS = 20 * 1000
-export const CATCHUP_WINDOW_HOURS = 24
 
 /** 今天 'YYYY-MM-DD'（本地时区） */
 export function todayDateStr(): string {
@@ -152,29 +151,6 @@ export function groupSlotsByMinute(slots: ReminderSlot[]): Map<string, ReminderS
   return map
 }
 
-/**
- * 纯函数：24h 补发差集
- * 给定全部槽、已 fired 的 key 集合、当前时刻（dateStr + minute），返回应发而未发的槽
- * - 严格按时间差：0 ≤ (now - slot) ≤ 24h（未来槽不算错过；超过 24h 的不补）
- */
-export function diffMissed(
-  slots: ReminderSlot[],
-  firedKeys: Set<string>,
-  nowDateStr: string,
-  nowMinute: string
-): ReminderSlot[] {
-  const nowTs = new Date(`${nowDateStr}T${nowMinute}:00`).getTime()
-  const windowMs = CATCHUP_WINDOW_HOURS * 3600 * 1000
-
-  return slots.filter((s) => {
-    if (firedKeys.has(s.key)) return false
-    const slotTs = new Date(`${s.date}T${s.minute}:00`).getTime()
-    if (Number.isNaN(slotTs)) return false
-    const delta = nowTs - slotTs
-    return delta >= 0 && delta <= windowMs
-  })
-}
-
 /** 由一批同分钟槽生成合并 payload（同分钟合并机制） */
 export function buildPayload(slots: ReminderSlot[]): ReminderPayload {
   return {
@@ -210,10 +186,9 @@ export class SchedulerService {
     this.deps = deps
   }
 
-  /** app ready 后调用：清理过期日志 → 补发 → 定时 tick */
+  /** app ready 后调用：清理过期日志 → 定时 tick */
   start(): void {
     this.deps.store.pruneFiredLog()
-    this.catchUpMissed()
     this.timer = setInterval(() => this.tick(), TICK_INTERVAL_MS)
     // 立即 tick 一次，避免启动后最长 20s 空窗
     this.tick()
@@ -228,7 +203,6 @@ export class SchedulerService {
 
   /**
    * 单一数据出口：读 plans + courses → 合并 → computeSlots。
-   * 把「读数据 → 合并 → computeSlots」收敛到一处，避免 tick / catchUpMissed 两处分叉。
    */
   private slotsForDate(settings: Settings, dateStr: string): ReminderSlot[] {
     const plans = this.deps.store.readPlans()
@@ -244,39 +218,6 @@ export class SchedulerService {
       ...coursesAsReminderPlans(courses, plans, dateStr, term, courseAdvanceMinutes, holidayDays)
     ]
     return computeSlots(merged, settings, dateStr, holidayDays)
-  }
-
-  /** 启动补发：过去 24h 内应发而未 fired 的槽逐条弹窗 */
-  catchUpMissed(): void {
-    try {
-      const nowDateStr = todayDateStr()
-      const nowMinute = nowHMStr()
-      const settings = this.deps.store.readSettings()
-      const firedKeys = new Set(this.deps.store.loadFiredLog().map((f) => f.key))
-
-      const todaySlots = this.slotsForDate(settings, nowDateStr)
-      const yesterdaySlots = this.slotsForDate(settings, addDaysStr(nowDateStr, -1))
-      const missed = diffMissed([...todaySlots, ...yesterdaySlots], firedKeys, nowDateStr, nowMinute)
-
-      // 按时间顺序逐条补发（每条独立 payload，带"错过的提醒"标记）
-      missed.sort((a, b) => (a.date === b.date ? a.minute.localeCompare(b.minute) : a.date.localeCompare(b.date)))
-      for (const slot of missed) {
-        const payload: ReminderPayload = {
-          id: `rp-catchup-${slot.key}-${Date.now()}`,
-          firedAt: new Date().toISOString(),
-          lines: [
-            {
-              ...slot.line,
-              timeText: `${slot.line.timeText} · 错过的提醒（${slot.date} ${slot.minute}）`
-            }
-          ]
-        }
-        this.fire(payload, [slot.key])
-      }
-    } catch (err) {
-      // 补发失败不阻断启动
-      console.error('[scheduler] catchUpMissed failed:', err)
-    }
   }
 
   /** 定时 tick：分钟去重 → 读数据 → computeSlots → 命中过滤 → 合并 → 发通知 → 记 fired */
@@ -321,12 +262,4 @@ export class SchedulerService {
     this.deps.store.appendFiredKeys(keys)
     this.deps.store.pruneFiredLog()
   }
-}
-
-/** 日期字符串减一天（本地时区，供补发窗口使用） */
-function addDaysStr(dateStr: string, n: number): string {
-  const d = new Date(`${dateStr}T00:00:00`)
-  d.setDate(d.getDate() + n)
-  const pad = (x: number) => (x < 10 ? `0${x}` : String(x))
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
 }
