@@ -27,7 +27,6 @@ export function setAutoLaunch(enabled: boolean): boolean {
     if (!app.isPackaged) return enabled
     app.setLoginItemSettings({
       openAtLogin: enabled,
-      openAsHidden: enabled,
       args: ['--hidden']
     })
     return app.getLoginItemSettings().openAtLogin
