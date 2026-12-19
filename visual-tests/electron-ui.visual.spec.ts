@@ -29,11 +29,13 @@ test('capture the desktop UI screens', async () => {
     if (!page) throw new Error('Main window was not created')
     await page.setViewportSize({ width: 1180, height: 760 })
     await expect(page.locator('.action-bar')).toBeVisible({ timeout: 30_000 })
+    // 首次启动引导弹窗要等主进程读完 ui-prefs 才会挂载（App.tsx:452-465），
+    // 不能只做一次 isVisible() 瞬时判断，否则弹窗晚到时会被漏掉并遮住后面的点击。
     const firstRunGuide = page.getByRole('heading', { name: '选择你的就读院校' })
-    if (await firstRunGuide.isVisible().catch(() => false)) {
-      await capture(page, '00-first-run-school-guide')
-      await page.getByRole('button', { name: '暂不设置' }).click()
-    }
+    await expect(firstRunGuide).toBeVisible({ timeout: 15_000 })
+    await capture(page, '00-first-run-school-guide')
+    await page.getByRole('button', { name: '暂不设置' }).click()
+    await expect(firstRunGuide).toBeHidden()
     await page.waitForTimeout(800)
     await capture(page, '01-home-today')
 
@@ -63,7 +65,10 @@ test('capture the desktop UI screens', async () => {
     }
     await page.getByRole('button', { name: '关闭' }).click()
 
-    await page.getByRole('button', { name: /新建计划/ }).click()
+    // 「新建计划 / 导入课表」同时出现在顶部操作条与左栏空状态里（见 TodaySchedulePane 的分层设计），
+    // 把入口限定到 .action-bar，避免严格模式命中多个同名按钮。
+    const actionBar = page.locator('.action-bar')
+    await actionBar.getByRole('button', { name: /新建计划/ }).click()
     await expect(page.getByRole('heading', { name: '新建条目' })).toBeVisible()
     await capture(page, 'plan-create-weekly-default')
     await page.getByRole('button', { name: '保存', exact: true }).click()
@@ -72,12 +77,12 @@ test('capture the desktop UI screens', async () => {
     await capture(page, 'plan-create-once-date')
     await page.keyboard.press('Escape')
 
-    await page.getByRole('button', { name: '导入课表' }).click()
+    await actionBar.getByRole('button', { name: '导入课表' }).click()
     await expect(page.getByText('导入课表 · 结构化解析')).toBeVisible()
     await capture(page, 'import-course-dialog')
     await page.keyboard.press('Escape')
 
-    await page.getByRole('button', { name: '导入日程' }).click()
+    await actionBar.getByRole('button', { name: '导入日程' }).click()
     await expect(page.getByText('导入日程 · 提取时间安排')).toBeVisible()
     await capture(page, 'import-document-wizard')
 
