@@ -1,17 +1,16 @@
 /**
  * 设置页 · 学期设置（V3 T05）
- * - 开学日期 TextField(type="date")（默认 2026-09-07）+ 学期周数 Select（1–30，默认 18）+ 保存 → termSet
- * - 下方实时预览 currentTermWeek 三态文案（「第 7 周 / 共 18 周」·「距开学 12 天」·「学期已结束」）
+ * - 开学日期（默认 2026-09-07）+ 学期周数（1–30，默认 18）+ 保存 → termSet
+ * - 当前周次预览三态文案（「第 7 周 / 共 18 周」·「距开学 12 天」·「学期已结束」）
  *
  * 纯函数 currentTermWeek / termWeekText 来自 src/lib/termWeek，铁律：一切日期为 'YYYY-MM-DD' 字符串。
+ *
+ * 2026-12 视觉调整：改为与设置页其他条目一致的 `.set-row` 分组行
+ * （左侧标题 + 说明，右侧控件，预览单独一行，保存按钮放在分组底部），
+ * 不再使用内嵌的 MUI Card 表单。
  */
 import React, { useEffect, useState } from 'react'
-import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
-import Card from '@mui/material/Card'
-import CardContent from '@mui/material/CardContent'
-import TextField from '@mui/material/TextField'
-import MenuItem from '@mui/material/MenuItem'
 import type { TermSettings } from '../../types'
 import { ipcErrorMessage, termSet } from '../../ipc'
 import { currentTermWeek, termWeekText, DEFAULT_TERM_START, DEFAULT_TERM_WEEKS } from '../../lib/termWeek'
@@ -60,50 +59,64 @@ const TermSettingsPanel: React.FC<TermSettingsPanelProps> = ({ defaultTerm, onSn
   }
 
   return (
-    <Card variant="outlined" sx={{ mt: 2 }}>
-      <CardContent>
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, flexWrap: 'wrap' }}>
-          <TextField
-            label="开学日期"
+    <div className="term-settings">
+      <div className="set-row">
+        <span className="lb">
+          <span className="t">开学日期</span>
+          <span className="d">填写本学期第一周的开始日期（默认 2026-09-07）；用于计算当前教学周。</span>
+        </span>
+        <span className="ctl">
+          <input
+            className="inp"
             type="date"
-            size="small"
+            style={{ width: 146, textAlign: 'left' }}
             value={startDate}
+            aria-label="开学日期"
+            max="2999-12-31"
             onChange={(e) => setStartDate(e.target.value)}
-            slotProps={{ inputLabel: { shrink: true }, htmlInput: { max: '2999-12-31' } }}
           />
-          <TextField
-            select
-            label="学期周数"
-            size="small"
-            value={weeks}
+        </span>
+      </div>
+
+      <div className="set-row">
+        <span className="lb">
+          <span className="t">学期周数</span>
+          <span className="d">本学期共多少周（1–30 周）；保存后课表的可切换周次范围随之更新。</span>
+        </span>
+        <span className="ctl">
+          <select
+            className="sel"
+            value={String(weeks)}
+            aria-label="学期周数"
             onChange={(e) => setWeeks(Number(e.target.value))}
-            sx={{ width: 120 }}
           >
             {WEEK_OPTIONS.map((w) => (
-              <MenuItem key={w} value={w}>
+              <option key={w} value={w}>
                 {w} 周
-              </MenuItem>
+              </option>
             ))}
-          </TextField>
-          <Button variant="contained" onClick={() => void handleSave()} disabled={saving}>
-            {saving ? '保存中…' : '保存'}
-          </Button>
-        </Box>
+          </select>
+        </span>
+      </div>
 
-        <Box
-          sx={{
-            mt: 2,
-            p: 1.5,
-            borderRadius: 1.5,
-            bgcolor: 'var(--brand-tint)',
-            color: 'var(--brand-deep)',
-            fontWeight: 600
-          }}
-        >
-          当前周次预览：{preview}
-        </Box>
-      </CardContent>
-    </Card>
+      <div className="set-row">
+        <span className="lb">
+          <span className="t">当前周次预览</span>
+          <span className="d">按今天的日期与上述设置实时计算；保存后应用到主界面。</span>
+        </span>
+        <span className="ctl">
+          <span className="term-preview" aria-live="polite">
+            {preview}
+          </span>
+        </span>
+      </div>
+
+      <div className="term-actions">
+        <Button variant="contained" size="small" onClick={() => void handleSave()} disabled={saving}>
+          {saving ? '保存中…' : '保存'}
+        </Button>
+      </div>
+    </div>
   )
 }
 
