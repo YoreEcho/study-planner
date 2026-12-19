@@ -84,7 +84,6 @@ path.join(REPO_ROOT, 'src', 'App.tsx')
 | --- | --- |
 | `ruleEngine` | `rule-engine` |
 | `scheduler` | `scheduler` |
-| `v4-19-scheduler-boundary` | `scheduler-boundary` |
 | `courseSchedule` | `course-schedule` |
 | `v3-termWeek` | `term-week` |
 | `v3-weekRange` | `week-range` |

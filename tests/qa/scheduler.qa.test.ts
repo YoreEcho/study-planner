@@ -1,11 +1,11 @@
 /**
  * QA 补充测试：调度器纯函数边界（任务 #3，独立于工程师用例）
  * 覆盖：同一分钟 3+ 条合并、跨午夜归属开始日、00:00 恰好触发、settings 提前分钟数为 0、
- *       24h 补发精确边界（恰 24h 补 / 24h+1min 不补）、weekday 匹配与不匹配（周日/周六）、
- *       specificDate 过期项不再触发、advance 恰落 00:00 的现行行为刻画
+ *       weekday 匹配与不匹配（周日/周六）、specificDate 过期项不再触发、
+ *       advance 恰落 00:00 的现行行为刻画
  */
 import { describe, expect, it } from 'vitest'
-import { buildPayload, computeSlots, diffMissed, groupSlotsByMinute } from '../../electron/scheduler'
+import { buildPayload, computeSlots, groupSlotsByMinute } from '../../electron/scheduler'
 import type { PlanEntry, Settings } from '../../src/types'
 
 const SETTINGS: Settings = {
@@ -86,13 +86,6 @@ describe('QA-00:00 恰好触发边界', () => {
     expect(slots[0].key).toBe(`${e.id}|${TUESDAY}|start|00:00`)
   })
 
-  it('diffMissed：恰为当前分钟（delta=0）的槽计入补发差集', () => {
-    const e = makeEntry({ startTime: '00:00', endTime: '01:00' })
-    const slots = computeSlots([e], SETTINGS, TUESDAY)
-    const missed = diffMissed(slots, new Set(), TUESDAY, '00:00')
-    expect(missed).toHaveLength(1)
-  })
-
   it('advance 槽落在 00:00（00:10 提前 10 分钟）→ 当天 00:00 / 00:05 两槽 + start（跨日槽已丢弃）', () => {
     const e = makeEntry({ startTime: '00:10', endTime: '01:00', remind: { enabled: true, advanceMinutes: 10 } })
     const slots = computeSlots([e], SETTINGS, TUESDAY)
@@ -110,31 +103,6 @@ describe('QA-settings 提前分钟数为 0', () => {
     expect(slots).toHaveLength(1)
     expect(slots[0].kind).toBe('start')
     expect(slots[0].minute).toBe('14:00')
-  })
-})
-
-describe('QA-24h 补发精确边界', () => {
-  const mondayEntry = makeEntry({ id: 'm1', weekday: 1, startTime: '10:00', endTime: '11:00' })
-
-  it('恰好 24h 前（周一 10:00 vs 周二 10:00）→ 仍补发（窗口含端点）；advance 槽 24h10m 已超窗', () => {
-    const slots = computeSlots([mondayEntry], SETTINGS, MONDAY)
-    expect(slots).toHaveLength(3) // 09:50 / 09:55 / 10:00 三槽
-    const missed = diffMissed(slots, new Set(), TUESDAY, '10:00')
-    expect(missed).toHaveLength(1)
-    expect(missed[0].kind).toBe('start')
-    expect(missed[0].minute).toBe('10:00')
-  })
-
-  it('24h+1min（周一 10:00 vs 周二 10:01）→ 不补发', () => {
-    const slots = computeSlots([mondayEntry], SETTINGS, MONDAY)
-    const missed = diffMissed(slots, new Set(), TUESDAY, '10:01')
-    expect(missed).toHaveLength(0)
-  })
-
-  it('远超 24h（3 天前）→ 不补发', () => {
-    const slots = computeSlots([mondayEntry], SETTINGS, MONDAY)
-    const missed = diffMissed(slots, new Set(), '2026-10-01', '12:00')
-    expect(missed).toHaveLength(0)
   })
 })
 

@@ -1159,7 +1159,7 @@ if (!app.requestSingleInstanceLock()) {
       getTesseractRuntimePaths
     })
 
-    // 等待提醒小窗渲染层加载完成再启动调度器（避免启动补发丢失；5s 超时兜底不阻断启动）
+// 等待提醒小窗渲染层加载完成再启动调度器（5s 超时兜底不阻断启动）
     const waitLoaded = (win: BrowserWindow | null): Promise<void> =>
       new Promise((resolve) => {
         if (!win || win.isDestroyed()) return resolve()

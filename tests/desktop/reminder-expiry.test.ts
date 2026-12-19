@@ -169,7 +169,7 @@ describe('退场时刻计算', () => {
     expect(reminderBaseExpireAt('2026-10-26', 'start', 'bad', '11:00')).toBe(0)
   })
 
-  it('★ 行投递时已过期（补发的「错过的提醒」）→ 给宽限窗口，而不是瞬间消失', () => {
+  it('★ 行投递时已过期 → 给宽限窗口，而不是瞬间消失', () => {
     const base = reminderBaseExpireAt('2026-10-26', 'start', '10:00', '11:00')
     // 投递时刻已晚于退场时刻
     expect(effectiveExpireAt(base, BASE_MS + 2 * 3600_000)).toBe(
