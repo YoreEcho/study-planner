@@ -14,6 +14,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { loadLibModule } from './load-ts-module.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const publicDir = path.join(root, 'public')
@@ -46,11 +47,23 @@ if (batches.length === 0) {
 const latestBatch = batches[batches.length - 1]
 const updates = JSON.parse(fs.readFileSync(path.join(updatesDir, latestBatch), 'utf-8'))
 
+// 批次的 generatedAt 用“数据批次自己的生成时间”，而不是每次运行生成器的当前时间。
+// 这样“没有新内容 → 不写新批次”时重跑生成器不会产生无意义的时间戳 diff，
+// 工作流可以据此跳过提交；有新增条目时批次会带着新 generatedAt 让客户端刷新。
 const feed = {
   schemaVersion: 1,
-  generatedAt: new Date().toISOString(),
+  generatedAt: typeof updates.generatedAt === 'string' ? updates.generatedAt : new Date().toISOString(),
   directions,
   updates
+}
+
+const { validateFrontierFeed } = await loadLibModule('frontierFeed')
+const codes = (catalog.disciplines ?? []).map((d) => d?.code).filter((c) => typeof c === 'string')
+const checked = validateFrontierFeed(feed, codes)
+if (!checked.ok) {
+  console.error('[gen-frontier-feed] 生成的 feed 未通过客户端同款校验，拒绝写入：')
+  for (const issue of checked.errors) console.error(`  - ${issue}`)
+  process.exit(1)
 }
 
 const outPath = path.join(publicDir, 'frontier-feed.json')

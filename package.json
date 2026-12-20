@@ -15,6 +15,7 @@
     "gen:ico": "node scripts/gen-ico.mjs",
     "gen:fixtures": "node scripts/gen-fixtures.mjs",
     "gen:frontier-feed": "node scripts/gen-frontier-feed.mjs",
+    "update:frontier-daily": "node scripts/update-frontier-daily.mjs",
     "sync:tessdata": "node scripts/sync-tessdata.mjs",
     "build:d-drive": "node scripts/d-drive-build.mjs build",
     "test:d-drive": "node scripts/d-drive-build.mjs test",

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T05:10:05.070Z",
+  "generatedAt": "2026-12-20T07:35:56.883Z",
   "directions": {
     "1401": [
       {
@@ -455,9 +455,324 @@
   },
   "updates": {
     "schemaVersion": 1,
-    "edition": "2026-11-26",
-    "generatedAt": "2026-11-26T10:00:00Z",
+    "edition": "2026-12-20",
+    "generatedAt": "2026-12-20T07:35:56.883Z",
     "items": [
+      {
+        "id": "arxiv-2612.28620",
+        "disciplineCodes": [
+          "0808"
+        ],
+        "crossDiscipline": false,
+        "title": "Decentralized Software-based EMT Stability Enhancement for Power-electronics-ri…",
+        "summary": "This paper presents a module deployed at inverter-based resources (IBRs) to enhance the stability of its host microgrid at the electromagnetic transient (EMT) timescale without communication. Such a…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-17",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.28620",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.28809",
+        "disciplineCodes": [
+          "1401"
+        ],
+        "crossDiscipline": false,
+        "title": "A 28-nm Delay Element With a Footer Gated by a FeFET CAM Cell for Time-Domain H…",
+        "summary": "Content-addressable memories (CAMs) accelerate nearest-neighbor search by computing the Hamming distance (HD) between a query and all stored words in parallel. A match-line voltage divides its headro…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-17",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.28809",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.28845",
+        "disciplineCodes": [
+          "0808"
+        ],
+        "crossDiscipline": false,
+        "title": "The Evolution of Foundation Models for Power Systems: From Cross-Domain Foundat…",
+        "summary": "Foundation models (FMs) introduce a paradigm shift from task-specific learning toward reusable representations that can be adapted across tasks, domains, and operating conditions. This survey provide…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-17",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.28845",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.28858",
+        "disciplineCodes": [
+          "0816"
+        ],
+        "crossDiscipline": false,
+        "title": "Towards a Universal Optical Foundation Model for Earth Observation",
+        "summary": "Optical remote sensing foundation models are expected to serve as reusable backbones across diverse sensors and spatial resolutions, yet most remain tied to a fixed channel layout and tokenization sc…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-17",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.28858",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.28933",
+        "disciplineCodes": [
+          "0808"
+        ],
+        "crossDiscipline": false,
+        "title": "Sustainable and Resilient Hyperscale AI Data Centers: A Systematic Review and I…",
+        "summary": "The rapid expansion of hyperscale artificial intelligence (AI) data centers is creating coupled challenges across facility operation, electric-grid interaction, environmental sustainability, and cybe…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-17",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.28933",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.29033",
+        "disciplineCodes": [
+          "1401"
+        ],
+        "crossDiscipline": false,
+        "title": "HyperBeam: Codebook-based beamforming for NextG networks",
+        "summary": "Beamforming is a key control function in NextG terrestrial and non-terrestrial networks, but existing neural beam management methods can be costly for edge and on-board platforms due to their latency…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-17",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.29033",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.29235",
+        "disciplineCodes": [
+          "1401"
+        ],
+        "crossDiscipline": false,
+        "title": "Minimizing Thermal Variation Across System Components",
+        "summary": "Thermal overheating is a serious concern in modern supercomputing systems. Elevated temperature levels reduce the reliability and the lifetime of the underlying hardware and increase their power cons…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-17",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.29235",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.29252",
+        "disciplineCodes": [
+          "0810"
+        ],
+        "crossDiscipline": false,
+        "title": "Muguet: Precise Audio Editing - Change What You Want, Preserve the Rest",
+        "summary": "A key challenge in audio editing is to accurately follow natural-language instructions while preserving the content and acoustic attributes of non-target audio. To address this challenge, we propose…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-17",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.29252",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.29300",
+        "disciplineCodes": [
+          "0839"
+        ],
+        "crossDiscipline": false,
+        "title": "Suppressed, Not Removed: Clean Mentions of a Trigger Raise the Poisoning Thresh…",
+        "summary": "About 250 poisoned documents backdoor language models regardless of corpus size, but in that finding the trigger never occurs in clean text. We vary counter-evidence: clean documents in which the tri…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-17",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.29300",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.29308",
+        "disciplineCodes": [
+          "0810"
+        ],
+        "crossDiscipline": false,
+        "title": "Comparing approaches to screening for cognitive impairment during sleep studies…",
+        "summary": "Sleep disturbances are associated with early neurodegeneration, and polysomnography (PSG) captures electrocortical, motor, autonomic, and respiratory physiology that may contain biomarkers of cogniti…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-17",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.29308",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.29325",
+        "disciplineCodes": [
+          "0839"
+        ],
+        "crossDiscipline": false,
+        "title": "Negotiation-Based Attacks on Language Model Agents",
+        "summary": "LLM agents increasingly act on users' behalf, and as services deploy agents of their own, these agents interact with each other over multi-turn conversations. Whether sharing a piece of user informat…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-17",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.29325",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.29328",
+        "disciplineCodes": [
+          "0816"
+        ],
+        "crossDiscipline": false,
+        "title": "CloudWeaver: Generative 3D Cloud Reconstruction from a Single Satellite Image",
+        "summary": "Understanding clouds and their radiative effects requires knowing their three-dimensional structure, which remains largely unobserved. Passive satellite imagers provide abundant top-view images, whil…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-17",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.29328",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.29347",
+        "disciplineCodes": [
+          "0810"
+        ],
+        "crossDiscipline": false,
+        "title": "Blind Identification of Systematic Linear Block Codes Using Rank-Increment Sign…",
+        "summary": "Blind identification of channel codes is an important task in cognitive radio systems, where a receiver must infer the coding structure of an unknown transmission without prior knowledge of the trans…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-17",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.29347",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.29372",
+        "disciplineCodes": [
+          "0839"
+        ],
+        "crossDiscipline": false,
+        "title": "Entropy-Weighted Window Coverage for Auditing Language Model Watermarks",
+        "summary": "A sliding-window watermark hashes a secret key with the preceding $L$ tokens to score candidate next tokens: the generator favors high scores, and the detector flags passages whose score alignment yi…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-17",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.29372",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.29411",
+        "disciplineCodes": [
+          "0811"
+        ],
+        "crossDiscipline": false,
+        "title": "What Your Policy Cannot See: Robot Data Curation via Observability Estimation",
+        "summary": "Robot imitation learning performance depends critically on the quality of demonstration data. Even successful demonstrations may omit action-relevant information, an aspect of data quality that remai…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-17",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.29411",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.29421",
+        "disciplineCodes": [
+          "0816"
+        ],
+        "crossDiscipline": false,
+        "title": "Tokens Where it Matters: Surprise-Driven Adaptive Tokenization for 3D Masked Au…",
+        "summary": "Most 3D point cloud encoders split a point cloud into tokens with fixed geometric priors, such as voxel grids or farthest point sampling, so the number of tokens in a region depends on its size rathe…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-17",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.29421",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.29429",
+        "disciplineCodes": [
+          "0811"
+        ],
+        "crossDiscipline": false,
+        "title": "Hybrid Analytic Differentiability for Physics Simulation",
+        "summary": "GPU-batched differentiable simulators usually obtain gradients through source-to-source auto-differentiation of the forward dynamics, implemented as operations in a tensor framework. Obtaining stable…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-17",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.29429",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.29441",
+        "disciplineCodes": [
+          "0811"
+        ],
+        "crossDiscipline": false,
+        "title": "MEO-WM: Multi-view Efficiency-Oriented World Model for Better Zero-Shot Robotic…",
+        "summary": "Zero-shot robotic planning with latent world models is a promising approach towards enabling manipulation without task-specific training. Existing approaches typically rely on a single camera view, l…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-17",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.29441",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.29448",
+        "disciplineCodes": [
+          "0812"
+        ],
+        "crossDiscipline": false,
+        "title": "RankGPO: Efficient Reward Alignment for Video Flow Models via Listwise Ranking",
+        "summary": "Group Relative Policy Optimization (GRPO) has driven remarkable progress in aligning large language models, but extending it to video diffusion models remains a severe bottleneck. The most efficient…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-17",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.29448",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.29449",
+        "disciplineCodes": [
+          "0812"
+        ],
+        "crossDiscipline": false,
+        "title": "AMoMo: The Future as a Query for World Motion Models",
+        "summary": "We introduce AMoMo, a world motion model that uses the future as a query to predict contact and the subsequent metric 3D motion from a single RGB image and a language instruction. In one forward pass…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-17",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.29449",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.29450",
+        "disciplineCodes": [
+          "0812"
+        ],
+        "crossDiscipline": false,
+        "title": "On Post-Hoc Dimensionality Reduction of Text Embeddings",
+        "summary": "Text embeddings are a core representation in modern NLP, supporting tasks such as retrieval, clustering, classification, and semantic search. However, embeddings often have hundreds or thousands of d…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-17",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.29450",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
       {
         "id": "2026-11-26-imt2030-declaration",
         "disciplineCodes": [
@@ -487,20 +802,6 @@
         "sourceUrl": "https://www.chinanews.com.cn/cj/2026/11-24/10736910.shtml",
         "contentType": "news",
         "licenseNote": "摘要为编辑概述，原文版权归原发布方"
-      },
-      {
-        "id": "2026-09-14-3gpp-ran113",
-        "disciplineCodes": [
-          "0810"
-        ],
-        "title": "3GPP RAN#113：6G 无线（6GR）多项里程碑达成",
-        "summary": "RAN1 报告 6GR 在上行信道编码（BG3）、星座整形、高阶调制与同步信号块设计上取得进展；Rel-20 的 ISAC 研究（TR 38.765）与 GNSS 增强 NTN（TR 38.742）已完成。",
-        "summaryKind": "editorial",
-        "publishedAt": "2026-09-14",
-        "sourceName": "3GPP",
-        "sourceUrl": "https://www.3gpp.org/news-events/3gpp-news/ran113-reports",
-        "contentType": "report",
-        "licenseNote": "摘要为编辑概述，原文版权归 3GPP"
       }
     ]
   }

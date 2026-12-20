@@ -93,9 +93,9 @@
 ### 🔭 前沿方向与每日前沿动态
 
 - 首页右栏「前沿方向」卡片按当前专业展示领域内的**每日前沿动态与研究/技术方向**，可展开查看条目（来源、日期、摘要）；标记「动态 N · 方向 M」「N 天未更新」以及按专业记录的新条目数。
-- 前沿内容由仓库维护的 `src/data/frontier-updates/*.json` 生成公开数据包 `public/frontier-feed.json`（`npm run gen:frontier-feed`），结构校验命令：`npm run verify:frontier`。
+- 前沿内容由 `src/data/frontier-updates/*.json` 生成公开数据包 `public/frontier-feed.json`（`npm run gen:frontier-feed`），结构校验命令：`npm run verify:frontier`。仓库的 GitHub Actions 每日 **05:23（Asia/Shanghai）** 自动从 arXiv 抓取 7 个已启用专业的近期论文元数据（标题、原文摘要节选、日期与原文链接，不翻译不扩写），按专业限额滚动入库；机械/土木暂无可靠自动源，保持人工条目。详见 [`docs/frontier-daily-automation.md`](docs/frontier-daily-automation.md)。
 - 应用默认自动从公开在线接口同步该数据包：启动后检查一次，并按 **6 / 12 / 24 / 72 小时**（默认 24 小时）周期更新；也可在「设置 → 数据 → 在线更新」改成自己的 HTTPS 接口。下载失败或数据包未通过校验时保留上次在线缓存，没有缓存则继续使用随包内置数据，并在界面提示错误与当前实际数据来源。
-- 前沿动态仍是**数据快照**（由维护者或其数据接口发布），不是应用实时抓取的新闻；无网络、关闭自动更新或数据源不可用时，首页照常显示内置/缓存内容并标注过期天数。
+- 自动入库的只是公开论文元数据，人工整理的动态继续保留；每日任务失败时旧数据包不变。客户端侧仍是**数据快照**（由维护者或其数据接口发布），不会自行抓取新闻原文；无网络、关闭自动更新或数据源不可用时，首页照常显示内置/缓存内容并标注过期天数。
 
 ### 🌐 应用更新
 
@@ -139,6 +139,7 @@ npm run dev        # 启动 Vite + Electron 开发模式
 | `npm run test:visual` | Playwright 界面截图测试 |
 | `npm run verify:frontier` | 校验前沿动态数据文件 |
 | `npm run gen:frontier-feed` | 由当前前沿动态快照生成可在线分发的 `public/frontier-feed.json` |
+| `npm run update:frontier-daily` | 从配置的 arXiv 源抓取每日前沿动态元数据并滚动写入新批次（加 `-- --dry-run` 可试运行） |
 | `npm run dist` | 生成 Windows NSIS 安装包与裁切工具产物（Windows x64） |
 
 `.npmrc` 指向 npmmirror.com 国内镜像；外部贡献者可删除该文件，自行保证依赖可达。
@@ -189,7 +190,7 @@ study-planner/
 - 软科榜单同步依赖第三方站点页面结构，站点改版可能导致解析失败；读取与写入两侧都有结构校验，失败时保留原文件并给出可读错误。
 - OCR 对图片质量敏感：手写体、低分辨率照片识别率有限，复杂版式可能降级，建议配合裁切与网格工具使用。
 - 导入文件/资源有大小与页数上限（见「文档导入」），超限会提示而非静默截断。
-- 前沿动态条目来自维护者整理的公开来源快照，由维护者更新并运行 `npm run verify:frontier` 与 `npm run gen:frontier-feed` 发布；客户端只同步该数据包，不会自行抓取新闻原文。上游长期未发布时界面会显示距今天数，数据源失败时回退本地缓存/内置快照。
+- 前沿动态条目由维护者整理的人工条目与 arXiv 公开元数据节选共同组成，仓库定时任务自动入库并运行 `npm run verify:frontier` 与 `npm run gen:frontier-feed` 发布；客户端只同步该数据包，不会自行抓取新闻原文。自动源配置见 [`docs/frontier-daily-automation.md`](docs/frontier-daily-automation.md)，上游长期未发布时界面会显示距今天数，数据源失败时回退本地缓存/内置快照。
 - 院校校历/节假日数据以公开资料为准，各校差异与临时调整请以学校官方通知为准，可在设置中手动覆盖。
 
 ## 文档

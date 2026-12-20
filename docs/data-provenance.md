@@ -18,7 +18,8 @@
 > 因此 `university-photos.json` 是「去哪找图」的索引，不是随包分发的素材；
 > 40 条记录（20 校 × 背景/校徽）均带 `attribution` 与 `license`，覆盖率 100%。
 | `public/discipline-rankings.json` | 软科三榜排名证据库（院校库「国内排名」口径的唯一依据） | `schemaVersion` + `version`（如 `2026.10-r3`） | `updatedAt` | 顶层 `sources`（`gras2026` / `bcmr2026` / `bcsr2025`，含 `url`、`publishedAt`、`usage`；同步后追加 `lastFetchedAt`） | 手工维护 + 设置页「同步院校数据」（联网） |
-| `public/frontier-feed.json` | 供在线更新分发的整包前沿快照（各专业方向 + 前沿动态） | `schemaVersion`（1）+ `generatedAt` + `updates.edition` | `generatedAt` / `updates.edition` | 由 `src/data/frontier-updates/*.json` 与 `fieldDirections.ts` 生成；原始来源与日期见各条目与其维护文件 | 维护者运行 `npm run gen:frontier-feed` 发布；客户端自动同步并可自定义 HTTPS 数据源 |
+| `src/data/frontier-updates/*.json` | 近期前沿动态批次（人工整理条目 + arXiv 自动元数据条目） | `schemaVersion`（1）+ `edition` + `generatedAt` | `edition` / 各条 `publishedAt` | 逐条 `sourceName` / `sourceUrl` / `licenseNote` / `summaryKind`；自动条目来源 arXiv API | 人工维护；GitHub Actions 每日任务用 `npm run update:frontier-daily` 滚动入库 |
+| `public/frontier-feed.json` | 供在线更新分发的整包前沿快照（各专业方向 + 前沿动态） | `schemaVersion`（1）+ `generatedAt` + `updates.edition` | `generatedAt` / `updates.edition` | 由 `src/data/frontier-updates/*.json` 与 `fieldDirections.ts` 生成；原始来源与日期见各条目与其维护文件 | 每日任务/维护者运行 `npm run gen:frontier-feed` 发布；客户端自动同步并可自定义 HTTPS 数据源 |
 | `public/holidays-cn.json` | 国家法定节假日 + 校历层调整 | `version` | `updatedAt` | 顶层 `source`（`national` / `school` / `legalBasis`，含 `url` 与原文引用） | 手工维护 |
 
 数据文件里的 `updatedAt` 是**内容定稿日**，不是「应用采集日」。应用侧的「上次更新」取的是
@@ -39,11 +40,19 @@
 
 ## 二·补、前沿数据包与版本更新（自动联网）
 
-- **默认前沿数据源**：`https://raw.githubusercontent.com/YoreEcho/study-planner/main/public/frontier-feed.json`，由随仓库的整理快照生成，内容不包含用户数据。用户可在「设置 → 数据 → 在线更新」改成任意 HTTPS JSON 接口；接口返回内容必须通过 `src/lib/frontierFeed.ts` 的结构校验。
+- **默认前沿数据源**：`https://raw.githubusercontent.com/YoreEcho/study-planner/main/public/frontier-feed.json`，由随仓库的整理数据与 arXiv 每日元数据生成，内容不包含用户数据。用户可在「设置 → 数据 → 在线更新」改成任意 HTTPS JSON 接口；接口返回内容必须通过 `src/lib/frontierFeed.ts` 的结构校验。
 - **更新节奏**：默认开启自动更新，启动后检查一次，之后按 6 / 12 / 24 / 72 小时（默认 24 小时）检查。请求只使用 HTTPS，单次超时 20 秒、响应上限 4 MB。
 - **本地路径**：偏好写入 `userData/data/online-prefs.json`；最近成功的在线数据包写入 `userData/data/frontier-feed-cache.json`，同步元数据写入 `userData/data/frontier-sync-meta.json`。同步失败时保留上次在线缓存；无缓存时继续使用随包内置前沿快照并提示降级。
 - **应用更新**：自动检查 GitHub Release `latest`（仅正式版），发现较新版本后提示用户下载；仅选择 Windows x64 安装包资产，流式下载到 `userData/updates/` 并校验文件大小及（资产提供时的）SHA-256，下载后仍需用户在二次确认中同意才会安装和退出，不静默安装。
 - **数据边界**：上述自动请求只获取公开的 GitHub Release/前沿 JSON 内容，不上传计划、课表、倒计时或其他本地数据，也没有统计埋点。除启动检查、定时检查外的其余联网能力（如软科同步、院校数据核对）仍需用户主动触发。
+
+### 前沿动态每日自动入库
+
+- **自动源**：GitHub Actions 工作流 `.github/workflows/frontier-daily.yml` 每日 UTC 21:23（Asia/Shanghai 次日 05:23）运行 `npm run update:frontier-daily`，从公开 arXiv Atom API 抓取 7 个启用专业的最新论文元数据（每专业最多 3 条，仅收 14 天内、跨批保留 30 天）。
+- **来源与许可**：arXiv 是公开预印本平台，自动入库只保存元数据节选——标题、原文摘要前 200 字符、UTC 提交日期、arXiv 原文链接与分类；`summaryKind: "source"`、`contentType: "paper"`、`licenseNote: "arXiv 元数据节选，原文版权归原作者"`。不下载全文、不翻译、不扩写结论；链接只在用户点击后由系统浏览器打开。
+- **查询配置**：`config/frontier-daily-sources.json`（每专业的检索式、超时、重试、请求间隔与上限）。当前启用 0810/0812/0839/0816/0808/0811/1401；0802 机械工程、0814 土木工程在 arXiv 上无可靠分类映射，保持 `enabled:false`，不输出噪声条目，待有可信来源后再启用。
+- **发布顺序与回退**：入库脚本只在有新增条目时写新批次；随后生成器用客户端同款校验器校验并写 `public/frontier-feed.json`；完整测试/构建通过后才由工作流提交推送。抓取失败、空结果、校验失败或测试失败都不写/不推线上数据；客户端仍按上一节的缓存/内置回退。
+- **人工条目**：整理的政策/会议等动态继续保留（如批次 `2026-11-26` 的人工条目），不会自动改写为论文；详见 [`docs/frontier-daily-automation.md`](frontier-daily-automation.md)。
 
 ## 三、院校与学科评估数据
 

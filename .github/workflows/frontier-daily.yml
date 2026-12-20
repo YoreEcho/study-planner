@@ -1,0 +1,77 @@
+# 每日自动更新「前沿动态」数据源（无需人工导入）。
+#
+# 流程：从 arXiv 拉取近期元数据 → 仅在有新增时写入新批次 → 生成并校验公开 feed →
+# 跑全量测试/构建 → 仅提交数据文件并推送到 main。客户端轮询 public/frontier-feed.json。
+#
+# 时间：UTC 21:23 = Asia/Shanghai 次日 05:23（arXiv 每日提交之后、早间用户打开应用之前）。
+# 失败策略：任何一步失败都非零退出，不提交、不覆盖线上 feed；客户端自动回退到本地缓存/内置数据。
+name: Daily frontier update
+
+on:
+  schedule:
+    - cron: '23 21 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: frontier-daily
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: fetch frontier metadata / validate / test / publish
+    runs-on: windows-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Fetch daily frontier metadata
+        # 仅当有新增条目时写入 src/data/frontier-updates/<edition>.json；
+        # 失败不会写入任何文件，旧批次/旧 feed 保持不变。
+        run: npm run update:frontier-daily
+
+      - name: Generate public feed
+        # 生成器带客户端同款 schema 校验；即使没有新批次也会按最新方向数据重建 feed。
+        run: npm run gen:frontier-feed
+
+      - name: Verify frontier data
+        run: npm run verify:frontier
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Test
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      - name: Commit and push updated data
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config core.autocrlf false
+          git add -- src/data/frontier-updates public/frontier-feed.json
+          if git diff --cached --quiet; then
+            echo "No frontier data changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(frontier): daily update"
+          git push origin HEAD:main

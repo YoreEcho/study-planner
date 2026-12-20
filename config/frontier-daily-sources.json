@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "provider": "arxiv",
+  "endpoint": "https://export.arxiv.org/api/query",
+  "userAgent": "study-planner-frontier-daily/1.0 (+https://github.com/YoreEcho/study-planner)",
+  "request": {
+    "timeoutMs": 30000,
+    "maxAttempts": 3,
+    "requestGapMs": 3100,
+    "pageSize": 20,
+    "maxResponseBytes": 5242880
+  },
+  "perDisciplineLimit": 3,
+  "retentionDays": 30,
+  "maxAgeDays": 14,
+  "disciplines": {
+    "0810": {
+      "enabled": true,
+      "query": "cat:cs.NI OR cat:eess.SP OR cat:eess.AS"
+    },
+    "0812": {
+      "enabled": true,
+      "query": "cat:cs.AI OR cat:cs.LG OR cat:cs.CL OR cat:cs.CV OR cat:cs.SE OR cat:cs.DS"
+    },
+    "0839": {
+      "enabled": true,
+      "query": "cat:cs.CR"
+    },
+    "0816": {
+      "enabled": true,
+      "query": "(cat:cs.CV OR cat:cs.RO OR cat:eess.IV OR cat:physics.geo-ph) AND (all:\"remote sensing\" OR all:photogrammetry OR all:geodesy OR all:\"point cloud\" OR all:GNSS OR all:LiDAR)"
+    },
+    "0808": {
+      "enabled": true,
+      "query": "cat:eess.SY AND (all:\"power system\" OR all:\"power grid\" OR all:\"smart grid\" OR all:microgrid OR all:inverter OR all:\"power electronics\" OR all:\"energy storage\")"
+    },
+    "0811": {
+      "enabled": true,
+      "query": "cat:cs.RO OR cat:eess.SY"
+    },
+    "1401": {
+      "enabled": true,
+      "query": "cat:cs.AR OR cat:cs.ET"
+    },
+    "0802": {
+      "enabled": false,
+      "query": "",
+      "note": "arXiv 的机械相关论文以机器人与流体为主，直接映射到机械工程会混入大量控制/计算机内容；待配置更精确的来源后启用。"
+    },
+    "0814": {
+      "enabled": false,
+      "query": "",
+      "note": "arXiv 缺少聚焦土木工程的稳定分类，宽泛关键词会命中无关论文；待配置更精确的来源后启用。"
+    }
+  }
+}
