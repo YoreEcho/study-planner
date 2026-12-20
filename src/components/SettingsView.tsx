@@ -24,7 +24,6 @@ import Checkbox from '@mui/material/Checkbox'
 import FormControlLabel from '@mui/material/FormControlLabel'
 import Divider from '@mui/material/Divider'
 import Chip from '@mui/material/Chip'
-import TextField from '@mui/material/TextField'
 import List from '@mui/material/List'
 import ListItem from '@mui/material/ListItem'
 import IconButton from '@mui/material/IconButton'
@@ -47,7 +46,6 @@ import type {
   CropperPathInfo,
   Discipline,
   DisciplineCatalog,
-  DisciplineTier,
   HolidayDay,
   HolidayKind,
   HolidaySnapshot,
@@ -68,7 +66,7 @@ import type {
 } from '../types'
 import { isValidHM, weekdayName, weekdayOf } from '../lib/dateUtils'
 import { DEFAULT_TERM_START, DEFAULT_TERM_WEEKS, termWeekBounds } from '../lib/termWeek'
-import { grasNotice, enabledDisciplines, policyStatement, selectionText, tierRuleText } from '../lib/discipline'
+import { grasNotice, enabledDisciplines, policyStatement, selectionText } from '../lib/discipline'
 import { quotes } from '../data/quotes'
 import { universityAbbr } from '../data/universityAbbr'
 import { resolveBrand } from '../lib/brand'
@@ -112,6 +110,7 @@ import {
 } from '../ipc'
 import UniversityLibrarySettings from './v3/UniversityLibrarySettings'
 import TermSettingsPanel from './v3/TermSettingsPanel'
+import { WheelPickerField, WheelSelectField } from './WheelPicker'
 
 interface SettingsViewProps {
   settings: Settings | null
@@ -156,18 +155,15 @@ interface SettingsViewProps {
  */
 type SettingsTab = 'general' | 'appearance' | 'university' | 'widget' | 'calendar' | 'data' | 'about'
 
-/** 每个 pane 的标题与说明（Apple settings.md：标题反映当前 pane） */
-const PANE_META: Record<SettingsTab, { title: string; desc: string }> = {
-  general: { title: '通用', desc: '启动与常驻、提醒节奏——不常改的常规选项。' },
-  appearance: { title: '外观', desc: '主题配色与背景。配色随「今日院校」自动换肤，也可锁定固定色。' },
-  university: {
-    title: '院校库',
-    desc: '院校数据与图片全部保存在本机、不会自动联网刷新；联网仅用于你主动点开的官网链接。'
-  },
-  calendar: { title: '学期与校历', desc: '学期起止、节次映射、节假日与所在学校——决定课表按哪套校历显示。' },
-  widget: { title: '桌面挂件', desc: '常驻桌面的悬浮信息窗：下一节 / 倒计日 / 专注计时。' },
-  data: { title: '数据', desc: '院校数据更新、存储位置与备份恢复，全部离线完成。' },
-  about: { title: '关于', desc: '图片署名与合规、格言收藏、支持作者与版本信息。' }
+/** 每个 pane 只保留标题；不再为每页写一段常驻或塞进 ⓘ 的简介。 */
+const PANE_META: Record<SettingsTab, string> = {
+  general: '通用',
+  appearance: '外观',
+  university: '院校库',
+  calendar: '学期与校历',
+  widget: '桌面挂件',
+  data: '数据',
+  about: '关于'
 }
 
 /** 由「常规」页拆出的 pane；这些 pane 共用 #page-gen 容器，内部各 .sec 由 data-pane 过滤 */
@@ -318,27 +314,24 @@ const NativeTextInput: React.FC<{
   />
 )
 
-/** 「.search」/「.inp」用的原生 select（保证与设计稿一致的 28px 高度与圆角） */
-const NativeSelect: React.FC<{
+/** 设置页统一下拉：全部改用与日期 / 时间相同的滚轮弹窗，不再保留原生 select */
+const SettingWheelSelect: React.FC<{
   value: string
   onChange: (value: string) => void
   options: { value: string; label: string }[]
   ariaLabel: string
   disabled?: boolean
 }> = ({ value, onChange, options, ariaLabel, disabled = false }) => (
-  <select
-    className="sel"
+  <WheelSelectField
+    className="wheel-field--settings"
     value={value}
+    options={options}
     disabled={disabled}
-    aria-label={ariaLabel}
-    onChange={(e) => onChange(e.target.value)}
-  >
-    {options.map((o) => (
-      <option key={o.value} value={o.value}>
-        {o.label}
-      </option>
-    ))}
-  </select>
+    ariaLabel={ariaLabel}
+    title={`选择${ariaLabel}`}
+    style={ariaLabel.includes('生效星期') ? { maxWidth: 192 } : undefined}
+    onChange={onChange}
+  />
 )
 
 const SettingsView: React.FC<SettingsViewProps> = ({
@@ -481,7 +474,6 @@ const SettingsView: React.FC<SettingsViewProps> = ({
   const [catalog, setCatalog] = useState<DisciplineCatalog | null>(null)
   const [currentDiscipline, setCurrentDiscipline] = useState<Discipline | null>(null)
   /** 院校 id → 本专业档位（discGet().tierByUniversity；null = 未入选）。院校表「档位」列数据源 */
-  const [tierMap, setTierMap] = useState<Record<string, DisciplineTier | null>>({})
 
   // ===== V4：节假日与校历 =====
   const [holiday, setHoliday] = useState<HolidaySnapshot | null>(null)
@@ -590,7 +582,6 @@ const SettingsView: React.FC<SettingsViewProps> = ({
       const [list, snap, term] = await Promise.all([uniList(), discGet(), termGet()])
       setUniversities(list)
       setCurrentDiscipline(snap.current)
-      setTierMap(snap.tierByUniversity ?? {})
       setLibraryVersion(snap.libraryVersion ?? null)
       setRuankeSource(snap.ruankeSource ?? null)
       const today = snap.today
@@ -1209,21 +1200,6 @@ const SettingsView: React.FC<SettingsViewProps> = ({
     }
   }
 
-  /** 裁切工具目录的中文回显（用户不需要看 source 这类内部值） */
-  const cropperPathLabel = useMemo(() => {
-    if (!cropperPath) return '正在检测…'
-    if (!cropperPath.path) return '未找到（请点击右侧「指定目录…」选择）'
-    const from =
-      cropperPath.source === 'pref'
-        ? '你指定的目录'
-        : cropperPath.source === 'bundled'
-          ? '随仓库内置'
-          : cropperPath.source === 'sibling'
-            ? '与应用同级'
-            : '安装目录'
-    return `${from}：${cropperPath.path}`
-  }, [cropperPath])
-
   // ---------------------------------------------------------------- 院校库页：筛选
 
   /** 按学科评估分档计数（仅 A+ / A / A- / B+，与 chips 口径一致） */
@@ -1401,8 +1377,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
         <div className="content" data-pane-content data-active={tab}>
           {/* 统一分区标题：随 pane 变化；原来的三个 .page-hd 由 CSS 隐藏，避免三处标题并存 */}
           <div className="page-hd" data-pane-header>
-            <h2>{PANE_META[tab].title}</h2>
-            <p>{PANE_META[tab].desc}</p>
+            <h2>{PANE_META[tab]}</h2>
           </div>
 
           {/* ========================= 外观 ========================= */}
@@ -1411,8 +1386,6 @@ const SettingsView: React.FC<SettingsViewProps> = ({
             <div className="sec">
               <div className="sec-t">
                 <span>主题配色</span>
-                <span className="sp" />
-                <span className="sub">当前今日院校：{todayName}</span>
               </div>
 
               {/* 跟随今日院校 */}
@@ -1434,18 +1407,6 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 <div className="body">
                   <div className="tt">
                     {uiPrefs?.colorMode !== 'fixed' ? '⦿' : '○'} 跟随今日院校标准色
-                  </div>
-                  <div className="ds">
-                    每天 00:00 轮换院校时，界面主色、强调色、挂件与倒计日数字同步切换。当前：
-                    <b>
-                      {todayName} 主色 {skinPreview.hex}
-                    </b>
-                    {skinPreview.accent ? (
-                      <>
-                        {' '}
-                        + 辅助 <b>{skinPreview.accent}</b>。
-                      </>
-                    ) : null}
                   </div>
                   {/* 局部预览：内联 --brand* 只作用于本 demo 块（全局注入归 T04） */}
                   <div
@@ -1479,14 +1440,6 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                         <b style={{ color: 'var(--brand)' }}>90 天</b>
                         <span style={{ color: 'var(--brand-2)' }}>链接色 ↗</span>
                       </div>
-                      {/* 11.5 → var(--fs-micro)(11px)：色卡说明行的字号。
-                          11.5 同属阶梯外私货（比下限 11 大 0.5px），
-                          而这段文字是「解释 tint 色用途」的辅助说明，11px 足够。
-                          ⚠️ 不改小反而不合规的原因很实际：--fs-micro 是全站下限，
-                          再造一个 11.5 等于承认下限可以被随意突破。 */}
-                      <div className="row" style={{ color: 'var(--muted)', fontSize: 'var(--fs-micro)' }}>
-                        卡片浅底用 tint 色，保证深色主色下文字仍可读
-                      </div>
                     </div>
                   </div>
                 </div>
@@ -1510,9 +1463,6 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 <span className="radio" />
                 <div className="body">
                   <div className="tt">{uiPrefs?.colorMode === 'fixed' ? '⦿' : '○'} 固定色（可读性保底）</div>
-                  <div className="ds">
-                    锁定后不再随院校轮换变化。适合某些院校深色在浅色界面上偏暗、或需要统一视觉的场景。
-                  </div>
                   <div className="swatches">
                     {colorCards.map((card) => {
                       // ★ 选中判定提到 map 回调内：原先内联在模板字符串里，
@@ -1551,7 +1501,6 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                         </div>
                         <div className="nm">{card.name}</div>
                         <div className="hex">{card.hex}</div>
-                        {card.src && <div className="src">{card.src}</div>}
                       </div>
                       )
                     })}
@@ -1568,6 +1517,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
               <div className="sec-t">
                 <span>卡片与背景</span>
               </div>
+              <div className="sec-hint">仅作用于主界面卡片</div>
               <div className="panel">
                 {/* ---------- 无障碍：减少透明效果 ----------
                     审查 P1-2：Windows/Electron 上 prefers-reduced-transparency 不可靠，
@@ -1578,11 +1528,6 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 <div className="set-row tight">
                   <span className="lb">
                     <span className="t">减少透明效果</span>
-                    <span className="d">
-                      开启后卡片、工具条、弹窗一律改为<b>不透明实底</b>并关闭毛玻璃；适合看不清半透明文字、
-                      或系统已开启高对比度/减少透明时使用。开启期间下方「卡片不透明度」「毛玻璃模糊强度」
-                      不生效（它们调节的正是被关闭的透明效果），关闭本开关即恢复原有观感。
-                    </span>
                   </span>
                   <span className="ctl">
                     <Switch
@@ -1604,9 +1549,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                   <div className="set-note" data-tone="warn" role="status">
                     <b>系统「透明效果」当前已关闭</b>
                     <span>
-                      因此卡片按无障碍规则显示为不透明实底，下方两个滑块此刻不生效（数值仍会保存）。
-                      想看到毛玻璃效果，请在 Windows「设置 › 个性化 › 颜色」打开「透明效果」，
-                      回到本页即会立即生效，无需重启。
+                      卡片以不透明实底显示，下方两个滑块暂不生效。可在 Windows「设置 › 个性化 › 颜色」开启「透明效果」。
                     </span>
                   </div>
                 )}
@@ -1683,17 +1626,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 </div>
               </div>
               <div className="mat-preview-cap">
-                材质预览 · 与主体区卡片使用同一组变量（示例图仅用于让模糊有可观察内容）
-                {reduceActive ? '；当前为实底' : ''}
-              </div>
-              <div className="tip">
-                <b>说明：</b>
-                「卡片不透明度」「毛玻璃模糊强度」作用于<b>主体区卡片</b>（今日日程 / 倒计日 / 前沿方向等），
-                改动即时生效，关掉设置页后仍然保留。
-                毛玻璃本质是「把卡片背后的图糊掉」—— 主界面有背景图时效果最明显；
-                没有背景图（未上传 / 已关闭下方开关）时，可看上方材质预览。
-                「背景图遮罩深度」只作用于顶部院校通栏。
-                系统开启「减少透明效果」或「高对比度」时，上述半透明效果会自动改为实底（无需设置）。
+                材质预览{reduceActive ? ' · 当前为实底' : ''}
               </div>
             </div>
 
@@ -1706,10 +1639,6 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 <div className="set-row tight">
                   <span className="lb">
                     <span className="t">使用今日院校校园图作为背景图</span>
-                    <span className="d">
-                      背景<b>全部取自你上传的图片，不联网下载</b>：同一院校可上传多张，按 &lt;院校 id&gt;-photo-1.jpg / -2.jpg
-                      … 命名（放好后点「重新读取图片」生效）；未上传时显示纯色渐变（校训取自院校资料）。
-                    </span>
                   </span>
                   <span className="ctl">
                     <Switch
@@ -1724,10 +1653,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                   <span className="lb">
                     <span className="t">自定义背景图</span>
                     <span className="d">
-                      {uiPrefs?.customBgPath
-                        ? `当前：${uiPrefs.customBgPath}`
-                        : '当前：未设置（沿用今日院校校园图）'}
-                      建议使用横向图片；hero 为宽扁区域，竖版图会被裁切。
+                      {uiPrefs?.customBgPath ? '已设置' : '未设置，使用当前院校校园图'}
                     </span>
                   </span>
                   <span className="ctl">
@@ -1749,10 +1675,6 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 <div className="set-row tight">
                   <span className="lb">
                     <span className="t">自动轮播背景</span>
-                    <span className="d">
-                      开启后按下方间隔自动切到该院校的下一张<b>已上传</b>背景；也可随时手动点 hero 卡片右上角「刷新背景」。
-                      该校不足 2 张时切换无变化（属预期）。背景不联网，全部取你上传的图。（已设置自定义背景图时 hero 显示自定义图，轮播不生效。）
-                    </span>
                   </span>
                   <span className="ctl">
                     <Switch
@@ -1765,7 +1687,6 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 <div className="set-row tight">
                   <span className="lb">
                     <span className="t">轮播间隔</span>
-                    <span className="d">自动轮播开启时生效；间隔越大越省电、越少打扰。</span>
                   </span>
                   <span className="ctl">
                     {CAROUSEL_INTERVAL_OPTIONS.map((opt) => (
@@ -1786,11 +1707,9 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 <div className="set-row tight">
                   <span className="lb">
                     <span className="t">院校图片裁切工具</span>
-                    <span className="d">
-                      校徽与背景图都需要<b>先裁切好</b>再放到 uni-images 目录，工具会自动按
-                      &lt;院校 id&gt;-emblem.png / &lt;院校 id&gt;-photo-1.jpg 命名保存，之后回本页点
-                      「重新读取图片」生效。{cropperPathLabel}
-                    </span>
+                    {cropperPath && !cropperPath.path ? (
+                      <span className="d">未找到，请点击「指定目录…」</span>
+                    ) : null}
                   </span>
                   <span className="ctl">
                     <Button
@@ -1818,31 +1737,19 @@ const SettingsView: React.FC<SettingsViewProps> = ({
 
           {/* ========================= 院校库 ========================= */}
           <div className={`page${tab === 'university' ? ' active' : ''}`} id="page-lib" data-pane="university">
-            <div className="page-hd">
-              <h2>院校库</h2>
-              <p>
-                院校数据与图片全部保存在本机、不会自动联网刷新；如需更新院校信息请手动导入院校库 JSON。联网仅用于你主动点开的官网链接。带「待校准」角标的配色需对照学校官网核对。
-              </p>
-            </div>
-
             {/* ---------- 当前专业（V4：切专业 → 院校库 / 前沿方向 / 配色一起换，课表与计划不受影响） ---------- */}
             <div className="sec" id="sec-discipline">
               <div className="sec-t">
                 <span>{catalog ? catalog.uiCopy.switchTitle : '切换专业'}</span>
-                <span className="sp" />
-                {/* 不再重复「当前：xxx」：下方的下拉框已经显示了当前值，
-                    同一事实在一行里说两遍只会稀释标题。 */}
-                <span className="sub">只改院校库、前沿方向与配色</span>
               </div>
               <div className="panel">
                 {/* 当前专业（下拉：四个 enabled 专业，不用分段控件 —— 中文专业名过长会换行挤压） */}
                 <div className="set-row">
                   <span className="lb">
                     <span className="t">当前专业</span>
-                    <span className="d">{catalog?.uiCopy.switchHint}</span>
                   </span>
                   <span className="ctl">
-                    <NativeSelect
+                    <SettingWheelSelect
                       value={currentDiscipline?.code ?? ''}
                       options={disciplineOptions}
                       ariaLabel="当前专业"
@@ -1862,25 +1769,12 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 <details className="set-fold" data-fold="data-policy">
                   <summary>
                     <span className="ft">数据口径</span>
-                    <span className="fd">
-                      {currentDiscipline?.name ?? '当前专业'} · {universities.length} 所 · 收录、排名与排除规则
-                    </span>
                     {/* 尾标：行尾单列，靠「专业库」前缀与下方院校库数据版本区分 */}
                     <span className="fv" title="专业库快照版本（与页面下方「院校库数据版本」是两份不同的文件）">
                       专业库 {libraryVersion ?? UNI_DATA_VERSION_FALLBACK}
                     </span>
                   </summary>
                   <div className="set-fold-body">
-                    <div className="set-row tight">
-                      <span className="lb">
-                        <span className="t">专业库快照版本</span>
-                        <span className="d">
-                          {libraryVersion ?? UNI_DATA_VERSION_FALLBACK}
-                          ：当前专业的院校名单快照，与页面下方「院校库数据版本」指的是两份不同的文件。
-                        </span>
-                      </span>
-                    </div>
-
                     <div className="set-row">
                       <span className="lb">
                         <span className="t">收录口径</span>
@@ -1937,9 +1831,11 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                   </span>
                 ))}
               </span>
-              <Button size="small" variant="outlined" id="btn-unpin" onClick={() => void handleUnpin()}>
-                恢复每日轮换
-              </Button>
+              {pinnedId ? (
+                <Button size="small" variant="outlined" id="btn-unpin" onClick={() => void handleUnpin()}>
+                  恢复每日轮换
+                </Button>
+              ) : null}
             </div>
 
             {/* 搜索 + 筛选 */}
@@ -1996,15 +1892,13 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 onRemoveUniversity={handleRemoveUniversity}
                 onSetBrandOverride={handleSetBrandOverride}
                 onClearBrandOverride={handleClearBrandOverride}
-                tierMap={tierMap}
-                tierTexts={catalog ? tierRuleText(catalog) : undefined}
               />
             </div>
 
             {/* 空库降级提示：该专业尚无院校数据（不是错误，不弹 snackbar） */}
             {universities.length === 0 ? (
               <div className="tip">
-                <b>说明：</b>本专业院校数据待录入
+                本专业院校数据待录入
               </div>
             ) : null}
 
@@ -2014,14 +1908,6 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 数据版本 {libraryVersion ?? UNI_DATA_VERSION_FALLBACK} · 共 <b>{universities.length}</b> 所（当前显示{' '}
                 <b>{visibleUniversities.length}</b> 所）
               </span>
-            </div>
-
-            <div className="tip">
-              <b>数据说明：</b>学科评估为第四轮（{currentDiscipline?.name ?? '当前专业'}学科）结果；软科名次为{' '}
-              {ruankeSource === 'bcmr'
-                ? '2026 软科中国大学专业排名（本专业无学科榜，无百分位段）'
-                : '2025 软科中国最好学科排名，带 * 的百分位段为推算值待复核'}
-              。QS 为世界大学排名，<b>仅在全球前 300 名内时</b>才在主界面显示标签，设置页此处展示完整数据。标注「待校准」的主色为临时值，实施时需逐校对照学校官网的视觉规范后回填。
             </div>
           </div>
 
@@ -2036,7 +1922,6 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 <div className="set-row">
                   <span className="lb">
                     <span className="t">开机自动启动</span>
-                    <span className="d">随 Windows 启动并最小化到系统托盘，保证提醒与桌面挂件常驻。</span>
                   </span>
                   <span className="ctl">
                     <Switch size="small" checked={autoLaunch} onChange={(e) => void handleToggleAutoLaunch(e.target.checked)} />
@@ -2045,9 +1930,6 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 <div className="set-row">
                   <span className="lb">
                     <span className="t">关闭窗口时最小化到托盘</span>
-                    <span className="d">
-                      关闭主窗口不退出进程；托盘右键可「显示主窗口 / 打开或关闭桌面挂件 / 退出」。
-                    </span>
                   </span>
                   <span className="ctl">
                     <Switch size="small" checked={trayEnabled} onChange={(e) => void handleTrayEnabled(e.target.checked)} />
@@ -2069,9 +1951,6 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 <div className="set-row">
                   <span className="lb">
                     <span className="t">启用桌面挂件</span>
-                    <span className="d">
-                      关闭后托盘菜单里的「打开桌面挂件」会置灰；挂件窗口位置与折叠状态会被记住。
-                    </span>
                   </span>
                   <span className="ctl">
                     <Switch
@@ -2084,7 +1963,6 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 <div className="set-row">
                   <span className="lb">
                     <span className="t">显示模块</span>
-                    <span className="d">取消勾选的模块在挂件里整块不显示；三个都关掉时挂件只剩头部与底栏。</span>
                   </span>
                   <span className="ctl">
                     {(
@@ -2118,7 +1996,6 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 <div className="set-row">
                   <span className="lb">
                     <span className="t">窗口位置</span>
-                    <span className="d">拖动或缩放挂件后自动记住；换过显示器或拔掉外设导致坐标越界时，会自动回落到右下角默认位置。</span>
                   </span>
                   <span className="ctl">
                     <Button
@@ -2153,9 +2030,6 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 <div className="set-row">
                   <span className="lb">
                     <span className="t">院校数据更新方式</span>
-                    <span className="d">
-                      院校数据与图片全部存储在本机，应用不自动联网刷新；如需更新院校信息，请手动导入院校库 JSON（下方「立即更新」，或院校库页的导入入口）。联网仅用于你主动点开的官网链接。
-                    </span>
                   </span>
                   <span className="ctl">
                     <span className="badge tint">仅本地手动</span>
@@ -2165,8 +2039,8 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                   <span className="lb">
                     <span className="t">数据版本</span>
                     <span className="d">
-                      当前院校数据版本 {libraryVersion ?? UNI_DATA_VERSION_FALLBACK}
-                      {qsRefreshDue ? '　（QS / 软科可能已过期，建议导入最新院校库 JSON）' : '　（数据有效）'}
+                      {libraryVersion ?? UNI_DATA_VERSION_FALLBACK}
+                      {qsRefreshDue ? ' · 已过期，建议导入最新院校库 JSON' : ' · 有效'}
                     </span>
                   </span>
                   <span className="ctl">
@@ -2178,9 +2052,6 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 <div className="set-row">
                   <span className="lb">
                     <span className="t">每日轮换规则</span>
-                    <span className="d">
-                      按当天日期自动算出序号，同一天必定是同一所院校；参与轮换的院校可在院校库调整。
-                    </span>
                   </span>
                   <span className="ctl">
                     <span className="badge tint">今日：{todayName}</span>
@@ -2198,13 +2069,9 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 <div className="set-row">
                   <span className="lb">
                     <span className="t">我就读的学校</span>
-                    <span className="d">
-                      选填。选择你的就读院校后，应用会套用该校专属的校级假日（如秋假、校庆停课、国庆不补课等）；
-                      留空或选其他学校则只展示国家统一节假日，避免把某校的假期误套到你的课表上。改完后关闭设置页，主界面课表即刻按新口径重算。
-                    </span>
                   </span>
                   <span className="ctl">
-                    <NativeSelect
+                    <SettingWheelSelect
                       value={uiPrefs?.school ?? ''}
                       ariaLabel="所在学校"
                       options={schoolOptions}
@@ -2224,10 +2091,9 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 <div className="set-row">
                   <span className="lb">
                     <span className="t">提醒提前量</span>
-                    <span className="d">全局默认值，单条计划可单独覆盖；提前量窗口内每 5 分钟提醒一次。</span>
                   </span>
                   <span className="ctl">
-                    <NativeSelect
+                    <SettingWheelSelect
                       value={String(advance)}
                       ariaLabel="提醒提前量"
                       options={ADVANCE_OPTIONS.map((n) => ({
@@ -2241,12 +2107,9 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 <div className="set-row">
                   <span className="lb">
                     <span className="t">课程提醒提前量</span>
-                    <span className="d">
-                      仅作用于导入课表的课程；0 = 只在上课时刻提醒一次。手动计划仍用上方全局提前量。
-                    </span>
                   </span>
                   <span className="ctl">
-                    <NativeSelect
+                    <SettingWheelSelect
                       value={String(uiPrefs?.courseAdvanceMinutes ?? 10)}
                       ariaLabel="课程提醒提前量"
                       options={ADVANCE_OPTIONS.map((n) => ({
@@ -2260,11 +2123,10 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 <div className="set-row">
                   <span className="lb">
                     <span className="t">提醒声音</span>
-                    <span className="d">内置提示音，完全离线；可在此开关与试听（关闭后仅弹窗不发声）。</span>
                   </span>
                   <span className="ctl">
                     <Switch size="small" checked={soundEnabled} onChange={(e) => void handleSoundEnabled(e.target.checked)} />
-                    <NativeSelect
+                    <SettingWheelSelect
                       value={soundId}
                       ariaLabel="提醒声音"
                       options={SOUND_OPTIONS.map((o) => ({ value: o.value, label: o.label }))}
@@ -2284,8 +2146,6 @@ const SettingsView: React.FC<SettingsViewProps> = ({
             <div className="sec" data-pane="calendar">
               <div className="sec-t">
                 <span>学期设置</span>
-                <span className="sp" />
-                <span className="sub">设置开学日期与学期周数；下方实时预览当前教学周次</span>
               </div>
               <div className="panel">
                 <TermSettingsPanel defaultTerm={termSettings} onSnackbar={onSnackbar} onSave={onRefresh} />
@@ -2296,8 +2156,6 @@ const SettingsView: React.FC<SettingsViewProps> = ({
             <div className="sec" data-pane="calendar">
               <div className="sec-t">
                 <span>节假日与校历</span>
-                <span className="sp" />
-                <span className="sub">放假当日课程灰显留位、调休按指定星期上课；数据全部离线内置，可对单日手动调整</span>
               </div>
               <div className="panel">
                 {/* 一支摘要 + 一条折叠：数据版本、更新日期、覆盖年份、学期跨度原本是四行平铺，
@@ -2307,7 +2165,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                     <span className="t">节假日数据</span>
                     <span className="d">
                       {holiday?.version || '—'}
-                      {holiday?.updatedAt ? ` · 更新于 ${holiday.updatedAt}` : ''} · 每个学期只用本机内置的一份
+                      {holiday?.updatedAt ? ` · 更新于 ${holiday.updatedAt}` : ''}
                     </span>
                   </span>
                   <span className="ctl">
@@ -2344,22 +2202,13 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                         </Button>
                       </span>
                     </div>
-                    <div className="set-row tight">
-                      <span className="lb">
-                        <span className="t">覆盖范围</span>
-                        <span className="d">
-                          已覆盖年份：{holiday?.coveredYears.join('、') || '—'} · 本学期跨度：{termBounds.start} ~{' '}
-                          {termBounds.end}
-                        </span>
-                      </span>
-                    </div>
                   </div>
                 </details>
 
                 {holiday && holiday.fallbackYears.length > 0 ? (
                   <div style={{ marginTop: 6 }}>
                     <span className="badge warn">
-                      {holiday.fallbackYears.join('、')} 年放假安排未发布，已按兜底规则显示（仅含公历固定假日，不含调休）
+                       {holiday.fallbackYears.join('、')} 年放假安排未发布，已按兜底规则显示（仅含公历固定假日，不含调休）
                     </span>
                   </div>
                 ) : null}
@@ -2402,7 +2251,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                             <td>{ORIGIN_LABEL[d.origin]}</td>
                             <td>
                               {d.kind === 'workday' ? (
-                                <NativeSelect
+                                <SettingWheelSelect
                                   value={String(d.asWeekday ?? 0)}
                                   ariaLabel={`${d.date} 生效星期`}
                                   options={WORKDAY_WEEKDAY_OPTIONS}
@@ -2432,20 +2281,20 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 <div className="set-row" style={{ marginTop: 10 }}>
                   <span className="lb">
                     <span className="t">新增 / 修改单日覆盖</span>
-                    <span className="d">
-                      放假 = 课表该日课程仍显示但灰显（表示当日不上）、今日日程不显示课表来源的课；调休上课 = 照常有课。手写计划不受影响。
-                    </span>
                   </span>
                   <span className="ctl">
-                    <TextField
-                      label="日期"
-                      type="date"
-                      size="small"
+                    <WheelPickerField
+                      mode="date"
+                      className="wheel-field--settings"
+                      style={{ width: 140 }}
                       value={holidayDate}
-                      onChange={(e) => setHolidayDate(e.target.value)}
-                      slotProps={{ inputLabel: { shrink: true }, htmlInput: { min: termBounds.start, max: termBounds.end } }}
+                      onChange={setHolidayDate}
+                      ariaLabel="日期"
+                      min={termBounds.start}
+                      max={termBounds.end}
+                      fallbackValue={termBounds.start}
                     />
-                    <NativeSelect
+                    <SettingWheelSelect
                       value={holidayKind}
                       ariaLabel="日期性质"
                       options={[
@@ -2489,8 +2338,6 @@ const SettingsView: React.FC<SettingsViewProps> = ({
             <div className="sec" data-pane="calendar">
               <div className="sec-t">
                 <span>节次-时间映射</span>
-                <span className="sp" />
-                <span className="sub">课表导入与「第X节」型解析按此补全起止时间</span>
               </div>
               <div className="panel">
                 <table className="lib">
@@ -2523,23 +2370,25 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                           />
                         </td>
                         <td>
-                          <input
-                            className="inp"
-                            style={{ width: 80 }}
+                          <WheelPickerField
+                            mode="time"
+                            className="wheel-field--mini"
+                            style={{ width: 86 }}
                             value={p.start}
                             placeholder="HH:mm"
-                            aria-label={`第 ${idx + 1} 行开始时间`}
-                            onChange={(e) => updatePeriod(idx, 'start', e.target.value)}
+                            ariaLabel={`第 ${idx + 1} 行开始时间`}
+                            onChange={(next) => updatePeriod(idx, 'start', next)}
                           />
                         </td>
                         <td>
-                          <input
-                            className="inp"
-                            style={{ width: 80 }}
+                          <WheelPickerField
+                            mode="time"
+                            className="wheel-field--mini"
+                            style={{ width: 86 }}
                             value={p.end}
                             placeholder="HH:mm"
-                            aria-label={`第 ${idx + 1} 行结束时间`}
-                            onChange={(e) => updatePeriod(idx, 'end', e.target.value)}
+                            ariaLabel={`第 ${idx + 1} 行结束时间`}
+                            onChange={(next) => updatePeriod(idx, 'end', next)}
                           />
                         </td>
                         <td>
@@ -2580,7 +2429,6 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 <div className="set-row tight">
                   <span className="lb">
                     <span className="t">应用版本</span>
-                    <span className="d">{APP_VERSION_LABEL} · 版本号取自安装包，不写死在界面里</span>
                   </span>
                   <span className="ctl">
                     <span className="badge gray">{APP_VERSION_SHORT}</span>
@@ -2589,9 +2437,6 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 <div className="set-row">
                   <span className="lb">
                     <span className="t">图片来源署名（常开）</span>
-                    <span className="d">
-                      校园图与校徽全部取你上传的本地图片、保存在本机自用；界面每张图角落显示「图源：{todayName}官网」，不随安装包分发第三方素材，联网仅用于你主动点开的官网链接。
-                    </span>
                   </span>
                   <span className="ctl">
                     <span className="switch on locked" style={{ opacity: 0.6 }} />
@@ -2601,7 +2446,6 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 <div className="set-row">
                   <span className="lb">
                     <span className="t">外链打开方式</span>
-                    <span className="d">研究方向与官网链接会在系统默认浏览器中打开。</span>
                   </span>
                   <span className="ctl">
                     <span className="badge gray">系统默认浏览器</span>
@@ -2619,10 +2463,6 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 <div className="set-row tight">
                   <span className="lb">
                     <span className="t">存储位置</span>
-                    <span className="d">
-                      应用 userData 目录（plans / courses / important-days / settings / reminder-log / favorites /
-                      ui-prefs 等 JSON，人类可读）。
-                    </span>
                   </span>
                   <span className="ctl">
                     <Button
@@ -2638,9 +2478,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 <div className="set-row tight">
                   <span className="lb">
                     <span className="t">数据备份 / 恢复</span>
-                    <span className="d">
-                      数据 100% 存储于本机，直接复制 userData 目录即可完成备份或在另一台机器恢复。
-                    </span>
+                    <span className="d">直接复制数据目录即可备份或恢复。</span>
                   </span>
                   <span className="ctl">
                     <Button
@@ -2713,7 +2551,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 <div className="set-row">
                   <span className="lb">
                     <span className="t">请作者喝一杯</span>
-                    <span className="d">
+                    <span className="d keep-visible">
                       如果这个应用帮到了你，欢迎微信扫一扫打赏一笔 —— 金额随意，心意最重要。
                     </span>
                   </span>
@@ -2726,9 +2564,6 @@ const SettingsView: React.FC<SettingsViewProps> = ({
               </div>
             </div>
 
-            <div className="tip" data-pane="about">
-              <b>提示：</b>提醒、数据备份、格言收藏与关于等内容已按类别拆到左侧对应分区，可切换查看。
-            </div>
           </div>
         </div>
 
@@ -2748,7 +2583,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
           原文案让用户改完不点保存也以为存上了，属信息误导。
           改为中性描述：说明「即时生效」的与「需点保存」的各是什么。
         */}
-        <span>外观与开关即时生效；节次 / 节假日 / 学期等表格类改动需点各自「保存」</span>
+        <span>开关即时生效 · 表格类设置需点「保存」</span>
       </div>
     </div>
   )

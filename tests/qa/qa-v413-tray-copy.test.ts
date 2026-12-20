@@ -55,13 +55,6 @@ function trayMenuBody(): string {
   throw new Error('buildTrayMenu 花括号未配平')
 }
 
-/** 设置页里那段托盘说明文案。 */
-function trayCopyText(): string {
-  const m = settingsSrc.match(/托盘右键可[「『]([^」』]*)[」』]/)
-  expect(m, 'SettingsView 未找到「托盘右键可…」说明文案').toBeTruthy()
-  return m![1]!
-}
-
 describe('QA · V4.13 托盘菜单文案与实现一致（U2）', () => {
   const body = strip(trayMenuBody())
   const copy = strip(settingsSrc)
@@ -71,31 +64,20 @@ describe('QA · V4.13 托盘菜单文案与实现一致（U2）', () => {
     expect(copy).not.toMatch(/托盘右键可[^」』]*设置/)
   })
 
-  it('② 文案承诺的每个功能，菜单源码里都有对应实现', () => {
-    const text = trayCopyText()
-    // 每一项：[文案里必须出现的词, 菜单源码里必须存在的实现标记]
-    // ⚠️ 三元的第一项**必须与文案逐字相同** —— 否则这条护栏自己就会制造
-    //    「实现叫 A、文案叫 B」的漂移，而它本该防的正是这个。
-    //    （第一版把期望写成「主界面」而实际全链路是「显示主窗口」，当场被自己抓到。）
+  it('② 设置页已删除托盘右键的长说明，不再要求向用户罗列菜单项', () => {
+    expect(copy, '托盘右键说明属于解释性文案，已按精简要求移除').not.toMatch(/托盘右键可/)
+  })
+
+  it('③ 托盘菜单源码仍完整提供主窗口、挂件与退出操作', () => {
     const expectations: Array<[string, string[]]> = [
       ['显示主窗口', ['显示主窗口', 'mainWindow?.show()']],
       ['桌面挂件', ['桌面挂件', 'widgetItem']],
       ['退出', ['退出', 'app.quit()']]
     ]
     for (const [label, needles] of expectations) {
-      expect(text, `设置页文案里应提到「${label}」`).toContain(label)
       for (const n of needles) {
         expect(body, `菜单源码里找不到「${label}」对应实现（缺 ${n}）`).toContain(n)
       }
-    }
-  })
-
-  it('③ 菜单里的静态项都在文案里被告知（无「有功能没告知」）', () => {
-    // 逐字全等的静态项 —— 动态项（含变量拼接 / 三元）不在此列
-    const staticLabels = ['显示主窗口', '退出']
-    for (const label of staticLabels) {
-      expect(body, `菜单静态项「${label}」应存在于 buildTrayMenu`).toContain(`'${label}'`)
-      expect(copy, `菜单有「${label}」但设置页文案未告知用户`).toContain(label)
     }
   })
 

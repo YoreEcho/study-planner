@@ -34,11 +34,10 @@ import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined'
 import AddIcon from '@mui/icons-material/Add'
 import IconButton from '@mui/material/IconButton'
 import Tooltip from '@mui/material/Tooltip'
-import Select from '@mui/material/Select'
-import MenuItem from '@mui/material/MenuItem'
 import InputBase from '@mui/material/InputBase'
 import type { CourseEntry, PlanEntry, PlanInput, Settings, Weekday } from '../types'
 import { weekdayName } from '../lib/dateUtils'
+import { WheelPickerField, WheelSelectField } from './WheelPicker'
 import { isSameIdentity } from '../lib/conflict'
 import {
   appSelectFile,
@@ -704,35 +703,37 @@ const EditableCourseList: React.FC<EditableCourseListProps> = ({ courses, onChan
                 />
               </TableCell>
               <TableCell sx={{ p: 0.5 }}>
-                <Select
-                  value={c.weekday}
-                  onChange={(e) => onChange(c.id, { weekday: Number(e.target.value) as Weekday })}
-                  size="small"
-                  sx={{ minWidth: 64, fontSize: 13 }}
-                >
-                  {WEEKDAY_OPTIONS.map((w, i) => (
-                    <MenuItem key={w} value={i + 1}>
-                      {w}
-                    </MenuItem>
-                  ))}
-                </Select>
-              </TableCell>
-              <TableCell sx={{ p: 0.5 }}>
-                <InputBase
-                  value={c.startTime}
-                  onChange={(e) => onChange(c.id, { startTime: e.target.value })}
-                  placeholder="HH:mm"
-                  inputProps={{ style: { fontSize: 13 } }}
-                  sx={{ width: 64 }}
+                <WheelSelectField
+                  className="wheel-field--mini"
+                  value={String(c.weekday)}
+                  options={WEEKDAY_OPTIONS.map((label, i) => ({ value: String(i + 1), label }))}
+                  ariaLabel={`${c.courseName || '课程'}星期`}
+                  title="选择星期"
+                  onChange={(next) => onChange(c.id, { weekday: Number(next) as Weekday })}
                 />
               </TableCell>
               <TableCell sx={{ p: 0.5 }}>
-                <InputBase
-                  value={c.endTime}
-                  onChange={(e) => onChange(c.id, { endTime: e.target.value })}
+                <WheelPickerField
+                  mode="time"
+                  className="wheel-field--mini"
+                  value={c.startTime}
+                  onChange={(next) => onChange(c.id, { startTime: next })}
                   placeholder="HH:mm"
-                  inputProps={{ style: { fontSize: 13 } }}
-                  sx={{ width: 64 }}
+                  ariaLabel={`${c.courseName || '课程'}开始时间`}
+                  fallbackValue="08:00"
+                  allowClear
+                />
+              </TableCell>
+              <TableCell sx={{ p: 0.5 }}>
+                <WheelPickerField
+                  mode="time"
+                  className="wheel-field--mini"
+                  value={c.endTime}
+                  onChange={(next) => onChange(c.id, { endTime: next })}
+                  placeholder="HH:mm"
+                  ariaLabel={`${c.courseName || '课程'}结束时间`}
+                  fallbackValue="09:50"
+                  allowClear
                 />
               </TableCell>
               <TableCell sx={{ p: 0.5 }}>

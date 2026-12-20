@@ -15,6 +15,7 @@ import type { TermSettings } from '../../types'
 import { ipcErrorMessage, termSet } from '../../ipc'
 import { currentTermWeek, termWeekText, DEFAULT_TERM_START, DEFAULT_TERM_WEEKS } from '../../lib/termWeek'
 import { todayStr } from '../../lib/dateUtils'
+import { WheelPickerField, WheelSelectField } from '../WheelPicker'
 
 interface TermSettingsPanelProps {
   /** 初始学期设置（来自 term:get）；为空时回退默认 2026-09-07 / 18 周 */
@@ -25,6 +26,7 @@ interface TermSettingsPanelProps {
 }
 
 const WEEK_OPTIONS: number[] = Array.from({ length: 30 }, (_, i) => i + 1)
+const WEEK_SELECT_OPTIONS = WEEK_OPTIONS.map((w) => ({ value: String(w), label: `${w} 周` }))
 
 const TermSettingsPanel: React.FC<TermSettingsPanelProps> = ({ defaultTerm, onSnackbar, onSave }) => {
   const [startDate, setStartDate] = useState<string>(defaultTerm?.startDate ?? DEFAULT_TERM_START)
@@ -63,17 +65,16 @@ const TermSettingsPanel: React.FC<TermSettingsPanelProps> = ({ defaultTerm, onSn
       <div className="set-row">
         <span className="lb">
           <span className="t">开学日期</span>
-          <span className="d">填写本学期第一周的开始日期（默认 2026-09-07）；用于计算当前教学周。</span>
         </span>
         <span className="ctl">
-          <input
-            className="inp"
-            type="date"
-            style={{ width: 146, textAlign: 'left' }}
+          <WheelPickerField
+            mode="date"
+            className="wheel-field--settings"
+            style={{ width: 146 }}
             value={startDate}
-            aria-label="开学日期"
-            max="2999-12-31"
-            onChange={(e) => setStartDate(e.target.value)}
+            onChange={setStartDate}
+            ariaLabel="开学日期"
+            fallbackValue={today}
           />
         </span>
       </div>
@@ -81,28 +82,23 @@ const TermSettingsPanel: React.FC<TermSettingsPanelProps> = ({ defaultTerm, onSn
       <div className="set-row">
         <span className="lb">
           <span className="t">学期周数</span>
-          <span className="d">本学期共多少周（1–30 周）；保存后课表的可切换周次范围随之更新。</span>
         </span>
         <span className="ctl">
-          <select
-            className="sel"
+          <WheelSelectField
+            className="wheel-field--settings"
+            style={{ width: 114 }}
             value={String(weeks)}
-            aria-label="学期周数"
-            onChange={(e) => setWeeks(Number(e.target.value))}
-          >
-            {WEEK_OPTIONS.map((w) => (
-              <option key={w} value={w}>
-                {w} 周
-              </option>
-            ))}
-          </select>
+            options={WEEK_SELECT_OPTIONS}
+            ariaLabel="学期周数"
+            title="选择学期周数"
+            onChange={(next) => setWeeks(Number(next))}
+          />
         </span>
       </div>
 
       <div className="set-row">
         <span className="lb">
           <span className="t">当前周次预览</span>
-          <span className="d">按今天的日期与上述设置实时计算；保存后应用到主界面。</span>
         </span>
         <span className="ctl">
           <span className="term-preview" aria-live="polite">

@@ -207,7 +207,9 @@ export function pinUniversity(
     expiresOn: computePinExpiry(dateStr, duration)
   }
   const state = store.readUniversityState(resolved)
-  store.writeUniversityState({ ...state, pin }, resolved)
+  // 用户主动选了「设为当前」：此前为当天手动切换留下的 dayPick 必须失效，
+  // 否则 resolveCurrentUniversity 的 dayPick > pin 优先级会继续显示旧院校。
+  store.writeUniversityState({ ...state, pin, dayPick: null }, resolved)
   return pin
 }
 
@@ -215,7 +217,8 @@ export function pinUniversity(
 export function unpinUniversity(store: StoreService, code?: string): PinState {
   const resolved = store.resolveDisciplineCode(code)
   const state = store.readUniversityState(resolved)
-  store.writeUniversityState({ ...state, pin: { ...EMPTY_PIN } }, resolved)
+  // 取消锁定即恢复每日轮换；同样清掉旧的当日手选，避免旧 dayPick 继续占位。
+  store.writeUniversityState({ ...state, pin: { ...EMPTY_PIN }, dayPick: null }, resolved)
   return { ...EMPTY_PIN }
 }
 

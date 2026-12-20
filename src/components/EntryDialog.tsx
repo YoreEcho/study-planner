@@ -12,12 +12,9 @@ import DialogContent from '@mui/material/DialogContent'
 import DialogActions from '@mui/material/DialogActions'
 import Button from '@mui/material/Button'
 import TextField from '@mui/material/TextField'
-import MenuItem from '@mui/material/MenuItem'
 import FormControlLabel from '@mui/material/FormControlLabel'
 import Switch from '@mui/material/Switch'
 import FormControl from '@mui/material/FormControl'
-import InputLabel from '@mui/material/InputLabel'
-import Select from '@mui/material/Select'
 import Radio from '@mui/material/Radio'
 import RadioGroup from '@mui/material/RadioGroup'
 import FormLabel from '@mui/material/FormLabel'
@@ -25,6 +22,7 @@ import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
 import type { EntryType, PlanEntry, PlanInput, Settings, Weekday } from '../types'
 import { isValidDateStr, isValidHM, todayStr, weekdayName } from '../lib/dateUtils'
+import { WheelPickerField, WheelSelectField } from './WheelPicker'
 import { planCreate, planUpdate, planDelete, ipcErrorMessage } from '../ipc'
 
 interface EntryDialogProps {
@@ -112,6 +110,9 @@ const TYPE_OPTIONS: { value: EntryType; label: string }[] = [
   { value: 'study', label: '计划' },
   { value: 'custom', label: '自定义' }
 ]
+
+const WEEKDAY_SELECT_OPTIONS = WEEKDAY_OPTIONS.map((o) => ({ value: String(o.value), label: o.label }))
+const TYPE_SELECT_OPTIONS = TYPE_OPTIONS.map((o) => ({ value: o.value, label: o.label }))
 
 const EntryDialog: React.FC<EntryDialogProps> = ({ open, initial, settings, prefill, onClose, onSaved, onSnackbar }) => {
   const [form, setForm] = useState<FormState>(() => toForm(initial, settings, prefill))
@@ -246,44 +247,51 @@ const EntryDialog: React.FC<EntryDialogProps> = ({ open, initial, settings, pref
 
           {/* weekly → 星期；once → 日期（联动切换） */}
           {form.repeat === 'weekly' ? (
-            <FormControl error={Boolean(errors.weekday)}>
-              <InputLabel>星期</InputLabel>
-              <Select value={form.weekday} label="星期" onChange={(e) => setField('weekday', e.target.value as Weekday)}>
-                {WEEKDAY_OPTIONS.map((o) => (
-                  <MenuItem key={o.value} value={o.value}>
-                    {o.label}
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl>
+            <WheelSelectField
+              label="星期"
+              value={form.weekday === '' ? '' : String(form.weekday)}
+              options={WEEKDAY_SELECT_OPTIONS}
+              onChange={(next) => setField('weekday', Number(next) as Weekday)}
+              error={Boolean(errors.weekday)}
+              helperText={errors.weekday || undefined}
+              style={{ width: '100%' }}
+            />
           ) : (
-            <TextField
-              label="日期（YYYY-MM-DD）"
+            <WheelPickerField
+              mode="date"
+              label="日期"
               value={form.specificDate}
-              onChange={(e) => setField('specificDate', e.target.value)}
+              onChange={(next) => setField('specificDate', next)}
               placeholder={todayStr()}
-              fullWidth
               error={Boolean(errors.specificDate)}
-              helperText={errors.specificDate}
+              helperText={errors.specificDate || undefined}
+              fallbackValue={todayStr()}
+              style={{ width: '100%' }}
             />
           )}
 
           <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 2 }}>
-            <TextField
-              label="开始时间（HH:mm）"
+            <WheelPickerField
+              mode="time"
+              label="开始时间"
               value={form.startTime}
-              onChange={(e) => setField('startTime', e.target.value)}
+              onChange={(next) => setField('startTime', next)}
               placeholder="14:00"
+              fallbackValue="14:00"
               error={Boolean(errors.startTime)}
-              helperText={errors.startTime}
+              helperText={errors.startTime || undefined}
+              style={{ width: '100%' }}
             />
-            <TextField
-              label="结束时间（HH:mm）"
+            <WheelPickerField
+              mode="time"
+              label="结束时间"
               value={form.endTime}
-              onChange={(e) => setField('endTime', e.target.value)}
+              onChange={(next) => setField('endTime', next)}
               placeholder="16:00"
+              fallbackValue="16:00"
               error={Boolean(errors.endTime)}
               helperText={errors.endTime || '结束时间早于开始时间视为跨零点条目（归属开始日）'}
+              style={{ width: '100%' }}
             />
           </Box>
 
@@ -294,18 +302,13 @@ const EntryDialog: React.FC<EntryDialogProps> = ({ open, initial, settings, pref
               onChange={(e) => setField('location', e.target.value)}
               placeholder="思源302 / 自习"
             />
-            <TextField
+            <WheelSelectField
               label="类型"
-              select
               value={form.type}
-              onChange={(e) => setField('type', e.target.value as EntryType)}
-            >
-              {TYPE_OPTIONS.map((o) => (
-                <MenuItem key={o.value} value={o.value}>
-                  {o.label}
-                </MenuItem>
-              ))}
-            </TextField>
+              options={TYPE_SELECT_OPTIONS}
+              onChange={(next) => setField('type', next as EntryType)}
+              style={{ width: '100%' }}
+            />
           </Box>
 
           <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 2 }}>

@@ -1,0 +1,444 @@
+/* 统一日期 / 时间滚轮选择器 —— 主窗口、设置页、MUI Dialog 与桌面挂件共用 */
+
+.wheel-field {
+  -webkit-app-region: no-drag;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  box-sizing: border-box;
+  min-width: 104px;
+  height: 30px;
+  padding: 0 8px 0 10px;
+  border: 1px solid var(--line, rgba(60, 60, 67, 0.18));
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink, #1d1d1f);
+  font-family: var(--font, -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif);
+  font-size: 13px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.wheel-field:hover:not(:disabled) {
+  border-color: rgba(60, 60, 67, 0.34);
+}
+.wheel-field:focus-visible,
+.wheel-field.is-open {
+  border-color: var(--brand, #007aff);
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.16);
+}
+.wheel-field:disabled {
+  color: var(--muted, #86868b);
+  background: var(--hover-wash, #f2f2f7);
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+.wheel-field-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1;
+}
+.wheel-field-text.is-empty {
+  color: var(--muted, #86868b);
+}
+.wheel-field-icon {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  margin-top: 1px;
+  opacity: 0.45;
+}
+.wheel-field.is-bare {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* 设置页：紧凑、贴近原生 inp 的视觉 */
+.wheel-field--settings {
+  height: 28px;
+  min-width: 132px;
+  padding: 0 6px 0 8px;
+  border-radius: var(--r-sm, 6px);
+  font-size: var(--fs-sm, 12px);
+}
+.wheel-field--settings .wheel-field-icon {
+  width: 11px;
+  height: 11px;
+}
+
+/* 桌面挂件快捷添加：小窗口内等宽排列 */
+.wheel-field--widget {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 30px;
+  padding: 4px 8px;
+  border-radius: var(--r-sm, 8px);
+  border-color: var(--line-2, rgba(60, 60, 67, 0.1));
+  font-size: var(--fs-sm, 12px);
+}
+
+/* 院校库 / 节次表里的小型时间字段 */
+.wheel-field--mini {
+  min-width: 0;
+  width: 78px;
+  height: 26px;
+  padding: 0 4px 0 7px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+.wheel-field--mini .wheel-field-icon {
+  width: 10px;
+  height: 10px;
+}
+
+/* 带浮动标签的描边表单控件（倒计日、日程弹窗、导入编辑） */
+.wheel-labeled-wrap {
+  min-width: 0;
+}
+.wheel-labeled {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 16px 4px 4px 12px;
+  border: 1px solid rgba(60, 60, 67, 0.25);
+  border-radius: 4px;
+  background: transparent;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.wheel-labeled:hover {
+  border-color: rgba(60, 60, 67, 0.5);
+}
+.wheel-labeled:focus-within,
+.wheel-labeled.is-open {
+  border-color: var(--brand, #007aff);
+  box-shadow: 0 0 0 1px var(--brand, #007aff);
+}
+.wheel-labeled.has-error {
+  border-color: #d32f2f;
+}
+.wheel-labeled.has-error:focus-within,
+.wheel-labeled.has-error.is-open {
+  border-color: #d32f2f;
+  box-shadow: 0 0 0 1px #d32f2f;
+}
+.wheel-labeled.is-disabled {
+  opacity: 0.6;
+}
+.wheel-labeled.is-bare {
+  border-color: transparent;
+  box-shadow: none;
+  padding-left: 0;
+  padding-right: 0;
+}
+.wheel-labeled-text {
+  position: absolute;
+  top: 6px;
+  left: 12px;
+  max-width: calc(100% - 24px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font, -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif);
+  font-size: 11px;
+  line-height: 1.2;
+  color: var(--muted, #6e6e73);
+  pointer-events: none;
+}
+.wheel-labeled.has-error .wheel-labeled-text {
+  color: #d32f2f;
+}
+.wheel-field--labeled {
+  width: 100%;
+  min-width: 0;
+  height: 24px;
+  padding: 0 2px 0 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none !important;
+  font-size: 14px;
+}
+.wheel-field--labeled:hover:not(:disabled) {
+  border-color: transparent;
+}
+.wheel-field--labeled:focus-visible,
+.wheel-field--labeled.is-open {
+  border-color: transparent;
+  box-shadow: none !important;
+}
+.wheel-helper {
+  margin: 5px 12px 0;
+  font-size: 12px;
+  line-height: 1.33;
+  color: var(--muted, #6e6e73);
+  white-space: pre-wrap;
+}
+.wheel-helper.has-error {
+  color: #d32f2f;
+}
+
+/* 弹窗 */
+.wheel-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147482000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 8px;
+  background: rgba(0, 0, 0, 0.28);
+  -webkit-app-region: no-drag;
+  overscroll-behavior: contain;
+  animation: wheel-overlay-in 0.13s ease-out both;
+}
+.wheel-dialog {
+  -webkit-app-region: no-drag;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-sizing: border-box;
+  max-width: 100%;
+  max-height: 100%;
+  padding: 16px 18px 14px;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--ink, #1d1d1f);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.24), 0 2px 8px rgba(0, 0, 0, 0.08);
+  font-family: var(--font, -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif);
+  outline: none;
+  animation: wheel-dialog-in 0.16s cubic-bezier(0.2, 0, 0.2, 1) both;
+}
+.wheel-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 0 2px;
+}
+.wheel-dialog-title {
+  flex: none;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+.wheel-dialog-preview {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(0, 122, 255, 0.08);
+  color: var(--brand, #007aff);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.wheel-dialog-units {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: -5px;
+  padding: 0 2px;
+  font-size: 11px;
+  line-height: 1;
+  color: var(--muted, #6e6e73);
+}
+.wheel-dialog-units span {
+  flex: none;
+  text-align: center;
+}
+.wheel-cols {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+.wheel-cols::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: 50%;
+  height: 34px;
+  transform: translateY(-50%);
+  border-radius: 10px;
+  background: rgba(0, 122, 255, 0.085);
+  pointer-events: none;
+}
+.wheel-col {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  height: 170px;
+  overflow: hidden;
+  border-radius: 10px;
+  outline: none;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-app-region: no-drag;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.4) 22%,
+    #000 40%,
+    #000 60%,
+    rgba(0, 0, 0, 0.4) 78%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.4) 22%,
+    #000 40%,
+    #000 60%,
+    rgba(0, 0, 0, 0.4) 78%,
+    transparent 100%
+  );
+}
+.wheel-col:active {
+  cursor: grabbing;
+}
+.wheel-col:focus-visible {
+  box-shadow: inset 0 0 0 2px rgba(0, 122, 255, 0.5);
+}
+.wheel-col-track {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+  transition: transform 220ms cubic-bezier(0.22, 0.72, 0.25, 1);
+}
+.wheel-col.is-dragging .wheel-col-track {
+  transition: none;
+}
+.wheel-item {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  line-height: 34px;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted, #6e6e73);
+  opacity: 0.62;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: color 0.12s ease, opacity 0.12s ease;
+}
+.wheel-item.is-active {
+  color: var(--ink, #1d1d1f);
+  font-weight: 650;
+  opacity: 1;
+}
+.wheel-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 2px;
+}
+.wheel-btn {
+  -webkit-app-region: no-drag;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--line, rgba(60, 60, 67, 0.18));
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink, #1d1d1f);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+.wheel-btn:hover {
+  background: var(--hover-wash, rgba(120, 120, 128, 0.08));
+}
+.wheel-btn:focus-visible {
+  outline: 2px solid var(--brand, #007aff);
+  outline-offset: 2px;
+}
+.wheel-btn-clear {
+  margin-right: auto;
+  padding: 0 8px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted, #6e6e73);
+}
+.wheel-btn-clear:hover {
+  background: rgba(217, 48, 37, 0.08);
+  color: #d93025;
+}
+.wheel-btn-primary {
+  border-color: var(--brand, #007aff);
+  background: var(--brand, #007aff);
+  color: #fff;
+}
+.wheel-btn-primary:hover {
+  background: var(--brand, #007aff);
+  filter: brightness(1.06);
+}
+@keyframes wheel-overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes wheel-dialog-in {
+  from { opacity: 0; transform: scale(0.96) translateY(4px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+/* 桌面挂件等矮窗口：收紧纵向留白并保留 4 行滚轮，保证整张弹窗（含按钮）可见 */
+@media (max-height: 420px) {
+  .wheel-overlay {
+    padding: 6px;
+  }
+  .wheel-dialog {
+    gap: 5px;
+    padding: 10px 14px;
+    border-radius: 14px;
+  }
+  .wheel-dialog-head {
+    gap: 10px;
+  }
+  .wheel-dialog-title {
+    font-size: 13px;
+  }
+  .wheel-dialog-preview {
+    padding: 1px 6px;
+    font-size: 12px;
+  }
+  .wheel-col {
+    height: 136px;
+  }
+  .wheel-actions {
+    padding-top: 0;
+  }
+  .wheel-btn {
+    height: 30px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wheel-overlay,
+  .wheel-dialog {
+    animation: none;
+  }
+  .wheel-col-track {
+    transition-duration: 0.01ms;
+  }
+}

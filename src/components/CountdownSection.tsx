@@ -22,6 +22,7 @@ import DialogTitle from '@mui/material/DialogTitle'
 import DialogContent from '@mui/material/DialogContent'
 import DialogActions from '@mui/material/DialogActions'
 import TextField from '@mui/material/TextField'
+import WheelPickerField from './WheelPicker'
 import FormControlLabel from '@mui/material/FormControlLabel'
 import Switch from '@mui/material/Switch'
 import List from '@mui/material/List'
@@ -279,14 +280,16 @@ const handleDelete = async (): Promise<void> => {
               fullWidth
               autoFocus
             />
-            <TextField
-              label="日期（YYYY-MM-DD）"
+            <WheelPickerField
+              mode="date"
+              label="日期"
               value={form.date}
-              onChange={(e) => setForm((f) => ({ ...f, date: e.target.value }))}
+              onChange={(next) => setForm((f) => ({ ...f, date: next }))}
               placeholder="2027-01-12"
-              fullWidth
+              fallbackValue={todayStr()}
               error={formError !== '' && !isValidDateStr(form.date)}
-              helperText={formError || '如：2027-01-12（寒假开始）'}
+              helperText={formError || undefined}
+              style={{ width: '100%' }}
             />
             <FormControlLabel
               control={

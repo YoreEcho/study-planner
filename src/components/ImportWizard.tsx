@@ -22,7 +22,6 @@ import Checkbox from '@mui/material/Checkbox'
 import IconButton from '@mui/material/IconButton'
 import Tooltip from '@mui/material/Tooltip'
 import TextField from '@mui/material/TextField'
-import MenuItem from '@mui/material/MenuItem'
 import Alert from '@mui/material/Alert'
 import Collapse from '@mui/material/Collapse'
 import LinearProgress from '@mui/material/LinearProgress'
@@ -36,6 +35,7 @@ import VisibilityIcon from '@mui/icons-material/Visibility'
 import RefreshIcon from '@mui/icons-material/Refresh'
 import type { EntryType, ExtractedSchedule, OcrProgressEvent, PlanEntry, PlanInput, Weekday } from '../types'
 import { weekdayName, isValidDateStr, isValidHM } from '../lib/dateUtils'
+import { WheelPickerField, WheelSelectField } from './WheelPicker'
 import { findExactDuplicates, findTimeOverlaps } from '../lib/conflict'
 import { appSelectFile, importExtractDoc, ocrCancel, onOcrProgress, planBulkCreate, ipcErrorMessage } from '../ipc'
 
@@ -83,6 +83,9 @@ const TYPE_OPTIONS: { value: EntryType; label: string }[] = [
   { value: 'study', label: '计划' },
   { value: 'custom', label: '自定义' }
 ]
+
+const WEEKDAY_SELECT_OPTIONS = WEEKDAY_OPTIONS.map((o) => ({ value: String(o.value), label: o.label }))
+const TYPE_SELECT_OPTIONS = TYPE_OPTIONS.map((o) => ({ value: o.value, label: o.label }))
 
 /** 置信度徽标三档 */
 function ConfidenceChip({ value }: { value: number }): React.JSX.Element {
@@ -610,55 +613,51 @@ const ImportWizard: React.FC<ImportWizardProps> = ({ open, existingPlans, onClos
                           }}
                         >
                             {r.kind === 'weekly' ? (
-                              <TextField
-                                size="small"
-                                select
+                              <WheelSelectField
                                 label="星期"
                                 value={editForm.weekday}
-                                onChange={(e) => setEditForm((f) => (f ? { ...f, weekday: e.target.value } : f))}
-                              >
-                                {WEEKDAY_OPTIONS.map((o) => (
-                                  <MenuItem key={o.value} value={String(o.value)}>
-                                    {o.label}
-                                  </MenuItem>
-                                ))}
-                              </TextField>
+                                options={WEEKDAY_SELECT_OPTIONS}
+                                onChange={(next) => setEditForm((f) => (f ? { ...f, weekday: next } : f))}
+                                style={{ width: '100%' }}
+                              />
                             ) : (
-                              <TextField
-                                size="small"
+                              <WheelPickerField
+                                mode="date"
                                 label="日期"
                                 value={editForm.specificDate}
-                                onChange={(e) => setEditForm((f) => (f ? { ...f, specificDate: e.target.value } : f))}
+                                onChange={(next) => setEditForm((f) => (f ? { ...f, specificDate: next } : f))}
                                 placeholder="2026-10-15"
+                                allowClear
+                                style={{ width: '100%' }}
                               />
                             )}
-                            <TextField
-                              size="small"
+                            <WheelPickerField
+                              mode="time"
                               label="开始"
                               value={editForm.startTime}
-                              onChange={(e) => setEditForm((f) => (f ? { ...f, startTime: e.target.value } : f))}
+                              onChange={(next) => setEditForm((f) => (f ? { ...f, startTime: next } : f))}
                               placeholder="08:00"
+                              fallbackValue="08:00"
+                              allowClear
+                              style={{ width: '100%' }}
                             />
-                            <TextField
-                              size="small"
+                            <WheelPickerField
+                              mode="time"
                               label="结束"
                               value={editForm.endTime}
-                              onChange={(e) => setEditForm((f) => (f ? { ...f, endTime: e.target.value } : f))}
+                              onChange={(next) => setEditForm((f) => (f ? { ...f, endTime: next } : f))}
                               placeholder="09:50"
+                              fallbackValue="09:50"
+                              allowClear
+                              style={{ width: '100%' }}
                             />
-                            <TextField
-                              size="small"
-                              select
+                            <WheelSelectField
                               label="类型"
                               value={editForm.type}
-                              onChange={(e) => setEditForm((f) => (f ? { ...f, type: e.target.value as EntryType } : f))}
-                            >
-                              {TYPE_OPTIONS.map((o) => (
-                                <MenuItem key={o.value} value={o.value}>
-                                  {o.label}
-                                </MenuItem>
-                              ))}
-                            </TextField>
+                              options={TYPE_SELECT_OPTIONS}
+                              onChange={(next) => setEditForm((f) => (f ? { ...f, type: next as EntryType } : f))}
+                              style={{ width: '100%' }}
+                            />
                           </Box>
                           <TextField
                             size="small"

@@ -24,6 +24,7 @@ import './theme/apple-widget.css'
 
 import { useCallback, useEffect, useMemo, useRef, useState, type JSX } from 'react'
 import { createRoot } from 'react-dom/client'
+import WheelPickerField from './components/WheelPicker'
 import { applyUiPrefs } from './theme/uiPrefs'
 // V4.26：首帧折叠态取自 query（主进程建窗时传），消除「首帧展开态误报」竞态
 import { parseInitialCollapsed } from './lib/widgetBounds'
@@ -1039,17 +1040,19 @@ function App(): JSX.Element {
               ))}
             </div>
             <div className="wg-add-meta">
-              <input
+              <WheelPickerField
+                mode="date"
+                className="wheel-field--widget"
                 value={quick.date}
-                placeholder="YYYY-MM-DD"
-                aria-label="日期"
-                onChange={(e) => setQuick((p) => ({ ...p, date: e.target.value }))}
+                ariaLabel="日期"
+                onChange={(next) => setQuick((p) => ({ ...p, date: next }))}
               />
-              <input
+              <WheelPickerField
+                mode="time"
+                className="wheel-field--widget"
                 value={quick.time}
-                placeholder="HH:mm"
-                aria-label="时间"
-                onChange={(e) => setQuick((p) => ({ ...p, time: e.target.value }))}
+                ariaLabel="时间"
+                onChange={(next) => setQuick((p) => ({ ...p, time: next }))}
               />
             </div>
             {quick.error !== '' && <div className="wg-add-err">{quick.error}</div>}

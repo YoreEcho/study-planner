@@ -20,8 +20,6 @@ import Snackbar from '@mui/material/Snackbar'
 import Alert from '@mui/material/Alert'
 import IconButton from '@mui/material/IconButton'
 import Button from '@mui/material/Button'
-import Select from '@mui/material/Select'
-import MenuItem from '@mui/material/MenuItem'
 import RefreshIcon from '@mui/icons-material/Refresh'
 import SettingsIcon from '@mui/icons-material/Settings'
 import SwapHorizIcon from '@mui/icons-material/SwapHoriz'
@@ -109,6 +107,7 @@ import CountdownSection from './components/CountdownSection'
 import EntryDialog from './components/EntryDialog'
 import DonateDialog from './components/DonateDialog'
 import SettingsView from './components/SettingsView'
+import { WheelSelectField } from './components/WheelPicker'
 import ImportWizard from './components/ImportWizard'
 import { ScheduleImportWizard } from './components/ScheduleImport'
 import SegmentedControl from './components/v3/SegmentedControl'
@@ -1257,20 +1256,17 @@ const App: React.FC = () => {
               欢迎使用学习计划助手。请选择你的院校，应用会据此套用该校专属的校级假日与配色；
               暂不选择则仅展示国家统一节假日，你可以在设置页随时更改。
             </Box>
-            <Select
+            <WheelSelectField
               value={guideSelectedSchool}
-              onChange={(e) => setGuideSelectedSchool(String(e.target.value))}
-              displayEmpty
-              fullWidth
-              size="small"
-            >
-              <MenuItem value="">— 暂不选择 —</MenuItem>
-              {schoolGuideOptions.map((n) => (
-                <MenuItem key={n} value={n}>
-                  {n}
-                </MenuItem>
-              ))}
-            </Select>
+              options={[
+                { value: '', label: '— 暂不选择 —' },
+                ...schoolGuideOptions.map((n) => ({ value: n, label: n }))
+              ]}
+              onChange={setGuideSelectedSchool}
+              ariaLabel="就读学校"
+              title="选择就读学校"
+              style={{ width: '100%' }}
+            />
           </DialogContent>
           <DialogActions>
             <Button onClick={handleSchoolGuideSkip}>暂不设置</Button>

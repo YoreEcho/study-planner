@@ -677,6 +677,8 @@ export interface UniversityImage {
 export interface UniversityCustomImageEntry {
   /** 校徽命中文件名（basename），null = 用户未提供 */
   emblem: string | null
+  /** 校徽可直接加载的 themeimg:// URL（带 mtime）；null = 用户未提供 */
+  emblemUrl: string | null
   /** 背景图命中文件名数组（按序号升序的 basename），空数组 = 用户未提供 */
   photos: string[]
 }

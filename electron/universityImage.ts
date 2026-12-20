@@ -78,7 +78,11 @@ export function findUserImage(
   return findUserImages(store, universityId, kind)[0] ?? null
 }
 
-/** 扫描全部院校的用户自定义图（供设置页显示「已自定义」状态与背景张数） */
+/**
+ * 扫描全部院校的用户自定义图。
+ * - emblem / photos 仍是 basename（删除确认框与历史调用方使用）
+ * - emblemUrl 是可直接渲染的 themeimg:// 地址，供设置页院校单元格显示校徽缩略图
+ */
 export function scanUserImages(store: StoreService, universityIds: string[]): UniversityCustomImages {
   const out: UniversityCustomImages = {}
   for (const id of universityIds) {
@@ -86,6 +90,7 @@ export function scanUserImages(store: StoreService, universityIds: string[]): Un
     const photos = findUserImages(store, id, 'photo')
     out[id] = {
       emblem: emblems.length > 0 ? path.basename(emblems[0]!) : null,
+      emblemUrl: emblems.length > 0 ? themeImgUrl(emblems[0]!) : null,
       photos: photos.map((p) => path.basename(p))
     }
   }

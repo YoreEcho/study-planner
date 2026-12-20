@@ -40,14 +40,15 @@ import DialogActions from '@mui/material/DialogActions'
 import FileDownloadIcon from '@mui/icons-material/FileDownload'
 import FolderOpenIcon from '@mui/icons-material/FolderOpen'
 import ImageIcon from '@mui/icons-material/Image'
+import ReportProblemOutlinedIcon from '@mui/icons-material/ReportProblemOutlined'
 import RefreshIcon from '@mui/icons-material/Refresh'
 import SyncIcon from '@mui/icons-material/Sync'
 import LockIcon from '@mui/icons-material/Lock'
 import AddIcon from '@mui/icons-material/Add'
 import CloseIcon from '@mui/icons-material/Close'
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined'
+import SchoolIcon from '@mui/icons-material/School'
 import type {
-  DisciplineTier,
   NewUniversityInput,
   PinDuration,
   RankingSyncResult,
@@ -57,10 +58,8 @@ import type {
   UniversityCustomImages
 } from '../../types'
 import { appOpenUniImagesFolder, appOpenUserDataFolder, rankingStatus, uniReloadImages } from '../../ipc'
-import { FALLBACK_BRAND, resolveBrand } from '../../lib/brand'
-import { tierMissingText, tierShort, tierText } from '../../lib/discipline'
+import { resolveBrand } from '../../lib/brand'
 import { buildIdCandidate } from '../../lib/universityId'
-import { universityAbbr } from '../../data/universityAbbr'
 
 interface UniversityLibrarySettingsProps {
   /** 全 20 所院校（含 inRotation=false） */
@@ -110,18 +109,6 @@ interface UniversityLibrarySettingsProps {
   onSyncRankings: (confirmed?: boolean) => Promise<RankingSyncResult>
   /** V3 增量：手填配色覆盖层（universityId → { primary, secondary }） */
   brandOverrides: UniversityBrandOverrides
-  /**
-   * V4：院校 id → 当前专业档位（discGet().tierByUniversity）。
-   * 可选：不传时「档位」列全部按「未入选」显示。值为 null 同样表示未入选（绝不猜档）。
-   */
-  tierMap?: Record<string, DisciplineTier | null>
-  /**
-   * ★ V4.32：档位完整文案（tooltip 用），逐字取自专业目录 `rankingPolicy.tier`。
-   * 由 SettingsView 用 `tierRuleText(catalog)` 算好后传入 —— **单一数据源**，
-   * 避免此处另写一份与目录漂移的平行文案。
-   * 缺省 / 缺某键 → `tierText` 回落到内置兜底文案。
-   */
-  tierTexts?: Partial<Record<DisciplineTier, string>>
   /** 「设为当前」→ 主进程 uniPin */
   onPin: (universityId: string, duration: PinDuration) => Promise<void>
   /** 「取消锁定」→ 主进程 uniUnpin */
@@ -152,9 +139,9 @@ interface UniversityLibrarySettingsProps {
 /**
  * 表格总列数 —— 分组标题行要横跨整表。
  * ⚠️ 改表格列时**必须**同步改这里，否则分组标题只盖住前 N 列，右边露出空白。
- * 计数依据下方 <TableHead>：院校 / 学科评估 / 档位 / 软科 2025 / QS 2027 / 配色 / 轮换 / 自定义图 / 操作 = 9。
+ * 计数依据下方 <TableHead>：院校 / 学科评估 / 软科 2025 / QS 2027 / 配色 / 轮换 / 操作 = 7。
  */
-const TABLE_COLSPAN = 9
+const TABLE_COLSPAN = 7
 
 /** 合法手填色号：#RRGGBB（严格 6 位，与主进程校验一致） */
 const BRAND_HEX_RE = /^#[0-9a-fA-F]{6}$/
@@ -172,119 +159,89 @@ const CODE_SX = {
   bgcolor: 'action.hover'
 }
 
-/** 单个字段（主色 / 辅色）的就地编辑控件 */
+/**
+ * 配色列的单字段控件（精简版）：
+ * 只保留「主/辅」单字 + 原生拾色色块 + 色号；手填值时色号高亮，并在行尾出现清除 ×。
+ * 色值来源/状态不再占一整行文字，收进色块的悬浮提示里。
+ */
 const BrandFieldEditor: React.FC<{
   label: string
   /** 手填值（覆盖层）；未手填为 null */
   override: string | null
   /** 库内官方值（含 resolveBrand 回退后的派生值），用于回显与清除后回落 */
   fallbackValue: string
+  /** 当前生效色的来源说明（官方色 / 近似色 / 默认兜底） */
+  sourceHint: string
   busy: boolean
   disabled: boolean
   onCommit: (value: string | null) => Promise<void>
-}> = ({ label, override, fallbackValue, busy, disabled, onCommit }) => {
-  // 展示值：有手填用色号本身，无手填展示实际生效色（派生值可能为 3 位缩写，取色器兜底归一化）
+}> = ({ label, override, fallbackValue, sourceHint, busy, disabled, onCommit }) => {
   const displayValue = override ?? fallbackValue
-  const [draft, setDraft] = useState<string>(displayValue)
-  const [error, setError] = useState<string>('')
-
-  // 外部值变化（保存成功 / 清除 / 导入库）→ 同步草稿
-  useEffect(() => {
-    setDraft(displayValue)
-    setError('')
-  }, [displayValue])
-
-  const pickerValue = BRAND_HEX_RE.test(draft)
-    ? draft
-    : BRAND_HEX_RE.test(displayValue)
-      ? displayValue
-      : PICKER_PLACEHOLDER
-
-  /** 提交草稿：合法则上抛；非法则回滚并给出局部提示 */
-  const commit = async (): Promise<void> => {
-    const value = draft.trim()
-    if (value === '') {
-      setError('')
-      setDraft(displayValue)
-      return
-    }
-    if (!BRAND_HEX_RE.test(value)) {
-      setError('需 #RRGGBB')
-      setDraft(displayValue)
-      return
-    }
-    setError('')
-    if (value.toLowerCase() === (override ?? '').toLowerCase()) return
-    await onCommit(value.toLowerCase())
-  }
-
+  const isDisabled = disabled || busy
+  const pickerValue = BRAND_HEX_RE.test(displayValue)
+    ? displayValue
+    : PICKER_PLACEHOLDER
   return (
-    <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, mb: 0.25 }}>
-      <Typography variant="caption" sx={{ width: 26, color: 'var(--muted)', flex: '0 0 auto' }}>
-        {label}
-      </Typography>
+    <Box sx={{ display: 'flex', alignItems: 'center', gap: '3px', minHeight: 22 }}>
       <Box
-        component="input"
-        type="color"
-        value={pickerValue}
-        disabled={disabled || busy}
-        aria-label={`${label}取色器`}
-        onChange={(e: React.ChangeEvent<HTMLInputElement>) => void onCommit(e.target.value.toLowerCase())}
+        component="span"
+        sx={{ width: 11, fontSize: 11, lineHeight: 1, color: 'var(--muted)', flex: '0 0 auto' }}
+      >
+        {label.slice(0, 1)}
+      </Box>
+      <Tooltip
+        arrow
+        placement="top"
+        title={`${override ? `${label}（手填）` : `${label}（${sourceHint}）`} ${displayValue} · 点击色块取色`}
+      >
+        <Box
+          component="input"
+          type="color"
+          value={pickerValue}
+          disabled={isDisabled}
+          aria-label={`${label}取色器`}
+          onChange={(e: React.ChangeEvent<HTMLInputElement>) => void onCommit(e.target.value.toLowerCase())}
+          sx={{
+            width: 20,
+            height: 20,
+            p: 0,
+            border: '1px solid rgba(0,0,0,0.16)',
+            borderRadius: '5px',
+            background: 'transparent',
+            cursor: isDisabled ? 'not-allowed' : 'pointer',
+            flex: '0 0 auto',
+            '&::-webkit-color-swatch-wrapper': { p: 0 },
+            '&::-webkit-color-swatch': { border: 'none', borderRadius: '4px' }
+          }}
+        />
+      </Tooltip>
+      <Box
+        component="span"
         sx={{
-          width: 22,
-          height: 22,
-          p: 0,
-          border: '1px solid rgba(0,0,0,0.15)',
-          borderRadius: '4px',
-          background: 'transparent',
-          cursor: disabled || busy ? 'not-allowed' : 'pointer',
-          flex: '0 0 auto'
+          fontFamily: 'monospace',
+          fontSize: 11,
+          lineHeight: 1,
+          letterSpacing: 0.2,
+          color: override ? 'var(--brand)' : 'var(--muted)',
+          fontWeight: override ? 600 : 400,
+          whiteSpace: 'nowrap'
         }}
-      />
-      <TextField
-        size="small"
-        variant="outlined"
-        value={draft}
-        disabled={disabled}
-        error={error !== ''}
-        helperText={error}
-        placeholder="#RRGGBB"
-        aria-label={`${label}色号`}
-        onChange={(e) => setDraft(e.target.value)}
-        onBlur={() => void commit()}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter') {
-            e.preventDefault()
-            void commit()
-          }
-        }}
-        slotProps={{ htmlInput: { style: { fontFamily: 'monospace', fontSize: 11 } } }}
-        sx={{
-          width: 96,
-          flex: '0 0 auto',
-          '& .MuiInputBase-root': { height: 24 },
-          '& .MuiInputBase-input': { py: 0.25, px: 0.5 },
-          // ★ 原 fontSize:10 低于 --fs-micro(11px) 硬下限 → 统一提到 11。
-          //   10px 在Windows 100% DPI 下已属可读性边缘，125%缩放虽放大但 100% 下中文会糊。
-          '& .MuiFormHelperText-root': { mx: 0, mt: 0.25, fontSize: 11, lineHeight: 1.2 }
-        }}
-      />
-      <Tooltip title={override ? '清除手填，回落到官方色' : '暂无手填色'}>
-        <span>
+      >
+        {displayValue.toUpperCase()}
+      </Box>
+      {override !== null && (
+        <Tooltip title="清除手填，回落到官方色">
           <IconButton
             size="small"
-            disabled={override === null || busy}
+            disabled={busy}
             aria-label={`清除${label}手填`}
-            onClick={() => {
-              setError('')
-              void onCommit(null)
-            }}
-            sx={{ p: 0.25 }}
+            onClick={() => void onCommit(null)}
+            sx={{ ml: 'auto', p: '1px', color: 'var(--muted)', '&:hover': { color: 'var(--brand)' } }}
           >
-            <CloseIcon sx={{ fontSize: 13 }} />
+            <CloseIcon sx={{ fontSize: 12 }} />
           </IconButton>
-        </span>
-      </Tooltip>
+        </Tooltip>
+      )}
     </Box>
   )
 }
@@ -395,8 +352,6 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
   libraryLastSyncedAt,
   onSyncRankings,
   brandOverrides,
-  tierMap,
-  tierTexts,
   onPin,
   onUnpin,
   onImport,
@@ -409,7 +364,7 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
   const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null)
   const [menuUniId, setMenuUniId] = useState<string>('')
   const [busyId, setBusyId] = useState<string | null>(null)
-  /** V3.3：用户自定义图片命中情况（universityId → 命中的文件名，null = 用户未提供） */
+  /** V3.3：用户自定义图片命中情况（含可加载的校徽 URL 与背景文件名） */
   const [customImages, setCustomImages] = useState<UniversityCustomImages>({})
   const [imagesBusy, setImagesBusy] = useState(false)
 
@@ -511,15 +466,6 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
       } else {
         await onSetBrandOverride(universityId, nextPrimary, nextSecondary)
       }
-    } finally {
-      setBusyId(null)
-    }
-  }
-
-  const handleClearBrand = async (universityId: string): Promise<void> => {
-    setBusyId(`brand:${universityId}`)
-    try {
-      await onClearBrandOverride(universityId)
     } finally {
       setBusyId(null)
     }
@@ -638,7 +584,7 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
     }
   }
 
-  /** 挂载时读一次自定义图片状态，使表格上的「已自定义」标记与磁盘一致 */
+  /** 挂载时读一次自定义图片状态，使院校列的校徽缩略图/缺少标注与磁盘一致 */
   useEffect(() => {
     void reloadCustomImages()
   }, [])
@@ -663,27 +609,13 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
   /** V4.1：删除进行中（确认框按钮置灰，防连点） */
   const delBusy = delTarget !== null && busyId === `del:${delTarget.id}`
 
-  /** 档位列：有档位 → 短名（tooltip 显示完整口径）；null / 缺 key → 「未入选」（绝不用扩展档顶替） */
-  const renderTier = (universityId: string): React.ReactNode => {
-    const t = tierMap?.[universityId] ?? null
-    if (t) {
-      return (
-        <Tooltip title={tierTexts?.[t] ?? tierText(t)}>
-          <span>{tierShort(t)}</span>
-        </Tooltip>
-      )
-    }
-    return <span style={{ color: 'var(--muted)' }}>{tierMissingText()}</span>
-  }
-
   /**
    * V4.1：把 `universities` 摊平成「分组标题 + 院校行」交错的渲染序列。
    *
    * 为什么摊平而不是「两个 map + 提取 Row 组件」：
-   *   院校行那段 JSX 有 200+ 行、内部引用了 tierMap / customImages / brandOverrides /
-   *   busyId 等一大堆闭包变量。提取成独立组件要手工搬十几条 props，搬错一处就是
-   *   静默的渲染异常。摊平后**院校行的 JSX 一个字符都不用改**，只在 map 回调开头
-   *   多加一个「这一项是标题就 return 标题」的分支 —— 破坏面最小。
+   *   院校行那段 JSX 引用 customImages / brandOverrides / busyId 等一堆闭包变量，
+   *   提取成独立组件要手工搬十几条 props；摊平只在 map 回调开头多一个
+   *   「这一项是标题就 return 标题」的分支，改动面最小。
    *
    * ★ 刻意**不在这里排序**：`universities` 已在 SettingsView.tsx 的
    *   visibleUniversities 里按 `inRotation` 排好序（轮换在前），本组件只做**切分**。
@@ -764,18 +696,7 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
   return (
     <Card variant="outlined" sx={{ mt: 2 }}>
       <CardContent>
-        {qsRefreshDue && !dueDismissed && (
-          <Alert
-            severity="info"
-            sx={{ mb: 1.5 }}
-            onClose={() => setDueDismissed(true)}
-          >
-            院校数据可能已过期{lastLibraryUpdatedAt ? `（上次更新 ${lastLibraryUpdatedAt}）` : ''}，
-            可点「同步院校数据」联网核对，或直接导入最新院校库 JSON
-          </Alert>
-        )}
-
-        <Box sx={{ display: 'flex', gap: 1, mb: 1.5, flexWrap: 'wrap' }}>
+        <Box className="uni-toolbar" sx={{ display: 'flex', gap: 1, mb: 1.5, flexWrap: 'wrap' }}>
           <Button size="small" variant="outlined" startIcon={<FileDownloadIcon />} onClick={() => void onImport()}>
             导入院校库 JSON
           </Button>
@@ -814,6 +735,32 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
           >
             重新读取图片
           </Button>
+          {qsRefreshDue && !dueDismissed && (
+            <Tooltip
+              arrow
+              placement="top"
+              title={`院校数据可能已过期${lastLibraryUpdatedAt ? `（上次更新 ${lastLibraryUpdatedAt}）` : ''}，可点「同步院校数据」联网核对，或直接导入最新院校库 JSON`}
+            >
+              <IconButton
+                size="small"
+                aria-label="院校数据可能已过期"
+                onClick={() => setDueDismissed(true)}
+                sx={{
+                  p: 0.25,
+                  color: '#c27b20',
+                  '&:hover': { color: '#9a5b0b', bgcolor: 'transparent' }
+                }}
+              >
+                <ReportProblemOutlinedIcon sx={{ fontSize: 18 }} />
+              </IconButton>
+            </Tooltip>
+          )}
+        </Box>
+
+        {/* 只保留一条真正影响操作成败的提示：文件命名与生效方式。 */}
+        <Box className="uni-image-hint">
+          校徽 <code>&lt;院校 id&gt;-emblem.png</code>，背景 <code>&lt;院校 id&gt;-photo-1.jpg</code>、
+          <code>-2.jpg</code>…；放入自定义图片目录后点「重新读取图片」。
         </Box>
 
         {/* ---------- 数据来源取证：版本 / 榜单定稿日 / 本机上次同步 ----------
@@ -825,6 +772,7 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
           <Typography
             variant="caption"
             component="div"
+            className="lib-meta"
             color="text.secondary"
             sx={{ mb: 1.5, display: 'flex', flexWrap: 'wrap', gap: 1.5 }}
           >
@@ -889,16 +837,17 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
         )}
 
         {/*
-          ★ 文案铁律变更（2026-10-19 用户明确同意，旧铁律自此废止）：
-            旧约束「不得出现更新节奏 / 每月1号 / 自动更新」字样 —— 废止；
-            新文案 = 「本地优先 · 数据可离线可用 · 联网仅用于更新院校数据」。
+          ★ 文案铁律（2026-10-19 用户明确同意）：
+            「本地优先 · 数据可离线可用 · 联网仅用于更新院校数据」现由页标题旁的 ⓘ 承载；
+            这里只在确有上次同步状态/错误时显示一行状态，避免再次铺成常驻口号。
           联网入口只有一个：上面的「同步院校数据」（主进程 net.fetch，域名白名单 +
           仅 https + 失败静默降级保留原文件）；不自动同步、不后台轮询。
         */}
-        <Box sx={{ mb: 1.5, fontSize: 12, color: 'var(--muted)' }}>
-          本地优先 · 数据可离线可用 · 联网仅用于更新院校数据
-          {lastSyncNote !== '' ? `　·　${lastSyncNote}` : ''}
-        </Box>
+        {lastSyncNote !== '' && (
+          <Box className="uni-meta-note" sx={{ mb: 1.5, fontSize: 12, color: 'var(--muted)' }}>
+            {lastSyncNote}
+          </Box>
+        )}
 
         {/* ---------- V3.4：新增院校（折叠表单） ---------- */}
         {addOpen && (
@@ -931,7 +880,6 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
                 label="英文名"
                 value={addEnName}
                 disabled={addBusy}
-                helperText="用于自动生成 id"
                 onChange={(e) => setAddEnName(e.target.value)}
               />
               <TextField
@@ -946,7 +894,7 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
                 label="院校 id"
                 value={addId}
                 disabled={addBusy}
-                helperText={`图片文件名会用它：${addIdPreview}-photo-1.jpg`}
+                helperText={`图片命名用：${addIdPreview}-photo-1.jpg`}
                 onChange={(e) => setAddId(e.target.value)}
               />
             </Box>
@@ -985,74 +933,37 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
                   />
                 }
                 label={
-                  <Typography variant="caption">
-                    参与每日轮换（加入循环库）
-                    <Box component="span" sx={{ color: 'var(--muted)' }}>
-                      {'  ·  勾选后该院校立即进入每日自动轮换池，每日轮换结果会随之变化'}
-                    </Box>
-                  </Typography>
+                    <Typography variant="caption">
+                      参与每日轮换（加入循环库）
+                    </Typography>
                 }
               />
             </Box>
 
-            <Typography variant="caption" sx={{ color: 'var(--muted)', display: 'block' }}>
-              不勾选则仅在库内，随时可在下方表格用「轮换」列的开关打开；加完后也可在表格「设为当前」单独使用。
-              保存后图片裁切工具刷新即可看到它。
-            </Typography>
           </Box>
         )}
 
-        <Alert severity="info" sx={{ mb: 1.5, py: 0.5 }}>
-          <Typography variant="caption" component="div" sx={{ lineHeight: 1.7 }}>
-            校徽与背景图<b>全部只取你上传的图，绝不联网下载</b>。把图片放进「自定义图片目录」：校徽按
-            <Box component="span" sx={CODE_SX}>
-              {'<院校 id>-emblem.<扩展名>'}
-            </Box>
-            命名（单张）；背景图支持同一院校<b>多张</b>，按
-            <Box component="span" sx={CODE_SX}>
-              {'<院校 id>-photo-1.<扩展名>'}
-            </Box>
-            、
-            <Box component="span" sx={CODE_SX}>
-              {'<院校 id>-photo-2.<扩展名>'}
-            </Box>
-            … 递增命名（按数字升序），例如
-            <Box component="span" sx={CODE_SX}>
-              bjtu-photo-1.jpg
-            </Box>
-            、
-            <Box component="span" sx={CODE_SX}>
-              bjtu-photo-2.jpg
-            </Box>
-            。支持 png / jpg / jpeg / webp / gif / bmp / svg。放好后点「重新读取图片」立即生效，无需重启；
-            多张背景可用 hero 卡片右上角的<b>「刷新背景」</b>逐张切换（或在下方开启<b>自动轮播</b>）。
-            只上传 1 张时切换无变化（属预期）。下表「自定义图」列即显示各校校徽与背景张数。
-          </Typography>
-        </Alert>
-
-        {/* 固定列宽 + 容器内部横向滚动：9 列表格在窄窗口下不能被压到每列只剩
-            一个字宽（「学科评估 / 档位 / 软科」被竖排折行、整行挤成一团）。
-            minWidth 取 9 列宽度之和，容器保留 MUI TableContainer 自己的
-            overflow:auto，固定表头与 460px 滚动裁剪才生效。 */}
+        {/* 精简后的 7 列表格：院校（校徽图标+名称，缺图时标注）/ 学科评估 / 软科 /
+            QS / 配色（原生色块）/ 轮换 / 操作。列表头固定，容器保留 MUI TableContainer
+            自己的 overflow:auto 与 460px 滚动裁剪；minWidth 取各列宽度之和。 */}
         <TableContainer
           component={Paper}
           variant="outlined"
+          className="uni-table-wrap"
           sx={{ maxHeight: 460, '& .MuiTableCell-root': { padding: '8px' } }}
         >
-          <Table size="small" stickyHeader sx={{ minWidth: 1052, tableLayout: 'fixed' }}>
+          <Table size="small" stickyHeader sx={{ minWidth: 852, tableLayout: 'fixed' }}>
             <TableHead>
               <TableRow>
-                <TableCell sx={{ fontWeight: 700, width: 180 }}>院校</TableCell>
+                <TableCell sx={{ fontWeight: 700, width: 200 }}>院校</TableCell>
                 <TableCell sx={{ fontWeight: 700, width: 76 }}>学科评估</TableCell>
-                <TableCell sx={{ fontWeight: 700, width: 56 }}>档位</TableCell>
-                <TableCell sx={{ fontWeight: 700, width: 96 }}>
+                <TableCell sx={{ fontWeight: 700, width: 140 }}>
                   {ruankeSource === 'bcmr' ? '软科专业榜 2026' : '软科 2025'}
                 </TableCell>
-                <TableCell sx={{ fontWeight: 700, width: 84 }}>QS 2027</TableCell>
-                <TableCell sx={{ fontWeight: 700, width: 220 }}>配色</TableCell>
-                <TableCell sx={{ fontWeight: 700, width: 60 }}>轮换</TableCell>
-                <TableCell sx={{ fontWeight: 700, width: 136 }}>自定义图</TableCell>
-                <TableCell sx={{ fontWeight: 700, width: 144 }}>操作</TableCell>
+                <TableCell sx={{ fontWeight: 700, width: 78 }}>QS 2027</TableCell>
+                <TableCell sx={{ fontWeight: 700, width: 132 }}>配色</TableCell>
+                <TableCell sx={{ fontWeight: 700, width: 66 }}>轮换</TableCell>
+                <TableCell sx={{ fontWeight: 700, width: 160 }}>操作</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
@@ -1079,11 +990,21 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
                 const uni = item.uni
                 const rb = resolveBrand(uni.brand)
                 const override = brandOverrides[uni.id]
-                const hasOverride = !!override && (override.primary !== null || override.secondary !== null)
                 const brandBusy = busyId === `brand:${uni.id}`
                 const pinned = isPinned(uni.id)
-                /** 该校用户上传的背景图张数（多背景：`<id>-photo-1.<ext>` / `-2.<ext>` …） */
-                const photoCount = customImages[uni.id]?.photos?.length ?? 0
+                /** 该校用户自定义图片：校徽 URL + 背景图张数（多背景：`<id>-photo-1.<ext>` / `-2.<ext>` …） */
+                const uniImages = customImages[uni.id]
+                const emblemUrl = uniImages?.emblemUrl ?? null
+                const photoCount = uniImages?.photos?.length ?? 0
+                const missingImages = [
+                  ...(emblemUrl ? [] : ['校徽']),
+                  ...(photoCount === 0 ? ['背景图'] : [])
+                ]
+                const colorSourceHint = rb.isFallback
+                  ? '默认兜底'
+                  : uni.colorCalibrated
+                    ? '官方色'
+                    : '近似色'
                 /**
                  * 2026-10-03 轮播门槛：第四轮学科评估 C / C- 档的院校不可开启轮换开关。
                  * 与主进程 electron/store.ts 的 isBelowRotationGate 同一口径
@@ -1102,59 +1023,62 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
                        *   同一张表里列对不齐、整张表看着向左偏。inset 阴影不占布局宽度。
                        * 轮换池用品牌色，非轮换组用 --line 弱化（仍保留分组边界感）。
                        */
-                      boxShadow: uni.inRotation === true
-                        ? 'inset 3px 0 0 var(--brand)'
-                        : 'inset 3px 0 0 var(--line)',
+                      boxShadow: pinned ? 'inset 3px 0 0 var(--brand)' : 'none',
                       /**
                        * 视觉突出信号②：轮换行底色 #f2f6fc。
                        * 比 --brand-tint(#E8EEF9) 更淡 —— 轮换池动辄 29 行，
                        * 用 tint 会在长表里显出一条很重的色带。
-                       * 只给轮换行上色，非轮换行保持纸白，两组对比靠「色带 + 竖条」叠加。
+                       * 现在只保留极淡的底色，真正的焦点留给「已设为当前」的行。
                        */
-                      bgcolor: uni.inRotation === true ? '#f2f6fc' : 'transparent',
+                      bgcolor: pinned ? 'rgba(0, 0, 0, 0.035)' : 'transparent',
                       // hover 保持与常态一致的深浅关系（否则悬停时色带会闪一下消失）
-                      '&:hover': { bgcolor: uni.inRotation === true ? '#e8eef9' : 'action.hover' }
+                      '&:hover': { bgcolor: pinned ? 'rgba(0, 0, 0, 0.055)' : 'action.hover' }
                     }}
                   >
-                    {/* 院校：中文名 + 英文简称 + 校训 + 自定义图文件名（4 行视觉层级） */}
+                    {/* 院校：校徽图标 + 中文名（只保留这两项；缺图时标注缺少校徽/背景图） */}
                     <TableCell>
-                      {/* ⚠️ 院校名是**纯文本**，不可点击（2026-10-06 用户拍板）。
-                          曾短暂做成 `.uls-uni-name` 按钮入口（弹院校详情弹层），当晚被否决后撤回；
-                          随入口一并删除的还有 UniversityDetailDialog 组件本身（不留死代码）。
-                          护栏 qa-v414-detail-dialogs.test.ts 断言此处必须是 Box，勿再加按钮。 */}
-                      <Box sx={{ fontWeight: 600, fontSize: 13 }}>{uni.name}</Box>
-                      {/* 英文简称：按id 查表（见 data/universityAbbr.ts，不写回数据文件），等宽字体单列一行
-                          ★ 10.5 → 11：10.5 是 10 与 11 之间的「不存在的字号」，
-                            既不在 --fs阶梯上，也会因小数舍入在部分 DPI 下退化成 10。
-                            letterSpacing 0.6 保留 —— 它承担英文缩写与中文对齐的补偿作用，
-                            不能靠放大字号替代（会挤破 96px 的固定列宽）。 */}
-                      <Box sx={{ fontFamily: 'monospace', fontSize: 11, color: 'var(--muted)', letterSpacing: 0.6 }}>
-                        {universityAbbr(uni.id)}
-                      </Box>
-                      {/* 校训：motto 可为 null（北京大学即为 null），必须防护 */}
-                      {uni.motto && (
-                        <Box sx={{ fontFamily: 'var(--font-serif)', fontSize: 11, color: 'var(--muted)' }}>
-                          {uni.motto}
-                        </Box>
-                      )}
-                      {/* V3.3：该校自定义图片应使用的文件名；用户已提供时以品牌色高亮实际文件名 */}
-                      <Box sx={{ mt: 0.25, fontFamily: 'monospace', fontSize: 11, color: 'var(--muted)' }}>
+                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, minWidth: 0 }}>
                         <Box
-                          component="span"
-                          title={customImages[uni.id]?.emblem ? '已使用自定义校徽' : '未提供自定义校徽'}
-                          sx={customImages[uni.id]?.emblem ? { color: 'var(--brand)', fontWeight: 700 } : undefined}
+                          sx={{
+                            width: 30,
+                            height: 30,
+                            flex: '0 0 30px',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            overflow: 'hidden',
+                            borderRadius: '8px',
+                            bgcolor: 'var(--set-card)',
+                            border: '1px solid var(--set-line)'
+                          }}
                         >
-                          {customImages[uni.id]?.emblem ?? `${uni.id}-emblem.png`}
+                          {emblemUrl ? (
+                            <Box
+                              component="img"
+                              src={emblemUrl}
+                              alt={`${uni.name}校徽`}
+                              loading="lazy"
+                              sx={{ width: '100%', height: '100%', objectFit: 'contain', p: '2px' }}
+                            />
+                          ) : (
+                            <SchoolIcon sx={{ fontSize: 17, color: 'var(--muted)', opacity: 0.65 }} />
+                          )}
                         </Box>
-                        <Box component="span" sx={{ mx: 0.25 }}>
-                          ·
-                        </Box>
-                        <Box
-                          component="span"
-                          title={photoCount > 0 ? `已使用自定义背景图 ${photoCount} 张` : '未提供自定义背景图'}
-                          sx={photoCount > 0 ? { color: 'var(--brand)', fontWeight: 700 } : undefined}
-                        >
-                          {photoCount > 1 ? `${uni.id}-photo-1..${photoCount}` : photoCount === 1 ? `${uni.id}-photo-1` : `${uni.id}-photo-1.jpg`}
+                        <Box sx={{ minWidth: 0 }}>
+                          {/* ⚠️ 院校名是**纯文本**，不可点击（2026-10-06 用户拍板）。
+                              曾短暂做成 `.uls-uni-name` 按钮入口（弹院校详情弹层），当晚被否决后撤回；
+                              随入口一并删除的还有 UniversityDetailDialog 组件本身（不留死代码）。
+                              护栏 qa-v414-detail-dialogs.test.ts 断言此处必须是 Box，勿再加按钮。 */}
+                          <Box sx={{ fontWeight: 600, fontSize: 13 }}>{uni.name}</Box>
+                          {missingImages.length > 0 && (
+                            <Box
+                              className="uni-missing"
+                              title="可在工具栏「自定义图片目录」中补全校徽或背景图，再点「重新读取图片」"
+                              sx={{ mt: '2px', fontSize: 11, lineHeight: 1.25, color: '#a3702a' }}
+                            >
+                              缺少{missingImages.join(' / ')}
+                            </Box>
+                          )}
                         </Box>
                       </Box>
                     </TableCell>
@@ -1168,22 +1092,20 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
                       )}
                     </TableCell>
 
-                    {/* 档位（V4：派生值，取自 discGet().tierByUniversity；未入选绝不猜档） */}
-                    <TableCell>{renderTier(uni.id)}</TableCell>
-
                     {/* 软科 2025 */}
                     <TableCell>{renderRuanke(uni)}</TableCell>
 
                     {/* QS 2027（四分支全覆盖，无 undefined） */}
                     <TableCell>{renderQs(uni)}</TableCell>
 
-                    {/* 配色：可就地手填主色 / 辅色；无 brand → resolveBrand 回退色 */}
+                    {/* 配色：精简为两行「主/辅 + 色块 + 色号」；点色块即可取色，手填行尾出现清除 × */}
                     <TableCell>
-                      <Box sx={{ minWidth: 190 }}>
+                      <Box sx={{ display: 'flex', flexDirection: 'column', gap: '1px' }}>
                         <BrandFieldEditor
                           label="主色"
                           override={override?.primary ?? null}
                           fallbackValue={rb.primary}
+                          sourceHint={colorSourceHint}
                           busy={brandBusy}
                           disabled={false}
                           onCommit={(value) => handleCommitBrand(uni.id, 'primary', value)}
@@ -1192,76 +1114,19 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
                           label="辅色"
                           override={override?.secondary ?? null}
                           fallbackValue={rb.secondary}
+                          sourceHint={colorSourceHint}
                           busy={brandBusy}
                           disabled={false}
                           onCommit={(value) => handleCommitBrand(uni.id, 'secondary', value)}
                         />
-                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, mt: 0.5, flexWrap: 'wrap' }}>
-                          {hasOverride ? (
-                            <Tooltip title="已手工覆盖官方色">
-                              <Box
-                                component="span"
-                                sx={{
-                                  // ★ 原 10 → 11（--fs-micro硬下限）。
-                                  //   这是「已手工覆盖官方色」徽标，属于需要被看清的状态标记，
-                                  //   比校训更不该缩到 11px 以下。
-                                  fontSize: 11,
-                                  px: 0.5,
-                                  py: '1px',
-                                  borderRadius: '3px',
-                                  color: 'var(--brand)',
-                                  border: '1px solid var(--brand)',
-                                  lineHeight: 1.4,
-                                  flex: '0 0 auto'
-                                }}
-                              >
-                                手填
-                              </Box>
-                            </Tooltip>
-                          ) : (
-                            <Tooltip
-                              title={
-                                rb.isFallback
-                                  ? '该校未收录官方配色，暂用默认兜底蓝回退（计入「待校准」）'
-                                  : uni.colorCalibrated
-                                    ? '配色已按官方视觉规范校准（计入「官方配色 已校准」）'
-                                    : '官方仅公布 CMYK 或推算值，未获 HEX 校准（计入「待校准」）'
-                              }
-                            >
-                              <Typography variant="caption" sx={{ fontFamily: 'monospace', color: 'var(--muted)' }}>
-                                {rb.isFallback ? `${FALLBACK_BRAND}（回退）` : uni.colorCalibrated ? '官方色' : '近似色'}
-                              </Typography>
-                            </Tooltip>
-                          )}
-                          {hasOverride && (
-                            <Tooltip title="清除全部手填，回落到官方色">
-                              <span>
-                                <Button
-                                  size="small"
-                                  color="inherit"
-                                  disabled={brandBusy}
-                                  onClick={() => void handleClearBrand(uni.id)}
-                                  sx={{ minWidth: 0, p: 0, fontSize: 11, textTransform: 'none' }}
-                                >
-                                  清除手填
-                                </Button>
-                              </span>
-                            </Tooltip>
-                          )}
-                        </Box>
                       </Box>
                     </TableCell>
 
                     {/* 轮换（术语统一：院校轮换，勿与图片轮播混淆）—— V4.1 起可直接开关 */}
                     <TableCell>
                       <Tooltip
-                        title={
-                          gateBlocked
-                            ? `${uni.name} 第四轮学科评估为 ${uni.disciplineLevel} 档，低于每日轮播门槛，不参与自动轮换；仍可手动「设为当前」`
-                            : uni.inRotation
-                              ? '已参与每日自动轮换。关闭后仅在库内，仍可手动「设为当前」'
-                              : '仅在库内，不参与每日自动轮换。打开后按日期加入每日轮换'
-                        }
+                        title={gateBlocked ? '学科评估 C / C- 档，不参与每日自动轮换' : ''}
+                        disableHoverListener={!gateBlocked}
                       >
                         <span>
                           <Switch
@@ -1279,58 +1144,19 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
                       </Tooltip>
                     </TableCell>
 
-                    {/* 自定义图：校徽（单张）+ 背景（张数，支持多张轮播） */}
-                    <TableCell>
-                      <Box sx={{ fontSize: 11, whiteSpace: 'nowrap' }}>
-                        <Box
-                          component="span"
-                          title={customImages[uni.id]?.emblem ? '已使用自定义校徽' : '未提供自定义校徽'}
-                          sx={
-                            customImages[uni.id]?.emblem
-                              ? { color: 'var(--brand)', fontWeight: 700 }
-                              : { color: 'var(--muted)' }
-                          }
-                        >
-                          校徽 {customImages[uni.id]?.emblem ? '✓' : '✗'}
-                        </Box>
-                        <Box component="span" sx={{ mx: 0.4, color: 'var(--muted)' }}>
-                          ·
-                        </Box>
-                        <Box
-                          component="span"
-                          title={
-                            photoCount > 1
-                              ? `已上传 ${photoCount} 张背景，可点 hero 卡片「刷新背景」逐张切换`
-                              : photoCount === 1
-                                ? '仅 1 张背景，刷新背景不会变化'
-                                : '未提供自定义背景图'
-                          }
-                          sx={
-                            photoCount > 0
-                              ? { color: 'var(--brand)', fontWeight: 700 }
-                              : { color: 'var(--muted)' }
-                          }
-                        >
-                          背景 {photoCount} 张
-                        </Box>
-                      </Box>
-                    </TableCell>
-
                     {/* 操作 */}
                     <TableCell>
-                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, flexWrap: 'wrap' }}>
+                      <Box className="uni-actions">
                         {pinned ? (
                           <>
-                            <Typography
-                              variant="caption"
-                              sx={{ display: 'flex', alignItems: 'center', gap: 0.25 }}
-                            >
-                              <LockIcon sx={{ fontSize: 13 }} />
-                              {pinExpiresOn ? `已锁定 · 到期 ${pinExpiresOn}` : '已锁定 · 永久'}
-                            </Typography>
+                            <span className="uni-pin-badge">
+                              <LockIcon sx={{ fontSize: 12 }} />
+                              {pinExpiresOn ? `至 ${pinExpiresOn}` : '永久锁定'}
+                            </span>
                             <Button
                               size="small"
-                              color="inherit"
+                              variant="text"
+                              className="uni-unpin-btn"
                               disabled={busyId === '__unpin__'}
                               onClick={() => void handleUnpin()}
                             >
@@ -1341,6 +1167,7 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
                           <Button
                             size="small"
                             variant="outlined"
+                            className="uni-pin-btn"
                             disabled={busyId === uni.id}
                             onClick={(e) => openDurationMenu(e, uni.id)}
                           >

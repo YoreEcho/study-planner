@@ -101,12 +101,13 @@ describe('QA · V4.13 版本号不得硬编码（U1）', () => {
     expect(code, 'APP_VERSION_SHORT 应由 __APP_VERSION__ 拼出').toMatch(/APP_VERSION_SHORT\s*=\s*`[^`]*\$\{APP_VERSION\}/)
   })
 
-  it('⑤ 院校数据版本四处展示点均读 state，且 state 来自 discGet', () => {
+  it('⑤ 院校数据版本三处展示点均读 state，且 state 来自 discGet', () => {
     const code = stripComments(settingsView)
-    // 四处使用点：① 数据口径折叠摘要尾标（.fv）② 折叠体内「专业库快照版本」行
-    //              ③ 院校库「数据版本 … 共 N 所」行 ④ 院校库「当前院校数据版本」取证行
+    // 精简设置页后保留的三处使用点：
+    //   ① 数据口径折叠摘要尾标 ② 院校库「数据版本 … 共 N 所」行 ③ 数据页「数据版本」行
+    // （折叠体内重复的「专业库快照版本」与取证行已随解释性文案一起删除）
     const uses = code.match(/libraryVersion \?\? UNI_DATA_VERSION_FALLBACK/g) ?? []
-    expect(uses.length, `「libraryVersion ?? UNI_DATA_VERSION_FALLBACK」应出现 4 次，实际 ${uses.length}`).toBe(4)
+    expect(uses.length, `「libraryVersion ?? UNI_DATA_VERSION_FALLBACK」应出现 3 次，实际 ${uses.length}`).toBe(3)
     // state 来源必须是 discGet 快照，不能凭空造
     expect(code, 'libraryVersion 未从 discGet 快照赋值').toMatch(/setLibraryVersion\(\s*snap\.libraryVersion\s*\?\?\s*null\s*\)/)
     // 快照字段必须声明为可选，避免既有解构与断言被破坏

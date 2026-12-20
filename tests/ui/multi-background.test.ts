@@ -186,14 +186,20 @@ describe('ensureImage · 按 photoIndex 取第 N 张（越界回绕）', () => {
   })
 })
 
-describe('scanUserImages · 设置页「自定义图」列数据源', () => {
-  it('返回校徽文件名 + 背景文件名数组（按序号升序）', () => {
+describe('scanUserImages · 设置页院校图标与删除确认框数据源', () => {
+  it('返回校徽文件名/可加载 URL + 背景文件名数组（按序号升序）', () => {
     const scanned = scanUserImages(store, ['bjtu', 'tsinghua', 'zju'])
     expect(scanned['bjtu']).toEqual({
       emblem: 'bjtu-emblem.png',
+      emblemUrl: expect.stringContaining('bjtu-emblem.png'),
       photos: ['bjtu-photo-1.jpg', 'bjtu-photo-2.jpg', 'bjtu-photo-10.jpg']
     })
-    expect(scanned['tsinghua']).toEqual({ emblem: null, photos: ['tsinghua-photo-1.jpg'] })
-    expect(scanned['zju']).toEqual({ emblem: null, photos: [] })
+    expect(scanned['bjtu']!.emblemUrl).toMatch(/^themeimg:\/\/local\?path=/)
+    expect(scanned['tsinghua']).toEqual({
+      emblem: null,
+      emblemUrl: null,
+      photos: ['tsinghua-photo-1.jpg']
+    })
+    expect(scanned['zju']).toEqual({ emblem: null, emblemUrl: null, photos: [] })
   })
 })
