@@ -18,12 +18,13 @@
 > 因此 `university-photos.json` 是「去哪找图」的索引，不是随包分发的素材；
 > 40 条记录（20 校 × 背景/校徽）均带 `attribution` 与 `license`，覆盖率 100%。
 | `public/discipline-rankings.json` | 软科三榜排名证据库（院校库「国内排名」口径的唯一依据） | `schemaVersion` + `version`（如 `2026.10-r3`） | `updatedAt` | 顶层 `sources`（`gras2026` / `bcmr2026` / `bcsr2025`，含 `url`、`publishedAt`、`usage`；同步后追加 `lastFetchedAt`） | 手工维护 + 设置页「同步院校数据」（联网） |
+| `public/frontier-feed.json` | 供在线更新分发的整包前沿快照（各专业方向 + 前沿动态） | `schemaVersion`（1）+ `generatedAt` + `updates.edition` | `generatedAt` / `updates.edition` | 由 `src/data/frontier-updates/*.json` 与 `fieldDirections.ts` 生成；原始来源与日期见各条目与其维护文件 | 维护者运行 `npm run gen:frontier-feed` 发布；客户端自动同步并可自定义 HTTPS 数据源 |
 | `public/holidays-cn.json` | 国家法定节假日 + 校历层调整 | `version` | `updatedAt` | 顶层 `source`（`national` / `school` / `legalBasis`，含 `url` 与原文引用） | 手工维护 |
 
 数据文件里的 `updatedAt` 是**内容定稿日**，不是「应用采集日」。应用侧的「上次更新」取的是
 `university-state.json` 的 `lastLibraryUpdatedAt`，只有真正点过同步/导入才会变。
 
-## 二、软科榜单（唯一联网数据）
+## 二、软科榜单（手动联网同步）
 
 - **来源**：上海软科（`www.shanghairanking.cn`），三个榜：
   - GRAS 2026 世界一流学科排名
@@ -35,6 +36,14 @@
 - **版本守护**：读取时校验 `schemaVersion`，高于当前应用支持的版本直接拒绝并提示升级应用（避免新格式被旧代码误解析后静默写坏）。
 - **再分发风险**：软科榜单版权归上海软科所有。以学习/研究目的随仓库分发本文件属于引用行为；
   **若要商业使用或大规模再分发，请先自行取得授权。** 本仓库不对该授权做任何承诺。
+
+## 二·补、前沿数据包与版本更新（自动联网）
+
+- **默认前沿数据源**：`https://raw.githubusercontent.com/YoreEcho/study-planner/main/public/frontier-feed.json`，由随仓库的整理快照生成，内容不包含用户数据。用户可在「设置 → 数据 → 在线更新」改成任意 HTTPS JSON 接口；接口返回内容必须通过 `src/lib/frontierFeed.ts` 的结构校验。
+- **更新节奏**：默认开启自动更新，启动后检查一次，之后按 6 / 12 / 24 / 72 小时（默认 24 小时）检查。请求只使用 HTTPS，单次超时 20 秒、响应上限 4 MB。
+- **本地路径**：偏好写入 `userData/data/online-prefs.json`；最近成功的在线数据包写入 `userData/data/frontier-feed-cache.json`，同步元数据写入 `userData/data/frontier-sync-meta.json`。同步失败时保留上次在线缓存；无缓存时继续使用随包内置前沿快照并提示降级。
+- **应用更新**：自动检查 GitHub Release `latest`（仅正式版），发现较新版本后提示用户下载；仅选择 Windows x64 安装包资产，流式下载到 `userData/updates/` 并校验文件大小及（资产提供时的）SHA-256，下载后仍需用户在二次确认中同意才会安装和退出，不静默安装。
+- **数据边界**：上述自动请求只获取公开的 GitHub Release/前沿 JSON 内容，不上传计划、课表、倒计时或其他本地数据，也没有统计埋点。除启动检查、定时检查外的其余联网能力（如软科同步、院校数据核对）仍需用户主动触发。
 
 ## 三、院校与学科评估数据
 
@@ -74,4 +83,3 @@
 >   院校图片本身不随仓库分发（见第一节说明）。
 >
 > 上述三条由 `tests/data/data-provenance.test.ts` 机器校验，防止文档写了、数据却漂移。
-

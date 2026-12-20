@@ -98,7 +98,6 @@ describe('QA · V4.13 版本号不得硬编码（U1）', () => {
     const code = stripComments(settingsView)
     expect(code, '未消费 __APP_VERSION__').toContain('__APP_VERSION__')
     expect(code, 'APP_VERSION_LABEL 应由 __APP_VERSION__ 拼出').toMatch(/APP_VERSION_LABEL\s*=\s*`[^`]*\$\{APP_VERSION\}/)
-    expect(code, 'APP_VERSION_SHORT 应由 __APP_VERSION__ 拼出').toMatch(/APP_VERSION_SHORT\s*=\s*`[^`]*\$\{APP_VERSION\}/)
   })
 
   it('⑤ 院校数据版本三处展示点均读 state，且 state 来自 discGet', () => {

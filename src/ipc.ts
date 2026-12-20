@@ -36,6 +36,7 @@ import type {
   UniversityCustomImages,
   Weekday
 } from './types'
+import type { OnlineState } from './lib/frontierFeed'
 
 /** preload 暴露的 window.api 形状 */
 export interface ElectronApi {
@@ -310,6 +311,20 @@ export const rankingSync = (write: boolean, confirmed = false): Promise<RankingS
 
 /** 查询上次同步结果 / 状态（`running` + `last`；内存态，重启后清空） */
 export const rankingStatus = (): Promise<RankingSyncStatus> => invokeTyped<RankingSyncStatus>('ranking:status')
+
+// ===== V5.1 · 在线更新 online:*（6 个；主进程唯一出网口）=====
+export const onlineGetState = (): Promise<OnlineState> => invokeTyped<OnlineState>('online:getState')
+export const onlineSetPrefs = (prefs: Partial<OnlineState['prefs']>): Promise<OnlineState> =>
+  invokeTyped<OnlineState>('online:setPrefs', prefs)
+export const onlineCheckFrontier = (): Promise<OnlineState> => invokeTyped<OnlineState>('online:checkFrontier')
+export const onlineCheckAppUpdate = (): Promise<OnlineState> => invokeTyped<OnlineState>('online:checkAppUpdate')
+export const onlineDownloadAppUpdate = (): Promise<OnlineState> =>
+  invokeTyped<OnlineState>('online:downloadAppUpdate')
+export const onlineInstallAppUpdate = (): Promise<OnlineState> =>
+  invokeTyped<OnlineState>('online:installAppUpdate')
+export function onOnlineUpdated(callback: (state: OnlineState) => void): () => void {
+  return api().on('online:updated', (payload) => callback(payload as OnlineState))
+}
 
 // ===== V3 第二批 · 开机自启 app:*（2 个，系统级）=====
 

@@ -46,6 +46,7 @@ import { isValidDateStr, todayStr } from '../src/lib/dateUtils'
 import { validateCourseEntries } from '../src/lib/courseValidation'
 import { parseByExt, type OcrRouteOptions } from './parser'
 import type { TesseractRuntimePaths } from './main'
+import type { OnlineUpdates } from './onlineUpdates'
 import { getAutoLaunch, setAutoLaunch } from './autoLaunch'
 import { consumeInstallDonateFlag } from './installMarker'
 import { cancelOcr } from './parser/imageParser'
@@ -175,6 +176,8 @@ export interface IpcDeps {
   getTessdataPath: () => string
   /** V2：tesseract worker/core 打包态真实路径（asar.unpacked） */
   getTesseractRuntimePaths: () => TesseractRuntimePaths
+  /** V5.1：在线更新服务（可选；旧测试桩未注入时相关通道会返回可读错误） */
+  onlineUpdates?: OnlineUpdates
 }
 
 export function registerIpcHandlers(deps: IpcDeps): void {
@@ -1418,6 +1421,18 @@ export function registerIpcHandlers(deps: IpcDeps): void {
 
   /** 查询当前最大化状态（自绘标题栏初始同步用） */
   handle('win:isMaximized', (): boolean => getMainWindow()?.isMaximized() ?? false)
+
+  // ===== V5.1 · online:*（6 个；前端只调用，不直接出网）=====
+  const online = (): OnlineUpdates => {
+    if (!deps.onlineUpdates) throw new Error('在线更新服务尚未初始化')
+    return deps.onlineUpdates
+  }
+  handle('online:getState', (): ReturnType<OnlineUpdates['getState']> => online().getState())
+  handle('online:setPrefs', (raw: unknown): Promise<ReturnType<OnlineUpdates['getState']>> => online().setPrefs(raw))
+  handle('online:checkFrontier', (): Promise<ReturnType<OnlineUpdates['getState']>> => online().checkFrontier())
+  handle('online:checkAppUpdate', (): Promise<ReturnType<OnlineUpdates['getState']>> => online().checkAppUpdate())
+  handle('online:downloadAppUpdate', (): Promise<ReturnType<OnlineUpdates['getState']>> => online().downloadAppUpdate())
+  handle('online:installAppUpdate', (): Promise<ReturnType<OnlineUpdates['getState']>> => online().installAppUpdate())
 
   // ===== V3 · ui:*（2 个；独立 ui-prefs.json，硬约束 C1 绝不进 settings.json）=====
 

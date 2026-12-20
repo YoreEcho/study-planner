@@ -110,6 +110,7 @@ import {
 } from '../ipc'
 import UniversityLibrarySettings from './v3/UniversityLibrarySettings'
 import TermSettingsPanel from './v3/TermSettingsPanel'
+import OnlineUpdateSettings from './v3/OnlineUpdateSettings'
 import { WheelPickerField, WheelSelectField } from './WheelPicker'
 
 interface SettingsViewProps {
@@ -185,7 +186,6 @@ const SECTION_ANCHOR: Record<'widget', string> = { widget: 'sec-widget' }
  */
 const APP_VERSION = __APP_VERSION__
 const APP_VERSION_LABEL = `学习计划助手 v${APP_VERSION}`
-const APP_VERSION_SHORT = `v${APP_VERSION}`
 
 /**
  * 院校数据版本。
@@ -1369,7 +1369,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
           <div className="nav-foot">
             {APP_VERSION_LABEL}
             <br />
-            纯本地离线运行 · 数据存于本机
+             离线可用 · 数据存于本机
           </div>
         </nav>
 
@@ -2060,6 +2060,9 @@ const SettingsView: React.FC<SettingsViewProps> = ({
               </div>
             </div>
 
+            {/* ---------- 在线更新（前沿数据源 / 频率） ---------- */}
+            <OnlineUpdateSettings onSnackbar={onSnackbar} section="frontier" />
+
             {/* ---------- 所在学校（P0-①：校级假日层按校名生效） ---------- */}
             <div className="sec" data-pane="calendar">
               <div className="sec-t">
@@ -2418,41 +2421,8 @@ const SettingsView: React.FC<SettingsViewProps> = ({
               </div>
             </div>
 
-            {/* ---------- 图片署名与合规 ---------- */}
-            <div className="sec" data-pane="about">
-              <div className="sec-t">
-                <span>图片署名与合规</span>
-              </div>
-              <div className="panel">
-                {/* 版本号归位到「关于」：这才是用户会来找版本的地方，
-                    此前它被塞在每页都可见的状态栏右端，属于用页脚重复页面内容。 */}
-                <div className="set-row tight">
-                  <span className="lb">
-                    <span className="t">应用版本</span>
-                  </span>
-                  <span className="ctl">
-                    <span className="badge gray">{APP_VERSION_SHORT}</span>
-                  </span>
-                </div>
-                <div className="set-row">
-                  <span className="lb">
-                    <span className="t">图片来源署名（常开）</span>
-                  </span>
-                  <span className="ctl">
-                    <span className="switch on locked" style={{ opacity: 0.6 }} />
-                    <span className="badge gray">不可关闭</span>
-                  </span>
-                </div>
-                <div className="set-row">
-                  <span className="lb">
-                    <span className="t">外链打开方式</span>
-                  </span>
-                  <span className="ctl">
-                    <span className="badge gray">系统默认浏览器</span>
-                  </span>
-                </div>
-              </div>
-            </div>
+            {/* ---------- 应用更新（GitHub Release） ---------- */}
+            <OnlineUpdateSettings onSnackbar={onSnackbar} section="app" />
 
             {/* ---------- 数据（保留） ---------- */}
             <div className="sec" data-pane="data">

@@ -430,7 +430,7 @@ describe('IPC 三侧：focus:* 通道', () => {
     expect(v3).toContain('focus:list')
     // 49 → 51：V4.18 第 2 期新增软科三榜同步 ranking:sync / ranking:status
     // 51 → 52：V4.27 打赏新增 app:consumeInstallDonateFlag
-    expect(v3).toHaveLength(52)
+    expect(v3).toHaveLength(58)
     // 冻结契约一个字符都不能动
     expect(extractPreloadList('INVOKE_CHANNELS')).toHaveLength(25)
     expect(extractPreloadList('EVENT_CHANNELS')).toHaveLength(3)

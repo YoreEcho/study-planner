@@ -205,7 +205,8 @@ describe('源码静态断言：railItems 头条值口径', () => {
     expect(appSrc).toContain("tone: focusTotal === 0 ? 'muted' : 'brand'")
     // 2026-12-14：前沿头条从「N 个方向」（只有常量）改为「N 个 · M 新」，
     // 常量由 formatFrontierRailValue 拼装 —— 只报方向数等于永不提示有更新。
-    expect(appSrc).toContain('value: formatFrontierRailValue(fieldDirections.length, fieldRecentCount)')
+    // V5 在线数据包优先，缺省回退内置方向
+    expect(appSrc).toContain('value: formatFrontierRailValue(displayFieldDirections.length, fieldRecentCount)')
     // 顺序 = 固定 canonical 去掉活跃者
     expect(appSrc).toContain('items.filter((it) => it.key !== activeCard)')
   })

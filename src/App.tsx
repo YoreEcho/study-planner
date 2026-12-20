@@ -23,6 +23,7 @@ import Button from '@mui/material/Button'
 import RefreshIcon from '@mui/icons-material/Refresh'
 import SettingsIcon from '@mui/icons-material/Settings'
 import SwapHorizIcon from '@mui/icons-material/SwapHoriz'
+import SystemUpdateAltIcon from '@mui/icons-material/SystemUpdateAlt'
 import type {
   CourseEntry,
   Discipline,
@@ -88,8 +89,9 @@ import {
   formatFrontierRailValue,
   pickUpdatesForDiscipline
 } from './lib/frontierUpdates'
-// 路线 A：数据随版本发布（内置批次），见该文件头注释与 docs §3.4
-import { frontierEdition, frontierUpdates } from './data/frontierUpdates'
+// 离线内置批次：在线数据包缺失/校验失败时的回退基线
+import { FRONTIER_DATASET } from './data/frontierUpdates'
+import { directionsFromFeed, feedFrontierBundle, localFrontierBundle } from './lib/frontierFeed'
 import { formatFocusMinutes, totalFocusSeconds } from './lib/focusStats'
 // V4.17 E1：滚轮切换的纯函数层（RIGHT_CARDS 顺序 + 四个判据函数；阈值常量
 // WHEEL_SWITCH_ACCUM/COOLDOWN_MS 封装在 shouldSwitch 内，随函数层单测覆盖）。
@@ -119,6 +121,7 @@ import BodyBackdrop from './components/v3/BodyBackdrop'
 // 2026-12-14：右栏「前沿方向」卡并入「近期动态」，由 FrontierCard 内部再分层
 // （方向视图仍复用 FieldDirectionCard，护栏 qa-v414-detail-dialogs 不动）
 import FrontierCard from './components/v3/FrontierCard'
+import AppUpdateDialog from './components/v3/AppUpdateDialog'
 import { resetCardScrollToTop } from './lib/scrollReset'
 import type { FrontierView } from './components/v3/FrontierCard'
 import FocusSection from './components/v3/FocusSection'
@@ -126,6 +129,7 @@ import RightRail from './components/v3/RightRail'
 import type { RailItem, RailTone } from './components/v3/RightRail'
 import WindowControls from './components/v3/WindowControls'
 import { useWindowState } from './hooks/useWindowState'
+import { useOnlineUpdates } from './online/OnlineUpdatesContext'
 
 /**
  * 节次-时间映射首帧兜底（V3.2 终审 A：作息 7 大节）
@@ -166,6 +170,8 @@ function todayCountText(courseCount: number, planCount: number): string {
 }
 
 const App: React.FC = () => {
+  // 在线更新服务（主进程推送状态）：仅用于前沿数据展示与应用更新提示，离线时保持原有回退。
+  const onlineUpdates = useOnlineUpdates()
   // ===== 既有全局数据（计划/课程/日子/设置） =====
   const [plans, setPlans] = useState<PlanEntry[]>([])
   const [courses, setCourses] = useState<CourseEntry[]>([])
@@ -522,6 +528,20 @@ const App: React.FC = () => {
     return off
   }, [refreshAll])
 
+  // ===== 应用更新：自动检查发现新版本/已下载时提示一次；不静默安装 =====
+  const [appUpdateDialogOpen, setAppUpdateDialogOpen] = useState(false)
+  const promptedUpdateVersionRef = useRef<string | null>(null)
+  const appUpdateState = onlineUpdates?.state?.appUpdate ?? null
+  useEffect(() => {
+    if (!appUpdateState?.latestVersion) return
+    if (appUpdateState.status !== 'available' && appUpdateState.status !== 'downloaded') return
+    // 设置页打开时由「在线更新」区展示状态，不叠两个弹窗；关闭设置后若仍未处理，再提示一次。
+    if (settingsOpen) return
+    if (promptedUpdateVersionRef.current === appUpdateState.latestVersion) return
+    promptedUpdateVersionRef.current = appUpdateState.latestVersion
+    setAppUpdateDialogOpen(true)
+  }, [appUpdateState?.status, appUpdateState?.latestVersion, settingsOpen])
+
   // ===== V4.1 阶段 4：挂件「设置」按钮 → 唤起本窗口并打开设置页 =====
   // ★ V4.11：带 section —— 挂件 ⚙ 要求直达「常规」页的「桌面挂件」分区。
   //   section 是「一次性意图」而非持久状态：每次收到事件都覆盖，
@@ -784,21 +804,37 @@ const App: React.FC = () => {
   }
 
   // ===== V4：右栏「前沿方向」的专业化文案（专业名取自 disciplines.json 的 disciplines[].name） =====
+  const onlineFeed = onlineUpdates?.state?.frontier.feed ?? null
+  const onlineFrontierStatus = onlineUpdates?.state?.frontier.status ?? null
   const fieldDisciplineName = currentDiscipline?.name ?? '信息与通信工程'
   const fieldTitle = `${fieldDisciplineName}领域前沿方向`
+  /** 在线数据包按当前专业取方向；该专业缺省时回退该专业的内置/离线快照。 */
+  const displayFieldDirections = useMemo(
+    () => directionsFromFeed(onlineFeed, fieldCode) ?? fieldDirections,
+    [onlineFeed, fieldCode, fieldDirections]
+  )
+  const fieldBundle = useMemo(
+    () => feedFrontierBundle(onlineFeed, localFrontierBundle(FRONTIER_DATASET)),
+    [onlineFeed]
+  )
+  const fieldSourceLabel = onlineFeed
+    ? onlineFrontierStatus?.dataSource === 'online'
+      ? '在线数据'
+      : '本地缓存'
+    : '内置数据'
   const fieldNote = useMemo(
-    () => `以上为${fieldDisciplineName}跨校通用前沿方向，不随今日院校轮换。`,
-    [fieldDisciplineName]
+    () => `以上为${fieldDisciplineName}跨校通用前沿方向，不随今日院校轮换。数据来源：${fieldSourceLabel}`,
+    [fieldDisciplineName, fieldSourceLabel]
   )
 
-  // ===== 2026-12-14：前沿卡 = 方向 + 近期动态（数据为内置批次，路线 A）=====
+  // ===== 2026-12-14：前沿卡 = 方向 + 近期动态（在线数据包优先，离线/失败回退内置批次）=====
   /**
    * 本专业可见的动态。`fieldCode` 已在上方（handleFrontierViewChange 之前）定义，
    * 与已读基线的写入共用同一个专业口径 —— 读和写必须认同一个 code，否则基线串味。
    */
   const fieldUpdates = useMemo(
-    () => pickUpdatesForDiscipline(frontierUpdates, fieldCode),
-    [fieldCode]
+    () => pickUpdatesForDiscipline(fieldBundle.updates, fieldCode),
+    [fieldBundle, fieldCode]
   )
   /**
    * 折叠头条「6 个 · N 新」的 N：发布日期晚于**本专业**上次查看日的条目数。
@@ -810,7 +846,10 @@ const App: React.FC = () => {
     [fieldUpdates, fieldCode, uiPrefs?.frontierLastViewedByCode]
   )
   /** 批次发布日算陈旧：超过 14 天必须显式提示，不得把旧内容渲染成最新 */
-  const fieldFreshness = useMemo(() => computeFreshness(frontierEdition, FRONTIER_STALE_DAYS), [])
+  const fieldFreshness = useMemo(
+    () => computeFreshness(fieldBundle.edition, FRONTIER_STALE_DAYS),
+    [fieldBundle]
+  )
 
   // ===== V4.17 E1：右栏迷你头条（rail 模式；顺序固定「专注→倒计日→前沿」去掉活跃者）=====
   /**
@@ -851,11 +890,11 @@ const App: React.FC = () => {
       title: '前沿方向',
       // 常量（方向数）+ 增量（近 7 天新增）：只报方向数等于永远不提示「有更新」，
       // 折成 44px 头条后那一位数字就成了装饰（2026-12-14 拍板，格式见 lib）
-      value: formatFrontierRailValue(fieldDirections.length, fieldRecentCount),
+      value: formatFrontierRailValue(displayFieldDirections.length, fieldRecentCount),
       tone: 'brand'
     })
     return items.filter((it) => it.key !== activeCard)
-  }, [days, today, focusLog, fieldDirections.length, fieldRecentCount, activeCard])
+  }, [days, today, focusLog, displayFieldDirections.length, fieldRecentCount, activeCard])
 
   // ===== 跟随院校品牌的 MUI 主题 =====
   const appTheme = useMemo(
@@ -898,6 +937,25 @@ const App: React.FC = () => {
               <SwapHorizIcon sx={{ fontSize: 14 }} />切换院校
             </button>
             <Box component="span" className="tb-sep" />
+            {appUpdateState &&
+            appUpdateState.latestVersion &&
+            (appUpdateState.status === 'available' ||
+              appUpdateState.status === 'downloading' ||
+              appUpdateState.status === 'downloaded') ? (
+              <button
+                type="button"
+                className="tb-btn wide tb-update"
+                title={`应用更新：v${appUpdateState.latestVersion}`}
+                onClick={() => setAppUpdateDialogOpen(true)}
+              >
+                <SystemUpdateAltIcon sx={{ fontSize: 14 }} />
+                {appUpdateState.status === 'downloading'
+                  ? `下载 ${appUpdateState.downloadProgress ?? 0}%`
+                  : appUpdateState.status === 'downloaded'
+                    ? '安装更新'
+                    : `更新 v${appUpdateState.latestVersion}`}
+              </button>
+            ) : null}
             <IconButton className="tb-btn" color="inherit" title="设置" onClick={() => setSettingsOpen(true)}>
               <SettingsIcon fontSize="small" />
             </IconButton>
@@ -1114,14 +1172,14 @@ const App: React.FC = () => {
                 <Box className="hd-right">
                   {fieldView === 'updates'
                     ? `${fieldUpdates.length} 条`
-                    : `${fieldDirections.length} 个`}
+                    : `${displayFieldDirections.length} 个`}
                 </Box>
               </Box>
               <Box ref={frontierScrollRef} className="card-bd scroll" sx={{ flex: 1, overflow: 'auto' }}>
                 {/* 空态口径下沉到 FrontierCard：方向为空时**不回退**内置 6 条
                     （那是通信方向，跨专业显示属错误数据）；动态为空时显示「本期暂无更新」。 */}
                 <FrontierCard
-                  directions={fieldDirections}
+                  directions={displayFieldDirections}
                   directionNote={fieldNote}
                   updates={fieldUpdates}
                   view={fieldView}
@@ -1202,6 +1260,13 @@ const App: React.FC = () => {
             />
           </DialogContent>
         </Dialog>
+
+        {/* ===== 应用更新提示 / 下载 / 确认安装 ===== */}
+        <AppUpdateDialog
+          open={appUpdateDialogOpen}
+          onClose={() => setAppUpdateDialogOpen(false)}
+          onSnackbar={showSnackbar}
+        />
 
         {/* ===== 导入日程向导 ===== */}
         {settings && (

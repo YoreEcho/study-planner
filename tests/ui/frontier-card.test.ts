@@ -86,7 +86,8 @@ describe('FrontierCard：空态与陈旧', () => {
 
 describe('App：接线', () => {
   it('折叠头条的值走 formatFrontierRailValue（含「N 新」增量）', () => {
-    expect(APP).toContain('formatFrontierRailValue(fieldDirections.length, fieldRecentCount)')
+    // V5 在线数据包接入后，方向数取「在线包按专业回退内置方向」后的列表长度
+    expect(APP).toContain('formatFrontierRailValue(displayFieldDirections.length, fieldRecentCount)')
   })
 
   it('R1：「N 新」来自持久化的已读基线，不是近 7 天（Codex 阻塞项修复）', () => {
@@ -128,7 +129,10 @@ describe('App：接线', () => {
 
   it('动态按当前专业过滤，且与方向列表同时同专业兜底', () => {
     expect(APP).toContain("currentDiscipline?.code ?? '0810'")
-    expect(APP).toContain('pickUpdatesForDiscipline(frontierUpdates, fieldCode)')
+    // V5：在线数据包优先，缺省/离线/失败时回退内置数据集；再按当前专业过滤
+    expect(APP).toContain('pickUpdatesForDiscipline(fieldBundle.updates, fieldCode)')
+    expect(APP).toContain('directionsFromFeed(onlineFeed, fieldCode) ?? fieldDirections')
+    expect(APP).toContain('feedFrontierBundle(onlineFeed, localFrontierBundle(FRONTIER_DATASET))')
   })
 
   it('视图切换时把共用滚动容器归零（R10 回归：行为测试，不是源码扫描）', () => {

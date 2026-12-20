@@ -6,7 +6,7 @@
 
 [![CI](https://github.com/YoreEcho/study-planner/actions/workflows/ci.yml/badge.svg)](https://github.com/YoreEcho/study-planner/actions/workflows/ci.yml)
 [![UI Screenshots](https://github.com/YoreEcho/study-planner/actions/workflows/ui-screenshots.yml/badge.svg)](https://github.com/YoreEcho/study-planner/actions/workflows/ui-screenshots.yml)
-![Version](https://img.shields.io/badge/version-5.0.0-c8161e)
+![Version](https://img.shields.io/badge/version-5.1.0-c8161e)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D4)
 ![License](https://img.shields.io/badge/license-MIT-3c8c40)
 ![Local-first](https://img.shields.io/badge/data-local--first-555555)
@@ -17,7 +17,7 @@
 
 学习计划助手是一款面向大学生的**本地优先**桌面学习工具。它把「这周上什么课、今天要做什么、下一步几点提醒我」放在同一屏解决；界面主题还会随今日院校的标准色换肤：主窗口看全局，透明挂件放在桌边随手用。所有办事数据（课表、计划、倒计日、专注记录、设置）都保存在本机 `userData` 的 JSON 里——没有账号、没有云端同步、没有后端服务。
 
-当前版本 **5.0.0** · 运行平台 **Windows x64** · 技术栈 **Electron + React + TypeScript + Vite**。
+当前版本 **5.1.0** · 运行平台 **Windows x64** · 技术栈 **Electron + React + TypeScript + Vite**。
 
 ## 目录
 
@@ -93,8 +93,16 @@
 ### 🔭 前沿方向与每日前沿动态
 
 - 首页右栏「前沿方向」卡片按当前专业展示领域内的**每日前沿动态与研究/技术方向**，可展开查看条目（来源、日期、摘要）；标记「动态 N · 方向 M」「N 天未更新」以及按专业记录的新条目数。
-- 前沿数据随仓库发布在 `src/data/frontier-updates/*.json`，结构校验命令：`npm run verify:frontier`。
-- 应用不会自动抓取外部新闻；数据内容与更新节奏见维护文档与数据来源台账。
+- 前沿内容由仓库维护的 `src/data/frontier-updates/*.json` 生成公开数据包 `public/frontier-feed.json`（`npm run gen:frontier-feed`），结构校验命令：`npm run verify:frontier`。
+- 应用默认自动从公开在线接口同步该数据包：启动后检查一次，并按 **6 / 12 / 24 / 72 小时**（默认 24 小时）周期更新；也可在「设置 → 数据 → 在线更新」改成自己的 HTTPS 接口。下载失败或数据包未通过校验时保留上次在线缓存，没有缓存则继续使用随包内置数据，并在界面提示错误与当前实际数据来源。
+- 前沿动态仍是**数据快照**（由维护者或其数据接口发布），不是应用实时抓取的新闻；无网络、关闭自动更新或数据源不可用时，首页照常显示内置/缓存内容并标注过期天数。
+
+### 🌐 应用更新
+
+- 应用启动后在后台检查 GitHub Release 的正式版本，并在发现新版本时自动弹出更新提示；关闭提示后仍可从标题栏「更新 vX.Y.Z」或「设置 → 关于 → 应用更新」重新打开。更新检查失败只提示错误，不影响当前版本使用。
+- 点击「下载更新」后下载 Windows x64 NSIS 安装包到独立更新目录，并进行大小与（发布资产提供时的）SHA-256 校验；下载进度显示在弹窗与标题栏，关闭弹窗不中断下载。
+- **不会静默安装或自动重启**：下载完成后必须再点「安装并重启」，并在二次确认框中明确确认「安装并退出」才会启动安装程序并退出当前应用；取消不会改动当前版本。
+- 应用只通过 HTTPS 访问 GitHub Release API 与发布资产，不上传学习数据或使用统计。
 
 ### 🎨 主题外观
 
@@ -107,7 +115,7 @@
 
 - 设置面板分七类：**通用 / 外观 / 院校库 / 学期与校历 / 桌面挂件 / 数据 / 关于**。
 - 全部数据为本地 JSON，含 `schemaVersion`：高于应用支持版本的数据会被拒绝并提示升级，避免旧代码写坏新格式。
-- 支持数据备份/恢复与打开数据目录；提供格言收藏、图片署名与合规信息、版本与开源许可说明。
+- 支持数据备份/恢复与打开数据目录；提供格言收藏、版本与开源许可说明。
 
 ## 快速开始
 
@@ -130,20 +138,21 @@ npm run dev        # 启动 Vite + Electron 开发模式
 | `npm run build` | 主进程 esbuild + 几何校验 + 渲染进程 Vite build |
 | `npm run test:visual` | Playwright 界面截图测试 |
 | `npm run verify:frontier` | 校验前沿动态数据文件 |
+| `npm run gen:frontier-feed` | 由当前前沿动态快照生成可在线分发的 `public/frontier-feed.json` |
 | `npm run dist` | 生成 Windows NSIS 安装包与裁切工具产物（Windows x64） |
 
 `.npmrc` 指向 npmmirror.com 国内镜像；外部贡献者可删除该文件，自行保证依赖可达。
 
 > **D 盘 Windows 开发机的环境适配**：部分旧 Go 运行时编译的原生工具（如 `esbuild 0.21.x`、`app-builder`）在 D 盘原位启动可能报 `winmm.dll not found`。项目提供 `npm run build:d-drive` / `npm run test:d-drive` / `npm run dist:d-drive`（封装 `scripts/d-drive-build.mjs`）自动探测并把工具/产物挪到可写临时目录；若 `%TEMP%` 被安全策略拦截，可设置 `SP_DIST_TMP=<可写目录>`。这组命令只是开发机适配，**不属于发布流程**，项目不在 D 盘或使用 Linux/macOS 时不要依赖它。
 
-发布产物与真实安装包验收：`npm run dist` 只负责产出文件；每次发布请按 [`docs/release-checklist-windows.md`](docs/release-checklist-windows.md) 逐项核对（全新安装、覆盖升级、卸载后数据保留、离线启动、裁切工具与核心冒烟等）。本仓库只发布源码与必要文档，**不包含现成安装包、绿色版 zip 或自动更新配置**。
+发布产物与真实安装包验收：`npm run dist` 只负责产出文件；每次发布请按 [`docs/release-checklist-windows.md`](docs/release-checklist-windows.md) 逐项核对（全新安装、覆盖升级、卸载后数据保留、离线启动、在线更新、裁切工具与核心冒烟等）。本仓库只发布源码与必要文档，**不包含现成安装包、绿色版 zip**；应用内更新入口读取 GitHub Releases 页面上已发布的最新正式版。
 
 ## 技术架构
 
 - **桌面壳**：Electron 多窗口进程模型（主窗口 / 提醒小窗 / 桌面挂件）+ 托盘常驻；主进程负责调度、存储、导入解析与院校数据服务。
 - **界面层**：React + TypeScript + Vite + MUI；主题色通过 CSS 变量随「今日院校」或固定色卡切换。
 - **导入与解析**：`mammoth`（docx）、`pdfjs-dist`（pdf）、`xlsx`、`tesseract.js`（离线 OCR）与自研课表网格/裁切逻辑。
-- **存储**：数据以 JSON 保存于 `userData`；学校/专业/节假日/榜单等种子数据随应用发布，用户修改走覆盖层，不修改种子。
+- **存储与在线同步**：数据以 JSON 保存于 `userData`；学校/专业/节假日/榜单等种子数据随应用发布，用户修改走覆盖层，不修改种子。主进程 `electron/onlineUpdates.ts` 独立管理 GitHub Release 检查、安装包下载校验、前沿数据同步/缓存/回退与更新定时器；渲染层通过受限的 `online:*` IPC 获取状态并显式触发操作。
 - **质量守卫**：Vitest 业务用例 + QA 契约守卫（IPC 白名单与 handler 一致性、测试目录布局、数据来源字段、构建几何校验等）；CI 在 `windows-latest` 上执行 `npm ci → typecheck → test → build`，任何一步失败即红灯。
 
 ```text
@@ -166,20 +175,21 @@ study-planner/
 
 ## 数据与隐私
 
-- **默认完全本地运行**：办事数据、图片与设置保存在本机用户目录（`userData`），不上传到任何服务器；没有账号体系、云端同步或统计埋点。
-- **联网仅由用户主动触发**：例如在设置中点击「软科榜单同步」、同步/核对院校数据、导入最新院校库 JSON，或在院校卡片点开校徽/官网链接。不触发这些操作时，应用完全离线可用；同步失败不影响其余功能。
+- **本地优先、离线可用**：学习数据、图片与设置保存在本机用户目录（`userData`），不上传到任何服务器；没有账号体系、云端同步或统计埋点。断网时，课表、计划、提醒、挂件、院校库与前沿卡片都继续使用本地数据。
+- **自动联网范围**：在线更新默认开启，主进程会在启动后及后台定时通过 HTTPS 检查 GitHub Release 最新正式版，并拉取前沿数据包（默认来源为仓库 `main` 分支的公开 JSON，可在设置中自定义 HTTPS 地址；前沿自动更新可关闭，应用版本检查保留）。这两类请求只下载公开内容，不携带用户本地数据；应用更新弹窗展示的是 GitHub 的发布标题/说明与资产信息。
+- **其余联网仍由用户主动触发**：例如在设置中点击「软科榜单同步」、同步/核对院校数据、导入最新院校库 JSON，或在院校卡片点开校徽/官网链接。自动更新失败不影响其余功能。
 - 背景图与校徽**只使用你本地指定的图片**，不使用联网下载的背景图。
 - 应用内置的院校、专业、节假日、榜单与前沿动态均为**数据快照**，会标注版本/更新日期，可能滞后；可在设置中手动更新或维护。
 - 逐份数据的来源 URL、版本、更新日期、再分发风险与尚未补录的缺口统一登记在 [`docs/data-provenance.md`](docs/data-provenance.md)；其中可机器判定的字段由 `tests/data/data-provenance.test.ts` 校验。
 
 ## 已知限制
 
-- 打包产物仅覆盖 **Windows x64 NSIS**，无自动更新机制。
+- 打包产物仅覆盖 **Windows x64 NSIS**；应用内更新面向该安装包，不含 macOS/Linux 客户端，也不做静默自动安装。下载完成后的安装步骤会启动安装程序，需要用户明确确认。
 - **真实安装包的人工冒烟仍按验收清单检查**：详见 [`docs/release-checklist-windows.md`](docs/release-checklist-windows.md)；在按清单全部核对前，不宣称安装包实测通过。
 - 软科榜单同步依赖第三方站点页面结构，站点改版可能导致解析失败；读取与写入两侧都有结构校验，失败时保留原文件并给出可读错误。
 - OCR 对图片质量敏感：手写体、低分辨率照片识别率有限，复杂版式可能降级，建议配合裁切与网格工具使用。
 - 导入文件/资源有大小与页数上限（见「文档导入」），超限会提示而非静默截断。
-- 前沿动态条目来自公开来源的离线快照，由维护者更新并运行 `npm run verify:frontier` 校验；未更新时界面会显示距今天数，不自动抓取。
+- 前沿动态条目来自维护者整理的公开来源快照，由维护者更新并运行 `npm run verify:frontier` 与 `npm run gen:frontier-feed` 发布；客户端只同步该数据包，不会自行抓取新闻原文。上游长期未发布时界面会显示距今天数，数据源失败时回退本地缓存/内置快照。
 - 院校校历/节假日数据以公开资料为准，各校差异与临时调整请以学校官方通知为准，可在设置中手动覆盖。
 
 ## 文档

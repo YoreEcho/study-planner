@@ -17,6 +17,7 @@ import { evaluateThemeImage, type ThemeImageReasonCode } from '../src/lib/themeI
 import { StoreService } from './store'
 import { SchedulerService } from './scheduler'
 import { registerIpcHandlers, sendReminderShow } from './ipc'
+import { OnlineUpdates } from './onlineUpdates'
 import { ReminderExpiryController } from './reminderExpiry'
 import { readUiPrefs, writeUiPrefs } from './uiPrefs'
 import { runDailyJobs } from './universityUpdater'
@@ -69,6 +70,7 @@ let widgetWindow: BrowserWindow | null = null
 let tray: Tray | null = null
 let store: StoreService | null = null
 let scheduler: SchedulerService | null = null
+let onlineUpdates: OnlineUpdates | null = null
 let quitting = false
 
 /**
@@ -1141,6 +1143,16 @@ if (!app.requestSingleInstanceLock()) {
     }
     mainWindow = createMainWindow()
     reminderWindow = createReminderWindow()
+    onlineUpdates = new OnlineUpdates({
+      userDataDir: app.getPath('userData'),
+      allowedCodes: store.readDisciplineCatalog().disciplines.map((d) => d.code),
+      appVersion: app.getVersion(),
+      notify: (state) => {
+        if (mainWindow && !mainWindow.isDestroyed()) {
+          mainWindow.webContents.send('online:updated', state)
+        }
+      }
+    })
 
     registerIpcHandlers({
       store,
@@ -1156,7 +1168,8 @@ if (!app.requestSingleInstanceLock()) {
       // V4.1 阶段 4：位置记忆/折叠/输入态/入口的窗口操作
       widgetOps: createWidgetOps(),
       getTessdataPath,
-      getTesseractRuntimePaths
+      getTesseractRuntimePaths,
+      onlineUpdates
     })
 
 // 等待提醒小窗渲染层加载完成再启动调度器（5s 超时兜底不阻断启动）
@@ -1191,6 +1204,7 @@ if (!app.requestSingleInstanceLock()) {
       sendSystemNotification
     })
     scheduler.start()
+    onlineUpdates.start()
 
     // 托盘（默认开启；trayEnabled=false 时不创建）
     const settings = store.readSettings()
@@ -1207,6 +1221,7 @@ if (!app.requestSingleInstanceLock()) {
   app.on('before-quit', () => {
     quitting = true
     scheduler?.stop()
+    onlineUpdates?.stop()
     // V4.30：撤销退场定时器（否则进程退出前定时器仍挂着）
     reminderExpiry.clear()
     tray?.destroy()

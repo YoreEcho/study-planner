@@ -1,0 +1,257 @@
+/* =============================================================
+ * 在线更新（前沿数据 / 应用更新）设置区与应用更新对话框
+ * 仅新增在线相关样式，不改动既有设置行和通用卡片结构。
+ * ============================================================= */
+
+.settings-dialog .online-panel {
+  border: 1px solid var(--set-line);
+  border-radius: 12px;
+  background: var(--set-card);
+  overflow: hidden;
+}
+
+.settings-dialog .online-block {
+  padding: 0 16px;
+}
+
+.settings-dialog .online-block + .online-block {
+  border-top: 1px solid var(--set-hair);
+}
+
+.settings-dialog .online-hd {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 13px 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1d1d1f;
+}
+
+.settings-dialog .online-hd-title {
+  font: inherit;
+}
+
+.settings-dialog .online-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.settings-dialog .online-badge.online {
+  color: #1b7a4b;
+  background: #e7f6ed;
+}
+
+.settings-dialog .online-badge.cache {
+  color: #8a5a00;
+  background: #fff3d6;
+}
+
+.settings-dialog .online-badge.builtin {
+  color: #555b66;
+  background: #ededf0;
+}
+
+.settings-dialog .online-refreshing {
+  color: #6e6e73;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.settings-dialog .online-url-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 0 2px;
+}
+
+.settings-dialog .online-url-label {
+  font-size: 13px;
+  color: #1d1d1f;
+}
+
+.settings-dialog .online-url-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.settings-dialog .online-url-input {
+  flex: 1 1 260px;
+  min-width: 0;
+  width: auto;
+  min-height: 32px;
+  height: 32px;
+  font-size: 12px;
+  font-family: Consolas, "Courier New", monospace;
+}
+
+.settings-dialog .online-inline-error {
+  color: #c5221f;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.settings-dialog .online-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 10px 0 12px;
+}
+
+.settings-dialog .online-meta {
+  flex: 1 1 220px;
+  min-width: 0;
+  color: #6e6e73;
+  font-size: 11.5px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.settings-dialog .online-btns {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.settings-dialog .online-warning {
+  margin: 6px 0 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #fff6e3;
+  color: #8a5a00;
+  font-size: 12px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.settings-dialog .online-app-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  padding: 6px 0 12px;
+}
+
+.settings-dialog .online-app-status {
+  flex: 1 1 180px;
+  min-width: 0;
+  color: #555b66;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ===== 应用更新对话框（全局，不在 settings-dialog 内）===== */
+.app-update-dialog .au-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.app-update-dialog .au-title-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.app-update-dialog .au-content {
+  padding-top: 14px;
+}
+
+.app-update-dialog .au-version-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+
+.app-update-dialog .au-status {
+  margin: 5px 0;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.app-update-dialog .au-status.au-ok {
+  color: var(--ok);
+}
+
+.app-update-dialog .au-release {
+  margin: 10px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(47, 111, 191, 0.04);
+}
+
+.app-update-dialog .au-release-title {
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.app-update-dialog .au-meta {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.app-update-dialog .au-notes {
+  max-height: 220px;
+  margin: 8px 0 0;
+  overflow: auto;
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.app-update-dialog .au-progress {
+  margin: 10px 0;
+}
+
+.app-update-dialog .au-progress-label {
+  margin-bottom: 4px;
+  color: var(--ink-2);
+  font-size: 12px;
+}
+
+.app-update-dialog .au-alert {
+  margin: 10px 0;
+  font-size: 12.5px;
+}
+
+.app-update-dialog .au-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 20px !important;
+}
+
+.app-update-dialog .au-spacer {
+  flex: 1;
+}
+
+.app-update-dialog .au-confirm-text {
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.75;
+}

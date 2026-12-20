@@ -56,11 +56,12 @@ const INVOKE_CHANNELS = [
 ] as const
 
 /**
- * V3 新增 invoke 通道（共 52 项：院校 uni:* 14 + 学期 term:* 2 + 开机自启 app:* 2
+ * V3 新增 invoke 通道（共 58 项：院校 uni:* 14 + 学期 term:* 2 + 开机自启 app:* 2
  * + 窗口控制 4 + UI 偏好 2 + 自定义图片目录 app:* 1 + 打赏标记 app:consumeInstallDonateFlag 1
  * + 节假日 holiday:* 3
  * + 专业 disc:* 3 + 新增院校 uni:* 1 +裁切工具 cropper:* 3 + 院校管理 uni:* 2
- * + 桌面挂件 widget:* 10 + 专注统计 focus:* 2 + 软科三榜同步 ranking:* 2）。
+ * + 桌面挂件 widget:* 10 + 专注统计 focus:* 2 + 软科三榜同步 ranking:* 2
+ * + 在线更新 online:* 6）。
  * ⚠️ 数量并非无人看守：tests/qa/qa-v4-ipc-disc.test.ts 与 tests/ui/focus-card.test.ts
  *   都对它做硬断言（追加通道必须同步改这两处的期望数），本注释与实际数组要一起改。
  *   上方 INVOKE_CHANNELS（25 项）仍是不可增删的冻结契约。
@@ -147,7 +148,13 @@ const V3_INVOKE_CHANNELS = [
   // V4.27 打赏：安装完成标记的一次性消费。NSIS 每次安装结束在安装目录落
   // .fresh-install 标记，应用启动后渲染层调一次本通道 → 主进程读删并返回是否命中
   // → 命中则弹打赏窗。放 V3 清单：25 项冻结区不新增（C2）。
-  'app:consumeInstallDonateFlag'
+  'app:consumeInstallDonateFlag',
+  'online:getState',
+  'online:setPrefs',
+  'online:checkFrontier',
+  'online:checkAppUpdate',
+  'online:downloadAppUpdate',
+  'online:installAppUpdate'
 ] as const
 
 /** M→R 事件通道白名单（V2：2 → 3 个；冻结契约，同上） */
@@ -174,7 +181,8 @@ const V3_EVENT_CHANNELS = [
   //   于是挂件快捷添加后主界面停在旧数据，直到用户手动重载才同步。
   //   ⚠️ 只发主窗口，**不发挂件**：挂件自己写完已经 void load()，再发一份会 double load。
   //   ⚠️ 不得并入冻结的 EVENT_CHANNELS（恒 3 项，qa-v4-ipc-disc 硬断言）。
-  'data:updated'
+  'data:updated',
+  'online:updated'
 ] as const
 
 /** 运行时实际生效的全量白名单 */

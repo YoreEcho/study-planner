@@ -7,11 +7,13 @@ import { ThemeProvider, createTheme } from '@mui/material/styles'
 import { zhCN } from '@mui/material/locale'
 import CssBaseline from '@mui/material/CssBaseline'
 import App from './App'
+import { OnlineUpdatesProvider } from './online/OnlineUpdatesContext'
 import { APP_TYPOGRAPHY } from './theme/brand'
 import './theme/tokens.css'
 import './theme/glass.css'
 import './theme/v3.css'
 import './theme/apple.css'
+import './theme/online.css'
 
 const theme = createTheme(
   {
@@ -43,7 +45,9 @@ if (rootEl) {
     <React.StrictMode>
       <ThemeProvider theme={theme}>
         <CssBaseline />
-        <App />
+        <OnlineUpdatesProvider>
+          <App />
+        </OnlineUpdatesProvider>
       </ThemeProvider>
     </React.StrictMode>
   )
