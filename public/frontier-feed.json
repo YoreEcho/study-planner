@@ -1,0 +1,507 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-20T05:10:05.070Z",
+  "directions": {
+    "1401": [
+      {
+        "id": "advanced-node",
+        "index": 1,
+        "name": "先进制程与 GAA 器件",
+        "desc": "鳍式晶体管之后，环绕栅极 GAA 成为 3nm 及以下节点的主流器件结构。",
+        "sourceLabel": "IEEE Electron Devices Society",
+        "url": "https://eds.ieee.org/"
+      },
+      {
+        "id": "eda",
+        "index": 2,
+        "name": "EDA 与设计自动化",
+        "desc": "从综合布局布线到物理验证的全流程工具链，是芯片设计的「卡脖子」环节之一。",
+        "sourceLabel": "IEEE Council on EDA",
+        "url": "https://ieee-ceda.org/"
+      },
+      {
+        "id": "chiplet",
+        "index": 3,
+        "name": "Chiplet 与先进封装",
+        "desc": "用标准化芯粒互连替代单片集成，绕开单芯片面积与良率瓶颈。",
+        "sourceLabel": "UCIe 产业联盟",
+        "url": "https://www.uciexpress.org/"
+      },
+      {
+        "id": "compute-in-memory",
+        "index": 4,
+        "name": "存算一体与类脑芯片",
+        "desc": "把计算搬进存储器以突破冯·诺依曼访存瓶颈，是 AI 推理能效的重要路径。",
+        "sourceLabel": "IEEE",
+        "url": "https://www.ieee.org/"
+      },
+      {
+        "id": "third-gen-semi",
+        "index": 5,
+        "name": "第三代半导体",
+        "desc": "SiC 与 GaN 在高压、高频、高温场景替代硅基器件，支撑新能源与射频应用。",
+        "sourceLabel": "IEEE Power Electronics Society",
+        "url": "https://www.ieee-pels.org/"
+      },
+      {
+        "id": "litho-equipment",
+        "index": 6,
+        "name": "光刻与国产装备",
+        "desc": "光刻机、刻蚀与薄膜沉积设备构成制造端的战略高地，国产化替代持续推进。",
+        "sourceLabel": "SEMI 国际半导体产业协会",
+        "url": "https://www.semi.org/"
+      }
+    ],
+    "0810": [
+      {
+        "id": "6g-terahertz",
+        "index": 1,
+        "name": "6G 与太赫兹通信",
+        "desc": "面向 2030 的下一代移动通信，峰值速率与频谱效率再提升一个量级，太赫兹频段是关键的增量频谱。",
+        "sourceLabel": "IMT-2030",
+        "url": "https://www.imt2030.org.cn/"
+      },
+      {
+        "id": "integrated-network",
+        "index": 2,
+        "name": "空天地海一体化网络",
+        "desc": "卫星、高空平台、地面蜂窝与海洋通信统一组网与统一协议，实现全域无缝覆盖。",
+        "sourceLabel": "3GPP NTN",
+        "url": "https://www.3gpp.org/"
+      },
+      {
+        "id": "isac",
+        "index": 3,
+        "name": "通感一体化 ISAC",
+        "desc": "通信与感知共用一套波形与硬件，让基站同时具备雷达般的探测与成像能力。",
+        "sourceLabel": "IEEE ComSoc",
+        "url": "https://www.comsoc.org/"
+      },
+      {
+        "id": "leo-satellite",
+        "index": 4,
+        "name": "卫星互联网与低轨星座",
+        "desc": "大规模低轨星座提供全球宽带接入，星间链路、星上处理与相控阵天线是核心技术。",
+        "sourceLabel": "CCSA",
+        "url": "https://www.ccsa.org.cn/"
+      },
+      {
+        "id": "ris",
+        "index": 5,
+        "name": "智能超表面 RIS",
+        "desc": "用可编程电磁表面主动重构无线信道，以极低成本突破覆盖盲区与能耗瓶颈。",
+        "sourceLabel": "IEEE Xplore",
+        "url": "https://ieeexplore.ieee.org/"
+      },
+      {
+        "id": "qkd",
+        "index": 6,
+        "name": "量子通信与 QKD",
+        "desc": "基于量子密钥分发的无条件安全通信，正从城域骨干向星地链路规模化演进。",
+        "sourceLabel": "中科院量子院",
+        "url": "https://www.quantumcas.ac.cn/"
+      }
+    ],
+    "0812": [
+      {
+        "id": "llm-generative-ai",
+        "index": 1,
+        "name": "大模型与生成式人工智能",
+        "desc": "以海量数据与超大算力为底座的预训练范式，正在重写自然语言、代码与多模态内容的生产方式，也把「对齐」与「可解释」推到台前。",
+        "sourceLabel": "中国计算机学会 CCF",
+        "url": "https://www.ccf.org.cn/"
+      },
+      {
+        "id": "embodied-ai",
+        "index": 2,
+        "name": "具身智能与智能机器人",
+        "desc": "让模型走出屏幕进入物理世界，感知—决策—控制闭环、仿真到实物的迁移，是这一方向最硬的工程难题。",
+        "sourceLabel": "中国人工智能学会 CAAI",
+        "url": "http://www.caai.cn/"
+      },
+      {
+        "id": "quantum-computing",
+        "index": 3,
+        "name": "量子计算与量子信息",
+        "desc": "用量子比特重构计算复杂度边界，在密码分析、组合优化与材料模拟上具备潜在指数级加速，是当前基础研究的制高点之一。",
+        "sourceLabel": "中科院量子信息与量子科技创新研究院",
+        "url": "https://www.quantumcas.ac.cn/"
+      },
+      {
+        "id": "hpc-intelligent-computing",
+        "index": 4,
+        "name": "高性能计算与智能算力",
+        "desc": "E 级超算与智算集群并行演进，互连网络、并行编程模型与能效比共同决定大模型训练规模的天花板。",
+        "sourceLabel": "国家超级计算无锡中心",
+        "url": "http://www.nsccwx.cn/"
+      },
+      {
+        "id": "brain-inspired-computing",
+        "index": 5,
+        "name": "类脑与神经形态计算",
+        "desc": "借鉴生物神经网络的稀疏与事件驱动机制，用脉冲神经元与存算一体架构去绕开冯·诺依曼瓶颈。",
+        "sourceLabel": "之江实验室",
+        "url": "https://www.zhejianglab.com/"
+      },
+      {
+        "id": "cyberspace-security",
+        "index": 6,
+        "name": "网络空间安全与可信计算",
+        "desc": "从漏洞挖掘到软件供应链安全，机密计算与零信任架构为大规模数字化提供底层信任底座。",
+        "sourceLabel": "国家互联网应急中心 CNCERT",
+        "url": "https://www.cert.org.cn/"
+      }
+    ],
+    "0839": [
+      {
+        "id": "ai-security-governance",
+        "index": 1,
+        "name": "人工智能安全与深度伪造治理",
+        "desc": "大模型自身成为新的攻击面：提示注入、训练数据投毒、模型窃取与深度伪造内容，把「内容真实性的可验证」推成新的基础问题。",
+        "sourceLabel": "国家互联网信息办公室",
+        "url": "https://www.cac.gov.cn/"
+      },
+      {
+        "id": "data-security-privacy",
+        "index": 2,
+        "name": "数据安全与个人信息保护",
+        "desc": "数据分类分级、出境安全评估与隐私计算三线并行，合规要求正把安全能力从「外挂」变成数据基础设施的一部分。",
+        "sourceLabel": "全国网络安全标准化技术委员会",
+        "url": "https://www.tc260.org.cn/"
+      },
+      {
+        "id": "cii-protection",
+        "index": 3,
+        "name": "关键信息基础设施防护与应急响应",
+        "desc": "关基单位的安全保护与监测预警体系化，漏洞通报、实战演练与应急处置能力成为衡量防护水平的硬指标。",
+        "sourceLabel": "国家互联网应急中心 CNCERT",
+        "url": "https://www.cert.org.cn/"
+      },
+      {
+        "id": "post-quantum-cryptography",
+        "index": 4,
+        "name": "后量子密码迁移",
+        "desc": "量子计算一旦具备破解公钥密码的能力，现网加密体系需整体换代；格密码等抗量子算法的标准化与迁移工程已全面启动。",
+        "sourceLabel": "NIST 后量子密码项目",
+        "url": "https://csrc.nist.gov/projects/post-quantum-cryptography"
+      },
+      {
+        "id": "zero-trust",
+        "index": 5,
+        "name": "零信任与持续身份验证",
+        "desc": "边界消失之后，「从不信任、始终验证」取代一次性准入：身份、设备状态与访问上下文共同决定每一次授权决策。",
+        "sourceLabel": "NIST SP 800-207",
+        "url": "https://csrc.nist.gov/pubs/sp/800/207/final"
+      },
+      {
+        "id": "industrial-internet-security",
+        "index": 6,
+        "name": "工业互联网与车联网安全",
+        "desc": "OT 与 IT 融合后，PLC、车联网 T-Box 等嵌入式终端直接进入攻击面，协议加固与实时入侵检测是落地难点。",
+        "sourceLabel": "国家工业信息安全发展研究中心",
+        "url": "https://www.cics-cert.org.cn/"
+      }
+    ],
+    "0816": [
+      {
+        "id": "real-scene-3d",
+        "index": 1,
+        "name": "实景三维中国与新型基础测绘",
+        "desc": "把地形级、城市级、部件级三维模型拼成统一的时空基底，测绘主体产品从基本比例尺数据转向实景三维；按官方部署 2025 年初步建成、2030 年全面建成。",
+        "sourceLabel": "自然资源部（中国政府网转载）",
+        "url": "https://www.gov.cn/lianbo/bumen/202408/content_6971431.htm"
+      },
+      {
+        "id": "beidou-pnt",
+        "index": 2,
+        "name": "北斗导航与综合定位导航授时（PNT）",
+        "desc": "从单一卫星导航走向多源融合的时空基准服务，毫米级国家坐标框架、厘米级似大地水准面与「全国卫星导航定位基准站一张网」共同构成新型基础设施。",
+        "sourceLabel": "中国北斗卫星导航系统官网",
+        "url": "https://www.beidou.gov.cn"
+      },
+      {
+        "id": "remote-sensing-realtime",
+        "index": 3,
+        "name": "遥感智能解译与空天信息实时服务",
+        "desc": "国产卫星遥感数据高精度处理、高分辨率影像智能解译、通导遥一体化实时服务，把「事后成图」推向「即时感知」。",
+        "sourceLabel": "武汉大学测绘遥感信息工程全国重点实验室",
+        "url": "https://liesmars.whu.edu.cn/"
+      },
+      {
+        "id": "satellite-earth-observation",
+        "index": 4,
+        "name": "卫星遥感应用与对地观测",
+        "desc": "自然资源卫星遥感影像实现自主保障与月度、季度更新，公益与商业卫星协同、卫星—航空—无人机多源联动，支撑自然资源调查监测。",
+        "sourceLabel": "自然资源部国土卫星遥感应用中心",
+        "url": "http://www.lasac.cn"
+      },
+      {
+        "id": "spatiotemporal-intelligence",
+        "index": 5,
+        "name": "时空智能与位置服务",
+        "desc": "位置服务从导航定位走向时空智能，测绘地理信息数据要素与智慧城市、低空经济、自动驾驶等场景深度耦合。",
+        "sourceLabel": "中国测绘学会",
+        "url": "https://www.csgpc.org/"
+      },
+      {
+        "id": "polar-marine-remote-sensing",
+        "index": 6,
+        "name": "极地与海洋遥感",
+        "desc": "面向「深空深地深海和极地探测」，用极地遥感小卫星、破冰科考船与空—天—冰—海立体观测，补全全球对地观测的最后几块拼图。",
+        "sourceLabel": "中山大学测绘科学与技术学院",
+        "url": "https://sges.sysu.edu.cn/"
+      }
+    ],
+    "0808": [
+      {
+        "id": "new-power-system",
+        "index": 1,
+        "name": "新型电力系统与「双碳」",
+        "desc": "高比例新能源并网带来强随机性与低惯量问题，源网荷储一体化与电力市场机制重构是主线。",
+        "sourceLabel": "中国电机工程学会 CSEE",
+        "url": "https://www.csee.org.cn/"
+      },
+      {
+        "id": "uhv",
+        "index": 2,
+        "name": "特高压输电 UHV",
+        "desc": "±800kV / ±1100kV 直流与 1000kV 交流构成远距离大容量输电骨干，是我国具备国际领先优势的方向。",
+        "sourceLabel": "中国电机工程学会 CSEE",
+        "url": "https://www.csee.org.cn/"
+      },
+      {
+        "id": "power-electronics-wbg",
+        "index": 3,
+        "name": "电力电子与宽禁带器件",
+        "desc": "SiC / GaN 宽禁带半导体把变流器效率与功率密度推上新台阶，是新能源与电驱的共同底座。",
+        "sourceLabel": "IEEE Power Electronics Society",
+        "url": "https://www.ieee-pels.org/"
+      },
+      {
+        "id": "hvdc-flexible",
+        "index": 4,
+        "name": "柔性直流输电 VSC-HVDC",
+        "desc": "基于电压源换流器的直流输电可独立调节有功无功，是海上风电送出与电网互联的关键技术。",
+        "sourceLabel": "CIGRE",
+        "url": "https://www.cigre.org/"
+      },
+      {
+        "id": "motor-drive",
+        "index": 5,
+        "name": "电机与电驱动",
+        "desc": "高功率密度电机、新型拓扑与先进控制，服务新能源汽车驱动、轨道交通与高端装备。",
+        "sourceLabel": "IEEE Industry Applications Society",
+        "url": "https://ias.ieee.org/"
+      },
+      {
+        "id": "storage-hydrogen",
+        "index": 6,
+        "name": "储能与电氢耦合",
+        "desc": "电化学储能、抽水蓄能与电解制氢协同，承担新能源消纳与长周期调节双重角色。",
+        "sourceLabel": "中关村储能产业技术联盟 CNESA",
+        "url": "https://www.cnesa.org/"
+      }
+    ],
+    "0811": [
+      {
+        "id": "industrial-ai",
+        "index": 1,
+        "name": "工业人工智能与智能制造",
+        "desc": "把数据驱动建模与优化控制嵌入产线，实现工艺参数自整定、排产与质量闭环。",
+        "sourceLabel": "中国自动化学会 CAA",
+        "url": "https://www.caa.org.cn/"
+      },
+      {
+        "id": "autonomous-systems",
+        "index": 2,
+        "name": "自主无人系统",
+        "desc": "无人机、无人车与水下机器人的感知—决策—控制一体化，强调在不确定环境下的鲁棒性。",
+        "sourceLabel": "中国自动化学会 CAA",
+        "url": "https://www.caa.org.cn/"
+      },
+      {
+        "id": "rl-embodied",
+        "index": 3,
+        "name": "强化学习与具身智能",
+        "desc": "以交互试错学习策略，正在成为机器人操作与复杂决策任务的主流范式。",
+        "sourceLabel": "IEEE Control Systems Society",
+        "url": "https://ieeecss.org/"
+      },
+      {
+        "id": "industrial-internet",
+        "index": 4,
+        "name": "工业互联网与数字孪生",
+        "desc": "用实时数据在高保真模型中镜像物理系统，支撑预测性维护与全生命周期优化。",
+        "sourceLabel": "工业和信息化部",
+        "url": "https://www.miit.gov.cn/"
+      },
+      {
+        "id": "robotics-multiagent",
+        "index": 5,
+        "name": "机器人与多智能体协同",
+        "desc": "多机器人编队、任务分配与分布式一致性控制，是集群作业的理论核心。",
+        "sourceLabel": "IEEE Robotics and Automation Society",
+        "url": "https://www.ieee-ras.org/"
+      },
+      {
+        "id": "bci",
+        "index": 6,
+        "name": "脑机接口与神经工程",
+        "desc": "解码神经信号驱动外部设备，控制理论与神经科学的交叉前沿方向。",
+        "sourceLabel": "中国自动化学会 CAA",
+        "url": "https://www.caa.org.cn/"
+      }
+    ],
+    "0802": [
+      {
+        "id": "smart-manufacturing",
+        "index": 1,
+        "name": "智能制造与工业机器人",
+        "desc": "以感知、决策与执行一体化提升产线柔性，兼顾节拍、质量与能耗的多目标优化。",
+        "sourceLabel": "IEEE Robotics and Automation Society",
+        "url": "https://www.ieee-ras.org/"
+      },
+      {
+        "id": "precision-machining",
+        "index": 2,
+        "name": "精密加工与先进制造工艺",
+        "desc": "面向高性能零件的难加工材料加工、刀具与工艺装备，支撑尺寸精度与表面完整性。",
+        "sourceLabel": "SME（美国制造工程师协会）",
+        "url": "https://www.sme.org/"
+      },
+      {
+        "id": "additive-manufacturing",
+        "index": 3,
+        "name": "增材制造与轻量化结构",
+        "desc": "以增材工艺实现复杂构件的一体化成形，并结合拓扑优化做轻量化与力学性能协同设计。",
+        "sourceLabel": "ASME（美国机械工程师学会）",
+        "url": "https://www.asme.org/"
+      },
+      {
+        "id": "dynamics-reliability",
+        "index": 4,
+        "name": "机械系统动力学与可靠性",
+        "desc": "研究机械系统的振动、冲击与疲劳损伤机理，面向长周期服役建立可靠性评估方法。",
+        "sourceLabel": "ASME（美国机械工程师学会）",
+        "url": "https://www.asme.org/"
+      },
+      {
+        "id": "vehicle-engineering",
+        "index": 5,
+        "name": "车辆工程与新能源动力",
+        "desc": "围绕整车性能、动力总成与新能源动力系统开展设计与控制研究。",
+        "sourceLabel": "SAE International",
+        "url": "https://www.sae.org/"
+      },
+      {
+        "id": "industrial-software",
+        "index": 6,
+        "name": "工业软件与数字孪生",
+        "desc": "用高保真模型镜像物理产线与装备，支撑设计—制造—运维全链路的协同与优化。",
+        "sourceLabel": "工业和信息化部",
+        "url": "https://www.miit.gov.cn/"
+      }
+    ],
+    "0814": [
+      {
+        "id": "smart-construction",
+        "index": 1,
+        "name": "智能建造与 BIM 技术",
+        "desc": "以建筑信息模型贯通设计—施工—运维，把工程信息从图纸沉淀为可计算的工程数据。",
+        "sourceLabel": "住房和城乡建设部",
+        "url": "https://www.mohurd.gov.cn/"
+      },
+      {
+        "id": "green-building",
+        "index": 2,
+        "name": "绿色低碳建筑与可持续材料",
+        "desc": "围绕建筑全生命周期的能耗与碳排放，研发低碳材料、围护结构与节能建造技术。",
+        "sourceLabel": "住房和城乡建设部",
+        "url": "https://www.mohurd.gov.cn/"
+      },
+      {
+        "id": "urban-resilience",
+        "index": 3,
+        "name": "城市基础设施韧性与安全",
+        "desc": "研究极端气候与灾害荷载下结构与系统的损伤演化与功能退化，建立韧性评价与加固方法。",
+        "sourceLabel": "IEEE",
+        "url": "https://www.ieee.org/"
+      },
+      {
+        "id": "underground-space",
+        "index": 4,
+        "name": "隧道与地下空间工程",
+        "desc": "面向长大深埋隧道与地下空间的开挖变形控制、支护设计与施工安全风险管控。",
+        "sourceLabel": "ASME（美国机械工程师学会）",
+        "url": "https://www.asme.org/"
+      },
+      {
+        "id": "smart-transport",
+        "index": 5,
+        "name": "智能交通与轨道交通",
+        "desc": "结合客流预测与运行仿真，优化轨道交通线网布局、行车组织与运营调度。",
+        "sourceLabel": "IEEE",
+        "url": "https://www.ieee.org/"
+      },
+      {
+        "id": "structural-mechanics",
+        "index": 6,
+        "name": "工程材料与结构力学",
+        "desc": "研究混凝土与钢-混凝土组合结构的力学性能、损伤演化与极限承载机理。",
+        "sourceLabel": "ASME（美国机械工程师学会）",
+        "url": "https://www.asme.org/"
+      }
+    ]
+  },
+  "updates": {
+    "schemaVersion": 1,
+    "edition": "2026-11-26",
+    "generatedAt": "2026-11-26T10:00:00Z",
+    "items": [
+      {
+        "id": "2026-11-26-imt2030-declaration",
+        "disciplineCodes": [
+          "0810",
+          "0839"
+        ],
+        "crossDiscipline": true,
+        "title": "《全球 6G 发展理念宣言》发布：五大理念与全域安全",
+        "summary": "IMT-2030（6G）推进组联合国际组织与三十余家中外企业发布宣言，提出智能内生、绿色可持续、全域安全、开放合作、创新驱动五项理念，明确在 ITU、3GPP 框架下构建统一的 6G 国际标准。",
+        "summaryKind": "editorial",
+        "publishedAt": "2026-11-26",
+        "sourceName": "新华社",
+        "sourceUrl": "https://www.news.cn/info/20261126/8358879f28f64a11b38824e3827b7d66/c.html",
+        "contentType": "policy",
+        "licenseNote": "摘要为编辑概述，原文版权归原发布方"
+      },
+      {
+        "id": "2026-11-24-6g-devcon-shanghai",
+        "disciplineCodes": [
+          "0810"
+        ],
+        "title": "2026 年 6G 发展大会：原型样机与标准研究进展集中发布",
+        "summary": "大会在沪开幕，集中展示数十 Gbps 通智基站原型、智能体核心网样机、NTN 通信载荷、千级大规模天线阵列等成果。报道提到 ITU 专家组已于 2026 年 2 月完成 6G 无线接口技术性能要求草案，3GPP 由 Rel-20 启动 6G 研究。",
+        "summaryKind": "editorial",
+        "publishedAt": "2026-11-24",
+        "sourceName": "中国新闻网",
+        "sourceUrl": "https://www.chinanews.com.cn/cj/2026/11-24/10736910.shtml",
+        "contentType": "news",
+        "licenseNote": "摘要为编辑概述，原文版权归原发布方"
+      },
+      {
+        "id": "2026-09-14-3gpp-ran113",
+        "disciplineCodes": [
+          "0810"
+        ],
+        "title": "3GPP RAN#113：6G 无线（6GR）多项里程碑达成",
+        "summary": "RAN1 报告 6GR 在上行信道编码（BG3）、星座整形、高阶调制与同步信号块设计上取得进展；Rel-20 的 ISAC 研究（TR 38.765）与 GNSS 增强 NTN（TR 38.742）已完成。",
+        "summaryKind": "editorial",
+        "publishedAt": "2026-09-14",
+        "sourceName": "3GPP",
+        "sourceUrl": "https://www.3gpp.org/news-events/3gpp-news/ran113-reports",
+        "contentType": "report",
+        "licenseNote": "摘要为编辑概述，原文版权归 3GPP"
+      }
+    ]
+  }
+}
