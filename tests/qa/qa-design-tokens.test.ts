@@ -134,7 +134,7 @@ describe('QA-令牌 · 字号下限 11px', () => {
 
 describe('QA-令牌 · 语义色不得裸写', () => {
   /** 已在 :root 定义为令牌的语义色，其十六进制值不应再出现在样式规则里。 */
-  const SEMANTIC = ['#D93025', '#C5221F', '#FDECEC', '#FEF5E7', '#E8940A', '#B9770E'] as const
+  const SEMANTIC = ['#D93025', '#C5221F', '#FDECEC', '#FEF5E7', '#E8940A', '#965600'] as const
 
   it('六个语义色都已收敛为 :root 令牌', () => {
     const root = extractRootBlock(v3Css)
@@ -145,7 +145,7 @@ describe('QA-令牌 · 语义色不得裸写', () => {
         '#FDECEC': '--danger-wash',
         '#FEF5E7': '--warn-wash',
         '#E8940A': '--warn-edge',
-        '#B9770E': '--warn-fg'
+        '#965600': '--warn-fg'
       }[hex]
       expect(root, `${hex} 应在 :root 声明为 ${tokenName}`).toContain(`${tokenName}:`)
       expect(root).toContain(hex)

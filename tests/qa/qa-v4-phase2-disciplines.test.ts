@@ -421,7 +421,7 @@ function canonicalSchoolsHash(schools: Record<string, string>): string {
 /** 既有 7 专业的身份池（按 id 分组；P0-22 的硬要求：key 必须是 id） */
 function buildIdentityPool(): Map<string, LibUniversity[]> {
   const pool = new Map<string, LibUniversity[]>()
-  for (const code of allDisciplineCodes()) {
+  for (const code of CATALOG_CODES) {
     if (NEW_DISCIPLINE_CODES.has(code)) continue
     for (const u of readLib(code).universities) {
       const arr = pool.get(u.id) ?? []
@@ -466,10 +466,12 @@ function majorityValue(values: unknown[]): unknown {
 
 /** fixture 声明的新专业码 */
 const FIXTURE_NEW_CODES = FIXTURE.newDisciplines.map((d) => d.code)
-/** 当前目录里的专业码 */
-const CATALOG_CODES = allDisciplineCodes()
+/** 当前目录里的全部专业码（V5.2 起为 56 个一级学科） */
+const ALL_CATALOG_CODES = allDisciplineCodes()
+/** 其中证据库/院校质量数据已落地的专业码（旧 9 个）；数据契约断言只对这批执行 */
+const CATALOG_CODES = ALL_CATALOG_CODES.filter((c) => EVIDENCE_BY_CODE.has(c))
 /** 尚未进目录的 fixture 专业码（非空 ⇒ 交付前） */
-const PENDING_NEW_CODES = FIXTURE_NEW_CODES.filter((c) => !CATALOG_CODES.includes(c))
+const PENDING_NEW_CODES = FIXTURE_NEW_CODES.filter((c) => !ALL_CATALOG_CODES.includes(c))
 /** 交付前 = 新专业还没进目录 */
 const PRE_DELIVERY = PENDING_NEW_CODES.length > 0
 
@@ -732,8 +734,8 @@ describe('P0 · 通用不变量（全部专业 · 数据驱动）', () => {
 
   it('启用专业数 === 目录专业数（isDefault 那个也必须在启用列表里），且启用顺序与 order 一致', () => {
     const enabled = enabledDisciplineCodes()
-    expect(enabled.length, '有专业被 enabled=false 却没有被目录区分出来').toBe(CATALOG_CODES.length)
-    expect(enabled, '启用顺序必须与 order 一致').toEqual(CATALOG_CODES)
+    expect(enabled.length, '有专业被 enabled=false 却没有被目录区分出来').toBe(ALL_CATALOG_CODES.length)
+    expect(enabled, '启用顺序必须与 order 一致').toEqual(ALL_CATALOG_CODES)
   })
 })
 

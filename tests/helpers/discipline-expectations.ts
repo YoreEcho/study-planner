@@ -242,12 +242,24 @@ export function assertPhase1MatchesLibrary(): void {
   }
 }
 
-/** 每个专业在 public/ 下必须有真实的 library 文件，且院校数 > 0 */
+/**
+ * V5.2：目录覆盖全部 56 个一级学科，但只有已有证据的专业才应落地真实院校库。
+ * 返回「已就绪」专业码（证据库里有条目），供数据契约断言使用；空库专业不造假。
+ */
+export function readyDisciplineCodes(): string[] {
+  return readEvidence().disciplines.map((d) => d.code)
+}
+
+/** 每个已有证据的专业在 public/ 下必须有真实的 library 文件，且院校数 > 0 */
 export function assertEveryDisciplineHasLibrary(): void {
-  for (const d of catalogDisciplines()) {
+  const catalogByCode = new Map(catalogDisciplines().map((d) => [d.code, d]))
+  for (const ev of readEvidence().disciplines) {
+    const d = catalogByCode.get(ev.code)
+    if (!d) throw new Error(`${ev.code}：证据库专业不在目录中`)
+    if (!d.enabled) throw new Error(`${ev.code}：已有证据的专业被禁用`)
     const p = path.join(PUBLIC_DIR, d.library)
-    if (!fs.existsSync(p)) throw new Error(`${d.code}：缺少院校库文件 ${d.library}`)
-    const lib = readLibrary(d.code)
-    if (lib.universities.length === 0) throw new Error(`${d.code}：院校库为空`)
+    if (!fs.existsSync(p)) throw new Error(`${ev.code}：缺少院校库文件 ${d.library}`)
+    const lib = readLibrary(ev.code)
+    if (lib.universities.length === 0) throw new Error(`${ev.code}：院校库为空`)
   }
 }

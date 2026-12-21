@@ -1,56 +1,2074 @@
 {
-  "version": 1,
-  "provider": "arxiv",
-  "endpoint": "https://export.arxiv.org/api/query",
-  "userAgent": "study-planner-frontier-daily/1.0 (+https://github.com/YoreEcho/study-planner)",
-  "request": {
-    "timeoutMs": 30000,
-    "maxAttempts": 3,
-    "requestGapMs": 3100,
-    "pageSize": 20,
-    "maxResponseBytes": 5242880
-  },
-  "perDisciplineLimit": 3,
+  "version": 2,
+  "userAgent": "study-planner-frontier-daily/1.3 (+https://github.com/YoreEcho/study-planner)",
   "retentionDays": 30,
   "maxAgeDays": 14,
+  "sources": {
+    "arxiv": {
+      "provider": "arxiv",
+      "endpoint": "https://export.arxiv.org/api/query",
+      "sourceName": "arXiv",
+      "licenseNote": "arXiv 元数据节选，原文版权归原作者",
+      "request": {
+        "timeoutMs": 30000,
+        "maxAttempts": 3,
+        "requestGapMs": 3100,
+        "pageSize": 20,
+        "maxResponseBytes": 5242880
+      },
+      "perDisciplineLimit": 2
+    },
+    "openalex": {
+      "provider": "openalex",
+      "endpoint": "https://api.openalex.org/works",
+      "sourceName": "OpenAlex",
+      "licenseNote": "OpenAlex 元数据与原文摘要节选，原文版权归原作者",
+      "request": {
+        "timeoutMs": 30000,
+        "maxAttempts": 3,
+        "requestGapMs": 1000,
+        "pageSize": 20,
+        "maxResponseBytes": 8388608
+      },
+      "perDisciplineLimit": 2
+    },
+    "crossref": {
+      "provider": "crossref",
+      "endpoint": "https://api.crossref.org/works",
+      "sourceName": "Crossref",
+      "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者",
+      "request": {
+        "timeoutMs": 30000,
+        "maxAttempts": 2,
+        "requestGapMs": 1000,
+        "pageSize": 80,
+        "maxResponseBytes": 12582912
+      },
+      "perDisciplineLimit": 1
+    },
+    "pubmed": {
+      "provider": "pubmed",
+      "endpoint": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/",
+      "sourceName": "PubMed",
+      "licenseNote": "PubMed 元数据与原文摘要节选，原文版权归原作者",
+      "note": "NCBI E-utilities esearch → efetch；无密钥，需遵守 3 次/秒以内的请求礼仪。",
+      "request": {
+        "timeoutMs": 30000,
+        "maxAttempts": 2,
+        "requestGapMs": 400,
+        "pageSize": 10,
+        "maxResponseBytes": 8388608
+      },
+      "perDisciplineLimit": 1
+    },
+    "semantic": {
+      "provider": "semantic",
+      "endpoint": "https://api.semanticscholar.org/graph/v1/paper/search",
+      "sourceName": "Semantic Scholar",
+      "licenseNote": "Semantic Scholar 元数据与原文摘要节选，原文版权归原作者",
+      "note": "匿名访问有全局限流，429 时退避跳过；可选 SEMANTIC_SCHOLAR_API_KEY 仅从环境变量读取。",
+      "request": {
+        "timeoutMs": 30000,
+        "maxAttempts": 2,
+        "requestGapMs": 1200,
+        "pageSize": 20,
+        "maxResponseBytes": 8388608
+      },
+      "perDisciplineLimit": 1
+    },
+    "ieee": {
+      "provider": "ieee",
+      "endpoint": "https://ieeexploreapi.ieee.org/api/v1/search/articles",
+      "sourceName": "IEEE Xplore",
+      "licenseNote": "IEEE Xplore 元数据与原文摘要节选，原文版权归原作者",
+      "note": "需配置仓库 Secret IEEE_API_KEY；未配置时生成器跳过该来源（不伪造、不算失败）。",
+      "request": {
+        "timeoutMs": 30000,
+        "maxAttempts": 2,
+        "requestGapMs": 1200,
+        "pageSize": 25,
+        "maxResponseBytes": 12582912
+      },
+      "perDisciplineLimit": 1
+    }
+  },
   "disciplines": {
+    "1401": {
+      "sources": {
+        "arxiv": {
+          "enabled": true,
+          "query": "cat:cs.AR OR cat:cs.ET"
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "primary_topic.id:T10187|T10299|T11522|T14117|T11527"
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "integrated circuits semiconductor VLSI CMOS chip design",
+          "include": [
+            "integrated circuit",
+            "semiconductor",
+            "transistor",
+            "vlsi",
+            "cmos",
+            "chip design",
+            "chiplet",
+            "fpga",
+            "asic",
+            "analog circuit",
+            "digital circuit",
+            "memory cell",
+            "memristor",
+            "wafer",
+            "photonics integrated"
+          ]
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "integrated circuits semiconductor VLSI chip design"
+        },
+        "ieee": {
+          "enabled": true,
+          "query": "integrated circuits semiconductors",
+          "note": "IEEE Xplore 需配置 IEEE_API_KEY；未配置时自动跳过。"
+        },
+        "pubmed": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业当前非生物医学检索重点，PubMed 暂不启用。"
+        }
+      }
+    },
+    "1404": {
+      "sources": {
+        "arxiv": {
+          "enabled": true,
+          "query": "all:\"remote sensing science and technology\""
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"remote sensing science and technology\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "remote sensing science and technology",
+          "include": [
+            "remote",
+            "sensing"
+          ]
+        },
+        "pubmed": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业非生物医学检索重点，PubMed 暂不启用。"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "remote sensing science and technology"
+        },
+        "ieee": {
+          "enabled": true,
+          "query": "remote sensing science and technology",
+          "note": "IEEE Xplore 需配置 IEEE_API_KEY；未配置时自动跳过。"
+        }
+      }
+    },
+    "1405": {
+      "sources": {
+        "arxiv": {
+          "enabled": true,
+          "query": "all:\"intelligent science and technology\""
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"intelligent science and technology\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "intelligent science and technology",
+          "include": [
+            "intelligent"
+          ]
+        },
+        "pubmed": {
+          "enabled": true,
+          "query": "intelligent science and technology"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "intelligent science and technology"
+        },
+        "ieee": {
+          "enabled": true,
+          "query": "intelligent science and technology",
+          "note": "IEEE Xplore 需配置 IEEE_API_KEY；未配置时自动跳过。"
+        }
+      }
+    },
+    "1406": {
+      "sources": {
+        "arxiv": {
+          "enabled": true,
+          "query": "all:\"nanoscience and nanoengineering\""
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"nanoscience and nanoengineering\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "nanoscience and nanoengineering",
+          "include": [
+            "nanoscience",
+            "nanoengineering"
+          ]
+        },
+        "pubmed": {
+          "enabled": true,
+          "query": "nanoscience and nanoengineering"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "nanoscience and nanoengineering"
+        },
+        "ieee": {
+          "enabled": true,
+          "query": "nanoscience and nanoengineering",
+          "note": "IEEE Xplore 需配置 IEEE_API_KEY；未配置时自动跳过。"
+        }
+      }
+    },
     "0810": {
-      "enabled": true,
-      "query": "cat:cs.NI OR cat:eess.SP OR cat:eess.AS"
+      "sources": {
+        "arxiv": {
+          "enabled": true,
+          "query": "cat:cs.NI OR cat:eess.SP OR cat:eess.AS"
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "primary_topic.subfield.id:1705|1711"
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "wireless communication mobile network signal processing",
+          "include": [
+            "wireless",
+            "antenna",
+            "5g",
+            "6g",
+            "mimo",
+            "spectrum",
+            "signal processing",
+            "mobile network",
+            "modulation",
+            "channel coding",
+            "optical communication",
+            "radar"
+          ]
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "wireless communications signal processing mobile networks"
+        },
+        "pubmed": {
+          "enabled": false,
+          "query": "",
+          "note": "通信工程非生物医学检索重点，PubMed 暂不启用。"
+        },
+        "ieee": {
+          "enabled": true,
+          "query": "wireless communication mobile network signal processing",
+          "note": "IEEE Xplore 需配置 IEEE_API_KEY；未配置时自动跳过。"
+        }
+      }
     },
     "0812": {
-      "enabled": true,
-      "query": "cat:cs.AI OR cat:cs.LG OR cat:cs.CL OR cat:cs.CV OR cat:cs.SE OR cat:cs.DS"
+      "sources": {
+        "arxiv": {
+          "enabled": true,
+          "query": "cat:cs.AI OR cat:cs.LG OR cat:cs.CL OR cat:cs.CV OR cat:cs.SE OR cat:cs.DS"
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "primary_topic.subfield.id:1702|1707|1712"
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "machine learning deep learning artificial intelligence large language model computer vision",
+          "include": [
+            "machine learning",
+            "deep learning",
+            "artificial intelligence",
+            "neural network",
+            "large language model",
+            "llm",
+            "computer vision",
+            "software engineering",
+            "reinforcement learning",
+            "transformer",
+            "data mining",
+            "natural language processing"
+          ]
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "artificial intelligence machine learning computer vision software engineering"
+        },
+        "ieee": {
+          "enabled": true,
+          "query": "computer science artificial intelligence software",
+          "note": "IEEE Xplore 需配置 IEEE_API_KEY；未配置时自动跳过。"
+        },
+        "pubmed": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业当前非生物医学检索重点，PubMed 暂不启用。"
+        }
+      }
     },
     "0839": {
-      "enabled": true,
-      "query": "cat:cs.CR"
+      "sources": {
+        "arxiv": {
+          "enabled": true,
+          "query": "cat:cs.CR"
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "primary_topic.id:T10400|T10734|T13983|T10237|T10951|T11504"
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "cybersecurity network security cryptography privacy intrusion detection",
+          "include": [
+            "cybersecurity",
+            "cyber security",
+            "cryptograph",
+            "network security",
+            "privacy",
+            "malware",
+            "intrusion detection",
+            "zero trust",
+            "information security",
+            "ransomware",
+            "authentication",
+            "vulnerability"
+          ]
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "cybersecurity network security cryptography privacy"
+        },
+        "ieee": {
+          "enabled": true,
+          "query": "cybersecurity cryptography privacy",
+          "note": "IEEE Xplore 需配置 IEEE_API_KEY；未配置时自动跳过。"
+        },
+        "pubmed": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业当前非生物医学检索重点，PubMed 暂不启用。"
+        }
+      }
     },
     "0816": {
-      "enabled": true,
-      "query": "(cat:cs.CV OR cat:cs.RO OR cat:eess.IV OR cat:physics.geo-ph) AND (all:\"remote sensing\" OR all:photogrammetry OR all:geodesy OR all:\"point cloud\" OR all:GNSS OR all:LiDAR)"
+      "sources": {
+        "arxiv": {
+          "enabled": true,
+          "query": "(cat:cs.CV OR cat:cs.RO OR cat:eess.IV OR cat:physics.geo-ph) AND (all:\"remote sensing\" OR all:photogrammetry OR all:geodesy OR all:\"point cloud\" OR all:GNSS OR all:LiDAR)"
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "primary_topic.id:T10689|T11164|T13890|T13511|T10111"
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "remote sensing geospatial lidar gnss photogrammetry satellite imagery",
+          "include": [
+            "remote sensing",
+            "lidar",
+            "insar",
+            "gnss",
+            "satellite imagery",
+            "geospatial",
+            "point cloud",
+            "photogrammetry",
+            "hyperspectral",
+            "multispectral",
+            "earth observation",
+            "sar imaging",
+            "synthetic aperture radar"
+          ]
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "remote sensing geospatial lidar gnss photogrammetry"
+        },
+        "ieee": {
+          "enabled": true,
+          "query": "remote sensing geospatial lidar",
+          "note": "IEEE Xplore 需配置 IEEE_API_KEY；未配置时自动跳过。"
+        },
+        "pubmed": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业当前非生物医学检索重点，PubMed 暂不启用。"
+        }
+      }
     },
     "0808": {
-      "enabled": true,
-      "query": "cat:eess.SY AND (all:\"power system\" OR all:\"power grid\" OR all:\"smart grid\" OR all:microgrid OR all:inverter OR all:\"power electronics\" OR all:\"energy storage\")"
+      "sources": {
+        "arxiv": {
+          "enabled": true,
+          "query": "cat:eess.SY AND (all:\"power system\" OR all:\"power grid\" OR all:\"smart grid\" OR all:microgrid OR all:inverter OR all:\"power electronics\" OR all:\"energy storage\")"
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "primary_topic.id:T10305|T10424|T10972|T14444|T12271|T12277"
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "power systems smart grid power electronics energy storage",
+          "include": [
+            "power system",
+            "power grid",
+            "smart grid",
+            "microgrid",
+            "power electronic",
+            "inverter",
+            "energy storage",
+            "load forecasting",
+            "power flow",
+            "distribution network",
+            "renewable energy",
+            "electric vehicle",
+            "wind power",
+            "photovoltaic",
+            "transformer"
+          ]
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "power systems smart grid power electronics energy storage"
+        },
+        "ieee": {
+          "enabled": true,
+          "query": "power systems smart grid",
+          "note": "IEEE Xplore 需配置 IEEE_API_KEY；未配置时自动跳过。"
+        },
+        "pubmed": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业当前非生物医学检索重点，PubMed 暂不启用。"
+        }
+      }
     },
     "0811": {
-      "enabled": true,
-      "query": "cat:cs.RO OR cat:eess.SY"
-    },
-    "1401": {
-      "enabled": true,
-      "query": "cat:cs.AR OR cat:cs.ET"
+      "sources": {
+        "arxiv": {
+          "enabled": true,
+          "query": "cat:cs.RO OR cat:eess.SY"
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "primary_topic.id:T11236|T10791|T10820|T11081|T10876|T10805"
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "control systems robotics automation control theory",
+          "include": [
+            "control system",
+            "controller",
+            "robotics",
+            "robot",
+            "automation",
+            "autonomous",
+            "feedback",
+            "adaptive control",
+            "model predictive",
+            "trajectory tracking",
+            "state estimation",
+            "sliding mode",
+            "manipulator",
+            "stability analysis"
+          ]
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "control systems robotics automation control theory"
+        },
+        "ieee": {
+          "enabled": true,
+          "query": "control systems robotics automation",
+          "note": "IEEE Xplore 需配置 IEEE_API_KEY；未配置时自动跳过。"
+        },
+        "pubmed": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业当前非生物医学检索重点，PubMed 暂不启用。"
+        }
+      }
     },
     "0802": {
-      "enabled": false,
-      "query": "",
-      "note": "arXiv 的机械相关论文以机器人与流体为主，直接映射到机械工程会混入大量控制/计算机内容；待配置更精确的来源后启用。"
+      "sources": {
+        "arxiv": {
+          "enabled": false,
+          "query": "",
+          "note": "arXiv 的机械相关论文以机器人与流体为主，直接映射到机械工程会混入大量控制/计算机内容；已由 OpenAlex/Crossref 结构化来源覆盖。"
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "primary_topic.id:T13451|T12907|T10204|T10736"
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "mechanical engineering mechanical properties vibration tribology",
+          "include": [
+            "mechanical",
+            "vibration",
+            "tribolog",
+            "fatigue",
+            "finite element",
+            "gear",
+            "bearing",
+            "manufacturing",
+            "machining",
+            "deformation",
+            "fracture",
+            "structural dynamics",
+            "thermodynamic",
+            "fluid machinery",
+            "additive manufacturing"
+          ]
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "mechanical engineering robotics manufacturing mechanics"
+        },
+        "ieee": {
+          "enabled": true,
+          "query": "mechanical engineering manufacturing",
+          "note": "IEEE Xplore 需配置 IEEE_API_KEY；未配置时自动跳过。"
+        },
+        "pubmed": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业当前非生物医学检索重点，PubMed 暂不启用。"
+        }
+      }
     },
     "0814": {
-      "enabled": false,
-      "query": "",
-      "note": "arXiv 缺少聚焦土木工程的稳定分类，宽泛关键词会命中无关论文；待配置更精确的来源后启用。"
+      "sources": {
+        "arxiv": {
+          "enabled": false,
+          "query": "",
+          "note": "arXiv 缺少聚焦土木工程的稳定分类，宽泛关键词会命中无关论文；已由 OpenAlex/Crossref 结构化来源覆盖。"
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "primary_topic.id:T13031|T10687|T13808|T14446"
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "civil engineering structural engineering construction geotechnical",
+          "include": [
+            "civil engineering",
+            "structural analysis",
+            "structural engineering",
+            "structural performance",
+            "structural design",
+            "structural health monitoring",
+            "concrete",
+            "bridge",
+            "seismic",
+            "geotechnical",
+            "foundation",
+            "asphalt",
+            "pavement",
+            "steel structure",
+            "earthquake engineering",
+            "tunnel",
+            "soil mechanics",
+            "slope stability",
+            "construction"
+          ]
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "civil engineering structural engineering construction materials transportation"
+        },
+        "ieee": {
+          "enabled": true,
+          "query": "civil engineering structural engineering",
+          "note": "IEEE Xplore 需配置 IEEE_API_KEY；未配置时自动跳过。"
+        },
+        "pubmed": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业当前非生物医学检索重点，PubMed 暂不启用。"
+        }
+      }
+    },
+    "0701": {
+      "sources": {
+        "arxiv": {
+          "enabled": true,
+          "query": "all:\"mathematics\""
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"mathematics\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "mathematics",
+          "include": [
+            "mathematics"
+          ]
+        },
+        "pubmed": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业非生物医学检索重点，PubMed 暂不启用。"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "mathematics"
+        },
+        "ieee": {
+          "enabled": false,
+          "query": "",
+          "note": "IEEE Xplore 主要覆盖工程技术，该理学专业暂不启用。"
+        }
+      }
+    },
+    "0702": {
+      "sources": {
+        "arxiv": {
+          "enabled": true,
+          "query": "all:\"physics\""
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"physics\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "physics",
+          "include": [
+            "physics"
+          ]
+        },
+        "pubmed": {
+          "enabled": true,
+          "query": "physics"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "physics"
+        },
+        "ieee": {
+          "enabled": false,
+          "query": "",
+          "note": "IEEE Xplore 主要覆盖工程技术，该理学专业暂不启用。"
+        }
+      }
+    },
+    "0703": {
+      "sources": {
+        "arxiv": {
+          "enabled": true,
+          "query": "all:\"chemistry\""
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"chemistry\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "chemistry",
+          "include": [
+            "chemistry"
+          ]
+        },
+        "pubmed": {
+          "enabled": true,
+          "query": "chemistry"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "chemistry"
+        },
+        "ieee": {
+          "enabled": false,
+          "query": "",
+          "note": "IEEE Xplore 主要覆盖工程技术，该理学专业暂不启用。"
+        }
+      }
+    },
+    "0704": {
+      "sources": {
+        "arxiv": {
+          "enabled": true,
+          "query": "all:\"astronomy and astrophysics\""
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"astronomy and astrophysics\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "astronomy and astrophysics",
+          "include": [
+            "astronomy",
+            "astrophysics"
+          ]
+        },
+        "pubmed": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业非生物医学检索重点，PubMed 暂不启用。"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "astronomy and astrophysics"
+        },
+        "ieee": {
+          "enabled": false,
+          "query": "",
+          "note": "IEEE Xplore 主要覆盖工程技术，该理学专业暂不启用。"
+        }
+      }
+    },
+    "0705": {
+      "sources": {
+        "arxiv": {
+          "enabled": true,
+          "query": "all:\"geography\""
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"geography\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "geography",
+          "include": [
+            "geography"
+          ]
+        },
+        "pubmed": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业非生物医学检索重点，PubMed 暂不启用。"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "geography"
+        },
+        "ieee": {
+          "enabled": false,
+          "query": "",
+          "note": "IEEE Xplore 主要覆盖工程技术，该理学专业暂不启用。"
+        }
+      }
+    },
+    "0706": {
+      "sources": {
+        "arxiv": {
+          "enabled": true,
+          "query": "all:\"atmospheric science\""
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"atmospheric science\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "atmospheric science",
+          "include": [
+            "atmospheric"
+          ]
+        },
+        "pubmed": {
+          "enabled": true,
+          "query": "atmospheric science"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "atmospheric science"
+        },
+        "ieee": {
+          "enabled": false,
+          "query": "",
+          "note": "IEEE Xplore 主要覆盖工程技术，该理学专业暂不启用。"
+        }
+      }
+    },
+    "0707": {
+      "sources": {
+        "arxiv": {
+          "enabled": true,
+          "query": "all:\"oceanography and marine science\""
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"oceanography and marine science\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "oceanography and marine science",
+          "include": [
+            "oceanography",
+            "marine"
+          ]
+        },
+        "pubmed": {
+          "enabled": true,
+          "query": "oceanography and marine science"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "oceanography and marine science"
+        },
+        "ieee": {
+          "enabled": false,
+          "query": "",
+          "note": "IEEE Xplore 主要覆盖工程技术，该理学专业暂不启用。"
+        }
+      }
+    },
+    "0708": {
+      "sources": {
+        "arxiv": {
+          "enabled": true,
+          "query": "all:\"geophysics\""
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"geophysics\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "geophysics",
+          "include": [
+            "geophysics"
+          ]
+        },
+        "pubmed": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业非生物医学检索重点，PubMed 暂不启用。"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "geophysics"
+        },
+        "ieee": {
+          "enabled": false,
+          "query": "",
+          "note": "IEEE Xplore 主要覆盖工程技术，该理学专业暂不启用。"
+        }
+      }
+    },
+    "0709": {
+      "sources": {
+        "arxiv": {
+          "enabled": true,
+          "query": "all:\"geology and earth science\""
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"geology and earth science\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "geology and earth science",
+          "include": [
+            "geology",
+            "earth"
+          ]
+        },
+        "pubmed": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业非生物医学检索重点，PubMed 暂不启用。"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "geology and earth science"
+        },
+        "ieee": {
+          "enabled": false,
+          "query": "",
+          "note": "IEEE Xplore 主要覆盖工程技术，该理学专业暂不启用。"
+        }
+      }
+    },
+    "0710": {
+      "sources": {
+        "arxiv": {
+          "enabled": true,
+          "query": "all:\"biology\""
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"biology\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "biology",
+          "include": [
+            "biology"
+          ]
+        },
+        "pubmed": {
+          "enabled": true,
+          "query": "biology"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "biology"
+        },
+        "ieee": {
+          "enabled": false,
+          "query": "",
+          "note": "IEEE Xplore 主要覆盖工程技术，该理学专业暂不启用。"
+        }
+      }
+    },
+    "0711": {
+      "sources": {
+        "arxiv": {
+          "enabled": true,
+          "query": "all:\"systems science\""
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"systems science\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "systems science",
+          "include": [
+            "systems"
+          ]
+        },
+        "pubmed": {
+          "enabled": true,
+          "query": "systems science"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "systems science"
+        },
+        "ieee": {
+          "enabled": false,
+          "query": "",
+          "note": "IEEE Xplore 主要覆盖工程技术，该理学专业暂不启用。"
+        }
+      }
+    },
+    "0712": {
+      "sources": {
+        "arxiv": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业在 arXiv 的覆盖不足或术语易与工程泛词混淆，由 Semantic Scholar、OpenAlex、Crossref 等来源补足。"
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"history of science and technology\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "history of science and technology",
+          "include": [
+            "history"
+          ]
+        },
+        "pubmed": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业非生物医学检索重点，PubMed 暂不启用。"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "history of science and technology"
+        },
+        "ieee": {
+          "enabled": false,
+          "query": "",
+          "note": "IEEE Xplore 主要覆盖工程技术，该理学专业暂不启用。"
+        }
+      }
+    },
+    "0713": {
+      "sources": {
+        "arxiv": {
+          "enabled": true,
+          "query": "all:\"ecology\""
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"ecology\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "ecology",
+          "include": [
+            "ecology"
+          ]
+        },
+        "pubmed": {
+          "enabled": true,
+          "query": "ecology"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "ecology"
+        },
+        "ieee": {
+          "enabled": false,
+          "query": "",
+          "note": "IEEE Xplore 主要覆盖工程技术，该理学专业暂不启用。"
+        }
+      }
+    },
+    "0714": {
+      "sources": {
+        "arxiv": {
+          "enabled": true,
+          "query": "all:\"statistics\""
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"statistics\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "statistics",
+          "include": [
+            "statistics"
+          ]
+        },
+        "pubmed": {
+          "enabled": true,
+          "query": "statistics"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "statistics"
+        },
+        "ieee": {
+          "enabled": false,
+          "query": "",
+          "note": "IEEE Xplore 主要覆盖工程技术，该理学专业暂不启用。"
+        }
+      }
+    },
+    "0801": {
+      "sources": {
+        "arxiv": {
+          "enabled": true,
+          "query": "all:\"mechanics\""
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"mechanics\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "mechanics",
+          "include": [
+            "mechanics"
+          ]
+        },
+        "pubmed": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业非生物医学检索重点，PubMed 暂不启用。"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "mechanics"
+        },
+        "ieee": {
+          "enabled": true,
+          "query": "mechanics",
+          "note": "IEEE Xplore 需配置 IEEE_API_KEY；未配置时自动跳过。"
+        }
+      }
+    },
+    "0803": {
+      "sources": {
+        "arxiv": {
+          "enabled": true,
+          "query": "all:\"optical engineering\""
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"optical engineering\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "optical engineering",
+          "include": [
+            "optical"
+          ]
+        },
+        "pubmed": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业非生物医学检索重点，PubMed 暂不启用。"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "optical engineering"
+        },
+        "ieee": {
+          "enabled": true,
+          "query": "optical engineering",
+          "note": "IEEE Xplore 需配置 IEEE_API_KEY；未配置时自动跳过。"
+        }
+      }
+    },
+    "0804": {
+      "sources": {
+        "arxiv": {
+          "enabled": true,
+          "query": "all:\"instrumentation science and technology\""
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"instrumentation science and technology\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "instrumentation science and technology",
+          "include": [
+            "instrumentation"
+          ]
+        },
+        "pubmed": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业非生物医学检索重点，PubMed 暂不启用。"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "instrumentation science and technology"
+        },
+        "ieee": {
+          "enabled": true,
+          "query": "instrumentation science and technology",
+          "note": "IEEE Xplore 需配置 IEEE_API_KEY；未配置时自动跳过。"
+        }
+      }
+    },
+    "0805": {
+      "sources": {
+        "arxiv": {
+          "enabled": true,
+          "query": "all:\"materials science and engineering\""
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"materials science and engineering\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "materials science and engineering",
+          "include": [
+            "materials"
+          ]
+        },
+        "pubmed": {
+          "enabled": true,
+          "query": "materials science and engineering"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "materials science and engineering"
+        },
+        "ieee": {
+          "enabled": true,
+          "query": "materials science and engineering",
+          "note": "IEEE Xplore 需配置 IEEE_API_KEY；未配置时自动跳过。"
+        }
+      }
+    },
+    "0806": {
+      "sources": {
+        "arxiv": {
+          "enabled": true,
+          "query": "all:\"metallurgical engineering\""
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"metallurgical engineering\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "metallurgical engineering",
+          "include": [
+            "metallurgical"
+          ]
+        },
+        "pubmed": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业非生物医学检索重点，PubMed 暂不启用。"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "metallurgical engineering"
+        },
+        "ieee": {
+          "enabled": true,
+          "query": "metallurgical engineering",
+          "note": "IEEE Xplore 需配置 IEEE_API_KEY；未配置时自动跳过。"
+        }
+      }
+    },
+    "0807": {
+      "sources": {
+        "arxiv": {
+          "enabled": true,
+          "query": "all:\"power engineering and engineering thermophysics\""
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"power engineering and engineering thermophysics\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "power engineering and engineering thermophysics",
+          "include": [
+            "power",
+            "thermophysics"
+          ]
+        },
+        "pubmed": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业非生物医学检索重点，PubMed 暂不启用。"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "power engineering and engineering thermophysics"
+        },
+        "ieee": {
+          "enabled": true,
+          "query": "power engineering and engineering thermophysics",
+          "note": "IEEE Xplore 需配置 IEEE_API_KEY；未配置时自动跳过。"
+        }
+      }
+    },
+    "0809": {
+      "sources": {
+        "arxiv": {
+          "enabled": true,
+          "query": "all:\"electronic science and technology\""
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"electronic science and technology\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "electronic science and technology",
+          "include": [
+            "electronic"
+          ]
+        },
+        "pubmed": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业非生物医学检索重点，PubMed 暂不启用。"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "electronic science and technology"
+        },
+        "ieee": {
+          "enabled": true,
+          "query": "electronic science and technology",
+          "note": "IEEE Xplore 需配置 IEEE_API_KEY；未配置时自动跳过。"
+        }
+      }
+    },
+    "0813": {
+      "sources": {
+        "arxiv": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业在 arXiv 的覆盖不足或术语易与工程泛词混淆，由 Semantic Scholar、OpenAlex、Crossref 等来源补足。"
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"architecture\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "architecture",
+          "include": [
+            "architecture"
+          ]
+        },
+        "pubmed": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业非生物医学检索重点，PubMed 暂不启用。"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "architecture"
+        },
+        "ieee": {
+          "enabled": true,
+          "query": "architecture",
+          "note": "IEEE Xplore 需配置 IEEE_API_KEY；未配置时自动跳过。"
+        }
+      }
+    },
+    "0815": {
+      "sources": {
+        "arxiv": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业在 arXiv 的覆盖不足或术语易与工程泛词混淆，由 Semantic Scholar、OpenAlex、Crossref 等来源补足。"
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"hydraulic engineering\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "hydraulic engineering",
+          "include": [
+            "hydraulic"
+          ]
+        },
+        "pubmed": {
+          "enabled": true,
+          "query": "hydraulic engineering"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "hydraulic engineering"
+        },
+        "ieee": {
+          "enabled": true,
+          "query": "hydraulic engineering",
+          "note": "IEEE Xplore 需配置 IEEE_API_KEY；未配置时自动跳过。"
+        }
+      }
+    },
+    "0817": {
+      "sources": {
+        "arxiv": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业在 arXiv 的覆盖不足或术语易与工程泛词混淆，由 Semantic Scholar、OpenAlex、Crossref 等来源补足。"
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"chemical engineering and technology\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "chemical engineering and technology",
+          "include": [
+            "chemical"
+          ]
+        },
+        "pubmed": {
+          "enabled": true,
+          "query": "chemical engineering and technology"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "chemical engineering and technology"
+        },
+        "ieee": {
+          "enabled": true,
+          "query": "chemical engineering and technology",
+          "note": "IEEE Xplore 需配置 IEEE_API_KEY；未配置时自动跳过。"
+        }
+      }
+    },
+    "0818": {
+      "sources": {
+        "arxiv": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业在 arXiv 的覆盖不足或术语易与工程泛词混淆，由 Semantic Scholar、OpenAlex、Crossref 等来源补足。"
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"geological resources and geological engineering\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "geological resources and geological engineering",
+          "include": [
+            "geological",
+            "resources"
+          ]
+        },
+        "pubmed": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业非生物医学检索重点，PubMed 暂不启用。"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "geological resources and geological engineering"
+        },
+        "ieee": {
+          "enabled": true,
+          "query": "geological resources and geological engineering",
+          "note": "IEEE Xplore 需配置 IEEE_API_KEY；未配置时自动跳过。"
+        }
+      }
+    },
+    "0819": {
+      "sources": {
+        "arxiv": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业在 arXiv 的覆盖不足或术语易与工程泛词混淆，由 Semantic Scholar、OpenAlex、Crossref 等来源补足。"
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"mining engineering\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "mining engineering",
+          "include": [
+            "mining"
+          ]
+        },
+        "pubmed": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业非生物医学检索重点，PubMed 暂不启用。"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "mining engineering"
+        },
+        "ieee": {
+          "enabled": true,
+          "query": "mining engineering",
+          "note": "IEEE Xplore 需配置 IEEE_API_KEY；未配置时自动跳过。"
+        }
+      }
+    },
+    "0820": {
+      "sources": {
+        "arxiv": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业在 arXiv 的覆盖不足或术语易与工程泛词混淆，由 Semantic Scholar、OpenAlex、Crossref 等来源补足。"
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"oil and gas engineering\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "oil and gas engineering",
+          "include": [
+            "oil and gas engineering"
+          ]
+        },
+        "pubmed": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业非生物医学检索重点，PubMed 暂不启用。"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "oil and gas engineering"
+        },
+        "ieee": {
+          "enabled": true,
+          "query": "oil and gas engineering",
+          "note": "IEEE Xplore 需配置 IEEE_API_KEY；未配置时自动跳过。"
+        }
+      }
+    },
+    "0821": {
+      "sources": {
+        "arxiv": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业在 arXiv 的覆盖不足或术语易与工程泛词混淆，由 Semantic Scholar、OpenAlex、Crossref 等来源补足。"
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"textile science and engineering\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "textile science and engineering",
+          "include": [
+            "textile"
+          ]
+        },
+        "pubmed": {
+          "enabled": true,
+          "query": "textile science and engineering"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "textile science and engineering"
+        },
+        "ieee": {
+          "enabled": true,
+          "query": "textile science and engineering",
+          "note": "IEEE Xplore 需配置 IEEE_API_KEY；未配置时自动跳过。"
+        }
+      }
+    },
+    "0822": {
+      "sources": {
+        "arxiv": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业在 arXiv 的覆盖不足或术语易与工程泛词混淆，由 Semantic Scholar、OpenAlex、Crossref 等来源补足。"
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"light industry technology and engineering\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "light industry technology and engineering",
+          "include": [
+            "light",
+            "industry"
+          ]
+        },
+        "pubmed": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业非生物医学检索重点，PubMed 暂不启用。"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "light industry technology and engineering"
+        },
+        "ieee": {
+          "enabled": true,
+          "query": "light industry technology and engineering",
+          "note": "IEEE Xplore 需配置 IEEE_API_KEY；未配置时自动跳过。"
+        }
+      }
+    },
+    "0823": {
+      "sources": {
+        "arxiv": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业在 arXiv 的覆盖不足或术语易与工程泛词混淆，由 Semantic Scholar、OpenAlex、Crossref 等来源补足。"
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"transportation engineering\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "transportation engineering",
+          "include": [
+            "transportation"
+          ]
+        },
+        "pubmed": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业非生物医学检索重点，PubMed 暂不启用。"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "transportation engineering"
+        },
+        "ieee": {
+          "enabled": true,
+          "query": "transportation engineering",
+          "note": "IEEE Xplore 需配置 IEEE_API_KEY；未配置时自动跳过。"
+        }
+      }
+    },
+    "0824": {
+      "sources": {
+        "arxiv": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业在 arXiv 的覆盖不足或术语易与工程泛词混淆，由 Semantic Scholar、OpenAlex、Crossref 等来源补足。"
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"naval architecture and ocean engineering\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "naval architecture and ocean engineering",
+          "include": [
+            "naval",
+            "architecture",
+            "ocean"
+          ]
+        },
+        "pubmed": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业非生物医学检索重点，PubMed 暂不启用。"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "naval architecture and ocean engineering"
+        },
+        "ieee": {
+          "enabled": true,
+          "query": "naval architecture and ocean engineering",
+          "note": "IEEE Xplore 需配置 IEEE_API_KEY；未配置时自动跳过。"
+        }
+      }
+    },
+    "0825": {
+      "sources": {
+        "arxiv": {
+          "enabled": true,
+          "query": "all:\"aerospace science and technology\""
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"aerospace science and technology\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "aerospace science and technology",
+          "include": [
+            "aerospace"
+          ]
+        },
+        "pubmed": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业非生物医学检索重点，PubMed 暂不启用。"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "aerospace science and technology"
+        },
+        "ieee": {
+          "enabled": true,
+          "query": "aerospace science and technology",
+          "note": "IEEE Xplore 需配置 IEEE_API_KEY；未配置时自动跳过。"
+        }
+      }
+    },
+    "0826": {
+      "sources": {
+        "arxiv": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业在 arXiv 的覆盖不足或术语易与工程泛词混淆，由 Semantic Scholar、OpenAlex、Crossref 等来源补足。"
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"ordnance science and technology\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "ordnance science and technology",
+          "include": [
+            "ordnance"
+          ]
+        },
+        "pubmed": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业非生物医学检索重点，PubMed 暂不启用。"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "ordnance science and technology"
+        },
+        "ieee": {
+          "enabled": true,
+          "query": "ordnance science and technology",
+          "note": "IEEE Xplore 需配置 IEEE_API_KEY；未配置时自动跳过。"
+        }
+      }
+    },
+    "0827": {
+      "sources": {
+        "arxiv": {
+          "enabled": true,
+          "query": "all:\"nuclear science and technology\""
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"nuclear science and technology\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "nuclear science and technology",
+          "include": [
+            "nuclear"
+          ]
+        },
+        "pubmed": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业非生物医学检索重点，PubMed 暂不启用。"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "nuclear science and technology"
+        },
+        "ieee": {
+          "enabled": true,
+          "query": "nuclear science and technology",
+          "note": "IEEE Xplore 需配置 IEEE_API_KEY；未配置时自动跳过。"
+        }
+      }
+    },
+    "0828": {
+      "sources": {
+        "arxiv": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业在 arXiv 的覆盖不足或术语易与工程泛词混淆，由 Semantic Scholar、OpenAlex、Crossref 等来源补足。"
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"agricultural engineering\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "agricultural engineering",
+          "include": [
+            "agricultural"
+          ]
+        },
+        "pubmed": {
+          "enabled": true,
+          "query": "agricultural engineering"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "agricultural engineering"
+        },
+        "ieee": {
+          "enabled": true,
+          "query": "agricultural engineering",
+          "note": "IEEE Xplore 需配置 IEEE_API_KEY；未配置时自动跳过。"
+        }
+      }
+    },
+    "0829": {
+      "sources": {
+        "arxiv": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业在 arXiv 的覆盖不足或术语易与工程泛词混淆，由 Semantic Scholar、OpenAlex、Crossref 等来源补足。"
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"forestry engineering\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "forestry engineering",
+          "include": [
+            "forestry"
+          ]
+        },
+        "pubmed": {
+          "enabled": true,
+          "query": "forestry engineering"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "forestry engineering"
+        },
+        "ieee": {
+          "enabled": true,
+          "query": "forestry engineering",
+          "note": "IEEE Xplore 需配置 IEEE_API_KEY；未配置时自动跳过。"
+        }
+      }
+    },
+    "0830": {
+      "sources": {
+        "arxiv": {
+          "enabled": true,
+          "query": "all:\"environmental science and engineering\""
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"environmental science and engineering\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "environmental science and engineering",
+          "include": [
+            "environmental"
+          ]
+        },
+        "pubmed": {
+          "enabled": true,
+          "query": "environmental science and engineering"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "environmental science and engineering"
+        },
+        "ieee": {
+          "enabled": true,
+          "query": "environmental science and engineering",
+          "note": "IEEE Xplore 需配置 IEEE_API_KEY；未配置时自动跳过。"
+        }
+      }
+    },
+    "0831": {
+      "sources": {
+        "arxiv": {
+          "enabled": true,
+          "query": "all:\"biomedical engineering\""
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"biomedical engineering\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "biomedical engineering",
+          "include": [
+            "biomedical"
+          ]
+        },
+        "pubmed": {
+          "enabled": true,
+          "query": "biomedical engineering"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "biomedical engineering"
+        },
+        "ieee": {
+          "enabled": true,
+          "query": "biomedical engineering",
+          "note": "IEEE Xplore 需配置 IEEE_API_KEY；未配置时自动跳过。"
+        }
+      }
+    },
+    "0832": {
+      "sources": {
+        "arxiv": {
+          "enabled": true,
+          "query": "all:\"food science and engineering\""
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"food science and engineering\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "food science and engineering",
+          "include": [
+            "food science and engineering"
+          ]
+        },
+        "pubmed": {
+          "enabled": true,
+          "query": "food science and engineering"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "food science and engineering"
+        },
+        "ieee": {
+          "enabled": true,
+          "query": "food science and engineering",
+          "note": "IEEE Xplore 需配置 IEEE_API_KEY；未配置时自动跳过。"
+        }
+      }
+    },
+    "0833": {
+      "sources": {
+        "arxiv": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业在 arXiv 的覆盖不足或术语易与工程泛词混淆，由 Semantic Scholar、OpenAlex、Crossref 等来源补足。"
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"urban and rural planning\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "urban and rural planning",
+          "include": [
+            "urban",
+            "rural",
+            "planning"
+          ]
+        },
+        "pubmed": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业非生物医学检索重点，PubMed 暂不启用。"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "urban and rural planning"
+        },
+        "ieee": {
+          "enabled": true,
+          "query": "urban and rural planning",
+          "note": "IEEE Xplore 需配置 IEEE_API_KEY；未配置时自动跳过。"
+        }
+      }
+    },
+    "0835": {
+      "sources": {
+        "arxiv": {
+          "enabled": true,
+          "query": "all:\"software engineering\""
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"software engineering\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "software engineering",
+          "include": [
+            "software"
+          ]
+        },
+        "pubmed": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业非生物医学检索重点，PubMed 暂不启用。"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "software engineering"
+        },
+        "ieee": {
+          "enabled": true,
+          "query": "software engineering",
+          "note": "IEEE Xplore 需配置 IEEE_API_KEY；未配置时自动跳过。"
+        }
+      }
+    },
+    "0836": {
+      "sources": {
+        "arxiv": {
+          "enabled": true,
+          "query": "all:\"bioengineering\""
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"bioengineering\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "bioengineering",
+          "include": [
+            "bioengineering"
+          ]
+        },
+        "pubmed": {
+          "enabled": true,
+          "query": "bioengineering"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "bioengineering"
+        },
+        "ieee": {
+          "enabled": true,
+          "query": "bioengineering",
+          "note": "IEEE Xplore 需配置 IEEE_API_KEY；未配置时自动跳过。"
+        }
+      }
+    },
+    "0837": {
+      "sources": {
+        "arxiv": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业在 arXiv 的覆盖不足或术语易与工程泛词混淆，由 Semantic Scholar、OpenAlex、Crossref 等来源补足。"
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"safety science and engineering\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "safety science and engineering",
+          "include": [
+            "safety"
+          ]
+        },
+        "pubmed": {
+          "enabled": true,
+          "query": "safety science and engineering"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "safety science and engineering"
+        },
+        "ieee": {
+          "enabled": true,
+          "query": "safety science and engineering",
+          "note": "IEEE Xplore 需配置 IEEE_API_KEY；未配置时自动跳过。"
+        }
+      }
+    },
+    "0838": {
+      "sources": {
+        "arxiv": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业在 arXiv 的覆盖不足或术语易与工程泛词混淆，由 Semantic Scholar、OpenAlex、Crossref 等来源补足。"
+        },
+        "openalex": {
+          "enabled": true,
+          "query": "title_and_abstract.search:\"public security technology\""
+        },
+        "crossref": {
+          "enabled": true,
+          "query": "public security technology",
+          "include": [
+            "public",
+            "security"
+          ]
+        },
+        "pubmed": {
+          "enabled": false,
+          "query": "",
+          "note": "该专业非生物医学检索重点，PubMed 暂不启用。"
+        },
+        "semantic": {
+          "enabled": true,
+          "query": "public security technology"
+        },
+        "ieee": {
+          "enabled": true,
+          "query": "public security technology",
+          "note": "IEEE Xplore 需配置 IEEE_API_KEY；未配置时自动跳过。"
+        }
+      }
     }
   }
 }

@@ -836,7 +836,7 @@
       "id": "sustech",
       "name": "南方科技大学",
       "enName": null,
-      "motto": null,
+      "motto": "明德求是、日新自强",
       "location": null,
       "inRotation": true,
       "disciplineLevel": null,
@@ -847,8 +847,13 @@
       "colorCalibrated": false,
       "intro": "南方科技大学未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 20。",
       "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.sustech.edu.cn/"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「南方科技大学」。依此补学校官网 https://www.sustech.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.sustech.edu.cn/zh/about.html（原文：“践行“明德求是、日新自强”的校训精神”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 20,
         "percentile": null,
@@ -1069,7 +1074,7 @@
       "id": "fzu",
       "name": "福州大学",
       "enName": null,
-      "motto": null,
+      "motto": "明德至诚，博学远志",
       "location": null,
       "inRotation": true,
       "disciplineLevel": null,
@@ -1080,8 +1085,13 @@
       "colorCalibrated": false,
       "intro": "福州大学未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 27。",
       "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.fzu.edu.cn/"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「福州大学」。依此补学校官网 https://www.fzu.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.fzu.edu.cn/xxgk/xxzc.htm（原文：“第一百一十六条 学校校训是“明德至诚，博学远志””）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 27,
         "percentile": null,
@@ -1524,7 +1534,7 @@
       "id": "cust",
       "name": "长春理工大学",
       "enName": null,
-      "motto": null,
+      "motto": "明德、博学、求是、创新",
       "location": null,
       "inRotation": true,
       "disciplineLevel": null,
@@ -1535,8 +1545,13 @@
       "colorCalibrated": false,
       "intro": "长春理工大学未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 40。",
       "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.cust.edu.cn/"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「长春理工大学」。依此补学校官网 https://www.cust.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.cust.edu.cn/xxgk2026/xxjj2026/index.htm（原文：“在“明德、博学、求是、创新”的校训……引领下”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 40,
         "percentile": null,

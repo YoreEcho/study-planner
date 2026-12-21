@@ -85,13 +85,15 @@ describe('滚轮日期 / 时间选择器契约', () => {
     ],
     ['src/components/ScheduleImport.tsx', /<WheelSelectField[\s\S]*?title="选择星期"/]
   ]
-  it('专业、院校、学期、提醒与编辑表单等全部改为统一的滚轮下拉', () => {
+  it('专业改为可搜索选择器，院校、学期、提醒与编辑表单等保持统一的滚轮下拉', () => {
     for (const [file, pattern] of selectSites) {
       expect(stripComments(read(file)), file).toMatch(pattern)
     }
     const settings = stripComments(read('src/components/SettingsView.tsx'))
-    // 当前专业 / 所在学校 / 提醒提前量 / 课程提醒提前量 / 提醒声音 / 节假日性质 / 调休生效星期
-    expect(settings.match(/<SettingWheelSelect\b/g)?.length).toBe(7)
+    // V5.2：当前专业使用支持代码/名称模糊检索的 DisciplinePicker（居中弹窗内检索，不使用滚轮）；
+    // 所在学校 / 提醒提前量 / 课程提醒提前量 / 提醒声音 / 节假日性质 / 调休生效星期仍走滚轮。
+    expect(settings.match(/<SettingWheelSelect\b/g)?.length).toBe(6)
+    expect(settings).toContain('<DisciplinePicker')
     expect(settings).toContain('<WheelSelectField')
   })
 

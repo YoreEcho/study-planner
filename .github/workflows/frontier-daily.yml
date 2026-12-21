@@ -1,10 +1,10 @@
 # 每日自动更新「前沿动态」数据源（无需人工导入）。
 #
-# 流程：从 arXiv 拉取近期元数据 → 仅在有新增时写入新批次 → 生成并校验公开 feed →
+# 流程：从 arXiv / OpenAlex / Crossref / PubMed / Semantic Scholar（可选 IEEE Xplore）多源拉取近期元数据（标题过滤+按专业限额+跨源去重）→ 仅在有新增时写入新批次 → 生成并校验公开 feed →
 # 跑全量测试/构建 → 仅提交数据文件并推送到 main。客户端轮询 public/frontier-feed.json。
 #
 # 时间：UTC 21:23 = Asia/Shanghai 次日 05:23（arXiv 每日提交之后、早间用户打开应用之前）。
-# 失败策略：任何一步失败都非零退出，不提交、不覆盖线上 feed；客户端自动回退到本地缓存/内置数据。
+# 失败策略：单个来源/专业请求失败会跳过并用其余来源继续，全部失败或无可用新内容才非零退出；校验/测试/构建任一步失败都不提交、不覆盖线上 feed；客户端自动回退到本地缓存/内置数据。
 name: Daily frontier update
 
 on:
@@ -43,6 +43,10 @@ jobs:
       - name: Fetch daily frontier metadata
         # 仅当有新增条目时写入 src/data/frontier-updates/<edition>.json；
         # 失败不会写入任何文件，旧批次/旧 feed 保持不变。
+        env:
+          # 两个密钥都只从 GitHub Secrets 注入；未配置时对应来源自然停用，不阻塞其余来源。
+          SEMANTIC_SCHOLAR_API_KEY: ${{ secrets.SEMANTIC_SCHOLAR_API_KEY }}
+          IEEE_API_KEY: ${{ secrets.IEEE_API_KEY }}
         run: npm run update:frontier-daily
 
       - name: Generate public feed

@@ -37,6 +37,7 @@ import type {
   Weekday
 } from './types'
 import type { OnlineState } from './lib/frontierFeed'
+import type { WidgetDockLayout } from './lib/widgetDock'
 
 /** preload 暴露的 window.api 形状 */
 export interface ElectronApi {
@@ -365,6 +366,14 @@ export const uiGetPrefs = (): Promise<UiPrefs> => invokeTyped<UiPrefs>('ui:getPr
 export const uiSetPrefs = (partial: Partial<UiPrefs>): Promise<UiPrefs> =>
   invokeTyped<UiPrefs>('ui:setPrefs', partial)
 
+/** 读取系统明暗的当前真实值（来自主进程 nativeTheme，避免 Windows 下 matchMedia 旧值） */
+export const themeGetSystem = (): Promise<boolean> => invokeTyped<boolean>('theme:getSystem')
+
+/** 订阅系统明暗变化：主进程 nativeTheme.updated → 主窗口与挂件同步 */
+export function onSystemThemeChanged(callback: (dark: boolean) => void): () => void {
+  return api().on('theme:changed', (payload) => callback(Boolean(payload)))
+}
+
 // ===== V4.1 · 桌面挂件 widget:*（10 个）=====
 
 /** 显示桌面挂件（懒建→ 显示） */
@@ -424,12 +433,19 @@ export const widgetNotifyRefresh = (): Promise<void> => invokeTyped<void>('widge
  *   `getZoomFactor()` 换算成窗口高度。缺省时主进程沿用上次实测值。
  *   ⚠️ 不要再在主进程侧按「模块数」猜高度 —— 那是 N1 裁切的根因。
  */
-export const widgetAutoFit = (contentH?: number): Promise<void> =>
-  invokeTyped<void>('widget:autoFit', { contentH })
+export const widgetAutoFit = (contentH?: number, holdDock?: boolean): Promise<void> =>
+  invokeTyped<void>('widget:autoFit', { contentH, holdDock })
 
-/** 订阅「数据变更 → 重拉」（M→R：widget:refresh） */
-export function onWidgetRefresh(callback: () => void): () => void {
-  return api().on('widget:refresh', () => callback())
+/**
+ * 订阅「数据变更 → 重拉」（M→R：widget:refresh）。
+ * V5.3：payload 可选携带 `{ dock, peek }`，停靠布局变化时也会走这条既有通道，
+ * 不新增白名单频率通道；老调用方不关心 payload 仍可传无参回调。
+ */
+export function onWidgetRefresh(callback: (layout?: WidgetDockLayout) => void): () => void {
+  return api().on('widget:refresh', (payload) => {
+    const p = payload as Partial<WidgetDockLayout> | null | undefined
+    callback({ dock: p?.dock ?? null, peek: p?.peek === true })
+  })
 }
 
 /**

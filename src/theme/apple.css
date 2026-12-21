@@ -493,8 +493,12 @@ html[data-reduce-transparency] .v3-titlebar {
   padding: 10px;
   font-size: 11px;
   line-height: 1.55;
-  color: var(--muted);
+  color: var(--ink-2); /* 侧栏底 #EAEAEF 上 --muted 只有 4.23:1 */
   border-top: 1px solid var(--set-hair);
+}
+.settings-dialog .set-nav .grp,
+.settings-dialog .set-nav .nav-item:not(.active) .cnt {
+  color: var(--ink-2);
 }
 
 /* --- 内容面：浅灰底 + 白色分组卡 + 22px pane 标题 --- */
@@ -870,7 +874,7 @@ html[data-reduce-transparency] .v3-titlebar {
   background: var(--apple-fill);
 }
 .tt-empty-text { font-size: var(--fs-sm); color: var(--ink-2); }
-.cd-empty { padding: 8px 2px 2px; }
+.cd-wrap .cd-empty { grid-column: 1 / -1; padding: 8px 2px 2px; }
 .cd-empty-title { font-size: var(--fs-md); font-weight: 600; color: var(--ink-2); }
 .cd-empty-desc { margin-top: 2px; font-size: var(--fs-sm); color: var(--muted); line-height: 1.55; }
 
@@ -908,13 +912,9 @@ html[data-reduce-transparency] .v3-titlebar {
 .sched-add-row:hover { border-color: var(--brand); background: var(--brand-tint); }
 .sched-add-row:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 
-/* 倒计日：添加行吸底，中间的空白成为「列表还能长」的暗示，而不是卡片漏了一块。
-   高度链必须是 .card-bd(定高) → .cd-root(100%) → .cd-wrap(flex:1) → .cd-add(margin-top:auto)；
-   旧写法直接给 .cd-wrap 设 min-height:100%，但它的父级是高度 auto 的匿名 Box，
-   百分比 min-height 在 auto 容器上不生效，按钮因此停在半空（实测差 91px）。 */
-.card-bd .cd-root { height: 100%; display: flex; flex-direction: column; min-height: 0; }
-.card-bd .cd-root > .cd-wrap { flex: 1 1 auto; min-height: 0; }
-.cd-wrap .cd-add { margin-top: auto; }
+/* 倒计日 V5.7：列表按内容自适应高度，不再强制撑满 card-bd；条目超过可用高度时由
+   .card-bd 滚动，底部「管理重要日子」入口跟在网格后。旧版「添加行吸底」已移除，添加入口在卡片标题栏。 */
+.card-bd .cd-root { display: flex; flex-direction: column; }
 
 
 /* ============================================================================
@@ -1531,7 +1531,7 @@ html[data-reduce-transparency] .v3-titlebar {
   padding: 1px 6px;
   border-radius: 4px;
   background: rgba(163, 112, 42, .09);
-  color: #a3702a;
+  color: var(--warn-fg);
   font-size: 10.5px;
   line-height: 1.4;
   white-space: nowrap;

@@ -5,6 +5,8 @@
  */
 
 // ===== 基础 =====
+import type { WidgetDockSide } from './lib/widgetDock'
+
 export type Weekday = 1 | 2 | 3 | 4 | 5 | 6 | 7 // 1=周一 … 7=周日
 export type EntryType = 'course' | 'exam' | 'study' | 'custom'
 export type EntrySource = 'manual' | 'doc-import' | 'schedule-import'
@@ -62,11 +64,16 @@ export interface Quote {
 }
 
 // ===== 重要日子倒计日（增量 v1.1）=====
+/** 重要日子的类别：task=要冲刺/完成的任务，event=寒假、生日等生活日子（不报警） */
+export type ImportantDayKind = 'task' | 'event'
+
 export interface ImportantDay {
   id: string
   name: string // 如 '四级考试'
   date: string // 'YYYY-MM-DD'
   repeatYearly: boolean // true=按未来最近周年日计算
+  /** V5.7：可选仅为兼容旧数据；缺省时由 resolveImportantDayKind 按名称推断 */
+  kind?: ImportantDayKind
   createdAt: string
 }
 
@@ -112,6 +119,8 @@ export interface Settings {
 
 /** 配色方案：follow=跟随今日院校标准色；fixed=固定手选色卡 */
 export type ColorMode = 'follow' | 'fixed'
+/** 界面明暗主题；默认 light（保留既有外观），system 跟随操作系统 */
+export type ThemeMode = 'light' | 'dark' | 'system'
 
 /** 固定色卡（来自设计稿 .sw-card 的 data-* 四值；用于 colorMode==='fixed' 时注入 CSS 变量） */
 export interface UiColorCard {
@@ -158,6 +167,8 @@ export interface UiPrefs {
   // —— 外观 · 配色方案 ——
   colorMode: ColorMode // 默认 'follow'
   fixedColor: UiColorCard | null // 默认 null；colorMode==='fixed' 时生效
+  // —— 外观 · 明暗主题（与品牌配色正交） ——
+  themeMode: ThemeMode // 默认 'light'；可在设置或标题栏即时切换
 
   // —— 外观 · 卡片与背景（4 个滑块） ——
   cardAlpha: number // 卡片不透明度 %   min60 max100 默认92 step1
@@ -233,6 +244,11 @@ export interface UiPrefs {
   widgetPos: WidgetBounds | null
   /** 挂件是否处于折叠态（决定窗口高度 420 ↔ 56） */
   widgetCollapsed: boolean
+  /**
+   * V5.3：贴边方向；null = 自由悬浮卡片。
+   * 贴边时 widgetPos 仍是 320×展开高 卡片锚点，actual rail/peek 矩形由主进程实时推导。
+   */
+  widgetDock?: WidgetDockSide | null
   /** 挂件总开关（设置页「常规」区；false = 托盘菜单项禁用且不自动显示） */
   widgetEnabled: boolean
   /** 挂件三模块显示勾选；默认全开。关闭的模块**整块不渲染**。 */

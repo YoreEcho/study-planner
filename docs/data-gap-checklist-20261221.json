@@ -1,0 +1,1740 @@
+{
+  "generatedAt": "2026-12-20T21:41:19.612Z",
+  "catalogVersion": "2026.12-r1",
+  "scope": "2022 研究生教育学科专业目录中的 07 理学、08 工学，以及交叉学科中已启用的 1401/1404/1405/1406；共 56 个一级学科。不包含专业学位类别、目录外 annually-approved programs, or 1402/1403/1407.",
+  "totals": {
+    "disciplines": 56,
+    "withLibrary": 9,
+    "withoutLibrary": 47,
+    "universitiesInExistingLibraries": 445,
+    "universityCount": 445,
+    "fieldDirectionCount": 54,
+    "unverifiedRecords": 412,
+    "emptyStrengths": 264,
+    "emptyLinks": 4,
+    "missingMotto": 66,
+    "missingEnName": 41,
+    "missingBrand": 44,
+    "incompleteBrand": 262,
+    "colorSourceEmpty": 206,
+    "colorUncalibrated": 381,
+    "missingDisciplineLevel": 126,
+    "missingQsRank": 314,
+    "missingRuankeRank": 74
+  },
+  "rows": [
+    {
+      "code": "0810",
+      "name": "信息与通信工程",
+      "majorName": "通信工程",
+      "majorCode": "080703",
+      "hasLibrary": true,
+      "universityCount": 51,
+      "staticDirectionCount": 6,
+      "updateCount": 8,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": true,
+      "hasMajorMapping": true,
+      "audit": {
+        "universityCount": 51,
+        "fieldDirectionCount": 6,
+        "sourceMissingKeys": [],
+        "topLevelNonEmpty": {
+          "version": true,
+          "updatedAt": true,
+          "source": true,
+          "fieldNotes": true,
+          "displayRules": true,
+          "scope": true,
+          "discipline": true
+        },
+        "unverifiedRecords": 41,
+        "emptyStrengths": 0,
+        "emptyLinks": 0,
+        "missingMotto": 4,
+        "missingEnName": 0,
+        "missingBrand": 0,
+        "incompleteBrand": 30,
+        "colorSourceEmpty": 15,
+        "colorUncalibrated": 41,
+        "missingDisciplineLevel": 3,
+        "missingQsRank": 32,
+        "missingRuankeRank": 8
+      },
+      "gaps": [
+        "41 校含待核实/占位文字",
+        "4 校校训为空",
+        "30 校品牌色四色不全",
+        "15 校缺色值来源",
+        "3 校学科评估为空",
+        "8 校无软科名次",
+        "32 校无 QS 名次"
+      ]
+    },
+    {
+      "code": "0812",
+      "name": "计算机科学与技术",
+      "majorName": "计算机科学与技术",
+      "majorCode": "080901",
+      "hasLibrary": true,
+      "universityCount": 51,
+      "staticDirectionCount": 6,
+      "updateCount": 6,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": true,
+      "hasMajorMapping": true,
+      "audit": {
+        "universityCount": 51,
+        "fieldDirectionCount": 6,
+        "sourceMissingKeys": [],
+        "topLevelNonEmpty": {
+          "version": true,
+          "updatedAt": true,
+          "source": true,
+          "fieldNotes": true,
+          "displayRules": true,
+          "scope": true,
+          "discipline": true
+        },
+        "unverifiedRecords": 42,
+        "emptyStrengths": 0,
+        "emptyLinks": 0,
+        "missingMotto": 3,
+        "missingEnName": 0,
+        "missingBrand": 0,
+        "incompleteBrand": 28,
+        "colorSourceEmpty": 23,
+        "colorUncalibrated": 41,
+        "missingDisciplineLevel": 3,
+        "missingQsRank": 30,
+        "missingRuankeRank": 15
+      },
+      "gaps": [
+        "42 校含待核实/占位文字",
+        "3 校校训为空",
+        "28 校品牌色四色不全",
+        "23 校缺色值来源",
+        "3 校学科评估为空",
+        "15 校无软科名次",
+        "30 校无 QS 名次"
+      ]
+    },
+    {
+      "code": "0839",
+      "name": "网络空间安全",
+      "majorName": "信息安全",
+      "majorCode": "080904K",
+      "hasLibrary": true,
+      "universityCount": 50,
+      "staticDirectionCount": 6,
+      "updateCount": 7,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": true,
+      "hasMajorMapping": true,
+      "audit": {
+        "universityCount": 50,
+        "fieldDirectionCount": 6,
+        "sourceMissingKeys": [],
+        "topLevelNonEmpty": {
+          "version": true,
+          "updatedAt": true,
+          "source": true,
+          "fieldNotes": true,
+          "displayRules": true,
+          "scope": true,
+          "discipline": true
+        },
+        "unverifiedRecords": 39,
+        "emptyStrengths": 0,
+        "emptyLinks": 0,
+        "missingMotto": 3,
+        "missingEnName": 0,
+        "missingBrand": 0,
+        "incompleteBrand": 29,
+        "colorSourceEmpty": 21,
+        "colorUncalibrated": 41,
+        "missingDisciplineLevel": 50,
+        "missingQsRank": 33,
+        "missingRuankeRank": 21
+      },
+      "gaps": [
+        "39 校含待核实/占位文字",
+        "3 校校训为空",
+        "29 校品牌色四色不全",
+        "21 校缺色值来源",
+        "50 校学科评估为空",
+        "21 校无软科名次",
+        "33 校无 QS 名次"
+      ]
+    },
+    {
+      "code": "0816",
+      "name": "测绘科学与技术",
+      "majorName": "测绘工程",
+      "majorCode": "081201",
+      "hasLibrary": true,
+      "universityCount": 50,
+      "staticDirectionCount": 6,
+      "updateCount": 6,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": true,
+      "hasMajorMapping": true,
+      "audit": {
+        "universityCount": 50,
+        "fieldDirectionCount": 6,
+        "sourceMissingKeys": [],
+        "topLevelNonEmpty": {
+          "version": true,
+          "updatedAt": true,
+          "source": true,
+          "fieldNotes": true,
+          "displayRules": true,
+          "scope": true,
+          "discipline": true
+        },
+        "unverifiedRecords": 47,
+        "emptyStrengths": 22,
+        "emptyLinks": 1,
+        "missingMotto": 24,
+        "missingEnName": 0,
+        "missingBrand": 0,
+        "incompleteBrand": 48,
+        "colorSourceEmpty": 23,
+        "colorUncalibrated": 50,
+        "missingDisciplineLevel": 14,
+        "missingQsRank": 46,
+        "missingRuankeRank": 25
+      },
+      "gaps": [
+        "47 校含待核实/占位文字",
+        "22 校优势方向为空",
+        "1 校官方链接为空",
+        "24 校校训为空",
+        "48 校品牌色四色不全",
+        "23 校缺色值来源",
+        "14 校学科评估为空",
+        "25 校无软科名次",
+        "46 校无 QS 名次"
+      ]
+    },
+    {
+      "code": "0808",
+      "name": "电气工程",
+      "majorName": "电气工程及其自动化",
+      "majorCode": "080601",
+      "hasLibrary": true,
+      "universityCount": 51,
+      "staticDirectionCount": 6,
+      "updateCount": 6,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": true,
+      "hasMajorMapping": true,
+      "audit": {
+        "universityCount": 51,
+        "fieldDirectionCount": 6,
+        "sourceMissingKeys": [],
+        "topLevelNonEmpty": {
+          "version": true,
+          "updatedAt": true,
+          "source": true,
+          "fieldNotes": true,
+          "displayRules": true,
+          "scope": true,
+          "discipline": true
+        },
+        "unverifiedRecords": 51,
+        "emptyStrengths": 51,
+        "emptyLinks": 2,
+        "missingMotto": 11,
+        "missingEnName": 10,
+        "missingBrand": 12,
+        "incompleteBrand": 26,
+        "colorSourceEmpty": 27,
+        "colorUncalibrated": 44,
+        "missingDisciplineLevel": 9,
+        "missingQsRank": 38,
+        "missingRuankeRank": 2
+      },
+      "gaps": [
+        "51 校含待核实/占位文字",
+        "51 校优势方向为空",
+        "2 校官方链接为空",
+        "11 校校训为空",
+        "10 校英文名为空",
+        "12 校缺官方品牌色",
+        "26 校品牌色四色不全",
+        "27 校缺色值来源",
+        "9 校学科评估为空",
+        "2 校无软科名次",
+        "38 校无 QS 名次"
+      ]
+    },
+    {
+      "code": "0811",
+      "name": "控制科学与工程",
+      "majorName": "自动化",
+      "majorCode": "080801",
+      "hasLibrary": true,
+      "universityCount": 51,
+      "staticDirectionCount": 6,
+      "updateCount": 6,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": true,
+      "hasMajorMapping": true,
+      "audit": {
+        "universityCount": 51,
+        "fieldDirectionCount": 6,
+        "sourceMissingKeys": [],
+        "topLevelNonEmpty": {
+          "version": true,
+          "updatedAt": true,
+          "source": true,
+          "fieldNotes": true,
+          "displayRules": true,
+          "scope": true,
+          "discipline": true
+        },
+        "unverifiedRecords": 51,
+        "emptyStrengths": 51,
+        "emptyLinks": 0,
+        "missingMotto": 3,
+        "missingEnName": 9,
+        "missingBrand": 10,
+        "incompleteBrand": 22,
+        "colorSourceEmpty": 26,
+        "colorUncalibrated": 43,
+        "missingDisciplineLevel": 2,
+        "missingQsRank": 34,
+        "missingRuankeRank": 0
+      },
+      "gaps": [
+        "51 校含待核实/占位文字",
+        "51 校优势方向为空",
+        "3 校校训为空",
+        "9 校英文名为空",
+        "10 校缺官方品牌色",
+        "22 校品牌色四色不全",
+        "26 校缺色值来源",
+        "2 校学科评估为空",
+        "34 校无 QS 名次"
+      ]
+    },
+    {
+      "code": "1401",
+      "name": "集成电路科学与工程",
+      "majorName": "集成电路科学与工程",
+      "majorCode": "080704",
+      "hasLibrary": true,
+      "universityCount": 41,
+      "staticDirectionCount": 6,
+      "updateCount": 6,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": true,
+      "hasMajorMapping": true,
+      "audit": {
+        "universityCount": 41,
+        "fieldDirectionCount": 6,
+        "sourceMissingKeys": [],
+        "topLevelNonEmpty": {
+          "version": true,
+          "updatedAt": true,
+          "source": true,
+          "fieldNotes": true,
+          "displayRules": true,
+          "scope": true,
+          "discipline": true
+        },
+        "unverifiedRecords": 41,
+        "emptyStrengths": 40,
+        "emptyLinks": 0,
+        "missingMotto": 3,
+        "missingEnName": 3,
+        "missingBrand": 3,
+        "incompleteBrand": 22,
+        "colorSourceEmpty": 17,
+        "colorUncalibrated": 34,
+        "missingDisciplineLevel": 41,
+        "missingQsRank": 26,
+        "missingRuankeRank": 1
+      },
+      "gaps": [
+        "41 校含待核实/占位文字",
+        "40 校优势方向为空",
+        "3 校校训为空",
+        "3 校英文名为空",
+        "3 校缺官方品牌色",
+        "22 校品牌色四色不全",
+        "17 校缺色值来源",
+        "41 校学科评估为空",
+        "1 校无软科名次",
+        "26 校无 QS 名次"
+      ]
+    },
+    {
+      "code": "0802",
+      "name": "机械工程",
+      "majorName": "机械工程",
+      "majorCode": "080201",
+      "hasLibrary": true,
+      "universityCount": 50,
+      "staticDirectionCount": 6,
+      "updateCount": 3,
+      "enabledSources": [
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": true,
+      "hasMajorMapping": true,
+      "audit": {
+        "universityCount": 50,
+        "fieldDirectionCount": 6,
+        "sourceMissingKeys": [],
+        "topLevelNonEmpty": {
+          "version": true,
+          "updatedAt": true,
+          "source": true,
+          "fieldNotes": true,
+          "displayRules": true,
+          "scope": true,
+          "discipline": true
+        },
+        "unverifiedRecords": 50,
+        "emptyStrengths": 50,
+        "emptyLinks": 0,
+        "missingMotto": 5,
+        "missingEnName": 11,
+        "missingBrand": 11,
+        "incompleteBrand": 24,
+        "colorSourceEmpty": 26,
+        "colorUncalibrated": 43,
+        "missingDisciplineLevel": 3,
+        "missingQsRank": 35,
+        "missingRuankeRank": 2
+      },
+      "gaps": [
+        "50 校含待核实/占位文字",
+        "50 校优势方向为空",
+        "5 校校训为空",
+        "11 校英文名为空",
+        "11 校缺官方品牌色",
+        "24 校品牌色四色不全",
+        "26 校缺色值来源",
+        "3 校学科评估为空",
+        "2 校无软科名次",
+        "35 校无 QS 名次"
+      ]
+    },
+    {
+      "code": "0814",
+      "name": "土木工程",
+      "majorName": "土木工程",
+      "majorCode": "081001",
+      "hasLibrary": true,
+      "universityCount": 50,
+      "staticDirectionCount": 6,
+      "updateCount": 2,
+      "enabledSources": [
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": true,
+      "hasMajorMapping": true,
+      "audit": {
+        "universityCount": 50,
+        "fieldDirectionCount": 6,
+        "sourceMissingKeys": [],
+        "topLevelNonEmpty": {
+          "version": true,
+          "updatedAt": true,
+          "source": true,
+          "fieldNotes": true,
+          "displayRules": true,
+          "scope": true,
+          "discipline": true
+        },
+        "unverifiedRecords": 50,
+        "emptyStrengths": 50,
+        "emptyLinks": 1,
+        "missingMotto": 10,
+        "missingEnName": 8,
+        "missingBrand": 8,
+        "incompleteBrand": 33,
+        "colorSourceEmpty": 28,
+        "colorUncalibrated": 44,
+        "missingDisciplineLevel": 1,
+        "missingQsRank": 40,
+        "missingRuankeRank": 0
+      },
+      "gaps": [
+        "50 校含待核实/占位文字",
+        "50 校优势方向为空",
+        "1 校官方链接为空",
+        "10 校校训为空",
+        "8 校英文名为空",
+        "8 校缺官方品牌色",
+        "33 校品牌色四色不全",
+        "28 校缺色值来源",
+        "1 校学科评估为空",
+        "40 校无 QS 名次"
+      ]
+    },
+    {
+      "code": "0701",
+      "name": "数学",
+      "majorName": "数学",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0702",
+      "name": "物理学",
+      "majorName": "物理学",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "pubmed",
+        "semantic"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0703",
+      "name": "化学",
+      "majorName": "化学",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "pubmed",
+        "semantic"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0704",
+      "name": "天文学",
+      "majorName": "天文学",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0705",
+      "name": "地理学",
+      "majorName": "地理学",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0706",
+      "name": "大气科学",
+      "majorName": "大气科学",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "pubmed",
+        "semantic"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0707",
+      "name": "海洋科学",
+      "majorName": "海洋科学",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "pubmed",
+        "semantic"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0708",
+      "name": "地球物理学",
+      "majorName": "地球物理学",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0709",
+      "name": "地质学",
+      "majorName": "地质学",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0710",
+      "name": "生物学",
+      "majorName": "生物学",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "pubmed",
+        "semantic"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0711",
+      "name": "系统科学",
+      "majorName": "系统科学",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "pubmed",
+        "semantic"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0712",
+      "name": "科学技术史",
+      "majorName": "科学技术史",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "openalex",
+        "crossref",
+        "semantic"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0713",
+      "name": "生态学",
+      "majorName": "生态学",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "pubmed",
+        "semantic"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0714",
+      "name": "统计学",
+      "majorName": "统计学",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "pubmed",
+        "semantic"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0801",
+      "name": "力学",
+      "majorName": "力学",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0803",
+      "name": "光学工程",
+      "majorName": "光学工程",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0804",
+      "name": "仪器科学与技术",
+      "majorName": "仪器科学与技术",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0805",
+      "name": "材料科学与工程",
+      "majorName": "材料科学与工程",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "pubmed",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0806",
+      "name": "冶金工程",
+      "majorName": "冶金工程",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0807",
+      "name": "动力工程及工程热物理",
+      "majorName": "动力工程及工程热物理",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0809",
+      "name": "电子科学与技术",
+      "majorName": "电子科学与技术",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0813",
+      "name": "建筑学",
+      "majorName": "建筑学",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0815",
+      "name": "水利工程",
+      "majorName": "水利工程",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "openalex",
+        "crossref",
+        "pubmed",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0817",
+      "name": "化学工程与技术",
+      "majorName": "化学工程与技术",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "openalex",
+        "crossref",
+        "pubmed",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0818",
+      "name": "地质资源与地质工程",
+      "majorName": "地质资源与地质工程",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0819",
+      "name": "矿业工程",
+      "majorName": "矿业工程",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0820",
+      "name": "石油与天然气工程",
+      "majorName": "石油与天然气工程",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0821",
+      "name": "纺织科学与工程",
+      "majorName": "纺织科学与工程",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "openalex",
+        "crossref",
+        "pubmed",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0822",
+      "name": "轻工技术与工程",
+      "majorName": "轻工技术与工程",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0823",
+      "name": "交通运输工程",
+      "majorName": "交通运输工程",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0824",
+      "name": "船舶与海洋工程",
+      "majorName": "船舶与海洋工程",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0825",
+      "name": "航空宇航科学与技术",
+      "majorName": "航空宇航科学与技术",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0826",
+      "name": "兵器科学与技术",
+      "majorName": "兵器科学与技术",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0827",
+      "name": "核科学与技术",
+      "majorName": "核科学与技术",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0828",
+      "name": "农业工程",
+      "majorName": "农业工程",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "openalex",
+        "crossref",
+        "pubmed",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0829",
+      "name": "林业工程",
+      "majorName": "林业工程",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "openalex",
+        "crossref",
+        "pubmed",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0830",
+      "name": "环境科学与工程",
+      "majorName": "环境科学与工程",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "pubmed",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0831",
+      "name": "生物医学工程",
+      "majorName": "生物医学工程",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "pubmed",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0832",
+      "name": "食品科学与工程",
+      "majorName": "食品科学与工程",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "pubmed",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0833",
+      "name": "城乡规划学",
+      "majorName": "城乡规划学",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0835",
+      "name": "软件工程",
+      "majorName": "软件工程",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0836",
+      "name": "生物工程",
+      "majorName": "生物工程",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "pubmed",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0837",
+      "name": "安全科学与工程",
+      "majorName": "安全科学与工程",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "openalex",
+        "crossref",
+        "pubmed",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0838",
+      "name": "公安技术",
+      "majorName": "公安技术",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "1404",
+      "name": "遥感科学与技术",
+      "majorName": "遥感科学与技术",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "1405",
+      "name": "智能科学与技术",
+      "majorName": "智能科学与技术",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "pubmed",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "1406",
+      "name": "纳米科学与工程",
+      "majorName": "纳米科学与工程",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "pubmed",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    }
+  ]
+}

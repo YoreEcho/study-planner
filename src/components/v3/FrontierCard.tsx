@@ -13,9 +13,9 @@
  *   点条目标题 = 直接 uniOpenLink(外链)，**不做详情弹层**。护栏
  *   tests/qa-v414-detail-dialogs.test.ts 已把「点击 = uniOpenLink」钉死。
  *
- * 信息优先级（决定哪一项可截断）：
- *   标题（1 行，可省略）> 日期（右对齐，不截断）> 来源（不截断，色=品牌）
- *   > 摘要（1 行，可省略）。来源决定「要不要点开」，摘要只决定「现在点还是待会点」。
+ * V5.2 信息层级（Apple 式克制留白，不堆信息）：
+ *   标题（最多两行）→ 来源标签 + 跨学科徽标 + 日期一行 → 摘要（最多两行）。
+ *   来源用低饱和胶囊标签 + 实心点标识，长名称不挤压日期。
  */
 import React from 'react'
 import Box from '@mui/material/Box'
@@ -43,6 +43,16 @@ function shortDate(publishedAt: string): string {
   return publishedAt.length === 10 ? publishedAt.slice(5) : publishedAt
 }
 
+function sourceClass(sourceName: string): string {
+  const name = sourceName.toLowerCase()
+  if (name.includes('pubmed')) return 'fr-src-pubmed'
+  if (name.includes('semantic')) return 'fr-src-semantic'
+  if (name.includes('ieee')) return 'fr-src-ieee'
+  if (name.includes('arxiv')) return 'fr-src-arxiv'
+  if (name.includes('openalex')) return 'fr-src-openalex'
+  if (name.includes('crossref')) return 'fr-src-crossref'
+  return ''
+}
 const FrontierCard: React.FC<FrontierCardProps> = ({
   directions,
   directionNote,
@@ -99,15 +109,21 @@ const FrontierCard: React.FC<FrontierCardProps> = ({
           <Box className="fr-list">
             {updates.map((u) => (
               <Box className="fr-item" key={u.id}>
-                <Box className="fr-l1">
-                  <button
-                    type="button"
-                    className="fr-title"
-                    title={`在浏览器打开「${u.sourceName}」`}
-                    onClick={() => void uniOpenLink(u.sourceUrl)}
+                <button
+                  type="button"
+                  className="fr-title"
+                  title={`在浏览器打开「${u.sourceName}」`}
+                  onClick={() => void uniOpenLink(u.sourceUrl)}
+                >
+                  {u.title}
+                </button>
+                <Box className="fr-meta">
+                  <span
+                    className={`fr-src ${sourceClass(u.sourceName)}`.trim()}
+                    title={`来源：${u.sourceName}`}
                   >
-                    {u.title}
-                  </button>
+                    {u.sourceName}
+                  </span>
                   {/* 跨学科只做 1 个字的徽标：完整代码在 title 里，不占行宽。
                       条目不复制 —— 同一条在 0810 与 0839 下命中是同一个 id。 */}
                   {/* Codex 复审非阻塞建议 R3：title 不能作为唯一可访问名称
@@ -122,11 +138,10 @@ const FrontierCard: React.FC<FrontierCardProps> = ({
                       跨
                     </span>
                   ) : null}
-                  <span className="fr-date">{shortDate(u.publishedAt)}</span>
+                  <span className="fr-date" title={`发布日期：${u.publishedAt}`}>{shortDate(u.publishedAt)}</span>
                 </Box>
-                <Box className="fr-l2">
-                  <span className="fr-src">{u.sourceName}</span>
-                  <span className="fr-sum">{u.summary}</span>
+                <Box className="fr-sum" title={u.summary}>
+                  {u.summary}
                 </Box>
               </Box>
             ))}

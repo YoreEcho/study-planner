@@ -320,7 +320,7 @@
       "id": "ncepu",
       "name": "华北电力大学",
       "enName": null,
-      "motto": null,
+      "motto": "团结、勤奋、求实、创新",
       "location": null,
       "inRotation": true,
       "disciplineLevel": "A",
@@ -331,8 +331,13 @@
       "colorCalibrated": false,
       "intro": "华北电力大学在教育部第四轮学科评估中，电气工程学科获评 A 档。BCMR2026 全国第 6、BCSR2025 全国第 4。",
       "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.ncepu.edu.cn/"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 校训摘自 https://www.ncepu.edu.cn/xxgk/xxjj/index.htm（学校简介）、校训栏“团结、勤奋、求实、创新”。依此补学校官网 https://www.ncepu.edu.cn/、学校简介所载校训「团结、勤奋、求实、创新」；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 4,
         "percentile": "前7%",
@@ -824,7 +829,7 @@
       "id": "hebut",
       "name": "河北工业大学",
       "enName": null,
-      "motto": null,
+      "motto": "勤慎公忠",
       "location": null,
       "inRotation": true,
       "disciplineLevel": "B",
@@ -835,8 +840,13 @@
       "colorCalibrated": false,
       "intro": "河北工业大学在教育部第四轮学科评估中，电气工程学科获评 B 档。BCMR2026 全国第 20、BCSR2025 全国第 17。",
       "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.hebut.edu.cn/"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「河北工业大学」。依此补学校官网 https://www.hebut.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.hebut.edu.cn/gdgk/xxjj/index.htm（原文：“秉承“勤慎公忠”校训精神”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 17,
         "percentile": "前20%",
@@ -879,8 +889,8 @@
     {
       "id": "shiep",
       "name": "上海电力大学",
-      "enName": null,
-      "motto": null,
+      "enName": "Shanghai University of Electric Power",
+      "motto": "爱国、勤学、务实、奋进",
       "location": null,
       "inRotation": true,
       "disciplineLevel": "B-",
@@ -891,8 +901,13 @@
       "colorCalibrated": false,
       "intro": "上海电力大学在教育部第四轮学科评估中，电气工程学科获评 B- 档。BCMR2026 全国第 22、BCSR2025 全国第 29。",
       "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.shiep.edu.cn/"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「上海电力大学 Shanghai University of Electric Power」。依此补学校官网 https://www.shiep.edu.cn/、官网页面标题所载英文名「Shanghai University of Electric Power」；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.shiep.edu.cn/about_suep/list.htm（原文：“学校的校训是“爱国、勤学、务实、奋进””）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 29,
         "percentile": "前30%",
@@ -914,8 +929,13 @@
       "colorCalibrated": false,
       "intro": "东北电力大学在教育部第四轮学科评估中，电气工程学科获评 B 档。BCMR2026 全国第 23、BCSR2025 全国第 20。",
       "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.neepu.edu.cn/"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「东北电力大学」。依此补学校官网 https://www.neepu.edu.cn/；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 20,
         "percentile": "前20%",
@@ -992,7 +1012,7 @@
       "id": "ctgu",
       "name": "三峡大学",
       "enName": null,
-      "motto": null,
+      "motto": "求索",
       "location": null,
       "inRotation": true,
       "disciplineLevel": "B-",
@@ -1003,8 +1023,13 @@
       "colorCalibrated": false,
       "intro": "三峡大学在教育部第四轮学科评估中，电气工程学科获评 B- 档。BCMR2026 全国第 26、BCSR2025 全国第 33。",
       "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.ctgu.edu.cn/"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「三峡大学」。依此补学校官网 https://www.ctgu.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.ctgu.edu.cn/xxgk2/dxzc.htm（原文：“第八十二条 校训为“求索””）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 33,
         "percentile": "前30%",
@@ -1256,7 +1281,7 @@
       "id": "gxu",
       "name": "广西大学",
       "enName": null,
-      "motto": null,
+      "motto": "勤恳朴诚，厚学致新",
       "location": null,
       "inRotation": true,
       "disciplineLevel": "C+",
@@ -1267,8 +1292,13 @@
       "colorCalibrated": false,
       "intro": "广西大学在教育部第四轮学科评估中，电气工程学科获评 C+ 档。BCMR2026 全国第 34、BCSR2025 全国第 41。",
       "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.gxu.edu.cn/"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「广西大学」。依此补学校官网 https://www.gxu.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.gxu.edu.cn/xdgl1/xxbs1.htm（原文：“广西大学校训 / 校训释义：勤恳朴诚；厚学致新”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 41,
         "percentile": "前40%",
@@ -1316,7 +1346,7 @@
       "id": "fzu",
       "name": "福州大学",
       "enName": null,
-      "motto": null,
+      "motto": "明德至诚，博学远志",
       "location": null,
       "inRotation": true,
       "disciplineLevel": "B-",
@@ -1327,8 +1357,13 @@
       "colorCalibrated": false,
       "intro": "福州大学在教育部第四轮学科评估中，电气工程学科获评 B- 档。BCMR2026 全国第 36、BCSR2025 全国第 42。",
       "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.fzu.edu.cn/"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「福州大学」。依此补学校官网 https://www.fzu.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.fzu.edu.cn/xxgk/xxzc.htm（原文：“第一百一十六条 学校校训是“明德至诚，博学远志””）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 42,
         "percentile": "前40%",
@@ -1480,7 +1515,7 @@
       "id": "sut",
       "name": "沈阳工业大学",
       "enName": null,
-      "motto": null,
+      "motto": "自强、笃行",
       "location": null,
       "inRotation": true,
       "disciplineLevel": "B+",
@@ -1491,8 +1526,13 @@
       "colorCalibrated": false,
       "intro": "沈阳工业大学在教育部第四轮学科评估中，电气工程学科获评 B+ 档。BCMR2026 全国第 41、BCSR2025 全国第 30。",
       "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.sut.edu.cn/"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「沈阳工业大学官方网站」。依此补学校官网 https://www.sut.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.sut.edu.cn/info/1008/1503.htm（原文：““自强、笃行”校训”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 30,
         "percentile": "前30%",
@@ -1502,8 +1542,8 @@
     {
       "id": "qdu",
       "name": "青岛大学",
-      "enName": null,
-      "motto": null,
+      "enName": "Qingdao University",
+      "motto": "明德，博学，守正，出奇",
       "location": null,
       "inRotation": true,
       "disciplineLevel": null,
@@ -1514,8 +1554,13 @@
       "colorCalibrated": false,
       "intro": "青岛大学未出现在教育部第四轮学科评估电气工程学科的官方名单中。BCMR2026 全国第 42、BCSR2025 全国第 47。",
       "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.qdu.edu.cn/"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「青岛大学 QINGDAO UNIVERSITY」。依此补学校官网 https://www.qdu.edu.cn/、官网页面标题所载英文名「Qingdao University」；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.qdu.edu.cn/xxgk/xhxx.htm（原文：“青岛大学的校训：明德，博学，守正，出奇”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 47,
         "percentile": "前40%",
@@ -1667,7 +1712,7 @@
       "id": "ysu",
       "name": "燕山大学",
       "enName": null,
-      "motto": null,
+      "motto": "厚德、博学、求是",
       "location": null,
       "inRotation": true,
       "disciplineLevel": "C+",
@@ -1678,8 +1723,13 @@
       "colorCalibrated": false,
       "intro": "燕山大学在教育部第四轮学科评估中，电气工程学科获评 C+ 档。BCMR2026 全国第 47、BCSR2025 全国第 36。",
       "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.ysu.edu.cn/"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「燕山大学」。依此补学校官网 https://www.ysu.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.ysu.edu.cn/xxgk/xxzc1.htm（原文：“第四十六条 校训为“厚德、博学、求是””）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 36,
         "percentile": "前30%",

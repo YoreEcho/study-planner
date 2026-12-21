@@ -66,10 +66,17 @@ import type {
 } from '../types'
 import { isValidHM, weekdayName, weekdayOf } from '../lib/dateUtils'
 import { DEFAULT_TERM_START, DEFAULT_TERM_WEEKS, termWeekBounds } from '../lib/termWeek'
-import { grasNotice, enabledDisciplines, policyStatement, selectionText } from '../lib/discipline'
+import {
+  disciplineLabel,
+  grasNotice,
+  isDisciplineDataReady,
+  policyStatement,
+  selectionText
+} from '../lib/discipline'
 import { quotes } from '../data/quotes'
 import { universityAbbr } from '../data/universityAbbr'
 import { resolveBrand } from '../lib/brand'
+import type { ResolvedTheme } from '../lib/themeMode'
 import { buildSchoolOptions } from '../lib/schoolOptions'
 import {
   appGetAutoLaunch,
@@ -111,12 +118,18 @@ import {
 import UniversityLibrarySettings from './v3/UniversityLibrarySettings'
 import TermSettingsPanel from './v3/TermSettingsPanel'
 import OnlineUpdateSettings from './v3/OnlineUpdateSettings'
+import DisciplinePicker from './DisciplinePicker'
 import { WheelPickerField, WheelSelectField } from './WheelPicker'
 
 interface SettingsViewProps {
   settings: Settings | null
   onRefresh: () => Promise<void>
   onSnackbar: (msg: string, severity?: 'success' | 'error' | 'info') => void
+  /**
+   * 当前实际生效的明暗（浅色 / 深色）。配色 demo 在深色下应继承全局深色派生令牌，
+   * 不能把浅色色卡的 hex/tint 用内联变量写进深色页面。
+   */
+  resolvedTheme?: ResolvedTheme
   /**
    * ★ V4.11：初始 pane（挂件 ⚙ 直达「桌面挂件」pane 用）。
    *
@@ -340,6 +353,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
   onSnackbar,
   initialTab = 'general',
   focusSection = null,
+  resolvedTheme = 'light',
   onUiPrefsSaved
 }) => {
   // ===== 当前页签 =====
@@ -690,9 +704,10 @@ const SettingsView: React.FC<SettingsViewProps> = ({
         // 手填配色按专业存放，切专业后必须重读，否则会把甲专业的手填色显示到乙专业
         setBrandOverrides(await uniGetBrandOverrides())
         await refreshUniLibrary()
-        onSnackbar(`已切换到「${r.current.name}」`, 'success')
+        onSnackbar(`已切换到「${disciplineLabel(r.current)}」`, 'success')
       } catch (err) {
         onSnackbar(ipcErrorMessage(err), 'error')
+        throw err
       }
     },
     [currentDiscipline, onSnackbar, refreshUniLibrary]
@@ -1264,18 +1279,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
 
   // ---------------------------------------------------------------- V4 专业派生
 
-  /**
-   * 「当前专业」下拉选项：`{name}（{majorName}）`。
-   * 0812 的 name 与 majorName 同名（均为「计算机科学与技术」）→ 只显示 name，避免出现重复括号。
-   */
-  const disciplineOptions = useMemo(
-    () =>
-      enabledDisciplines(catalog).map((d) => ({
-        value: d.code,
-        label: d.name === d.majorName ? d.name : `${d.name}（${d.majorName}）`
-      })),
-    [catalog]
-  )
+  const disciplineReady = isDisciplineDataReady(currentDiscipline)
 
   /** GRAS 缺项提示（仅 0839 / 0816 命中）；无需提示时为 null → 不渲染「排名口径」行 */
   const disciplineGrasNotice = useMemo(
@@ -1382,6 +1386,44 @@ const SettingsView: React.FC<SettingsViewProps> = ({
 
           {/* ========================= 外观 ========================= */}
           <div className={`page${tab === 'appearance' ? ' active' : ''}`} id="page-skin" data-pane="appearance">
+            {/* ---------- 显示模式（浅色 / 深色 / 跟随系统） ---------- */}
+            <div className="sec" id="sec-theme-mode">
+              <div className="sec-t">
+                <span>显示模式</span>
+              </div>
+              <div className="theme-mode-row" role="radiogroup" aria-label="显示模式">
+                {([
+                  { value: 'light' as const, label: '浅色', hint: '明亮清爽' },
+                  { value: 'dark' as const, label: '深色', hint: '夜间护眼' },
+                  { value: 'system' as const, label: '跟随系统', hint: '随电脑切换' }
+                ]).map((item) => {
+                  const selected = (uiPrefs?.themeMode ?? 'light') === item.value
+                  return (
+                    <button
+                      key={item.value}
+                      type="button"
+                      className={`theme-choice${selected ? ' sel' : ''}`}
+                      role="radio"
+                      aria-checked={selected}
+                      data-theme-choice={item.value}
+                      onClick={() => void saveUiPrefs({ themeMode: item.value })}
+                    >
+                      <span className={`theme-preview tp-${item.value}`} aria-hidden="true">
+                        <i className="tp-card">
+                          <b />
+                          <em />
+                        </i>
+                        <i className="tp-dot" />
+                      </span>
+                      <span className="theme-choice-label">{item.label}</span>
+                      <span className="theme-choice-hint">{item.hint}</span>
+                    </button>
+                  )
+                })}
+              </div>
+              <div className="sec-hint">主界面与桌面挂件同步切换；配色仍跟随所选的院校主题色。</div>
+            </div>
+
             {/* ---------- 主题配色 ---------- */}
             <div className="sec">
               <div className="sec-t">
@@ -1412,12 +1454,14 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                   <div
                     className="skin-demo"
                     style={
-                      {
-                        '--brand': skinPreview.hex,
-                        '--brand-deep': skinPreview.deep,
-                        '--brand-2': skinPreview.c2,
-                        '--brand-tint': skinPreview.tint
-                      } as React.CSSProperties
+                      resolvedTheme === 'dark'
+                        ? undefined
+                        : ({
+                            '--brand': skinPreview.hex,
+                            '--brand-deep': skinPreview.deep,
+                            '--brand-2': skinPreview.c2,
+                            '--brand-tint': skinPreview.tint
+                          } as React.CSSProperties)
                     }
                   >
                     <div className="l">
@@ -1749,12 +1793,11 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                     <span className="t">当前专业</span>
                   </span>
                   <span className="ctl">
-                    <SettingWheelSelect
+                    <DisciplinePicker
+                      catalog={catalog}
                       value={currentDiscipline?.code ?? ''}
-                      options={disciplineOptions}
-                      ariaLabel="当前专业"
-                      disabled={disciplineOptions.length === 0}
-                      onChange={(code) => void handleSwitchDiscipline(code)}
+                      disabled={!catalog || catalog.disciplines.length === 0}
+                      onSelect={handleSwitchDiscipline}
                     />
                   </span>
                 </div>
@@ -1766,34 +1809,43 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                     「数据版本 / 榜单定稿 / 本机上次同步」取证行，两者是**两份不同的文件**
                     （libraryVersion 是当前专业的院校名单快照），故尾标必须带「专业库」前缀，
                     且只出现在行尾、不与描述句混读——否则又回到「哪个版本是哪个」的混淆。 */}
-                <details className="set-fold" data-fold="data-policy">
-                  <summary>
-                    <span className="ft">数据口径</span>
-                    {/* 尾标：行尾单列，靠「专业库」前缀与下方院校库数据版本区分 */}
-                    <span className="fv" title="专业库快照版本（与页面下方「院校库数据版本」是两份不同的文件）">
-                      专业库 {libraryVersion ?? UNI_DATA_VERSION_FALLBACK}
-                    </span>
-                  </summary>
-                  <div className="set-fold-body">
-                    <div className="set-row">
-                      <span className="lb">
-                        <span className="t">收录口径</span>
-                        <span className="d">{selectionText(catalog)}</span>
-                        <span className="d">{policyStatement(catalog)}</span>
+                {disciplineReady ? (
+                  <details className="set-fold" data-fold="data-policy">
+                    <summary>
+                      <span className="ft">数据口径</span>
+                      {/* 尾标：行尾单列，靠「专业库」前缀与下方院校库数据版本区分 */}
+                      <span className="fv" title="专业库快照版本（与页面下方「院校库数据版本」是两份不同的文件）">
+                        专业库 {libraryVersion ?? UNI_DATA_VERSION_FALLBACK}
                       </span>
-                    </div>
-
-                    {/* 排名口径：仅在该学科缺 GRAS 时渲染（0839 / 0816 命中） */}
-                    {disciplineGrasNotice ? (
+                    </summary>
+                    <div className="set-fold-body">
                       <div className="set-row">
                         <span className="lb">
-                          <span className="t">排名口径</span>
-                          <span className="d">{disciplineGrasNotice}</span>
+                          <span className="t">收录口径</span>
+                          <span className="d">{selectionText(catalog)}</span>
+                          <span className="d">{policyStatement(catalog)}</span>
                         </span>
                       </div>
-                    ) : null}
+
+                      {/* 排名口径：仅在该学科缺 GRAS 时渲染（0839 / 0816 命中） */}
+                      {disciplineGrasNotice ? (
+                        <div className="set-row">
+                          <span className="lb">
+                            <span className="t">排名口径</span>
+                            <span className="d">{disciplineGrasNotice}</span>
+                          </span>
+                        </div>
+                      ) : null}
+                    </div>
+                  </details>
+                ) : (
+                  <div className="discipline-pending" data-testid="discipline-pending">
+                    <span className="t">资料待补充</span>
+                    <span className="d">
+                      该专业已依据《研究生教育学科专业目录（2022 年）》收录。院校库、排名与前沿资料尚在补充中；未匹配时展示空态，不以推算数据填充。
+                    </span>
                   </div>
-                </details>
+                )}
               </div>
             </div>
 
@@ -2331,7 +2383,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                     >
                       保存
                     </Button>
-                    {holidayErr !== '' ? <span style={{ color: '#E0852B', fontSize: 12 }}>{holidayErr}</span> : null}
+                    {holidayErr !== '' ? <span style={{ color: 'var(--warn-fg, #E0852B)', fontSize: 12 }}>{holidayErr}</span> : null}
                   </span>
                 </div>
               </div>

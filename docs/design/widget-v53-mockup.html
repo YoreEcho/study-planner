@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学习计划助手 · 桌面挂件概念稿 01</title>
+<style>
+  :root {
+    color-scheme: light;
+    --board-bg: #edf0f3;
+    --board-ink: #1d1f22;
+    --board-ink-2: #5f666d;
+    --board-ink-3: #5f6770;
+    --hairline: rgba(29, 31, 34, .09);
+    --accent: #0d6b62;
+    --accent-soft: rgba(13, 107, 98, .10);
+    --danger: #a2392f;
+    --danger-soft: rgba(162, 57, 47, .09);
+    --sans: -apple-system, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --display: -apple-system, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --serif: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: var(--sans);
+    color: var(--board-ink);
+    background:
+      radial-gradient(1100px 520px at 8% -8%, #f8fafb 0%, rgba(248,250,251,0) 64%),
+      radial-gradient(900px 500px at 100% 0%, #e4eaec 0%, rgba(228,234,236,0) 62%),
+      var(--board-bg);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  .board { width: 1500px; margin: 0 auto; padding: 42px 46px 38px; }
+
+  /* ---------- board header ---------- */
+  .board-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 36px; margin-bottom: 26px; }
+  .overline { font-size: 11px; letter-spacing: .17em; text-transform: uppercase; color: var(--accent); font-weight: 650; margin-bottom: 12px; }
+  h1 { margin: 0; font-family: var(--display); font-size: 33px; line-height: 1.16; letter-spacing: -.02em; font-weight: 680; }
+  .lede { margin: 10px 0 0; max-width: 680px; font-size: 14px; line-height: 1.65; color: var(--board-ink-2); }
+  .head-meta { text-align: right; font-size: 12px; line-height: 1.7; color: var(--board-ink-2); white-space: nowrap; }
+  .head-meta strong { display: block; font-weight: 650; color: var(--board-ink); letter-spacing: .02em; }
+  .head-meta .dot { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); margin-right: 6px; vertical-align: 2px; }
+
+  /* ---------- specimen grid ---------- */
+  .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .row + .row { margin-top: 22px; }
+  .specimen { min-width: 0; }
+  .spec-head { display: flex; align-items: baseline; gap: 10px; padding: 0 4px 10px; }
+  .spec-no { font-family: var(--display); font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--board-ink-3); font-variant-numeric: tabular-nums; }
+  .spec-title { font-size: 13px; font-weight: 640; letter-spacing: .01em; }
+  .spec-note { font-size: 11px; color: var(--board-ink-3); margin-left: auto; white-space: nowrap; }
+  .scene { position: relative; border-radius: 24px; overflow: hidden; border: 1px solid rgba(255,255,255,.72); box-shadow: 0 18px 42px rgba(34,48,57,.10), inset 0 0 0 1px rgba(255,255,255,.28); display: flex; align-items: center; justify-content: center; }
+  .scene::before, .scene::after { content: ""; position: absolute; border-radius: 999px; filter: blur(2px); pointer-events: none; }
+  .scene-light { background: linear-gradient(138deg, #cfdde2 0%, #eaf0ef 46%, #d3dfda 100%); }
+  .scene-light::before { width: 280px; height: 280px; right: -70px; top: -90px; background: rgba(255,255,255,.36); }
+  .scene-light::after { width: 230px; height: 230px; left: -90px; bottom: -110px; background: rgba(117,164,160,.22); }
+  .scene-dark { background: linear-gradient(140deg, #0d141b 0%, #1b2c33 55%, #10171e 100%); border-color: rgba(255,255,255,.12); }
+  .scene-dark::before { width: 260px; height: 260px; right: -60px; bottom: -90px; background: rgba(69,137,134,.24); }
+  .scene-dark::after { width: 190px; height: 190px; left: -70px; top: -70px; background: rgba(51,75,112,.24); }
+  .scene.tall { height: 452px; }
+  .scene.short { height: 230px; }
+
+  /* ---------- floating widget (glass = functional layer) ---------- */
+  .widget {
+    position: relative;
+    width: 320px;
+    flex-shrink: 0;
+    padding: 16px 18px 14px 21px;
+    border-radius: 23px;
+    overflow: hidden;
+    background: rgba(255,255,255,.82);
+    border: 1px solid rgba(255,255,255,.86);
+    box-shadow:
+      0 22px 46px rgba(18,33,42,.20),
+      0 3px 10px rgba(18,33,42,.08),
+      inset 0 1px 0 rgba(255,255,255,.85);
+    -webkit-backdrop-filter: blur(26px) saturate(1.35);
+    backdrop-filter: blur(26px) saturate(1.35);
+    --w-ink: #1d1d1f;
+    --w-ink-2: #5d646b;
+    --w-ink-3: #636b73;
+    --w-accent: var(--accent);
+    --w-accent-soft: rgba(13, 107, 98, .10);
+    --w-hair: rgba(29, 31, 34, .10);
+    --w-danger: var(--danger);
+    --w-danger-soft: var(--danger-soft);
+    --w-chip: rgba(29, 31, 34, .055);
+  }
+  .widget.is-dark {
+    background: rgba(28, 29, 32, .86);
+    border-color: rgba(255,255,255,.13);
+    box-shadow:
+      0 26px 52px rgba(0,0,0,.42),
+      0 3px 10px rgba(0,0,0,.2),
+      inset 0 1px 0 rgba(255,255,255,.10);
+    --w-ink: #f5f5f7;
+    --w-ink-2: #b5bdc6;
+    --w-ink-3: #8f99a4;
+    --w-accent: #78dacd;
+    --w-accent-soft: rgba(120, 218, 205, .13);
+    --w-hair: rgba(255,255,255,.11);
+    --w-chip: rgba(255,255,255,.075);
+  }
+  .bookmark {
+    position: absolute;
+    left: 0; top: 25px;
+    width: 4px; height: 68px;
+    border-radius: 0 4px 4px 0;
+    background: var(--w-accent);
+    box-shadow: 0 0 14px color-mix(in srgb, var(--w-accent) 35%, transparent);
+  }
+  .widget.is-dark .bookmark { box-shadow: 0 0 18px rgba(120,218,205,.35); }
+
+  .wg-top { display: flex; align-items: center; justify-content: space-between; height: 30px; margin-bottom: 13px; }
+  .wg-date { display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 600; color: var(--w-ink-2); letter-spacing: .02em; }
+  .today-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--w-accent); box-shadow: 0 0 0 3px var(--w-accent-soft); }
+  .icon-wrap { display: inline-flex; }
+  .icon-btn {
+    width: 28px; height: 28px; border: 0; border-radius: 50%;
+    background: var(--w-chip); color: var(--w-ink-2);
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 0;
+  }
+  .icon-btn svg { width: 13px; height: 13px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .icon-btn--play { background: var(--w-accent); color: #fff; }
+  .widget.is-dark .icon-btn--play { color: #0d2421; }
+
+  /* hero */
+  .hero { position: relative; margin: 0 0 13px; }
+  .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .eyebrow { font-size: 11px; font-weight: 650; letter-spacing: .06em; color: var(--w-ink-3); }
+  .badge { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 999px; font-size: 10.5px; font-weight: 650; letter-spacing: .01em; color: var(--w-accent); background: var(--w-accent-soft); white-space: nowrap; }
+  .badge.muted { color: var(--w-ink-2); background: var(--w-chip); }
+  .badge.warn { color: var(--w-danger); background: var(--w-danger-soft); }
+  .hero-title { margin: 5px 0 0; font-family: var(--display); font-size: 19.5px; line-height: 1.34; letter-spacing: -.012em; font-weight: 660; color: var(--w-ink); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .hero-count { display: flex; align-items: baseline; gap: 6px; margin: 2px 0 0; font-family: var(--display); color: var(--w-ink); font-variant-numeric: tabular-nums; letter-spacing: -.02em; line-height: 1.08; }
+  .hero-count .lead, .hero-count .unit { font-size: 16px; font-weight: 600; letter-spacing: 0; }
+  .hero-count .lead { color: var(--w-ink-2); font-weight: 560; }
+  .hero-count .num { font-size: 36px; font-weight: 690; letter-spacing: -.035em; }
+  .hero-count .unit { font-weight: 640; }
+  .hero-count.accent .num, .hero-count.accent .unit { color: var(--w-accent); }
+  .hero-count.danger .num, .hero-count.danger .unit { color: var(--w-danger); }
+  .hero-meta { display: flex; align-items: center; gap: 5px; margin-top: 4px; font-size: 12px; line-height: 1.45; color: var(--w-ink-2); }
+  .hero-meta svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: .82; flex: 0 0 auto; }
+
+  .rule { height: 1px; background: var(--w-hair); margin: 0; }
+
+  /* next class */
+  .next-class { display: flex; align-items: center; gap: 10px; min-height: 47px; padding: 9px 0; }
+  .class-mark { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; background: var(--w-chip); color: var(--w-ink-2); }
+  .class-mark svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .class-copy { min-width: 0; flex: 1; }
+  .class-label { font-size: 10.5px; font-weight: 600; letter-spacing: .05em; color: var(--w-ink-3); margin-bottom: 2px; }
+  .class-line { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+  .class-name { font-size: 13px; font-weight: 650; color: var(--w-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .class-time { flex: 0 0 auto; font-size: 12.5px; font-weight: 600; color: var(--w-ink-2); font-variant-numeric: tabular-nums; }
+  .class-place { flex: 0 0 auto; max-width: 93px; font-size: 11px; color: var(--w-ink-3); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+  /* footer modules */
+  .modules { display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(0, .95fr); gap: 0; align-items: center; min-height: 55px; padding: 9px 0 10px; }
+  .focus { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .ring { position: relative; flex: 0 0 auto; width: 38px; height: 38px; display: grid; place-items: center; }
+  .ring svg { position: absolute; inset: 0; width: 38px; height: 38px; transform: rotate(-90deg); }
+  .ring-track { stroke: var(--w-hair); stroke-width: 3; fill: none; }
+  .ring-value { stroke: var(--w-accent); stroke-width: 3; fill: none; stroke-linecap: round; stroke-dasharray: 106.2; stroke-dashoffset: 27; }
+  .ring-pause { position: relative; display: inline-flex; align-items: center; gap: 2px; height: 8px; }
+  .ring-pause i { display: block; width: 2px; height: 8px; border-radius: 1px; background: var(--w-ink); }
+  .ring-idle { background: var(--w-accent-soft); border-radius: 50%; }
+  .ring-idle .icon-wrap { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; color: var(--w-accent); }
+  .ring-idle svg { position: static; width: 15px; height: 15px; transform: none; stroke: currentColor; fill: currentColor; stroke-width: 0; }
+  .focus-copy { min-width: 0; }
+  .module-label { font-size: 10.5px; font-weight: 600; letter-spacing: .05em; color: var(--w-ink-3); margin-bottom: 1px; white-space: nowrap; }
+  .focus-value { display: flex; align-items: baseline; gap: 4px; color: var(--w-ink); font-size: 13px; font-weight: 650; white-space: nowrap; }
+  .focus-value .focus-sub { font-size: 11px; font-weight: 500; color: var(--w-ink-2); }
+  .epoch { min-width: 0; padding-left: 14px; border-left: 1px solid var(--w-hair); }
+  .epoch-count { color: var(--w-ink); font-size: 13px; font-weight: 650; display: flex; align-items: baseline; gap: 3px; font-variant-numeric: tabular-nums; }
+  .epoch-count strong { font-family: var(--display); font-size: 19px; font-weight: 680; letter-spacing: -.025em; }
+  .epoch-count .epoch-unit { font-size: 11px; font-weight: 550; color: var(--w-ink-2); }
+
+  .motto { margin: 11px 0 0; padding-top: 10px; border-top: 1px solid var(--w-hair); text-align: center; font-family: var(--serif); font-size: 11.5px; line-height: 1; letter-spacing: .16em; color: var(--w-ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* empty-state hero */
+  .hero-empty { padding: 7px 0 4px; }
+  .empty-check { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--w-accent-soft); color: var(--w-accent); margin-bottom: 11px; }
+  .empty-check svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .empty-title { margin: 0; font-family: var(--display); font-size: 20px; font-weight: 670; letter-spacing: -.015em; color: var(--w-ink); }
+  .empty-copy { margin: 4px 0 0; font-size: 12px; line-height: 1.55; color: var(--w-ink-2); }
+
+  /* collapsed */
+  .widget.is-collapsed { width: 320px; height: 94px; padding: 12px 14px 11px 18px; border-radius: 21px; display: flex; flex-direction: column; justify-content: space-between; }
+  .is-collapsed .bookmark { top: 14px; height: 40px; }
+  .col-row { display: flex; align-items: center; gap: 7px; min-width: 0; }
+  .col-label { font-size: 10px; font-weight: 650; letter-spacing: .06em; color: var(--w-ink-3); white-space: nowrap; }
+  .col-title { font-size: 13px; font-weight: 650; color: var(--w-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .col-chevron { margin-left: auto; font-size: 16px; line-height: 1; color: var(--w-ink-3); font-weight: 400; transform: translateY(-1px); }
+  .col-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+  .col-count { display: flex; align-items: baseline; gap: 4px; white-space: nowrap; font-family: var(--display); font-size: 14px; font-weight: 560; color: var(--w-ink-2); letter-spacing: -.01em; }
+  .col-count strong { font-size: 24px; line-height: 1; font-weight: 690; letter-spacing: -.035em; color: var(--w-ink); }
+  .col-count .col-unit { font-size: 13px; font-weight: 650; color: var(--w-ink); }
+  .col-chips { display: flex; align-items: center; gap: 5px; min-width: 0; }
+  .chip { display: inline-flex; align-items: center; gap: 4px; height: 23px; padding: 0 8px; border-radius: 999px; background: var(--w-chip); font-size: 10.5px; font-weight: 650; color: var(--w-ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .chip-focus { color: var(--w-accent); background: var(--w-accent-soft); }
+  .chip-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 2px color-mix(in srgb, currentColor 18%, transparent); }
+  .widget.is-collapsed.is-danger .col-count strong, .widget.is-collapsed.is-danger .col-count .col-unit { color: var(--w-danger); }
+  .widget.is-collapsed.is-danger .chip-focus { color: var(--w-danger); background: var(--w-danger-soft); }
+
+  /* scene helpers */
+  .stack { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 22px; }
+  .scene-tag { position: absolute; left: 16px; top: 14px; font-size: 10px; letter-spacing: .08em; font-weight: 650; text-transform: uppercase; color: #596169; }
+  .scene-dark .scene-tag { color: #a7b3bd; }
+
+  /* dock specimen */
+  .dock-scene { background: linear-gradient(140deg, #d2dfe3 0%, #e8efee 47%, #cbdad6 100%); align-items: stretch; justify-content: stretch; }
+  .dock-desktop { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 16px 18px; }
+  .dock-note { max-width: 260px; font-size: 11px; line-height: 1.6; color: #4f5a60; }
+  .dock-note strong { display: block; color: var(--board-ink); font-size: 12px; font-weight: 650; margin-bottom: 3px; }
+  .dock-arrow { display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; color: #4f5a60; font-weight: 600; letter-spacing: .02em; }
+  .dock-arrow svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .edge-tab {
+    position: absolute; right: -1px; top: 50%; transform: translateY(-50%);
+    width: 42px; height: 168px;
+    border-radius: 17px 0 0 17px;
+    background: rgba(255,255,255,.82);
+    border: 1px solid rgba(255,255,255,.88); border-right: 0;
+    box-shadow: -10px 16px 30px rgba(18,33,42,.15), inset 0 1px 0 rgba(255,255,255,.85);
+    -webkit-backdrop-filter: blur(24px) saturate(1.3);
+    backdrop-filter: blur(24px) saturate(1.3);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px;
+    color: var(--accent);
+  }
+  .edge-tab .bookmark { top: 50%; left: -1px; width: 3px; height: 44px; transform: translateY(-50%); border-radius: 0 3px 3px 0; }
+  .edge-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px rgba(13,107,98,.11); margin-left: 7px; }
+  .edge-text { writing-mode: vertical-rl; font-size: 12.5px; font-weight: 650; letter-spacing: .12em; color: #1d1d1f; margin-left: 7px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pointer { position: absolute; right: 52px; top: 50%; width: 18px; height: 22px; transform: translateY(-50%); fill: #1d1f22; filter: drop-shadow(0 2px 3px rgba(0,0,0,.22)); }
+  .hover-note { position: absolute; right: 74px; top: calc(50% + 18px); font-size: 10px; font-weight: 600; color: #4f5a60; white-space: nowrap; }
+
+  /* state strip specimen */
+  .states-scene { background: linear-gradient(140deg, #e4eaed 0%, #f0f3f3 50%, #dfe8e4 100%); padding: 17px 20px; }
+  .states-wrap { width: 100%; display: flex; flex-direction: column; gap: 11px; }
+  .mini-widget {
+    position: relative; width: 100%; height: 62px; border-radius: 16px; padding: 10px 13px 9px 16px;
+    background: rgba(255,255,255,.86); border: 1px solid rgba(255,255,255,.88);
+    box-shadow: 0 8px 18px rgba(18,33,42,.09), inset 0 1px 0 rgba(255,255,255,.85);
+    display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
+    --w-ink: #1d1d1f; --w-ink-2: #5d646b; --w-ink-3: #636b73; --w-accent: var(--accent); --w-accent-soft: var(--accent-soft); --w-danger: var(--danger); --w-danger-soft: var(--danger-soft); --w-chip: rgba(29,31,34,.055);
+  }
+  .mini-widget .bookmark { top: 10px; height: 30px; width: 3px; }
+  .mini-top { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+  .mini-top .mini-label { font-size: 9px; letter-spacing: .07em; color: var(--w-ink-3); font-weight: 650; white-space: nowrap; }
+  .mini-top .mini-title { font-size: 12px; font-weight: 640; color: var(--w-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mini-top .mini-state { margin-left: auto; font-size: 9px; font-weight: 600; color: var(--w-ink-3); white-space: nowrap; }
+  .mini-bottom { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .mini-count { font-family: var(--display); font-size: 11.5px; color: var(--w-ink-2); white-space: nowrap; }
+  .mini-count strong { font-size: 18px; font-weight: 680; letter-spacing: -.03em; color: var(--w-ink); }
+  .mini-count.is-danger strong, .mini-count.is-danger { color: var(--w-danger); }
+  .mini-side { font-size: 10px; color: var(--w-ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .mini-widget.is-dark { background: rgba(28,29,32,.86); border-color: rgba(255,255,255,.13); box-shadow: 0 10px 20px rgba(0,0,0,.28); --w-ink: #f5f5f7; --w-ink-2: #b5bdc6; --w-ink-3: #8f99a4; --w-accent: #78dacd; --w-accent-soft: rgba(120,218,205,.13); --w-chip: rgba(255,255,255,.075); }
+
+  /* notes specimen */
+  .notes { padding: 22px 24px 20px; background: #1b232a; color: #eef1f3; border-color: rgba(255,255,255,.11); align-items: stretch; justify-content: stretch; }
+  .notes h2 { margin: 0 0 12px; font-size: 15px; font-weight: 650; letter-spacing: .01em; color: #fff; }
+  .note-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px 22px; }
+  .note-block .note-k { margin: 0 0 5px; font-size: 9.5px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; color: #7bdcce; }
+  .note-block p { margin: 0; font-size: 11px; line-height: 1.65; color: #bcc7ce; }
+  .note-block p b { color: #f4f6f7; font-weight: 600; }
+  .swatches { display: flex; align-items: center; gap: 7px; margin-top: 2px; }
+  .swatch { width: 17px; height: 17px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(255,255,255,.24); }
+  .swatch-label { font-size: 10px; color: #9daab3; margin-left: 2px; font-variant-numeric: tabular-nums; }
+  .notes-foot { margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.10); font-size: 10.5px; line-height: 1.55; color: #8e9ca6; }
+
+  .board-foot { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 20px; padding: 0 4px; font-size: 11px; color: var(--board-ink-3); }
+  .board-foot strong { color: var(--board-ink-2); font-weight: 600; }
+  .foot-rule { height: 1px; flex: 1; background: var(--hairline); }
+
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="board">
+
+  <header class="board-head">
+    <div>
+      <div class="overline">Concept 01 · 桌面挂件重设计</div>
+      <h1>学习计划助手</h1>
+      <p class="lede">让下一次截止时间先被看见，其余信息安静地退后一步。用一条“书签细线”把学校色带进挂件，用克制的玻璃表面承接桌面。</p>
+    </div>
+    <div class="head-meta">
+      <strong><span class="dot"></span>设计稿 · 未改现有挂件代码</strong>
+      320 px 宽度锁定<br>
+      状态 · 临近 / 还有几天 / 折叠 / 贴边
+    </div>
+  </header>
+
+  <!-- ============ ROW 1 ============ -->
+  <section class="row">
+
+    <!-- 01 expanded, 26 minutes -->
+    <article class="specimen">
+      <div class="spec-head"><span class="spec-no">01</span><span class="spec-title">展开 · 临近截止</span><span class="spec-note">≤ 60 分钟 → 分钟</span></div>
+      <div class="scene scene-light tall">
+        <span class="scene-tag">Light / 26 min</span>
+        <div class="widget">
+          <div class="bookmark"></div>
+          <div class="wg-top">
+            <div class="wg-date"><span class="today-dot"></span>周一 · 12 月 21 日</div>
+            <span class="icon-wrap"><button class="icon-btn" aria-label="收起挂件"><svg viewBox="0 0 16 16"><path d="M3.5 9.8 8 5.4l4.5 4.4"/></svg></button></span>
+          </div>
+          <div class="hero">
+            <div class="hero-top"><span class="eyebrow">下一件要做的</span><span class="badge">很快截止</span></div>
+            <div class="hero-title">数据结构实验报告</div>
+            <div class="hero-count accent"><span class="lead">还有</span><span class="num">26</span><span class="unit">分钟</span></div>
+            <div class="hero-meta"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.8"/><path d="M8 4.6v3.6l2.3 1.3"/></svg>今天 02:30 截止</div>
+          </div>
+          <div class="rule"></div>
+          <div class="next-class">
+            <span class="class-mark"><svg viewBox="0 0 18 18"><path d="M3 5.8h12v9.4H3zM6.2 5.8V3.8h5.6v2M3 9.4h12M8.5 9.4v2"/></svg></span>
+            <div class="class-copy">
+              <div class="class-label">下一节</div>
+              <div class="class-line"><span class="class-name">高等数学 A</span><span class="class-time">08:00</span><span class="class-place">· 教学楼 B203</span></div>
+            </div>
+          </div>
+          <div class="rule"></div>
+          <div class="modules">
+            <div class="focus">
+              <div class="ring">
+                <svg viewBox="0 0 38 38" aria-hidden="true"><circle class="ring-track" cx="19" cy="19" r="16.9"/><circle class="ring-value" cx="19" cy="19" r="16.9"/></svg>
+                <span class="ring-pause" aria-hidden="true"><i></i><i></i></span>
+              </div>
+              <div class="focus-copy"><div class="module-label">专注中</div><div class="focus-value">18:42 <span class="focus-sub">/ 25:00</span></div></div>
+            </div>
+            <div class="epoch"><div class="module-label">期末考试</div><div class="epoch-count"><span>还有</span><strong>18</strong><span class="epoch-unit">天</span></div></div>
+          </div>
+          <div class="motto">为了没有泪水的明天</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 02 expanded, >60 min days -->
+    <article class="specimen">
+      <div class="spec-head"><span class="spec-no">02</span><span class="spec-title">展开 · 还有几天</span><span class="spec-note">&gt; 60 分钟 → 天数</span></div>
+      <div class="scene scene-light tall">
+        <span class="scene-tag">Light / 2 days</span>
+        <div class="widget">
+          <div class="bookmark"></div>
+          <div class="wg-top">
+            <div class="wg-date"><span class="today-dot"></span>周一 · 12 月 21 日</div>
+            <span class="icon-wrap"><button class="icon-btn" aria-label="收起挂件"><svg viewBox="0 0 16 16"><path d="M3.5 9.8 8 5.4l4.5 4.4"/></svg></button></span>
+          </div>
+          <div class="hero">
+            <div class="hero-top"><span class="eyebrow">下一件要做的</span><span class="badge muted">不着急</span></div>
+            <div class="hero-title">线性代数作业 · 第三章</div>
+            <div class="hero-count"><span class="lead">还有</span><span class="num">2</span><span class="unit">天</span></div>
+            <div class="hero-meta"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.8"/><path d="M8 4.6v3.6l2.3 1.3"/></svg>周三 23:59 截止</div>
+          </div>
+          <div class="rule"></div>
+          <div class="next-class">
+            <span class="class-mark"><svg viewBox="0 0 18 18"><path d="M3 5.8h12v9.4H3zM6.2 5.8V3.8h5.6v2M3 9.4h12M8.5 9.4v2"/></svg></span>
+            <div class="class-copy">
+              <div class="class-label">下一节</div>
+              <div class="class-line"><span class="class-name">数字信号处理</span><span class="class-time">10:00</span><span class="class-place">· 信息楼 302</span></div>
+            </div>
+          </div>
+          <div class="rule"></div>
+          <div class="modules">
+            <div class="focus">
+              <div class="ring ring-idle"><span class="icon-wrap"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6.3 4.4 13 9l-6.7 4.6z"/></svg></span></div>
+              <div class="focus-copy"><div class="module-label">专注</div><div class="focus-value">25 分钟 <span class="focus-sub">· 点按开始</span></div></div>
+            </div>
+            <div class="epoch"><div class="module-label">期末考试</div><div class="epoch-count"><span>还有</span><strong>18</strong><span class="epoch-unit">天</span></div></div>
+          </div>
+          <div class="motto">为了没有泪水的明天</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 03 expanded dark -->
+    <article class="specimen">
+      <div class="spec-head"><span class="spec-no">03</span><span class="spec-title">展开 · 深色</span><span class="spec-note">自动跟随系统</span></div>
+      <div class="scene scene-dark tall">
+        <span class="scene-tag">Dark / focus running</span>
+        <div class="widget is-dark">
+          <div class="bookmark"></div>
+          <div class="wg-top">
+            <div class="wg-date"><span class="today-dot"></span>周一 · 12 月 21 日</div>
+            <span class="icon-wrap"><button class="icon-btn" aria-label="收起挂件"><svg viewBox="0 0 16 16"><path d="M3.5 9.8 8 5.4l4.5 4.4"/></svg></button></span>
+          </div>
+          <div class="hero">
+            <div class="hero-top"><span class="eyebrow">下一件要做的</span><span class="badge">很快截止</span></div>
+            <div class="hero-title">高等数学 · 错题整理</div>
+            <div class="hero-count accent"><span class="lead">还有</span><span class="num">26</span><span class="unit">分钟</span></div>
+            <div class="hero-meta"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.8"/><path d="M8 4.6v3.6l2.3 1.3"/></svg>今天 02:30 截止</div>
+          </div>
+          <div class="rule"></div>
+          <div class="next-class">
+            <span class="class-mark"><svg viewBox="0 0 18 18"><path d="M3 5.8h12v9.4H3zM6.2 5.8V3.8h5.6v2M3 9.4h12M8.5 9.4v2"/></svg></span>
+            <div class="class-copy">
+              <div class="class-label">下一节</div>
+              <div class="class-line"><span class="class-name">高等数学 A</span><span class="class-time">08:00</span><span class="class-place">· 教学楼 B203</span></div>
+            </div>
+          </div>
+          <div class="rule"></div>
+          <div class="modules">
+            <div class="focus">
+              <div class="ring">
+                <svg viewBox="0 0 38 38" aria-hidden="true"><circle class="ring-track" cx="19" cy="19" r="16.9"/><circle class="ring-value" cx="19" cy="19" r="16.9" style="stroke-dashoffset: 27"/></svg>
+                <span class="ring-pause" aria-hidden="true"><i></i><i></i></span>
+              </div>
+              <div class="focus-copy"><div class="module-label">专注中</div><div class="focus-value">18:42 <span class="focus-sub">/ 25:00</span></div></div>
+            </div>
+            <div class="epoch"><div class="module-label">期末考试</div><div class="epoch-count"><span>还有</span><strong>18</strong><span class="epoch-unit">天</span></div></div>
+          </div>
+          <div class="motto">为了没有泪水的明天</div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ ROW 2 ============ -->
+  <section class="row">
+
+    <!-- 04 collapsed states -->
+    <article class="specimen">
+      <div class="spec-head"><span class="spec-no">04</span><span class="spec-title">折叠 · 约 94 px</span><span class="spec-note">待办倒计时 + 专注 + 下一节</span></div>
+      <div class="scene scene-light short">
+        <div class="stack" style="gap: 8px; padding: 14px;">
+          <div class="widget is-collapsed">
+            <div class="bookmark"></div>
+            <div class="col-row"><span class="col-label">下一件</span><span class="col-title">数据结构实验报告</span><span class="col-chevron">›</span></div>
+            <div class="col-bottom">
+              <div class="col-count">还有 <strong>26</strong> <span class="col-unit">分钟</span></div>
+              <div class="col-chips"><span class="chip chip-focus"><span class="chip-dot"></span>18:42</span><span class="chip">下节 08:00</span></div>
+            </div>
+          </div>
+          <div class="widget is-collapsed is-dark">
+            <div class="bookmark"></div>
+            <div class="col-row"><span class="col-label">下一件</span><span class="col-title">今天没有待办</span><span class="col-chevron">›</span></div>
+            <div class="col-bottom">
+              <div class="col-count" style="font-size:12px; font-weight:600; gap:6px;">下一节 <strong style="font-size:16px; letter-spacing:-.01em;">08:00</strong></div>
+              <div class="col-chips"><span class="chip chip-focus"><svg width="8" height="8" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M3 1.8 8.2 5 3 8.2z"/></svg>专注 25:00</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 05 edge dock -->
+    <article class="specimen">
+      <div class="spec-head"><span class="spec-no">05</span><span class="spec-title">贴边 · 半隐藏</span><span class="spec-note">只保留 42 px 窄条提示</span></div>
+      <div class="scene scene-light short dock-scene">
+        <div class="dock-desktop">
+          <div class="dock-note"><strong>拖到屏幕边缘后自动吸附</strong>指针移入、键盘聚焦或点击 → 滑出完整卡片；指针移开一段时间 → 收回到窄条。</div>
+          <div class="dock-arrow"><svg viewBox="0 0 16 16"><path d="M13 8H3M6.5 4.5 3 8l3.5 3.5"/></svg>左右边缘都可吸附</div>
+        </div>
+        <div class="edge-tab" aria-label="贴边半隐藏状态：还有 26 分钟，数据结构实验报告"><span class="bookmark"></span><span class="edge-dot"></span><span class="edge-text">还有 26 分钟</span></div>
+        <svg class="pointer" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 2.7v17.1l4.5-4.1 2.7 6.1 2.5-1.1-2.7-6h5.8z"/></svg>
+        <span class="hover-note">指针移入 · 展开</span>
+      </div>
+    </article>
+
+    <!-- 06 state strip -->
+    <article class="specimen">
+      <div class="spec-head"><span class="spec-no">06</span><span class="spec-title">更多状态</span><span class="spec-note">空 / 超时 / 长标题带省略</span></div>
+      <div class="scene scene-light short states-scene">
+        <div class="states-wrap">
+          <div class="mini-widget">
+            <div class="bookmark"></div>
+            <div class="mini-top"><span class="mini-label">下一件</span><span class="mini-title">今天没有待办</span><span class="mini-state">空状态</span></div>
+            <div class="mini-bottom"><span class="mini-count is-muted">好好休息，或者</span><span class="mini-side">开始专注 →</span></div>
+          </div>
+          <div class="mini-widget">
+            <div class="bookmark" style="background: var(--danger)"></div>
+            <div class="mini-top"><span class="mini-label">下一件</span><span class="mini-title">信号与系统课程设计报告（第 2 版）</span><span class="mini-state">已超时</span></div>
+            <div class="mini-bottom"><span class="mini-count is-danger">已超时 <strong>12</strong> 分钟</span><span class="mini-side">专注 25:00</span></div>
+          </div>
+          <div class="mini-widget">
+            <div class="bookmark"></div>
+            <div class="mini-top"><span class="mini-label">下一件</span><span class="mini-title">这段标题很长，用来检查它只在一行里省略，而不会挤掉右边的时间</span><span class="mini-state">长标题</span></div>
+            <div class="mini-bottom"><span class="mini-count">还有 <strong>3</strong> 天</span><span class="mini-side">下一节 08:00</span></div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ ROW 3: notes ============ -->
+  <section class="row" style="grid-template-columns: 1fr;">
+    <article class="specimen">
+      <div class="scene notes" style="height: auto; min-height: 204px; display: block;">
+        <h2>设计决定 · 供你拍板</h2>
+        <div class="note-grid">
+          <div class="note-block">
+            <p class="note-k">Hierarchy / 层级</p>
+            <p><b>一个主数字。</b>“下一件要做的”承担最紧急的待办倒计时；下一节、倒计日退为次级行；专注计时保留环形反馈，运行中在折叠态也可见，但不与待办抢主角。</p>
+          </div>
+          <div class="note-block">
+            <p class="note-k">Color / 颜色</p>
+            <p><b>克制、可换校色。</b>中性石墨墨色承载内容；学校主色只落在左侧 4 px 书签细线、临近截止的主数字、专注进度环与少量状态上。深色模式跟随系统，独立调整亮度，而不是简单反色。</p>
+            <div class="swatches">
+              <span class="swatch" style="background:#1d1d1f"></span><span class="swatch" style="background:#f5f5f7"></span><span class="swatch" style="background:#0d6b62"></span><span class="swatch" style="background:#78dacd"></span><span class="swatch" style="background:#a2392f"></span>
+              <span class="swatch-label">示例校色：青绿 #0D6B62 / 深色 #78DACD</span>
+            </div>
+          </div>
+          <div class="note-block">
+            <p class="note-k">Time / 时间文案</p>
+            <p><b>只保留两个主层级。</b>剩余时间超过 60 分钟 →「还有 N 天」；60 分钟以内 →「还有 N 分钟」。已到期且未完成 →「已超时 N 分钟」，用克制的红色和文字共同提醒，不只依赖颜色。为了不误导，60 分钟到 24 小时之间的取整规则需要在实现前确认。</p>
+          </div>
+          <div class="note-block">
+            <p class="note-k">Craft / 细节</p>
+            <p><b>不是更多卡片，而是更少噪声。</b>去掉大面积渐变头栏、重阴影和装饰边框；保留原挂件的“为了没有泪水的明天”，只把它作为一行安静的宋体页脚。所有时间使用等宽数字，长标题最多 2 行或 1 行省略；不依赖颜色单独传达状态。</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <footer class="board-foot">
+    <span><strong>学习计划助手 · 桌面挂件概念稿 01</strong>　/　示例数据仅供版式预览，不是真实用户数据</span>
+    <span class="foot-rule"></span>
+    <span>待确认后才会改挂件代码</span>
+  </footer>
+</main>
+</body>
+</html>

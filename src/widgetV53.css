@@ -1,0 +1,1349 @@
+/* =============================================================
+ * 桌面挂件 V5.3 · 安静的书签卡 + Liquid Glass
+ * 作用域全部在 .w53 / .w53-rail，旧 widget.css 的几何护栏不受影响。
+ * 颜色全部走 --w-* 令牌；强调色由 JS 从当前学校主色派生并保证对比度。
+ * ============================================================= */
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent !important;
+  overflow: hidden;
+}
+
+.w53,
+.w53-rail {
+  --w-ink: #1d1d1f;
+  --w-ink-2: #545c64;
+  --w-ink-3: #636b73;
+  --w-hair: rgba(29, 31, 34, 0.1);
+  --w-chip: rgba(29, 31, 34, 0.06);
+  --w-danger: #a2392f;
+  --w-danger-soft: rgba(162, 57, 47, 0.1);
+  --w-glass-bg: rgba(255, 255, 255, 0.74);
+  --w-glass-border: rgba(255, 255, 255, 0.84);
+  --w-glass-highlight: rgba(255, 255, 255, 0.9);
+  --w-glass-shadow: 0 22px 46px rgba(18, 33, 42, 0.2), 0 3px 10px rgba(18, 33, 42, 0.08);
+  --w-sans: -apple-system, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --w-display: -apple-system, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --w-serif: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
+  color: var(--w-ink);
+  font-family: var(--w-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+.w53 *,
+.w53-rail * {
+  box-sizing: border-box;
+}
+
+.w53.is-dark,
+.w53-rail.is-dark {
+  --w-ink: #f5f5f7;
+  --w-ink-2: #b8c1ca;
+  --w-ink-3: #98a2ad;
+  --w-hair: rgba(255, 255, 255, 0.12);
+  --w-chip: rgba(255, 255, 255, 0.085);
+  --w-danger: #ff9c8f;
+  --w-danger-soft: rgba(255, 156, 143, 0.14);
+  --w-glass-bg: rgba(24, 26, 30, 0.76);
+  --w-glass-border: rgba(255, 255, 255, 0.14);
+  --w-glass-highlight: rgba(255, 255, 255, 0.14);
+  --w-glass-shadow: 0 26px 52px rgba(0, 0, 0, 0.44), 0 3px 10px rgba(0, 0, 0, 0.22);
+}
+
+.w53 {
+  width: 320px;
+  height: auto;
+  position: relative;
+  opacity: var(--widget-alpha, 1);
+}
+
+.w53-card {
+  position: relative;
+  width: 320px;
+  padding: 16px 18px 14px 21px;
+  border-radius: 23px;
+  overflow: hidden;
+  background: var(--w-glass-bg);
+  border: 1px solid var(--w-glass-border);
+  box-shadow: var(--w-glass-shadow), inset 0 1px 0 var(--w-glass-highlight);
+  -webkit-backdrop-filter: blur(28px) saturate(1.5);
+  backdrop-filter: blur(28px) saturate(1.5);
+  isolation: isolate;
+}
+
+/* 液态玻璃：缓慢流动的光斑与内缘高光（纯视觉，不挡命中） */
+.w53-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 85% at 12% -10%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 58%),
+    radial-gradient(95% 80% at 105% 8%, color-mix(in srgb, var(--w-accent) 12%, transparent) 0%, rgba(255, 255, 255, 0) 62%),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, 0.08) 100%);
+}
+
+.w53-card::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 21px;
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--w-accent) 10%, transparent);
+}
+
+.w53.is-dark .w53-card::before {
+  background:
+    radial-gradient(120% 85% at 8% -10%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 55%),
+    radial-gradient(95% 80% at 102% 12%, color-mix(in srgb, var(--w-accent) 22%, transparent) 0%, rgba(255, 255, 255, 0) 64%),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0) 36%);
+}
+
+.w53-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.w53 button,
+.w53 input,
+.w53 .w53-ring,
+.w53 .w53-focus-value--btn,
+.w53 .w53-chip-btn,
+.w53 .wheel-field,
+.w53 .wheel-field * {
+  -webkit-app-region: no-drag;
+}
+
+.w53-svg {
+  width: 13px;
+  height: 13px;
+  display: block;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.w53-bookmark {
+  position: absolute;
+  left: 0;
+  top: 25px;
+  width: 4px;
+  height: 68px;
+  border-radius: 0 4px 4px 0;
+  background: var(--w-accent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--w-accent) 36%, transparent);
+  z-index: 3;
+}
+
+/* ── 顶部栏 ── */
+.w53-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  /* 扩大拖动热区但不改变卡片总高（-6 + 40 + 8 = 原 30 + 12） */
+  height: 40px;
+  margin: -6px 0 8px;
+}
+
+.w53-date {
+  -webkit-app-region: drag;
+  align-self: stretch;
+  flex: 1 1 auto;
+  min-width: 96px;
+  padding: 0 6px;
+  margin-right: 4px;
+  cursor: grab;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--w-ink-2);
+  white-space: nowrap;
+}
+
+/* 大面积非交互内容直接作为拖动面；任何按钮/输入框仍在上面 no-drag 列表中。
+   不把 drag 放在整个 .w53 或含按钮的容器上：Windows 透明置顶窗上嵌套 carve-out
+   曾吞掉按钮点击，所以只挑「本身不含交互控件」的区块。 */
+.w53-hero,
+.w53-next-class,
+.w53-motto,
+.w53-motto-rule,
+.w53-rule,
+.w53-collapsed .w53-col-label,
+.w53-collapsed .w53-col-title {
+  -webkit-app-region: drag;
+  cursor: grab;
+}
+
+.w53-today-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--w-accent);
+  box-shadow: 0 0 0 3px var(--w-accent-soft);
+  flex: 0 0 auto;
+}
+
+.w53-clock {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--w-ink-3);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+.w53-top-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.w53-icon-btn {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background: var(--w-chip);
+  color: var(--w-ink-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.w53-icon-btn:hover {
+  background: var(--w-accent-soft);
+  color: var(--w-accent);
+}
+
+.w53-icon-btn:active {
+  transform: scale(0.94);
+}
+
+.w53-icon-btn:focus-visible,
+.w53-foot-btn:focus-visible,
+.w53-col-expand:focus-visible,
+.w53-col-focus:focus-visible,
+.w53-ring:focus-visible,
+.w53-focus-value--btn:focus-visible,
+.w53-focus-reset:focus-visible,
+.w53-chip-btn:focus-visible,
+.w53-quick-close:focus-visible,
+.w53-btn:focus-visible,
+.w53-input:focus-visible,
+.w53-rail:focus-visible {
+  outline: 2px solid var(--w-accent);
+  outline-offset: 2px;
+}
+
+/* ── 主角区 ── */
+.w53-hero {
+  margin: 0 0 12px;
+}
+
+.w53-hero--empty {
+  padding: 4px 0 2px;
+}
+
+.w53-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.w53-eyebrow {
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  color: var(--w-ink-3);
+  white-space: nowrap;
+}
+
+.w53-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  color: var(--w-accent);
+  background: var(--w-accent-soft);
+}
+
+.w53-badge.is-muted {
+  color: var(--w-ink-2);
+  background: var(--w-chip);
+}
+
+.w53-badge.is-danger {
+  color: var(--w-danger);
+  background: var(--w-danger-soft);
+}
+
+.w53-hero-title {
+  margin: 5px 0 0;
+  font-family: var(--w-display);
+  font-size: 19.5px;
+  line-height: 1.34;
+  letter-spacing: -0.012em;
+  font-weight: 660;
+  color: var(--w-ink);
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.w53-hero-count {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 2px 0 0;
+  font-family: var(--w-display);
+  color: var(--w-ink);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+.w53-count-lead,
+.w53-count-unit {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.w53-count-lead {
+  color: var(--w-ink-2);
+  font-weight: 560;
+}
+
+.w53-count-num {
+  font-size: 36px;
+  font-weight: 690;
+  letter-spacing: -0.035em;
+}
+
+.w53-count-num.is-ticking {
+  letter-spacing: -0.03em;
+  min-width: 5ch;
+}
+
+.w53-count-unit {
+  font-weight: 640;
+}
+
+.w53-hero-count.is-accent .w53-count-num,
+.w53-hero-count.is-accent .w53-count-unit {
+  color: var(--w-accent);
+}
+
+.w53-hero-count.is-danger .w53-count-num,
+.w53-hero-count.is-danger .w53-count-unit {
+  color: var(--w-danger);
+}
+
+.w53-hero-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--w-ink-2);
+}
+
+.w53-hero-meta .w53-svg {
+  width: 12px;
+  height: 12px;
+  opacity: 0.82;
+  flex: 0 0 auto;
+}
+
+/* 空态 */
+.w53-empty-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--w-accent-soft);
+  color: var(--w-accent);
+  margin-bottom: 11px;
+}
+
+.w53-empty-mark .w53-svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 2;
+}
+
+.w53-empty-title {
+  margin: 0;
+  font-family: var(--w-display);
+  font-size: 20px;
+  font-weight: 670;
+  letter-spacing: -0.015em;
+  color: var(--w-ink);
+}
+
+.w53-empty-copy {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--w-ink-2);
+}
+
+.w53-rule {
+  height: 1px;
+  background: var(--w-hair);
+  margin: 0;
+}
+
+/* ── 下一节 ── */
+.w53-next-class {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 9px 0;
+}
+
+.w53-class-mark {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--w-chip);
+  color: var(--w-ink-2);
+}
+
+.w53-class-mark .w53-svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 1.6;
+}
+
+.w53-class-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.w53-class-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--w-ink-3);
+  margin-bottom: 2px;
+}
+
+.w53-class-line {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.w53-class-name {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--w-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+.w53-class-time {
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--w-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.w53-class-place {
+  flex: 0 1 auto;
+  max-width: 92px;
+  font-size: 11px;
+  color: var(--w-ink-3);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ── 模块行：专注 + 倒计日 ── */
+.w53-modules {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+  align-items: center;
+  min-height: 55px;
+  padding: 7px 0 1px;
+}
+
+.w53-modules.is-single {
+  grid-template-columns: 1fr;
+}
+
+.w53-focus {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.w53-ring {
+  position: relative;
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--w-accent);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.w53-ring.is-idle {
+  background: var(--w-accent-soft);
+}
+
+.w53-ring svg {
+  position: absolute;
+  inset: 0;
+  width: 34px;
+  height: 34px;
+  transform: rotate(-90deg);
+}
+
+.w53-ring-track {
+  stroke: var(--w-hair);
+  stroke-width: 3;
+  fill: none;
+}
+
+.w53-ring-value {
+  stroke: var(--w-accent);
+  stroke-width: 3;
+  fill: none;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.35s linear;
+}
+
+.w53-ring-icon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  color: var(--w-accent);
+}
+
+.w53-ring.is-idle .w53-ring-icon .w53-svg {
+  width: 15px;
+  height: 15px;
+}
+
+.w53-ring-icon .w53-svg {
+  width: 11px;
+  height: 11px;
+  stroke-width: 2.2;
+}
+
+.w53-focus-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.w53-module-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--w-ink-2);
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.w53-focus-value {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  color: var(--w-ink);
+  font-size: 13px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  line-height: 1.3;
+}
+
+.w53-focus-value--btn {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+  color: var(--w-ink);
+}
+
+.w53-focus-total {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--w-ink-2);
+}
+
+.w53-focus-hint {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--w-ink-3);
+}
+
+.w53-focus-reset {
+  margin-left: auto;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--w-ink-2);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.w53-focus-reset:hover {
+  background: var(--w-chip);
+  color: var(--w-accent);
+}
+
+.w53-focus-reset .w53-svg {
+  width: 12px;
+  height: 12px;
+}
+
+.w53-epoch {
+  min-width: 0;
+  padding-left: 12px;
+  border-left: 1px solid var(--w-hair);
+  overflow: hidden;
+}
+
+.w53-epoch-count {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  color: var(--w-ink);
+  font-size: 12px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.w53-epoch-count strong {
+  font-family: var(--w-display);
+  font-size: 19px;
+  font-weight: 680;
+  letter-spacing: -0.025em;
+}
+
+.w53-epoch-unit {
+  font-size: 11px;
+  font-weight: 550;
+  color: var(--w-ink-2);
+}
+
+.w53-epoch-today {
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--w-accent);
+}
+
+/* 专注时长选择 */
+.w53-dur-pop {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 4px;
+  padding: 8px;
+  margin: 0 0 4px;
+  border-radius: 14px;
+  background: var(--w-chip);
+}
+
+.w53-chip-btn {
+  height: 25px;
+  padding: 0 7px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--w-ink-2);
+  font-family: var(--w-sans);
+  font-size: 10.5px;
+  font-weight: 650;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.w53-chip-btn:hover {
+  background: var(--w-glass-bg);
+  color: var(--w-ink);
+}
+
+.w53-chip-btn.is-selected {
+  background: var(--w-accent);
+  color: var(--w-on-accent);
+}
+
+/* ── 激励语与底栏 ── */
+.w53-motto-rule {
+  height: 1px;
+  background: var(--w-hair);
+  margin-top: 10px;
+}
+
+.w53-motto {
+  padding-top: 10px;
+  text-align: center;
+  font-family: var(--w-serif);
+  font-size: 11.5px;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  color: var(--w-ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.w53-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 11px;
+}
+
+.w53-foot-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--w-chip);
+  color: var(--w-ink-2);
+  font-family: var(--w-sans);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.w53-foot-btn:hover {
+  background: var(--w-accent-soft);
+  color: var(--w-accent);
+}
+
+.w53-foot-btn .w53-svg {
+  width: 11px;
+  height: 11px;
+}
+
+.w53-foot-btn--main {
+  color: var(--w-ink);
+}
+
+/* ── 快捷添加（原生文档内，不新开窗口） ── */
+.w53-quick {
+  padding-bottom: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.w53-quick-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--w-ink);
+}
+
+.w53-quick-close {
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--w-chip);
+  color: var(--w-ink-2);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+
+.w53-quick-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.w53-quick-types .w53-chip-btn {
+  background: var(--w-chip);
+}
+
+.w53-quick-types .w53-chip-btn.is-selected {
+  background: var(--w-accent);
+  color: var(--w-on-accent);
+}
+
+.w53-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+
+.w53-field > span {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--w-ink-3);
+}
+
+.w53-input {
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--w-hair);
+  background: color-mix(in srgb, var(--w-ink) 4%, transparent);
+  color: var(--w-ink);
+  font-family: var(--w-sans);
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.w53-input::placeholder {
+  color: var(--w-ink-3);
+}
+
+.w53-input:focus {
+  outline: none;
+  border-color: var(--w-accent);
+  box-shadow: 0 0 0 3px var(--w-accent-soft);
+}
+
+.w53-field-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.w53-field-row .w53-field {
+  flex: 1 1 0;
+}
+
+.w53-field .wheel-field {
+  width: 100%;
+  height: 34px;
+  padding: 0 10px 0 11px;
+  border-radius: 10px;
+  border: 1px solid var(--w-hair);
+  background: color-mix(in srgb, var(--w-ink) 4%, transparent);
+  color: var(--w-ink);
+  font-family: var(--w-sans);
+  font-size: 13px;
+  font-weight: 550;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.w53-field .wheel-field.is-bare {
+  padding: 0 10px 0 11px;
+  border: 1px solid var(--w-hair);
+  background: color-mix(in srgb, var(--w-ink) 4%, transparent);
+}
+
+.w53-field .wheel-field .wheel-field-text {
+  color: var(--w-ink);
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.w53-field .wheel-field .wheel-field-text.is-empty {
+  color: var(--w-ink-3);
+}
+
+.w53-field .wheel-field .wheel-field-icon {
+  color: var(--w-ink-2);
+}
+
+.w53-quick-error {
+  font-size: 11px;
+  color: var(--w-danger);
+  line-height: 1.4;
+}
+
+.w53-quick-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.w53-btn {
+  height: 32px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-family: var(--w-sans);
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.w53-btn--ghost {
+  background: var(--w-chip);
+  color: var(--w-ink-2);
+}
+
+.w53-btn--primary {
+  background: var(--w-accent);
+  color: var(--w-on-accent);
+  padding: 0 20px;
+}
+
+.w53-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* ── 折叠态（320×94） ── */
+.w53.w53-collapsed {
+  width: 320px;
+  height: 94px;
+  padding: 12px 14px 11px 18px;
+  border-radius: 21px;
+  overflow: hidden;
+  background: var(--w-glass-bg);
+  border: 1px solid var(--w-glass-border);
+  box-shadow: var(--w-glass-shadow), inset 0 1px 0 var(--w-glass-highlight);
+  -webkit-backdrop-filter: blur(28px) saturate(1.5);
+  backdrop-filter: blur(28px) saturate(1.5);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.w53-collapsed .w53-bookmark {
+  top: 14px;
+  height: 40px;
+}
+
+.w53-col-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.w53-col-label {
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  color: var(--w-ink-3);
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+.w53-col-title {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--w-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.w53-col-expand {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--w-chip);
+  color: var(--w-ink-2);
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+}
+
+.w53-col-expand .w53-svg {
+  width: 12px;
+  height: 12px;
+}
+
+.w53-col-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.w53-col-count {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  white-space: nowrap;
+  font-family: var(--w-display);
+  font-size: 13px;
+  font-weight: 560;
+  color: var(--w-ink-2);
+  letter-spacing: -0.01em;
+}
+
+.w53-col-count strong {
+  font-size: 24px;
+  line-height: 1;
+  font-weight: 690;
+  letter-spacing: -0.035em;
+  color: var(--w-ink);
+}
+
+.w53-col-muted {
+  font-size: 11.5px;
+  color: var(--w-ink-3);
+}
+
+.w53-col-chips {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.w53-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 23px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--w-chip);
+  font-size: 10.5px;
+  font-weight: 650;
+  color: var(--w-ink-2);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.w53-chip .w53-svg {
+  width: 10px;
+  height: 10px;
+}
+
+.w53-chip--focus {
+  color: var(--w-accent);
+  background: var(--w-accent-soft);
+}
+
+.w53-col-focus {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 30px;
+  padding: 0 3px 0 2px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--w-accent);
+  font-size: 10.5px;
+  font-weight: 650;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.16s ease;
+}
+
+.w53-col-focus:hover {
+  background: var(--w-chip);
+}
+
+.w53-col-ring {
+  position: relative;
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--w-accent);
+}
+
+.w53-col-ring.is-idle {
+  background: var(--w-accent-soft);
+}
+
+.w53-col-ring > svg {
+  position: absolute;
+  inset: 0;
+  width: 24px;
+  height: 24px;
+  transform: rotate(-90deg);
+}
+
+.w53-col-ring .w53-ring-track,
+.w53-col-ring .w53-ring-value {
+  stroke-width: 2.2;
+}
+
+.w53-col-ring-icon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+}
+
+.w53-col-ring-icon .w53-svg {
+  width: 11px;
+  height: 11px;
+  stroke-width: 2.2;
+}
+
+.w53-col-ring.is-idle .w53-ring-icon .w53-svg {
+  width: 13px;
+  height: 13px;
+}
+
+.w53-collapsed .w53-col-focus {
+  color: var(--w-accent);
+}
+
+.w53-collapsed .w53-col-focus:hover {
+  color: var(--w-accent);
+}
+
+/* ── 贴边 rail（上下左右四边） ── */
+.w53-rail {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--w-accent);
+  background: var(--w-glass-bg);
+  border: 1px solid var(--w-glass-border);
+  box-shadow: var(--w-glass-shadow), inset 0 1px 0 var(--w-glass-highlight);
+  -webkit-backdrop-filter: blur(28px) saturate(1.5);
+  backdrop-filter: blur(28px) saturate(1.5);
+  -webkit-app-region: drag;
+  cursor: default;
+}
+
+.w53-rail-bookmark {
+  position: absolute;
+  background: var(--w-accent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--w-accent) 40%, transparent);
+}
+
+.w53-rail-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--w-accent);
+  box-shadow: 0 0 0 3px var(--w-accent-soft);
+  flex: 0 0 auto;
+}
+
+.w53-rail-text {
+  color: var(--w-ink);
+  font-size: 12.5px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* right dock: inner edge is left */
+.w53-rail--right {
+  border-radius: 17px 0 0 17px;
+  border-right-width: 0;
+  flex-direction: column;
+}
+.w53-rail--right .w53-rail-bookmark {
+  left: 0;
+  top: 50%;
+  width: 3px;
+  height: 46px;
+  transform: translateY(-50%);
+  border-radius: 0 3px 3px 0;
+}
+.w53-rail--right .w53-rail-text {
+  writing-mode: vertical-rl;
+}
+
+/* left dock: inner edge is right */
+.w53-rail--left {
+  border-radius: 0 17px 17px 0;
+  border-left-width: 0;
+  flex-direction: column;
+}
+.w53-rail--left .w53-rail-bookmark {
+  right: 0;
+  top: 50%;
+  width: 3px;
+  height: 46px;
+  transform: translateY(-50%);
+  border-radius: 3px 0 0 3px;
+}
+.w53-rail--left .w53-rail-text {
+  writing-mode: vertical-rl;
+}
+
+/* bottom dock: inner edge is top */
+.w53-rail--bottom {
+  border-radius: 17px 17px 0 0;
+  border-bottom-width: 0;
+  flex-direction: row;
+}
+.w53-rail--bottom .w53-rail-bookmark {
+  top: 0;
+  left: 50%;
+  height: 3px;
+  width: 46px;
+  transform: translateX(-50%);
+  border-radius: 0 0 3px 3px;
+}
+
+/* top dock: inner edge is bottom */
+.w53-rail--top {
+  border-radius: 0 0 17px 17px;
+  border-top-width: 0;
+  flex-direction: row;
+}
+.w53-rail--top .w53-rail-bookmark {
+  bottom: 0;
+  left: 50%;
+  height: 3px;
+  width: 46px;
+  transform: translateX(-50%);
+  border-radius: 3px 3px 0 0;
+}
+
+.w53-rail--top .w53-rail-text,
+.w53-rail--bottom .w53-rail-text {
+  letter-spacing: 0.04em;
+}
+
+/* ── 无障碍 / 降级 ── */
+@media (prefers-reduced-motion: reduce) {
+  .w53 *,
+  .w53-rail * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .w53-card,
+  .w53.w53-collapsed,
+  .w53-rail {
+    background: #f7f8fa !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .w53.is-dark .w53-card,
+  .w53.w53-collapsed.is-dark,
+  .w53-rail.is-dark {
+    background: #1c1d20 !important;
+  }
+}
+
+html[data-reduce-transparency] .w53-card,
+html[data-reduce-transparency] .w53.w53-collapsed,
+html[data-reduce-transparency] .w53-rail {
+  background: #f7f8fa !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+html[data-reduce-transparency] .w53.is-dark .w53-card,
+html[data-reduce-transparency] .w53.w53-collapsed.is-dark,
+html[data-reduce-transparency] .w53-rail.is-dark {
+  background: #1c1d20 !important;
+}
+
+@media (prefers-contrast: more) {
+  .w53-card,
+  .w53.w53-collapsed,
+  .w53-rail {
+    border-color: var(--w-ink-2);
+  }
+}
+
+/* 旧主题全局规则可能给 svg/button 留底：在本作用域内归零 */
+.w53 button {
+  font-family: inherit;
+}
+
+.w53-collapsed button {
+  color: var(--w-ink-2);
+}
+
+.w53-rail:focus {
+  outline-offset: -3px;
+}

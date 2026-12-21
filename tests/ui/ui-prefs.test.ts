@@ -43,6 +43,7 @@ const uiPrefsSrc = fs.readFileSync(path.resolve(REPO_ROOT, 'src/theme/uiPrefs.ts
 /** 合法基准 UiPrefs（各字段均为合法值） */
 const BASE_PREFS: UiPrefs = {
   version: 1,
+  themeMode: 'light',
   colorMode: 'follow',
   fixedColor: null,
   cardAlpha: 92,
@@ -371,37 +372,31 @@ describe('T04 回归 · 卡片不透明度/ 模糊强度滑块的真实消费点
 describe('右栏高度分配（倒计时卡不得挤扁前沿方向卡）', () => {
   const app = fs.readFileSync(path.resolve(REPO_ROOT, 'src/App.tsx'), 'utf-8')
 
-  it('倒计时卡可收缩且限高（不再是 flex:0 0 auto 的刚性 auto 高度）', () => {
+  it('V5.7 倒计时卡按内容自适应（0 1 auto + minHeight 下限，不再等分或截断）', () => {
     // 定位倒计时卡：右栏内第一个 .card
     const cdCard = app.match(/<Box\s+className="card"\s+sx=\{\{[^}]*\}\}\s*>\s*<Box className="card-hd">\s*<Box component="h3"[^>]*>\s*⏳/)
     expect(cdCard).not.toBeNull()
     const sx = cdCard![0]
-    // ★ 断言由 `flex:'0 1 auto'` + `maxHeight` 改为 `flex:'1 1 0'` + `minHeight`（2026-10-06）。
-    //   改动原因：46% 是「按右栏总高」而非「按剩余空间」，
-    //   在 640 最小窗口下 46%×285=131 与前沿卡 min-height:150 相加 = 293 > 285，必然溢出 8px。
-    //   flex-basis:0 的纯分配才是正解：两卡严格等分，谁也不挤谁。
-    //   ⚠️ 判据从「有没有 maxHeight」改成「flex 是否为可分配的 1」——
-    //   maxHeight 与 flex-basis 是两套互斥的限高思路，前者与下限打架、后者不打架。
-    expect(sx).toContain("flex: '1 1 0'") // 可分配剩余空间
-    expect(sx).not.toContain("flex: '0 0 auto'") // 不得刚性占位
-    expect(sx).not.toContain('maxHeight') // 不得再与 min-height 下限打架
-    // ★ 2026-10-06 实机取证后再次修正：下限不能写死数字。
-    //   scripts/shot-ui.cjs 在最小窗（1024×640）量到右栏溢出 97px、
-    //   两卡停在 120/132 ——正是各自写死的下限，flex-shrink 突破不了 min-height。
-    //   必须用 clamp 让下限随视口收缩。
-    expect(sx).toContain('clamp(52px, 7vh, 120px)') // 下限随视口收缩，非固定值
+    // V5.7（用户 2026-12-21 反馈）：倒计日去上限/不收起 → 有几条显示几条，卡片按内容自然撑高，
+    // 超出右栏可用高度后才由 .card-bd 滚动。`0 1 auto` 保留可收缩能力，minHeight 用 clamp 兜底，
+    // 不再等分（`1 1 0` 会把只有 1–2 条时也拉成全高，正是用户指出的「空白太多」）。
+    expect(sx).toContain("flex: '0 1 auto'")
+    expect(sx).not.toContain("flex: '0 0 auto'") // 仍需可收缩（超出时不能把前沿卡挤扁）
+    expect(sx).not.toContain('maxHeight')
+    expect(sx).toContain('clamp(44px, 6vh, 80px)') // 下限随视口收缩，非固定值
     expect(sx).not.toMatch(/minHeight:\s*120\b(?!\s*')/) // 不得再写死 120
   })
 
-  it('倒计时卡内部可滚动（限高后内容不外溢）', () => {
-    const cdBody = app.match(/<Box className="card-bd scroll" sx=\{\{ flex: 1, minHeight: 0, overflow: 'auto' \}\}>[\s\S]{0,200}?CountdownSection/)
+  it('倒计时卡内部可滚动（内容超出可用高度后不外溢）', () => {
+    const cdBody = app.match(/<Box\s+className="card-bd scroll"\s+sx=\{\{\s*flex: '1 1 auto', minHeight: 0, overflow: 'auto'\s*\}\}\s*>\s*<CountdownSection/)
     expect(cdBody).not.toBeNull()
   })
 
-  it('倒计时容器自身可滚动（.cd-wrap 需能承载内部滚动）', () => {
+  it('倒计时容器采用两列网格（方案 C；滚动仍由 .card-bd 承担）', () => {
     const wrap = v3Css.match(/\.cd-wrap\s*\{[^}]*\}/)![0]
     // 限高只是兜底；真正的溢出处理依赖卡内 .card-bd 的 overflow:auto
-    expect(wrap).toContain('display: flex')
+    expect(wrap).toContain('display: grid')
+    expect(wrap).toContain('repeat(2, minmax(0, 1fr))')
   })
 })
 

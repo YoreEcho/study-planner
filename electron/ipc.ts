@@ -6,7 +6,7 @@
  */
 import fs from 'node:fs'
 import path from 'node:path'
-import { app, dialog, ipcMain, shell } from 'electron'
+import { app, dialog, ipcMain, nativeTheme, shell } from 'electron'
 import type { BrowserWindow, IpcMainInvokeEvent, OpenDialogOptions } from 'electron'
 import type {
   CourseEntry,
@@ -43,6 +43,7 @@ import type {
 import type { StoreService } from './store'
 import { MAX_TERM_WEEKS, MIN_TERM_WEEKS, isDeletable, normalizePeriodTimes, normalizeTheme, readSeedUniversityIds } from './store'
 import { isValidDateStr, todayStr } from '../src/lib/dateUtils'
+import { inferImportantDayKind } from '../src/lib/countdownUrgency'
 import { validateCourseEntries } from '../src/lib/courseValidation'
 import { parseByExt, type OcrRouteOptions } from './parser'
 import type { TesseractRuntimePaths } from './main'
@@ -81,6 +82,17 @@ import {
   resolveCropperDir
 } from './cropper'
 
+/** V5.7：重要日子类别落库规则 —— 显式值优先，其次旧数据显式值，最后按名称推断。 */
+function resolveDayKindForStorage(
+  incoming: unknown,
+  name: string,
+  repeatYearly: boolean,
+  fallback?: unknown
+): 'task' | 'event' {
+  if (incoming === 'task' || incoming === 'event') return incoming
+  if (fallback === 'task' || fallback === 'event') return fallback
+  return inferImportantDayKind(name, repeatYearly)
+}
 /** uni:updated 事件的触发原因（V4：'discipline' = 切换专业导致院校库整体换掉） */
 export type UniUpdatedReason = 'pin' | 'unpin' | 'library' | 'image' | 'discipline'
 
@@ -171,6 +183,8 @@ export interface IpcDeps {
      * @param contentH 实测内容自然高度（CSS px，未乘 zoom）；缺省时主进程沿用上次实测值
      */
     autoFit: (contentH?: number) => void
+    /** V5.3：停靠悬停保持（可选；旧测试桩未提供时按默认不保持处理） */
+    setDockHold?: (hold: boolean) => void
   }
   /** V2：tessdata 目录（dev=assets/tessdata；prod=resources/tessdata） */
   getTessdataPath: () => string
@@ -205,6 +219,19 @@ export function registerIpcHandlers(deps: IpcDeps): void {
       widget.webContents.send('uni:updated', { reason })
     }
   }
+
+  /**
+   * 明暗主题的系统信号（V5.5）：把主进程 nativeTheme 的真实结果推给主窗口与已存在的挂件。
+   * Windows 下仅靠渲染层 matchMedia 在运行时切换 themeSource 可能不触发更新，故显式广播。
+   */
+  function broadcastSystemTheme(): void {
+    const dark = nativeTheme.shouldUseDarkColors
+    const win = getMainWindow()
+    if (win && !win.isDestroyed()) win.webContents.send('theme:changed', dark)
+    const widget = peekWidgetWindow()
+    if (widget && !widget.isDestroyed()) widget.webContents.send('theme:changed', dark)
+  }
+  nativeTheme.on('updated', broadcastSystemTheme)
 
   /**
    * V4.14：计划/重要日子数据变更 → 通知**主窗口**重拉。
@@ -388,11 +415,15 @@ export function registerIpcHandlers(deps: IpcDeps): void {
     const input = requireObject<Omit<ImportantDay, 'id' | 'createdAt'>>(raw, 'ImportantDay')
     requireString(input.name, '名称')
     if (!/^\d{4}-\d{2}-\d{2}$/.test(input.date ?? '')) throw new Error('日期必须为 YYYY-MM-DD 格式')
+    const name = input.name.trim()
+    const repeatYearly = Boolean(input.repeatYearly)
+    const kind = resolveDayKindForStorage(input.kind, name, repeatYearly)
     const day: ImportantDay = {
       id: crypto.randomUUID(),
-      name: input.name.trim(),
+      name,
       date: input.date,
-      repeatYearly: Boolean(input.repeatYearly),
+      repeatYearly,
+      kind,
       createdAt: new Date().toISOString()
     }
     const days = store.readDays()
@@ -410,10 +441,22 @@ export function registerIpcHandlers(deps: IpcDeps): void {
     const days = store.readDays()
     const idx = days.findIndex((d) => d.id === day.id)
     if (idx < 0) throw new Error(`重要日子不存在（id=${day.id}）`)
-    days[idx] = { ...day }
+    const existing = days[idx]
+    const name = day.name.trim()
+    const repeatYearly = Boolean(day.repeatYearly)
+    const kind = resolveDayKindForStorage(day.kind, name, repeatYearly, existing.kind)
+    const next: ImportantDay = {
+      ...day,
+      id: existing.id,
+      name,
+      repeatYearly,
+      kind,
+      createdAt: existing.createdAt
+    }
+    days[idx] = next
     store.writeDays(days)
     sendDataUpdated()
-    return day
+    return next
   })
 
   handle('days:delete', (raw: unknown): { ok: true } => {
@@ -962,8 +1005,13 @@ export function registerIpcHandlers(deps: IpcDeps): void {
    */
   handle('widget:autoFit', (raw: unknown): void => {
     // 参数可缺失（老调用方不传），故按 unknown 接住后自行判断
-    const params = (raw && typeof raw === 'object' ? raw : {}) as { contentH?: unknown }
+    const params = (raw && typeof raw === 'object' ? raw : {}) as {
+      contentH?: unknown
+      holdDock?: unknown
+    }
     const contentH = typeof params.contentH === 'number' ? params.contentH : undefined
+    const holdDock = params.holdDock === true
+    widgetOps.setDockHold?.(holdDock)
     widgetOps.autoFit(contentH)
   })
 
@@ -1439,6 +1487,9 @@ export function registerIpcHandlers(deps: IpcDeps): void {
   /** 读取 UI 偏好（外观/滑块/背景图）；文件缺失或脏数据 → 归一化默认值 */
   handle('ui:getPrefs', (): UiPrefs => readUiPrefs())
 
+  /** 系统明暗的当前真实值（主进程 nativeTheme 是唯一可信来源） */
+  handle('theme:getSystem', (): boolean => nativeTheme.shouldUseDarkColors)
+
   /** 保存 UI 偏好（写前归一化：逐字段类型/范围校验，落盘干净）；返回实际写入值 */
   handle('ui:setPrefs', (raw: unknown): UiPrefs => {
     const partial = requireObject<Partial<UiPrefs>>(raw, 'UiPrefs')
@@ -1446,6 +1497,12 @@ export function registerIpcHandlers(deps: IpcDeps): void {
     // 浅合并：仅覆盖传入字段，未传字段沿用当前值（与 settings:set 一致的「部分更新」语义）
     const merged: UiPrefs = { ...current, ...partial, version: 1 }
     const result = writeUiPrefs(merged)
+    // Manual light/dark mode also drives native chrome and prefers-color-scheme
+    // so menus, scrollbars and dialog surfaces follow the chosen appearance.
+    if (result.themeMode !== current.themeMode) {
+      nativeTheme.themeSource = result.themeMode
+      broadcastSystemTheme()
+    }
 
     // ★★ V4.12：「启用桌面挂件」开关必须**真正关窗** ━━━━━━━━━━━━━━━━━━━━━━
     //   用户实拍：设置里关掉开关，挂件仍在桌面上。

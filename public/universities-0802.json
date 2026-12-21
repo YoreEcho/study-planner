@@ -600,7 +600,7 @@
       "id": "zjut",
       "name": "浙江工业大学",
       "enName": null,
-      "motto": null,
+      "motto": "厚德健行",
       "location": null,
       "inRotation": true,
       "disciplineLevel": "B+",
@@ -611,8 +611,13 @@
       "colorCalibrated": false,
       "intro": "浙江工业大学在教育部第四轮学科评估中，机械工程学科获评 B+ 档。BCMR2026 全国第 14、BCSR2025 全国第 32、GRAS2026 机械工程中国内地第 71。",
       "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.zjut.edu.cn/"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「浙江工业大学」。依此补学校官网 https://www.zjut.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.zjut.edu.cn/4471/list.htm（原文：“秉承“厚德健行”的校训”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 32,
         "percentile": "前20%",
@@ -689,7 +694,7 @@
       "id": "wust",
       "name": "武汉科技大学",
       "enName": null,
-      "motto": null,
+      "motto": "厚德博学、崇实去浮",
       "location": null,
       "inRotation": true,
       "disciplineLevel": "B",
@@ -700,8 +705,13 @@
       "colorCalibrated": false,
       "intro": "武汉科技大学在教育部第四轮学科评估中，机械工程学科获评 B 档。BCMR2026 全国第 17、BCSR2025 全国第 44、GRAS2026 机械工程中国内地第 30。",
       "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.wust.edu.cn/"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「武汉科技大学」。依此补学校官网 https://www.wust.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.wust.edu.cn/xxgk/xxjj.htm（原文：“始终秉持“厚德博学、崇实去浮”的校训精神”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 44,
         "percentile": "前20%",
@@ -782,7 +792,7 @@
       "id": "dhhu",
       "name": "东华大学",
       "enName": null,
-      "motto": null,
+      "motto": "崇德博学，砺志尚实",
       "location": null,
       "inRotation": true,
       "disciplineLevel": "B",
@@ -793,8 +803,13 @@
       "colorCalibrated": false,
       "intro": "东华大学在教育部第四轮学科评估中，机械工程学科获评 B 档。BCMR2026 全国第 20、BCSR2025 全国第 57、GRAS2026 机械工程中国内地第 45。",
       "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.dhu.edu.cn/"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「东华大学」。依此补学校官网 https://www.dhu.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.dhu.edu.cn/xxzc/list.htm（原文：“第十条 学校的校训：崇德博学，砺志尚实”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 57,
         "percentile": "前30%",
@@ -805,7 +820,7 @@
       "id": "ncepu",
       "name": "华北电力大学",
       "enName": null,
-      "motto": null,
+      "motto": "团结、勤奋、求实、创新",
       "location": null,
       "inRotation": false,
       "disciplineLevel": "C",
@@ -816,8 +831,13 @@
       "colorCalibrated": false,
       "intro": "华北电力大学在教育部第四轮学科评估中，机械工程学科获评 C 档。BCMR2026 全国第 21、BCSR2025 全国第 82、GRAS2026 机械工程中国内地第 37。",
       "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 第四轮学科评估 C 档：不参与主界面每日轮播池（沿用既有四库的 C/C- 档门槛口径）。",
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.ncepu.edu.cn/"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 第四轮学科评估 C 档：不参与主界面每日轮播池（沿用既有四库的 C/C- 档门槛口径）。 [2026-12-21 官网核验] 校训摘自 https://www.ncepu.edu.cn/xxgk/xxjj/index.htm（学校简介）、校训栏“团结、勤奋、求实、创新”。依此补学校官网 https://www.ncepu.edu.cn/、学校简介所载校训「团结、勤奋、求实、创新」；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 82,
         "percentile": "前40%",
@@ -894,7 +914,7 @@
       "id": "jiangnan",
       "name": "江南大学",
       "enName": null,
-      "motto": null,
+      "motto": "笃学尚行，止于至善",
       "location": null,
       "inRotation": true,
       "disciplineLevel": "C+",
@@ -905,8 +925,13 @@
       "colorCalibrated": false,
       "intro": "江南大学在教育部第四轮学科评估中，机械工程学科获评 C+ 档。BCMR2026 全国第 25、BCSR2025 全国第 110、GRAS2026 机械工程中国内地第 45。",
       "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.jiangnan.edu.cn/"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「江南大学主页」。依此补学校官网 https://www.jiangnan.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.jiangnan.edu.cn/info/1906/11172.htm（原文：“江南大学校训：笃学尚行 止于至善”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 110,
         "percentile": "前50%",
@@ -954,7 +979,7 @@
       "id": "hqu",
       "name": "华侨大学",
       "enName": null,
-      "motto": null,
+      "motto": "会通中外、并育德才",
       "location": null,
       "inRotation": true,
       "disciplineLevel": "B-",
@@ -965,8 +990,13 @@
       "colorCalibrated": false,
       "intro": "华侨大学在教育部第四轮学科评估中，机械工程学科获评 B- 档。BCMR2026 全国第 27、BCSR2025 全国第 39。",
       "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.hqu.edu.cn/"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「华侨大学」。依此补学校官网 https://www.hqu.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.hqu.edu.cn/whcc/xmxb.htm（原文：“华侨大学校训：会通中外、并育德才”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 39,
         "percentile": "前20%",
@@ -1021,8 +1051,13 @@
       "colorCalibrated": false,
       "intro": "天津工业大学在教育部第四轮学科评估中，机械工程学科获评 C+ 档。BCMR2026 全国第 29、BCSR2025 全国第 90。",
       "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.tiangong.edu.cn/"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「天津工业大学」。依此补学校官网 https://www.tiangong.edu.cn/；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 90,
         "percentile": "前40%",
@@ -1066,7 +1101,7 @@
       "id": "sustech",
       "name": "南方科技大学",
       "enName": null,
-      "motto": null,
+      "motto": "明德求是、日新自强",
       "location": null,
       "inRotation": true,
       "disciplineLevel": null,
@@ -1077,8 +1112,13 @@
       "colorCalibrated": false,
       "intro": "南方科技大学未出现在教育部第四轮学科评估机械工程学科的官方名单中。BCMR2026 全国第 32、GRAS2026 机械工程中国内地第 17。",
       "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.sustech.edu.cn/"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「南方科技大学」。依此补学校官网 https://www.sustech.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.sustech.edu.cn/zh/about.html（原文：“践行“明德求是、日新自强”的校训精神”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": null,
         "percentile": null,
@@ -1412,7 +1452,7 @@
       "id": "ysu",
       "name": "燕山大学",
       "enName": null,
-      "motto": null,
+      "motto": "厚德、博学、求是",
       "location": null,
       "inRotation": true,
       "disciplineLevel": "A-",
@@ -1423,8 +1463,13 @@
       "colorCalibrated": false,
       "intro": "燕山大学在教育部第四轮学科评估中，机械工程学科获评 A- 档。BCSR2025 全国第 16、GRAS2026 机械工程中国内地第 71。",
       "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.ysu.edu.cn/"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「燕山大学」。依此补学校官网 https://www.ysu.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.ysu.edu.cn/xxgk/xxzc1.htm（原文：“第四十六条 校训为“厚德、博学、求是””）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 16,
         "percentile": "前7%",
@@ -1579,7 +1624,7 @@
       "id": "ujs",
       "name": "江苏大学",
       "enName": null,
-      "motto": null,
+      "motto": "博学、求是、明德",
       "location": null,
       "inRotation": true,
       "disciplineLevel": "B+",
@@ -1590,8 +1635,13 @@
       "colorCalibrated": false,
       "intro": "江苏大学在教育部第四轮学科评估中，机械工程学科获评 B+ 档。BCSR2025 全国第 25、GRAS2026 机械工程中国内地第 30。",
       "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.ujs.edu.cn/"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「江苏大学欢迎您！」。依此补学校官网 https://www.ujs.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.ujs.edu.cn/xxgk/xxgk.htm（原文：“秉承“博学、求是、明德”校训”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 25,
         "percentile": "前12%",
@@ -1602,7 +1652,7 @@
       "id": "zstu",
       "name": "浙江理工大学",
       "enName": null,
-      "motto": null,
+      "motto": "厚德致远、博学敦行",
       "location": null,
       "inRotation": true,
       "disciplineLevel": "B",
@@ -1613,8 +1663,13 @@
       "colorCalibrated": false,
       "intro": "浙江理工大学在教育部第四轮学科评估中，机械工程学科获评 B 档。BCSR2025 全国第 28、GRAS2026 机械工程中国内地第 71。",
       "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.zstu.edu.cn/"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「浙江理工大学」。依此补学校官网 https://www.zstu.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.zstu.edu.cn/xxgk/xxjj.htm（原文：“践行“厚德致远、博学敦行”的校训精神”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 28,
         "percentile": "前20%",

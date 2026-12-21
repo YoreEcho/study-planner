@@ -162,7 +162,7 @@ const TodaySchedulePane: React.FC<TodaySchedulePaneProps> = ({
                 </span>
                 <span className="sub">
                   {p.location && <span>📍 {p.location}</span>}
-                  <span style={{ color: colorVar, fontWeight: 600 }}>{TYPE_LABEL[p.type]}</span>
+                  <span className="sched-type" style={{ color: colorVar, fontWeight: 600 }}>{TYPE_LABEL[p.type]}</span>
                   {p.weeksRaw && <span>{p.weeksRaw}</span>}
                 </span>
               </span>

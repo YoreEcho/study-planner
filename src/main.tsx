@@ -14,6 +14,7 @@ import './theme/glass.css'
 import './theme/v3.css'
 import './theme/apple.css'
 import './theme/online.css'
+import './theme/modes.css'
 
 const theme = createTheme(
   {

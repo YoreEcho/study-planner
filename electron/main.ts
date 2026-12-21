@@ -9,7 +9,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { app, BrowserWindow, Menu, net, Notification, protocol, screen, Tray, dialog } from 'electron'
+import { app, BrowserWindow, Menu, net, Notification, nativeTheme, protocol, screen, Tray, dialog } from 'electron'
 import type { ReminderPayload } from '../src/types'
 import { todayStr } from '../src/lib/dateUtils'
 import { REMINDER_WIDTH, reminderHeightFor } from '../src/lib/reminderLayout'
@@ -20,6 +20,7 @@ import { registerIpcHandlers, sendReminderShow } from './ipc'
 import { OnlineUpdates } from './onlineUpdates'
 import { ReminderExpiryController } from './reminderExpiry'
 import { readUiPrefs, writeUiPrefs } from './uiPrefs'
+import { resolveThemeMode } from '../src/lib/themeMode'
 import { runDailyJobs } from './universityUpdater'
 import { getAutoLaunch } from './autoLaunch'
 import {
@@ -38,6 +39,20 @@ import {
   WIDGET_MIN_W,
   type WidgetBounds
 } from '../src/lib/widgetBounds'
+import {
+  dockAnchorFromCard,
+  dockAnchorFromRect,
+  dockPeekRect,
+  dockPickSide,
+  dockRailRect,
+  isPointInDockRect,
+  normalizeWidgetDock,
+  sameWidgetBounds,
+  WIDGET_DOCK_HOVER_MS,
+  WIDGET_DOCK_LEAVE_MS,
+  WIDGET_DOCK_RAIL,
+  type WidgetDockSide
+} from '../src/lib/widgetDock'
 
 // ===== 启动期兜底：未捕获异常 / 渲染崩溃 写日志 + 弹窗，避免“闪退无痕” =====
 function writeCrashLog(tag: string, err: unknown): void {
@@ -239,12 +254,17 @@ function hardenWindowNavigation(win: BrowserWindow): void {
 
 /** 主窗口 */
 function createMainWindow(): BrowserWindow {
+  const bootPrefs = readUiPrefs()
+  // Keep native chrome (title bar, scrollbars, native menus) in step with the renderer.
+  nativeTheme.themeSource = bootPrefs.themeMode
+  const bootTheme = resolveThemeMode(bootPrefs.themeMode, nativeTheme.shouldUseDarkColors)
   const win = new BrowserWindow({
     width: 1180,
     height: 760,
     minWidth: 960,
     minHeight: 640,
     show: false,
+    backgroundColor: bootTheme === 'dark' ? '#080B11' : '#f6f8fc',
     // V3：隐藏原生标题栏，改用渲染层自绘标题栏（WindowControls ─ □ ✕）
     frame: false,
     title: '学习计划助手',
@@ -466,6 +486,11 @@ function snapWidgetIntoWorkArea(win: BrowserWindow): void {
  * （与提醒窗 `:302` 建一次、`:329-334` 复用的模式一致）。
  */
 function createWidgetWindow(): BrowserWindow {
+  widgetDockPeek = false
+  widgetDockHold = false
+  widgetUserDragging = false
+  clearWidgetDockHoverTimers()
+  stopWidgetDockWatcher()
   const win = new BrowserWindow({
     // ★ 冲突①：原300×220 / min200×140 装不下四模块（最少需~340px 高），
     //   按视觉稿 :535-537 改为 320×420、最小 260×180。
@@ -516,6 +541,7 @@ function createWidgetWindow(): BrowserWindow {
     })
   }
   hardenWindowNavigation(win)
+  win.webContents.on('did-finish-load', () => sendWidgetLayout(win))
 
   // 就绪后再显示，避免透明窗先闪一帧白底
   win.once('ready-to-show', () => {
@@ -525,6 +551,8 @@ function createWidgetWindow(): BrowserWindow {
     applyWidgetBounds(win)
     win.showInactive()
     win.setAlwaysOnTop(true, 'screen-saver')
+    sendWidgetLayout(win)
+    startWidgetDockWatcherIfNeeded()
   })
 
   // 单例复用：非退出态的关闭一律转 hide，保留窗口与渲染层状态
@@ -546,17 +574,61 @@ function createWidgetWindow(): BrowserWindow {
   //   该断言过强且已被实测证伪，不要再依赖它。
   // ★ 程序性定位（applyWidgetBounds / setCollapsed / autoFit / resetPos）不会触发 moved，
   //   故这些函数各自显式调 persistWidgetBounds（见下）。
+  // V5.3：拖动已贴边 peek 时，悬停 watcher 的收起计时会先于 moved 触发而把窗口改回 rail，
+  // 原生移动循环随之被打断，表现为「卡片拖不回其他边/中间」。
+  // will-move 只在用户开始拖动时触发（Windows），借此挂起 hover 状态直到 moved 结束；
+  // 程序性 applyWidgetDockRect 的 160ms 忽略窗口避免被误判为用户拖动。
+  win.on('will-move', () => {
+    if (Date.now() < widgetIgnoreMovedUntil) return
+    const prefs = readUiPrefs()
+    if (!normalizeWidgetDock(prefs.widgetDock)) return
+    widgetUserDragging = true
+    clearWidgetDockHoverTimers()
+  })
   win.on('moved', () => {
-    // ★ V4.6 拖出屏幕自愈：拖动结束先把窗口夹回工作区，再落盘。
-    //   只落盘不夹紧的话窗口本身仍停在屏幕外（snapWidgetIntoWorkArea 注释）。
-    snapWidgetIntoWorkArea(win)
-    persistWidgetBounds(win)
+    // V5.3：程序性 setContentSize/setPosition 也会让部分 Electron 版本发 moved；
+    // 自己贴边的那一下 150ms 内直接忽略，避免把 rail→peek 误判成用户拖动。
+    if (Date.now() < widgetIgnoreMovedUntil) return
+    try {
+      const prefs = readUiPrefs()
+      const side = normalizeWidgetDock(prefs.widgetDock)
+      const { workArea } = screen.getPrimaryDisplay()
+      const rect = readWidgetWindowRect(win)
+      if (side) {
+        const expected = widgetDockWindowRect(win, prefs, side, widgetDockPeek)
+        if (sameWidgetBounds(rect, expected, 3)) return
+        const nextSide = dockPickSide(rect, workArea)
+        if (nextSide) dockWidgetWindow(win, nextSide, rect, true)
+        else undockWidgetWindow(win, rect)
+        return
+      }
+      // 自由卡片拖到四边附近 → 吸附成 rail；否则保持原 V4.6 的夹回+落盘。
+      const clamped = clampWidgetRect({ ...rect, w: WIDGET_DEFAULT_W }, workArea)
+      const nextSide = dockPickSide(clamped, workArea)
+      if (nextSide) {
+        dockWidgetWindow(win, nextSide, clamped, false)
+        return
+      }
+      // ★ V4.6 拖出屏幕自愈：拖动结束先把窗口夹回工作区，再落盘。
+      snapWidgetIntoWorkArea(win)
+      persistWidgetBounds(win)
+    } finally {
+      widgetUserDragging = false
+    }
   })
 
   // 隐藏前也落盘一次：程序性移动后若直接隐藏（无moved 事件），位置会丢。
-  win.on('hide', () => persistWidgetBounds(win))
+  win.on('hide', () => {
+    persistWidgetBounds(win)
+    stopWidgetDockWatcher()
+    widgetUserDragging = false
+  })
 
   win.on('closed', () => {
+    stopWidgetDockWatcher()
+    widgetDockPeek = false
+    widgetDockHold = false
+    widgetUserDragging = false
     widgetWindow = null
   })
 
@@ -571,6 +643,14 @@ function createWidgetWindow(): BrowserWindow {
  *   拖动残留等一切噪声，用它当内容高会让展开目标高度算错、底部被裁。
  */
 let widgetContentH = 0
+// V5.3 四边贴边（仅主进程内存态；是否贴边、贴哪边由 uiPrefs.widgetDock 持久化）
+let widgetDockPeek = false
+let widgetDockHold = false
+let widgetUserDragging = false
+let widgetDockWatcher: ReturnType<typeof setInterval> | null = null
+let widgetDockEnterTimer: ReturnType<typeof setTimeout> | null = null
+let widgetDockLeaveTimer: ReturnType<typeof setTimeout> | null = null
+let widgetIgnoreMovedUntil = 0
 
 /**
  * 按持久化偏好定位挂件窗口（越界自动回落默认位）。
@@ -597,7 +677,13 @@ function applyWidgetBounds(win: BrowserWindow): void {
     widgetContentH,
     win.webContents.getZoomFactor()
   )
-  applyWidgetRect(win, target)
+  const dockSide = normalizeWidgetDock(prefs.widgetDock)
+  if (dockSide) {
+    applyWidgetDockRect(win, widgetDockWindowRect(win, prefs, dockSide, widgetDockPeek))
+    sendWidgetLayout(win)
+  } else {
+    applyWidgetRect(win, target)
+  }
 }
 
 /**
@@ -663,6 +749,9 @@ function applyWidgetRect(win: BrowserWindow, target: WidgetBounds): void {
  */
 function persistWidgetBounds(win: BrowserWindow): void {
   if (win.isDestroyed()) return
+  // 贴边时窗口真实尺寸是 42×168 细条或 320×peek；绝不能把 rail 尺寸写进
+  // widgetPos（它只存 320×展开高 的逻辑卡片锚点），也不破坏折叠态 flag。
+  if (normalizeWidgetDock(readUiPrefs().widgetDock)) return
   try {
     // ★ contentSize 通道严格互逆（实测 4 轮往返零漂移），外框通道每轮 +2
     const [, h] = win.getContentSize()
@@ -698,11 +787,240 @@ function ensureWidgetWindow(show: boolean): BrowserWindow | null {
   if (show && !win.isDestroyed() && !win.isVisible()) {
     //阶段 4：恢复用户上次位置；越界（含换显示器 / 拔外设）自动回落默认位。
     //首次创建的位置由 createWidgetWindow 的 ready-to-show 负责，这里只管「重开」。
+    if (normalizeWidgetDock(readUiPrefs().widgetDock)) widgetDockPeek = false
     applyWidgetBounds(win)
     win.showInactive() // 不抢焦点
     win.setAlwaysOnTop(true, 'screen-saver')
+    sendWidgetLayout(win)
+    startWidgetDockWatcherIfNeeded()
   }
   return win
+}
+
+// ===== V5.3：四边停靠（rail ⇄ peek）与拖离恢复自由卡片 =====
+
+function readWidgetWindowRect(win: BrowserWindow): WidgetBounds {
+  const [x, y] = win.getPosition()
+  const [w, h] = win.getContentSize()
+  return { x, y, w, h }
+}
+
+function widgetDockCardHeight(win: BrowserWindow): number {
+  const { workArea } = screen.getPrimaryDisplay()
+  return fittedWidgetHeight(
+    widgetContentH,
+    win.webContents.getZoomFactor(),
+    widgetMaxHeight(workArea)
+  )
+}
+
+/** 由逻辑卡片锚点推导当前 dock 的真实窗口矩形（rail 或 peek）。 */
+function widgetDockWindowRect(
+  win: BrowserWindow,
+  prefs: ReturnType<typeof readUiPrefs>,
+  side: WidgetDockSide,
+  peek: boolean
+): WidgetBounds {
+  const { workArea } = screen.getPrimaryDisplay()
+  const cardH = widgetDockCardHeight(win)
+  const free = resolveWidgetBounds(
+    prefs.widgetPos,
+    workArea,
+    false,
+    widgetContentH,
+    win.webContents.getZoomFactor()
+  )
+  const anchor = dockAnchorFromCard(free, workArea, cardH)
+  return peek ? dockPeekRect(anchor, side, workArea, cardH) : dockRailRect(anchor, side, workArea, cardH)
+}
+
+function applyWidgetDockRect(win: BrowserWindow, rect: WidgetBounds): void {
+  if (win.isDestroyed()) return
+  // rail 只有 42px 宽/高，必须先把旧的最小尺寸 260×180 放开，否则 setContentSize 会被 Window 的
+  // 最小尺寸约束夹回 260px 宽，rail 就变成一块大空白；回归自由卡片时 applyWidgetRect 会恢复旧下限。
+  win.setMinimumSize(WIDGET_DOCK_RAIL, WIDGET_DOCK_RAIL)
+  win.setContentSize(Math.max(1, Math.round(rect.w)), Math.max(1, Math.round(rect.h)))
+  win.setPosition(Math.round(rect.x), Math.round(rect.y))
+  widgetIgnoreMovedUntil = Date.now() + 160
+}
+
+function clearWidgetDockHoverTimers(): void {
+  if (widgetDockEnterTimer) {
+    clearTimeout(widgetDockEnterTimer)
+    widgetDockEnterTimer = null
+  }
+  if (widgetDockLeaveTimer) {
+    clearTimeout(widgetDockLeaveTimer)
+    widgetDockLeaveTimer = null
+  }
+}
+
+function stopWidgetDockWatcher(): void {
+  clearWidgetDockHoverTimers()
+  if (widgetDockWatcher) {
+    clearInterval(widgetDockWatcher)
+    widgetDockWatcher = null
+  }
+}
+
+function startWidgetDockWatcherIfNeeded(): void {
+  if (widgetDockWatcher) return
+  if (!normalizeWidgetDock(readUiPrefs().widgetDock)) return
+  widgetDockWatcher = setInterval(checkWidgetDockHover, 120)
+}
+
+function sendWidgetLayout(win: BrowserWindow | null): void {
+  if (!win || win.isDestroyed()) return
+  const prefs = readUiPrefs()
+  const dock = normalizeWidgetDock(prefs.widgetDock)
+  if (win.webContents) {
+    win.webContents.send('widget:refresh', { dock, peek: widgetDockPeek })
+  }
+}
+
+function setWidgetDockPeek(win: BrowserWindow, peek: boolean): void {
+  if (win.isDestroyed()) return
+  const prefs = readUiPrefs()
+  const side = normalizeWidgetDock(prefs.widgetDock)
+  if (!side) return
+  if (widgetDockPeek === peek) {
+    sendWidgetLayout(win)
+    return
+  }
+  clearWidgetDockHoverTimers()
+  widgetDockPeek = peek
+  applyWidgetDockRect(win, widgetDockWindowRect(win, prefs, side, peek))
+  sendWidgetLayout(win)
+}
+
+function checkWidgetDockHover(): void {
+  const win = widgetWindow
+  if (!win || win.isDestroyed() || !win.isVisible()) return
+  const prefs = readUiPrefs()
+  const side = normalizeWidgetDock(prefs.widgetDock)
+  if (!side) {
+    stopWidgetDockWatcher()
+    return
+  }
+  // 用户正按住窗口拖动时，既不要自动展开 rail，也不要把 peek 收起成 rail：
+  // 拖动跨越屏幕常超过 560ms，若收起会在原生移动循环中途 setBounds，导致松手又弹回原边。
+  if (widgetUserDragging) {
+    clearWidgetDockHoverTimers()
+    return
+  }
+  const rect = readWidgetWindowRect(win)
+  const cursor = screen.getCursorScreenPoint()
+  const inside = isPointInDockRect(cursor.x, cursor.y, rect)
+  if (widgetDockPeek) {
+    if (inside || widgetDockHold) {
+      if (widgetDockLeaveTimer) {
+        clearTimeout(widgetDockLeaveTimer)
+        widgetDockLeaveTimer = null
+      }
+      return
+    }
+    if (!widgetDockLeaveTimer) {
+      widgetDockLeaveTimer = setTimeout(() => {
+        widgetDockLeaveTimer = null
+        const w = widgetWindow
+        if (!w || w.isDestroyed()) return
+        const p = readUiPrefs()
+        if (!normalizeWidgetDock(p.widgetDock)) return
+        const r = readWidgetWindowRect(w)
+        const c = screen.getCursorScreenPoint()
+        if (widgetDockHold || isPointInDockRect(c.x, c.y, r)) return
+        widgetDockPeek = false
+        const s = normalizeWidgetDock(p.widgetDock)
+        if (s) {
+          applyWidgetDockRect(w, widgetDockWindowRect(w, p, s, false))
+          sendWidgetLayout(w)
+        }
+      }, WIDGET_DOCK_LEAVE_MS)
+    }
+    return
+  }
+  // rail：指针移入延迟展开；移出取消尚未触发的展开定时器
+  if (widgetDockLeaveTimer) {
+    clearTimeout(widgetDockLeaveTimer)
+    widgetDockLeaveTimer = null
+  }
+  if (inside && !widgetDockEnterTimer) {
+    widgetDockEnterTimer = setTimeout(() => {
+      widgetDockEnterTimer = null
+      const w = widgetWindow
+      if (!w || w.isDestroyed()) return
+      const p = readUiPrefs()
+      if (!normalizeWidgetDock(p.widgetDock)) return
+      const r = readWidgetWindowRect(w)
+      const c = screen.getCursorScreenPoint()
+      if (!isPointInDockRect(c.x, c.y, r)) return
+      setWidgetDockPeek(w, true)
+    }, WIDGET_DOCK_HOVER_MS)
+  } else if (!inside && widgetDockEnterTimer) {
+    clearTimeout(widgetDockEnterTimer)
+    widgetDockEnterTimer = null
+  }
+}
+
+function dockWidgetWindow(
+  win: BrowserWindow,
+  side: WidgetDockSide,
+  sourceRect: WidgetBounds,
+  fromRail: boolean
+): void {
+  clearWidgetDockHoverTimers()
+  const { workArea } = screen.getPrimaryDisplay()
+  const cardH = widgetDockCardHeight(win)
+  const prefs = readUiPrefs()
+  const anchor = fromRail
+    ? dockAnchorFromRect(sourceRect, workArea, cardH)
+    : dockAnchorFromCard(sourceRect, workArea, cardH)
+  widgetDockPeek = widgetDockHold
+  writeUiPrefs({ ...prefs, widgetPos: anchor, widgetDock: side, widgetCollapsed: false })
+  applyWidgetDockRect(win, widgetDockWindowRect(win, readUiPrefs(), side, widgetDockPeek))
+  startWidgetDockWatcherIfNeeded()
+  sendWidgetLayout(win)
+}
+
+function undockWidgetWindow(win: BrowserWindow, sourceRect?: WidgetBounds): void {
+  stopWidgetDockWatcher()
+  const { workArea } = screen.getPrimaryDisplay()
+  const prefs = readUiPrefs()
+  const cardH = widgetDockCardHeight(win)
+  let target: WidgetBounds
+  if (sourceRect) {
+    target = dockAnchorFromRect(sourceRect, workArea, cardH)
+  } else {
+    const free = resolveWidgetBounds(
+      prefs.widgetPos,
+      workArea,
+      false,
+      widgetContentH,
+      win.webContents.getZoomFactor()
+    )
+    target = dockAnchorFromCard(free, workArea, cardH)
+  }
+  widgetDockPeek = false
+  widgetDockHold = false
+  writeUiPrefs({ ...prefs, widgetPos: target, widgetDock: null, widgetCollapsed: false })
+  applyWidgetRect(win, target)
+  widgetIgnoreMovedUntil = Date.now() + 160
+  sendWidgetLayout(win)
+}
+
+function setWidgetDockHold(hold: boolean): void {
+  widgetDockHold = hold === true
+  const win = widgetWindow
+  if (!win || win.isDestroyed()) return
+  const prefs = readUiPrefs()
+  const side = normalizeWidgetDock(prefs.widgetDock)
+  if (!side) return
+  clearWidgetDockHoverTimers()
+  if (widgetDockHold && !widgetDockPeek) {
+    widgetDockPeek = true
+    applyWidgetDockRect(win, widgetDockWindowRect(win, prefs, side, true))
+    sendWidgetLayout(win)
+  }
 }
 
 /**
@@ -772,6 +1090,8 @@ export interface WidgetOps {
    * @param contentH 渲染层量到的内容自然高度（CSS px，未乘 zoom）；缺省时用上次实测值
    */
   autoFit: (contentH?: number) => void
+  /** V5.3：停靠悬停保持（专注运行/输入态/轮盘展开时不让 peek 自动收起） */
+  setDockHold?: (hold: boolean) => void
 }
 
 function createWidgetOps(): WidgetOps {
@@ -783,6 +1103,7 @@ function createWidgetOps(): WidgetOps {
       const win = ensureWidgetWindow(false)
       if (!win || win.isDestroyed()) return
       const prefs = readUiPrefs()
+      if (normalizeWidgetDock(prefs.widgetDock)) return
       // ★ 不再取 curH：V4.3 锚点改为「保持顶边」，算nextY 只需 curY 与 nextH。
       //   顶边锚定是「向上折叠」的关键 —— 底边锚定（curY + (curH - nextH)）
       //   会让窗口从下往上收，视觉上像往屏幕下滑进去，不是用户要的「向上折叠」。
@@ -853,7 +1174,11 @@ function createWidgetOps(): WidgetOps {
     resetPos: () => {
       const prefs = readUiPrefs()
       // 先清空持久化值 → resolveWidgetBounds 必然走「默认位置」分支
-      writeUiPrefs({ ...prefs, widgetPos: null })
+      writeUiPrefs({ ...prefs, widgetPos: null, widgetDock: null })
+      stopWidgetDockWatcher()
+      widgetDockPeek = false
+      widgetDockHold = false
+      widgetUserDragging = false
       const win = ensureWidgetWindow(false)
       if (!win || win.isDestroyed()) return
       const { workArea } = screen.getPrimaryDisplay()
@@ -902,10 +1227,21 @@ function createWidgetOps(): WidgetOps {
         main.webContents.send('app:openSettings', { section: section ?? null })
       }
     },
+    setDockHold: (hold: boolean) => setWidgetDockHold(hold),
     autoFit: (contentH?: number) => {
       const win = ensureWidgetWindow(false)
       if (!win || win.isDestroyed()) return
       const prefs = readUiPrefs()
+      const dockSide = normalizeWidgetDock(prefs.widgetDock)
+      if (dockSide) {
+        if (typeof contentH === 'number' && Number.isFinite(contentH) && contentH > 0) {
+          widgetContentH = contentH
+        }
+        if (widgetDockPeek) {
+          applyWidgetDockRect(win, widgetDockWindowRect(win, prefs, dockSide, true))
+        }
+        return
+      }
       // ★★ V4.21 折叠态「裁切自愈」：窗口比内容矮时只增不减地撑开 ━━━━━━━━━━━━━
       //   为什么要自愈：折叠态窗口高由 WIDGET_COLLAPSED_H 独裁（setCollapsed →
       //   applyWidgetRect → setContentSize），内容高却由 CSS 决定（两行 56+26=82）。

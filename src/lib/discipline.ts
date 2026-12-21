@@ -177,7 +177,7 @@ export function normalizeDiscipline(raw: unknown): Discipline | null {
   if (!isDisciplineLike(raw)) return null
   const d = raw as Discipline
   const grasSubject = typeof d.grasSubject === 'string' ? d.grasSubject : null
-  return {
+  const normalized: Discipline = {
     code: d.code,
     name: d.name,
     majorName: typeof d.majorName === 'string' ? d.majorName : d.name,
@@ -191,6 +191,10 @@ export function normalizeDiscipline(raw: unknown): Discipline | null {
     isDefault: d.isDefault === true,
     note: typeof d.note === 'string' ? d.note : undefined
   }
+  if (d.ruankeSource === 'bcsr' || d.ruankeSource === 'bcmr') normalized.ruankeSource = d.ruankeSource
+  if (d.bPlusExempt === true) normalized.bPlusExempt = true
+  if (typeof d.bPlusExemptReason === 'string') normalized.bPlusExemptReason = d.bPlusExemptReason
+  return normalized
 }
 
 /**
@@ -321,6 +325,192 @@ export function findDiscipline(
   return catalog.disciplines.find((d) => d.code === code) ?? null
 }
 
+// ==================== 展示、数据就绪度与检索（V5.2） ====================
+
+/**
+ * 界面上优先展示本科/常用专业名，没有时回落到一级学科名。
+ * 0810 的 majorName 是「通信工程」，因此显示为 `(0810)通信工程`（与产品约定一致）。
+ */
+export function disciplineShortName(d: Pick<Discipline, 'name' | 'majorName'> | null | undefined): string {
+  if (!d) return ''
+  const major = typeof d.majorName === 'string' ? d.majorName.trim() : ''
+  return major && major !== '—' ? major : d.name
+}
+
+/** 产品统一的专业标签：`(0810)通信工程`。缺少 code 时返回空串。 */
+export function disciplineLabel(d: Pick<Discipline, 'code' | 'name' | 'majorName'> | null | undefined): string {
+  if (!d || !d.code) return ''
+  return `(${d.code})${disciplineShortName(d)}`
+}
+
+/**
+ * 是否已配置院校/排名证据。旧 9 个专业显式声明 ruankeSource；
+ * V5.2 目录中新收录的专业只有名称与代码，ruankeSource 缺省，不应把自己的“待补充”
+ * 说成「不在榜单之列」，也不应参与需要证据的排名口径展示。
+ */
+export function isDisciplineDataReady(d: Pick<Discipline, 'ruankeSource'> | null | undefined): boolean {
+  return d?.ruankeSource === 'bcsr' || d?.ruankeSource === 'bcmr'
+}
+
+export interface HighlightSegment {
+  text: string
+  match: boolean
+}
+
+export interface DisciplineSearchResult {
+  discipline: Discipline
+  /** `(code)majorName`，代码与常用专业名 */
+  label: string
+  labelSegments: HighlightSegment[]
+  /** `name · category`，保留一级学科名与门类，两个名字都可被检索 */
+  secondary: string
+  secondarySegments: HighlightSegment[]
+  score: number
+}
+
+interface IndexedText {
+  chars: string[]
+  lower: string[]
+}
+
+function indexText(text: string): IndexedText {
+  const chars = Array.from(text)
+  return { chars, lower: chars.map((c) => c.toLowerCase()) }
+}
+
+function highlightTokens(text: string, tokens: string[]): HighlightSegment[] {
+  const { chars, lower } = indexText(text)
+  const marked = new Array<boolean>(chars.length).fill(false)
+  let score = 0
+
+  for (const token of tokens) {
+    const tokenChars = Array.from(token.toLowerCase())
+    if (tokenChars.length === 0) continue
+    const lowerText = lower.join('')
+    // 连续命中的权重高；这里记每处连续命中（重复 token 不重复计分，只在首次出现时加分）
+    let from = 0
+    let foundContiguous = false
+    while (true) {
+      const idx = lowerText.indexOf(token, from)
+      if (idx < 0) break
+      for (let k = idx; k < idx + token.length; k++) marked[k] = true
+      foundContiguous = true
+      from = idx + Math.max(1, token.length)
+    }
+    if (foundContiguous) {
+      score = Math.max(score, 40)
+      continue
+    }
+    // 子序列模糊匹配：如「计科」命中「计算机科学与技术」，「信通」命中「信息与通信工程」
+    let p = 0
+    const positions: number[] = []
+    for (let i = 0; i < lower.length && p < tokenChars.length; i++) {
+      if (lower[i] === tokenChars[p]) {
+        positions.push(i)
+        p++
+      }
+    }
+    if (p === tokenChars.length) {
+      for (const pos of positions) marked[pos] = true
+      score = Math.max(score, 12)
+    }
+  }
+
+  const segments: HighlightSegment[] = []
+  for (let i = 0; i < chars.length; i++) {
+    const match = marked[i] === true
+    const last = segments[segments.length - 1]
+    if (last && last.match === match) last.text += chars[i]
+    else segments.push({ text: chars[i]!, match })
+  }
+  return score ? segments : [{ text, match: false }]
+}
+
+function tokenMatchesText(text: string, token: string): boolean {
+  const lower = text.toLowerCase()
+  if (lower.includes(token)) return true
+  const tokenChars = Array.from(token)
+  let p = 0
+  for (const ch of lower) {
+    if (p < tokenChars.length && ch === tokenChars[p]) p++
+  }
+  return p === tokenChars.length
+}
+
+/**
+ * 专业检索：按代码、代码前缀、专业名、一级学科名、门类匹配；支持空格分词与
+ * 子序列模糊匹配（例如 `计科`、`信通`）。结果按相关度排序；同分时按专业代码升序。
+ */
+export function searchDisciplines(
+  catalog: DisciplineCatalog | null | undefined,
+  query: string,
+  limit = 60
+): DisciplineSearchResult[] {
+  const enabled = enabledDisciplines(catalog)
+  const q = typeof query === 'string' ? query.trim().toLowerCase() : ''
+  const tokens = q.split(/\s+/).filter(Boolean)
+  const cap = Number.isFinite(limit) && limit > 0 ? Math.floor(limit) : enabled.length
+
+  if (tokens.length === 0) {
+    // 空查询是选择器的默认长列表：按专业代码升序（0701 → 1406），而不是沿用
+    // 目录文件里“旧 9 项在前、后补 47 项在后”的写入顺序。
+    const byCode = [...enabled].sort(
+      (a, b) => a.code.localeCompare(b.code, 'en') || a.order - b.order
+    )
+    return byCode.slice(0, cap).map((d) => {
+      const label = disciplineLabel(d)
+      const secondary = [d.name, ...(d.category ? [d.category] : [])].join(' · ')
+      return {
+        discipline: d,
+        label,
+        labelSegments: [{ text: label, match: false }],
+        secondary,
+        secondarySegments: [{ text: secondary, match: false }],
+        score: 0
+      }
+    })
+  }
+
+  const hits: DisciplineSearchResult[] = []
+  for (const d of enabled) {
+    const label = disciplineLabel(d)
+    const secondary = [d.name, ...(d.category ? [d.category] : [])].join(' · ')
+    const labelSeg = highlightTokens(label, tokens)
+    const secondarySeg = highlightTokens(secondary, tokens)
+
+    // 每个 token 都必须在 label 或 secondary 中命中
+    let allMatched = true
+    let score = 0
+    for (const token of tokens) {
+      if (!tokenMatchesText(label, token) && !tokenMatchesText(secondary, token)) {
+        allMatched = false
+        break
+      }
+      const code = d.code.toLowerCase()
+      if (code === token) score += 1000
+      else if (code.startsWith(token)) score += 300
+      else if ((d.majorName ?? '').toLowerCase() === token || d.name.toLowerCase() === token) score += 220
+      else if ((d.majorName ?? '').toLowerCase().includes(token) || d.name.toLowerCase().includes(token))
+        score += 120
+      else if (label.toLowerCase().includes(token) || secondary.toLowerCase().includes(token)) score += 80
+      else {
+        // 纯子序列模糊命中
+        score += 20
+      }
+    }
+    if (!allMatched || score <= 0) continue
+    hits.push({ discipline: d, label, labelSegments: labelSeg, secondary, secondarySegments: secondarySeg, score })
+  }
+
+  hits.sort(
+    (a, b) =>
+      b.score - a.score ||
+      a.discipline.code.localeCompare(b.discipline.code, 'en') ||
+      a.discipline.order - b.discipline.order
+  )
+  return hits.slice(0, cap)
+}
+
 /** code 非法 / 未启用 → 回落 defaultCode → 回落首条；全部不可用 → null */
 export function resolveDiscipline(
   catalog: DisciplineCatalog | null | undefined,
@@ -394,6 +584,8 @@ export function grasNotice(
   catalog: DisciplineCatalog | null | undefined
 ): string | null {
   if (!d || d.grasSubjectAvailable !== false) return null
+  // 新收录专业尚未配置证据：不把「资料待补充」误写成「不在排名之列」。
+  if (!isDisciplineDataReady(d)) return null
   const base = catalog?.uiCopy?.missingGras ?? ''
   const near = GRAS_MISSING_NOTE[d.code]
   const text = base && near ? `${base}${near}` : base || near || null

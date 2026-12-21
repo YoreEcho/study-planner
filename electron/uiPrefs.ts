@@ -13,6 +13,8 @@ import path from 'node:path'
 import { app } from 'electron'
 import type { ColorMode, UiColorCard, UiPrefs, WidgetSections } from '../src/types'
 import { normalizeWidgetBounds, reconcileWidgetCollapsed } from '../src/lib/widgetBounds'
+import { normalizeWidgetDock } from '../src/lib/widgetDock'
+import { normalizeThemeMode } from '../src/lib/themeMode'
 import { writeJsonAtomic } from './store'
 
 /** UI 偏好契约版本 */
@@ -37,6 +39,7 @@ export const DEFAULT_UI_PREFS: UiPrefs = {
   version: 1,
   colorMode: 'follow',
   fixedColor: null,
+  themeMode: 'light',
   cardAlpha: 92,
   blurPx: 10,
   maskDepth: 78,
@@ -59,6 +62,8 @@ export const DEFAULT_UI_PREFS: UiPrefs = {
   widgetEnabled: true,
   /** V4.1 阶段 4：默认不折叠（综合态420px 高） */
   widgetCollapsed: false,
+  /** V5.3：默认自由悬浮；贴边后记住方向 */
+  widgetDock: null,
   /** V4.1 阶段 4：位置/尺寸记忆；null = 首次启动，用视觉稿默认位置 */
   widgetPos: null,
   /** V4.1 阶段 4：三模块默认全开 */
@@ -193,6 +198,7 @@ export function normalizeUiPrefs(raw: unknown): UiPrefs {
     version: UI_PREFS_VERSION,
     colorMode,
     fixedColor: normalizeColorCard(p.fixedColor),
+    themeMode: normalizeThemeMode(p.themeMode),
     cardAlpha: clampInt(p.cardAlpha, UI_PREFS_RANGES.cardAlpha.min, UI_PREFS_RANGES.cardAlpha.max, DEFAULT_UI_PREFS.cardAlpha),
     blurPx: clampInt(p.blurPx, UI_PREFS_RANGES.blurPx.min, UI_PREFS_RANGES.blurPx.max, DEFAULT_UI_PREFS.blurPx),
     maskDepth: clampInt(p.maskDepth, UI_PREFS_RANGES.maskDepth.min, UI_PREFS_RANGES.maskDepth.max, DEFAULT_UI_PREFS.maskDepth),
@@ -230,6 +236,7 @@ export function normalizeUiPrefs(raw: unknown): UiPrefs {
     //   「用户在折叠态拖了一下窗口」就会把它误写成 false（实测脏数据）。
     //   改为由归一化后的尺寸纠正 —— 尺寸是权威，flag 只是线索。
     widgetCollapsed: reconcileWidgetCollapsed(p.widgetCollapsed, widgetPos),
+    widgetDock: normalizeWidgetDock(p.widgetDock),
     // ★ 越界校验不在此处做：normalizeUiPrefs 是纯函数、不碰 electron/screen。
     //   workArea 包含判定由 main.ts 的 ensureWidgetWindow 在真正建窗时用
     //   resolveWidgetBounds() 完成（换显示器 / 拔外设的越界场景由那个函数回落默认）。

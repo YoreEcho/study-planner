@@ -747,8 +747,8 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
                 onClick={() => setDueDismissed(true)}
                 sx={{
                   p: 0.25,
-                  color: '#c27b20',
-                  '&:hover': { color: '#9a5b0b', bgcolor: 'transparent' }
+                  color: 'var(--warn-fg, #c27b20)',
+                  '&:hover': { color: 'var(--warn-fg, #9a5b0b)', bgcolor: 'transparent' }
                 }}
               >
                 <ReportProblemOutlinedIcon sx={{ fontSize: 18 }} />
@@ -1074,7 +1074,7 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
                             <Box
                               className="uni-missing"
                               title="可在工具栏「自定义图片目录」中补全校徽或背景图，再点「重新读取图片」"
-                              sx={{ mt: '2px', fontSize: 11, lineHeight: 1.25, color: '#a3702a' }}
+                              sx={{ mt: '2px', fontSize: 11, lineHeight: 1.25 }}
                             >
                               缺少{missingImages.join(' / ')}
                             </Box>

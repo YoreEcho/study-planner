@@ -178,9 +178,9 @@ describe('V4.28-④ 注释漂移已修', () => {
     expect(head).not.toMatch(/catch 后由全局 snackbar/)
   })
 
-  it('electron/preload.ts 的 V3 通道头注释含「58」', () => {
+  it('electron/preload.ts 的 V3 通道头注释含「59」', () => {
     const doc = leadingDocComment(preloadSrc, 'const V3_INVOKE_CHANNELS')
-    expect(doc).toContain('58')
+    expect(doc).toContain('59')
     expect(doc).not.toContain('51 项')
   })
 
@@ -195,10 +195,10 @@ describe('V4.28-④ 注释漂移已修', () => {
     const body = m![1]!.replace(/\/\/[^\n]*/g, '')
     const items = Array.from(body.matchAll(/'([^']+)'/g)).map((x) => x[1]!)
     expect(items).toContain('app:consumeInstallDonateFlag')
-    expect(items).toHaveLength(58)
+    expect(items).toHaveLength(59)
   })
 
-  it('四个白名单数组的通道数保持冻结契约（25 / 58 / 3 / 7）', () => {
+  it('四个白名单数组的通道数（25 / 59 / 3 / 8；冻结 25 / 3 不变）', () => {
     const count = (name: string): number => {
       const m = preloadSrc.match(new RegExp(`const ${name} = \\[([^\\]]*)\\]`))
       expect(m, `preload.ts 应含 ${name} 数组`).toBeTruthy()
@@ -206,9 +206,9 @@ describe('V4.28-④ 注释漂移已修', () => {
       return Array.from(body.matchAll(/'([^']+)'/g)).length
     }
     expect(count('INVOKE_CHANNELS')).toBe(25)
-    expect(count('V3_INVOKE_CHANNELS')).toBe(58)
+    expect(count('V3_INVOKE_CHANNELS')).toBe(59)
     expect(count('EVENT_CHANNELS')).toBe(3)
-    expect(count('V3_EVENT_CHANNELS')).toBe(7)
+    expect(count('V3_EVENT_CHANNELS')).toBe(8)
   })
 })
 

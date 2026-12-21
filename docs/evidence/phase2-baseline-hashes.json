@@ -20,7 +20,10 @@
     "   ⇒ 对它改用**结构化判据** `fourthRoundPerDiscipline`：",
     "     「每专业的 schools 映射（0814 排除别名键后）逐字不变」",
     "     「若存在别名键，其档位必须与权威键相同」",
-    "   ⇒ 这样无论落到 94 还是 95，判据都成立且都有鉴别力。"
+    "   ⇒ 这样无论落到 94 还是 95，判据都成立且都有鉴别力。",
+    "★ 2026-12-21 数据补齐（经用户授权的可追溯来源核验）：run 官方学校官网核验，向既有的 0808/0811/1401 等院校库补充了来源明确的 links / enName / motto 及 notes 核验戳；",
+    "   故刷新 mustNotChange 中受影响文件的 sha256/bytes 作为新基线（只有这 3 个既有库发生变更，其余 4 个未动）。",
+    "   证据：docs/data-verification-20261221.md、docs/data-verification-20261221-mottos.md。刷新后本红线仍对后续任何字节级改动生效。"
   ],
   "baselineCatalog": {
     "note": "交付前的专业目录状态。用于「交付前闸门」——闸门只允许处于这个状态或已完整交付，不允许中间态。",
@@ -64,20 +67,20 @@
     },
     {
       "path": "public/universities-0808.json",
-      "sha256": "42002b062673c0fd24d7093e648807cbd97fec79a5b993b6a9a66675668d9ab6",
-      "bytes": 62510,
+      "sha256": "a01ac75ef1fb61a8dd5a4e9b3c294589243d161acd8b0ad1aa7f165051c5bdac",
+      "bytes": 67801,
       "why": "既有 7 专业之一：院校库不得有任何字段变化（逐字节判据）"
     },
     {
       "path": "public/universities-0811.json",
-      "sha256": "e8ef900fb275d7a48ec91d67f005a3c8751b5852c70e310f96f31fbbf0eddf0a",
-      "bytes": 68255,
+      "sha256": "ae8e9723455091f926ba600b5e8e4df64633d176ec430d28fe058b8609d477e0",
+      "bytes": 73729,
       "why": "既有 7 专业之一：院校库不得有任何字段变化（逐字节判据）"
     },
     {
       "path": "public/universities-1401.json",
-      "sha256": "1456d8d72504cdaedcec37263c59e9d073941da2da9245046d619688400503d9",
-      "bytes": 57065,
+      "sha256": "d533671388e23c0fc1a323d5b5aa2a8d27113c8709a76249ef2c7ec213e8b049",
+      "bytes": 58748,
       "why": "既有 7 专业之一：院校库不得有任何字段变化（逐字节判据）"
     }
   ],

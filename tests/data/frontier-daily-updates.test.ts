@@ -18,6 +18,7 @@ import {
 } from '../../src/lib/frontierDaily'
 import type { FrontierUpdate } from '../../src/types'
 import { SUMMARY_MAX_CHARS, TITLE_MAX_CHARS } from '../../src/lib/frontierUpdates'
+import { validateFrontierSourcesConfig } from '../../src/lib/frontierSources'
 import { REPO_ROOT } from '../paths'
 
 function entry(over: Partial<ArxivEntry> = {}): ArxivEntry {
@@ -225,35 +226,57 @@ describe('每日数据源配置', () => {
   const codes: string[] = catalog.disciplines.map((d: { code: string }) => d.code)
   const config = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'config', 'frontier-daily-sources.json'), 'utf-8'))
 
-  it('只引用真实专业；启用源有检索式；未启用源写明原因', () => {
-    expect(config.version).toBe(1)
-    expect(config.provider).toBe('arxiv')
-    expect(config.endpoint.startsWith('https://')).toBe(true)
+  it('v2 多源配置：全部真实专业都有可用来源，HTTP/字段约束自洽', () => {
+    expect(config.version).toBe(2)
     expect(config.userAgent.length).toBeGreaterThan(0)
     expect(Object.keys(config.disciplines).sort()).toEqual([...codes].sort())
-    let enabled = 0
+    expect(Object.keys(config.sources).sort()).toEqual(['arxiv', 'crossref', 'ieee', 'openalex', 'pubmed', 'semantic'])
     for (const code of codes) {
-      const source = config.disciplines[code]
-      expect(typeof source.enabled).toBe('boolean')
-      if (source.enabled) {
-        enabled += 1
-        expect(source.query.trim().length).toBeGreaterThan(0)
-      } else {
-        expect(source.note.trim().length).toBeGreaterThan(10)
+      const sources = config.disciplines[code].sources
+      expect(Object.keys(sources).sort()).toEqual(['arxiv', 'crossref', 'ieee', 'openalex', 'pubmed', 'semantic'])
+      const enabled = Object.entries(sources).filter(([, src]) => (src as { enabled?: boolean }).enabled === true)
+      expect(enabled.length).toBeGreaterThanOrEqual(2)
+      for (const [, src] of enabled) {
+        expect((src as { query: string }).query.trim().length).toBeGreaterThan(0)
       }
+      expect(sources['openalex'].enabled).toBe(true)
+      expect(sources['crossref'].enabled).toBe(true)
+      expect(Array.isArray(sources['crossref'].include)).toBe(true)
+      expect(sources['crossref'].include.length).toBeGreaterThan(0)
+      expect(sources['semantic'].enabled).toBe(true)
+      expect(sources['ieee'].enabled).toBe(/^(08|14)/.test(code))
     }
-    expect(enabled).toBe(7)
-    expect(config.disciplines['0802'].enabled).toBe(false)
-    expect(config.disciplines['0814'].enabled).toBe(false)
-  })
-
-  it('限额、保留窗口与请求参数互相自洽', () => {
-    expect(config.perDisciplineLimit).toBeGreaterThan(0)
-    expect(config.perDisciplineLimit).toBeLessThanOrEqual(config.request.pageSize)
+    expect(config.disciplines['0802'].sources.arxiv.enabled).toBe(false)
+    expect(config.disciplines['0814'].sources.arxiv.enabled).toBe(false)
+    expect(config.disciplines['0712'].sources.arxiv.enabled).toBe(false)
+    expect(config.disciplines['0831'].sources.pubmed.enabled).toBe(true)
+    expect(config.disciplines['0701'].sources.pubmed.enabled).toBe(false)
+    expect(codes.filter((code: string) => config.disciplines[code].sources.arxiv.enabled).length).toBeGreaterThan(20)
+    for (const src of Object.values(config.sources) as Array<{ endpoint: string; perDisciplineLimit: number; request: { pageSize: number; requestGapMs: number; maxResponseBytes: number; timeoutMs: number } }>) {
+      expect(src.endpoint.startsWith('https://')).toBe(true)
+      expect(src.perDisciplineLimit).toBeGreaterThan(0)
+      expect(src.perDisciplineLimit).toBeLessThanOrEqual(src.request.pageSize)
+      expect(src.request.timeoutMs).toBeGreaterThan(0)
+      expect(src.request.maxResponseBytes).toBeGreaterThan(0)
+    }
+    expect(config.sources.arxiv.request.requestGapMs).toBeGreaterThanOrEqual(3000) // arXiv API 礼仪要求每次请求间隔 3 秒
     expect(config.maxAgeDays).toBeGreaterThan(0)
     expect(config.maxAgeDays).toBeLessThanOrEqual(config.retentionDays)
-    expect(config.request.timeoutMs).toBeGreaterThan(0)
-    expect(config.request.maxAttempts).toBeGreaterThanOrEqual(1)
-    expect(config.request.requestGapMs).toBeGreaterThanOrEqual(3000) // arXiv API 礼仪要求每次请求间隔 3 秒
+  })
+
+  it('validateFrontierSourcesConfig 会拒绝禁用来源、缺专业、非 HTTPS 与不合法限额', () => {
+    const broken = structuredClone(config)
+    broken.version = 1
+    broken.sources.openalex.endpoint = 'http://api.openalex.org/works'
+    broken.sources.openalex.perDisciplineLimit = 999
+    delete broken.disciplines['0810'].sources.crossref.include
+    delete broken.disciplines['0814']
+    const result = validateFrontierSourcesConfig(broken, codes)
+    expect(result.ok).toBe(false)
+    expect(result.errors.some((e) => e.includes('version'))).toBe(true)
+    expect(result.errors.some((e) => e.includes('HTTPS'))).toBe(true)
+    expect(result.errors.some((e) => e.includes('perDisciplineLimit'))).toBe(true)
+    expect(result.errors.some((e) => e.includes('include'))).toBe(true)
+    expect(result.errors.some((e) => e.includes('0814'))).toBe(true)
   })
 })

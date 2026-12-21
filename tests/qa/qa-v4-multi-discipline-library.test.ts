@@ -75,12 +75,31 @@ const EVIDENCE = readJson<Evidence>('discipline-rankings.json')
 /** 目录里的专业码 → 证据库条目（找不到就是数据层对不上账，必须让测试红） */
 const EVIDENCE_BY_CODE = new Map(EVIDENCE.disciplines.map((d) => [d.code, d]))
 
+/**
+ * V5.2：目录已扩至全部 56 个一级学科；其中只有「证据库已落地」的旧 9 个专业
+ * 才拥有真实院校库。院校质量/结构断言只跑这批，空库专业由下面的目录契约与
+ * 生产代码空态兜底，不伪造院校数据。
+ */
+const READY_ENTRIES = CATALOG.disciplines.filter((d) => EVIDENCE_BY_CODE.has(d.code))
+
 describe('QA · 多专业院校库 · 目录兜底与数据对账', () => {
   it('目录里至少有一个专业（防空跑）', () => {
     expect(CATALOG.disciplines.length).toBeGreaterThan(0)
+    expect(READY_ENTRIES.length).toBeGreaterThanOrEqual(9)
   })
 
-  it.each(CATALOG.disciplines.map((d) => [d.code, d] as const))(
+  it('全部目录条目都有合法的库文件命名，且未就绪专业不伪造空库文件', () => {
+    for (const entry of CATALOG.disciplines) {
+      expect(entry.library).toBe(`universities-${entry.code}.json`)
+    }
+    const pending = CATALOG.disciplines.filter((d) => !EVIDENCE_BY_CODE.has(d.code))
+    expect(pending.length).toBeGreaterThan(0)
+    for (const entry of pending) {
+      expect(fs.existsSync(path.resolve(PUBLIC_DIR, entry.library))).toBe(false)
+    }
+  })
+
+  it.each(READY_ENTRIES.map((d) => [d.code, d] as const))(
     '%s：库文件存在、可解析，且 universities 是数组',
     (_code, entry) => {
       const file = path.resolve(PUBLIC_DIR, entry.library)
@@ -98,7 +117,7 @@ describe('QA · 多专业院校库 · 目录兜底与数据对账', () => {
     }
   )
 
-  it.each(CATALOG.disciplines.map((d) => [d.code, d] as const))(
+  it.each(READY_ENTRIES.map((d) => [d.code, d] as const))(
     '%s：证据库里有对应条目，且 phase1 名单非空',
     (code) => {
       const ev = EVIDENCE_BY_CODE.get(code)
@@ -109,7 +128,7 @@ describe('QA · 多专业院校库 · 目录兜底与数据对账', () => {
 })
 
 describe('QA · 多专业院校库 · 数组字段契约（崩溃 P0 的防线）', () => {
-  it.each(CATALOG.disciplines.map((d) => [d.code, d] as const))(
+  it.each(READY_ENTRIES.map((d) => [d.code, d] as const))(
     '%s：每条院校的 strengths 必须是数组（不得为 null / undefined）',
     (_code, entry) => {
       const lib = readJson<UniversityLibrary>(entry.library)
@@ -123,7 +142,7 @@ describe('QA · 多专业院校库 · 数组字段契约（崩溃 P0 的防线�
     }
   )
 
-  it.each(CATALOG.disciplines.map((d) => [d.code, d] as const))(
+  it.each(READY_ENTRIES.map((d) => [d.code, d] as const))(
     '%s：每条院校的 links 必须是数组（不得为 null / undefined）',
     (_code, entry) => {
       const lib = readJson<UniversityLibrary>(entry.library)
@@ -132,7 +151,7 @@ describe('QA · 多专业院校库 · 数组字段契约（崩溃 P0 的防线�
     }
   )
 
-  it.each(CATALOG.disciplines.map((d) => [d.code, d] as const))(
+  it.each(READY_ENTRIES.map((d) => [d.code, d] as const))(
     '%s：每条院校必须有 id 与 name（跨工具裁切与轮播的最小契约）',
     (_code, entry) => {
       const lib = readJson<UniversityLibrary>(entry.library)
@@ -147,7 +166,7 @@ describe('QA · 多专业院校库 · 数组字段契约（崩溃 P0 的防线�
 })
 
 describe('QA · 多专业院校库 · 名单与档位对账', () => {
-  it.each(CATALOG.disciplines.map((d) => [d.code, d] as const))(
+  it.each(READY_ENTRIES.map((d) => [d.code, d] as const))(
     '%s：库内院校与证据库 phase1 名单逐一对得上（条数相等 + 校名一致）',
     (code, entry) => {
       const lib = readJson<UniversityLibrary>(entry.library)
@@ -170,7 +189,7 @@ describe('QA · 多专业院校库 · 名单与档位对账', () => {
     }
   )
 
-  it.each(CATALOG.disciplines.map((d) => [d.code, d] as const))(
+  it.each(READY_ENTRIES.map((d) => [d.code, d] as const))(
     '%s：证据库 phase1 的 tier 必须是五态合法值',
     (code) => {
       const phase1 = EVIDENCE_BY_CODE.get(code)?.selection?.phase1?.schools ?? []
@@ -183,7 +202,7 @@ describe('QA · 多专业院校库 · 名单与档位对账', () => {
     }
   )
 
-  it.each(CATALOG.disciplines.map((d) => [d.code, d] as const))(
+  it.each(READY_ENTRIES.map((d) => [d.code, d] as const))(
     '%s：院校库条目不得自带 tier（tier 是派生值，只能有一处真值来源）',
     (_code, entry) => {
       const lib = readJson<UniversityLibrary>(entry.library)
@@ -196,7 +215,7 @@ describe('QA · 多专业院校库 · 名单与档位对账', () => {
     }
   )
 
-  it.each(CATALOG.disciplines.map((d) => [d.code, d] as const))(
+  it.each(READY_ENTRIES.map((d) => [d.code, d] as const))(
     '%s：证据库 counts.total 与 phase1 名单条数一致',
     (code) => {
       const ev = EVIDENCE_BY_CODE.get(code)
@@ -207,7 +226,7 @@ describe('QA · 多专业院校库 · 名单与档位对账', () => {
 })
 
 describe('QA · 多专业院校库 · 软科徽章字段形态', () => {
-  it.each(CATALOG.disciplines.map((d) => [d.code, d] as const))(
+  it.each(READY_ENTRIES.map((d) => [d.code, d] as const))(
     '%s：ruanke 字段形态合法（rank / percentile / year）',
     (_code, entry) => {
       const lib = readJson<UniversityLibrary>(entry.library)

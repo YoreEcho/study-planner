@@ -2,11 +2,13 @@
 /**
  * 每日前沿动态自动入库（GitHub Actions / 手动均可运行）。
  *
- * 流程：
- *   1. 读取 config/frontier-daily-sources.json（arXiv 各专业检索式、限额、保留窗口）；
- *   2. 抓取 arXiv Atom 元数据（超时 + 响应大小上限 + 重试 + 请求间隔）；
- *   3. 按专业取最新 N 条，合并上一批次保留窗口内的条目；
- *   4. 仅在有“此前批次没有的新条目”时写入 src/data/frontier-updates/<edition>.json。
+ * v2 多源流程：
+ *   1. 读取 config/frontier-daily-sources.json（arXiv / OpenAlex / Crossref / PubMed /
+ *      Semantic Scholar / 条件启用的 IEEE Xplore）；
+ *   2. 每个来源按专业抓取近期论文元数据（超时 + 响应大小上限 + 重试 + 来源粒度请求间隔）；
+ *   3. 单次来源请求失败只跳过该来源/专业，其余来源继续；全部失败或无可用数据才报错；
+ *   4. 统一规范化、标题关键词过滤、按专业限额、跨源 DOI 去重、合并旧批次保留窗口；
+ *   5. 仅在有“此前批次没有的新条目”时写入 src/data/frontier-updates/<edition>.json。
  *
  * 之后由 `npm run gen:frontier-feed` 生成公开数据包并校验；本脚本自身不 push、不改 public。
  * 失败时退出码非 0、不写任何文件，线上 feed 与客户端旧缓存不受影响。
@@ -31,58 +33,6 @@ const CONFIG_PATH = path.resolve(
   process.env.FRONTIER_DAILY_CONFIG || path.join('config', 'frontier-daily-sources.json')
 )
 
-function requireNumber(value, name, min, max) {
-  if (typeof value !== 'number' || !Number.isFinite(value) || value < min || value > max) {
-    throw new Error(`配置 ${name} 必须是 ${min}–${max} 之间的数字`)
-  }
-  return value
-}
-
-function validateConfig(config, allowedCodes) {
-  if (!config || typeof config !== 'object' || Array.isArray(config)) throw new Error('配置必须是 JSON 对象')
-  if (config.version !== 1) throw new Error('配置 version 必须为 1')
-  if (config.provider !== 'arxiv') throw new Error('当前每日源配置 provider 必须为 arxiv')
-  let endpoint
-  try {
-    endpoint = new URL(config.endpoint)
-  } catch {
-    throw new Error('配置 endpoint 不是有效 URL')
-  }
-  if (endpoint.protocol !== 'https:') throw new Error('配置 endpoint 必须使用 HTTPS')
-  if (typeof config.userAgent !== 'string' || config.userAgent.trim() === '') {
-    throw new Error('配置 userAgent 不能为空')
-  }
-  const req = config.request
-  if (!req || typeof req !== 'object') throw new Error('配置 request 必须是对象')
-  requireNumber(req.timeoutMs, 'request.timeoutMs', 1000, 120000)
-  requireNumber(req.maxAttempts, 'request.maxAttempts', 1, 5)
-  requireNumber(req.requestGapMs, 'request.requestGapMs', 0, 60000)
-  requireNumber(req.pageSize, 'request.pageSize', 1, 200)
-  requireNumber(req.maxResponseBytes, 'request.maxResponseBytes', 1024, 20 * 1024 * 1024)
-  requireNumber(config.perDisciplineLimit, 'perDisciplineLimit', 1, 20)
-  requireNumber(config.retentionDays, 'retentionDays', 1, 365)
-  requireNumber(config.maxAgeDays, 'maxAgeDays', 1, 365)
-  if (config.maxAgeDays > config.retentionDays) throw new Error('maxAgeDays 不能大于 retentionDays')
-  if (config.perDisciplineLimit > req.pageSize) throw new Error('perDisciplineLimit 不能大于 request.pageSize')
-
-  if (!config.disciplines || typeof config.disciplines !== 'object' || Array.isArray(config.disciplines)) {
-    throw new Error('配置 disciplines 必须是对象')
-  }
-  let enabledCount = 0
-  for (const [code, source] of Object.entries(config.disciplines)) {
-    if (!allowedCodes.includes(code)) throw new Error(`配置含未知专业代码 ${code}`)
-    if (!source || typeof source !== 'object') throw new Error(`disciplines.${code} 必须是对象`)
-    if (typeof source.enabled !== 'boolean') throw new Error(`disciplines.${code}.enabled 必须是布尔值`)
-    if (source.enabled) {
-      enabledCount += 1
-      if (typeof source.query !== 'string' || source.query.trim() === '') {
-        throw new Error(`disciplines.${code}.query 不能为空`)
-      }
-    }
-  }
-  if (enabledCount === 0) throw new Error('没有任何启用的专业数据源')
-}
-
 function latestBatchFile() {
   if (!fs.existsSync(BATCH_DIR)) return null
   const names = fs
@@ -92,8 +42,14 @@ function latestBatchFile() {
   return names.length > 0 ? { name: names[names.length - 1], file: path.join(BATCH_DIR, names[names.length - 1]) } : null
 }
 
-async function fetchText(url, config) {
-  const { timeoutMs, maxResponseBytes, maxAttempts, requestGapMs } = config.request
+function acceptHeader(provider) {
+  if (provider === 'arxiv') return 'application/atom+xml, application/xml;q=0.9'
+  if (provider === 'pubmed') return 'application/xml, text/xml;q=0.9'
+  return 'application/json'
+}
+
+async function fetchText(url, userAgent, provider, request, label, acceptType, extraHeaders = {}) {
+  const { timeoutMs, maxResponseBytes, maxAttempts, requestGapMs } = request
   let lastError = null
   for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
     const controller = new AbortController()
@@ -102,9 +58,10 @@ async function fetchText(url, config) {
       const res = await fetch(url.toString(), {
         method: 'GET',
         headers: {
-          'User-Agent': config.userAgent,
-          Accept: 'application/atom+xml, application/xml;q=0.9',
-          'Accept-Language': 'en'
+          'User-Agent': userAgent,
+          Accept: acceptType || acceptHeader(provider),
+          'Accept-Language': 'en',
+          ...extraHeaders
         },
         signal: controller.signal,
         redirect: 'follow'
@@ -121,7 +78,7 @@ async function fetchText(url, config) {
     } catch (error) {
       lastError = error
       const reason = error instanceof Error ? error.message : String(error)
-      console.error(`[frontier-daily] 请求失败（第 ${attempt}/${maxAttempts} 次）：${reason}`)
+      console.error(`[frontier-daily] ${label} 请求失败（第 ${attempt}/${maxAttempts} 次）：${reason}`)
       if (attempt < maxAttempts) await sleep(Math.max(requestGapMs, attempt * 2000))
     } finally {
       clearTimeout(timer)
@@ -132,6 +89,7 @@ async function fetchText(url, config) {
 
 async function main() {
   const daily = await loadLibModule('frontierDaily')
+  const sourcesLib = await loadLibModule('frontierSources')
   const updatesLib = await loadLibModule('frontierUpdates')
 
   const catalog = JSON.parse(fs.readFileSync(CATALOG_PATH, 'utf8'))
@@ -141,7 +99,10 @@ async function main() {
   if (allowedCodes.length === 0) throw new Error('public/disciplines.json 没有专业代码')
 
   const config = JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf8'))
-  validateConfig(config, allowedCodes)
+  const configCheck = sourcesLib.validateFrontierSourcesConfig(config, allowedCodes)
+  if (!configCheck.ok) {
+    throw new Error(`数据源配置校验失败，拒绝抓取：\n - ${configCheck.errors.join('\n - ')}`)
+  }
 
   const now = new Date()
   const edition = daily.editionDateInTimeZone(now, 'Asia/Shanghai')
@@ -159,32 +120,84 @@ async function main() {
     previousItems = prev.items
   }
 
-  const enabled = Object.entries(config.disciplines).filter(([, source]) => source.enabled)
-  const entriesByCode = {}
-  let requestCount = 0
-  for (const [code, source] of enabled) {
-    if (requestCount > 0) await sleep(config.request.requestGapMs)
-    const url = new URL(config.endpoint)
-    url.searchParams.set('search_query', source.query)
-    url.searchParams.set('start', '0')
-    url.searchParams.set('max_results', String(config.request.pageSize))
-    url.searchParams.set('sortBy', 'submittedDate')
-    url.searchParams.set('sortOrder', 'descending')
-    const xml = await fetchText(url, config)
-    const entries = daily.parseArxivAtom(xml)
-    entriesByCode[code] = entries
-    requestCount += 1
-    console.log(`[frontier-daily] ${code}: 抓取 ${entries.length} 条元数据`)
+  const collected = {}
+  for (const sourceId of Object.keys(config.sources)) collected[sourceId] = {}
+  const failedRequests = []
+  let okRequests = 0
+  let collectedEntries = 0
+
+  for (const [sourceId, sourceDef] of Object.entries(config.sources)) {
+    if (sourceDef.provider === 'ieee' && !process.env.IEEE_API_KEY?.trim()) {
+      console.warn(`[frontier-daily] ${sourceId}: 未配置 IEEE_API_KEY，本次未启用 IEEE Xplore（不是请求失败）`)
+      continue
+    }
+    let requestsForSource = 0
+    for (const code of allowedCodes) {
+      const sourceForCode = config.disciplines[code]?.sources?.[sourceId]
+      if (!sourceForCode?.enabled) continue
+      if (requestsForSource > 0) await sleep(sourceDef.request.requestGapMs)
+      requestsForSource += 1
+      const label = `${sourceId}/${code}`
+      try {
+        const urlOptions = {
+          edition,
+          maxAgeDays: config.maxAgeDays,
+          pageSize: sourceDef.request.pageSize,
+          ...(sourceDef.provider === 'ieee' ? { apiKey: process.env.IEEE_API_KEY?.trim() } : {})
+        }
+        const url = sourcesLib.buildFrontierSourceUrl(sourceDef.provider, sourceDef.endpoint, sourceForCode.query, urlOptions)
+        let parsed
+        if (sourceDef.provider === 'pubmed') {
+          const searchText = await fetchText(url, config.userAgent, sourceDef.provider, sourceDef.request, label, 'application/json')
+          const ids = sourcesLib.parsePubMedSearchIds(searchText)
+          if (ids.length === 0) {
+            collected[sourceId][code] = []
+            okRequests += 1
+            console.log(`[frontier-daily] ${label}: PubMed 未返回 PMID，跳过`)
+            continue
+          }
+          await sleep(sourceDef.request.requestGapMs)
+          const fetchUrl = sourcesLib.buildPubMedFetchUrl(sourceDef.endpoint, ids)
+          const xml = await fetchText(fetchUrl, config.userAgent, sourceDef.provider, sourceDef.request, label, 'application/xml, text/xml;q=0.9')
+          parsed = sourcesLib.parseFrontierSourceResponse(sourceDef.provider, xml)
+        } else {
+          const semanticKey = process.env.SEMANTIC_SCHOLAR_API_KEY?.trim()
+          const headers = sourceDef.provider === 'semantic' && semanticKey ? { 'x-api-key': semanticKey } : {}
+          const text = await fetchText(url, config.userAgent, sourceDef.provider, sourceDef.request, label, undefined, headers)
+          parsed = sourcesLib.parseFrontierSourceResponse(sourceDef.provider, text)
+        }
+        const filtered = sourcesLib.filterEntriesByInclude(parsed, sourceForCode.include)
+        collected[sourceId][code] = filtered
+        okRequests += 1
+        collectedEntries += filtered.length
+        console.log(`[frontier-daily] ${label}: ${sourceDef.provider} 返回 ${parsed.length} 条元数据，过滤后 ${filtered.length} 条`)
+      } catch (error) {
+        failedRequests.push(label)
+        console.error(`[frontier-daily] ${label} 失败（已跳过，不中断其它来源）：${error instanceof Error ? error.message : error}`)
+      }
+    }
   }
 
-  const incoming = daily.selectArxivUpdates(entriesByCode, {
+  if (okRequests === 0) {
+    throw new Error(`全部 ${failedRequests.length} 个来源请求失败，保留当前数据并中止`)
+  }
+  if (failedRequests.length > 0) {
+    console.warn(`[frontier-daily] 部分来源失败（失败 ${failedRequests.length} 个、成功 ${okRequests} 个）：${failedRequests.join(', ')}；已用其余来源继续`)
+  }
+
+  const selectionSources = Object.entries(config.sources).map(([sourceId, sourceDef]) => ({
+    sourceId,
+    provider: sourceDef.provider,
+    perDisciplineLimit: sourceDef.perDisciplineLimit,
+    entriesByCode: collected[sourceId]
+  }))
+  const incoming = sourcesLib.selectFrontierUpdates(selectionSources, {
     allowedCodes,
-    perDisciplineLimit: config.perDisciplineLimit,
     edition,
     maxAgeDays: config.maxAgeDays
   })
   if (incoming.length === 0) {
-    throw new Error(`未从数据源获得任何在 ${config.maxAgeDays} 天时效窗口内、可关联到已启用专业的条目；保留当前数据并中止`)
+    throw new Error(`未从成功请求的数据源获得任何在 ${config.maxAgeDays} 天时效窗口内、可关联到已启用专业的条目（成功请求 ${okRequests} 个、失败 ${failedRequests.length} 个，解析后可用共 ${collectedEntries} 条）；保留当前数据并中止`)
   }
 
   const merge = daily.mergeRollingUpdates(previousItems, incoming, {
@@ -213,7 +226,7 @@ async function main() {
   )
   for (const item of incoming) {
     if (added.has(item.id)) {
-      console.log(`  + ${item.publishedAt} [${item.disciplineCodes.join(',')}] ${item.title} (${item.sourceUrl})`)
+      console.log(`  + ${item.publishedAt} [${item.sourceName}][${item.disciplineCodes.join(',')}] ${item.title} (${item.sourceUrl})`)
     }
   }
   if (printJson) console.log(JSON.stringify(batch, null, 2))

@@ -19,6 +19,7 @@
  */
 import type { ResolvedBrand, UiColorCard, UiPrefs } from '../types'
 import { resolveBrand } from '../lib/brand'
+import type { ResolvedTheme } from '../lib/themeMode'
 import { applyBrandTheme } from './brand'
 
 // ------------------------------------------------------------------ 常量与取值域
@@ -139,6 +140,24 @@ export function colorCardToBrand(card: UiColorCard | null): ResolvedBrand {
   }
 }
 
+/**
+ * 解析当前**实际生效**的品牌色：CSS 变量与 MUI 主题必须共用这一结果，避免各算一套。
+ *
+ * - `fixed`：只认固定色卡（色卡为 null 时用中性兜底蓝），不得再被今日/单日院校色污染；
+ * - `follow`：跟随传入的今日院校品牌；无院校（空库专业）时回落到全局兜底品牌。
+ *
+ * 背景：App 曾只让 `applyUiPrefs`（CSS 变量）在 fixed 时接管品牌，而 MUI 主题直接用
+ * `todayUni.brand`，导致「设为当前」等 CSS 按钮是固定色、保存/开关等 MUI 控件却仍是
+ * 单日院校色（用户 2026-12-21 反馈）。
+ */
+export function resolveEffectiveBrand(
+  todayBrand: ResolvedBrand | null | undefined,
+  prefs: UiPrefs | null | undefined
+): ResolvedBrand {
+  if (prefs?.colorMode === 'fixed') return colorCardToBrand(prefs.fixedColor ?? null)
+  return todayBrand ?? FALLBACK_RESOLVED_BRAND
+}
+
 /** 取第一个合法 hex；均非法时返回 fallback（fallback 由调用方保证为合法 hex） */
 function pickValid(candidate: string | null | undefined, fallback: string): string {
   const value = typeof candidate === 'string' ? candidate : null
@@ -211,7 +230,10 @@ export function computeUiPrefsVars(prefs: UiPrefs | null | undefined): UiPrefsVa
  *
  * @param prefs UI 偏好（null → 用默认值注入，品牌色不接管）
  */
-export function applyUiPrefs(prefs: UiPrefs | null | undefined): void {
+export function applyUiPrefs(
+  prefs: UiPrefs | null | undefined,
+  mode: ResolvedTheme = 'light'
+): void {
   const vars = computeUiPrefsVars(prefs)
   const root = document.documentElement
   root.style.setProperty('--glass-bg-alpha', String(vars.glassBgAlpha))
@@ -226,6 +248,6 @@ export function applyUiPrefs(prefs: UiPrefs | null | undefined): void {
 
   if (vars.fixedBrand) {
     // fixed 模式：品牌变量交由 applyBrandTheme 统一写入（复用同一实现，避免两套逻辑漂移）
-    applyBrandTheme(vars.fixedBrand)
+    applyBrandTheme(vars.fixedBrand, mode)
   }
 }

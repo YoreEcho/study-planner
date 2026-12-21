@@ -1,6 +1,6 @@
 /**
  * vitest 的 electron 模块替身（vite.config.ts resolve.alias：/^electron$/ → 本文件）
- * 提供 Notification / app / ipcMain / ipcRenderer / contextBridge / dialog / shell / Tray / Menu / screen / BrowserWindow 的空实现
+ * 提供 Notification / app / nativeTheme / ipcMain / ipcRenderer / contextBridge / dialog / shell / Tray / Menu / screen / BrowserWindow 的空实现
  */
 import os from 'node:os'
 import path from 'node:path'
@@ -118,6 +118,13 @@ export const shell = {
   }
 }
 
+/** V5.5：系统明暗信号（测试环境按浅色处理；注册/广播路径需要 .on 存在） */
+export const nativeTheme = {
+  shouldUseDarkColors: false,
+  themeSource: 'system' as 'system' | 'light' | 'dark',
+  on(_event: string, _listener: (...args: unknown[]) => void): void {}
+}
+
 /** V3：Electron 内置网络栈（主进程下载院校图片用）；测试环境视为离线 */
 export const net = {
   fetch(_url: string, _opts?: unknown): Promise<unknown> {
@@ -190,6 +197,7 @@ export default {
   contextBridge,
   dialog,
   shell,
+  nativeTheme,
   net,
   protocol,
   Tray,

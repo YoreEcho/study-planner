@@ -1,0 +1,499 @@
+/* =============================================================
+ * 外观：仅外观模式（浅 / 深 / 跟随系统）
+ * -------------------------------------------------------------
+ * 颜色值只放在这里以 html[data-theme="dark"] 覆盖，保持 v3.css /
+ * apple.css / online.css / wheel-picker.css 既有浅色结构不动。
+ * 品牌色仍由 applyBrandTheme(brand, mode) 注入，本文件不写品牌色。
+ * 第一版先覆盖主界面、设置页、课表、在线更新、滚轮弹窗与挂件入口；
+ * 后续以真实 Electron 截图逐状态核对再补细节。
+ * ============================================================= */
+
+/* ---------- 设置页：显示模式三卡（浅 / 深 / 跟随系统）---------- */
+.theme-mode-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.theme-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 8px 8px 10px;
+  border: 1px solid var(--set-line, var(--line));
+  border-radius: 12px;
+  background: var(--set-card, var(--card));
+  color: var(--ink);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.theme-choice:hover {
+  border-color: var(--line-4);
+  background: var(--hover-wash);
+}
+.theme-choice.sel {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand) 14%, transparent);
+}
+.theme-choice:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.theme-preview {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  height: 62px;
+  margin-bottom: 7px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+}
+.theme-preview .tp-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: 62%;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: 5px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+.theme-preview .tp-card b {
+  display: block;
+  width: 22px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--brand, #2e5aac);
+}
+.theme-preview .tp-card em {
+  display: block;
+  width: 18px;
+  height: 3px;
+  border-radius: 3px;
+  background: #c3c8d2;
+}
+.theme-preview .tp-dot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand, #2e5aac);
+  opacity: 0.9;
+}
+.theme-preview.tp-light { background: linear-gradient(160deg, #fbfcff, #eef2f9); }
+.theme-preview.tp-light .tp-card { background: #ffffff; }
+.theme-preview.tp-dark { background: linear-gradient(160deg, #1b2230, #0b1019); border-color: rgba(255, 255, 255, 0.1); }
+.theme-preview.tp-dark .tp-card { background: #202a3a; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4); }
+.theme-preview.tp-dark .tp-card em { background: #667388; }
+.theme-preview.tp-system { background: linear-gradient(115deg, #f6f8fc 0 49%, #0d121c 50% 100%); }
+.theme-preview.tp-system .tp-card { background: linear-gradient(90deg, #ffffff 0 49%, #202a3a 50% 100%); }
+.theme-choice-label { font-size: 13px; font-weight: 600; line-height: 1.4; }
+.theme-choice-hint { font-size: 11px; color: var(--muted); line-height: 1.4; }
+
+/* ---------- 深色令牌 ---------- */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  /* V5.5 方案 A 兜底值（与 darkPalette.ts 默认品牌输出一致）；真实院校由 applyBrandTheme 以内联变量覆盖 */
+  --dm-bg: #0c131f;
+  --dm-surface: #19202b;
+  --dm-raised: #222833;
+  --dm-inset: #0a0f19;
+  --dm-titlebar: #0f182a;
+  --dm-deep: #111d33;
+  --dm-glass-rgb: 25, 32, 43;
+  --dm-glass-strong-rgb: 34, 40, 51;
+  --dm-line: #2f353f;
+  --dm-line-soft: #222833;
+  --dm-line-inset: #0a101a;
+  --dm-line-strong: #414750;
+  --dm-hover: #222933;
+  --dm-on-accent: #081018;
+  --dm-on-accent-2: #081018;
+  --dm-on-accent-alt: #081018;
+  --ink: #eef2f8;
+  --ink-2: #c9d2df;
+  --muted: #97a3b6;
+  --line: var(--dm-line, #2f353f);
+  --line-2: var(--dm-line-soft, #222833);
+  --line-3: var(--dm-line-inset, #0a101a);
+  --line-4: var(--dm-line-strong, #414750);
+  --hover-wash: var(--dm-hover, #222933);
+  --bg: var(--dm-bg, #0c131f);
+  --card: var(--dm-surface, #19202b);
+  --glass-bg-rgb: var(--dm-glass-rgb, 25, 32, 43);
+  --glass-text: #eef2f8;
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px color-mix(in srgb, var(--brand) 78%, #ffffff);
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.42);
+  --shadow-pop: 0 10px 32px rgba(0, 0, 0, 0.55);
+  --shadow-win: 0 24px 64px rgba(0, 0, 0, 0.62);
+  --ok: #5cc79a;
+  --warn: #f0a94e;
+  --info: #7cb2f0;
+  --danger: #ff8078;
+  --danger-wash: rgba(255, 128, 120, 0.14);
+  --warn-wash: rgba(240, 169, 78, 0.14);
+  --danger-fg: #ff9b93;
+  --warn-fg: #f3b45e;
+  --warn-edge: #e39a36;
+  --event: #8faecb;
+  --event-fg: #b6cde3;
+  --type-exam: #f2b56b;
+  --lg-border: rgba(255, 255, 255, 0.12);
+  --lg-shadow: 0 20px 56px rgba(0, 0, 0, 0.55);
+  --lg-highlight: rgba(255, 255, 255, 0.1);
+  --lg-saturate: 1.18;
+  --lg-fill: rgba(var(--dm-glass-rgb, 25, 32, 43), calc(var(--glass-bg-alpha, 0.86) * 0.84));
+  --lg-fill-strong: rgba(var(--dm-glass-strong-rgb, 34, 40, 51), var(--glass-bg-alpha, 0.86));
+}
+html[data-theme="dark"] body { background: var(--bg); color: var(--ink); }
+html[data-theme="dark"] .glass-dark {
+  --glass-bg-rgb: var(--dm-glass-rgb, 25, 32, 43);
+  --glass-bg: rgba(var(--glass-bg-rgb), var(--glass-bg-alpha, 0.55));
+  --glass-text: #eef2f8;
+  --glass-border: rgba(255, 255, 255, 0.12);
+}
+
+/* ---------- 标题栏 / Hero：深色改中性深玻璃，不再整片院校色 ---------- */
+html[data-theme="dark"] .v3-titlebar {
+  background: linear-gradient(100deg,
+    color-mix(in srgb, var(--dm-titlebar) 90%, transparent) 0%,
+    color-mix(in srgb, var(--dm-titlebar) 78%, transparent) 58%,
+    color-mix(in srgb, var(--dm-surface) 80%, transparent) 100%) !important;
+  border-bottom: 1px solid var(--dm-line-soft);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+html[data-theme="dark"] .hero {
+  background:
+    radial-gradient(72% 95% at 14% 100%, color-mix(in srgb, var(--brand) 20%, transparent) 0%, transparent 68%),
+    radial-gradient(120% 130% at 84% 0%, color-mix(in srgb, var(--dm-titlebar) 94%, transparent) 0%, transparent 64%),
+    linear-gradient(135deg, var(--dm-titlebar) 0%, var(--dm-bg) 58%, var(--dm-deep) 100%) !important;
+  border-bottom: 1px solid var(--dm-line-soft);
+}
+html[data-theme="dark"] .hero-mask {
+  background:
+    linear-gradient(180deg,
+      color-mix(in srgb, var(--dm-bg) calc(80% * var(--hero-mask-strength)) , transparent) 0%,
+      color-mix(in srgb, var(--dm-bg) calc(110% * var(--hero-mask-strength)) , transparent) 48%,
+      color-mix(in srgb, var(--dm-titlebar) calc(150% * var(--hero-mask-strength)) , transparent) 100%),
+    radial-gradient(120% 90% at 78% 12%,
+      color-mix(in srgb, var(--dm-surface) calc(45% * var(--hero-mask-strength)) , transparent) 0%,
+      transparent 62%) !important;
+}
+html[data-theme="dark"] .tt-zoom-titlebar {
+  background: linear-gradient(120deg, var(--dm-titlebar) 0%, var(--dm-bg) 100%);
+}
+
+/* 浅底选中片在深色里换成中性亮片，避免白底 + 亮品牌字跳色 */
+html[data-theme="dark"] .seg > span.on {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+html[data-theme="dark"] .badge.outline { background: var(--card); color: var(--ink-2); }
+
+/* ---------- 主界面：玻璃 / 弹窗 ---------- */
+html[data-theme="dark"] .action-bar {
+  background: rgba(var(--dm-glass-rgb, 25, 32, 43), 0.82);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+html[data-theme="dark"] .MuiDialog-paper,
+html[data-theme="dark"] .tt-zoom-dialog .MuiPaper-root {
+  background: rgba(var(--dm-glass-strong-rgb, 34, 40, 51), 0.96) !important;
+  border-color: var(--dm-line);
+  color: var(--ink);
+}
+html[data-theme="dark"] .MuiDialog-paper .MuiDialogTitle-root,
+html[data-theme="dark"] .MuiDialog-paper .MuiDialogContent-root { color: var(--ink); }
+
+/* 主操作按钮：亮品牌底上用深色字（与 MUI 深色 primary 的 contrastText 一致）。
+   注意 apple.css 里 .btn.primary 的底色是 --brand-deep（浅色下白字），
+   深色下 --brand-deep 是深色，若沿用会变成「深底深字」；这里改为高亮 --brand。 */
+html[data-theme="dark"] .btn.primary {
+  background: var(--brand);
+  color: var(--dm-on-accent, #081018);
+}
+html[data-theme="dark"] .btn.primary:hover {
+  background: var(--brand);
+  color: var(--dm-on-accent, #081018);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.32);
+  filter: brightness(1.05);
+}
+html[data-theme="dark"] .badge.solid,
+html[data-theme="dark"] .badge[data-tone="solid"] { color: var(--dm-on-accent-alt, var(--dm-on-accent, #081018)); }
+html[data-theme="dark"] .tt-zoom-chip.on { color: var(--dm-on-accent, #081018); }
+
+/* 课程表：四类课程块 / 空白格 / 周导航 */
+html[data-theme="dark"] .tt-slot-cell { background: var(--dm-inset); }
+html[data-theme="dark"] .tt-grid .slot {
+  background: var(--dm-surface);
+  color: var(--ink);
+}
+html[data-theme="dark"] .tt-grid .slot.a {
+  background: color-mix(in srgb, var(--brand) 15%, var(--dm-inset));
+  border-left-color: var(--brand);
+  color: var(--ink);
+}
+html[data-theme="dark"] .tt-grid .slot.b {
+  background: color-mix(in srgb, var(--brand-2) 15%, var(--dm-inset));
+  border-left-color: var(--brand-2);
+  color: var(--ink);
+}
+html[data-theme="dark"] .tt-grid .slot.c {
+  background: color-mix(in srgb, var(--brand-accent) 13%, var(--dm-inset));
+  border-left-color: var(--brand-accent);
+  color: var(--ink);
+}
+html[data-theme="dark"] .tt-grid .slot .s-wkt .wk { color: var(--warn-fg); }
+html[data-theme="dark"] .tt-grid .slot-stack .slot + .slot { border-top-color: rgba(255, 255, 255, 0.16); }
+html[data-theme="dark"] .tt .slot.a b,
+html[data-theme="dark"] .slot.a b { color: var(--brand-on-tint, var(--brand)); }
+/* 今日列头：浅色是 brand-deep → brand 的渐变 + 白字。深色里亮主色（青/粉等）
+   渐变末端配白字只有 ~3:1；改为中性深底 + 少量主色，文字回到 ink / ink-2 令牌。 */
+html[data-theme="dark"] .tt-head-cell.today {
+  background: linear-gradient(100deg,
+    color-mix(in srgb, var(--brand) 26%, var(--dm-titlebar)) 0%,
+    var(--dm-surface) 100%);
+  color: var(--ink);
+}
+html[data-theme="dark"] .tt-head-cell.today .wd { color: var(--ink); }
+html[data-theme="dark"] .tt-head-cell.today .dt { color: var(--ink-2); }
+html[data-theme="dark"] .tt-note .wk-nav button {
+  background: var(--card);
+  color: var(--ink-2);
+}
+html[data-theme="dark"] .tt-note .wk-nav button.on {
+  background: var(--brand-tint);
+  color: var(--brand-on-tint, var(--brand));
+}
+html[data-theme="dark"] .tt-zoom-hd {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--brand) 12%, var(--dm-surface)) 0%, var(--dm-surface) 100%);
+}
+html[data-theme="dark"] .tt-zoom-chip,
+html[data-theme="dark"] .tt-zoom-btn {
+  background: var(--card);
+  color: var(--ink-2);
+}
+html[data-theme="dark"] .tt-zoom-chip.on,
+html[data-theme="dark"] .tt-zoom-btn.on {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--dm-on-accent, #081018);
+}
+html[data-theme="dark"] .tt-zoom-weeks { background: var(--dm-inset); }
+html[data-theme="dark"] .tt-zoom-titlebar {
+  background: linear-gradient(120deg, var(--dm-titlebar) 0%, var(--dm-bg) 100%);
+}
+
+/* 倒计日 · 方案 C：深色小玻璃片的顶高光减弱，悬停/焦点仍保持可见。 */
+html[data-theme="dark"] .cd-card { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09); }
+html[data-theme="dark"] .cd-card:hover {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 4px 14px rgba(0, 0, 0, 0.30);
+}
+html[data-theme="dark"] .cd-card:focus-visible { box-shadow: var(--focus-ring); }
+/* 「每年」徽章：底色是深色品牌 tint，前景用同底的 on-tint 令牌而非亮 --brand，
+   否则紫样例 #cc6cda on #3b2846 仅 4.26:1（低于 4.5）。 */
+html[data-theme="dark"] .cd-year {
+  color: var(--brand-on-tint, var(--ink));
+  background: var(--brand-tint);
+}
+/* 今日日程「正在/高亮」行在深色下同样是品牌 tint 底：
+   - 时间原本用亮 --brand（紫样例 4.26:1）；
+   - 类型小字本来是组件内联的 type-course 色（同样 4.26:1）。
+   同底前景改用 on-tint 令牌。浅色路径不变。 */
+html[data-theme="dark"] .sched-row.now .sched-time,
+html[data-theme="dark"] .sched-row.hl .sched-time {
+  color: var(--brand-on-tint, var(--ink));
+}
+html[data-theme="dark"] .sched-row.now .sched-type,
+html[data-theme="dark"] .sched-row.hl .sched-type {
+  color: var(--brand-on-tint, var(--ink)) !important;
+}
+/* 亮青等极端主色下 tint 底会比中性 surface 更亮/更青，
+   次要文字沿用 --muted 只有 4.14:1；对 tint 背景改用次级正文色。 */
+html[data-theme="dark"] .sched-row.now .sched-title .sub,
+html[data-theme="dark"] .sched-row.hl .sched-title .sub,
+html[data-theme="dark"] .sched-row.now .sched-ops,
+html[data-theme="dark"] .sched-row.hl .sched-ops {
+  color: var(--ink-2);
+}
+
+/* 学习计划里的小时条 / 任务块 / 标签 */
+html[data-theme="dark"] .tech-note,
+html[data-theme="dark"] .sched-empty { color: var(--muted); }
+html[data-theme="dark"] .set-embed .MuiPaper-root { color: var(--ink); }
+
+/* ---------- 设置窗口 ---------- */
+html[data-theme="dark"] .settings-dialog.MuiDialog-paper {
+  --set-surface: var(--dm-bg);
+  --set-sidebar: color-mix(in srgb, var(--dm-bg) 88%, var(--dm-surface));
+  --set-card: var(--dm-surface);
+  --set-line: var(--dm-line);
+  --set-hair: var(--dm-line-soft);
+  --set-table-head: var(--dm-raised);
+  background: color-mix(in srgb, var(--dm-bg) 96%, transparent) !important;
+  border-color: var(--set-line);
+  color: var(--ink);
+}
+html[data-theme="dark"] .settings-dialog .MuiDialogTitle-root {
+  background: var(--set-sidebar);
+  border-bottom-color: var(--set-hair);
+  color: var(--ink);
+}
+html[data-theme="dark"] .settings-dialog .set-nav { border-right-color: var(--set-hair); }
+html[data-theme="dark"] .settings-dialog .panel,
+html[data-theme="dark"] .settings-dialog .opt,
+html[data-theme="dark"] .settings-dialog .sw-card { box-shadow: none; }
+html[data-theme="dark"] .settings-dialog .set-row input:not([type='range']),
+html[data-theme="dark"] .settings-dialog .set-row textarea {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-theme="dark"] .settings-dialog .set-row input::placeholder { color: var(--muted); }
+/* 学期与校历的节次表里是裸 input.inp（不在 .set-row 内），默认 #fff 底。
+   深色统一深底、浅字、深色边；disabled 沿用 hover-wash。 */
+html[data-theme="dark"] input.inp,
+html[data-theme="dark"] select.sel {
+  background: var(--dm-inset);
+  color: var(--ink);
+  border-color: var(--line);
+}
+html[data-theme="dark"] select.sel:disabled,
+html[data-theme="dark"] input.inp:disabled {
+  background: var(--hover-wash);
+  color: var(--muted);
+}
+html[data-theme="dark"] .settings-dialog .term-settings .term-preview,
+html[data-theme="dark"] .settings-dialog .pin-bar .pb-name { color: var(--brand-on-tint, var(--brand)); }
+html[data-theme="dark"] .settings-dialog .pin-bar .pb-mode,
+html[data-theme="dark"] .settings-dialog .pin-bar .dchip.on {
+  background: var(--set-card);
+  color: var(--brand-on-tint, var(--brand));
+}
+/* 院校库筛选选中片：apple.css 的亮 brand 底 + 白字在紫样例仅 3.12:1，
+   深色改为亮品牌底 + 预算好的深色字（与主按钮一致）。 */
+html[data-theme="dark"] .settings-dialog .lib-bar .fchip.on {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--dm-on-accent, #081018);
+}
+html[data-theme="dark"] .settings-dialog .lib-bar .fchip.on .n { opacity: 1; }
+/* 左导航当前项的数字角标：苹果风覆盖里用亮 --brand 放在 tint 底上（4.26:1）。 */
+html[data-theme="dark"] .settings-dialog .set-nav .nav-item.active .cnt {
+  color: var(--brand-on-tint, var(--brand));
+}
+html[data-theme="dark"] .settings-dialog .MuiSwitch-sizeSmall .MuiSwitch-track { background: rgba(255, 255, 255, 0.24); }
+html[data-theme="dark"] .settings-dialog .MuiSwitch-sizeSmall .MuiSwitch-switchBase.Mui-checked .MuiSwitch-track { background: color-mix(in srgb, var(--brand) 72%, #000000); }
+html[data-theme="dark"] .settings-dialog .tip { color: var(--muted); }
+html[data-theme="dark"] .settings-dialog .set-embed .MuiInputBase-root { background: var(--set-card); }
+html[data-theme="dark"] .settings-dialog .set-embed legend > span { color: var(--muted); }
+
+/* 外观页配色 demo（.skin-demo）：浅色仍由组件内联 --brand* 预览各色卡；
+   深色下组件不再内联，统一继承 applyBrandTheme 的深色派生变量，玻璃/面与文字同步换深。 */
+html[data-theme="dark"] .settings-dialog .skin-demo {
+  border-color: var(--set-line);
+}
+html[data-theme="dark"] .settings-dialog .skin-demo .l {
+  color: var(--ink);
+  background:
+    radial-gradient(120% 140% at 18% 0%, color-mix(in srgb, var(--brand) 26%, transparent) 0%, transparent 62%),
+    linear-gradient(140deg, var(--dm-deep) 0%, var(--dm-titlebar) 56%, var(--dm-surface) 100%);
+}
+html[data-theme="dark"] .settings-dialog .skin-demo .l .en { color: var(--ink-2); opacity: .9; }
+html[data-theme="dark"] .settings-dialog .skin-demo .r {
+  background: var(--dm-surface);
+  color: var(--ink);
+}
+html[data-theme="dark"] .settings-dialog .skin-demo .chip {
+  background: var(--brand-tint);
+  color: var(--brand-on-tint, var(--ink));
+}
+
+/* 设置页：在线更新区（online.css 有不少固定浅色，逐一盖住） */
+html[data-theme="dark"] .settings-dialog .online-hd,
+html[data-theme="dark"] .settings-dialog .online-url-label { color: var(--ink); }
+html[data-theme="dark"] .settings-dialog .online-badge.online { color: #7fe0b0; background: rgba(46, 158, 107, 0.18); }
+html[data-theme="dark"] .settings-dialog .online-badge.cache { color: #f3c46a; background: rgba(224, 133, 43, 0.18); }
+html[data-theme="dark"] .settings-dialog .online-badge.builtin { color: #b9c2d0; background: rgba(255, 255, 255, 0.08); }
+html[data-theme="dark"] .settings-dialog .online-refreshing,
+html[data-theme="dark"] .settings-dialog .online-meta { color: var(--muted); }
+html[data-theme="dark"] .settings-dialog .online-url-input { background: var(--dm-inset); color: var(--ink); border-color: var(--set-line); }
+html[data-theme="dark"] .settings-dialog .online-inline-error { color: var(--danger); }
+html[data-theme="dark"] .settings-dialog .online-warning { background: var(--warn-wash); color: var(--warn-fg); }
+html[data-theme="dark"] .settings-dialog .online-app-status { color: var(--ink-2); }
+html[data-theme="dark"] .app-update-dialog .au-release {
+  background: color-mix(in srgb, var(--brand) 8%, transparent);
+  border-color: var(--dm-line-soft);
+}
+html[data-theme="dark"] .app-update-dialog .au-status { color: var(--ink-2); }
+html[data-theme="dark"] .app-update-dialog .au-status.au-ok { color: var(--ok); }
+
+/* 设置窗口内院校库（MUI 组件 / 表格）：交给主题变量，补几个硬编码字色 */
+html[data-theme="dark"] .settings-dialog #page-lib table { color: var(--ink); }
+html[data-theme="dark"] .settings-dialog #page-lib .uni-table-wrap th { color: var(--ink-2); }
+html[data-theme="dark"] .settings-dialog .uni-empty,
+html[data-theme="dark"] .settings-dialog .uni-count { color: var(--muted); }
+/* 缺少图片提示：浅色/深色统一走警告前景 --warn-fg 与弱底 wash。 */
+html[data-theme="dark"] .settings-dialog #page-lib .uni-missing {
+  color: var(--warn-fg) !important;
+  background: var(--warn-wash);
+}
+
+/* ---------- 滚轮选择器（含设置内嵌、主界面、专业弹窗）---------- */
+html[data-theme="dark"] .wheel-field {
+  background: var(--card);
+  color: var(--ink);
+  border-color: var(--line);
+}
+html[data-theme="dark"] .wheel-dialog {
+  background: var(--dm-surface);
+  color: var(--ink);
+  border: 1px solid var(--dm-line);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+}
+html[data-theme="dark"] .wheel-btn {
+  background: var(--dm-raised);
+  color: var(--ink);
+  border-color: var(--dm-line-strong);
+}
+html[data-theme="dark"] .wheel-btn:hover { background: var(--dm-hover); border-color: var(--dm-line-strong); }
+html[data-theme="dark"] .wheel-btn-primary { background: var(--brand); border-color: var(--brand); color: var(--dm-on-accent, #081018); }
+html[data-theme="dark"] .wheel-btn-primary:hover { background: var(--brand); filter: brightness(1.05); }
+html[data-theme="dark"] .wheel-item { color: var(--muted); }
+html[data-theme="dark"] .wheel-item.is-active { color: var(--ink); }
+html[data-theme="dark"] .wheel-dialog-preview { color: var(--brand); }
+html[data-theme="dark"] .wheel-dialog-units { color: var(--muted); }
+html[data-theme="dark"] .wheel-dialog-head { border-color: var(--line-2); }
+html[data-theme="dark"] .wheel-cols::before,
+html[data-theme="dark"] .wheel-cols::after { border-color: var(--line); }
+html[data-theme="dark"] .wheel-actions { border-top-color: var(--line-2); }
+
+/* 专业检索弹窗：遮罩 / 面板 / 选项沿用变量，补默认白底 */
+html[data-theme="dark"] .dp-backdrop { background: rgba(0, 0, 0, 0.58); }
+html[data-theme="dark"] .dp-panel {
+  background: var(--dm-surface);
+  border-color: var(--dm-line);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+}
+html[data-theme="dark"] .dp-input { background: var(--dm-inset); color: var(--ink); border-color: var(--line); }
+html[data-theme="dark"] .dp-option { color: var(--ink-2); }
+html[data-theme="dark"] .dp-option.is-active .dp-option-label { color: var(--brand); }
+html[data-theme="dark"] .dp-option.is-current .dp-option-label { color: var(--ink); }
+html[data-theme="dark"] .dp-option-code { color: var(--muted); }
+html[data-theme="dark"] mark.dp-hl { background: color-mix(in srgb, var(--brand) 28%, transparent); color: var(--ink); }
+
+/* ---------- 其它主界面常见浅底小组件 ---------- */
+html[data-theme="dark"] .badge { color: inherit; }
+html[data-theme="dark"] .badge.ghost { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.28); }
+html[data-theme="dark"] .tt-zoom-stepper { background: rgba(255, 255, 255, 0.06); }
+html[data-theme="dark"] .mode-chip,
+html[data-theme="dark"] .hero-chip { color: var(--ink-2); }
+html[data-theme="dark"] .MuiPaper-root { background-image: none; }
+html[data-theme="dark"] ::selection { background: color-mix(in srgb, var(--brand) 45%, transparent); }

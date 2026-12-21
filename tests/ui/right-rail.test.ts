@@ -133,15 +133,17 @@ describe('源码静态断言：App.tsx railMode 与三卡 display', () => {
     expect(appSrc).toContain('ref={rightColRef}')
   })
 
-  it('★ I2 三卡 display 条件各在（活跃卡才显示），flex/minHeight 字面量原样保留', () => {
+  it('★ I2 三卡 display 条件各在（活跃卡才显示）；V5.7 倒计日改为自适应高度', () => {
     expect(appSrc).toContain("display: railMode && activeCard !== 'focus' ? 'none' : 'flex'")
     expect(appSrc).toContain("display: railMode && activeCard !== 'countdown' ? 'none' : 'flex'")
     expect(appSrc).toContain("display: railMode && activeCard !== 'field' ? 'none' : 'flex'")
-    // 分配字面量一个字母不动：2.3 恰好 1 次、1 1 0 恰好 2 次（与 v4-16 同口径）
+    // V5.7：专注卡 2.3 1 0；倒计日不再等分，改为 `0 1 auto` 按内容自适应（超出由 .card-bd 滚动）；
+    // 前沿卡仍为 1 1 0，吃掉剩余高度。
     expect(appSrc.match(/flex: '2\.3 1 0'/g) ?? []).toHaveLength(1)
-    expect(appSrc.match(/flex: '1 1 0'/g) ?? []).toHaveLength(2)
+    expect(appSrc.match(/flex: '1 1 0'/g) ?? []).toHaveLength(1)
+    expect(appSrc).toContain("flex: '0 1 auto'")
     expect(appSrc).toMatch(/minHeight: 'clamp\(96px, 12vh, 168px\)'/)
-    expect(appSrc).toMatch(/minHeight: 'clamp\(52px, 7vh, 120px\)'/)
+    expect(appSrc).toMatch(/minHeight: 'clamp\(44px, 6vh, 80px\)'/)
     expect(appSrc).toMatch(/minHeight: 'clamp\(64px, 9vh, 132px\)'/)
   })
 
@@ -190,14 +192,14 @@ describe('源码静态断言：App.tsx railMode 与三卡 display', () => {
 // 三、源码静态断言：头条值映射（与各卡内容同源）
 // ============================================================
 describe('源码静态断言：railItems 头条值口径', () => {
-  it('倒计日条与卡片同源：buildCountdownItems(days, today, 5)[0]，分档阈值走导出常量', () => {
+  it('倒计日条与卡片同源：buildCountdownItems(days, today, 5)[0]；V5.7 用条目 tier/kind 而非阈值字面量', () => {
     expect(appSrc).toContain('buildCountdownItems(days, today, 5)[0]')
     expect(appSrc).toContain("value: '今天'")
     expect(appSrc).toContain("value: '未添加'")
-    expect(appSrc).toContain('URGENT_MAX_DAYS')
-    expect(appSrc).toContain('WARN_MAX_DAYS')
-    // tone：≤7 danger / ≤30 warn / >30 brand / 今天 brand / 空 muted
-    expect(appSrc).toMatch(/next\.remain <= URGENT_MAX_DAYS \? 'danger' : next\.remain <= WARN_MAX_DAYS \? 'warn' : 'brand'/)
+    // tone：生活日子 muted；任务 urgent danger / warn warn / 其余 brand；今天：任务 brand、日子 muted
+    expect(appSrc).toContain("next.kind === 'event'")
+    expect(appSrc).toContain("next.tier === 'urgent'")
+    expect(appSrc).toContain("next.tier === 'warn'")
   })
 
   it('专注条：今日分钟 + 暂无记录兜底；前沿条：方向数 + 近 7 天新增', () => {
@@ -436,14 +438,18 @@ describe('rightRail：shouldSwitch 累积阈值与冷却', () => {
 //        分档边界，证明两处口径不会各自漂移。
 // ============================================================
 describe('tone 一致性：头条 tone 阈值与 countdownUrgency 分档', () => {
-  it('分档边界值即头条 tone 映射用的常量（≤7 urgent / ≤30 warn / >30 calm）', () => {
-    expect(URGENT_MAX_DAYS).toBe(7)
-    expect(WARN_MAX_DAYS).toBe(30)
+  it('V5.7 分档边界：任务 ≤3 urgent / 4–7 warn / >7 calm；生活日子始终 event', () => {
+    expect(URGENT_MAX_DAYS).toBe(3)
+    expect(WARN_MAX_DAYS).toBe(7)
     expect(resolveCountdownTier(0)).toBe('today') // → tone brand（「今天」）
-    expect(resolveCountdownTier(7)).toBe('urgent') // → tone danger
-    expect(resolveCountdownTier(8)).toBe('warn') // → tone warn
-    expect(resolveCountdownTier(30)).toBe('warn') // → tone warn
-    expect(resolveCountdownTier(31)).toBe('calm') // → tone brand
+    expect(resolveCountdownTier(3)).toBe('urgent') // → tone danger
+    expect(resolveCountdownTier(4)).toBe('warn') // → tone warn
+    expect(resolveCountdownTier(7)).toBe('warn') // → tone warn
+    expect(resolveCountdownTier(8)).toBe('calm') // → tone brand
+    // 生活日子（生日/寒假等）不红不黄：无论多少天都走 event → muted
+    expect(resolveCountdownTier(0, 'event')).toBe('event')
+    expect(resolveCountdownTier(1, 'event')).toBe('event')
+    expect(resolveCountdownTier(100, 'event')).toBe('event')
     // past 档到不了头条：buildCountdownItems 已滤掉 remain<0（该文件 docstring 钉死）
     expect(resolveCountdownTier(-1)).toBe('past')
   })

@@ -46,7 +46,7 @@ import {
   allDisciplineCodes,
   assertPhase1MatchesLibrary,
   countEndpointUrls,
-  enabledDisciplineCodes,
+  readyDisciplineCodes,
   evidenceCutoffs,
   evidenceSchoolCounts,
   evidenceTotalSchools
@@ -89,8 +89,8 @@ function disc(over: Partial<SyncDisciplineInput> & { code: string }): SyncDiscip
 describe('黄金测试：用证据库已存的原始榜单离线复算，必须与已落盘名单逐条深度相等且顺序一致', () => {
   const cases = RAW.disciplines.map((d) => ({ code: d.code, d }))
 
-  it('证据库的专业清单与 public/disciplines.json 目录一致（派生，不写死个数）', () => {
-    expect(cases.map((c) => c.code)).toEqual(enabledDisciplineCodes())
+  it('证据库的专业清单与已就绪专业一致（派生，不写死个数）', () => {
+    expect(cases.map((c) => c.code)).toEqual(readyDisciplineCodes())
     // 不变量：至少要有一个专业（目录为空 = 整个应用没有可切换的专业）
     expect(cases.length).toBeGreaterThan(0)
   })
@@ -561,8 +561,8 @@ describe('isAllowedRankingUrl · 真解析 URL 的 SSRF 护栏', () => {
   })
 
   it('RANKING_ENDPOINTS 的 majorCode 是软科专业口径码（非国标四位学科码）', () => {
-    // 派生：端点专业清单与目录一致（专业增删自动跟随）
-    expect(RANKING_ENDPOINTS.map((e) => e.code)).toEqual(enabledDisciplineCodes())
+    // 派生：端点专业清单与已就绪的专业一致（V5.2 新增空库专业不应有排名端点）
+    expect(RANKING_ENDPOINTS.map((e) => e.code)).toEqual(readyDisciplineCodes())
     // 不变量：majorCode 是**软科自己的本科专业码**，不是国标一级学科码
     //   （0810 的 code=0810（国标学科码）而 majorCode=080703（软科专业码），两者本就不同）
     for (const ep of RANKING_ENDPOINTS) {
@@ -1289,7 +1289,7 @@ describe('第二轮·端点常量已按实测参数固化', () => {
 
   it('BCMR 用软科专业码（不是国标学科码）', () => {
     // 派生：各专业 majorCode 与 bcsrSubjCode 的对应关系从端点表现场读出
-    expect(RANKING_ENDPOINTS.map((e) => e.code)).toEqual(enabledDisciplineCodes())
+    expect(RANKING_ENDPOINTS.map((e) => e.code)).toEqual(readyDisciplineCodes())
     // 不变量：BCMR 槽位恒用 majorCode（软科专业码），且与国标一级学科码 bcsrSubjCode 不同
     for (const ep of RANKING_ENDPOINTS) {
       expect(ep.bcmrUrl, `${ep.code} 必须有 BCMR 端点`).toContain(`majorCode=${ep.majorCode}`)

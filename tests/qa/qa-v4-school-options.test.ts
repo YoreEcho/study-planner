@@ -20,7 +20,7 @@ import path from 'node:path'
 import { buildSchoolOptions } from '../../src/lib/schoolOptions'
 import { composeHolidaySnapshot } from '../../src/lib/holiday'
 import type { University, UniversityLibrary } from '../../src/types'
-import { enabledDisciplineCodes } from '../helpers/discipline-expectations'
+import { readyDisciplineCodes } from '../helpers/discipline-expectations'
 
 import { REPO_ROOT } from '../paths'
 const PUBLIC_DIR = path.resolve(REPO_ROOT, 'public')
@@ -40,10 +40,9 @@ const namesOf = (code: string): string[] => {
 }
 
 /**
- * 全部专业码（与 public/disciplines.json 的 enabled 条目一致）。
- * 缺陷 E：改为从目录现场派生 —— 新增专业时「所在学校」下拉与本组断言自动覆盖到。
+ * 已有真实院校库的专业码（V5.2 目录扩至 56 个后，空库专业不能参与校名并集）。
  */
-const ALL_CODES = enabledDisciplineCodes()
+const ALL_CODES = readyDisciplineCodes()
 
 /** 与 src/lib/schoolOptions.ts 同一个比较器；测试侧独立构造以免「实现改了断言也跟着改」 */
 const collator = new Intl.Collator('zh-CN')

@@ -16,7 +16,7 @@ import path from 'node:path'
 import type { DisciplineRankings } from '../../src/types'
 import { tierOf } from '../../src/lib/discipline'
 import { BCMR_MIN_GRADES, bcmrGradeToTier } from '../../src/lib/rankingSync'
-import { allDisciplineCodes, evidenceTotalSchools, TIER_VALUES } from '../helpers/discipline-expectations'
+import { readyDisciplineCodes, evidenceTotalSchools, TIER_VALUES } from '../helpers/discipline-expectations'
 
 import { REPO_ROOT } from '../paths'
 const publicDir = path.resolve(REPO_ROOT, 'public')
@@ -76,7 +76,7 @@ describe('v4-tier-derive 数据源结构守卫（防止有人改口径）', () =
   })
 
   it('各专业的 phase1 都有 schools，且 phase2 确实没有 schools 数组（专业清单派生）', () => {
-    for (const code of allDisciplineCodes()) {
+    for (const code of readyDisciplineCodes()) {
       const d = rankings.disciplines.find((x) => x.code === code)
       expect(d, `证据库应含 ${code}`).toBeTruthy()
       expect(Array.isArray(d!.selection?.phase1?.schools)).toBe(true)
@@ -96,7 +96,7 @@ describe('v4-tier-derive 数据源结构守卫（防止有人改口径）', () =
     expect(hasTierInRankings).toBe(true)
 
     // 院校库里一律不得出现（否则就是第二处真值来源）
-    for (const code of allDisciplineCodes()) {
+    for (const code of readyDisciplineCodes()) {
       const lib = readJson<{ universities: unknown[] }>(`universities-${code}.json`)
       const hits: string[] = []
       const walk = (node: unknown, at: string): void => {
@@ -123,7 +123,7 @@ describe('v4-tier-derive 数据源结构守卫（防止有人改口径）', () =
  * 参与本组断言的专业清单（缺陷 E · 2026-10-31）：从证据库现场推导，
  * 新增专业时这些守卫自动覆盖到，不必再手工补一行。
  */
-const CODES = allDisciplineCodes()
+const CODES = readyDisciplineCodes()
 type RankingEntry = (typeof rankings)['disciplines'][number]
 
 function discOf(code: string): RankingEntry {

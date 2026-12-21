@@ -748,7 +748,7 @@
       "id": "gxu",
       "name": "广西大学",
       "enName": null,
-      "motto": null,
+      "motto": "勤恳朴诚，厚学致新",
       "location": null,
       "inRotation": true,
       "disciplineLevel": "B-",
@@ -759,8 +759,13 @@
       "colorCalibrated": false,
       "intro": "广西大学在教育部第四轮学科评估中，土木工程学科获评 B- 档。BCMR2026 全国第 18、BCSR2025 全国第 20、GRAS2026 土木工程中国内地第 25。",
       "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.gxu.edu.cn/"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「广西大学」。依此补学校官网 https://www.gxu.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.gxu.edu.cn/xdgl1/xxbs1.htm（原文：“广西大学校训 / 校训释义：勤恳朴诚；厚学致新”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 20,
         "percentile": "前12%",
@@ -874,7 +879,7 @@
       "id": "xauat",
       "name": "西安建筑科技大学",
       "enName": null,
-      "motto": null,
+      "motto": "自强、笃实、求源、创新",
       "location": null,
       "inRotation": true,
       "disciplineLevel": "B+",
@@ -885,8 +890,13 @@
       "colorCalibrated": false,
       "intro": "西安建筑科技大学在教育部第四轮学科评估中，土木工程学科获评 B+ 档。BCMR2026 全国第 21、BCSR2025 全国第 24、GRAS2026 土木工程中国内地第 12。",
       "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.xauat.edu.cn/"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「西安建筑科技大学」。依此补学校官网 https://www.xauat.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.xauat.edu.cn/jdgk/xxjj.htm（原文：“凝练了“自强、笃实、求源、创新”的校训”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 24,
         "percentile": "前20%",
@@ -1015,8 +1025,13 @@
       "colorCalibrated": false,
       "intro": "青岛理工大学在教育部第四轮学科评估中，土木工程学科获评 B 档。BCMR2026 全国第 25、BCSR2025 全国第 20、GRAS2026 土木工程中国内地第 26。",
       "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.qut.edu.cn/"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「青岛理工大学」。依此补学校官网 https://www.qut.edu.cn/；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 20,
         "percentile": "前12%",
@@ -1126,7 +1141,7 @@
       "id": "zzu",
       "name": "郑州大学",
       "enName": null,
-      "motto": null,
+      "motto": "求是 担当",
       "location": null,
       "inRotation": true,
       "disciplineLevel": "B",
@@ -1137,8 +1152,13 @@
       "colorCalibrated": false,
       "intro": "郑州大学在教育部第四轮学科评估中，土木工程学科获评 B 档。BCMR2026 全国第 30、BCSR2025 全国第 33、GRAS2026 土木工程中国内地第 26。",
       "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.zzu.edu.cn/"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「郑州大学」。依此补学校官网 https://www.zzu.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.zzu.edu.cn/xxgk/xxjj.htm（原文：“以“求是 担当”校训”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 33,
         "percentile": "前20%",
@@ -1149,7 +1169,7 @@
       "id": "fzu",
       "name": "福州大学",
       "enName": null,
-      "motto": null,
+      "motto": "明德至诚，博学远志",
       "location": null,
       "inRotation": true,
       "disciplineLevel": "B",
@@ -1160,8 +1180,13 @@
       "colorCalibrated": false,
       "intro": "福州大学在教育部第四轮学科评估中，土木工程学科获评 B 档。BCMR2026 全国第 31、BCSR2025 全国第 34、GRAS2026 土木工程中国内地第 26。",
       "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.fzu.edu.cn/"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「福州大学」。依此补学校官网 https://www.fzu.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.fzu.edu.cn/xxgk/xxzc.htm（原文：“第一百一十六条 学校校训是“明德至诚，博学远志””）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 34,
         "percentile": "前30%",
@@ -1172,7 +1197,7 @@
       "id": "sttdu",
       "name": "石家庄铁道大学",
       "enName": null,
-      "motto": null,
+      "motto": "慎思明辨、知行合一",
       "location": null,
       "inRotation": true,
       "disciplineLevel": "B+",
@@ -1183,8 +1208,13 @@
       "colorCalibrated": false,
       "intro": "石家庄铁道大学在教育部第四轮学科评估中，土木工程学科获评 B+ 档。BCMR2026 全国第 32、BCSR2025 全国第 32、GRAS2026 土木工程中国内地第 68。",
       "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.stdu.edu.cn/"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「石家庄铁道大学」。依此补学校官网 https://www.stdu.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.stdu.edu.cn/index.php/about/xxjj.html（原文：“形成了“慎思明辨、知行合一”的校训”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 32,
         "percentile": "前20%",
@@ -1228,7 +1258,7 @@
       "id": "hebut",
       "name": "河北工业大学",
       "enName": null,
-      "motto": null,
+      "motto": "勤慎公忠",
       "location": null,
       "inRotation": true,
       "disciplineLevel": "C+",
@@ -1239,8 +1269,13 @@
       "colorCalibrated": false,
       "intro": "河北工业大学在教育部第四轮学科评估中，土木工程学科获评 C+ 档。BCMR2026 全国第 33、BCSR2025 全国第 43、GRAS2026 土木工程中国内地第 41。",
       "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.hebut.edu.cn/"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「河北工业大学」。依此补学校官网 https://www.hebut.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.hebut.edu.cn/gdgk/xxjj/index.htm（原文：“秉承“勤慎公忠”校训精神”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 43,
         "percentile": "前30%",

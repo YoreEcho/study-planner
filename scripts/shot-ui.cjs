@@ -269,11 +269,10 @@ function readAllCss () {
  *                      院校副名没有独立类名，en 才是英文名位；
  *                      专业/简介那行属于 .hero-intro（:266）
  *   .hero-quote     → .hero-quote-col > .hq-mark/.hq-text/.hq-author（:119-122）
- *   .cd-label       → .cd-info > .nm > .nm-text（CountdownSection.tsx:154-160）
- *                      ⚠ .cd-card 是 grid 两列（数字块 + 信息块），
- *                        少一层 .cd-info 会让信息块掉出行网格
- *   .fd-card        → .field-list > .field-item > .fi-name/.fi-desc
- *                      （FieldDirectionCard.tsx:27-40）
+ *   .cd-label       → V5.6 方案 C 后为 .cd-card > .cd-card-head/.cd-card-count/.cd-card-date
+ *                      （.cd-card 内部改为一列三行，不再有 .cd-info/.cd-num）
+ *   .fd-card        → .field-list > .field-item > .fi-title/.fi-desc/.fi-src
+ *                      （FieldDirectionCard.tsx:27-46；标题独占整行、来源在底部）
  *   .plan-item      → .sched-row > .sched-time/.sched-title/.sched-ops
  *                      （TodaySchedulePane.tsx:117-132）
  * 另有.hero-card（整体不存在）→ .hero，此前它让 hero 只占 63px，
@@ -359,31 +358,45 @@ const APP_HTML = `
     </div>
     <div class="col-right">
       <div class="card" style="flex:1 1 0;min-height:clamp(52px, 7vh, 120px);display:flex;flex-direction:column">
-        <div class="card-hd"><h3>⏳ 倒计日</h3></div>
+        <div class="card-hd"><h3>⏳ 倒计日</h3><button type="button" class="cd-head-add" aria-label="添加重要日子">添加</button></div>
         <div class="card-bd scroll" style="flex:1;min-height:0;overflow:auto">
-          <div class="cd-wrap">
-            <div class="cd-card urgent">
-              <div class="cd-num"><div class="n">3</div><div class="u">天后</div></div>
-              <div class="cd-info">
-                <div class="nm"><span class="nm-text">四六级考试</span><span class="cd-badge urgent">紧急</span></div>
-                <div class="dt">10月8日 星期六</div>
+          <div class="cd-root">
+            <div class="cd-wrap">
+              <div class="cd-card today">
+                <div class="cd-card-head">
+                  <div class="cd-card-name"><span class="cd-card-title">今天答辩</span></div>
+                </div>
+                <div class="cd-card-count"><span class="cd-card-n is-today">今天</span></div>
+                <div class="cd-card-date">12月21日 星期一</div>
+              </div>
+              <div class="cd-card urgent">
+                <div class="cd-card-head">
+                  <div class="cd-card-name"><span class="cd-card-title">高数期末考试</span></div>
+                  <span class="cd-card-state"><span class="cd-state-dot"></span>紧急</span>
+                </div>
+                <div class="cd-card-count"><span class="cd-card-n">1</span><span class="cd-card-u">天后</span></div>
+                <div class="cd-card-date">2026年12月22日 星期二</div>
+              </div>
+              <div class="cd-card warn">
+                <div class="cd-card-head">
+                  <div class="cd-card-name"><span class="cd-card-title">英语六级</span><span class="cd-year">每年</span></div>
+                  <span class="cd-card-state"><span class="cd-state-dot"></span>临近</span>
+                </div>
+                <div class="cd-card-count"><span class="cd-card-n">8</span><span class="cd-card-u">天后</span></div>
+                <div class="cd-card-date">2026年12月29日 星期二</div>
+              </div>
+              <div class="cd-card calm">
+                <div class="cd-card-head">
+                  <div class="cd-card-name"><span class="cd-card-title">寒假</span></div>
+                  <span class="cd-card-state"><span class="cd-state-dot"></span>充裕</span>
+                </div>
+                <div class="cd-card-count"><span class="cd-card-n">45</span><span class="cd-card-u">天后</span></div>
+                <div class="cd-card-date">2027年2月4日 星期四</div>
               </div>
             </div>
-            <div class="cd-card warn">
-              <div class="cd-num"><div class="n">21</div><div class="u">天后</div></div>
-              <div class="cd-info">
-                <div class="nm"><span class="nm-text">考研报名截止</span><span class="yr">每年</span><span class="cd-badge warn">临近</span></div>
-                <div class="dt">10月26日 星期一</div>
-              </div>
-            </div>
-            <div class="cd-card calm">
-              <div class="cd-num"><div class="n">96</div><div class="u">天后</div></div>
-              <div class="cd-info">
-                <div class="nm"><span class="nm-text">毕业答辩</span><span class="cd-badge calm">在计划</span></div>
-                <div class="dt">1月10日 星期六</div>
-              </div>
-            </div>
-            <div class="cd-add">＋ 添加日子</div>
+            <button type="button" class="cd-view-all" aria-haspopup="dialog">
+              <span>查看全部 <span class="cd-view-count">9</span></span>
+            </button>
           </div>
         </div>
       </div>
@@ -392,18 +405,21 @@ const APP_HTML = `
         <div class="card-bd scroll" style="flex:1;min-height:0;overflow:auto">
           <div class="field-list">
             <div class="field-item">
-              <div class="fi-name"><span class="idx">01</span><button type="button" class="fi-title">6G 空口关键技术</button><span class="src">IEEE</span></div>
+              <button type="button" class="fi-title">6G 空口关键技术</button>
               <div class="fi-desc">面向 6G 的超大规模 MIMO、波束赋形与新型多址接入技术体系。</div>
+              <div class="fi-src">IEEE</div>
             </div>
             <div class="field-item">
-              <div class="fi-name"><span class="idx">02</span><button type="button" class="fi-title">太赫兹通信</button><span class="src">ITU</span></div>
+              <button type="button" class="fi-title">太赫兹通信</button>
               <div class="fi-desc">0.1-10THz 频段信道建模、器件与短距高速传输。</div>
+              <div class="fi-src">ITU</div>
             </div>
             <div class="field-item">
-              <div class="fi-name"><span class="idx">03</span><button type="button" class="fi-title">智能感知与定位</button><span class="src">中国信通院</span></div>
+              <button type="button" class="fi-title">智能感知与定位</button>
               <div class="fi-desc">通信信号驱动的环境感知、无源定位与通感一体化。</div>
+              <div class="fi-src">中国信通院</div>
             </div>
-            <div class="field-note">以上为通信/信息与通信工程跨校通用前沿方向，不随今日院校轮换。</div>
+            <div class="field-note">跨校通用方向，不随今日院校轮换。</div>
           </div>
         </div>
       </div>

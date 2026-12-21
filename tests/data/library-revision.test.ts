@@ -16,7 +16,7 @@ import { StoreService, computeRotation, mergeUserAddedUniversities } from '../..
 import { compareRevision, parseRevision, shouldUpgradeLibrary } from '../../src/lib/universityRevision'
 import type { University, UniversityLibrary } from '../../src/types'
 import { setTestRoot } from '../test-root'
-import { allDisciplineCodes } from '../helpers/discipline-expectations'
+import { allDisciplineCodes, readyDisciplineCodes } from '../helpers/discipline-expectations'
 
 const TEST_ROOT = setTestRoot(`v4-librev-${process.pid}`)
 
@@ -316,8 +316,8 @@ describe('V4.2 迁移行为 · 种子版本更高时覆盖并保留用户数据'
 
 describe('V4.2 种子 · 各专业库都带 libRevision 且可比较', () => {
   it('各专业库都有可解析的 libRevision（专业清单派生）', () => {
-    // 派生：覆盖全部专业 —— 新增专业若漏写 libRevision，本断言立刻变红
-    for (const code of allDisciplineCodes()) {
+    // 派生：覆盖所有已落地院校库的专业（V5.2 目录中的空库专业不在此列）
+    for (const code of readyDisciplineCodes()) {
       const seed = JSON.parse(
         fs.readFileSync(path.resolve(process.cwd(), 'public', `universities-${code}.json`), 'utf-8')
       ) as UniversityLibrary

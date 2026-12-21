@@ -24,6 +24,9 @@ import RefreshIcon from '@mui/icons-material/Refresh'
 import SettingsIcon from '@mui/icons-material/Settings'
 import SwapHorizIcon from '@mui/icons-material/SwapHoriz'
 import SystemUpdateAltIcon from '@mui/icons-material/SystemUpdateAlt'
+import DarkModeOutlinedIcon from '@mui/icons-material/DarkModeOutlined'
+import LightModeOutlinedIcon from '@mui/icons-material/LightModeOutlined'
+import AddIcon from '@mui/icons-material/Add'
 import type {
   CourseEntry,
   Discipline,
@@ -52,7 +55,9 @@ import {
   onDataUpdated,
   onOpenHome,
   onOpenSettings,
+  onSystemThemeChanged,
   onUniUpdated,
+  themeGetSystem,
   widgetNotifyRefresh,
   planList,
   settingsGet,
@@ -74,14 +79,16 @@ import {
  * 在测绘 / 信息安全专业下显示属于错误数据。
  */
 import { fieldDirections as fallbackFieldDirections } from './data/fieldDirections'
-import { applyBrandTheme, createAppTheme, DEFAULT_RESOLVED_BRAND } from './theme/brand'
-import { applyUiPrefs } from './theme/uiPrefs'
+import { applyBrandTheme, createAppTheme } from './theme/brand'
+import { applyUiPrefs, resolveEffectiveBrand } from './theme/uiPrefs'
+import { applyThemeAttribute, nextThemeMode, resolveThemeMode } from './lib/themeMode'
+import { disciplineLabel } from './lib/discipline'
 import { todayStr, formatChineseDate } from './lib/dateUtils'
 import { todayScheduleRows, countTodayRows } from './lib/courseSchedule'
 import { currentTermWeek, termWeekText } from './lib/termWeek'
 import { buildSchoolOptions } from './lib/schoolOptions'
 import { quoteOfDay, pickRandomExcept } from './data/quotes'
-import { buildCountdownItems, URGENT_MAX_DAYS, WARN_MAX_DAYS } from './lib/countdownUrgency'
+import { buildCountdownItems } from './lib/countdownUrgency'
 import {
   FRONTIER_STALE_DAYS,
   computeFreshness,
@@ -202,6 +209,11 @@ const App: React.FC = () => {
 
   // ===== V3 T04：UI 偏好（userData/ui-prefs.json；驱动 --glass-* / --hero-mask-strength / --widget-alpha）=====
   const [uiPrefs, setUiPrefs] = useState<UiPrefs | null>(null)
+  const [systemDark, setSystemDark] = useState<boolean>(() =>
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(prefers-color-scheme: dark)').matches
+      : false
+  )
   /**
    * 当前专业代码。首帧 `currentDiscipline` 为 null 时按 0810 兜底 —— 与
    * `fallbackFieldDirections`（同为 0810 的 6 条方向）同一时刻、同一份兜底口径。
@@ -263,6 +275,8 @@ const App: React.FC = () => {
    * activeCard 默认倒计日（2026-10-18 用户拍板），不持久化（每窗重新开始）。
    */
   const [activeCard, setActiveCard] = useState<RightCardKey>('countdown')
+  /** 标题栏「添加」按钮的递增信号：由 CountdownSection 接收并打开新增表单。 */
+  const [countdownAddRequest, setCountdownAddRequest] = useState(0)
   const [railMode, setRailMode] = useState(
     window.matchMedia('(min-width: 861px) and (min-height: 601px)').matches
   )
@@ -448,6 +462,36 @@ const App: React.FC = () => {
     void refreshUiPrefs()
   }, [refreshUiPrefs])
 
+  // ===== V5.4：明暗主题（与院校配色正交） =====
+  // 设置里的 themeMode 与系统信号合成为实际生效值；未设置时默认浅色，保持旧观感。
+  useEffect(() => {
+    let alive = true
+    let mq: MediaQueryList | null = null
+    const onChange = (e: MediaQueryListEvent): void => setSystemDark(e.matches)
+    if (typeof window.matchMedia === 'function') {
+      mq = window.matchMedia('(prefers-color-scheme: dark)')
+      setSystemDark(mq.matches)
+      mq.addEventListener('change', onChange)
+    }
+    // 以主进程 nativeTheme 为唯一可信的系统信号；matchMedia 保留作兼容兜底。
+    void themeGetSystem()
+      .then((dark) => { if (alive) setSystemDark(dark) })
+      .catch(() => undefined)
+    const off = onSystemThemeChanged((dark) => { if (alive) setSystemDark(dark) })
+    return () => {
+      alive = false
+      off()
+      mq?.removeEventListener('change', onChange)
+    }
+  }, [])
+  const resolvedTheme = useMemo(
+    () => resolveThemeMode(uiPrefs?.themeMode, systemDark),
+    [uiPrefs?.themeMode, systemDark]
+  )
+  useLayoutEffect(() => {
+    applyThemeAttribute(document.documentElement, resolvedTheme)
+  }, [resolvedTheme])
+
   // ===== P1-⑦：首次启动院校引导 — 仅当尚未选择院校且未处理过引导时弹一次 =====
   // 选项来源与专业解耦：四专业院校库并集 ∪ 校级假日已知院校（见 lib/schoolOptions）。
   // ★ 引导同样必须能选到「不在任何专业库、但有校级假日差异」的院校，
@@ -491,17 +535,24 @@ const App: React.FC = () => {
   }, [settingsOpen, refreshUiPrefs, refreshHoliday])
 
   // ===== 换肤（两个正交维度，互不覆盖）=====
-  // ① 品牌色：colorMode==='follow' 时跟随今日院校；'fixed' 时由 applyUiPrefs 用色卡接管。
+  // 品牌色只有一个来源：resolveEffectiveBrand（follow=今日院校，fixed=色卡）。
+  // CSS 变量与 MUI 主题都消费同一个 themeBrand；否则 fixed 模式下 CSS 按钮会用固定色，
+  // 而 MUI 的保存按钮/开关仍用单日院校色（用户 2026-12-21 反馈的错配）。
+  const themeBrand = useMemo(
+    () => resolveEffectiveBrand(todayUni?.brand, uiPrefs),
+    [todayUni, uiPrefs?.colorMode, uiPrefs?.fixedColor]
+  )
+
+  // ① CSS 变量：始终写入与主题相同的品牌色（fixed 时即固定色卡，follow 时为今日院校）。
   useLayoutEffect(() => {
-    if (uiPrefs?.colorMode === 'fixed') return // fixed 模式品牌色归 applyUiPrefs，避免互相覆盖
-    // todayUni 为 null = 该专业院校库待录入 → 显式落默认品牌色，不沿用上一个专业的品牌色
-    applyBrandTheme(todayUni ? todayUni.brand : DEFAULT_RESOLVED_BRAND)
-  }, [todayUni, uiPrefs?.colorMode])
+    // todayUni 为 null 且 follow = 该专业院校库待录入 → themeBrand 已回落默认品牌色，不沿用上一个专业
+    applyBrandTheme(themeBrand, resolvedTheme)
+  }, [themeBrand, resolvedTheme])
 
   // ② 外观质感 + （fixed 时）品牌色：uiPrefs 变更即注入 CSS 变量（首帧由 v3.css 兜底）
   useLayoutEffect(() => {
-    applyUiPrefs(uiPrefs)
-  }, [uiPrefs])
+    applyUiPrefs(uiPrefs, resolvedTheme)
+  }, [uiPrefs, resolvedTheme])
 
   // ===== M→R：院校变更（pin/取消/导入/换图）→ 重新拉取并换肤 =====
   useEffect(() => {
@@ -592,6 +643,21 @@ const App: React.FC = () => {
     },
     []
   )
+
+  // 标题栏一键开关：按当前实际外观切到相反值；若原本是“跟随系统”，点击后固定为所选外观。
+  const handleToggleTheme = useCallback((): void => {
+    const next = nextThemeMode(uiPrefs?.themeMode, systemDark)
+    setUiPrefs((prev) => (prev ? { ...prev, themeMode: next } : prev))
+    void uiSetPrefs({ themeMode: next })
+      .then((saved) => {
+        setUiPrefs(saved)
+        return widgetNotifyRefresh()
+      })
+      .catch((err) => {
+        showSnackbar(`切换深浅色失败：${ipcErrorMessage(err)}`, 'error')
+        void refreshUiPrefs()
+      })
+  }, [uiPrefs?.themeMode, systemDark, showSnackbar, refreshUiPrefs])
 
   /**
    * 全局兜底：把「未被调用点 catch」的 rejection 变成用户可见的 snackbar。
@@ -803,10 +869,10 @@ const App: React.FC = () => {
     }
   }
 
-  // ===== V4：右栏「前沿方向」的专业化文案（专业名取自 disciplines.json 的 disciplines[].name） =====
+  // ===== V5.2：右栏「前沿方向」的专业化文案（统一显示「(代码)专业名」） =====
   const onlineFeed = onlineUpdates?.state?.frontier.feed ?? null
   const onlineFrontierStatus = onlineUpdates?.state?.frontier.status ?? null
-  const fieldDisciplineName = currentDiscipline?.name ?? '信息与通信工程'
+  const fieldDisciplineName = currentDiscipline ? disciplineLabel(currentDiscipline) : '(0810)通信工程'
   const fieldTitle = `${fieldDisciplineName}领域前沿方向`
   /** 在线数据包按当前专业取方向；该专业缺省时回退该专业的内置/离线快照。 */
   const displayFieldDirections = useMemo(
@@ -823,7 +889,7 @@ const App: React.FC = () => {
       : '本地缓存'
     : '内置数据'
   const fieldNote = useMemo(
-    () => `以上为${fieldDisciplineName}跨校通用前沿方向，不随今日院校轮换。数据来源：${fieldSourceLabel}`,
+    () => `${fieldDisciplineName}跨校通用方向 · ${fieldSourceLabel}`,
     [fieldDisciplineName, fieldSourceLabel]
   )
 
@@ -874,10 +940,22 @@ const App: React.FC = () => {
     if (!next) {
       items.push({ key: 'countdown', title: '倒计日', value: '未添加', tone: 'muted' })
     } else if (next.remain === 0) {
-      items.push({ key: 'countdown', title: '倒计日', value: '今天', tone: 'brand' })
+      items.push({
+        key: 'countdown',
+        title: '倒计日',
+        value: '今天',
+        tone: next.kind === 'event' ? 'muted' : 'brand'
+      })
     } else {
+      // V5.7：档位由 lib 统一给出（任务 3 天内紧急 / 7 天内临近）；日子走蓝灰 muted，不红不黄
       const tone: RailTone =
-        next.remain <= URGENT_MAX_DAYS ? 'danger' : next.remain <= WARN_MAX_DAYS ? 'warn' : 'brand'
+        next.kind === 'event'
+          ? 'muted'
+          : next.tier === 'urgent'
+            ? 'danger'
+            : next.tier === 'warn'
+              ? 'warn'
+              : 'brand'
       items.push({
         key: 'countdown',
         title: '倒计日',
@@ -896,16 +974,18 @@ const App: React.FC = () => {
     return items.filter((it) => it.key !== activeCard)
   }, [days, today, focusLog, displayFieldDirections.length, fieldRecentCount, activeCard])
 
-  // ===== 跟随院校品牌的 MUI 主题 =====
+  // ===== MUI 主题 =====
+  // 与 CSS 变量共用 themeBrand：follow 跟随今日院校，fixed 跟随固定色卡（含色卡为 null 的兜底）。
   const appTheme = useMemo(
-    () => createAppTheme(todayUni ? todayUni.brand : DEFAULT_RESOLVED_BRAND),
-    [todayUni]
+    () => createAppTheme(themeBrand, resolvedTheme),
+    [themeBrand, resolvedTheme]
   )
 
   return (
     <ThemeProvider theme={appTheme}>
       <Box
-        className="glass-light"
+        className={resolvedTheme === 'dark' ? 'glass-dark' : 'glass-light'}
+        data-app-theme={resolvedTheme}
         sx={{ display: 'flex', flexDirection: 'column', height: '100vh', overflow: 'hidden', background: 'var(--bg)' }}
       >
         {/* ===== 标题栏（v3.1：整条左侧为每日格言，右侧功能入口 + 自绘窗口控制） ===== */}
@@ -956,6 +1036,19 @@ const App: React.FC = () => {
                     : `更新 v${appUpdateState.latestVersion}`}
               </button>
             ) : null}
+            <IconButton
+              className="tb-btn tb-theme-toggle"
+              color="inherit"
+              title={resolvedTheme === 'dark' ? '切换到浅色模式' : '切换到深色模式'}
+              aria-label={resolvedTheme === 'dark' ? '切换到浅色模式' : '切换到深色模式'}
+              onClick={handleToggleTheme}
+            >
+              {resolvedTheme === 'dark' ? (
+                <LightModeOutlinedIcon fontSize="small" />
+              ) : (
+                <DarkModeOutlinedIcon fontSize="small" />
+              )}
+            </IconButton>
             <IconButton className="tb-btn" color="inherit" title="设置" onClick={() => setSettingsOpen(true)}>
               <SettingsIcon fontSize="small" />
             </IconButton>
@@ -1102,23 +1195,16 @@ const App: React.FC = () => {
               </Box>
             </Box>
 
-            {/* 倒计时卡限高：原本 flex:0 0 auto + 内部 5 条 × 101px ≈ 693px，
-                在 760px 高窗口下把右栏占满，下方「前沿方向」卡被压成 1px（实测）。
-                改为 flex 收缩 + 卡内滚动：倒计时多时自身内部滚动，
-                保证下方卡始终拿到可用高度。
-                ★★ 第二批修正：原flex 值为 0 1 auto + maxHeight:46%，
-                  46% 是「按右栏总高」而非「按剩余空间」，在 640 最小窗口下
-                  46%×285=131 与前沿卡 min-height:150 相加仍超出可用高度 8px。
-                  改为两卡都用 flex:1 1 0 + 各自 min-height 的纯分配：
-                  flex-basis:0 表示「先按0 起点瓜分剩余空间」，两卡严格等分，
-                  min-height 作为各自内容下限兜底（120+132+12=264 < 285）。 */}
+            {/* V5.7：倒计日主卡不再截断/收起，也不抢占等分高度——按内容自适应：
+                flex: 0 1 auto + minHeight 下限；条目少时卡片自然变矮（顺应「有几条显示几条」），
+                条目多时先自然撑高，超过右栏可用高度后自动收缩并在 card-bd 内滚动，
+                专注/前沿两张卡仍按自己的 flex-grow 分得剩余空间。 */}
             <Box
               className="card"
               sx={{
-                flex: '1 1 0',
-                // ★ 与前沿卡同理：下限必须随视口收缩，否则两卡下限之和 > 可用高度时必溢出。
-                //   取 52px（略小于前沿卡的 64）：倒计时列表可滚动，头部完整即可。
-                minHeight: 'clamp(52px, 7vh, 120px)',
+                flex: '0 1 auto',
+                // 下限随视口收缩；保持标题栏可见，正文超出时在 card-bd 滚动。
+                minHeight: 'clamp(44px, 6vh, 80px)',
                 // V4.17 E1：rail 模式下非活跃卡折叠为头条（见上方专注卡同款注释）
                 display: railMode && activeCard !== 'countdown' ? 'none' : 'flex',
                 flexDirection: 'column'
@@ -1128,9 +1214,27 @@ const App: React.FC = () => {
                 <Box component="h3" sx={{ mr: 1 }}>
                   ⏳ 倒计日
                 </Box>
+                <button
+                  type="button"
+                  className="cd-head-add"
+                  aria-label="添加重要日子"
+                  title="添加重要日子"
+                  onClick={() => setCountdownAddRequest((n) => n + 1)}
+                >
+                  <AddIcon aria-hidden="true" />
+                  添加
+                </button>
               </Box>
-              <Box className="card-bd scroll" sx={{ flex: 1, minHeight: 0, overflow: 'auto' }}>
-                <CountdownSection days={days} onRefresh={refreshAll} onSnackbar={showSnackbar} />
+              <Box
+                className="card-bd scroll"
+                sx={{ flex: '1 1 auto', minHeight: 0, overflow: 'auto' }}
+              >
+                <CountdownSection
+                  days={days}
+                  onRefresh={refreshAll}
+                  onSnackbar={showSnackbar}
+                  addRequest={countdownAddRequest}
+                />
               </Box>
             </Box>
 
@@ -1255,6 +1359,7 @@ const App: React.FC = () => {
               onSnackbar={showSnackbar}
               initialTab={settingsSection === 'widget' ? 'widget' : 'general'}
               focusSection={settingsSection}
+              resolvedTheme={resolvedTheme}
               // 设置页内改「卡片不透明度 / 毛玻璃模糊强度」→ 立刻回传，无需关窗即生效
               onUiPrefsSaved={setUiPrefs}
             />

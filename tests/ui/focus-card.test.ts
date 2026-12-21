@@ -378,11 +378,12 @@ describe('源码静态断言：App.tsx 右栏插卡', () => {
     expect(appSrc).toContain('<FocusSection log={focusLog} today={today} fill={railMode} />')
   })
 
-  it('focus 卡 flex 2.3 1 0 + minHeight 用 clamp；倒计日/前沿卡 flex 保持 1 1 0', () => {
+  it('focus 卡 flex 2.3 1 0 + minHeight 用 clamp；V5.7 倒计日自适应、前沿卡仍占余量', () => {
     expect(appSrc).toMatch(/flex: '2\.3 1 0'/)
     expect(appSrc).toMatch(/minHeight: 'clamp\(96px, 12vh, 168px\)'/)
-    // 既有两卡的 flex 未被改动（恰好 2 处，剥注释后代码里数）
-    expect(appSrc.match(/flex: '1 1 0'/g) ?? []).toHaveLength(2)
+    // V5.7：倒计日去上限/不收起 → `0 1 auto` 内容自适应；前沿卡仍 `1 1 0` 占余量（恰好 1 处）
+    expect(appSrc).toContain("flex: '0 1 auto'")
+    expect(appSrc.match(/flex: '1 1 0'/g) ?? []).toHaveLength(1)
   })
 
   it('refreshAll 拉第 5 组数据 focusList 并 setFocusLog', () => {
@@ -424,13 +425,13 @@ describe('IPC 三侧：focus:* 通道', () => {
     return Array.from(body.matchAll(/'([^']+)'/g)).map((x) => x[1]!)
   }
 
-  it('★ I4 V3_INVOKE_CHANNELS 含 focus:add / focus:list（现 52 项），冻结契约不动', () => {
+  it('★ I4 V3_INVOKE_CHANNELS 含 focus:add / focus:list（现 59 项），冻结契约不动', () => {
     const v3 = extractPreloadList('V3_INVOKE_CHANNELS')
     expect(v3).toContain('focus:add')
     expect(v3).toContain('focus:list')
     // 49 → 51：V4.18 第 2 期新增软科三榜同步 ranking:sync / ranking:status
     // 51 → 52：V4.27 打赏新增 app:consumeInstallDonateFlag
-    expect(v3).toHaveLength(58)
+    expect(v3).toHaveLength(59)
     // 冻结契约一个字符都不能动
     expect(extractPreloadList('INVOKE_CHANNELS')).toHaveLength(25)
     expect(extractPreloadList('EVENT_CHANNELS')).toHaveLength(3)

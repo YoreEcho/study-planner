@@ -978,7 +978,7 @@
       "id": "ecust",
       "name": "华东理工大学",
       "enName": null,
-      "motto": null,
+      "motto": "勤奋求实，励志明德",
       "location": null,
       "inRotation": true,
       "disciplineLevel": "B+",
@@ -989,8 +989,13 @@
       "colorCalibrated": false,
       "intro": "华东理工大学在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 24、BCSR2025 全国第 23、GRAS2026 控制科学与工程中国内地第 22。",
       "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.ecust.edu.cn/"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「华东理工大学」。依此补学校官网 https://www.ecust.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.ecust.edu.cn/2022/1012/c617a168667/page.htm（原文：“逐步形成了“勤奋求实，励志明德”的校训”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 23,
         "percentile": "前12%",
@@ -1038,7 +1043,7 @@
       "id": "jiangnan",
       "name": "江南大学",
       "enName": null,
-      "motto": null,
+      "motto": "笃学尚行，止于至善",
       "location": null,
       "inRotation": true,
       "disciplineLevel": "B+",
@@ -1049,8 +1054,13 @@
       "colorCalibrated": false,
       "intro": "江南大学在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 26、BCSR2025 全国第 39、GRAS2026 控制科学与工程中国内地第 40。",
       "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.jiangnan.edu.cn/"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「江南大学主页」。依此补学校官网 https://www.jiangnan.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.jiangnan.edu.cn/info/1906/11172.htm（原文：“江南大学校训：笃学尚行 止于至善”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 39,
         "percentile": "前20%",
@@ -1246,7 +1256,7 @@
       "id": "xaut",
       "name": "西安理工大学",
       "enName": null,
-      "motto": null,
+      "motto": "祖国、荣誉、责任",
       "location": null,
       "inRotation": true,
       "disciplineLevel": "B+",
@@ -1257,8 +1267,13 @@
       "colorCalibrated": false,
       "intro": "西安理工大学在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 32、BCSR2025 全国第 41。",
       "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.xaut.edu.cn/"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「欢迎访问西安理工大学」。依此补学校官网 https://www.xaut.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.xaut.edu.cn/xxgk/xxxf.htm（原文：“校 训：祖国 荣誉 责任；“祖国、荣誉、责任””）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 41,
         "percentile": "前30%",
@@ -1376,7 +1391,7 @@
       "id": "ncepu",
       "name": "华北电力大学",
       "enName": null,
-      "motto": null,
+      "motto": "团结、勤奋、求实、创新",
       "location": null,
       "inRotation": true,
       "disciplineLevel": "B",
@@ -1387,8 +1402,13 @@
       "colorCalibrated": false,
       "intro": "华北电力大学在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。BCMR2026 全国第 36、BCSR2025 全国第 42、GRAS2026 控制科学与工程中国内地第 40。",
       "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.ncepu.edu.cn/"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 校训摘自 https://www.ncepu.edu.cn/xxgk/xxjj/index.htm（学校简介）、校训栏“团结、勤奋、求实、创新”。依此补学校官网 https://www.ncepu.edu.cn/、学校简介所载校训「团结、勤奋、求实、创新」；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 42,
         "percentile": "前30%",
@@ -1399,7 +1419,7 @@
       "id": "buct",
       "name": "北京化工大学",
       "enName": null,
-      "motto": null,
+      "motto": "宏德博学，化育天工",
       "location": null,
       "inRotation": true,
       "disciplineLevel": "B+",
@@ -1410,8 +1430,13 @@
       "colorCalibrated": false,
       "intro": "北京化工大学在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 37、BCSR2025 全国第 53、GRAS2026 控制科学与工程中国内地第 65。",
       "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.buct.edu.cn/main.htm"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「北京化工大学」。依此补学校官网 https://www.buct.edu.cn/main.htm；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.buct.edu.cn/xx/list.htm（原文：“校训释义：“宏德博学”“化育天工””）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 53,
         "percentile": "前30%",
@@ -1565,8 +1590,8 @@
     {
       "id": "qdu",
       "name": "青岛大学",
-      "enName": null,
-      "motto": null,
+      "enName": "Qingdao University",
+      "motto": "明德，博学，守正，出奇",
       "location": null,
       "inRotation": false,
       "disciplineLevel": "C",
@@ -1577,8 +1602,13 @@
       "colorCalibrated": false,
       "intro": "青岛大学在教育部第四轮学科评估中，控制科学与工程学科获评 C 档。BCMR2026 全国第 42、BCSR2025 全国第 48、GRAS2026 控制科学与工程中国内地第 33。",
       "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 第四轮学科评估 C 档：不参与主界面每日轮播池（沿用既有四库的 C/C- 档门槛口径）。",
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.qdu.edu.cn/"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 第四轮学科评估 C 档：不参与主界面每日轮播池（沿用既有四库的 C/C- 档门槛口径）。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「青岛大学 QINGDAO UNIVERSITY」。依此补学校官网 https://www.qdu.edu.cn/、官网页面标题所载英文名「Qingdao University」；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.qdu.edu.cn/xxgk/xhxx.htm（原文：“青岛大学的校训：明德，博学，守正，出奇”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 48,
         "percentile": "前30%",
@@ -1663,7 +1693,7 @@
       "id": "zjut",
       "name": "浙江工业大学",
       "enName": null,
-      "motto": null,
+      "motto": "厚德健行",
       "location": null,
       "inRotation": true,
       "disciplineLevel": "B",
@@ -1674,8 +1704,13 @@
       "colorCalibrated": false,
       "intro": "浙江工业大学在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。BCMR2026 全国第 47、BCSR2025 全国第 44、GRAS2026 控制科学与工程中国内地第 33。",
       "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.zjut.edu.cn/"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「浙江工业大学」。依此补学校官网 https://www.zjut.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.zjut.edu.cn/4471/list.htm（原文：“秉承“厚德健行”的校训”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 44,
         "percentile": "前30%",
@@ -1723,7 +1758,7 @@
       "id": "sustech",
       "name": "南方科技大学",
       "enName": null,
-      "motto": null,
+      "motto": "明德求是、日新自强",
       "location": null,
       "inRotation": true,
       "disciplineLevel": null,
@@ -1734,8 +1769,13 @@
       "colorCalibrated": false,
       "intro": "南方科技大学未出现在教育部第四轮学科评估控制科学与工程学科的官方名单中。BCMR2026 全国第 54、BCSR2025 全国第 38、GRAS2026 控制科学与工程中国内地第 17。",
       "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.sustech.edu.cn/"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「南方科技大学」。依此补学校官网 https://www.sustech.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.sustech.edu.cn/zh/about.html（原文：“践行“明德求是、日新自强”的校训精神”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 38,
         "percentile": "前20%",
@@ -1746,7 +1786,7 @@
       "id": "ysu",
       "name": "燕山大学",
       "enName": null,
-      "motto": null,
+      "motto": "厚德、博学、求是",
       "location": null,
       "inRotation": true,
       "disciplineLevel": "B",
@@ -1757,8 +1797,13 @@
       "colorCalibrated": false,
       "intro": "燕山大学在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。BCMR2026 全国第 64、BCSR2025 全国第 36、GRAS2026 控制科学与工程中国内地第 40。",
       "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.ysu.edu.cn/"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「燕山大学」。依此补学校官网 https://www.ysu.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.ysu.edu.cn/xxgk/xxzc1.htm（原文：“第四十六条 校训为“厚德、博学、求是””）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 36,
         "percentile": "前20%",
@@ -1769,7 +1814,7 @@
       "id": "ujs",
       "name": "江苏大学",
       "enName": null,
-      "motto": null,
+      "motto": "博学、求是、明德",
       "location": null,
       "inRotation": true,
       "disciplineLevel": "B",
@@ -1780,8 +1825,13 @@
       "colorCalibrated": false,
       "intro": "江苏大学在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。BCMR2026 全国第 74、BCSR2025 全国第 75、GRAS2026 控制科学与工程中国内地第 33。",
       "strengths": [],
-      "links": [],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。",
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.ujs.edu.cn/"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「江苏大学欢迎您！」。依此补学校官网 https://www.ujs.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.ujs.edu.cn/xxgk/xxgk.htm（原文：“秉承“博学、求是、明德”校训”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 75,
         "percentile": "前40%",

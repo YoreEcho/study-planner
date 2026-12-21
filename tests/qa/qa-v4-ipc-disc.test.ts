@@ -81,8 +81,8 @@ describe('QA-V4-ipc 冻结契约（V2 已冻结，禁止增删）', () => {
 })
 
 describe('QA-V4-ipc V3 可追加清单', () => {
-  it('V3_INVOKE_CHANNELS 现为 52 项（30 + uni:addUniversity + cropper:* 3 + 院校管理 uni:* 2 + 桌面挂件 widget:* 10 + uni:listAllNames 1 + 专注统计 focus:* 2 + 软科三榜同步 ranking:* 2 + 打赏标记 app:consumeInstallDonateFlag 1）', () => {
-    expect(extractPreloadList('V3_INVOKE_CHANNELS')).toHaveLength(58)
+  it('V3_INVOKE_CHANNELS 现为 59 项（原 58 项 + 系统明暗 theme:getSystem 1）', () => {
+    expect(extractPreloadList('V3_INVOKE_CHANNELS')).toHaveLength(59)
   })
 
   it('★ app:consumeInstallDonateFlag 在可追加清单里，且**不在**冻结的 INVOKE_CHANNELS 中（V4.27 打赏）', () => {
@@ -119,9 +119,9 @@ describe('QA-V4-ipc V3 可追加清单', () => {
     expect(mainSrc).toContain("handle('uni:listAllNames'")
   })
 
-  it('V3_EVENT_CHANNELS 现为 6 项（uni:updated / win:maximizedChanged / widget:refresh / app:openSettings / app:openHome / data:updated）', () => {
+  it('V3_EVENT_CHANNELS 现为 8 项（原 7 项 + 系统明暗 theme:changed）', () => {
     const list = extractPreloadList('V3_EVENT_CHANNELS')
-    expect(list).toHaveLength(7)
+    expect(list).toHaveLength(8)
     for (const ch of [
       'uni:updated',
       'win:maximizedChanged',
@@ -130,7 +130,8 @@ describe('QA-V4-ipc V3 可追加清单', () => {
       'app:openHome',
       // V4.14：挂件→主 方向的数据变更通知（补上原本缺失的一半，详见 preload.ts 注释）
       'data:updated',
-      'online:updated'
+      'online:updated',
+      'theme:changed'
     ]) {
       expect(list).toContain(ch)
     }

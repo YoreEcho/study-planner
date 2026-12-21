@@ -56,12 +56,12 @@ const INVOKE_CHANNELS = [
 ] as const
 
 /**
- * V3 新增 invoke 通道（共 58 项：院校 uni:* 14 + 学期 term:* 2 + 开机自启 app:* 2
+ * V3 新增 invoke 通道（共 59 项：院校 uni:* 14 + 学期 term:* 2 + 开机自启 app:* 2
  * + 窗口控制 4 + UI 偏好 2 + 自定义图片目录 app:* 1 + 打赏标记 app:consumeInstallDonateFlag 1
  * + 节假日 holiday:* 3
  * + 专业 disc:* 3 + 新增院校 uni:* 1 +裁切工具 cropper:* 3 + 院校管理 uni:* 2
  * + 桌面挂件 widget:* 10 + 专注统计 focus:* 2 + 软科三榜同步 ranking:* 2
- * + 在线更新 online:* 6）。
+ * + 在线更新 online:* 6 + 系统明暗 theme:getSystem 1）。
  * ⚠️ 数量并非无人看守：tests/qa/qa-v4-ipc-disc.test.ts 与 tests/ui/focus-card.test.ts
  *   都对它做硬断言（追加通道必须同步改这两处的期望数），本注释与实际数组要一起改。
  *   上方 INVOKE_CHANNELS（25 项）仍是不可增删的冻结契约。
@@ -99,6 +99,7 @@ const V3_INVOKE_CHANNELS = [
   'win:isMaximized',
   'ui:getPrefs',
   'ui:setPrefs',
+  'theme:getSystem',
   'holiday:get',
   'holiday:setOverride',
   'holiday:clearOverride',
@@ -166,6 +167,7 @@ const EVENT_CHANNELS = ['reminder:show', 'app:activateEntry', 'ocr:progress'] as
  * V4.1 阶段 4 新增 app:openSettings（挂件「设置」按钮 → 主窗口打开设置页）
  * V4.3 新增 app:openHome（挂件底栏「主界面」→ 主窗口关设置页并回到今日）
  * V4.14 新增 data:updated（挂件快捷添加落盘后 → 主窗口重拉，补上「挂件→主」这一侧）
+ * V5.5 新增 theme:changed（主进程 nativeTheme 的真实系统明暗 → 主窗口与挂件同步）
  */
 const V3_EVENT_CHANNELS = [
   'uni:updated',
@@ -182,7 +184,8 @@ const V3_EVENT_CHANNELS = [
   //   ⚠️ 只发主窗口，**不发挂件**：挂件自己写完已经 void load()，再发一份会 double load。
   //   ⚠️ 不得并入冻结的 EVENT_CHANNELS（恒 3 项，qa-v4-ipc-disc 硬断言）。
   'data:updated',
-  'online:updated'
+  'online:updated',
+  'theme:changed'
 ] as const
 
 /** 运行时实际生效的全量白名单 */
