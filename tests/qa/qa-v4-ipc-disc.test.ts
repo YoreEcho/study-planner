@@ -81,8 +81,8 @@ describe('QA-V4-ipc 冻结契约（V2 已冻结，禁止增删）', () => {
 })
 
 describe('QA-V4-ipc V3 可追加清单', () => {
-  it('V3_INVOKE_CHANNELS 现为 59 项（原 58 项 + 系统明暗 theme:getSystem 1）', () => {
-    expect(extractPreloadList('V3_INVOKE_CHANNELS')).toHaveLength(59)
+  it('V3_INVOKE_CHANNELS 现为 61 项（原 59 项 + V5.8 自定义拖动 beginDrag/endDrag 2）', () => {
+    expect(extractPreloadList('V3_INVOKE_CHANNELS')).toHaveLength(61)
   })
 
   it('★ app:consumeInstallDonateFlag 在可追加清单里，且**不在**冻结的 INVOKE_CHANNELS 中（V4.27 打赏）', () => {

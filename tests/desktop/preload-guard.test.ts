@@ -206,7 +206,7 @@ describe('V4.28 · 真实白名单内容验证（从 electron/preload.ts 抓真�
    * 提醒：这四个数字**允许**因为增删通道而变，但改数字之前必须先让 parity 测试全绿
    * —— 否则就只是把护栏调教成它想看到的答案。
    */
-  it('C2 计数哨兵：INVOKE 25 / V3_INVOKE 59 / EVENT 3 / V3_EVENT 8', () => {
+  it('C2 计数哨兵：INVOKE 25 / V3_INVOKE 61 / EVENT 3 / V3_EVENT 8', () => {
     expect(
       {
         INVOKE: invokeList.length,
@@ -215,7 +215,8 @@ describe('V4.28 · 真实白名单内容验证（从 electron/preload.ts 抓真�
         V3_EVENT: v3EventList.length
       },
       'preload 通道数发生变化：先确认 qa-channel-parity 全绿，再同步本处与 qa-v2-ipc 的冻结名单'
-    ).toEqual({ INVOKE: 25, V3_INVOKE: 59, EVENT: 3, V3_EVENT: 8 })
+    // 59 → 61：V5.8 新增 widget:beginDrag / widget:endDrag 自定义挂件拖动
+    ).toEqual({ INVOKE: 25, V3_INVOKE: 61, EVENT: 3, V3_EVENT: 8 })
   })
 
   it('真实清单构造的 api：plan:list（冻结区）被放行', async () => {

@@ -1,0 +1,3502 @@
+{
+  "timetable": {
+    "light": {
+      "profile": "C:\\Users\\32573\\AppData\\Local\\Temp\\sp-v510-tt-J1gYdK",
+      "runs": [
+        {
+          "name": "yellow",
+          "zoomOpen": true,
+          "main": {
+            "audited": 105,
+            "low": [],
+            "min": 5.21
+          },
+          "zoom": {
+            "rows": {
+              "audited": 109,
+              "low": [],
+              "min": 5.21
+            },
+            "legends": [
+              {
+                "cls": "lg lg-all",
+                "text": "课程（统一中性卡）",
+                "display": "flex"
+              },
+              {
+                "cls": "lg",
+                "text": "必修 / 专业",
+                "display": "none"
+              },
+              {
+                "cls": "lg",
+                "text": "通识 / 体育",
+                "display": "none"
+              },
+              {
+                "cls": "lg",
+                "text": "实验 / 上机",
+                "display": "none"
+              }
+            ],
+            "zoomBar": {
+              "bg": [
+                252,
+                253,
+                254
+              ],
+              "color": "rgba(0, 0, 0, 0.87)",
+              "borderLeft": "rgba(0, 0, 0, 0.87)",
+              "borderTop": "rgba(0, 0, 0, 0.87)",
+              "bgImage": "none"
+            },
+            "zoomBtnOn": {
+              "bg": [
+                255,
+                247,
+                218
+              ],
+              "color": "rgb(90, 62, 0)",
+              "borderLeft": "rgb(247, 201, 72)",
+              "borderTop": "rgb(247, 201, 72)",
+              "bgImage": "none"
+            },
+            "zoomTitlebar": {
+              "bg": [
+                236,
+                236,
+                234
+              ],
+              "color": "rgb(24, 28, 38)",
+              "borderLeft": "rgb(24, 28, 38)",
+              "borderTop": "rgb(24, 28, 38)",
+              "bgImage": "none"
+            },
+            "zoomLegendAll": {
+              "bg": [
+                252,
+                253,
+                254
+              ],
+              "color": "rgb(75, 83, 99)",
+              "borderLeft": "rgb(75, 83, 99)",
+              "borderTop": "rgb(75, 83, 99)",
+              "bgImage": "none"
+            }
+          },
+          "slotStyles": [
+            {
+              "sel": ".tt-grid .slot.a:not(.offweek):not(.offday)",
+              "bg": [
+                254,
+                254,
+                252
+              ],
+              "color": "rgb(23, 27, 36)",
+              "borderLeft": "rgb(247, 201, 72)",
+              "borderTop": "rgba(24, 28, 38, 0.1)",
+              "bgImage": "none"
+            },
+            {
+              "sel": ".tt-grid .slot.b:not(.offweek):not(.offday)",
+              "bg": [
+                254,
+                254,
+                252
+              ],
+              "color": "rgb(23, 27, 36)",
+              "borderLeft": "rgb(247, 201, 72)",
+              "borderTop": "rgba(24, 28, 38, 0.1)",
+              "bgImage": "none"
+            },
+            {
+              "sel": ".tt-grid .slot.c:not(.offweek):not(.offday)",
+              "bg": [
+                254,
+                254,
+                252
+              ],
+              "color": "rgb(23, 27, 36)",
+              "borderLeft": "rgb(247, 201, 72)",
+              "borderTop": "rgba(24, 28, 38, 0.1)",
+              "bgImage": "none"
+            },
+            {
+              "sel": ".tt-grid .slot.offweek",
+              "bg": [
+                239,
+                238,
+                235
+              ],
+              "color": "rgb(85, 92, 106)",
+              "borderLeft": "rgb(169, 173, 182)",
+              "borderTop": "rgba(24, 28, 38, 0.08)",
+              "bgImage": "none"
+            }
+          ],
+          "clipped": [],
+          "keyBg": {
+            "grid": {
+              "bg": [
+                217,
+                218,
+                214
+              ],
+              "color": "rgba(0, 0, 0, 0.87)",
+              "borderLeft": "rgb(217, 218, 214)",
+              "borderTop": "rgb(217, 218, 214)",
+              "bgImage": "none"
+            },
+            "cell": {
+              "bg": [
+                247,
+                247,
+                245
+              ],
+              "color": "rgba(0, 0, 0, 0.87)",
+              "borderLeft": "rgba(0, 0, 0, 0.87)",
+              "borderTop": "rgba(0, 0, 0, 0.87)",
+              "bgImage": "none"
+            },
+            "head": {
+              "bg": [
+                236,
+                236,
+                234
+              ],
+              "color": "rgb(24, 28, 38)",
+              "borderLeft": "rgb(24, 28, 38)",
+              "borderTop": "rgb(24, 28, 38)",
+              "bgImage": "none"
+            },
+            "todayHead": {
+              "bg": [
+                238,
+                230,
+                208
+              ],
+              "color": "rgb(24, 28, 38)",
+              "borderLeft": "rgb(24, 28, 38)",
+              "borderTop": "rgb(24, 28, 38)",
+              "bgImage": "none"
+            },
+            "time": {
+              "bg": [
+                240,
+                240,
+                238
+              ],
+              "color": "rgb(110, 110, 115)",
+              "borderLeft": "rgb(110, 110, 115)",
+              "borderTop": "rgb(110, 110, 115)",
+              "bgImage": "none"
+            },
+            "slot": {
+              "bg": [
+                254,
+                254,
+                252
+              ],
+              "color": "rgb(23, 27, 36)",
+              "borderLeft": "rgb(247, 201, 72)",
+              "borderTop": "rgba(24, 28, 38, 0.1)",
+              "bgImage": "none"
+            },
+            "wk": {
+              "bg": [
+                254,
+                254,
+                252
+              ],
+              "color": "rgb(63, 70, 84)",
+              "borderLeft": "rgb(63, 70, 84)",
+              "borderTop": "rgb(63, 70, 84)",
+              "bgImage": "none"
+            },
+            "date": {
+              "bg": [
+                236,
+                236,
+                234
+              ],
+              "color": "rgb(71, 78, 92)",
+              "borderLeft": "rgb(71, 78, 92)",
+              "borderTop": "rgb(71, 78, 92)",
+              "bgImage": "none"
+            }
+          },
+          "viewport": {
+            "w": 1180,
+            "h": 762
+          },
+          "theme": "light"
+        },
+        {
+          "name": "pink",
+          "zoomOpen": true,
+          "main": {
+            "audited": 105,
+            "low": [],
+            "min": 5.21
+          },
+          "zoom": {
+            "rows": {
+              "audited": 109,
+              "low": [],
+              "min": 5.21
+            },
+            "legends": [
+              {
+                "cls": "lg lg-all",
+                "text": "课程（统一中性卡）",
+                "display": "flex"
+              },
+              {
+                "cls": "lg",
+                "text": "必修 / 专业",
+                "display": "none"
+              },
+              {
+                "cls": "lg",
+                "text": "通识 / 体育",
+                "display": "none"
+              },
+              {
+                "cls": "lg",
+                "text": "实验 / 上机",
+                "display": "none"
+              }
+            ],
+            "zoomBar": {
+              "bg": [
+                252,
+                253,
+                254
+              ],
+              "color": "rgba(0, 0, 0, 0.87)",
+              "borderLeft": "rgba(0, 0, 0, 0.87)",
+              "borderTop": "rgba(0, 0, 0, 0.87)",
+              "bgImage": "none"
+            },
+            "zoomBtnOn": {
+              "bg": [
+                255,
+                234,
+                242
+              ],
+              "color": "rgb(106, 22, 56)",
+              "borderLeft": "rgb(255, 111, 174)",
+              "borderTop": "rgb(255, 111, 174)",
+              "bgImage": "none"
+            },
+            "zoomTitlebar": {
+              "bg": [
+                236,
+                236,
+                234
+              ],
+              "color": "rgb(24, 28, 38)",
+              "borderLeft": "rgb(24, 28, 38)",
+              "borderTop": "rgb(24, 28, 38)",
+              "bgImage": "none"
+            },
+            "zoomLegendAll": {
+              "bg": [
+                252,
+                253,
+                254
+              ],
+              "color": "rgb(75, 83, 99)",
+              "borderLeft": "rgb(75, 83, 99)",
+              "borderTop": "rgb(75, 83, 99)",
+              "bgImage": "none"
+            }
+          },
+          "slotStyles": [
+            {
+              "sel": ".tt-grid .slot.a:not(.offweek):not(.offday)",
+              "bg": [
+                254,
+                254,
+                252
+              ],
+              "color": "rgb(23, 27, 36)",
+              "borderLeft": "rgb(255, 111, 174)",
+              "borderTop": "rgba(24, 28, 38, 0.1)",
+              "bgImage": "none"
+            },
+            {
+              "sel": ".tt-grid .slot.b:not(.offweek):not(.offday)",
+              "bg": [
+                254,
+                254,
+                252
+              ],
+              "color": "rgb(23, 27, 36)",
+              "borderLeft": "rgb(255, 111, 174)",
+              "borderTop": "rgba(24, 28, 38, 0.1)",
+              "bgImage": "none"
+            },
+            {
+              "sel": ".tt-grid .slot.c:not(.offweek):not(.offday)",
+              "bg": [
+                254,
+                254,
+                252
+              ],
+              "color": "rgb(23, 27, 36)",
+              "borderLeft": "rgb(255, 111, 174)",
+              "borderTop": "rgba(24, 28, 38, 0.1)",
+              "bgImage": "none"
+            },
+            {
+              "sel": ".tt-grid .slot.offweek",
+              "bg": [
+                239,
+                238,
+                235
+              ],
+              "color": "rgb(85, 92, 106)",
+              "borderLeft": "rgb(169, 173, 182)",
+              "borderTop": "rgba(24, 28, 38, 0.08)",
+              "bgImage": "none"
+            }
+          ],
+          "clipped": [],
+          "keyBg": {
+            "grid": {
+              "bg": [
+                217,
+                218,
+                214
+              ],
+              "color": "rgba(0, 0, 0, 0.87)",
+              "borderLeft": "rgb(217, 218, 214)",
+              "borderTop": "rgb(217, 218, 214)",
+              "bgImage": "none"
+            },
+            "cell": {
+              "bg": [
+                247,
+                247,
+                245
+              ],
+              "color": "rgba(0, 0, 0, 0.87)",
+              "borderLeft": "rgba(0, 0, 0, 0.87)",
+              "borderTop": "rgba(0, 0, 0, 0.87)",
+              "bgImage": "none"
+            },
+            "head": {
+              "bg": [
+                236,
+                236,
+                234
+              ],
+              "color": "rgb(24, 28, 38)",
+              "borderLeft": "rgb(24, 28, 38)",
+              "borderTop": "rgb(24, 28, 38)",
+              "bgImage": "none"
+            },
+            "todayHead": {
+              "bg": [
+                239,
+                216,
+                224
+              ],
+              "color": "rgb(24, 28, 38)",
+              "borderLeft": "rgb(24, 28, 38)",
+              "borderTop": "rgb(24, 28, 38)",
+              "bgImage": "none"
+            },
+            "time": {
+              "bg": [
+                240,
+                240,
+                238
+              ],
+              "color": "rgb(110, 110, 115)",
+              "borderLeft": "rgb(110, 110, 115)",
+              "borderTop": "rgb(110, 110, 115)",
+              "bgImage": "none"
+            },
+            "slot": {
+              "bg": [
+                254,
+                254,
+                252
+              ],
+              "color": "rgb(23, 27, 36)",
+              "borderLeft": "rgb(255, 111, 174)",
+              "borderTop": "rgba(24, 28, 38, 0.1)",
+              "bgImage": "none"
+            },
+            "wk": {
+              "bg": [
+                254,
+                254,
+                252
+              ],
+              "color": "rgb(63, 70, 84)",
+              "borderLeft": "rgb(63, 70, 84)",
+              "borderTop": "rgb(63, 70, 84)",
+              "bgImage": "none"
+            },
+            "date": {
+              "bg": [
+                236,
+                236,
+                234
+              ],
+              "color": "rgb(71, 78, 92)",
+              "borderLeft": "rgb(71, 78, 92)",
+              "borderTop": "rgb(71, 78, 92)",
+              "bgImage": "none"
+            }
+          },
+          "viewport": {
+            "w": 1180,
+            "h": 762
+          },
+          "theme": "light"
+        },
+        {
+          "name": "cyan",
+          "zoomOpen": true,
+          "main": {
+            "audited": 105,
+            "low": [],
+            "min": 5.21
+          },
+          "zoom": {
+            "rows": {
+              "audited": 109,
+              "low": [],
+              "min": 5.21
+            },
+            "legends": [
+              {
+                "cls": "lg lg-all",
+                "text": "课程（统一中性卡）",
+                "display": "flex"
+              },
+              {
+                "cls": "lg",
+                "text": "必修 / 专业",
+                "display": "none"
+              },
+              {
+                "cls": "lg",
+                "text": "通识 / 体育",
+                "display": "none"
+              },
+              {
+                "cls": "lg",
+                "text": "实验 / 上机",
+                "display": "none"
+              }
+            ],
+            "zoomBar": {
+              "bg": [
+                252,
+                253,
+                254
+              ],
+              "color": "rgba(0, 0, 0, 0.87)",
+              "borderLeft": "rgba(0, 0, 0, 0.87)",
+              "borderTop": "rgba(0, 0, 0, 0.87)",
+              "bgImage": "none"
+            },
+            "zoomBtnOn": {
+              "bg": [
+                228,
+                248,
+                250
+              ],
+              "color": "rgb(14, 79, 87)",
+              "borderLeft": "rgb(56, 215, 234)",
+              "borderTop": "rgb(56, 215, 234)",
+              "bgImage": "none"
+            },
+            "zoomTitlebar": {
+              "bg": [
+                236,
+                236,
+                234
+              ],
+              "color": "rgb(24, 28, 38)",
+              "borderLeft": "rgb(24, 28, 38)",
+              "borderTop": "rgb(24, 28, 38)",
+              "bgImage": "none"
+            },
+            "zoomLegendAll": {
+              "bg": [
+                252,
+                253,
+                254
+              ],
+              "color": "rgb(75, 83, 99)",
+              "borderLeft": "rgb(75, 83, 99)",
+              "borderTop": "rgb(75, 83, 99)",
+              "bgImage": "none"
+            }
+          },
+          "slotStyles": [
+            {
+              "sel": ".tt-grid .slot.a:not(.offweek):not(.offday)",
+              "bg": [
+                254,
+                254,
+                252
+              ],
+              "color": "rgb(23, 27, 36)",
+              "borderLeft": "rgb(56, 215, 234)",
+              "borderTop": "rgba(24, 28, 38, 0.1)",
+              "bgImage": "none"
+            },
+            {
+              "sel": ".tt-grid .slot.b:not(.offweek):not(.offday)",
+              "bg": [
+                254,
+                254,
+                252
+              ],
+              "color": "rgb(23, 27, 36)",
+              "borderLeft": "rgb(56, 215, 234)",
+              "borderTop": "rgba(24, 28, 38, 0.1)",
+              "bgImage": "none"
+            },
+            {
+              "sel": ".tt-grid .slot.c:not(.offweek):not(.offday)",
+              "bg": [
+                254,
+                254,
+                252
+              ],
+              "color": "rgb(23, 27, 36)",
+              "borderLeft": "rgb(56, 215, 234)",
+              "borderTop": "rgba(24, 28, 38, 0.1)",
+              "bgImage": "none"
+            },
+            {
+              "sel": ".tt-grid .slot.offweek",
+              "bg": [
+                239,
+                238,
+                235
+              ],
+              "color": "rgb(85, 92, 106)",
+              "borderLeft": "rgb(169, 173, 182)",
+              "borderTop": "rgba(24, 28, 38, 0.08)",
+              "bgImage": "none"
+            }
+          ],
+          "clipped": [],
+          "keyBg": {
+            "grid": {
+              "bg": [
+                217,
+                218,
+                214
+              ],
+              "color": "rgba(0, 0, 0, 0.87)",
+              "borderLeft": "rgb(217, 218, 214)",
+              "borderTop": "rgb(217, 218, 214)",
+              "bgImage": "none"
+            },
+            "cell": {
+              "bg": [
+                247,
+                247,
+                245
+              ],
+              "color": "rgba(0, 0, 0, 0.87)",
+              "borderLeft": "rgba(0, 0, 0, 0.87)",
+              "borderTop": "rgba(0, 0, 0, 0.87)",
+              "bgImage": "none"
+            },
+            "head": {
+              "bg": [
+                236,
+                236,
+                234
+              ],
+              "color": "rgb(24, 28, 38)",
+              "borderLeft": "rgb(24, 28, 38)",
+              "borderTop": "rgb(24, 28, 38)",
+              "bgImage": "none"
+            },
+            "todayHead": {
+              "bg": [
+                207,
+                233,
+                234
+              ],
+              "color": "rgb(24, 28, 38)",
+              "borderLeft": "rgb(24, 28, 38)",
+              "borderTop": "rgb(24, 28, 38)",
+              "bgImage": "none"
+            },
+            "time": {
+              "bg": [
+                240,
+                240,
+                238
+              ],
+              "color": "rgb(110, 110, 115)",
+              "borderLeft": "rgb(110, 110, 115)",
+              "borderTop": "rgb(110, 110, 115)",
+              "bgImage": "none"
+            },
+            "slot": {
+              "bg": [
+                254,
+                254,
+                252
+              ],
+              "color": "rgb(23, 27, 36)",
+              "borderLeft": "rgb(56, 215, 234)",
+              "borderTop": "rgba(24, 28, 38, 0.1)",
+              "bgImage": "none"
+            },
+            "wk": {
+              "bg": [
+                254,
+                254,
+                252
+              ],
+              "color": "rgb(63, 70, 84)",
+              "borderLeft": "rgb(63, 70, 84)",
+              "borderTop": "rgb(63, 70, 84)",
+              "bgImage": "none"
+            },
+            "date": {
+              "bg": [
+                236,
+                236,
+                234
+              ],
+              "color": "rgb(71, 78, 92)",
+              "borderLeft": "rgb(71, 78, 92)",
+              "borderTop": "rgb(71, 78, 92)",
+              "bgImage": "none"
+            }
+          },
+          "viewport": {
+            "w": 1180,
+            "h": 762
+          },
+          "theme": "light"
+        },
+        {
+          "name": "purple",
+          "zoomOpen": true,
+          "main": {
+            "audited": 105,
+            "low": [],
+            "min": 5.21
+          },
+          "zoom": {
+            "rows": {
+              "audited": 109,
+              "low": [],
+              "min": 5.21
+            },
+            "legends": [
+              {
+                "cls": "lg lg-all",
+                "text": "课程（统一中性卡）",
+                "display": "flex"
+              },
+              {
+                "cls": "lg",
+                "text": "必修 / 专业",
+                "display": "none"
+              },
+              {
+                "cls": "lg",
+                "text": "通识 / 体育",
+                "display": "none"
+              },
+              {
+                "cls": "lg",
+                "text": "实验 / 上机",
+                "display": "none"
+              }
+            ],
+            "zoomBar": {
+              "bg": [
+                252,
+                253,
+                254
+              ],
+              "color": "rgba(0, 0, 0, 0.87)",
+              "borderLeft": "rgba(0, 0, 0, 0.87)",
+              "borderTop": "rgba(0, 0, 0, 0.87)",
+              "bgImage": "none"
+            },
+            "zoomBtnOn": {
+              "bg": [
+                243,
+                232,
+                255
+              ],
+              "color": "rgb(59, 29, 110)",
+              "borderLeft": "rgb(168, 85, 247)",
+              "borderTop": "rgb(168, 85, 247)",
+              "bgImage": "none"
+            },
+            "zoomTitlebar": {
+              "bg": [
+                236,
+                236,
+                234
+              ],
+              "color": "rgb(24, 28, 38)",
+              "borderLeft": "rgb(24, 28, 38)",
+              "borderTop": "rgb(24, 28, 38)",
+              "bgImage": "none"
+            },
+            "zoomLegendAll": {
+              "bg": [
+                252,
+                253,
+                254
+              ],
+              "color": "rgb(75, 83, 99)",
+              "borderLeft": "rgb(75, 83, 99)",
+              "borderTop": "rgb(75, 83, 99)",
+              "bgImage": "none"
+            }
+          },
+          "slotStyles": [
+            {
+              "sel": ".tt-grid .slot.a:not(.offweek):not(.offday)",
+              "bg": [
+                254,
+                254,
+                252
+              ],
+              "color": "rgb(23, 27, 36)",
+              "borderLeft": "rgb(168, 85, 247)",
+              "borderTop": "rgba(24, 28, 38, 0.1)",
+              "bgImage": "none"
+            },
+            {
+              "sel": ".tt-grid .slot.b:not(.offweek):not(.offday)",
+              "bg": [
+                254,
+                254,
+                252
+              ],
+              "color": "rgb(23, 27, 36)",
+              "borderLeft": "rgb(168, 85, 247)",
+              "borderTop": "rgba(24, 28, 38, 0.1)",
+              "bgImage": "none"
+            },
+            {
+              "sel": ".tt-grid .slot.c:not(.offweek):not(.offday)",
+              "bg": [
+                254,
+                254,
+                252
+              ],
+              "color": "rgb(23, 27, 36)",
+              "borderLeft": "rgb(168, 85, 247)",
+              "borderTop": "rgba(24, 28, 38, 0.1)",
+              "bgImage": "none"
+            },
+            {
+              "sel": ".tt-grid .slot.offweek",
+              "bg": [
+                239,
+                238,
+                235
+              ],
+              "color": "rgb(85, 92, 106)",
+              "borderLeft": "rgb(169, 173, 182)",
+              "borderTop": "rgba(24, 28, 38, 0.08)",
+              "bgImage": "none"
+            }
+          ],
+          "clipped": [],
+          "keyBg": {
+            "grid": {
+              "bg": [
+                217,
+                218,
+                214
+              ],
+              "color": "rgba(0, 0, 0, 0.87)",
+              "borderLeft": "rgb(217, 218, 214)",
+              "borderTop": "rgb(217, 218, 214)",
+              "bgImage": "none"
+            },
+            "cell": {
+              "bg": [
+                247,
+                247,
+                245
+              ],
+              "color": "rgba(0, 0, 0, 0.87)",
+              "borderLeft": "rgba(0, 0, 0, 0.87)",
+              "borderTop": "rgba(0, 0, 0, 0.87)",
+              "bgImage": "none"
+            },
+            "head": {
+              "bg": [
+                236,
+                236,
+                234
+              ],
+              "color": "rgb(24, 28, 38)",
+              "borderLeft": "rgb(24, 28, 38)",
+              "borderTop": "rgb(24, 28, 38)",
+              "bgImage": "none"
+            },
+            "todayHead": {
+              "bg": [
+                225,
+                212,
+                236
+              ],
+              "color": "rgb(24, 28, 38)",
+              "borderLeft": "rgb(24, 28, 38)",
+              "borderTop": "rgb(24, 28, 38)",
+              "bgImage": "none"
+            },
+            "time": {
+              "bg": [
+                240,
+                240,
+                238
+              ],
+              "color": "rgb(110, 110, 115)",
+              "borderLeft": "rgb(110, 110, 115)",
+              "borderTop": "rgb(110, 110, 115)",
+              "bgImage": "none"
+            },
+            "slot": {
+              "bg": [
+                254,
+                254,
+                252
+              ],
+              "color": "rgb(23, 27, 36)",
+              "borderLeft": "rgb(168, 85, 247)",
+              "borderTop": "rgba(24, 28, 38, 0.1)",
+              "bgImage": "none"
+            },
+            "wk": {
+              "bg": [
+                254,
+                254,
+                252
+              ],
+              "color": "rgb(63, 70, 84)",
+              "borderLeft": "rgb(63, 70, 84)",
+              "borderTop": "rgb(63, 70, 84)",
+              "bgImage": "none"
+            },
+            "date": {
+              "bg": [
+                236,
+                236,
+                234
+              ],
+              "color": "rgb(71, 78, 92)",
+              "borderLeft": "rgb(71, 78, 92)",
+              "borderTop": "rgb(71, 78, 92)",
+              "bgImage": "none"
+            }
+          },
+          "viewport": {
+            "w": 1180,
+            "h": 762
+          },
+          "theme": "light"
+        },
+        {
+          "name": "red",
+          "zoomOpen": true,
+          "main": {
+            "audited": 105,
+            "low": [],
+            "min": 5.21
+          },
+          "zoom": {
+            "rows": {
+              "audited": 109,
+              "low": [],
+              "min": 5.21
+            },
+            "legends": [
+              {
+                "cls": "lg lg-all",
+                "text": "课程（统一中性卡）",
+                "display": "flex"
+              },
+              {
+                "cls": "lg",
+                "text": "必修 / 专业",
+                "display": "none"
+              },
+              {
+                "cls": "lg",
+                "text": "通识 / 体育",
+                "display": "none"
+              },
+              {
+                "cls": "lg",
+                "text": "实验 / 上机",
+                "display": "none"
+              }
+            ],
+            "zoomBar": {
+              "bg": [
+                252,
+                253,
+                254
+              ],
+              "color": "rgba(0, 0, 0, 0.87)",
+              "borderLeft": "rgba(0, 0, 0, 0.87)",
+              "borderTop": "rgba(0, 0, 0, 0.87)",
+              "bgImage": "none"
+            },
+            "zoomBtnOn": {
+              "bg": [
+                253,
+                232,
+                232
+              ],
+              "color": "rgb(94, 17, 20)",
+              "borderLeft": "rgb(229, 72, 77)",
+              "borderTop": "rgb(229, 72, 77)",
+              "bgImage": "none"
+            },
+            "zoomTitlebar": {
+              "bg": [
+                236,
+                236,
+                234
+              ],
+              "color": "rgb(24, 28, 38)",
+              "borderLeft": "rgb(24, 28, 38)",
+              "borderTop": "rgb(24, 28, 38)",
+              "bgImage": "none"
+            },
+            "zoomLegendAll": {
+              "bg": [
+                252,
+                253,
+                254
+              ],
+              "color": "rgb(75, 83, 99)",
+              "borderLeft": "rgb(75, 83, 99)",
+              "borderTop": "rgb(75, 83, 99)",
+              "bgImage": "none"
+            }
+          },
+          "slotStyles": [
+            {
+              "sel": ".tt-grid .slot.a:not(.offweek):not(.offday)",
+              "bg": [
+                254,
+                254,
+                252
+              ],
+              "color": "rgb(23, 27, 36)",
+              "borderLeft": "rgb(229, 72, 77)",
+              "borderTop": "rgba(24, 28, 38, 0.1)",
+              "bgImage": "none"
+            },
+            {
+              "sel": ".tt-grid .slot.b:not(.offweek):not(.offday)",
+              "bg": [
+                254,
+                254,
+                252
+              ],
+              "color": "rgb(23, 27, 36)",
+              "borderLeft": "rgb(229, 72, 77)",
+              "borderTop": "rgba(24, 28, 38, 0.1)",
+              "bgImage": "none"
+            },
+            {
+              "sel": ".tt-grid .slot.c:not(.offweek):not(.offday)",
+              "bg": [
+                254,
+                254,
+                252
+              ],
+              "color": "rgb(23, 27, 36)",
+              "borderLeft": "rgb(229, 72, 77)",
+              "borderTop": "rgba(24, 28, 38, 0.1)",
+              "bgImage": "none"
+            },
+            {
+              "sel": ".tt-grid .slot.offweek",
+              "bg": [
+                239,
+                238,
+                235
+              ],
+              "color": "rgb(85, 92, 106)",
+              "borderLeft": "rgb(169, 173, 182)",
+              "borderTop": "rgba(24, 28, 38, 0.08)",
+              "bgImage": "none"
+            }
+          ],
+          "clipped": [],
+          "keyBg": {
+            "grid": {
+              "bg": [
+                217,
+                218,
+                214
+              ],
+              "color": "rgba(0, 0, 0, 0.87)",
+              "borderLeft": "rgb(217, 218, 214)",
+              "borderTop": "rgb(217, 218, 214)",
+              "bgImage": "none"
+            },
+            "cell": {
+              "bg": [
+                247,
+                247,
+                245
+              ],
+              "color": "rgba(0, 0, 0, 0.87)",
+              "borderLeft": "rgba(0, 0, 0, 0.87)",
+              "borderTop": "rgba(0, 0, 0, 0.87)",
+              "bgImage": "none"
+            },
+            "head": {
+              "bg": [
+                236,
+                236,
+                234
+              ],
+              "color": "rgb(24, 28, 38)",
+              "borderLeft": "rgb(24, 28, 38)",
+              "borderTop": "rgb(24, 28, 38)",
+              "bgImage": "none"
+            },
+            "todayHead": {
+              "bg": [
+                235,
+                210,
+                209
+              ],
+              "color": "rgb(24, 28, 38)",
+              "borderLeft": "rgb(24, 28, 38)",
+              "borderTop": "rgb(24, 28, 38)",
+              "bgImage": "none"
+            },
+            "time": {
+              "bg": [
+                240,
+                240,
+                238
+              ],
+              "color": "rgb(110, 110, 115)",
+              "borderLeft": "rgb(110, 110, 115)",
+              "borderTop": "rgb(110, 110, 115)",
+              "bgImage": "none"
+            },
+            "slot": {
+              "bg": [
+                254,
+                254,
+                252
+              ],
+              "color": "rgb(23, 27, 36)",
+              "borderLeft": "rgb(229, 72, 77)",
+              "borderTop": "rgba(24, 28, 38, 0.1)",
+              "bgImage": "none"
+            },
+            "wk": {
+              "bg": [
+                254,
+                254,
+                252
+              ],
+              "color": "rgb(63, 70, 84)",
+              "borderLeft": "rgb(63, 70, 84)",
+              "borderTop": "rgb(63, 70, 84)",
+              "bgImage": "none"
+            },
+            "date": {
+              "bg": [
+                236,
+                236,
+                234
+              ],
+              "color": "rgb(71, 78, 92)",
+              "borderLeft": "rgb(71, 78, 92)",
+              "borderTop": "rgb(71, 78, 92)",
+              "bgImage": "none"
+            }
+          },
+          "viewport": {
+            "w": 1180,
+            "h": 762
+          },
+          "theme": "light"
+        }
+      ],
+      "errors": []
+    },
+    "dark": {
+      "profile": "C:\\Users\\32573\\AppData\\Local\\Temp\\sp-v510-tt-o0ucb9",
+      "runs": [
+        {
+          "name": "yellow",
+          "zoomOpen": true,
+          "main": {
+            "audited": 105,
+            "low": [],
+            "min": 5.56
+          },
+          "zoom": {
+            "rows": {
+              "audited": 109,
+              "low": [],
+              "min": 5.56
+            },
+            "legends": [
+              {
+                "cls": "lg lg-all",
+                "text": "课程（统一中性卡）",
+                "display": "flex"
+              },
+              {
+                "cls": "lg",
+                "text": "必修 / 专业",
+                "display": "none"
+              },
+              {
+                "cls": "lg",
+                "text": "通识 / 体育",
+                "display": "none"
+              },
+              {
+                "cls": "lg",
+                "text": "实验 / 上机",
+                "display": "none"
+              }
+            ],
+            "zoomBar": {
+              "bg": [
+                47,
+                47,
+                44
+              ],
+              "color": "rgb(238, 242, 248)",
+              "borderLeft": "rgb(238, 242, 248)",
+              "borderTop": "rgb(238, 242, 248)",
+              "bgImage": "none"
+            },
+            "zoomBtnOn": {
+              "bg": [
+                217,
+                187,
+                102
+              ],
+              "color": "rgb(8, 16, 24)",
+              "borderLeft": "rgb(217, 187, 102)",
+              "borderTop": "rgb(217, 187, 102)",
+              "bgImage": "none"
+            },
+            "zoomTitlebar": {
+              "bg": [
+                21,
+                23,
+                29
+              ],
+              "color": "rgb(238, 242, 248)",
+              "borderLeft": "rgb(238, 242, 248)",
+              "borderTop": "rgb(238, 242, 248)",
+              "bgImage": "none"
+            },
+            "zoomLegendAll": {
+              "bg": [
+                47,
+                47,
+                44
+              ],
+              "color": "rgb(171, 177, 193)",
+              "borderLeft": "rgb(171, 177, 193)",
+              "borderTop": "rgb(171, 177, 193)",
+              "bgImage": "none"
+            }
+          },
+          "slotStyles": [
+            {
+              "sel": ".tt-grid .slot.a:not(.offweek):not(.offday)",
+              "bg": [
+                37,
+                40,
+                50
+              ],
+              "color": "rgb(244, 245, 249)",
+              "borderLeft": "rgb(217, 187, 102)",
+              "borderTop": "rgba(255, 255, 255, 0.075)",
+              "bgImage": "none"
+            },
+            {
+              "sel": ".tt-grid .slot.b:not(.offweek):not(.offday)",
+              "bg": [
+                37,
+                40,
+                50
+              ],
+              "color": "rgb(244, 245, 249)",
+              "borderLeft": "rgb(217, 187, 102)",
+              "borderTop": "rgba(255, 255, 255, 0.075)",
+              "bgImage": "none"
+            },
+            {
+              "sel": ".tt-grid .slot.c:not(.offweek):not(.offday)",
+              "bg": [
+                37,
+                40,
+                50
+              ],
+              "color": "rgb(244, 245, 249)",
+              "borderLeft": "rgb(217, 187, 102)",
+              "borderTop": "rgba(255, 255, 255, 0.075)",
+              "bgImage": "none"
+            },
+            {
+              "sel": ".tt-grid .slot.offweek",
+              "bg": [
+                29,
+                32,
+                40
+              ],
+              "color": "rgb(175, 181, 196)",
+              "borderLeft": "rgb(69, 75, 89)",
+              "borderTop": "rgba(255, 255, 255, 0.067)",
+              "bgImage": "none"
+            }
+          ],
+          "clipped": [],
+          "keyBg": {
+            "grid": {
+              "bg": [
+                41,
+                44,
+                53
+              ],
+              "color": "rgb(238, 242, 248)",
+              "borderLeft": "rgb(41, 44, 53)",
+              "borderTop": "rgb(41, 44, 53)",
+              "bgImage": "none"
+            },
+            "cell": {
+              "bg": [
+                23,
+                25,
+                31
+              ],
+              "color": "rgb(238, 242, 248)",
+              "borderLeft": "rgb(238, 242, 248)",
+              "borderTop": "rgb(238, 242, 248)",
+              "bgImage": "none"
+            },
+            "head": {
+              "bg": [
+                32,
+                35,
+                43
+              ],
+              "color": "rgb(239, 241, 246)",
+              "borderLeft": "rgb(239, 241, 246)",
+              "borderTop": "rgb(239, 241, 246)",
+              "bgImage": "none"
+            },
+            "todayHead": {
+              "bg": [
+                76,
+                71,
+                57
+              ],
+              "color": "rgb(239, 241, 246)",
+              "borderLeft": "rgb(239, 241, 246)",
+              "borderTop": "rgb(239, 241, 246)",
+              "bgImage": "none"
+            },
+            "time": {
+              "bg": [
+                27,
+                29,
+                36
+              ],
+              "color": "rgb(151, 163, 182)",
+              "borderLeft": "rgb(151, 163, 182)",
+              "borderTop": "rgb(151, 163, 182)",
+              "bgImage": "none"
+            },
+            "slot": {
+              "bg": [
+                37,
+                40,
+                50
+              ],
+              "color": "rgb(244, 245, 249)",
+              "borderLeft": "rgb(217, 187, 102)",
+              "borderTop": "rgba(255, 255, 255, 0.075)",
+              "bgImage": "none"
+            },
+            "wk": {
+              "bg": [
+                37,
+                40,
+                50
+              ],
+              "color": "rgb(199, 203, 215)",
+              "borderLeft": "rgb(199, 203, 215)",
+              "borderTop": "rgb(199, 203, 215)",
+              "bgImage": "none"
+            },
+            "date": {
+              "bg": [
+                32,
+                35,
+                43
+              ],
+              "color": "rgb(157, 164, 181)",
+              "borderLeft": "rgb(157, 164, 181)",
+              "borderTop": "rgb(157, 164, 181)",
+              "bgImage": "none"
+            }
+          },
+          "viewport": {
+            "w": 1180,
+            "h": 762
+          },
+          "theme": "dark"
+        },
+        {
+          "name": "pink",
+          "zoomOpen": true,
+          "main": {
+            "audited": 105,
+            "low": [],
+            "min": 5.56
+          },
+          "zoom": {
+            "rows": {
+              "audited": 109,
+              "low": [],
+              "min": 5.56
+            },
+            "legends": [
+              {
+                "cls": "lg lg-all",
+                "text": "课程（统一中性卡）",
+                "display": "flex"
+              },
+              {
+                "cls": "lg",
+                "text": "必修 / 专业",
+                "display": "none"
+              },
+              {
+                "cls": "lg",
+                "text": "通识 / 体育",
+                "display": "none"
+              },
+              {
+                "cls": "lg",
+                "text": "实验 / 上机",
+                "display": "none"
+              }
+            ],
+            "zoomBar": {
+              "bg": [
+                47,
+                40,
+                51
+              ],
+              "color": "rgb(238, 242, 248)",
+              "borderLeft": "rgb(238, 242, 248)",
+              "borderTop": "rgb(238, 242, 248)",
+              "bgImage": "none"
+            },
+            "zoomBtnOn": {
+              "bg": [
+                222,
+                124,
+                167
+              ],
+              "color": "rgb(8, 16, 24)",
+              "borderLeft": "rgb(222, 124, 167)",
+              "borderTop": "rgb(222, 124, 167)",
+              "bgImage": "none"
+            },
+            "zoomTitlebar": {
+              "bg": [
+                21,
+                23,
+                29
+              ],
+              "color": "rgb(238, 242, 248)",
+              "borderLeft": "rgb(238, 242, 248)",
+              "borderTop": "rgb(238, 242, 248)",
+              "bgImage": "none"
+            },
+            "zoomLegendAll": {
+              "bg": [
+                47,
+                40,
+                51
+              ],
+              "color": "rgb(171, 177, 193)",
+              "borderLeft": "rgb(171, 177, 193)",
+              "borderTop": "rgb(171, 177, 193)",
+              "bgImage": "none"
+            }
+          },
+          "slotStyles": [
+            {
+              "sel": ".tt-grid .slot.a:not(.offweek):not(.offday)",
+              "bg": [
+                37,
+                40,
+                50
+              ],
+              "color": "rgb(244, 245, 249)",
+              "borderLeft": "rgb(222, 124, 167)",
+              "borderTop": "rgba(255, 255, 255, 0.075)",
+              "bgImage": "none"
+            },
+            {
+              "sel": ".tt-grid .slot.b:not(.offweek):not(.offday)",
+              "bg": [
+                37,
+                40,
+                50
+              ],
+              "color": "rgb(244, 245, 249)",
+              "borderLeft": "rgb(222, 124, 167)",
+              "borderTop": "rgba(255, 255, 255, 0.075)",
+              "bgImage": "none"
+            },
+            {
+              "sel": ".tt-grid .slot.c:not(.offweek):not(.offday)",
+              "bg": [
+                37,
+                40,
+                50
+              ],
+              "color": "rgb(244, 245, 249)",
+              "borderLeft": "rgb(222, 124, 167)",
+              "borderTop": "rgba(255, 255, 255, 0.075)",
+              "bgImage": "none"
+            },
+            {
+              "sel": ".tt-grid .slot.offweek",
+              "bg": [
+                29,
+                32,
+                40
+              ],
+              "color": "rgb(175, 181, 196)",
+              "borderLeft": "rgb(69, 75, 89)",
+              "borderTop": "rgba(255, 255, 255, 0.067)",
+              "bgImage": "none"
+            }
+          ],
+          "clipped": [],
+          "keyBg": {
+            "grid": {
+              "bg": [
+                41,
+                44,
+                53
+              ],
+              "color": "rgb(238, 242, 248)",
+              "borderLeft": "rgb(41, 44, 53)",
+              "borderTop": "rgb(41, 44, 53)",
+              "bgImage": "none"
+            },
+            "cell": {
+              "bg": [
+                23,
+                25,
+                31
+              ],
+              "color": "rgb(238, 242, 248)",
+              "borderLeft": "rgb(238, 242, 248)",
+              "borderTop": "rgb(238, 242, 248)",
+              "bgImage": "none"
+            },
+            "head": {
+              "bg": [
+                32,
+                35,
+                43
+              ],
+              "color": "rgb(239, 241, 246)",
+              "borderLeft": "rgb(239, 241, 246)",
+              "borderTop": "rgb(239, 241, 246)",
+              "bgImage": "none"
+            },
+            "todayHead": {
+              "bg": [
+                78,
+                56,
+                73
+              ],
+              "color": "rgb(239, 241, 246)",
+              "borderLeft": "rgb(239, 241, 246)",
+              "borderTop": "rgb(239, 241, 246)",
+              "bgImage": "none"
+            },
+            "time": {
+              "bg": [
+                27,
+                29,
+                36
+              ],
+              "color": "rgb(151, 163, 182)",
+              "borderLeft": "rgb(151, 163, 182)",
+              "borderTop": "rgb(151, 163, 182)",
+              "bgImage": "none"
+            },
+            "slot": {
+              "bg": [
+                37,
+                40,
+                50
+              ],
+              "color": "rgb(244, 245, 249)",
+              "borderLeft": "rgb(222, 124, 167)",
+              "borderTop": "rgba(255, 255, 255, 0.075)",
+              "bgImage": "none"
+            },
+            "wk": {
+              "bg": [
+                37,
+                40,
+                50
+              ],
+              "color": "rgb(199, 203, 215)",
+              "borderLeft": "rgb(199, 203, 215)",
+              "borderTop": "rgb(199, 203, 215)",
+              "bgImage": "none"
+            },
+            "date": {
+              "bg": [
+                32,
+                35,
+                43
+              ],
+              "color": "rgb(157, 164, 181)",
+              "borderLeft": "rgb(157, 164, 181)",
+              "borderTop": "rgb(157, 164, 181)",
+              "bgImage": "none"
+            }
+          },
+          "viewport": {
+            "w": 1180,
+            "h": 762
+          },
+          "theme": "dark"
+        },
+        {
+          "name": "cyan",
+          "zoomOpen": true,
+          "main": {
+            "audited": 105,
+            "low": [],
+            "min": 5.56
+          },
+          "zoom": {
+            "rows": {
+              "audited": 109,
+              "low": [],
+              "min": 5.56
+            },
+            "legends": [
+              {
+                "cls": "lg lg-all",
+                "text": "课程（统一中性卡）",
+                "display": "flex"
+              },
+              {
+                "cls": "lg",
+                "text": "必修 / 专业",
+                "display": "none"
+              },
+              {
+                "cls": "lg",
+                "text": "通识 / 体育",
+                "display": "none"
+              },
+              {
+                "cls": "lg",
+                "text": "实验 / 上机",
+                "display": "none"
+              }
+            ],
+            "zoomBar": {
+              "bg": [
+                34,
+                47,
+                55
+              ],
+              "color": "rgb(238, 242, 248)",
+              "borderLeft": "rgb(238, 242, 248)",
+              "borderTop": "rgb(238, 242, 248)",
+              "bgImage": "none"
+            },
+            "zoomBtnOn": {
+              "bg": [
+                79,
+                197,
+                211
+              ],
+              "color": "rgb(8, 16, 24)",
+              "borderLeft": "rgb(79, 197, 211)",
+              "borderTop": "rgb(79, 197, 211)",
+              "bgImage": "none"
+            },
+            "zoomTitlebar": {
+              "bg": [
+                21,
+                23,
+                29
+              ],
+              "color": "rgb(238, 242, 248)",
+              "borderLeft": "rgb(238, 242, 248)",
+              "borderTop": "rgb(238, 242, 248)",
+              "bgImage": "none"
+            },
+            "zoomLegendAll": {
+              "bg": [
+                34,
+                47,
+                55
+              ],
+              "color": "rgb(171, 177, 193)",
+              "borderLeft": "rgb(171, 177, 193)",
+              "borderTop": "rgb(171, 177, 193)",
+              "bgImage": "none"
+            }
+          },
+          "slotStyles": [
+            {
+              "sel": ".tt-grid .slot.a:not(.offweek):not(.offday)",
+              "bg": [
+                37,
+                40,
+                50
+              ],
+              "color": "rgb(244, 245, 249)",
+              "borderLeft": "rgb(79, 197, 211)",
+              "borderTop": "rgba(255, 255, 255, 0.075)",
+              "bgImage": "none"
+            },
+            {
+              "sel": ".tt-grid .slot.b:not(.offweek):not(.offday)",
+              "bg": [
+                37,
+                40,
+                50
+              ],
+              "color": "rgb(244, 245, 249)",
+              "borderLeft": "rgb(79, 197, 211)",
+              "borderTop": "rgba(255, 255, 255, 0.075)",
+              "bgImage": "none"
+            },
+            {
+              "sel": ".tt-grid .slot.c:not(.offweek):not(.offday)",
+              "bg": [
+                37,
+                40,
+                50
+              ],
+              "color": "rgb(244, 245, 249)",
+              "borderLeft": "rgb(79, 197, 211)",
+              "borderTop": "rgba(255, 255, 255, 0.075)",
+              "bgImage": "none"
+            },
+            {
+              "sel": ".tt-grid .slot.offweek",
+              "bg": [
+                29,
+                32,
+                40
+              ],
+              "color": "rgb(175, 181, 196)",
+              "borderLeft": "rgb(69, 75, 89)",
+              "borderTop": "rgba(255, 255, 255, 0.067)",
+              "bgImage": "none"
+            }
+          ],
+          "clipped": [],
+          "keyBg": {
+            "grid": {
+              "bg": [
+                41,
+                44,
+                53
+              ],
+              "color": "rgb(238, 242, 248)",
+              "borderLeft": "rgb(41, 44, 53)",
+              "borderTop": "rgb(41, 44, 53)",
+              "bgImage": "none"
+            },
+            "cell": {
+              "bg": [
+                23,
+                25,
+                31
+              ],
+              "color": "rgb(238, 242, 248)",
+              "borderLeft": "rgb(238, 242, 248)",
+              "borderTop": "rgb(238, 242, 248)",
+              "bgImage": "none"
+            },
+            "head": {
+              "bg": [
+                32,
+                35,
+                43
+              ],
+              "color": "rgb(239, 241, 246)",
+              "borderLeft": "rgb(239, 241, 246)",
+              "borderTop": "rgb(239, 241, 246)",
+              "bgImage": "none"
+            },
+            "todayHead": {
+              "bg": [
+                43,
+                74,
+                83
+              ],
+              "color": "rgb(239, 241, 246)",
+              "borderLeft": "rgb(239, 241, 246)",
+              "borderTop": "rgb(239, 241, 246)",
+              "bgImage": "none"
+            },
+            "time": {
+              "bg": [
+                27,
+                29,
+                36
+              ],
+              "color": "rgb(151, 163, 182)",
+              "borderLeft": "rgb(151, 163, 182)",
+              "borderTop": "rgb(151, 163, 182)",
+              "bgImage": "none"
+            },
+            "slot": {
+              "bg": [
+                37,
+                40,
+                50
+              ],
+              "color": "rgb(244, 245, 249)",
+              "borderLeft": "rgb(79, 197, 211)",
+              "borderTop": "rgba(255, 255, 255, 0.075)",
+              "bgImage": "none"
+            },
+            "wk": {
+              "bg": [
+                37,
+                40,
+                50
+              ],
+              "color": "rgb(199, 203, 215)",
+              "borderLeft": "rgb(199, 203, 215)",
+              "borderTop": "rgb(199, 203, 215)",
+              "bgImage": "none"
+            },
+            "date": {
+              "bg": [
+                32,
+                35,
+                43
+              ],
+              "color": "rgb(157, 164, 181)",
+              "borderLeft": "rgb(157, 164, 181)",
+              "borderTop": "rgb(157, 164, 181)",
+              "bgImage": "none"
+            }
+          },
+          "viewport": {
+            "w": 1180,
+            "h": 762
+          },
+          "theme": "dark"
+        },
+        {
+          "name": "purple",
+          "zoomOpen": true,
+          "main": {
+            "audited": 105,
+            "low": [],
+            "min": 5.56
+          },
+          "zoom": {
+            "rows": {
+              "audited": 109,
+              "low": [],
+              "min": 5.56
+            },
+            "legends": [
+              {
+                "cls": "lg lg-all",
+                "text": "课程（统一中性卡）",
+                "display": "flex"
+              },
+              {
+                "cls": "lg",
+                "text": "必修 / 专业",
+                "display": "none"
+              },
+              {
+                "cls": "lg",
+                "text": "通识 / 体育",
+                "display": "none"
+              },
+              {
+                "cls": "lg",
+                "text": "实验 / 上机",
+                "display": "none"
+              }
+            ],
+            "zoomBar": {
+              "bg": [
+                41,
+                38,
+                56
+              ],
+              "color": "rgb(238, 242, 248)",
+              "borderLeft": "rgb(238, 242, 248)",
+              "borderTop": "rgb(238, 242, 248)",
+              "bgImage": "none"
+            },
+            "zoomBtnOn": {
+              "bg": [
+                177,
+                129,
+                223
+              ],
+              "color": "rgb(8, 16, 24)",
+              "borderLeft": "rgb(177, 129, 223)",
+              "borderTop": "rgb(177, 129, 223)",
+              "bgImage": "none"
+            },
+            "zoomTitlebar": {
+              "bg": [
+                21,
+                23,
+                29
+              ],
+              "color": "rgb(238, 242, 248)",
+              "borderLeft": "rgb(238, 242, 248)",
+              "borderTop": "rgb(238, 242, 248)",
+              "bgImage": "none"
+            },
+            "zoomLegendAll": {
+              "bg": [
+                41,
+                38,
+                56
+              ],
+              "color": "rgb(171, 177, 193)",
+              "borderLeft": "rgb(171, 177, 193)",
+              "borderTop": "rgb(171, 177, 193)",
+              "bgImage": "none"
+            }
+          },
+          "slotStyles": [
+            {
+              "sel": ".tt-grid .slot.a:not(.offweek):not(.offday)",
+              "bg": [
+                37,
+                40,
+                50
+              ],
+              "color": "rgb(244, 245, 249)",
+              "borderLeft": "rgb(177, 129, 223)",
+              "borderTop": "rgba(255, 255, 255, 0.075)",
+              "bgImage": "none"
+            },
+            {
+              "sel": ".tt-grid .slot.b:not(.offweek):not(.offday)",
+              "bg": [
+                37,
+                40,
+                50
+              ],
+              "color": "rgb(244, 245, 249)",
+              "borderLeft": "rgb(177, 129, 223)",
+              "borderTop": "rgba(255, 255, 255, 0.075)",
+              "bgImage": "none"
+            },
+            {
+              "sel": ".tt-grid .slot.c:not(.offweek):not(.offday)",
+              "bg": [
+                37,
+                40,
+                50
+              ],
+              "color": "rgb(244, 245, 249)",
+              "borderLeft": "rgb(177, 129, 223)",
+              "borderTop": "rgba(255, 255, 255, 0.075)",
+              "bgImage": "none"
+            },
+            {
+              "sel": ".tt-grid .slot.offweek",
+              "bg": [
+                29,
+                32,
+                40
+              ],
+              "color": "rgb(175, 181, 196)",
+              "borderLeft": "rgb(69, 75, 89)",
+              "borderTop": "rgba(255, 255, 255, 0.067)",
+              "bgImage": "none"
+            }
+          ],
+          "clipped": [],
+          "keyBg": {
+            "grid": {
+              "bg": [
+                41,
+                44,
+                53
+              ],
+              "color": "rgb(238, 242, 248)",
+              "borderLeft": "rgb(41, 44, 53)",
+              "borderTop": "rgb(41, 44, 53)",
+              "bgImage": "none"
+            },
+            "cell": {
+              "bg": [
+                23,
+                25,
+                31
+              ],
+              "color": "rgb(238, 242, 248)",
+              "borderLeft": "rgb(238, 242, 248)",
+              "borderTop": "rgb(238, 242, 248)",
+              "bgImage": "none"
+            },
+            "head": {
+              "bg": [
+                32,
+                35,
+                43
+              ],
+              "color": "rgb(239, 241, 246)",
+              "borderLeft": "rgb(239, 241, 246)",
+              "borderTop": "rgb(239, 241, 246)",
+              "bgImage": "none"
+            },
+            "todayHead": {
+              "bg": [
+                67,
+                58,
+                86
+              ],
+              "color": "rgb(239, 241, 246)",
+              "borderLeft": "rgb(239, 241, 246)",
+              "borderTop": "rgb(239, 241, 246)",
+              "bgImage": "none"
+            },
+            "time": {
+              "bg": [
+                27,
+                29,
+                36
+              ],
+              "color": "rgb(151, 163, 182)",
+              "borderLeft": "rgb(151, 163, 182)",
+              "borderTop": "rgb(151, 163, 182)",
+              "bgImage": "none"
+            },
+            "slot": {
+              "bg": [
+                37,
+                40,
+                50
+              ],
+              "color": "rgb(244, 245, 249)",
+              "borderLeft": "rgb(177, 129, 223)",
+              "borderTop": "rgba(255, 255, 255, 0.075)",
+              "bgImage": "none"
+            },
+            "wk": {
+              "bg": [
+                37,
+                40,
+                50
+              ],
+              "color": "rgb(199, 203, 215)",
+              "borderLeft": "rgb(199, 203, 215)",
+              "borderTop": "rgb(199, 203, 215)",
+              "bgImage": "none"
+            },
+            "date": {
+              "bg": [
+                32,
+                35,
+                43
+              ],
+              "color": "rgb(157, 164, 181)",
+              "borderLeft": "rgb(157, 164, 181)",
+              "borderTop": "rgb(157, 164, 181)",
+              "bgImage": "none"
+            }
+          },
+          "viewport": {
+            "w": 1180,
+            "h": 762
+          },
+          "theme": "dark"
+        },
+        {
+          "name": "red",
+          "zoomOpen": true,
+          "main": {
+            "audited": 105,
+            "low": [],
+            "min": 5.56
+          },
+          "zoom": {
+            "rows": {
+              "audited": 109,
+              "low": [],
+              "min": 5.56
+            },
+            "legends": [
+              {
+                "cls": "lg lg-all",
+                "text": "课程（统一中性卡）",
+                "display": "flex"
+              },
+              {
+                "cls": "lg",
+                "text": "必修 / 专业",
+                "display": "none"
+              },
+              {
+                "cls": "lg",
+                "text": "通识 / 体育",
+                "display": "none"
+              },
+              {
+                "cls": "lg",
+                "text": "实验 / 上机",
+                "display": "none"
+              }
+            ],
+            "zoomBar": {
+              "bg": [
+                46,
+                38,
+                44
+              ],
+              "color": "rgb(238, 242, 248)",
+              "borderLeft": "rgb(238, 242, 248)",
+              "borderTop": "rgb(238, 242, 248)",
+              "bgImage": "none"
+            },
+            "zoomBtnOn": {
+              "bg": [
+                221,
+                120,
+                124
+              ],
+              "color": "rgb(8, 16, 24)",
+              "borderLeft": "rgb(221, 120, 124)",
+              "borderTop": "rgb(221, 120, 124)",
+              "bgImage": "none"
+            },
+            "zoomTitlebar": {
+              "bg": [
+                21,
+                23,
+                29
+              ],
+              "color": "rgb(238, 242, 248)",
+              "borderLeft": "rgb(238, 242, 248)",
+              "borderTop": "rgb(238, 242, 248)",
+              "bgImage": "none"
+            },
+            "zoomLegendAll": {
+              "bg": [
+                46,
+                38,
+                44
+              ],
+              "color": "rgb(171, 177, 193)",
+              "borderLeft": "rgb(171, 177, 193)",
+              "borderTop": "rgb(171, 177, 193)",
+              "bgImage": "none"
+            }
+          },
+          "slotStyles": [
+            {
+              "sel": ".tt-grid .slot.a:not(.offweek):not(.offday)",
+              "bg": [
+                37,
+                40,
+                50
+              ],
+              "color": "rgb(244, 245, 249)",
+              "borderLeft": "rgb(221, 120, 124)",
+              "borderTop": "rgba(255, 255, 255, 0.075)",
+              "bgImage": "none"
+            },
+            {
+              "sel": ".tt-grid .slot.b:not(.offweek):not(.offday)",
+              "bg": [
+                37,
+                40,
+                50
+              ],
+              "color": "rgb(244, 245, 249)",
+              "borderLeft": "rgb(221, 120, 124)",
+              "borderTop": "rgba(255, 255, 255, 0.075)",
+              "bgImage": "none"
+            },
+            {
+              "sel": ".tt-grid .slot.c:not(.offweek):not(.offday)",
+              "bg": [
+                37,
+                40,
+                50
+              ],
+              "color": "rgb(244, 245, 249)",
+              "borderLeft": "rgb(221, 120, 124)",
+              "borderTop": "rgba(255, 255, 255, 0.075)",
+              "bgImage": "none"
+            },
+            {
+              "sel": ".tt-grid .slot.offweek",
+              "bg": [
+                29,
+                32,
+                40
+              ],
+              "color": "rgb(175, 181, 196)",
+              "borderLeft": "rgb(69, 75, 89)",
+              "borderTop": "rgba(255, 255, 255, 0.067)",
+              "bgImage": "none"
+            }
+          ],
+          "clipped": [],
+          "keyBg": {
+            "grid": {
+              "bg": [
+                41,
+                44,
+                53
+              ],
+              "color": "rgb(238, 242, 248)",
+              "borderLeft": "rgb(41, 44, 53)",
+              "borderTop": "rgb(41, 44, 53)",
+              "bgImage": "none"
+            },
+            "cell": {
+              "bg": [
+                23,
+                25,
+                31
+              ],
+              "color": "rgb(238, 242, 248)",
+              "borderLeft": "rgb(238, 242, 248)",
+              "borderTop": "rgb(238, 242, 248)",
+              "bgImage": "none"
+            },
+            "head": {
+              "bg": [
+                32,
+                35,
+                43
+              ],
+              "color": "rgb(239, 241, 246)",
+              "borderLeft": "rgb(239, 241, 246)",
+              "borderTop": "rgb(239, 241, 246)",
+              "bgImage": "none"
+            },
+            "todayHead": {
+              "bg": [
+                77,
+                55,
+                62
+              ],
+              "color": "rgb(239, 241, 246)",
+              "borderLeft": "rgb(239, 241, 246)",
+              "borderTop": "rgb(239, 241, 246)",
+              "bgImage": "none"
+            },
+            "time": {
+              "bg": [
+                27,
+                29,
+                36
+              ],
+              "color": "rgb(151, 163, 182)",
+              "borderLeft": "rgb(151, 163, 182)",
+              "borderTop": "rgb(151, 163, 182)",
+              "bgImage": "none"
+            },
+            "slot": {
+              "bg": [
+                37,
+                40,
+                50
+              ],
+              "color": "rgb(244, 245, 249)",
+              "borderLeft": "rgb(221, 120, 124)",
+              "borderTop": "rgba(255, 255, 255, 0.075)",
+              "bgImage": "none"
+            },
+            "wk": {
+              "bg": [
+                37,
+                40,
+                50
+              ],
+              "color": "rgb(199, 203, 215)",
+              "borderLeft": "rgb(199, 203, 215)",
+              "borderTop": "rgb(199, 203, 215)",
+              "bgImage": "none"
+            },
+            "date": {
+              "bg": [
+                32,
+                35,
+                43
+              ],
+              "color": "rgb(157, 164, 181)",
+              "borderLeft": "rgb(157, 164, 181)",
+              "borderTop": "rgb(157, 164, 181)",
+              "bgImage": "none"
+            }
+          },
+          "viewport": {
+            "w": 1180,
+            "h": 762
+          },
+          "theme": "dark"
+        }
+      ],
+      "errors": []
+    }
+  },
+  "countdown": {
+    "light-few": {
+      "theme": "light",
+      "n": 5,
+      "rail": {
+        "viewport": {
+          "w": 1180,
+          "h": 762
+        },
+        "colClass": "col-right rail MuiBox-root css-0",
+        "col": {
+          "x": 826,
+          "y": 264,
+          "w": 354,
+          "h": 498,
+          "bottom": 762
+        },
+        "card": {
+          "x": 836,
+          "y": 280,
+          "w": 328,
+          "h": 362,
+          "bottom": 642
+        },
+        "flex": "1 1 0px",
+        "display": "flex",
+        "body": {
+          "clientH": 312,
+          "scrollH": 312,
+          "scrollTop": 0,
+          "overflowY": "auto"
+        },
+        "wrap": {
+          "h": 166,
+          "rows": "80px"
+        },
+        "cards": [
+          {
+            "h": 80,
+            "w": 144,
+            "text": "元旦假期日子今天12月22日 星期二"
+          },
+          {
+            "h": 80,
+            "w": 144,
+            "text": "体检紧急1天后12月23日 星期三"
+          },
+          {
+            "h": 80,
+            "w": 144,
+            "text": "寒假紧急2天后12月24日 星期四"
+          },
+          {
+            "h": 80,
+            "w": 144,
+            "text": "英语四级紧急3天后12月25日 星期五"
+          }
+        ],
+        "viewAll": {
+          "x": 934,
+          "y": 603,
+          "w": 133,
+          "h": 26,
+          "bottom": 629
+        },
+        "strips": [
+          {
+            "x": 836,
+            "y": 650,
+            "w": 328,
+            "h": 44,
+            "bottom": 694
+          },
+          {
+            "x": 836,
+            "y": 702,
+            "w": 328,
+            "h": 44,
+            "bottom": 746
+          }
+        ],
+        "gapToStrip": 8,
+        "footerVisible": true,
+        "title": "⏳ 倒计日"
+      },
+      "scrolled": {
+        "scrollTop": 0,
+        "max": 0,
+        "viewAllBottom": 629,
+        "bdBottom": 641,
+        "visible": true
+      },
+      "narrow": {
+        "viewport": {
+          "w": 960,
+          "h": 762
+        },
+        "colClass": "col-right rail MuiBox-root css-0",
+        "col": {
+          "x": 660,
+          "y": 264,
+          "w": 300,
+          "h": 498,
+          "bottom": 762
+        },
+        "card": {
+          "x": 670,
+          "y": 280,
+          "w": 274,
+          "h": 362,
+          "bottom": 642
+        },
+        "flex": "1 1 0px",
+        "display": "flex",
+        "body": {
+          "clientH": 312,
+          "scrollH": 312,
+          "scrollTop": 0,
+          "overflowY": "auto"
+        },
+        "wrap": {
+          "h": 166,
+          "rows": "80px"
+        },
+        "cards": [
+          {
+            "h": 80,
+            "w": 117,
+            "text": "元旦假期日子今天12月22日 星期二"
+          },
+          {
+            "h": 80,
+            "w": 117,
+            "text": "体检紧急1天后12月23日 星期三"
+          },
+          {
+            "h": 80,
+            "w": 117,
+            "text": "寒假紧急2天后12月24日 星期四"
+          },
+          {
+            "h": 80,
+            "w": 117,
+            "text": "英语四级紧急3天后12月25日 星期五"
+          }
+        ],
+        "viewAll": {
+          "x": 741,
+          "y": 603,
+          "w": 133,
+          "h": 26,
+          "bottom": 629
+        },
+        "strips": [
+          {
+            "x": 670,
+            "y": 650,
+            "w": 274,
+            "h": 44,
+            "bottom": 694
+          },
+          {
+            "x": 670,
+            "y": 702,
+            "w": 274,
+            "h": 44,
+            "bottom": 746
+          }
+        ],
+        "gapToStrip": 8,
+        "footerVisible": true,
+        "title": "⏳ 倒计日"
+      },
+      "errors": []
+    },
+    "light-six": {
+      "theme": "light",
+      "n": 6,
+      "rail": {
+        "viewport": {
+          "w": 1261,
+          "h": 762
+        },
+        "colClass": "col-right rail MuiBox-root css-0",
+        "col": {
+          "x": 889,
+          "y": 264,
+          "w": 372,
+          "h": 498,
+          "bottom": 762
+        },
+        "card": {
+          "x": 899,
+          "y": 280,
+          "w": 346,
+          "h": 362,
+          "bottom": 642
+        },
+        "flex": "1 1 0px",
+        "display": "flex",
+        "body": {
+          "clientH": 312,
+          "scrollH": 312,
+          "scrollTop": 0,
+          "overflowY": "auto"
+        },
+        "wrap": {
+          "h": 252,
+          "rows": "80px"
+        },
+        "cards": [
+          {
+            "h": 80,
+            "w": 153,
+            "text": "元旦假期日子今天12月22日 星期二"
+          },
+          {
+            "h": 80,
+            "w": 153,
+            "text": "体检紧急1天后12月23日 星期三"
+          },
+          {
+            "h": 80,
+            "w": 153,
+            "text": "寒假紧急2天后12月24日 星期四"
+          },
+          {
+            "h": 80,
+            "w": 153,
+            "text": "英语四级紧急3天后12月25日 星期五"
+          },
+          {
+            "h": 80,
+            "w": 313,
+            "text": "班会日子4天后12月26日 星期六"
+          }
+        ],
+        "viewAll": {
+          "x": 1006,
+          "y": 603,
+          "w": 133,
+          "h": 26,
+          "bottom": 629
+        },
+        "strips": [
+          {
+            "x": 899,
+            "y": 650,
+            "w": 346,
+            "h": 44,
+            "bottom": 694
+          },
+          {
+            "x": 899,
+            "y": 702,
+            "w": 346,
+            "h": 44,
+            "bottom": 746
+          }
+        ],
+        "gapToStrip": 8,
+        "footerVisible": true,
+        "title": "⏳ 倒计日"
+      },
+      "scrolled": {
+        "scrollTop": 0,
+        "max": 0,
+        "viewAllBottom": 629,
+        "bdBottom": 641,
+        "visible": true
+      },
+      "narrow": {
+        "viewport": {
+          "w": 1439,
+          "h": 762
+        },
+        "colClass": "col-right rail MuiBox-root css-0",
+        "col": {
+          "x": 1067,
+          "y": 264,
+          "w": 372,
+          "h": 498,
+          "bottom": 762
+        },
+        "card": {
+          "x": 1077,
+          "y": 280,
+          "w": 346,
+          "h": 362,
+          "bottom": 642
+        },
+        "flex": "1 1 0px",
+        "display": "flex",
+        "body": {
+          "clientH": 312,
+          "scrollH": 312,
+          "scrollTop": 0,
+          "overflowY": "auto"
+        },
+        "wrap": {
+          "h": 252,
+          "rows": "80px"
+        },
+        "cards": [
+          {
+            "h": 80,
+            "w": 153,
+            "text": "元旦假期日子今天12月22日 星期二"
+          },
+          {
+            "h": 80,
+            "w": 153,
+            "text": "体检紧急1天后12月23日 星期三"
+          },
+          {
+            "h": 80,
+            "w": 153,
+            "text": "寒假紧急2天后12月24日 星期四"
+          },
+          {
+            "h": 80,
+            "w": 153,
+            "text": "英语四级紧急3天后12月25日 星期五"
+          },
+          {
+            "h": 80,
+            "w": 313,
+            "text": "班会日子4天后12月26日 星期六"
+          }
+        ],
+        "viewAll": {
+          "x": 1184,
+          "y": 603,
+          "w": 133,
+          "h": 26,
+          "bottom": 629
+        },
+        "strips": [
+          {
+            "x": 1077,
+            "y": 650,
+            "w": 346,
+            "h": 44,
+            "bottom": 694
+          },
+          {
+            "x": 1077,
+            "y": 702,
+            "w": 346,
+            "h": 44,
+            "bottom": 746
+          }
+        ],
+        "gapToStrip": 8,
+        "footerVisible": true,
+        "title": "⏳ 倒计日"
+      },
+      "errors": []
+    },
+    "light-many": {
+      "theme": "light",
+      "n": 12,
+      "rail": {
+        "viewport": {
+          "w": 1180,
+          "h": 762
+        },
+        "colClass": "col-right rail MuiBox-root css-0",
+        "col": {
+          "x": 826,
+          "y": 264,
+          "w": 354,
+          "h": 498,
+          "bottom": 762
+        },
+        "card": {
+          "x": 836,
+          "y": 280,
+          "w": 328,
+          "h": 362,
+          "bottom": 642
+        },
+        "flex": "1 1 0px",
+        "display": "flex",
+        "body": {
+          "clientH": 312,
+          "scrollH": 564,
+          "scrollTop": 0,
+          "overflowY": "auto"
+        },
+        "wrap": {
+          "h": 510,
+          "rows": "80px"
+        },
+        "cards": [
+          {
+            "h": 80,
+            "w": 141,
+            "text": "元旦假期日子今天12月22日 星期二"
+          },
+          {
+            "h": 80,
+            "w": 141,
+            "text": "体检紧急1天后12月23日 星期三"
+          },
+          {
+            "h": 80,
+            "w": 141,
+            "text": "寒假紧急2天后12月24日 星期四"
+          },
+          {
+            "h": 80,
+            "w": 141,
+            "text": "英语四级紧急3天后12月25日 星期五"
+          },
+          {
+            "h": 80,
+            "w": 141,
+            "text": "班会日子4天后12月26日 星期六"
+          },
+          {
+            "h": 80,
+            "w": 141,
+            "text": "实验报告临近5天后12月27日 星期日"
+          },
+          {
+            "h": 80,
+            "w": 141,
+            "text": "校庆日子6天后12月28日 星期一"
+          },
+          {
+            "h": 80,
+            "w": 141,
+            "text": "计算机等级考试临近7天后12月29日 星期二"
+          },
+          {
+            "h": 80,
+            "w": 141,
+            "text": "生日日子8天后12月30日 星期三"
+          },
+          {
+            "h": 80,
+            "w": 141,
+            "text": "志愿活动充裕9天后12月31日 星期四"
+          },
+          {
+            "h": 80,
+            "w": 289,
+            "text": "作业提交充裕10天后1月1日 星期五"
+          }
+        ],
+        "viewAll": {
+          "x": 928,
+          "y": 855,
+          "w": 138,
+          "h": 26,
+          "bottom": 881
+        },
+        "strips": [
+          {
+            "x": 836,
+            "y": 650,
+            "w": 328,
+            "h": 44,
+            "bottom": 694
+          },
+          {
+            "x": 836,
+            "y": 702,
+            "w": 328,
+            "h": 44,
+            "bottom": 746
+          }
+        ],
+        "gapToStrip": 8,
+        "footerVisible": false,
+        "title": "⏳ 倒计日"
+      },
+      "scrolled": {
+        "scrollTop": 0,
+        "max": 0,
+        "viewAllBottom": 0,
+        "bdBottom": 0,
+        "visible": true
+      },
+      "narrow": {
+        "viewport": {
+          "w": 960,
+          "h": 762
+        },
+        "colClass": "col-right rail MuiBox-root css-0",
+        "col": {
+          "x": 660,
+          "y": 264,
+          "w": 300,
+          "h": 498,
+          "bottom": 762
+        },
+        "card": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "bottom": 0
+        },
+        "flex": "1 1 0px",
+        "display": "none",
+        "body": {
+          "clientH": 0,
+          "scrollH": 0,
+          "scrollTop": 0,
+          "overflowY": "auto"
+        },
+        "wrap": {
+          "h": 0,
+          "rows": "80px"
+        },
+        "cards": [
+          {
+            "h": 0,
+            "w": 0,
+            "text": "元旦假期日子今天12月22日 星期二"
+          },
+          {
+            "h": 0,
+            "w": 0,
+            "text": "体检紧急1天后12月23日 星期三"
+          },
+          {
+            "h": 0,
+            "w": 0,
+            "text": "寒假紧急2天后12月24日 星期四"
+          },
+          {
+            "h": 0,
+            "w": 0,
+            "text": "英语四级紧急3天后12月25日 星期五"
+          },
+          {
+            "h": 0,
+            "w": 0,
+            "text": "班会日子4天后12月26日 星期六"
+          },
+          {
+            "h": 0,
+            "w": 0,
+            "text": "实验报告临近5天后12月27日 星期日"
+          },
+          {
+            "h": 0,
+            "w": 0,
+            "text": "校庆日子6天后12月28日 星期一"
+          },
+          {
+            "h": 0,
+            "w": 0,
+            "text": "计算机等级考试临近7天后12月29日 星期二"
+          },
+          {
+            "h": 0,
+            "w": 0,
+            "text": "生日日子8天后12月30日 星期三"
+          },
+          {
+            "h": 0,
+            "w": 0,
+            "text": "志愿活动充裕9天后12月31日 星期四"
+          },
+          {
+            "h": 0,
+            "w": 0,
+            "text": "作业提交充裕10天后1月1日 星期五"
+          }
+        ],
+        "viewAll": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "bottom": 0
+        },
+        "strips": [
+          {
+            "x": 670,
+            "y": 650,
+            "w": 274,
+            "h": 44,
+            "bottom": 694
+          },
+          {
+            "x": 670,
+            "y": 702,
+            "w": 274,
+            "h": 44,
+            "bottom": 746
+          }
+        ],
+        "gapToStrip": 650,
+        "footerVisible": true,
+        "title": "⏳ 倒计日"
+      },
+      "errors": []
+    },
+    "dark-few": {
+      "theme": "dark",
+      "n": 5,
+      "rail": {
+        "viewport": {
+          "w": 1180,
+          "h": 762
+        },
+        "colClass": "col-right rail MuiBox-root css-0",
+        "col": {
+          "x": 826,
+          "y": 264,
+          "w": 354,
+          "h": 498,
+          "bottom": 762
+        },
+        "card": {
+          "x": 836,
+          "y": 280,
+          "w": 328,
+          "h": 362,
+          "bottom": 642
+        },
+        "flex": "1 1 0px",
+        "display": "flex",
+        "body": {
+          "clientH": 312,
+          "scrollH": 312,
+          "scrollTop": 0,
+          "overflowY": "auto"
+        },
+        "wrap": {
+          "h": 166,
+          "rows": "80px"
+        },
+        "cards": [
+          {
+            "h": 80,
+            "w": 144,
+            "text": "元旦假期日子今天12月22日 星期二"
+          },
+          {
+            "h": 80,
+            "w": 144,
+            "text": "体检紧急1天后12月23日 星期三"
+          },
+          {
+            "h": 80,
+            "w": 144,
+            "text": "寒假紧急2天后12月24日 星期四"
+          },
+          {
+            "h": 80,
+            "w": 144,
+            "text": "英语四级紧急3天后12月25日 星期五"
+          }
+        ],
+        "viewAll": {
+          "x": 934,
+          "y": 603,
+          "w": 133,
+          "h": 26,
+          "bottom": 629
+        },
+        "strips": [
+          {
+            "x": 836,
+            "y": 650,
+            "w": 328,
+            "h": 44,
+            "bottom": 694
+          },
+          {
+            "x": 836,
+            "y": 702,
+            "w": 328,
+            "h": 44,
+            "bottom": 746
+          }
+        ],
+        "gapToStrip": 8,
+        "footerVisible": true,
+        "title": "⏳ 倒计日"
+      },
+      "scrolled": {
+        "scrollTop": 0,
+        "max": 0,
+        "viewAllBottom": 629,
+        "bdBottom": 641,
+        "visible": true
+      },
+      "narrow": {
+        "viewport": {
+          "w": 960,
+          "h": 762
+        },
+        "colClass": "col-right rail MuiBox-root css-0",
+        "col": {
+          "x": 660,
+          "y": 264,
+          "w": 300,
+          "h": 498,
+          "bottom": 762
+        },
+        "card": {
+          "x": 670,
+          "y": 280,
+          "w": 274,
+          "h": 362,
+          "bottom": 642
+        },
+        "flex": "1 1 0px",
+        "display": "flex",
+        "body": {
+          "clientH": 312,
+          "scrollH": 312,
+          "scrollTop": 0,
+          "overflowY": "auto"
+        },
+        "wrap": {
+          "h": 166,
+          "rows": "80px"
+        },
+        "cards": [
+          {
+            "h": 80,
+            "w": 117,
+            "text": "元旦假期日子今天12月22日 星期二"
+          },
+          {
+            "h": 80,
+            "w": 117,
+            "text": "体检紧急1天后12月23日 星期三"
+          },
+          {
+            "h": 80,
+            "w": 117,
+            "text": "寒假紧急2天后12月24日 星期四"
+          },
+          {
+            "h": 80,
+            "w": 117,
+            "text": "英语四级紧急3天后12月25日 星期五"
+          }
+        ],
+        "viewAll": {
+          "x": 741,
+          "y": 603,
+          "w": 133,
+          "h": 26,
+          "bottom": 629
+        },
+        "strips": [
+          {
+            "x": 670,
+            "y": 650,
+            "w": 274,
+            "h": 44,
+            "bottom": 694
+          },
+          {
+            "x": 670,
+            "y": 702,
+            "w": 274,
+            "h": 44,
+            "bottom": 746
+          }
+        ],
+        "gapToStrip": 8,
+        "footerVisible": true,
+        "title": "⏳ 倒计日"
+      },
+      "errors": []
+    },
+    "dark-six": {
+      "theme": "dark",
+      "n": 6,
+      "rail": {
+        "viewport": {
+          "w": 1180,
+          "h": 762
+        },
+        "colClass": "col-right rail MuiBox-root css-0",
+        "col": {
+          "x": 826,
+          "y": 264,
+          "w": 354,
+          "h": 498,
+          "bottom": 762
+        },
+        "card": {
+          "x": 836,
+          "y": 280,
+          "w": 328,
+          "h": 362,
+          "bottom": 642
+        },
+        "flex": "1 1 0px",
+        "display": "flex",
+        "body": {
+          "clientH": 312,
+          "scrollH": 312,
+          "scrollTop": 0,
+          "overflowY": "auto"
+        },
+        "wrap": {
+          "h": 252,
+          "rows": "80px"
+        },
+        "cards": [
+          {
+            "h": 80,
+            "w": 144,
+            "text": "元旦假期日子今天12月22日 星期二"
+          },
+          {
+            "h": 80,
+            "w": 144,
+            "text": "体检紧急1天后12月23日 星期三"
+          },
+          {
+            "h": 80,
+            "w": 144,
+            "text": "寒假紧急2天后12月24日 星期四"
+          },
+          {
+            "h": 80,
+            "w": 144,
+            "text": "英语四级紧急3天后12月25日 星期五"
+          },
+          {
+            "h": 80,
+            "w": 295,
+            "text": "班会日子4天后12月26日 星期六"
+          }
+        ],
+        "viewAll": {
+          "x": 934,
+          "y": 603,
+          "w": 133,
+          "h": 26,
+          "bottom": 629
+        },
+        "strips": [
+          {
+            "x": 836,
+            "y": 650,
+            "w": 328,
+            "h": 44,
+            "bottom": 694
+          },
+          {
+            "x": 836,
+            "y": 702,
+            "w": 328,
+            "h": 44,
+            "bottom": 746
+          }
+        ],
+        "gapToStrip": 8,
+        "footerVisible": true,
+        "title": "⏳ 倒计日"
+      },
+      "scrolled": {
+        "scrollTop": 0,
+        "max": 0,
+        "viewAllBottom": 629,
+        "bdBottom": 641,
+        "visible": true
+      },
+      "narrow": {
+        "viewport": {
+          "w": 960,
+          "h": 762
+        },
+        "colClass": "col-right rail MuiBox-root css-0",
+        "col": {
+          "x": 660,
+          "y": 264,
+          "w": 300,
+          "h": 498,
+          "bottom": 762
+        },
+        "card": {
+          "x": 670,
+          "y": 280,
+          "w": 274,
+          "h": 362,
+          "bottom": 642
+        },
+        "flex": "1 1 0px",
+        "display": "flex",
+        "body": {
+          "clientH": 312,
+          "scrollH": 312,
+          "scrollTop": 0,
+          "overflowY": "auto"
+        },
+        "wrap": {
+          "h": 252,
+          "rows": "80px"
+        },
+        "cards": [
+          {
+            "h": 80,
+            "w": 117,
+            "text": "元旦假期日子今天12月22日 星期二"
+          },
+          {
+            "h": 80,
+            "w": 117,
+            "text": "体检紧急1天后12月23日 星期三"
+          },
+          {
+            "h": 80,
+            "w": 117,
+            "text": "寒假紧急2天后12月24日 星期四"
+          },
+          {
+            "h": 80,
+            "w": 117,
+            "text": "英语四级紧急3天后12月25日 星期五"
+          },
+          {
+            "h": 80,
+            "w": 241,
+            "text": "班会日子4天后12月26日 星期六"
+          }
+        ],
+        "viewAll": {
+          "x": 741,
+          "y": 603,
+          "w": 133,
+          "h": 26,
+          "bottom": 629
+        },
+        "strips": [
+          {
+            "x": 670,
+            "y": 650,
+            "w": 274,
+            "h": 44,
+            "bottom": 694
+          },
+          {
+            "x": 670,
+            "y": 702,
+            "w": 274,
+            "h": 44,
+            "bottom": 746
+          }
+        ],
+        "gapToStrip": 8,
+        "footerVisible": true,
+        "title": "⏳ 倒计日"
+      },
+      "errors": []
+    },
+    "dark-many": {
+      "theme": "dark",
+      "n": 12,
+      "rail": {
+        "viewport": {
+          "w": 1180,
+          "h": 762
+        },
+        "colClass": "col-right rail MuiBox-root css-0",
+        "col": {
+          "x": 826,
+          "y": 264,
+          "w": 354,
+          "h": 498,
+          "bottom": 762
+        },
+        "card": {
+          "x": 836,
+          "y": 280,
+          "w": 328,
+          "h": 362,
+          "bottom": 642
+        },
+        "flex": "1 1 0px",
+        "display": "flex",
+        "body": {
+          "clientH": 312,
+          "scrollH": 564,
+          "scrollTop": 0,
+          "overflowY": "auto"
+        },
+        "wrap": {
+          "h": 510,
+          "rows": "80px"
+        },
+        "cards": [
+          {
+            "h": 80,
+            "w": 141,
+            "text": "元旦假期日子今天12月22日 星期二"
+          },
+          {
+            "h": 80,
+            "w": 141,
+            "text": "体检紧急1天后12月23日 星期三"
+          },
+          {
+            "h": 80,
+            "w": 141,
+            "text": "寒假紧急2天后12月24日 星期四"
+          },
+          {
+            "h": 80,
+            "w": 141,
+            "text": "英语四级紧急3天后12月25日 星期五"
+          },
+          {
+            "h": 80,
+            "w": 141,
+            "text": "班会日子4天后12月26日 星期六"
+          },
+          {
+            "h": 80,
+            "w": 141,
+            "text": "实验报告临近5天后12月27日 星期日"
+          },
+          {
+            "h": 80,
+            "w": 141,
+            "text": "校庆日子6天后12月28日 星期一"
+          },
+          {
+            "h": 80,
+            "w": 141,
+            "text": "计算机等级考试临近7天后12月29日 星期二"
+          },
+          {
+            "h": 80,
+            "w": 141,
+            "text": "生日日子8天后12月30日 星期三"
+          },
+          {
+            "h": 80,
+            "w": 141,
+            "text": "志愿活动充裕9天后12月31日 星期四"
+          },
+          {
+            "h": 80,
+            "w": 289,
+            "text": "作业提交充裕10天后1月1日 星期五"
+          }
+        ],
+        "viewAll": {
+          "x": 928,
+          "y": 855,
+          "w": 138,
+          "h": 26,
+          "bottom": 881
+        },
+        "strips": [
+          {
+            "x": 836,
+            "y": 650,
+            "w": 328,
+            "h": 44,
+            "bottom": 694
+          },
+          {
+            "x": 836,
+            "y": 702,
+            "w": 328,
+            "h": 44,
+            "bottom": 746
+          }
+        ],
+        "gapToStrip": 8,
+        "footerVisible": false,
+        "title": "⏳ 倒计日"
+      },
+      "scrolled": {
+        "scrollTop": 251.3333282470703,
+        "max": 252,
+        "viewAllBottom": 630,
+        "bdBottom": 641,
+        "visible": true
+      },
+      "narrow": {
+        "viewport": {
+          "w": 960,
+          "h": 762
+        },
+        "colClass": "col-right rail MuiBox-root css-0",
+        "col": {
+          "x": 660,
+          "y": 264,
+          "w": 300,
+          "h": 498,
+          "bottom": 762
+        },
+        "card": {
+          "x": 670,
+          "y": 280,
+          "w": 274,
+          "h": 362,
+          "bottom": 642
+        },
+        "flex": "1 1 0px",
+        "display": "flex",
+        "body": {
+          "clientH": 312,
+          "scrollH": 564,
+          "scrollTop": 251.3333282470703,
+          "overflowY": "auto"
+        },
+        "wrap": {
+          "h": 510,
+          "rows": "80px"
+        },
+        "cards": [
+          {
+            "h": 80,
+            "w": 114,
+            "text": "元旦假期日子今天12月22日 星期二"
+          },
+          {
+            "h": 80,
+            "w": 114,
+            "text": "体检紧急1天后12月23日 星期三"
+          },
+          {
+            "h": 80,
+            "w": 114,
+            "text": "寒假紧急2天后12月24日 星期四"
+          },
+          {
+            "h": 80,
+            "w": 114,
+            "text": "英语四级紧急3天后12月25日 星期五"
+          },
+          {
+            "h": 80,
+            "w": 114,
+            "text": "班会日子4天后12月26日 星期六"
+          },
+          {
+            "h": 80,
+            "w": 114,
+            "text": "实验报告临近5天后12月27日 星期日"
+          },
+          {
+            "h": 80,
+            "w": 114,
+            "text": "校庆日子6天后12月28日 星期一"
+          },
+          {
+            "h": 80,
+            "w": 114,
+            "text": "计算机等级考试临近7天后12月29日 星期二"
+          },
+          {
+            "h": 80,
+            "w": 114,
+            "text": "生日日子8天后12月30日 星期三"
+          },
+          {
+            "h": 80,
+            "w": 114,
+            "text": "志愿活动充裕9天后12月31日 星期四"
+          },
+          {
+            "h": 80,
+            "w": 235,
+            "text": "作业提交充裕10天后1月1日 星期五"
+          }
+        ],
+        "viewAll": {
+          "x": 735,
+          "y": 604,
+          "w": 138,
+          "h": 26,
+          "bottom": 630
+        },
+        "strips": [
+          {
+            "x": 670,
+            "y": 650,
+            "w": 274,
+            "h": 44,
+            "bottom": 694
+          },
+          {
+            "x": 670,
+            "y": 702,
+            "w": 274,
+            "h": 44,
+            "bottom": 746
+          }
+        ],
+        "gapToStrip": 8,
+        "footerVisible": true,
+        "title": "⏳ 倒计日"
+      },
+      "errors": []
+    }
+  }
+}

@@ -372,15 +372,15 @@ describe('T04 回归 · 卡片不透明度/ 模糊强度滑块的真实消费点
 describe('右栏高度分配（倒计时卡不得挤扁前沿方向卡）', () => {
   const app = fs.readFileSync(path.resolve(REPO_ROOT, 'src/App.tsx'), 'utf-8')
 
-  it('V5.7 倒计时卡按内容自适应（0 1 auto + minHeight 下限，不再等分或截断）', () => {
+  it('V5.10 倒计时卡 rail 态铺满剩余高度、非 rail 态按内容自适应（minHeight 下限，不截断）', () => {
     // 定位倒计时卡：右栏内第一个 .card
     const cdCard = app.match(/<Box\s+className="card"\s+sx=\{\{[^}]*\}\}\s*>\s*<Box className="card-hd">\s*<Box component="h3"[^>]*>\s*⏳/)
     expect(cdCard).not.toBeNull()
     const sx = cdCard![0]
-    // V5.7（用户 2026-12-21 反馈）：倒计日去上限/不收起 → 有几条显示几条，卡片按内容自然撑高，
-    // 超出右栏可用高度后才由 .card-bd 滚动。`0 1 auto` 保留可收缩能力，minHeight 用 clamp 兜底，
-    // 不再等分（`1 1 0` 会把只有 1–2 条时也拉成全高，正是用户指出的「空白太多」）。
-    expect(sx).toContain("flex: '0 1 auto'")
+    // V5.10（用户 2026-12-21 反馈倒计日与底部头条间露背景）：rail 模式下改为 `1 1 0` 撑满右栏
+    // 剩余高度（内部小卡统一固定高度、不随条目数伸缩；条目多时由 .card-bd 滚动）；
+    // 窄屏非 rail 模式仍保留 `0 1 auto` 按内容自然撑高。minHeight clamp 继续作为下限。
+    expect(sx).toContain("flex: railMode ? '1 1 0' : '0 1 auto'")
     expect(sx).not.toContain("flex: '0 0 auto'") // 仍需可收缩（超出时不能把前沿卡挤扁）
     expect(sx).not.toContain('maxHeight')
     expect(sx).toContain('clamp(44px, 6vh, 80px)') // 下限随视口收缩，非固定值
@@ -388,7 +388,7 @@ describe('右栏高度分配（倒计时卡不得挤扁前沿方向卡）', () =
   })
 
   it('倒计时卡内部可滚动（内容超出可用高度后不外溢）', () => {
-    const cdBody = app.match(/<Box\s+className="card-bd scroll"\s+sx=\{\{\s*flex: '1 1 auto', minHeight: 0, overflow: 'auto'\s*\}\}\s*>\s*<CountdownSection/)
+    const cdBody = app.match(/<Box\s+className="card-bd scroll cd-body"\s+sx=\{\{\s*flex: '1 1 auto', minHeight: 0, overflow: 'auto'\s*\}\}\s*>\s*<CountdownSection/)
     expect(cdBody).not.toBeNull()
   })
 
@@ -397,6 +397,8 @@ describe('右栏高度分配（倒计时卡不得挤扁前沿方向卡）', () =
     // 限高只是兜底；真正的溢出处理依赖卡内 .card-bd 的 overflow:auto
     expect(wrap).toContain('display: grid')
     expect(wrap).toContain('repeat(2, minmax(0, 1fr))')
+    expect(wrap).toContain('grid-auto-rows: 116px')
+    expect(wrap).toContain('flex: 0 0 auto')
   })
 })
 

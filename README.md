@@ -6,7 +6,7 @@
 
 [![CI](https://github.com/YoreEcho/study-planner/actions/workflows/ci.yml/badge.svg)](https://github.com/YoreEcho/study-planner/actions/workflows/ci.yml)
 [![UI Screenshots](https://github.com/YoreEcho/study-planner/actions/workflows/ui-screenshots.yml/badge.svg)](https://github.com/YoreEcho/study-planner/actions/workflows/ui-screenshots.yml)
-![Version](https://img.shields.io/badge/version-5.1.0-c8161e)
+![Version](https://img.shields.io/badge/version-5.10.0-c8161e)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D4)
 ![License](https://img.shields.io/badge/license-MIT-3c8c40)
 ![Local-first](https://img.shields.io/badge/data-local--first-555555)
@@ -17,7 +17,7 @@
 
 学习计划助手是一款面向大学生的**本地优先**桌面学习工具。它把「这周上什么课、今天要做什么、下一步几点提醒我」放在同一屏解决；界面主题还会随今日院校的标准色换肤：主窗口看全局，透明挂件放在桌边随手用。所有办事数据（课表、计划、倒计日、专注记录、设置）都保存在本机 `userData` 的 JSON 里——没有账号、没有云端同步、没有后端服务。
 
-当前版本 **5.1.0** · 运行平台 **Windows x64** · 技术栈 **Electron + React + TypeScript + Vite**。
+当前版本 **5.10.0** · 运行平台 **Windows x64** · 技术栈 **Electron + React + TypeScript + Vite**。
 
 ## 目录
 
@@ -55,10 +55,10 @@
 ### 📅 今日日程与课程表
 
 - **今日时间轴**：按时间顺序展示当天课程与计划，突出进行中与即将开始的事项，铃铛图标标记提醒。
-- **周课表网格**：按教学周显示每节课的节次、教室与周次范围；自动高亮当前教学周与今天，点击放大查看。支持导入课表与手动录入。
+- **周课表网格**：按教学周显示每节课的节次、教室与周次范围；自动高亮当前教学周与今天，点击放大查看。支持导入课表与手动录入。浅色与深色采用同一套方案 A：纸感中性底与网格，本周课程统一为中性卡 + 左侧院校主色竖条，不再按课程类型染紫/粉/蓝底，今天整列淡染主色并配品牌色下划条；单双周/连续周次压缩为「单周 1–15周」「双周 2–16周」等短文案；周次、教师、地点在所有院校主色、深浅两种模式下均保持 4.5:1 以上对比度。放大浮层同样统一为中性工具条（仅保留品牌色选中态），课程卡按内容撑开行高、超出窗口时整层滚动，不再裁切课名。
 - **教学周历**：配置学期起止、总周数、节次时间映射，以及节假日与调休上课日；课表、提醒与倒计日都跟随这套校历。
 - **计划条目**：支持一次性与每周重复的计划，可设起止时间、地点、分类（课程 / 考试 / 自习 / 自定义）与提醒铃；保存前会做必填校验并提示时间冲突，跨零点条目按开始日归属。
-- **倒计日**：记录重要日子（支持每年重复，区分「任务」与「日子」：生日、假期等日子类不标红、不标黄）。首页右栏按最近日期用 2 列小卡展示全部未过期条目，有几条显示几条、卡片按内容自适应高度；超出可视区域后再滚动。「查看全部」集中管理即将到来与已过期条目。任务 3 天内为「紧急」、7 天内为「临近」，其余为「充裕」；日子类始终显示中性「日子」徽标。
+- **倒计日**：记录重要日子（支持每年重复，区分「任务」与「日子」：生日、假期等日子类不标红、不标黄）。首页右栏按最近日期用 2 列小卡展示全部未过期条目，有几条显示几条；单卡视图下外层卡片撑满右栏剩余高度，内部每张倒计日小卡保持统一紧凑高度（不随条目数被拉伸或压缩）：条目少时多余空间留在外层玻璃卡内、不露背景空白；5–6 条可在一屏内连同「管理重要日子」入口完整显示（入口吸在外卡底部），条目更多时由卡片内部滚动并在底部保留入口。窄屏与堆叠布局下外层卡片按内容自适应高度。「查看全部」集中管理即将到来与已过期条目。任务 3 天内为「紧急」、7 天内为「临近」，其余为「充裕」；日子类始终显示中性「日子」徽标。
 
 ### ⏰ 准点提醒与托盘常驻
 
@@ -78,7 +78,7 @@
 ### 🪟 桌面挂件与专注计时
 
 - **液态玻璃书签卡**：挂件跟随当前学校主色派生可读强调色，支持浅色/深色、减少动态与外发光。主区只突出一个倒计时：待办剩余超过 60 分钟时显示最近倒计日的天数，60 分钟及以内显示待办倒计时；另展示下一节、进行中的课程与专注计时（开始/暂停/继续/重置）。倒计日徽标与主界面同口径：生日、假期等日子类不标红、不标黄。
-- **折叠与贴边**：折叠后仍保留待办标题、剩余时间、专注环与下一节；可拖到显示器上/下/左/右边缘自动吸成窄条，悬停或键盘聚焦可展开，离开后自动收回；贴边侧、位置、折叠状态自动记忆。
+- **折叠与贴边**：折叠后仍保留待办标题、剩余时间、专注环与下一节；整张卡片可拖动并吸附到显示器上/下/左/右边缘，窄条状态直接标明具体日程或倒计日名称，悬停或键盘聚焦时带缓动过渡展开，离开后自动收回；贴边侧、位置、折叠状态自动记忆。
 - **快捷添加**：挂件内快速添加「计划 / 课程 / 倒计日」，日期时间使用滚轮选择；支持直接打开设置或返回主界面，所有数据只写本机。
 - 专注记录按天累计，在今日日程页与挂件中同步展示。
 
@@ -199,6 +199,7 @@ study-planner/
 
 - [`docs/system_design.md`](docs/system_design.md) — 系统设计与数据模型
 - [`docs/v3-implementation-spec.md`](docs/v3-implementation-spec.md) — V3 界面与交互实现规格
+- [`docs/design/v510-unified-timetable-notes.md`](docs/design/v510-unified-timetable-notes.md) — V5.10 深浅课表统一（方案 A）与倒计日铺满验证记录
 - [`docs/frontier-updates-and-discipline-expansion-plan.md`](docs/frontier-updates-and-discipline-expansion-plan.md) — 每日前沿动态与专业扩展计划
 - [`docs/data-provenance.md`](docs/data-provenance.md) — 数据来源与更新台账
 - [`docs/release-checklist-windows.md`](docs/release-checklist-windows.md) — Windows 发布与人工验收清单

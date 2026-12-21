@@ -33,19 +33,21 @@ describe('浅色警告/课表/次级文字对比度', () => {
     expect(contrastRatio('#B9770E', '#ebebed')).toBeLessThan(4.5)
   })
 
-  it('警告徽章、课表周次、缺图提示改用 --warn-fg，不再裸写旧色', () => {
+  it('警告徽章与缺图提示改用 --warn-fg，不再裸写旧色', () => {
     expect(v3).toMatch(/\.badge\.warn\s*\{[^}]*color:\s*var\(--warn-fg\)/)
-    expect(v3).toMatch(/\.tt-grid \.slot \.s-wkt \.wk\s*\{[^}]*color:\s*var\(--warn-fg\)/)
     expect(apple).toMatch(/\.settings-dialog #page-lib \.uni-missing\s*\{[^}]*color:\s*var\(--warn-fg\)/)
     expect(v3).not.toContain('#C87A12')
   })
 
-  it('课表表头日期与时间列在浅灰底上改用 --ink-2', () => {
-    expect(v3).toMatch(/\.tt-head-cell \.dt\s*\{[^}]*color:\s*var\(--ink-2\)/)
-    expect(v3).toMatch(/\.tt-time-cell \.pt\s*\{[^}]*color:\s*var\(--ink-2\)/)
+  it('课表表头日期与时间列走 V5.10 中性令牌（--tt-date / --tt-time-sub）', () => {
+    expect(v3).toMatch(/\.tt-wrap \.tt-head-cell \.dt\s*\{[^}]*color:\s*var\(--tt-date\)/)
+    expect(v3).toMatch(/\.tt-wrap \.tt-time-cell \.pt\s*\{[^}]*color:\s*var\(--tt-time-sub\)/)
     // 原 --muted 在 #D0D0D3 上仅 3.31:1；--ink-2 为 7.1:1
     expect(contrastRatio('#6e6e73', '#d0d0d3')).toBeLessThan(4.5)
     expect(contrastRatio('#3c3c43', '#d0d0d3')).toBeGreaterThanOrEqual(4.5)
+    // V5.10 实际值：日期 #474E5C on #ECECEA、时间 #4B5261 on #F0F0EE 均过 AA
+    expect(contrastRatio('#474E5C', '#ECECEA')).toBeGreaterThanOrEqual(4.5)
+    expect(contrastRatio('#4B5261', '#F0F0EE')).toBeGreaterThanOrEqual(4.5)
   })
 
   it('今日日程 tint 高亮行的次级文字改为 --ink-2，侧栏次级标签与计数同步加深', () => {

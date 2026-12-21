@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>深色课表改版 · 三套设计稿 · V5.9 Design Study</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --ui-font: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    --mono: "Cascadia Code", "SF Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: #090b10;
+    color: #E9EBF2;
+    font-family: var(--ui-font);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    --brand: #A78BFA;
+  }
+
+  /* ================= 设计稿工作台顶栏（不属于设计稿本体，截图时会裁掉） ================= */
+  .studio-bar {
+    position: sticky; top: 0; z-index: 20;
+    width: 100%;
+    display: flex; align-items: center; gap: 18px;
+    padding: 12px 28px;
+    background: rgba(9, 11, 16, .92);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+    font-size: 12.5px;
+  }
+  .studio-id { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+  .studio-id b { font-size: 14px; letter-spacing: .02em; color: #F4F5FA; }
+  .studio-id span { color: #858B9D; font-size: 11.5px; letter-spacing: .06em; }
+  .studio-tabs { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: rgba(255, 255, 255, .055); }
+  .studio-tabs button {
+    appearance: none; border: 0; background: transparent; color: #979EB1;
+    padding: 7px 13px; border-radius: 9px; font: inherit; font-weight: 600;
+    cursor: pointer; white-space: nowrap;
+  }
+  .studio-tabs button:hover { color: #DDE0EA; }
+  .studio-tabs button.active { background: rgba(255, 255, 255, .13); color: #FFFFFF; box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+  .studio-swatches { margin-left: auto; display: flex; align-items: center; gap: 9px; white-space: nowrap; }
+  .studio-swatches .hint { color: #858B9D; font-size: 11.5px; margin-right: 2px; }
+  .swatch {
+    appearance: none; width: 25px; height: 25px; padding: 0; border-radius: 50%;
+    border: 2px solid transparent; box-shadow: 0 0 0 1px rgba(255,255,255,.16);
+    cursor: pointer; background: var(--sw); transition: transform .15s ease, border-color .15s ease;
+  }
+  .swatch:hover { transform: translateY(-1px); }
+  .swatch.active { border-color: #FFFFFF; box-shadow: 0 0 0 2px rgba(255,255,255,.16); }
+
+  /* ================= 稿件本体（固定 1480×1044，与截图一一对应） ================= */
+  .stage {
+    position: relative;
+    width: 1480px;
+    height: 1044px;
+    flex: 0 0 auto;
+    margin: 16px auto 28px;
+    padding: 26px 32px;
+    overflow: hidden;
+    background:
+      radial-gradient(1100px 600px at 4% -14%, color-mix(in srgb, var(--brand) 24%, transparent), transparent 64%),
+      radial-gradient(900px 560px at 98% 108%, rgba(72, 106, 190, .24), transparent 66%),
+      linear-gradient(128deg, #080A0F 0%, #101319 48%, #0A0E15 100%);
+  }
+  .stage::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(rgba(255,255,255,.055) .7px, transparent .7px);
+    background-size: 18px 18px;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.78), transparent 74%);
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,.78), transparent 74%);
+  }
+  .orb { position: absolute; border-radius: 50%; filter: blur(78px); pointer-events: none; }
+  .orb-1 { width: 380px; height: 380px; left: -120px; top: 105px; background: color-mix(in srgb, var(--brand) 38%, #2A3A6A); opacity: .48; }
+  .orb-2 { width: 330px; height: 330px; right: -90px; bottom: -50px; background: color-mix(in srgb, var(--brand) 26%, #1B2D5A); opacity: .42; }
+
+  .sheet-head {
+    position: relative; z-index: 1;
+    height: 66px; margin-bottom: 12px; padding: 0 4px;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+  }
+  .eyebrow {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 10.5px; font-weight: 700; letter-spacing: .2em; color: #8B91A4;
+    text-transform: uppercase; margin-bottom: 6px; line-height: 1.2;
+  }
+  .eyebrow::before { content: ""; width: 18px; height: 2px; border-radius: 2px; background: var(--brand); }
+  .title-row { display: flex; align-items: center; gap: 11px; line-height: 1.1; }
+  .title-row h1 { margin: 0; font-size: 26px; font-weight: 740; letter-spacing: .015em; color: #F5F6FB; }
+  .scheme-tag {
+    display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 999px;
+    font-size: 10.5px; font-weight: 700; letter-spacing: .08em; color: #F2EDFF;
+    background: color-mix(in srgb, var(--brand) 26%, transparent);
+    border: 1px solid color-mix(in srgb, var(--brand) 44%, transparent);
+  }
+  .scheme-desc { margin: 7px 0 0; font-size: 12.5px; line-height: 1.2; color: #A6ACBD; letter-spacing: .005em; }
+  .spec-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; padding-bottom: 2px; }
+  .spec-label { font-size: 10px; font-weight: 700; letter-spacing: .18em; color: #7D8396; text-transform: uppercase; }
+  .brand-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    height: 30px; padding: 0 12px; border-radius: 999px;
+    background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.085);
+    font-size: 11.5px; color: #DADDE8; white-space: nowrap;
+  }
+  .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 18%, transparent); }
+  .brand-hex { font-family: var(--mono); font-size: 10.5px; color: #9FA5B8; letter-spacing: .01em; margin-left: 2px; }
+
+  /* ================= 玻璃卡与表头 ================= */
+  .mock-card {
+    position: relative; z-index: 1;
+    width: 100%; height: 914px;
+    padding: 16px 18px 12px;
+    border-radius: 24px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--card-shadow);
+    backdrop-filter: blur(26px) saturate(1.25);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .mock-hd { height: 34px; flex: 0 0 auto; display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .mock-hd h2 { margin: 0; font-size: 21px; line-height: 1; font-weight: 740; color: var(--title); letter-spacing: .012em; }
+  .seg { display: inline-flex; align-items: center; padding: 3px; border-radius: 9px; background: var(--seg-bg); }
+  .seg span { padding: 4px 11px; border-radius: 7px; font-size: 12px; font-weight: 600; color: var(--seg-off); line-height: 1.25; white-space: nowrap; }
+  .seg span.on { background: var(--seg-on-bg); color: var(--seg-on-text); box-shadow: 0 1px 2px rgba(0,0,0,.22); }
+  .hd-sub { margin-left: 2px; font-size: 12px; color: var(--sub); letter-spacing: .01em; white-space: nowrap; }
+  .hd-spacer { flex: 1; }
+  .hd-tip { font-size: 11px; color: var(--hint); white-space: nowrap; }
+
+  /* ================= 课表网格 ================= */
+  .tt-grid {
+    flex: 0 0 auto;
+    width: 100%; height: 817px;
+    display: grid;
+    grid-template-columns: 92px repeat(7, minmax(0, 1fr));
+    grid-template-rows: 56px 96px 96px 96px 96px 176px 96px 96px;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--panel-border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .corner { background: var(--head); }
+  .hdr {
+    position: relative; background: var(--head);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    text-align: center; min-width: 0;
+  }
+  .hdr .dow { display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 1.15; font-weight: 700; letter-spacing: .025em; color: var(--day); }
+  .hdr .dt { font-size: 11.5px; line-height: 1.15; font-weight: 500; color: var(--date); font-variant-numeric: tabular-nums; letter-spacing: .025em; }
+  .hdr.today { background: var(--today-head); }
+  .hdr.today .dow { color: var(--today-day, #FFFFFF); }
+  .hdr.today .dt { color: var(--today-date, #EDE8FF); }
+  .hdr.today::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--brand); }
+  .today-tag {
+    display: inline-flex; align-items: center; height: 17px; padding: 0 6px; border-radius: 999px;
+    font-size: 9.5px; line-height: 1; font-weight: 700; letter-spacing: .03em;
+    color: #FFFFFF; background: rgba(255,255,255,.17);
+  }
+  .time {
+    background: var(--time); min-width: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    text-align: center;
+  }
+  .time .pn { font-size: 12px; line-height: 1.15; font-weight: 700; color: var(--time-title); letter-spacing: .01em; white-space: nowrap; }
+  .time .pt { font-size: 10.5px; line-height: 1.2; font-weight: 500; color: var(--time-sub); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .cell { position: relative; min-width: 0; overflow: hidden; background: var(--cell); padding: 5px; }
+  .cell.today-col { background: var(--today-cell); }
+  .slot-stack { height: 100%; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+
+  /* ================= 课程卡（共用结构，颜色由方案变量控制） ================= */
+  .slot {
+    flex: 1 1 0; min-height: 0; min-width: 0; overflow: hidden;
+    padding: 7px 9px 6px 11px;
+    border-radius: 9px;
+    background: var(--slot-bg);
+    border: 1px solid var(--slot-border);
+    border-left: 3px solid var(--slot-bar);
+    box-shadow: var(--slot-shadow, none);
+    display: flex; flex-direction: column; justify-content: flex-start;
+  }
+  .s-name {
+    font-size: 12.3px; line-height: 1.34; font-weight: 660; letter-spacing: .005em;
+    color: var(--name); word-break: break-word; text-wrap: pretty;
+  }
+  .s-wkt {
+    display: flex; flex-wrap: wrap; column-gap: 6px; row-gap: 0;
+    margin-top: 1px; font-size: 10.3px; line-height: 1.4; font-weight: 500;
+    color: var(--meta); letter-spacing: .005em;
+  }
+  .wk { white-space: nowrap; color: var(--meta); }
+  .tc { white-space: nowrap; color: var(--teacher, var(--meta)); }
+  .tc::before { content: "·"; margin-right: 5px; color: var(--sep, var(--meta)); }
+  .s-loc { margin-top: 1px; font-size: 10.3px; line-height: 1.35; font-weight: 500; color: var(--loc); word-break: break-word; letter-spacing: .005em; }
+  .slot.offweek { background: var(--off-bg); border-color: var(--off-border-color); border-left-color: var(--off-bar); box-shadow: none; }
+  .slot.offweek .s-name { color: var(--off-name); font-weight: 600; }
+  .slot.offweek .s-wkt, .slot.offweek .wk, .slot.offweek .tc, .slot.offweek .s-loc { color: var(--off-meta); }
+  .slot.offweek .tc::before { color: var(--off-meta); }
+
+  .mock-foot {
+    height: 16px; margin-top: auto; flex: 0 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    font-size: 11px; line-height: 16px; color: var(--foot); letter-spacing: .01em; white-space: nowrap;
+  }
+  .legend { display: flex; align-items: center; gap: 14px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; background: var(--legend-active); }
+  .legend i.off { background: var(--legend-off); box-shadow: inset 0 0 0 1px var(--legend-off-line); }
+  .foot-meta { color: var(--foot); }
+
+  /* ================= 方案 A：石墨中性 + 品牌色点睛 ================= */
+  body[data-scheme="a"] {
+    --card-bg: rgba(17, 19, 25, .72);
+    --card-border: rgba(255, 255, 255, .085);
+    --card-shadow: 0 30px 80px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .085);
+    --title: #F5F6FA; --sub: #A8AEBD; --hint: #7D8495;
+    --seg-bg: rgba(255,255,255,.055); --seg-on-bg: rgba(255,255,255,.115); --seg-on-text: #FFFFFF; --seg-off: #98A0B2;
+    --panel-border: rgba(255,255,255,.06);
+    --line: #292C35;
+    --head: #20232B; --time: #1B1D24; --cell: #17191F;
+    --day: #EFF1F6; --date: #9DA4B5; --time-title: #D4D8E2; --time-sub: #8E94A6;
+    --today-head: color-mix(in srgb, var(--brand) 24%, #20232B);
+    --today-day: #FFFFFF; --today-date: #ECEAF8;
+    --today-cell: color-mix(in srgb, var(--brand) 4.5%, #17191F);
+    --slot-bg: #252832; --slot-border: rgba(255,255,255,.075); --slot-bar: var(--brand);
+    --slot-shadow: 0 1px 2px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.055);
+    --name: #F4F5F9; --meta: #C7CBD7; --teacher: #BEC3D0; --loc: #ABB1C1; --sep: #8E94A6;
+    --off-bg: #1D2028; --off-border-color: rgba(255,255,255,.065); --off-bar: #454B59; --off-name: #AFB5C4; --off-meta: #9198AA;
+    --foot: #8B91A1; --legend-active: var(--brand); --legend-off: #2B303B; --legend-off-line: rgba(255,255,255,.14);
+  }
+
+  /* ================= 方案 B：单色品牌同调 ================= */
+  body[data-scheme="b"] {
+    --card-bg: rgba(16, 18, 24, .74);
+    --card-border: rgba(255, 255, 255, .09);
+    --card-shadow: 0 30px 80px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .085);
+    --title: #F5F4FA; --sub: #B0ABBE; --hint: #858092;
+    --seg-bg: rgba(255,255,255,.06); --seg-on-bg: color-mix(in srgb, var(--brand) 18%, #2A2C35); --seg-on-text: #FFFFFF; --seg-off: #A09AAC;
+    --panel-border: color-mix(in srgb, var(--brand) 14%, #2B2C34);
+    --line: color-mix(in srgb, var(--brand) 16%, #2B2C34);
+    --head: color-mix(in srgb, var(--brand) 10%, #26272F);
+    --time: color-mix(in srgb, var(--brand) 8%, #202128);
+    --cell: color-mix(in srgb, var(--brand) 7%, #1A1B20);
+    --day: #F1F0F7; --date: #B0ACC0; --time-title: #DCD9E8; --time-sub: #9893AA;
+    --today-head: color-mix(in srgb, var(--brand) 30%, #26272F);
+    --today-day: #FFFFFF; --today-date: #F0EBFF;
+    --today-cell: color-mix(in srgb, var(--brand) 5%, var(--cell));
+    --slot-bg: color-mix(in srgb, var(--brand) 16%, #30323A);
+    --slot-border: rgba(255,255,255,.085); --slot-bar: var(--brand);
+    --slot-shadow: 0 1px 2px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.07);
+    --name: #F6F5FB; --meta: #D9D6E4; --teacher: #CECBDC; --loc: #C8C5D6; --sep: #9B97AA;
+    --off-bg: color-mix(in srgb, var(--brand) 3%, #22242B); --off-border-color: rgba(255,255,255,.07); --off-bar: #54556A; --off-name: #B4B1C3; --off-meta: #9E9BAF;
+    --foot: #9490A4; --legend-active: var(--brand); --legend-off: color-mix(in srgb, var(--brand) 3%, #22242B); --legend-off-line: rgba(255,255,255,.16);
+  }
+
+  /* ================= 方案 C：深底浅纸卡 ================= */
+  body[data-scheme="c"] {
+    --card-bg: rgba(18, 19, 24, .73);
+    --card-border: rgba(255, 255, 255, .085);
+    --card-shadow: 0 30px 80px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .085);
+    --title: #F5F6FA; --sub: #A8AEBD; --hint: #7D8495;
+    --seg-bg: rgba(255,255,255,.055); --seg-on-bg: rgba(255,255,255,.115); --seg-on-text: #FFFFFF; --seg-off: #98A0B2;
+    --panel-border: rgba(255,255,255,.065);
+    --line: #2B2E38;
+    --head: #20222A; --time: #1B1D24; --cell: #15171C;
+    --day: #EFF1F6; --date: #9DA4B5; --time-title: #D4D8E2; --time-sub: #8E94A6;
+    --today-head: color-mix(in srgb, var(--brand) 38%, #1D1F26);
+    --today-day: #FFFFFF; --today-date: #F0ECFF;
+    --today-cell: color-mix(in srgb, var(--brand) 5%, #15171C);
+    --slot-bg: #F2F0EA; --slot-border: rgba(255,255,255,.45);
+    --slot-bar: color-mix(in srgb, var(--brand) 76%, #1D1C24);
+    --slot-shadow: 0 2px 6px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.55);
+    --name: #17151D; --meta: #332F3E; --teacher: #363242; --loc: #3E394A; --sep: #6A627E;
+    --off-bg: #242832; --off-border-color: rgba(255,255,255,.08); --off-bar: #555C6E; --off-name: #B1B7C7; --off-meta: #9199AC;
+    --foot: #8B91A1; --legend-active: color-mix(in srgb, var(--brand) 38%, #F2F0EA); --legend-off: #2C303A; --legend-off-line: rgba(255,255,255,.14);
+  }
+  body[data-scheme="c"] .slot.tone-1 { --paper-bg: color-mix(in srgb, var(--brand) 22%, #F4F2EC); }
+  body[data-scheme="c"] .slot.tone-2 { --paper-bg: color-mix(in srgb, var(--brand) 17%, #F2F2EF); }
+  body[data-scheme="c"] .slot.tone-3 { --paper-bg: color-mix(in srgb, var(--brand) 28%, #F2EFE8); }
+  body[data-scheme="c"] .slot:not(.offweek) { background: var(--paper-bg); }
+  body[data-scheme="c"] .slot.offweek {
+    --paper-bg: var(--off-bg);
+    background: var(--off-bg);
+    border-color: var(--off-border-color);
+    border-left-color: var(--off-bar);
+    box-shadow: none;
+  }
+
+</style>
+</head>
+<body data-scheme="a" data-brand="purple">
+  <div class="studio-bar">
+    <div class="studio-id"><b>V5.9 深色课表 · 设计稿</b><span>DESIGN STUDY</span></div>
+    <div class="studio-tabs" id="schemeTabs" role="tablist" aria-label="设计方案">
+      <button type="button" data-scheme="a" class="active">A · 石墨中性</button>
+      <button type="button" data-scheme="b">B · 单色品牌同调</button>
+      <button type="button" data-scheme="c">C · 深底浅纸卡</button>
+    </div>
+    <div class="studio-swatches">
+      <span class="hint">切换院校主色：</span>
+      <div id="swatches" style="display:flex;align-items:center;gap:9px;"></div>
+    </div>
+  </div>
+
+  <section class="stage" id="stage" aria-label="深色课表设计稿">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <header class="sheet-head">
+      <div>
+        <div class="eyebrow">DARK TIMETABLE · REDESIGN STUDY <span style="opacity:.45;letter-spacing:0;font-weight:500;">/ V5.9</span></div>
+        <div class="title-row">
+          <h1 id="schemeTitle">方案 A · 石墨中性</h1>
+          <span class="scheme-tag" id="schemeTag">推荐</span>
+        </div>
+        <p class="scheme-desc" id="schemeDesc">统一石墨底 + 品牌色只做点睛。不把大块表面染成校色，任何院校都显得干净、安静。</p>
+      </div>
+      <div class="spec-side">
+        <div class="spec-label">SAMPLE BRAND · 可切换</div>
+        <div class="brand-pill">
+          <span class="brand-dot"></span>
+          <span id="brandName">紫</span>
+          <span class="brand-hex" id="brandHex">#A78BFA</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="mock-card">
+      <div class="mock-hd">
+        <h2>课程表</h2>
+        <div class="seg"><span>今日</span><span class="on">课程表</span></div>
+        <span class="hd-sub">第 15 周 / 共 19 周</span>
+        <span class="hd-spacer"></span>
+        <span class="hd-tip">点击课表可放大查看</span>
+      </div>
+
+      <div class="tt-grid" id="grid" role="table" aria-label="第 15 周课程表设计示例"></div>
+
+      <div class="mock-foot">
+        <div class="legend">
+          <span><i></i>本周课程</span>
+          <span><i class="off"></i>本周无课（灰显）</span>
+        </div>
+        <span class="foot-meta">本周 18 门 · 本周无课 1 门 · 示例数据来自当前课表</span>
+      </div>
+    </div>
+  </section>
+
+<script>
+(function () {
+  const periods = [
+    { pn: '第1节', pt: '08:00–09:50' },
+    { pn: '第2节', pt: '10:10–12:00' },
+    { pn: '第3节', pt: '12:10–14:00' },
+    { pn: '第4节', pt: '14:10–16:00' },
+    { pn: '第5节', pt: '16:20–18:10' },
+    { pn: '第6节', pt: '19:00–20:50' },
+    { pn: '第7节', pt: '21:00–21:50' }
+  ];
+  const days = [
+    { d: '周一', date: '12-21', today: true },
+    { d: '周二', date: '12-22' },
+    { d: '周三', date: '12-23' },
+    { d: '周四', date: '12-24' },
+    { d: '周五', date: '12-25' },
+    { d: '周六', date: '12-26' },
+    { d: '周日', date: '12-27' }
+  ];
+  // key = `${dayIndex}-${periodIndex}`
+  const courses = {
+    '0-0': [{ name: '工科数学分析（A）I', wk: '1–16周', full: '第01-16周', tc: '朱圣芝', loc: 'DQ210', tone: 1 }],
+    '0-1': [{ name: '高级语言程序设计', wk: '1–16周', full: '第01-16周', tc: '冯松鹤', loc: 'DQ203', tone: 2 }],
+    '0-4': [
+      { name: '本研学业与职业生涯发展规划', wk: '9–16周', full: '第09-16周', tc: '王新羿', loc: 'DQ108', tone: 3 },
+      { name: '大学生心理健康', wk: '1–8周', full: '第01-08周', tc: '张弛', loc: 'DQ403', tone: 1, off: true }
+    ],
+    '1-0': [{ name: '体育 I', wk: '1–16周', full: '第01-16周', tc: '廉昌学', loc: '东校区体育场', tone: 2 }],
+    '1-1': [{ name: '几何与代数(B)', wk: '1–16周', full: '第01-16周', tc: '冯弢', loc: 'DQ216', tone: 3 }],
+    '1-3': [{ name: '高级综合英语', wk: '1–12周', full: '第01-12周', tc: '莫永谊', loc: 'DQ409', tone: 1 }],
+    '1-4': [{ name: '习近平新时代中国特色社会主义思想概论', wk: '1–16周', full: '第01-16周', tc: '李效东', loc: 'DQ210', tone: 2 }],
+    '1-5': [{ name: '高铁纵横', wk: '5–12周', full: '第05-12周', tc: '贺振欢', loc: 'SX201', tone: 3 }],
+    '2-0': [{ name: '高级语言程序设计', wk: '1–16周', full: '第01-16周', tc: '冯松鹤', loc: 'DQ203', tone: 1 }],
+    '2-1': [{ name: '工科数学分析（A）I', wk: '1–16周', full: '第01-16周', tc: '朱圣芝', loc: 'DQ210', tone: 2 }],
+    '3-0': [{ name: '几何与代数(B)', wk: '1–12周', full: '第01-12周', tc: '冯弢', loc: 'DQ216', tone: 3 }],
+    '3-1': [{ name: '工科数学分析（A）I', wk: '单周 1–15周', full: '第01,03,05,07,09,11,13,15周', tc: '朱圣芝', loc: 'DQ210', tone: 1 }],
+    '4-0': [{ name: '工科数学分析（A）I', wk: '1–16周', full: '第01-16周', tc: '朱圣芝', loc: 'DQ210', tone: 3 }],
+    '4-3': [{ name: '高级综合英语', wk: '1–12周', full: '第01-12周', tc: '莫永谊', loc: 'DQ409', tone: 1 }],
+    '4-4': [{ name: '习近平新时代中国特色社会主义思想概论', wk: '单周 1–15周', full: '第01,03,05,07,09,11,13,15周', tc: '李效东', loc: 'DQ210', tone: 2 }],
+    '5-2': [{ name: '公民素养与全面发展', wk: '1–16周', full: '第01-16周', tc: '王新羿', loc: '地点见本科生院网站或学院通知', tone: 3 }],
+    '6-2': [{ name: '国家安全教育', wk: '9–16周', full: '第09-16周', tc: '黎妹红', loc: '网络课', tone: 2 }]
+  };
+  const schemes = {
+    a: { title: '方案 A · 石墨中性', tag: '推荐', desc: '统一石墨底 + 品牌色只做点睛。不把大块表面染成校色，任何院校都显得干净、安静。' },
+    b: { title: '方案 B · 单色品牌同调', tag: '氛围感', desc: '整张表只用同一个品牌色系：炭底与课程卡都轻轻染上校色，保留更强的学校专属感。' },
+    c: { title: '方案 C · 深底浅纸卡', tag: '明亮', desc: '中性石墨底上放低饱和浅色纸卡：字最清楚、块最鲜活，像一排排被点亮的便签。' }
+  };
+  const brands = {
+    purple: { name: '紫', hex: '#A78BFA' },
+    blue: { name: '蓝', hex: '#5B9BFF' },
+    green: { name: '东南绿', hex: '#41A987' },
+    teal: { name: '北理青', hex: '#2FB6C0' },
+    gold: { name: '暖金', hex: '#E3B85A' },
+    rose: { name: '绯红', hex: '#E0788D' }
+  };
+
+  function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+
+  function buildGrid() {
+    const grid = document.getElementById('grid');
+    grid.textContent = '';
+    grid.appendChild(el('div', 'corner'));
+    days.forEach(d => {
+      const h = el('div', 'hdr' + (d.today ? ' today' : ''));
+      const dow = el('div', 'dow');
+      dow.append(document.createTextNode(d.d));
+      if (d.today) dow.appendChild(el('span', 'today-tag', '今天'));
+      h.appendChild(dow);
+      h.appendChild(el('div', 'dt', d.date));
+      grid.appendChild(h);
+    });
+    periods.forEach((p, r) => {
+      const time = el('div', 'time');
+      time.appendChild(el('span', 'pn', p.pn));
+      time.appendChild(el('span', 'pt', p.pt));
+      grid.appendChild(time);
+      days.forEach((d, di) => {
+        const cell = el('div', 'cell' + (d.today ? ' today-col' : ''));
+        const list = courses[di + '-' + r] || [];
+        if (list.length) {
+          const stack = el('div', 'slot-stack');
+          list.forEach(c => {
+            const art = el('article', 'slot tone-' + c.tone + (c.off ? ' offweek' : ''));
+            art.title = c.name + ' · ' + c.full + ' · ' + c.tc + ' · ' + c.loc;
+            art.appendChild(el('div', 's-name', c.name));
+            const meta = el('div', 's-wkt');
+            meta.appendChild(el('span', 'wk', c.wk));
+            meta.appendChild(el('span', 'tc', c.tc));
+            art.appendChild(meta);
+            art.appendChild(el('div', 's-loc', c.loc));
+            stack.appendChild(art);
+          });
+          cell.appendChild(stack);
+        }
+        grid.appendChild(cell);
+      });
+    });
+  }
+
+  let state = { scheme: 'a', brand: 'purple' };
+  try {
+    const q = new URLSearchParams(location.search);
+    if (schemes[q.get('scheme')]) state.scheme = q.get('scheme');
+    if (brands[q.get('brand')]) state.brand = q.get('brand');
+  } catch (_) {}
+
+  function renderControls() {
+    const sw = document.getElementById('swatches');
+    sw.textContent = '';
+    Object.keys(brands).forEach(k => {
+      const b = brands[k];
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'swatch' + (k === state.brand ? ' active' : '');
+      btn.style.setProperty('--sw', b.hex);
+      btn.title = b.name + ' ' + b.hex;
+      btn.setAttribute('aria-label', '切换主色：' + b.name);
+      btn.addEventListener('click', () => setState(state.scheme, k));
+      sw.appendChild(btn);
+    });
+    document.querySelectorAll('#schemeTabs button').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.scheme === state.scheme);
+    });
+  }
+
+  function apply() {
+    const meta = schemes[state.scheme];
+    const brand = brands[state.brand];
+    document.body.dataset.scheme = state.scheme;
+    document.body.dataset.brand = state.brand;
+    document.body.style.setProperty('--brand', brand.hex);
+    document.getElementById('schemeTitle').textContent = meta.title;
+    document.getElementById('schemeTag').textContent = meta.tag;
+    document.getElementById('schemeDesc').textContent = meta.desc;
+    document.getElementById('brandName').textContent = brand.name;
+    document.getElementById('brandHex').textContent = brand.hex;
+    renderControls();
+  }
+
+  function setState(scheme, brand) {
+    state = { scheme, brand };
+    apply();
+    try { history.replaceState(null, '', '?scheme=' + scheme + '&brand=' + brand); } catch (_) {}
+  }
+
+  buildGrid();
+  apply();
+  document.querySelectorAll('#schemeTabs button').forEach(btn => btn.addEventListener('click', () => setState(btn.dataset.scheme, state.brand)));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { document.documentElement.dataset.ready = '1'; });
+})();
+</script>
+</body>
+</html>

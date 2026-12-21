@@ -74,9 +74,33 @@ body,
   background: var(--w-glass-bg);
   border: 1px solid var(--w-glass-border);
   box-shadow: var(--w-glass-shadow), inset 0 1px 0 var(--w-glass-highlight);
-  -webkit-backdrop-filter: blur(28px) saturate(1.5);
-  backdrop-filter: blur(28px) saturate(1.5);
+  /* V5.8：透明 Electron 窗口无法用 CSS backdrop-filter 模糊桌面；
+     Chromium 会把它渲染成不遵循圆角的矩形背面层，圆角外露出方形底边。
+     保持半透明玻璃底色 + 渐变/高光/描边即可，不要再加 backdrop-filter。 */
   isolation: isolate;
+  cursor: grab;
+  touch-action: none;
+  animation: w53-card-enter 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes w53-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes w53-rail-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 /* 液态玻璃：缓慢流动的光斑与内缘高光（纯视觉，不挡命中） */
@@ -159,7 +183,6 @@ body,
 }
 
 .w53-date {
-  -webkit-app-region: drag;
   align-self: stretch;
   flex: 1 1 auto;
   min-width: 96px;
@@ -177,9 +200,8 @@ body,
   white-space: nowrap;
 }
 
-/* 大面积非交互内容直接作为拖动面；任何按钮/输入框仍在上面 no-drag 列表中。
-   不把 drag 放在整个 .w53 或含按钮的容器上：Windows 透明置顶窗上嵌套 carve-out
-   曾吞掉按钮点击，所以只挑「本身不含交互控件」的区块。 */
+/* V5.8：拖动改由 pointer 手势 + IPC 主进程逐帧移动（见 widgetV53.tsx），
+   这里只保留抓取光标；不再使用 -webkit-app-region: drag。 */
 .w53-hero,
 .w53-next-class,
 .w53-motto,
@@ -187,7 +209,6 @@ body,
 .w53-rule,
 .w53-collapsed .w53-col-label,
 .w53-collapsed .w53-col-title {
-  -webkit-app-region: drag;
   cursor: grab;
 }
 
@@ -539,7 +560,8 @@ body,
   background: var(--w-accent-soft);
 }
 
-.w53-ring svg {
+/* 只旋转进度圆环本身；原先命中嵌套的 .w53-svg 图标，导致暂停双竖线被转成横线、播放三角偏心 */
+.w53-ring > svg {
   position: absolute;
   inset: 0;
   width: 34px;
@@ -634,8 +656,11 @@ body,
 
 .w53-focus-reset {
   margin-left: auto;
-  width: 24px;
-  height: 24px;
+  margin-top: -5px;
+  margin-bottom: -5px;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
   border: 0;
   border-radius: 50%;
   background: transparent;
@@ -652,8 +677,9 @@ body,
 }
 
 .w53-focus-reset .w53-svg {
-  width: 12px;
-  height: 12px;
+  width: 16px;
+  height: 16px;
+  stroke-width: 2;
 }
 
 .w53-epoch {
@@ -743,13 +769,18 @@ body,
   padding-top: 10px;
   text-align: center;
   font-family: var(--w-serif);
-  font-size: 11.5px;
-  line-height: 1;
-  letter-spacing: 0.16em;
+  /* V5.8：字号放大到 14px、行高 1.5，允许两行；旧版 1px 行高 + 大字距让 11.5px 的引用几乎被吃掉 */
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
   color: var(--w-ink-3);
-  white-space: nowrap;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
+  text-wrap: balance;
 }
 
 .w53-foot {
@@ -972,8 +1003,6 @@ body,
   background: var(--w-glass-bg);
   border: 1px solid var(--w-glass-border);
   box-shadow: var(--w-glass-shadow), inset 0 1px 0 var(--w-glass-highlight);
-  -webkit-backdrop-filter: blur(28px) saturate(1.5);
-  backdrop-filter: blur(28px) saturate(1.5);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1186,10 +1215,9 @@ body,
   background: var(--w-glass-bg);
   border: 1px solid var(--w-glass-border);
   box-shadow: var(--w-glass-shadow), inset 0 1px 0 var(--w-glass-highlight);
-  -webkit-backdrop-filter: blur(28px) saturate(1.5);
-  backdrop-filter: blur(28px) saturate(1.5);
-  -webkit-app-region: drag;
-  cursor: default;
+  cursor: grab;
+  touch-action: none;
+  animation: w53-rail-enter 0.16s ease-out both;
 }
 
 .w53-rail-bookmark {
@@ -1214,6 +1242,7 @@ body,
   letter-spacing: 0.06em;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -1292,7 +1321,9 @@ body,
 /* ── 无障碍 / 降级 ── */
 @media (prefers-reduced-motion: reduce) {
   .w53 *,
-  .w53-rail * {
+  .w53-rail *,
+  .w53-card,
+  .w53-rail {
     transition: none !important;
     animation: none !important;
   }

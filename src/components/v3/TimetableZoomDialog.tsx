@@ -180,6 +180,10 @@ const TimetableZoomDialog: React.FC<TimetableZoomDialogProps> = ({
           />
 
           <div className="tt-zoom-legend">
+            <span className="lg lg-all">
+              <i className="all" />
+              课程（统一中性卡）
+            </span>
             <span className="lg">
               <i className="a" />
               必修 / 专业

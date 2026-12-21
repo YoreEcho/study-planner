@@ -278,7 +278,7 @@ const CountdownSection: React.FC<CountdownSectionProps> = ({ days, onRefresh, on
             >
               <Box className="cd-card-head">
                 <Box className="cd-card-name">
-                  <span className="cd-card-title">{day.name}</span>
+                  <span className="cd-card-title" title={day.name}>{day.name}</span>
                   {day.repeatYearly && <span className="cd-year">每年</span>}
                 </Box>
                 {showState && (

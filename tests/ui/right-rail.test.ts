@@ -133,15 +133,15 @@ describe('源码静态断言：App.tsx railMode 与三卡 display', () => {
     expect(appSrc).toContain('ref={rightColRef}')
   })
 
-  it('★ I2 三卡 display 条件各在（活跃卡才显示）；V5.7 倒计日改为自适应高度', () => {
+  it('★ I2 三卡 display 条件各在（活跃卡才显示）；V5.10 rail 态倒计日铺满、非 rail 态自适应', () => {
     expect(appSrc).toContain("display: railMode && activeCard !== 'focus' ? 'none' : 'flex'")
     expect(appSrc).toContain("display: railMode && activeCard !== 'countdown' ? 'none' : 'flex'")
     expect(appSrc).toContain("display: railMode && activeCard !== 'field' ? 'none' : 'flex'")
-    // V5.7：专注卡 2.3 1 0；倒计日不再等分，改为 `0 1 auto` 按内容自适应（超出由 .card-bd 滚动）；
-    // 前沿卡仍为 1 1 0，吃掉剩余高度。
+    // V5.10：专注卡 2.3 1 0；rail 模式倒计日 `1 1 0` 铺满右栏剩余高度（内部网格均分，
+    // 超出仍由 .card-bd 滚动），窄屏非 rail 保留 `0 1 auto` 自适应；前沿卡仍为 1 1 0。
     expect(appSrc.match(/flex: '2\.3 1 0'/g) ?? []).toHaveLength(1)
     expect(appSrc.match(/flex: '1 1 0'/g) ?? []).toHaveLength(1)
-    expect(appSrc).toContain("flex: '0 1 auto'")
+    expect(appSrc).toContain("flex: railMode ? '1 1 0' : '0 1 auto'")
     expect(appSrc).toMatch(/minHeight: 'clamp\(96px, 12vh, 168px\)'/)
     expect(appSrc).toMatch(/minHeight: 'clamp\(44px, 6vh, 80px\)'/)
     expect(appSrc).toMatch(/minHeight: 'clamp\(64px, 9vh, 132px\)'/)
@@ -196,7 +196,7 @@ describe('源码静态断言：railItems 头条值口径', () => {
     expect(appSrc).toContain('buildCountdownItems(days, today, 5)[0]')
     expect(appSrc).toContain("value: '今天'")
     expect(appSrc).toContain("value: '未添加'")
-    // tone：生活日子 muted；任务 urgent danger / warn warn / 其余 brand；今天：任务 brand、日子 muted
+    // tone：生活日子 brand（与普通卡同色不红黄）；任务 urgent danger / warn warn / 其余 brand
     expect(appSrc).toContain("next.kind === 'event'")
     expect(appSrc).toContain("next.tier === 'urgent'")
     expect(appSrc).toContain("next.tier === 'warn'")
@@ -446,7 +446,7 @@ describe('tone 一致性：头条 tone 阈值与 countdownUrgency 分档', () =>
     expect(resolveCountdownTier(4)).toBe('warn') // → tone warn
     expect(resolveCountdownTier(7)).toBe('warn') // → tone warn
     expect(resolveCountdownTier(8)).toBe('calm') // → tone brand
-    // 生活日子（生日/寒假等）不红不黄：无论多少天都走 event → muted
+    // 生活日子（生日/寒假等）不红不黄：档位仍是 event，展示 color 走 brand
     expect(resolveCountdownTier(0, 'event')).toBe('event')
     expect(resolveCountdownTier(1, 'event')).toBe('event')
     expect(resolveCountdownTier(100, 'event')).toBe('event')

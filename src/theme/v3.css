@@ -922,6 +922,7 @@ html, body {
   color: var(--muted);
 }
 .tt-zoom-legend .lg { display: inline-flex; align-items: center; gap: 5px; }
+.tt-zoom-legend .lg-all { display: none; }
 .tt-zoom-legend i { width: 9px; height: 9px; border-radius: var(--r-xs); display: inline-block; }
 .tt-zoom-legend i.a { background: var(--brand); }
 .tt-zoom-legend i.b { background: var(--slot-b-fg); }
@@ -1777,8 +1778,13 @@ select.sel:disabled, input.inp:disabled { color: var(--muted); background: var(-
 }
 .tt-note .wk-nav { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; }
 .tt-note .wk-nav button {
-  width: 20px;
+  /* 固定 20px 会把未选中的「本周」挤成两行裁切；按内容自适应，仅约束最小点击热区 */
+  width: auto;
+  min-width: 20px;
   height: 20px;
+  padding: 0 5px;
+  white-space: nowrap;
+  flex-shrink: 0;
   border: 1px solid var(--line);
   background: #fff;
   border-radius: var(--r-xs);
@@ -1792,7 +1798,6 @@ select.sel:disabled, input.inp:disabled { color: var(--muted); background: var(-
 .tt-note .wk-nav button:hover:not(:disabled) { border-color: var(--brand); color: var(--brand); }
 .tt-note .wk-nav button:disabled { opacity: .42; cursor: default; }
 .tt-note .wk-nav button.on {
-  width: auto;
   padding: 0 8px;
   background: var(--brand-tint);
   border-color: var(--brand);
@@ -1804,6 +1809,7 @@ select.sel:disabled, input.inp:disabled { color: var(--muted); background: var(-
   color: var(--brand);
   font-size: var(--fs-micro);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 /* ---------------- 课表放大浮层：品牌渐变标题栏 + 周导航工具条 ---------------- */
@@ -1892,20 +1898,25 @@ select.sel:disabled, input.inp:disabled { color: var(--muted); background: var(-
 .tt-zoom-legend-spacer { flex: 1; }
 .tt-zoom-note { font-size: var(--fs-micro); color: var(--muted); text-align: right; }
 
-/* ---------------- 倒计日 · V5.7 自适应全量列表 + 管理/表单弹窗 ----------------
- * 主卡不再截断为 4 条：buildCountdownItems 不传 limit，有多少未过期条目就渲染多少，
- * 卡片随内容自然撑高；右栏 flex 收缩时在卡内滚动（管理入口在底部）。
+/* ---------------- 倒计日 · V5.10 右栏铺满 + 全量列表 + 管理/表单弹窗 ----------------
+ * 主卡不再截断为 4 条：buildCountdownItems 不传 limit，有多少未过期条目就渲染多少。
  * 每张卡是独立的小玻璃片（外层 .card 仍是真正的毛玻璃），消费 --glass-bg 与院校
- * 语义色；浅/深色都通过令牌自动适配。网格自动行高、偶数条铺满两列，奇数条最后
- * 一张跨满整行；条目少时卡片也自然变矮，不再被拉伸留下大片空白。 */
-.cd-root { display: flex; flex-direction: column; gap: 4px; }
+ * 语义色；浅/深色都通过令牌自动适配。网格两列、奇数末张跨满整行。
+ * V5.10：rail 模式下外卡（.card）铺满右栏剩余高度，.cd-body / .cd-root 作为纵向
+ * flex 容器撑满卡身；内部每张倒计日小卡用统一固定高度，不随条目数被拉伸或压缩
+ * （条目少时空白留在外层玻璃卡内，管理入口由 .cd-view-all 的 margin-top:auto 吸底；
+ * 条目多时由 .card-bd 滚动）。默认行高 116px 容纳两行标题 + 大号数字，
+ * rail 紧凑密度固定 80px。 */
+.cd-root { display: flex; flex-direction: column; flex: 1 0 auto; gap: 4px; }
 .cd-wrap {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: auto;
+  grid-auto-rows: 116px;
   gap: 8px;
+  flex: 0 0 auto;
   align-content: start;
 }
+.card-bd.cd-body { display: flex; flex-direction: column; }
 .cd-wrap > .cd-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .cd-card {
   --cd-tint: var(--brand);
@@ -1951,10 +1962,11 @@ select.sel:disabled, input.inp:disabled { color: var(--muted); background: var(-
   --cd-tint-strength: 12%;
 }
 .cd-card.event {
-  --cd-tint: var(--event);
-  --cd-accent: var(--event);
-  --cd-text: var(--event-fg);
-  --cd-tint-strength: 11%;
+  /* V5.8：日子与普通卡片同色（学校主色），不再单独用蓝灰；仍不参与红/黄紧急分档 */
+  --cd-tint: var(--brand);
+  --cd-accent: var(--brand);
+  --cd-text: var(--brand-on-tint, var(--brand));
+  --cd-tint-strength: 10%;
 }
 .cd-card.calm { --cd-tint: var(--brand); --cd-accent: var(--brand); }
 .cd-card.today {
@@ -1996,8 +2008,8 @@ select.sel:disabled, input.inp:disabled { color: var(--muted); background: var(-
   white-space: nowrap;
 }
 .cd-card.event .cd-year {
-  background: color-mix(in srgb, var(--event) 14%, transparent);
-  color: var(--event-fg);
+  background: var(--brand-tint);
+  color: var(--brand-on-tint, var(--brand));
 }
 .cd-card-state {
   display: inline-flex;
@@ -2042,13 +2054,28 @@ select.sel:disabled, input.inp:disabled { color: var(--muted); background: var(-
   line-height: 1.3;
 }
 
+/* V5.10 右栏 rail 态紧凑密度：小卡统一固定 80px（不随 1–6 条数量伸缩），
+ * 6 条（3 行）+「管理重要日子」完整落在首屏内；7 条以上由 .cd-body 滚动。 */
+.col-right.rail .cd-wrap { grid-auto-rows: 80px; gap: 6px; }
+.col-right.rail .cd-card { padding: 7px 10px 6px; }
+.col-right.rail .cd-card-title {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.col-right.rail .cd-card-count { padding-top: 3px; }
+.col-right.rail .cd-card-n { font-size: var(--fs-2xl); }
+.col-right.rail .cd-card-n.is-today { font-size: calc(var(--fs-2xl) * 0.86); line-height: 1.05; letter-spacing: -0.02em; }
+.col-right.rail .cd-card-date { margin-top: 3px; }
+
 .cd-view-all {
   display: inline-flex;
   align-items: center;
   align-self: center;
   gap: 2px;
   min-height: 26px;
-  margin-top: 0;
+  margin-top: auto;
   padding: 2px 8px 2px 11px;
   border: 0;
   border-radius: var(--r-md);
@@ -2237,8 +2264,8 @@ select.sel:disabled, input.inp:disabled { color: var(--muted); background: var(-
   color: var(--brand-on-tint, var(--brand-deep));
 }
 .cd-kind-pill.event {
-  background: color-mix(in srgb, var(--event) 13%, transparent);
-  color: var(--event-fg);
+  background: var(--brand-tint);
+  color: var(--brand-on-tint, var(--brand));
 }
 .cd-row-delete {
   display: inline-flex;
@@ -2329,9 +2356,9 @@ select.sel:disabled, input.inp:disabled { color: var(--muted); background: var(-
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 22%, transparent);
 }
 .cd-kind-opt.is-active.event {
-  border-color: color-mix(in srgb, var(--event) 55%, var(--line));
-  background: color-mix(in srgb, var(--event) 12%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--event) 26%, transparent);
+  border-color: color-mix(in srgb, var(--brand) 55%, var(--line));
+  background: color-mix(in srgb, var(--brand) 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 26%, transparent);
 }
 .cd-kind-opt-head { display: inline-flex; align-items: center; gap: 6px; }
 .cd-kind-mark {
@@ -2348,8 +2375,8 @@ select.sel:disabled, input.inp:disabled { color: var(--muted); background: var(-
   background: radial-gradient(circle, var(--brand) 0 42%, transparent 46%);
 }
 .cd-kind-opt.event.is-active .cd-kind-mark {
-  border-color: var(--event);
-  background: radial-gradient(circle, var(--event) 0 42%, transparent 46%);
+  border-color: var(--brand);
+  background: radial-gradient(circle, var(--brand) 0 42%, transparent 46%);
 }
 .cd-kind-opt-name { color: var(--ink); font-size: var(--fs-md); font-weight: 700; line-height: 1.3; }
 .cd-kind-opt-desc { color: var(--muted); font-size: var(--fs-micro); line-height: 1.45; }
@@ -2389,16 +2416,269 @@ select.sel:disabled, input.inp:disabled { color: var(--muted); background: var(-
   text-transform: none;
 }
 
-/* ---------------- V4.17 E1：右栏「单卡视图」迷你头条（.rail-strip） ----------------
- * 宽 >860px 且高 >600px（App.tsx railMode，matchMedia 861/601）时右栏只显示
- * 一张全高活跃卡，另两卡折叠为 44px 迷你头条待命：左=语义色圆点+标题，
- * 右=关键数字+›。视觉与 .card 同族（同圆角 --r-lg、同边框 --line、无阴影），
- * hover 浅底 --hover-wash，焦点环 2px --brand 走 outline（同 .seg 的取舍：
- * 不用 box-shadow，避免被底色/投影吞掉）。
- *  tone 四色：brand --brand / danger --danger / warn --warn-edge（圆点）与
- *  --warn-fg（数字，比色条深一档保对比度，倒计日 warn 卡同款）/ muted --muted。
- * ⚠️ 本段必须留在 .fc-wrap 之前：tests/v4-16-focus-card.test.ts 对 .fc-wrap
- *    及其后内容做「无裸 hex / 无裸 px font-size」扫描，段位错插会假红。 */
+/* ============================================================================
+ * 课程表 · V5.10 深浅统一「方案 A」——浅色纸感中性 + 品牌色点睛
+ * ----------------------------------------------------------------------------
+ * 用户 2026-12-21：既有深色课表统一方案 A 不错，但「深浅色课程表都要按这套
+ * 风格统一」。因此浅色也从旧的紫/粉/蓝课程底改成与深色同构：
+ *   · 空格/表头/时间列均为中性纸灰，课程卡统一暖白卡 + 左侧品牌竖条；
+ *   · 文字四层均用中性墨灰（周次不再是橙色），所有文本 ≥ 4.5:1；
+ *   · 今天表头轻染 16% 品牌色 + 2px 品牌下划条 + 白底「今天」胶囊；
+ *     今天整列只淡染 5% 品牌色；日期/时间/图例全部改用中性令牌；
+ *   · 放大浮层工具条也采用纸白中性条 + 品牌色选中态，不再用渐变标题栏；
+ *   · 图例只保留一条「课程（统一中性卡）」。
+ * 深色由 modes.css 的 V5.9 段（在 v3.css 之后加载且选择器带 data-theme）
+ * 覆盖同名 --tt-* 令牌与外观属性；本段是默认/浅色基础。 */
+.tt-wrap {
+  --tt-cell: #F7F7F5;
+  --tt-head: #ECECEA;
+  --tt-time: #F0F0EE;
+  --tt-line: #D9DAD6;
+  --tt-slot: #FEFEFC;
+  --tt-slot-line: rgba(24, 28, 38, 0.10);
+  --tt-slot-shadow: 0 1px 2px rgba(24, 28, 38, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --tt-head-text: #181C26;
+  --tt-date: #474E5C;
+  --tt-time-title: #242A36;
+  --tt-time-sub: #4B5261;
+  --tt-name: #171B24;
+  --tt-meta: #3F4654;
+  --tt-teacher: #454D5C;
+  --tt-loc: #4B5363;
+  --tt-sep: #727A89;
+  --tt-off: #EFEEEB;
+  --tt-off-line: rgba(24, 28, 38, 0.08);
+  --tt-off-bar: #A9ADB6;
+  --tt-off-name: #555C6A;
+  --tt-off-meta: #5B6372;
+  --tt-today-head: color-mix(in srgb, var(--brand) 16%, #ECECEA);
+  --tt-today-cell: color-mix(in srgb, var(--brand) 5%, #F7F7F5);
+  --tt-today-text: #141820;
+  --tt-today-date: #343B48;
+}
+.tt-wrap .tt-grid {
+  gap: 1px;
+  background: var(--tt-line);
+  border-color: var(--tt-line);
+  border-radius: var(--r-lg);
+  box-shadow: 0 8px 22px rgba(24, 28, 38, 0.08);
+}
+.tt-wrap .tt-slot-cell { background: var(--tt-cell); padding: 4px; }
+.tt-wrap .tt-head-cell {
+  background: var(--tt-head);
+  padding: 8px 2px;
+  gap: 2px;
+  color: var(--tt-head-text);
+}
+.tt-wrap .tt-time-cell {
+  background: var(--tt-time);
+  gap: 3px;
+  padding: 6px 2px;
+}
+.tt-wrap .tt-head-cell .wd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: var(--tt-head-text);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.tt-wrap .tt-head-cell .dt {
+  color: var(--tt-date);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.tt-wrap .tt-time-cell .pn { color: var(--tt-time-title); font-weight: 700; }
+.tt-wrap .tt-time-cell .pt { color: var(--tt-time-sub); font-weight: 500; }
+/* 今天表头：轻染品牌色底 + 2px 品牌下划条 + 白底深字「今天」胶囊。
+   浅色不用白字直接压淡色底；今天整列只淡染 5% 品牌色。 */
+.tt-wrap .tt-head-cell.today {
+  position: relative;
+  background: var(--tt-today-head);
+}
+.tt-wrap .tt-head-cell.today::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--brand);
+}
+.tt-wrap .tt-head-cell.today .wd { color: var(--tt-today-text); }
+.tt-wrap .tt-head-cell.today .dt { color: var(--tt-today-date); }
+.tt-wrap .tt-head-cell.today .wd::after {
+  content: "今天";
+  display: inline-flex;
+  align-items: center;
+  height: 17px;
+  padding: 0 6px;
+  border-radius: var(--r-full);
+  background: rgba(255, 255, 255, 0.72);
+  font-size: var(--fs-micro);
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--tt-today-text);
+  white-space: nowrap;
+}
+.tt-wrap .tt-grid[data-today-col="0"] .tt-slot-cell:nth-child(8n+2),
+.tt-wrap .tt-grid[data-today-col="1"] .tt-slot-cell:nth-child(8n+3),
+.tt-wrap .tt-grid[data-today-col="2"] .tt-slot-cell:nth-child(8n+4),
+.tt-wrap .tt-grid[data-today-col="3"] .tt-slot-cell:nth-child(8n+5),
+.tt-wrap .tt-grid[data-today-col="4"] .tt-slot-cell:nth-child(8n+6),
+.tt-wrap .tt-grid[data-today-col="5"] .tt-slot-cell:nth-child(8n+7),
+.tt-wrap .tt-grid[data-today-col="6"] .tt-slot-cell:nth-child(8n+8) {
+  background: var(--tt-today-cell);
+}
+.tt-wrap .tt-grid .slot-stack { gap: 4px; }
+.tt-wrap .tt-grid .slot {
+  background: var(--tt-slot);
+  color: var(--tt-name);
+  border: 1px solid var(--tt-slot-line);
+  border-left: 3px solid var(--brand);
+  border-radius: var(--r-sm);
+  padding: 6px 8px 5px 10px;
+  gap: 1px;
+  box-shadow: var(--tt-slot-shadow);
+}
+/* 三类课程统一中性卡 + 品牌竖条（浅色也不再按类型染紫/粉/蓝底） */
+.tt-wrap .tt-grid .slot.a,
+.tt-wrap .tt-grid .slot.b,
+.tt-wrap .tt-grid .slot.c {
+  background: var(--tt-slot);
+  border-left-color: var(--brand);
+}
+.tt-wrap .tt-grid .slot .s-name { color: var(--tt-name); font-weight: 700; }
+.tt-wrap .tt-grid .slot .s-code { color: var(--tt-time-sub); opacity: 1; font-weight: 600; }
+.tt-wrap .tt-grid .slot .s-wkt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 4px;
+  row-gap: 0;
+  color: var(--tt-meta);
+  opacity: 1;
+}
+.tt-wrap .tt-grid .slot .s-wkt .wk {
+  color: var(--tt-meta);
+  opacity: 1;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.tt-wrap .tt-grid .slot .s-wkt .tc {
+  color: var(--tt-teacher);
+  opacity: 1;
+  margin-left: 0;
+  white-space: nowrap;
+}
+.tt-wrap .tt-grid .slot .s-wkt .tc::before {
+  content: "·";
+  margin-right: 4px;
+  color: var(--tt-sep);
+}
+.tt-wrap .tt-grid .slot .s-loc { color: var(--tt-loc); opacity: 1; }
+.tt-wrap .tt-grid .slot-stack .slot + .slot { border-top: 1px solid var(--tt-slot-line); }
+/* 非本周/停课：暖灰卡 + 灰竖条 + 深灰文字，保留灰显语义但不压暗文字 */
+.tt-wrap .tt-grid .slot.offweek,
+.tt-wrap .tt-grid .slot.offday {
+  background: var(--tt-off);
+  border-color: var(--tt-off-line);
+  border-left-color: var(--tt-off-bar);
+  color: var(--tt-off-name);
+  box-shadow: none;
+  filter: none;
+  opacity: 1;
+}
+.tt-wrap .tt-grid .slot.offweek .s-name,
+.tt-wrap .tt-grid .slot.offday .s-name {
+  color: var(--tt-off-name);
+  font-weight: 600;
+}
+.tt-wrap .tt-grid .slot.offweek .s-code,
+.tt-wrap .tt-grid .slot.offday .s-code,
+.tt-wrap .tt-grid .slot.offweek .s-wkt,
+.tt-wrap .tt-grid .slot.offday .s-wkt,
+.tt-wrap .tt-grid .slot.offweek .s-wkt .wk,
+.tt-wrap .tt-grid .slot.offday .s-wkt .wk,
+.tt-wrap .tt-grid .slot.offweek .s-wkt .tc,
+.tt-wrap .tt-grid .slot.offday .s-wkt .tc,
+.tt-wrap .tt-grid .slot.offweek .s-loc,
+.tt-wrap .tt-grid .slot.offday .s-loc {
+  color: var(--tt-off-meta);
+}
+.tt-wrap .tt-grid .slot.offweek .s-wkt .tc::before,
+.tt-wrap .tt-grid .slot.offday .s-wkt .tc::before { color: var(--tt-off-meta); }
+/* 周导航 */
+.tt-wrap .tt-note { color: var(--tt-loc); }
+.tt-wrap .tt-note .wk-nav button {
+  background: var(--tt-slot);
+  color: var(--tt-meta);
+  border-color: var(--tt-line);
+}
+.tt-wrap .tt-note .wk-nav button:hover:not(:disabled) {
+  color: var(--tt-name);
+  border-color: var(--brand);
+}
+.tt-wrap .tt-note .wk-nav button.on {
+  background: var(--tt-today-head);
+  border-color: var(--brand);
+  color: var(--tt-today-text);
+}
+.tt-wrap .tt-note .wk-nav .wk-now { color: var(--tt-meta); }
+/* V5.10 放大浮层：行高改由内容撑开（slot-stack 不再以 flex-basis:0 参与固有尺寸），
+   七个节次全部放下；视口不够时由 .tt-zoom-body 滚动，避免课程卡底部文字被 66px 行高裁掉。 */
+.tt-zoom-dialog .tt-wrap .tt-zoom-grid { flex: 1 0 auto; }
+.tt-zoom-dialog .tt-wrap .tt-zoom-grid .slot-stack { flex: 0 0 auto; }
+/* 放大浮层：纸白中性工具条 + 品牌色选中态 */
+.tt-wrap ~ .tt-zoom-titlebar,
+.tt-zoom-dialog .tt-zoom-titlebar {
+  background: var(--tt-head, #ECECEA);
+  color: var(--tt-head-text, #181C26);
+  border-bottom: 1px solid var(--tt-line, #D9DAD6);
+}
+.tt-zoom-dialog .tt-wrap .tt-head-cell,
+.tt-zoom-dialog .tt-wrap .tt-time-cell { color: var(--tt-head-text); }
+.tt-zoom-dialog .tt-zoom-titlebar b { color: var(--tt-head-text); }
+.tt-zoom-dialog .tt-zoom-cap {
+  background: rgba(255, 255, 255, 0.66);
+  border-color: rgba(24, 28, 38, 0.12);
+  color: var(--tt-meta);
+}
+.tt-zoom-dialog .tt-zoom-close { color: var(--tt-meta) !important; }
+.tt-zoom-dialog .tt-zoom-close:hover {
+  color: var(--tt-name) !important;
+  background: rgba(24, 28, 38, 0.07) !important;
+}
+.tt-zoom-dialog .tt-zoom-toolbar {
+  background: var(--tt-time);
+  border-bottom-color: var(--tt-line);
+}
+.tt-zoom-dialog .tt-zoom-btn {
+  background: var(--tt-slot);
+  color: var(--tt-meta);
+  border-color: var(--tt-line);
+}
+.tt-zoom-dialog .tt-zoom-btn:hover:not(:disabled) {
+  color: var(--tt-name);
+  border-color: var(--brand);
+}
+.tt-zoom-dialog .tt-zoom-btn.primary { color: var(--tt-meta); border-color: var(--tt-line); }
+.tt-zoom-dialog .tt-zoom-btn.primary.on {
+  background: var(--brand-tint);
+  border-color: var(--brand);
+  color: var(--brand-on-tint, var(--brand-deep));
+}
+.tt-zoom-dialog .tt-zoom-week { color: var(--tt-meta); }
+.tt-zoom-dialog .tt-zoom-week b { color: var(--tt-name); }
+.tt-zoom-dialog .tt-zoom-range { color: var(--tt-loc); }
+.tt-zoom-dialog .tt-zoom-legend { color: var(--tt-loc); }
+.tt-zoom-dialog .tt-zoom-legend .lg:not(.lg-all) { display: none; }
+.tt-zoom-dialog .tt-zoom-legend .lg-all { display: inline-flex; }
+.tt-zoom-dialog .tt-zoom-legend i.all { background: var(--brand); }
+.tt-zoom-dialog .tt-zoom-note { color: var(--tt-loc); }
+
 .rail-strip {
   flex: 0 0 44px;
   height: 44px;
@@ -2443,11 +2723,6 @@ select.sel:disabled, input.inp:disabled { color: var(--muted); background: var(-
 .rs-value.muted  { color: var(--muted); }
 .rs-chev { font-size: var(--fs-md); color: var(--ink-2); } /* 行尾 › 位于浅灰行底，--muted 仅 4.26:1 */
 
-/* ---------------- V4.16：主界面「专注时长」卡（柱 + 平均虚线的组合统计图） ----------------
- * 数据源：挂件专注计时 session 落盘（focus:add → focus-days.json）。
- * 配色全部走既有语义令牌，不新增语义色：柱 --brand（常态 fill-opacity .3、高亮 .9）、
- * 平均折线 --warn 虚线、网格 --line-2、数值 --ink-2 / 轴标签 --muted、高亮轴标签 --warn。
- * ⚠️ SVG 内的字号/填充一律走本段 CSS 类（组件禁内联）；字号下限 --fs-micro(11px)。 */
 .fc-wrap { display: flex; flex-direction: column; gap: var(--sp-2); }
 /* 分段控件（.seg）居中：卡片窄，两个选项居中比贴左更接近参考图 */
 .fc-seg { display: flex; justify-content: center; }
@@ -3086,3 +3361,20 @@ select.sel:disabled, input.inp:disabled { color: var(--muted); background: var(-
 @media (prefers-reduced-motion: reduce) {
   .dp-chevron { transition: none; }
 }
+
+/* ---------------- V4.16：主界面「专注时长」卡（柱 + 平均虚线的组合统计图） ----------------
+ * 数据源：挂件专注计时 session 落盘（focus:add → focus-days.json）。
+ * 配色全部走既有语义令牌，不新增语义色：柱 --brand（常态 fill-opacity .3、高亮 .9）、
+ * 平均折线 --warn 虚线、网格 --line-2、数值 --ink-2 / 轴标签 --muted、高亮轴标签 --warn。
+ * ⚠️ SVG 内的字号/填充一律走本段 CSS 类（组件禁内联）；字号下限 --fs-micro(11px)。 */
+
+/* ---------------- V4.17 E1：右栏「单卡视图」迷你头条（.rail-strip） ----------------
+ * 宽 >860px 且高 >600px（App.tsx railMode，matchMedia 861/601）时右栏只显示
+ * 一张全高活跃卡，另两卡折叠为 44px 迷你头条待命：左=语义色圆点+标题，
+ * 右=关键数字+›。视觉与 .card 同族（同圆角 --r-lg、同边框 --line、无阴影），
+ * hover 浅底 --hover-wash，焦点环 2px --brand 走 outline（同 .seg 的取舍：
+ * 不用 box-shadow，避免被底色/投影吞掉）。
+ *  tone 四色：brand --brand / danger --danger / warn --warn-edge（圆点）与
+ *  --warn-fg（数字，比色条深一档保对比度，倒计日 warn 卡同款）/ muted --muted。
+ * ⚠️ 本段必须留在 .fc-wrap 之前：tests/v4-16-focus-card.test.ts 对 .fc-wrap
+ *    及其后内容做「无裸 hex / 无裸 px font-size」扫描，段位错插会假红。 */

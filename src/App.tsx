@@ -944,13 +944,13 @@ const App: React.FC = () => {
         key: 'countdown',
         title: '倒计日',
         value: '今天',
-        tone: next.kind === 'event' ? 'muted' : 'brand'
+        tone: 'brand'
       })
     } else {
-      // V5.7：档位由 lib 统一给出（任务 3 天内紧急 / 7 天内临近）；日子走蓝灰 muted，不红不黄
+      // V5.8：档位由 lib 统一给出（任务 3 天内紧急 / 7 天内临近）；日子与普通卡同色（brand），仍不红不黄
       const tone: RailTone =
         next.kind === 'event'
-          ? 'muted'
+          ? 'brand'
           : next.tier === 'urgent'
             ? 'danger'
             : next.tier === 'warn'
@@ -1195,14 +1195,14 @@ const App: React.FC = () => {
               </Box>
             </Box>
 
-            {/* V5.7：倒计日主卡不再截断/收起，也不抢占等分高度——按内容自适应：
-                flex: 0 1 auto + minHeight 下限；条目少时卡片自然变矮（顺应「有几条显示几条」），
-                条目多时先自然撑高，超过右栏可用高度后自动收缩并在 card-bd 内滚动，
-                专注/前沿两张卡仍按自己的 flex-grow 分得剩余空间。 */}
+            {/* V5.7：倒计日主卡不再截断/收起，不设条数上限；
+                V5.10：用户反馈右栏倒计日卡片与底部头条之间露出大块背景，
+                rail 模式下改为 flex: 1 1 0 撑满右栏剩余高度（条目仍由 card-bd 滚动），
+                窄屏/非 rail 模式保持 0 1 auto 按内容自适应，不强制拉高成空卡。 */}
             <Box
               className="card"
               sx={{
-                flex: '0 1 auto',
+                flex: railMode ? '1 1 0' : '0 1 auto',
                 // 下限随视口收缩；保持标题栏可见，正文超出时在 card-bd 滚动。
                 minHeight: 'clamp(44px, 6vh, 80px)',
                 // V4.17 E1：rail 模式下非活跃卡折叠为头条（见上方专注卡同款注释）
@@ -1226,7 +1226,7 @@ const App: React.FC = () => {
                 </button>
               </Box>
               <Box
-                className="card-bd scroll"
+                className="card-bd scroll cd-body"
                 sx={{ flex: '1 1 auto', minHeight: 0, overflow: 'auto' }}
               >
                 <CountdownSection

@@ -35,6 +35,8 @@ import {
   uiSetPrefs,
   uniToday,
   widgetAutoFit,
+  widgetBeginDrag,
+  widgetEndDrag,
   widgetOpenSettings,
   widgetSetCollapsed,
   widgetSetInputMode
@@ -206,6 +208,53 @@ function App(): JSX.Element | null {
   const holdRef = useRef(false)
   const focusRef = useRef({ total: focusTotalSec, left: focusLeft, active: focusActive })
   focusRef.current = { total: focusTotalSec, left: focusLeft, active: focusActive }
+
+  const dragRef = useRef<{
+    pointerId: number
+    startX: number
+    startY: number
+    dragging: boolean
+    el: HTMLElement
+  } | null>(null)
+
+  // V5.8：整张卡片都可作为拖动面（避开交互控件）；用指针手势 + 主进程逐帧 setPosition，
+  // 不再依赖透明无焦点窗上偶发失效的 -webkit-app-region。
+  const startPointerDrag = (e: React.PointerEvent<HTMLDivElement>, allowRoleButton: boolean): void => {
+    if (e.button !== 0) return
+    const target = e.target as HTMLElement
+    if (!allowRoleButton) {
+      if (target.closest('button, input, textarea, select, a, label, [role="button"], [role="slider"], [role="dialog"], .w53-quick, .w53-dur-pop, .wheel-field')) return
+    }
+    dragRef.current = { pointerId: e.pointerId, startX: e.clientX, startY: e.clientY, dragging: false, el: e.currentTarget }
+  }
+  const movePointerDrag = (e: React.PointerEvent<HTMLDivElement>): void => {
+    const d = dragRef.current
+    if (!d || d.pointerId !== e.pointerId) return
+    if (!d.dragging) {
+      if (Math.hypot(e.clientX - d.startX, e.clientY - d.startY) < 4) return
+      d.dragging = true
+      try {
+        d.el.setPointerCapture(e.pointerId)
+      } catch {
+        /* 指针已释放 */
+      }
+      void widgetBeginDrag().catch(() => undefined)
+    }
+  }
+  const endPointerDrag = (e: React.PointerEvent<HTMLDivElement>): void => {
+    const d = dragRef.current
+    if (!d || d.pointerId !== e.pointerId) return
+    if (d.dragging) {
+      try {
+        d.el.releasePointerCapture(e.pointerId)
+      } catch {
+        /* 已释放 */
+      }
+      void widgetEndDrag().catch(() => undefined)
+    }
+    dragRef.current = null
+  }
+
 
   const load = useCallback(async (): Promise<void> => {
     try {
@@ -457,7 +506,9 @@ function App(): JSX.Element | null {
                 : '待办'
           : '进行中',
         tone,
-        railText: rem.compact
+        railText: entry.startsFuture
+          ? `${entry.row.title} · ${entry.row.startTime}`
+          : `${entry.row.title} · 进行中`
       }
     }
 
@@ -475,7 +526,7 @@ function App(): JSX.Element | null {
         badge:
           seconds <= 600 ? '马上开始' : seconds <= 3600 ? '很快' : seconds < 86_400 ? '稍后' : '待办',
         tone: seconds <= 3600 ? 'accent' : 'muted',
-        railText: rem.compact
+        railText: `${entry.plan.title} · ${entry.startTime}`
       }
     }
 
@@ -508,7 +559,7 @@ function App(): JSX.Element | null {
         // V5.7：只有任务在 3 天内（紧急）用红色；日子一律 muted（蓝灰），不红不黄
         tone: countdown.kind === 'event' ? 'muted' : tier === 'urgent' ? 'danger' : 'accent',
         ticking: false,
-        railText: remain <= 0 ? '今天' : `还有 ${remain} 天`
+        railText: remain <= 0 ? `${countdown.day.name} · 今天` : `${countdown.day.name} · 还有 ${remain} 天`
       }
     } else if (upcoming) {
       hero = heroFromUpcoming(upcoming)
@@ -648,6 +699,13 @@ function App(): JSX.Element | null {
         role="button"
         tabIndex={0}
         aria-label={`展开挂件：${railText}`}
+        onPointerDown={(e) => startPointerDrag(e, true)}
+        onPointerMove={movePointerDrag}
+        onPointerUp={endPointerDrag}
+        onPointerCancel={endPointerDrag}
+        onPointerLeave={() => {
+          if (dragRef.current && !dragRef.current.dragging) dragRef.current = null
+        }}
         onFocus={() => {
           holdRef.current = true
           void widgetAutoFit(undefined, true).catch(() => undefined)
@@ -763,7 +821,16 @@ function App(): JSX.Element | null {
   const heroIsTick = hero?.ticking === true
   return (
     <div ref={rootRef} className={`w53${isDark ? ' is-dark' : ''}`} style={rootStyle}>
-      <div className="w53-card">
+      <div
+        className="w53-card"
+        onPointerDown={(e) => startPointerDrag(e, false)}
+        onPointerMove={movePointerDrag}
+        onPointerUp={endPointerDrag}
+        onPointerCancel={endPointerDrag}
+        onPointerLeave={() => {
+          if (dragRef.current && !dragRef.current.dragging) dragRef.current = null
+        }}
+      >
         <span className="w53-bookmark" aria-hidden="true" />
         <div className="w53-top">
           <div className="w53-date">
@@ -772,13 +839,6 @@ function App(): JSX.Element | null {
             <span className="w53-clock">{formatClock(nowMs)}</span>
           </div>
           <div className="w53-top-actions">
-            {!quick ? (
-              <button type="button" className="w53-icon-btn" aria-label="快捷添加" title="快捷添加" onClick={openQuick}>
-                <Icon>
-                  <path d="M9 3.8v10.4M3.8 9h10.4" />
-                </Icon>
-              </button>
-            ) : null}
             <button type="button" className="w53-icon-btn" aria-label="打开设置" title="打开设置" onClick={() => void widgetOpenSettings('settings', 'widget').catch(() => undefined)}>
               <Icon>
                 <circle cx="9" cy="9" r="2.3" />

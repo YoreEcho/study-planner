@@ -230,67 +230,253 @@ html[data-theme="dark"] .badge.solid,
 html[data-theme="dark"] .badge[data-tone="solid"] { color: var(--dm-on-accent-alt, var(--dm-on-accent, #081018)); }
 html[data-theme="dark"] .tt-zoom-chip.on { color: var(--dm-on-accent, #081018); }
 
-/* 课程表：四类课程块 / 空白格 / 周导航 */
-html[data-theme="dark"] .tt-slot-cell { background: var(--dm-inset); }
-html[data-theme="dark"] .tt-grid .slot {
-  background: var(--dm-surface);
-  color: var(--ink);
+/* 课程表（V5.9 方案 A：石墨中性 + 品牌色点睛）
+   用户确认的设计稿：docs/design/timetable-dark-v59-options.html 的方案 A。
+   深色课表不再用蓝石板/彩虹多彩课程底：空格、表头、时间列回到中性石墨；
+   所有本周课程共用同一块中性卡，只用左侧品牌色竖条点睛；表头今天列染品牌色，
+   表体今天列只淡淡染一点主色；周次不再用橙色，全部用中性文字（均 ≥ 4.5:1）。
+   浅色模式完全不变。 */
+html[data-theme="dark"] .tt-wrap {
+  --tt-cell: #17191F;
+  --tt-head: #20232B;
+  --tt-time: #1B1D24;
+  --tt-line: #292C35;
+  --tt-slot: #252832;
+  --tt-slot-line: rgba(255, 255, 255, 0.075);
+  --tt-slot-shadow: 0 1px 2px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.055);
+  --tt-head-text: #EFF1F6;
+  --tt-date: #9DA4B5;
+  --tt-time-title: #D4D8E2;
+  --tt-time-sub: #8E94A6;
+  --tt-name: #F4F5F9;
+  --tt-meta: #C7CBD7;
+  --tt-teacher: #BEC3D0;
+  --tt-loc: #ABB1C1;
+  --tt-sep: #8E94A6;
+  --tt-off: #1D2028;
+  --tt-off-line: rgba(255, 255, 255, 0.065);
+  --tt-off-bar: #454B59;
+  --tt-off-name: #AFB5C4;
+  --tt-off-meta: #9198AA;
+  --tt-today-head: color-mix(in srgb, var(--brand) 24%, #20232B);
+  --tt-today-cell: color-mix(in srgb, var(--brand) 4.5%, #17191F);
+  --tt-today-text: #FFFFFF;
+  --tt-today-date: #ECEAF8;
 }
-html[data-theme="dark"] .tt-grid .slot.a {
-  background: color-mix(in srgb, var(--brand) 15%, var(--dm-inset));
-  border-left-color: var(--brand);
-  color: var(--ink);
+html[data-theme="dark"] .tt-grid {
+  gap: 1px;
+  background: var(--tt-line);
+  border-color: var(--tt-line);
+  border-radius: 14px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
 }
-html[data-theme="dark"] .tt-grid .slot.b {
-  background: color-mix(in srgb, var(--brand-2) 15%, var(--dm-inset));
-  border-left-color: var(--brand-2);
-  color: var(--ink);
+html[data-theme="dark"] .tt-slot-cell {
+  background: var(--tt-cell);
+  padding: 4px;
 }
-html[data-theme="dark"] .tt-grid .slot.c {
-  background: color-mix(in srgb, var(--brand-accent) 13%, var(--dm-inset));
-  border-left-color: var(--brand-accent);
-  color: var(--ink);
+html[data-theme="dark"] .tt-head-cell {
+  background: var(--tt-head);
+  padding: 8px 2px;
+  gap: 2px;
 }
-html[data-theme="dark"] .tt-grid .slot .s-wkt .wk { color: var(--warn-fg); }
-html[data-theme="dark"] .tt-grid .slot-stack .slot + .slot { border-top-color: rgba(255, 255, 255, 0.16); }
-html[data-theme="dark"] .tt .slot.a b,
-html[data-theme="dark"] .slot.a b { color: var(--brand-on-tint, var(--brand)); }
-/* 今日列头：浅色是 brand-deep → brand 的渐变 + 白字。深色里亮主色（青/粉等）
-   渐变末端配白字只有 ~3:1；改为中性深底 + 少量主色，文字回到 ink / ink-2 令牌。 */
+html[data-theme="dark"] .tt-time-cell {
+  background: var(--tt-time);
+  gap: 3px;
+  padding: 6px 2px;
+}
+html[data-theme="dark"] .tt-head-cell .wd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: var(--tt-head-text);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+html[data-theme="dark"] .tt-head-cell .dt {
+  color: var(--tt-date);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+html[data-theme="dark"] .tt-time-cell .pn { color: var(--tt-time-title); font-weight: 700; }
+html[data-theme="dark"] .tt-time-cell .pt { color: var(--tt-time-sub); font-weight: 500; }
+/* 今天表头：品牌淡染底 + 2px 品牌下划条 + 白色「今天」小胶囊；表体仅整列轻染 4.5% 品牌 */
 html[data-theme="dark"] .tt-head-cell.today {
-  background: linear-gradient(100deg,
-    color-mix(in srgb, var(--brand) 26%, var(--dm-titlebar)) 0%,
-    var(--dm-surface) 100%);
-  color: var(--ink);
+  position: relative;
+  background: var(--tt-today-head);
 }
-html[data-theme="dark"] .tt-head-cell.today .wd { color: var(--ink); }
-html[data-theme="dark"] .tt-head-cell.today .dt { color: var(--ink-2); }
+html[data-theme="dark"] .tt-head-cell.today::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--brand);
+}
+html[data-theme="dark"] .tt-head-cell.today .wd { color: var(--tt-today-text); }
+html[data-theme="dark"] .tt-head-cell.today .dt { color: var(--tt-today-date); }
+html[data-theme="dark"] .tt-head-cell.today .wd::after {
+  content: "今天";
+  display: inline-flex;
+  align-items: center;
+  height: 17px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.17);
+  font-size: 9.5px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #FFFFFF;
+  white-space: nowrap;
+}
+html[data-theme="dark"] .tt-grid[data-today-col="0"] .tt-slot-cell:nth-child(8n+2),
+html[data-theme="dark"] .tt-grid[data-today-col="1"] .tt-slot-cell:nth-child(8n+3),
+html[data-theme="dark"] .tt-grid[data-today-col="2"] .tt-slot-cell:nth-child(8n+4),
+html[data-theme="dark"] .tt-grid[data-today-col="3"] .tt-slot-cell:nth-child(8n+5),
+html[data-theme="dark"] .tt-grid[data-today-col="4"] .tt-slot-cell:nth-child(8n+6),
+html[data-theme="dark"] .tt-grid[data-today-col="5"] .tt-slot-cell:nth-child(8n+7),
+html[data-theme="dark"] .tt-grid[data-today-col="6"] .tt-slot-cell:nth-child(8n+8) {
+  background: var(--tt-today-cell);
+}
+html[data-theme="dark"] .tt-grid .slot-stack { gap: 4px; }
+html[data-theme="dark"] .tt-grid .slot {
+  background: var(--tt-slot);
+  color: var(--tt-name);
+  border: 1px solid var(--tt-slot-line);
+  border-left: 3px solid var(--brand);
+  border-radius: 8px;
+  padding: 6px 8px 5px 10px;
+  gap: 1px;
+  box-shadow: var(--tt-slot-shadow);
+}
+/* 三类课程在深色里统一中性卡 + 品牌竖条：不再按课程类型分紫/粉/蓝底 */
+html[data-theme="dark"] .tt-grid .slot.a,
+html[data-theme="dark"] .tt-grid .slot.b,
+html[data-theme="dark"] .tt-grid .slot.c {
+  background: var(--tt-slot);
+  border-left-color: var(--brand);
+}
+html[data-theme="dark"] .tt-grid .slot .s-name { color: var(--tt-name); font-weight: 700; }
+html[data-theme="dark"] .tt-grid .slot .s-code { color: var(--tt-time-sub); opacity: 1; font-weight: 600; }
+html[data-theme="dark"] .tt-grid .slot .s-wkt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 4px;
+  row-gap: 0;
+  color: var(--tt-meta);
+  opacity: 1;
+}
+html[data-theme="dark"] .tt-grid .slot .s-wkt .wk {
+  color: var(--tt-meta);
+  opacity: 1;
+  font-weight: 500;
+  white-space: nowrap;
+}
+html[data-theme="dark"] .tt-grid .slot .s-wkt .tc {
+  color: var(--tt-teacher);
+  opacity: 1;
+  margin-left: 0;
+  white-space: nowrap;
+}
+html[data-theme="dark"] .tt-grid .slot .s-wkt .tc::before {
+  content: "·";
+  margin-right: 4px;
+  color: var(--tt-sep);
+}
+html[data-theme="dark"] .tt-grid .slot .s-loc { color: var(--tt-loc); opacity: 1; }
+html[data-theme="dark"] .tt-grid .slot-stack .slot + .slot { border-top: 1px solid var(--tt-slot-line); }
+/* 非本周/停课：中性石墨底 + 灰条 + 灰字（无 grayscale / 无低透明），保持 ≥4.5:1 可读 */
+html[data-theme="dark"] .tt-grid .slot.offweek,
+html[data-theme="dark"] .tt-grid .slot.offday {
+  background: var(--tt-off);
+  border-color: var(--tt-off-line);
+  border-left-color: var(--tt-off-bar);
+  color: var(--tt-off-name);
+  box-shadow: none;
+  filter: none;
+  opacity: 1;
+}
+html[data-theme="dark"] .tt-grid .slot.offweek .s-name,
+html[data-theme="dark"] .tt-grid .slot.offday .s-name {
+  color: var(--tt-off-name);
+  font-weight: 600;
+}
+html[data-theme="dark"] .tt-grid .slot.offweek .s-code,
+html[data-theme="dark"] .tt-grid .slot.offday .s-code,
+html[data-theme="dark"] .tt-grid .slot.offweek .s-wkt,
+html[data-theme="dark"] .tt-grid .slot.offday .s-wkt,
+html[data-theme="dark"] .tt-grid .slot.offweek .s-wkt .wk,
+html[data-theme="dark"] .tt-grid .slot.offday .s-wkt .wk,
+html[data-theme="dark"] .tt-grid .slot.offweek .s-wkt .tc,
+html[data-theme="dark"] .tt-grid .slot.offday .s-wkt .tc,
+html[data-theme="dark"] .tt-grid .slot.offweek .s-loc,
+html[data-theme="dark"] .tt-grid .slot.offday .s-loc {
+  color: var(--tt-off-meta);
+}
+html[data-theme="dark"] .tt-grid .slot.offweek .s-wkt .tc::before,
+html[data-theme="dark"] .tt-grid .slot.offday .s-wkt .tc::before { color: var(--tt-off-meta); }
 html[data-theme="dark"] .tt-note .wk-nav button {
-  background: var(--card);
-  color: var(--ink-2);
+  background: var(--tt-slot);
+  color: var(--tt-meta);
+  border-color: var(--tt-line);
+}
+html[data-theme="dark"] .tt-note .wk-nav button:hover:not(:disabled) {
+  color: var(--tt-name);
+  border-color: var(--brand);
 }
 html[data-theme="dark"] .tt-note .wk-nav button.on {
-  background: var(--brand-tint);
-  color: var(--brand-on-tint, var(--brand));
+  background: var(--tt-today-head);
+  border-color: var(--brand);
+  color: var(--tt-today-text);
 }
-html[data-theme="dark"] .tt-zoom-hd {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--brand) 12%, var(--dm-surface)) 0%, var(--dm-surface) 100%);
+/* 放大浮层工具条：与方案 A 同一套石墨/中性配色，去掉旧的蓝精灵渐变 */
+html[data-theme="dark"] .tt-zoom-titlebar {
+  background: #15171D;
+  color: var(--tt-name);
+  border-bottom: 1px solid var(--tt-line);
 }
-html[data-theme="dark"] .tt-zoom-chip,
+html[data-theme="dark"] .tt-zoom-cap {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: var(--tt-meta);
+}
+html[data-theme="dark"] .tt-zoom-close { color: var(--tt-meta) !important; }
+html[data-theme="dark"] .tt-zoom-close:hover {
+  color: var(--tt-name) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+html[data-theme="dark"] .tt-zoom-toolbar {
+  background: var(--tt-time);
+  border-bottom-color: var(--tt-line);
+}
 html[data-theme="dark"] .tt-zoom-btn {
-  background: var(--card);
-  color: var(--ink-2);
+  background: var(--tt-slot);
+  color: var(--tt-meta);
+  border-color: var(--tt-line);
 }
-html[data-theme="dark"] .tt-zoom-chip.on,
-html[data-theme="dark"] .tt-zoom-btn.on {
+html[data-theme="dark"] .tt-zoom-btn:hover:not(:disabled) {
+  color: var(--tt-name);
+  border-color: var(--brand);
+}
+html[data-theme="dark"] .tt-zoom-btn.primary { color: var(--tt-meta); border-color: var(--tt-line); }
+html[data-theme="dark"] .tt-zoom-btn.primary.on {
   background: var(--brand);
   border-color: var(--brand);
   color: var(--dm-on-accent, #081018);
 }
-html[data-theme="dark"] .tt-zoom-weeks { background: var(--dm-inset); }
-html[data-theme="dark"] .tt-zoom-titlebar {
-  background: linear-gradient(120deg, var(--dm-titlebar) 0%, var(--dm-bg) 100%);
-}
+html[data-theme="dark"] .tt-zoom-week { color: var(--tt-meta); }
+html[data-theme="dark"] .tt-zoom-week b { color: var(--tt-name); }
+/* 浮层叠在页面上时，底部图例/脚注会透出一点页面暖色；用 --tt-loc（#ABB1C1）保证
+   在品牌色透出的最亮底色（约 #2F2F2C）上仍 ≥ 5.5:1。 */
+html[data-theme="dark"] .tt-zoom-range { color: var(--tt-loc); }
+html[data-theme="dark"] .tt-zoom-legend { color: var(--tt-loc); }
+html[data-theme="dark"] .tt-zoom-legend .lg:not(.lg-all) { display: none; }
+html[data-theme="dark"] .tt-zoom-legend .lg-all { display: inline-flex; }
+html[data-theme="dark"] .tt-zoom-legend i.all { background: var(--brand); }
+html[data-theme="dark"] .tt-zoom-note { color: var(--tt-loc); }
 
 /* 倒计日 · 方案 C：深色小玻璃片的顶高光减弱，悬停/焦点仍保持可见。 */
 html[data-theme="dark"] .cd-card { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09); }

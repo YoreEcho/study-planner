@@ -589,29 +589,10 @@ function createWidgetWindow(): BrowserWindow {
     // V5.3：程序性 setContentSize/setPosition 也会让部分 Electron 版本发 moved；
     // 自己贴边的那一下 150ms 内直接忽略，避免把 rail→peek 误判成用户拖动。
     if (Date.now() < widgetIgnoreMovedUntil) return
+    // V5.8：自定义拖动期间窗口由主进程逐帧 setPosition，这些 moved 不算最终落点
+    if (widgetDragTimer) return
     try {
-      const prefs = readUiPrefs()
-      const side = normalizeWidgetDock(prefs.widgetDock)
-      const { workArea } = screen.getPrimaryDisplay()
-      const rect = readWidgetWindowRect(win)
-      if (side) {
-        const expected = widgetDockWindowRect(win, prefs, side, widgetDockPeek)
-        if (sameWidgetBounds(rect, expected, 3)) return
-        const nextSide = dockPickSide(rect, workArea)
-        if (nextSide) dockWidgetWindow(win, nextSide, rect, true)
-        else undockWidgetWindow(win, rect)
-        return
-      }
-      // 自由卡片拖到四边附近 → 吸附成 rail；否则保持原 V4.6 的夹回+落盘。
-      const clamped = clampWidgetRect({ ...rect, w: WIDGET_DEFAULT_W }, workArea)
-      const nextSide = dockPickSide(clamped, workArea)
-      if (nextSide) {
-        dockWidgetWindow(win, nextSide, clamped, false)
-        return
-      }
-      // ★ V4.6 拖出屏幕自愈：拖动结束先把窗口夹回工作区，再落盘。
-      snapWidgetIntoWorkArea(win)
-      persistWidgetBounds(win)
+      settleWidgetAfterUserMove(win)
     } finally {
       widgetUserDragging = false
     }
@@ -619,12 +600,14 @@ function createWidgetWindow(): BrowserWindow {
 
   // 隐藏前也落盘一次：程序性移动后若直接隐藏（无moved 事件），位置会丢。
   win.on('hide', () => {
+    stopWidgetDragTimer()
     persistWidgetBounds(win)
     stopWidgetDockWatcher()
     widgetUserDragging = false
   })
 
   win.on('closed', () => {
+    stopWidgetDragTimer()
     stopWidgetDockWatcher()
     widgetDockPeek = false
     widgetDockHold = false
@@ -651,6 +634,47 @@ let widgetDockWatcher: ReturnType<typeof setInterval> | null = null
 let widgetDockEnterTimer: ReturnType<typeof setTimeout> | null = null
 let widgetDockLeaveTimer: ReturnType<typeof setTimeout> | null = null
 let widgetIgnoreMovedUntil = 0
+// V5.8 自定义拖动：透明无焦点窗上 -webkit-app-region 在部分区域不触发原生拖动，
+// 改为渲染层 pointerdown 后逐帧读取全局光标、主进程 setPosition 移动窗口。
+let widgetDragTimer: ReturnType<typeof setInterval> | null = null
+let widgetDragOffset: { x: number; y: number } | null = null
+// V5.8：贴边 rail ⇄ 卡片展开的平滑过渡（主进程按帧插值窗口矩形，避免硬弹）
+const WIDGET_DOCK_ANIM_MS = 200
+let widgetDockAnimTimer: ReturnType<typeof setInterval> | null = null
+
+function stopWidgetDockAnim(): void {
+  if (widgetDockAnimTimer) {
+    clearInterval(widgetDockAnimTimer)
+    widgetDockAnimTimer = null
+  }
+}
+
+/** 用户拖动结束后的统一落点处理（原生 moved 与自定义 pointer 拖动共用）。 */
+function settleWidgetAfterUserMove(win: BrowserWindow): void {
+  const prefs = readUiPrefs()
+  const side = normalizeWidgetDock(prefs.widgetDock)
+  const cursor = screen.getCursorScreenPoint()
+  const { workArea } = screen.getDisplayNearestPoint(cursor)
+  const rect = readWidgetWindowRect(win)
+  if (side) {
+    const expected = widgetDockWindowRect(win, prefs, side, widgetDockPeek)
+    if (sameWidgetBounds(rect, expected, 3)) return
+    const nextSide = dockPickSide(rect, workArea)
+    if (nextSide) dockWidgetWindow(win, nextSide, rect, true)
+    else undockWidgetWindow(win, rect)
+    return
+  }
+  // 自由卡片拖到四边附近 → 吸附成 rail；否则保持原 V4.6 的夹回+落盘。
+  const clamped = clampWidgetRect({ ...rect, w: WIDGET_DEFAULT_W }, workArea)
+  const nextSide = dockPickSide(clamped, workArea)
+  if (nextSide) {
+    dockWidgetWindow(win, nextSide, clamped, false)
+    return
+  }
+  // ★ V4.6 拖出屏幕自愈：拖动结束先把窗口夹回工作区，再落盘。
+  snapWidgetIntoWorkArea(win)
+  persistWidgetBounds(win)
+}
 
 /**
  * 按持久化偏好定位挂件窗口（越界自动回落默认位）。
@@ -700,6 +724,7 @@ function applyWidgetBounds(win: BrowserWindow): void {
  * 而 contentSize 通道严格互逆，天然收敛 —— 这不是打补丁，是让反馈环在数学上不存在。
  */
 function applyWidgetRect(win: BrowserWindow, target: WidgetBounds): void {
+  stopWidgetDockAnim()
   // ★★ V4.6 最终防线：任何来源的目标矩形都先夹回「目标所在显示器」的工作区 ━━
   //   resolveWidgetBounds 已对恢复位做了主屏校验，但 autoFit / setCollapsed 传来的
   //   x 是窗口当前位置（可能已被拖到屏外），这里统一兜底「落窗必可见」。
@@ -836,12 +861,68 @@ function widgetDockWindowRect(
 
 function applyWidgetDockRect(win: BrowserWindow, rect: WidgetBounds): void {
   if (win.isDestroyed()) return
+  stopWidgetDockAnim()
   // rail 只有 42px 宽/高，必须先把旧的最小尺寸 260×180 放开，否则 setContentSize 会被 Window 的
   // 最小尺寸约束夹回 260px 宽，rail 就变成一块大空白；回归自由卡片时 applyWidgetRect 会恢复旧下限。
   win.setMinimumSize(WIDGET_DOCK_RAIL, WIDGET_DOCK_RAIL)
   win.setContentSize(Math.max(1, Math.round(rect.w)), Math.max(1, Math.round(rect.h)))
   win.setPosition(Math.round(rect.x), Math.round(rect.y))
   widgetIgnoreMovedUntil = Date.now() + 160
+}
+
+/**
+ * V5.8：把窗口从当前矩形缓动到目标矩形（rail ⇄ peek）。
+ * 注意不能用 setBounds：Windows 透明窗有 1px 不可见边框，setBounds 会与
+ * readWidgetWindowRect 的 contentSize 口径错位；继续走 setContentSize + setPosition。
+ */
+function animateWidgetDockRect(win: BrowserWindow, target: WidgetBounds, durationMs = WIDGET_DOCK_ANIM_MS): void {
+  if (win.isDestroyed()) return
+  stopWidgetDockAnim()
+  const from = readWidgetWindowRect(win)
+  if (sameWidgetBounds(from, target, 1)) {
+    applyWidgetDockRect(win, target)
+    return
+  }
+  win.setMinimumSize(WIDGET_DOCK_RAIL, WIDGET_DOCK_RAIL)
+  const startedAt = Date.now()
+  const timer = setInterval(() => {
+    const w = widgetWindow
+    if (!w || w.isDestroyed() || widgetDockAnimTimer !== timer) {
+      clearInterval(timer)
+      if (widgetDockAnimTimer === timer) widgetDockAnimTimer = null
+      return
+    }
+    const progress = Math.min(1, (Date.now() - startedAt) / durationMs)
+    const eased = 1 - Math.pow(1 - progress, 3)
+    const ww = Math.max(1, Math.round(from.w + (target.w - from.w) * eased))
+    const hh = Math.max(1, Math.round(from.h + (target.h - from.h) * eased))
+    const xx = Math.round(from.x + (target.x - from.x) * eased)
+    const yy = Math.round(from.y + (target.y - from.y) * eased)
+    w.setContentSize(ww, hh)
+    w.setPosition(xx, yy)
+    widgetIgnoreMovedUntil = Date.now() + 160
+    if (progress >= 1) {
+      clearInterval(timer)
+      if (widgetDockAnimTimer === timer) widgetDockAnimTimer = null
+      // 动画期间内容高度可能变化（ResizeObserver 在上报），结束前按当前偏好重算最终矩形
+      const p = readUiPrefs()
+      const s = normalizeWidgetDock(p.widgetDock)
+      applyWidgetDockRect(w, s ? widgetDockWindowRect(w, p, s, widgetDockPeek) : target)
+    }
+  }, 16)
+  widgetDockAnimTimer = timer
+  widgetIgnoreMovedUntil = Date.now() + durationMs + 160
+}
+
+/** playwright/probe 与主进程共用：切换 peek 态并带动画与布局广播。 */
+function transitionWidgetDockPeek(
+  win: BrowserWindow,
+  prefs: ReturnType<typeof readUiPrefs>,
+  side: WidgetDockSide,
+  peek: boolean
+): void {
+  animateWidgetDockRect(win, widgetDockWindowRect(win, prefs, side, peek))
+  sendWidgetLayout(win)
 }
 
 function clearWidgetDockHoverTimers(): void {
@@ -856,6 +937,7 @@ function clearWidgetDockHoverTimers(): void {
 }
 
 function stopWidgetDockWatcher(): void {
+  stopWidgetDockAnim()
   clearWidgetDockHoverTimers()
   if (widgetDockWatcher) {
     clearInterval(widgetDockWatcher)
@@ -889,13 +971,14 @@ function setWidgetDockPeek(win: BrowserWindow, peek: boolean): void {
   }
   clearWidgetDockHoverTimers()
   widgetDockPeek = peek
-  applyWidgetDockRect(win, widgetDockWindowRect(win, prefs, side, peek))
-  sendWidgetLayout(win)
+  transitionWidgetDockPeek(win, prefs, side, peek)
 }
 
 function checkWidgetDockHover(): void {
   const win = widgetWindow
   if (!win || win.isDestroyed() || !win.isVisible()) return
+  // 过渡动画进行中先不参与悬停判定，避免读到中间矩形误触发下一次展开/收起
+  if (widgetDockAnimTimer) return
   const prefs = readUiPrefs()
   const side = normalizeWidgetDock(prefs.widgetDock)
   if (!side) {
@@ -932,8 +1015,7 @@ function checkWidgetDockHover(): void {
         widgetDockPeek = false
         const s = normalizeWidgetDock(p.widgetDock)
         if (s) {
-          applyWidgetDockRect(w, widgetDockWindowRect(w, p, s, false))
-          sendWidgetLayout(w)
+          transitionWidgetDockPeek(w, p, s, false)
         }
       }, WIDGET_DOCK_LEAVE_MS)
     }
@@ -1023,6 +1105,70 @@ function setWidgetDockHold(hold: boolean): void {
   }
 }
 
+function stopWidgetDragTimer(): void {
+  if (widgetDragTimer) {
+    clearInterval(widgetDragTimer)
+    widgetDragTimer = null
+  }
+  widgetDragOffset = null
+}
+
+/**
+ * V5.8 自定义拖动开始：由渲染层在指针移动超过阈值后调用。
+ * 若当前是贴边 rail，先展开成卡片并把悬停保持打开，避免 watcher 在拖动中把它收起；
+ * 之后每 16ms 按全局光标位移 setPosition，彻底绕开 -webkit-app-region 的区域失效。
+ */
+function beginWidgetDrag(): void {
+  const win = widgetWindow
+  if (!win || win.isDestroyed()) return
+  stopWidgetDragTimer()
+  const prefs = readUiPrefs()
+  const side = normalizeWidgetDock(prefs.widgetDock)
+  clearWidgetDockHoverTimers()
+  widgetUserDragging = true
+  widgetDockHold = Boolean(side)
+  if (side && !widgetDockPeek) {
+    widgetDockPeek = true
+    applyWidgetDockRect(win, widgetDockWindowRect(win, prefs, side, true))
+    sendWidgetLayout(win)
+  }
+  const cursor = screen.getCursorScreenPoint()
+  const [wx, wy] = win.getPosition()
+  widgetDragOffset = { x: cursor.x - wx, y: cursor.y - wy }
+  widgetIgnoreMovedUntil = Date.now() + 10 * 60 * 1000
+  widgetDragTimer = setInterval(() => {
+    const w = widgetWindow
+    if (!w || w.isDestroyed() || !widgetDragOffset) {
+      stopWidgetDragTimer()
+      return
+    }
+    const c = screen.getCursorScreenPoint()
+    w.setPosition(Math.round(c.x - widgetDragOffset.x), Math.round(c.y - widgetDragOffset.y))
+  }, 16)
+}
+
+/** V5.8 自定义拖动结束：停表、清除抑制标记，并复用统一的贴边/吸附/落盘逻辑。 */
+function endWidgetDrag(): void {
+  const wasDragging = widgetDragTimer !== null
+  stopWidgetDragTimer()
+  const win = widgetWindow
+  widgetDockHold = false
+  if (!win || win.isDestroyed() || !wasDragging) {
+    widgetUserDragging = false
+    widgetIgnoreMovedUntil = 0
+    return
+  }
+  widgetUserDragging = false
+  widgetIgnoreMovedUntil = 0
+  try {
+    settleWidgetAfterUserMove(win)
+  } finally {
+    widgetDockHold = false
+    // 吞掉 setPosition 尾部异步到达的 moved，避免同一落点重复结算
+    widgetIgnoreMovedUntil = Date.now() + 160
+  }
+}
+
 /**
  * ★★ V4.12 新增：**只读**获取挂件窗口，绝不创建。
  *
@@ -1092,6 +1238,9 @@ export interface WidgetOps {
   autoFit: (contentH?: number) => void
   /** V5.3：停靠悬停保持（专注运行/输入态/轮盘展开时不让 peek 自动收起） */
   setDockHold?: (hold: boolean) => void
+  /** V5.8：自定义拖动（渲染层指针手势 → 主进程逐帧 setPosition） */
+  beginDrag?: () => void
+  endDrag?: () => void
 }
 
 function createWidgetOps(): WidgetOps {
@@ -1175,6 +1324,7 @@ function createWidgetOps(): WidgetOps {
       const prefs = readUiPrefs()
       // 先清空持久化值 → resolveWidgetBounds 必然走「默认位置」分支
       writeUiPrefs({ ...prefs, widgetPos: null, widgetDock: null })
+      stopWidgetDragTimer()
       stopWidgetDockWatcher()
       widgetDockPeek = false
       widgetDockHold = false
@@ -1228,6 +1378,8 @@ function createWidgetOps(): WidgetOps {
       }
     },
     setDockHold: (hold: boolean) => setWidgetDockHold(hold),
+    beginDrag: () => beginWidgetDrag(),
+    endDrag: () => endWidgetDrag(),
     autoFit: (contentH?: number) => {
       const win = ensureWidgetWindow(false)
       if (!win || win.isDestroyed()) return
@@ -1238,7 +1390,7 @@ function createWidgetOps(): WidgetOps {
           widgetContentH = contentH
         }
         if (widgetDockPeek) {
-          applyWidgetDockRect(win, widgetDockWindowRect(win, prefs, dockSide, true))
+          if (!widgetDockAnimTimer) applyWidgetDockRect(win, widgetDockWindowRect(win, prefs, dockSide, true))
         }
         return
       }

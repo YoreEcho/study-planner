@@ -56,11 +56,11 @@ const INVOKE_CHANNELS = [
 ] as const
 
 /**
- * V3 新增 invoke 通道（共 59 项：院校 uni:* 14 + 学期 term:* 2 + 开机自启 app:* 2
+ * V3 新增 invoke 通道（共 61 项：院校 uni:* 14 + 学期 term:* 2 + 开机自启 app:* 2
  * + 窗口控制 4 + UI 偏好 2 + 自定义图片目录 app:* 1 + 打赏标记 app:consumeInstallDonateFlag 1
  * + 节假日 holiday:* 3
  * + 专业 disc:* 3 + 新增院校 uni:* 1 +裁切工具 cropper:* 3 + 院校管理 uni:* 2
- * + 桌面挂件 widget:* 10 + 专注统计 focus:* 2 + 软科三榜同步 ranking:* 2
+ * + 桌面挂件 widget:* 12（V5.8 自定义拖动 begin/endDrag）+ 专注统计 focus:* 2 + 软科三榜同步 ranking:* 2
  * + 在线更新 online:* 6 + 系统明暗 theme:getSystem 1）。
  * ⚠️ 数量并非无人看守：tests/qa/qa-v4-ipc-disc.test.ts 与 tests/ui/focus-card.test.ts
  *   都对它做硬断言（追加通道必须同步改这两处的期望数），本注释与实际数组要一起改。
@@ -138,6 +138,9 @@ const V3_INVOKE_CHANNELS = [
   'widget:notifyRefresh',
   // 模块勾选变化后请求窗口贴合内容高度（三模块全关时不留一大块空白）
   'widget:autoFit',
+  // V5.8：自定义拖动起止（把指针位移交给主进程逐帧 setPosition，规避 app-region 失效）
+  'widget:beginDrag',
+  'widget:endDrag',
   // V4.16：专注时长统计（挂件专注计时 session 落盘 / 主界面拉全表）。
   // focus:add 落盘成功后广播 data:updated，主界面 refreshAll 重拉即刷新图表。
   'focus:add',

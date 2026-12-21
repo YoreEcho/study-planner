@@ -1,0 +1,274 @@
+﻿{
+    "generatedAt":  "2026-12-21T21:00:35",
+    "app":  "study-planner V5.9 dark timetable scheme A",
+    "probe":  "isolated userData, built dist, real profile copy",
+    "viewport":  {
+                     "w":  1180,
+                     "h":  762
+                 },
+    "errors":  [
+
+               ],
+    "runs":  [
+                 {
+                     "name":  "yellow",
+                     "brand":  "#d9bb66",
+                     "minContrast":  5.56,
+                     "lowContrastCount":  0,
+                     "auditedTexts":  216,
+                     "slots":  36,
+                     "offweek":  10,
+                     "zoomOpen":  1,
+                     "keyBg":  {
+                                   "grid":  [
+                                                41,
+                                                44,
+                                                53
+                                            ],
+                                   "cell":  [
+                                                32,
+                                                32,
+                                                34
+                                            ],
+                                   "head":  [
+                                                32,
+                                                35,
+                                                43
+                                            ],
+                                   "time":  [
+                                                27,
+                                                29,
+                                                36
+                                            ],
+                                   "a":  [
+                                             37,
+                                             40,
+                                             50
+                                         ],
+                                   "b":  [
+                                             37,
+                                             40,
+                                             50
+                                         ],
+                                   "c":  [
+                                             37,
+                                             40,
+                                             50
+                                         ],
+                                   "offweek":  [
+                                                   29,
+                                                   32,
+                                                   40
+                                               ]
+                               }
+                 },
+                 {
+                     "name":  "pink",
+                     "brand":  "#de7ca7",
+                     "minContrast":  5.56,
+                     "lowContrastCount":  0,
+                     "auditedTexts":  216,
+                     "slots":  36,
+                     "offweek":  10,
+                     "zoomOpen":  1,
+                     "keyBg":  {
+                                   "grid":  [
+                                                41,
+                                                44,
+                                                53
+                                            ],
+                                   "cell":  [
+                                                32,
+                                                29,
+                                                37
+                                            ],
+                                   "head":  [
+                                                32,
+                                                35,
+                                                43
+                                            ],
+                                   "time":  [
+                                                27,
+                                                29,
+                                                36
+                                            ],
+                                   "a":  [
+                                             37,
+                                             40,
+                                             50
+                                         ],
+                                   "b":  [
+                                             37,
+                                             40,
+                                             50
+                                         ],
+                                   "c":  [
+                                             37,
+                                             40,
+                                             50
+                                         ],
+                                   "offweek":  [
+                                                   29,
+                                                   32,
+                                                   40
+                                               ]
+                               }
+                 },
+                 {
+                     "name":  "cyan",
+                     "brand":  "#4fc5d3",
+                     "minContrast":  5.56,
+                     "lowContrastCount":  0,
+                     "auditedTexts":  216,
+                     "slots":  36,
+                     "offweek":  10,
+                     "zoomOpen":  1,
+                     "keyBg":  {
+                                   "grid":  [
+                                                41,
+                                                44,
+                                                53
+                                            ],
+                                   "cell":  [
+                                                26,
+                                                33,
+                                                39
+                                            ],
+                                   "head":  [
+                                                32,
+                                                35,
+                                                43
+                                            ],
+                                   "time":  [
+                                                27,
+                                                29,
+                                                36
+                                            ],
+                                   "a":  [
+                                             37,
+                                             40,
+                                             50
+                                         ],
+                                   "b":  [
+                                             37,
+                                             40,
+                                             50
+                                         ],
+                                   "c":  [
+                                             37,
+                                             40,
+                                             50
+                                         ],
+                                   "offweek":  [
+                                                   29,
+                                                   32,
+                                                   40
+                                               ]
+                               }
+                 },
+                 {
+                     "name":  "purple",
+                     "brand":  "#b181df",
+                     "minContrast":  5.56,
+                     "lowContrastCount":  0,
+                     "auditedTexts":  216,
+                     "slots":  36,
+                     "offweek":  10,
+                     "zoomOpen":  1,
+                     "keyBg":  {
+                                   "grid":  [
+                                                41,
+                                                44,
+                                                53
+                                            ],
+                                   "cell":  [
+                                                30,
+                                                30,
+                                                40
+                                            ],
+                                   "head":  [
+                                                32,
+                                                35,
+                                                43
+                                            ],
+                                   "time":  [
+                                                27,
+                                                29,
+                                                36
+                                            ],
+                                   "a":  [
+                                             37,
+                                             40,
+                                             50
+                                         ],
+                                   "b":  [
+                                             37,
+                                             40,
+                                             50
+                                         ],
+                                   "c":  [
+                                             37,
+                                             40,
+                                             50
+                                         ],
+                                   "offweek":  [
+                                                   29,
+                                                   32,
+                                                   40
+                                               ]
+                               }
+                 },
+                 {
+                     "name":  "red",
+                     "brand":  "#dd787c",
+                     "minContrast":  5.56,
+                     "lowContrastCount":  0,
+                     "auditedTexts":  216,
+                     "slots":  36,
+                     "offweek":  10,
+                     "zoomOpen":  1,
+                     "keyBg":  {
+                                   "grid":  [
+                                                41,
+                                                44,
+                                                53
+                                            ],
+                                   "cell":  [
+                                                32,
+                                                29,
+                                                35
+                                            ],
+                                   "head":  [
+                                                32,
+                                                35,
+                                                43
+                                            ],
+                                   "time":  [
+                                                27,
+                                                29,
+                                                36
+                                            ],
+                                   "a":  [
+                                             37,
+                                             40,
+                                             50
+                                         ],
+                                   "b":  [
+                                             37,
+                                             40,
+                                             50
+                                         ],
+                                   "c":  [
+                                             37,
+                                             40,
+                                             50
+                                         ],
+                                   "offweek":  [
+                                                   29,
+                                                   32,
+                                                   40
+                                               ]
+                               }
+                 }
+             ]
+}

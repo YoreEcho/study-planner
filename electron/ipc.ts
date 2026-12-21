@@ -185,6 +185,9 @@ export interface IpcDeps {
     autoFit: (contentH?: number) => void
     /** V5.3：停靠悬停保持（可选；旧测试桩未提供时按默认不保持处理） */
     setDockHold?: (hold: boolean) => void
+    /** V5.8：自定义拖动起止（可选；旧测试桩未提供时为空操作） */
+    beginDrag?: () => void
+    endDrag?: () => void
   }
   /** V2：tessdata 目录（dev=assets/tessdata；prod=resources/tessdata） */
   getTessdataPath: () => string
@@ -942,6 +945,14 @@ export function registerIpcHandlers(deps: IpcDeps): void {
   handle('widget:setInputMode', (raw: unknown): void => {
     const { enabled } = requireObject<{ enabled: boolean }>(raw, 'enabled')
     widgetOps.setInputMode(Boolean(enabled))
+  })
+
+  // V5.8：自定义拖动起止（渲染层指针手势跨过阈值 → begin；pointerup/cancel → end）
+  handle('widget:beginDrag', (): void => {
+    widgetOps.beginDrag?.()
+  })
+  handle('widget:endDrag', (): void => {
+    widgetOps.endDrag?.()
   })
 
   /**

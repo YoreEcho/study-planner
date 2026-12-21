@@ -436,6 +436,10 @@ export const widgetNotifyRefresh = (): Promise<void> => invokeTyped<void>('widge
 export const widgetAutoFit = (contentH?: number, holdDock?: boolean): Promise<void> =>
   invokeTyped<void>('widget:autoFit', { contentH, holdDock })
 
+/** V5.8：开始/结束自定义挂件拖动（主进程按全局光标逐帧移动窗口）。 */
+export const widgetBeginDrag = (): Promise<void> => invokeTyped<void>('widget:beginDrag')
+export const widgetEndDrag = (): Promise<void> => invokeTyped<void>('widget:endDrag')
+
 /**
  * 订阅「数据变更 → 重拉」（M→R：widget:refresh）。
  * V5.3：payload 可选携带 `{ dock, peek }`，停靠布局变化时也会走这条既有通道，

@@ -4,7 +4,7 @@
  * ① 去掉上限：不再固定最多 4 条 / 不收起，有几条显示几条；
  * ② 卡片随内容自适应高度，超出右栏再由 .card-bd 滚动（见 ui-prefs / right-rail 静态护栏）；
  * ③ 临近/紧急收紧：任务 ≤3 天紧急（红）、4–7 天临近（黄/橙）、>7 天充裕；
- * ④ 生日、寒假等生活日子（kind=event）不参与红黄警示，统一走蓝灰 muted。
+ * ④ 生日、寒假等生活日子（kind=event）不参与红黄警示，与普通卡片同用学校主色（不再蓝灰）。
  */
 import fs from 'node:fs'
 import path from 'node:path'
@@ -171,19 +171,24 @@ describe('V5.7 组件/样式静态契约', () => {
     expect(component).toContain('daysUpdate(')
   })
 
-  it('倒计日卡片 CSS：自适应 min-height:0、奇数末卡跨双列、日子蓝灰', () => {
+  it('倒计日卡片 CSS：自适应 min-height:0、奇数末卡跨双列、日子与普通卡片同色', () => {
     const cardRule = v3Css.match(/\.cd-card\s*\{[^}]*\}/)![0]
     expect(cardRule).toContain('min-height: 0')
     expect(v3Css).toMatch(/\.cd-wrap\s*>\s*\.cd-card:last-child:nth-child\(odd\)\s*\{[^}]*grid-column: 1 \/ -1/)
-    expect(v3Css).toMatch(/\.cd-card\.event\s*\{[^}]*var\(--event\)/)
-    expect(v3Css).toMatch(/\.cd-wrap\s*\{[^}]*grid-auto-rows:\s*auto/)
+    const eventRule = v3Css.match(/\.cd-card\.event\s*\{[^}]*\}/)![0]
+    expect(eventRule).toContain('var(--brand)')
+    expect(eventRule).not.toContain('var(--event)')
+    // V5.10：右栏外卡铺满，但内部小卡统一固定高度（不随条目数拉伸）；默认 116px，rail 80px
+    expect(v3Css).toMatch(/\.cd-wrap\s*\{[^}]*grid-auto-rows:\s*116px/)
+    expect(v3Css).toMatch(/\.cd-wrap\s*\{[^}]*flex:\s*0 0 auto/)
   })
 
-  it('App 右栏：倒计日不再 flex:1 1 0 强制等分；头条仍只取前 5 条', () => {
+  it('App 右栏：V5.10 rail 态倒计日铺满剩余高度、非 rail 态仍按内容自适应；头条仍只取前 5 条', () => {
     expect(app).toContain('buildCountdownItems(days, today, 5)[0]')
-    expect(app).toContain("flex: '0 1 auto'")
-    // 生活日子今天/非今天均 muted，不红不黄
+    expect(app).toContain("flex: railMode ? '1 1 0' : '0 1 auto'")
+    expect(app).toContain('card-bd scroll cd-body')
+    // 生活日子今天/非今天均 brand（与普通卡片同色），仍不红不黄
     expect(app).toContain("next.kind === 'event'")
-    expect(app).toMatch(/next\.kind === 'event'\s*\?\s*'muted'/)
+    expect(app).toMatch(/next\.kind === 'event'\s*\?\s*'brand'/)
   })
 })

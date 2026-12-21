@@ -18,11 +18,46 @@
 import React, { useMemo } from 'react'
 import type { CourseEntry, HolidayDay, PeriodMapping, Weekday } from '../../types'
 import { buildRows, rowIndexForCourse, slotTierClass } from '../../lib/timetableRows'
-import { formatMonthDay, resolveWeekSet, weekInSet } from '../../lib/termWeek'
+import { formatMonthDay, resolveWeekSet, weekInSet, type WeekSetResult } from '../../lib/termWeek'
 import { holidayOf, isSchoolOff, matchWeekday } from '../../lib/holiday'
 
 /** 表头星期标签（周一 … 周日） */
 export const WEEKDAY_LABELS: readonly string[] = ['周一', '周二', '周三', '周四', '周五', '周六', '周日']
+
+/**
+ * 课表内的周次短文案（V5.9 方案 A）：把教务原文的枚举/单双周压缩成易读的
+ * 「单周 1–15周」「1–16周」等；无法解析的原文原样返回，绝不丢信息。
+ * 仅用于界面显示；标题 tooltip / 数据里仍保留 weeksRaw 原文。
+ */
+export function formatWeeksShort(weeksRaw: string | undefined | null, totalWeeks: number): string {
+  const original = (weeksRaw ?? '').trim()
+  if (original === '') return ''
+  const parsed: WeekSetResult = resolveWeekSet(original, totalWeeks)
+  if (parsed.kind === 'unknown') return original
+  if (parsed.kind === 'range') {
+    let start = parsed.start
+    let end = parsed.end
+    if (parsed.step === 1 || parsed.step === 2) {
+      const wantOdd = parsed.step === 1
+      while (start <= parsed.end && (start % 2 === 1) !== wantOdd) start += 1
+      while (end >= parsed.start && (end % 2 === 1) !== wantOdd) end -= 1
+      if (start > end) return original
+      const label = parsed.step === 1 ? '单周' : '双周'
+      return start === end ? `${label} ${start}周` : `${label} ${start}–${end}周`
+    }
+    return start === end ? `${start}周` : `${start}–${end}周`
+  }
+  const weeks = parsed.weeks
+  if (weeks.length === 1) return `${weeks[0]}周`
+  const gap = weeks[1] - weeks[0]
+  const arithmetic = weeks.every((w, i) => i === 0 || w - weeks[i - 1] === gap)
+  if (gap === 1) return `${weeks[0]}–${weeks[weeks.length - 1]}周`
+  if (gap === 2 && arithmetic) {
+    const label = weeks[0] % 2 === 1 ? '单周' : '双周'
+    return `${label} ${weeks[0]}–${weeks[weeks.length - 1]}周`
+  }
+  return `${weeks.join('、')}周`
+}
 
 export interface TimetableMatrixProps {
   /** 全量课程（含各周次；是否本周由本组件现算） */
@@ -122,6 +157,7 @@ const TimetableMatrix: React.FC<TimetableMatrixProps> = ({
       role="table"
       aria-label={ariaLabel ?? '课程表'}
       style={{ gridTemplateRows: rowRule }}
+      {...(todayColIndex >= 0 ? { 'data-today-col': String(todayColIndex) } : {})}
     >
       {/* ---------- 表头行（auto）：星期 + 日期两行 ---------- */}
       <div className="tt-head-cell" role="columnheader" />
@@ -184,7 +220,7 @@ const TimetableMatrix: React.FC<TimetableMatrixProps> = ({
                       {c.periodRaw ? <div className="s-code">{c.periodRaw}</div> : null}
                       <div className="s-name">{c.courseName}</div>
                       <div className="s-wkt">
-                        {c.weeksRaw ? <span className="wk">{c.weeksRaw}</span> : null}
+                        {c.weeksRaw ? <span className="wk">{formatWeeksShort(c.weeksRaw, totalWeeks)}</span> : null}
                         {c.teacher ? <span className="tc">{c.teacher}</span> : null}
                       </div>
                       {c.location ? <div className="s-loc">{c.location}</div> : null}
