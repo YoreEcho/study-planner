@@ -41,7 +41,7 @@
     "xlsx": "^0.18.5"
   },
   "devDependencies": {
-    "@playwright/test": "^1.66.0",
+    "@playwright/test": "^1.66.1",
     "@tesseract.js-data/chi_sim": "^1.0.0",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
