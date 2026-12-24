@@ -51,7 +51,7 @@
     "cross-env": "^10.1.0",
     "electron": "^45.7.0",
     "electron-builder": "^25.1.8",
-    "esbuild": "^0.24.0",
+    "esbuild": "^0.28.2",
     "png-to-ico": "^2.1.0",
     "typescript": "^7.0.2",
     "vite": "^5.4.8",
