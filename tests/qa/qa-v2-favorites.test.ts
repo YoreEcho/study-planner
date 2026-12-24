@@ -50,10 +50,10 @@ describe('QA-V2-favorites 幂等交错操作', () => {
     expect(store.readFavorites().map((f) => f.quoteId)).toEqual([3, 1, 2])
   })
 
-  it('边界 quoteId：库首 1 与库末 306 均可收藏', () => {
-    store.addFavorite(306)
+  it('边界 quoteId：库首 1 与库末 333 均可收藏', () => {
+    store.addFavorite(333)
     store.addFavorite(1)
-    expect(store.readFavorites().map((f) => f.quoteId)).toEqual([306, 1])
+    expect(store.readFavorites().map((f) => f.quoteId)).toEqual([333, 1])
   })
 })
 

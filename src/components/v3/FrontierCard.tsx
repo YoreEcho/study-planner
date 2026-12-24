@@ -19,6 +19,7 @@
  */
 import React from 'react'
 import Box from '@mui/material/Box'
+import { useElasticHighlight } from '../../lib/useElasticHighlight'
 import type { FieldDirection, FrontierUpdate } from '../../types'
 import { uniOpenLink } from '../../ipc'
 import FieldDirectionCard from './FieldDirectionCard'
@@ -62,6 +63,8 @@ const FrontierCard: React.FC<FrontierCardProps> = ({
   freshness
 }) => {
   const stale = Boolean(freshness?.stale)
+  const viewIndex = view === 'updates' ? 0 : 1
+  const { rootRef, pillRef, itemRefs } = useElasticHighlight<HTMLDivElement>(viewIndex, 2)
 
   return (
     <Box className="fr-wrap">
@@ -74,9 +77,11 @@ const FrontierCard: React.FC<FrontierCardProps> = ({
           Roving Tabindex —— 读屏用户会以为进入了标签页，但语义是断的。
           两个视图只是同一张卡里的内容切换，不是页面级标签页，改用带名称的 group +
           原生 button + aria-pressed：Enter/Space 由原生按钮提供，读屏能读出「已按下」。 */}
-      <Box className="seg fr-seg" role="group" aria-label="前沿内容视图">
+      <Box ref={rootRef} className="seg fr-seg" role="group" aria-label="前沿内容视图">
+        <div ref={pillRef} className="seg-pill" aria-hidden="true" />
         <button
           type="button"
+          ref={(el) => { itemRefs.current[0] = el }}
           aria-pressed={view === 'updates'}
           className={view === 'updates' ? 'on' : ''}
           onClick={() => onViewChange('updates')}
@@ -85,6 +90,7 @@ const FrontierCard: React.FC<FrontierCardProps> = ({
         </button>
         <button
           type="button"
+          ref={(el) => { itemRefs.current[1] = el }}
           aria-pressed={view === 'directions'}
           className={view === 'directions' ? 'on' : ''}
           onClick={() => onViewChange('directions')}

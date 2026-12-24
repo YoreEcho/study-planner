@@ -288,17 +288,16 @@ describe('QA-V4 0810 与 legacy 库的同源性', () => {
     const ids0810 = (LIBS.get('0810')!.universities as University[]).map((u) => u.id)
     const headLegacy = (legacy.universities as University[]).slice(0, 20).map((u) => u.id)
 
-    // 2026-10-02 放宽到 20 后，0810 是按证据库重算的清单：legacy 里的中国科学院大学、
-    // 北京大学两所在 0810 的 phase1.schools 里没有（证据库 0810 名单与 universities-0810.json 逐条对齐），
-    // 属「本轮未入选」而非数据丢失，这里显式锁住这条差异，避免日后被误读成缺数据。
-    expect(headLegacy.filter((id) => !ids0810.includes(id))).toEqual(['ucas'])
+    // 2026-10-02 放宽到 20 后，0810 是按证据库重算的清单：legacy 里的中国科学院大学（ucas）、
+    // 国防科技大学（nudt，V6 40 人上限回缩按军队院校剔除）在 0810 的 phase1.schools 里没有
+    //（证据库 0810 名单与 universities-0810.json 逐条对齐），属「本轮未入选」而非数据丢失。
+    expect(headLegacy.filter((id) => !ids0810.includes(id))).toEqual(['nudt', 'ucas'])
 
     const commonIn0810 = ids0810.filter((id) => headLegacy.includes(id))
     const commonInLegacy = headLegacy.filter((id) => ids0810.includes(id))
-    expect(commonIn0810).toHaveLength(19)
-    const IN_0810_BEFORE_THIS_ROUND = ['tsinghua', 'bupt', 'sjtu', 'uestc', 'xidian', 'nudt', 'bjtu', 'seu', 'bit', 'hit', 'beihang', 'zju', 'ustc', 'hust', 'njupt', 'whu', 'tju', 'sysu']
-    expect(commonIn0810.filter((id) => IN_0810_BEFORE_THIS_ROUND.includes(id))).toEqual(
-      commonInLegacy.filter((id) => IN_0810_BEFORE_THIS_ROUND.includes(id))
-    )
+    expect(commonIn0810).toHaveLength(18)
+    // ★ V6 口径：0810 已按 BCSR2026 换榜 + 40 人上限回缩重排，与 V3 legacy 的旧相对顺序不再一致；
+    //   同源性改由「交集规模 + 0810 与证据库 phase1 逐条对齐」保证（见上一条用例）。
+    expect(new Set(commonIn0810)).toEqual(new Set(commonInLegacy))
   })
 })

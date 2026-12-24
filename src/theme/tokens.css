@@ -99,6 +99,8 @@
   --dur-fast: 120ms;
   --dur-base: 200ms;
   --ease: cubic-bezier(0.2, 0, 0.2, 1);
+  /* 弹性过冲曲线（DawnUI 07 Elastic 弹簧的 CSS 轻量版，用于按压缩放与徽章错峰入场） */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   /* 键盘焦点环：全应用统一，浅色底上使用品牌色描边 */
   --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--brand);

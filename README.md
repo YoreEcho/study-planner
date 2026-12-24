@@ -6,7 +6,7 @@
 
 [![CI](https://github.com/YoreEcho/study-planner/actions/workflows/ci.yml/badge.svg)](https://github.com/YoreEcho/study-planner/actions/workflows/ci.yml)
 [![UI Screenshots](https://github.com/YoreEcho/study-planner/actions/workflows/ui-screenshots.yml/badge.svg)](https://github.com/YoreEcho/study-planner/actions/workflows/ui-screenshots.yml)
-![Version](https://img.shields.io/badge/version-5.10.0-c8161e)
+![Version](https://img.shields.io/badge/version-5.11.0-c8161e)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D4)
 ![License](https://img.shields.io/badge/license-MIT-3c8c40)
 ![Local-first](https://img.shields.io/badge/data-local--first-555555)
@@ -17,7 +17,7 @@
 
 学习计划助手是一款面向大学生的**本地优先**桌面学习工具。它把「这周上什么课、今天要做什么、下一步几点提醒我」放在同一屏解决；界面主题还会随今日院校的标准色换肤：主窗口看全局，透明挂件放在桌边随手用。所有办事数据（课表、计划、倒计日、专注记录、设置）都保存在本机 `userData` 的 JSON 里——没有账号、没有云端同步、没有后端服务。
 
-当前版本 **5.10.0** · 运行平台 **Windows x64** · 技术栈 **Electron + React + TypeScript + Vite**。
+当前版本 **5.11.0** · 运行平台 **Windows x64** · 技术栈 **Electron + React + TypeScript + Vite**。
 
 ## 目录
 

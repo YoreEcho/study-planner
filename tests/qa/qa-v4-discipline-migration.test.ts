@@ -31,8 +31,8 @@ const PUBLIC_DIR = path.resolve(process.cwd(), 'public')
 
 const libPath = (code: string): string => path.join(DATA, `universities-${code}.json`)
 
-/** 0812 种子规模：2026-10-02 放宽到 20 后为 35 所（口径变更 → 需同步更新 public/universities-0812.json） */
-const SEED_0812_COUNT = 51
+/** 0812 种子规模从真实种子文件现场读取（V6 40 人上限回缩后为 39，避免硬编码漂移） */
+const SEED_0812_COUNT = (JSON.parse(fs.readFileSync(path.join(PUBLIC_DIR, 'universities-0812.json'), 'utf-8')) as { universities: unknown[] }).universities.length
 const statePath = (code: string): string => path.join(DATA, `university-state-${code}.json`)
 const overridePath = (code: string): string => path.join(DATA, `university-brand-overrides-${code}.json`)
 const LIB_LEGACY = path.join(DATA, 'universities.json')

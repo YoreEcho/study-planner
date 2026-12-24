@@ -142,19 +142,21 @@ function bodyForUrl(url: string, fixture: Fixture): unknown {
 }
 
 /**
- * 造一个「名单多一所」的假榜单：给 080703 的 BCMR 榜追加一所榜外院校。
- * 这样重算结果与本地数据必然有差异 → 触发第一道守卫。
+ * 造一个「名单多一所」的假榜单：给 0810 的 BCMR + BCSR 榜追加一所榜外院校。
+ * 35 人上限 + 软科优先口径下，新校必须同时进 BCSR 才能挤进前 35（并挤掉原第 35 名）→
+ * 重算结果与本地数据必然有差异，触发第一道守卫。
  */
 function fetchWithExtraSchool(fixture: Fixture): (url: string) => Promise<Response> {
   return async (url: string) => {
-    if (!url.includes('majorCode=080703')) return jsonResponse(bodyForUrl(url, fixture))
+    const isBcmr = url.includes('majorCode=080703')
+    const isBcsr = url.includes('/bcsr/') && paramOf(url, 'subj_code') === '0810'
+    if (!isBcmr && !isBcsr) return jsonResponse(bodyForUrl(url, fixture))
     const body = bodyForUrl(url, fixture) as { data: { rankings: unknown[] } }
     body.data.rankings.push({
       univCode: 'u',
       univNameCn: '测试新增大学',
-      ranking: '1',
-      grade: 'A',
-      score: 60
+      ranking: isBcsr ? 1 : '1',
+      ...(isBcmr ? { grade: 'A', score: 60 } : {})
     })
     return jsonResponse(body)
   }
@@ -209,7 +211,7 @@ describe('V4.19 · 两步确认：confirmed=true 时守卫放行，允许落盘'
     expect(r.wrote).toBe(true)
     expect(r.blockedByDiff).toBe(false)
     expect(r.added).toBe(1)
-    expect(r.removed).toBe(0)
+    expect(r.removed).toBe(1) // 35 人上限：挤掉原第 35 名
     expect(r.tierChanged).toBe(0)
     expect(r.message).toContain('人工确认')
     // 落盘目标存在且确实含那所新增院校

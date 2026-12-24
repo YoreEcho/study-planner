@@ -1582,7 +1582,7 @@ T01 与 T04 之间存在一个**不一致窗口**：
 | **R6** | **typecheck 0 error** | `npm run typecheck` | 现状 0 error（**注**：`tests/v4-tier-derive.test.ts:20` 有 1 个未使用 import 的 TS6133，见 §10-6） |
 | **R7** | **测试全绿** | `node scripts/d-drive-build.mjs test` ⇒ 0 failed | 现状 **87 files / 2013 tests** 全绿（2026-11-01 实测）。⚠️ **测试文件数会随并发 agent 新增而变** ⇒ 断言「0 failed」而非固定文件数 |
 | **R8** | **无硬编码专业清单** | grep `['0802','0814']` 之类字面量在测试代码中出现次数 = **0** | PRD P0-19 |
-| **R9** | **界面零新增** | 徽章类型/区块/占位符零新增；徽章顺序 = 学科评估 → 软科 → QS | PRD §4 |
+| **R9** | **界面零新增** | 徽章类型/区块/占位符零新增；徽章顺序 = 软科 → 学科评估 → QS（2026-12-23 用户新口径，见 `docs/v6-iteration-plan.md` §十一；原「学科评估 → 软科 → QS」作废） | PRD §4 |
 | **R10** | **`deriveChinaMainlandOrder` 派生逻辑零改动** | `git diff` 该函数 ⇒ 空 | PRD §6 第 3 条 |
 
 ---

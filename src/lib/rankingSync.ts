@@ -774,6 +774,38 @@ export const EXCLUSIONS: Readonly<Record<string, readonly string[]>> = {
 }
 
 /**
+ * ★ V6 40 人上限的名单回缩剔除（与 `EXCLUSIONS` 严格分离）。
+ *
+ * `EXCLUSIONS` 是历史上逐专业人工判定的「学科实力不匹配」名单，其精确内容受
+ * `ranking-sync.test.ts` / `qa-v4-phase2-disciplines.test.ts` 黄金断言保护，**不得改写**。
+ * V6 收口把 9 库入选名单按三级顺位回缩到 ≤40，由此跌出的院校记在本表，
+ * 使 `computePhase1(RAW) == selection.phase1.schools` 的黄金不变量继续成立。
+ *
+ * 0812 的 4 所是 `program101.schools`（33 所国家名单，不删）在 `computePhase1` 里
+ * 无条件追加进来的零三榜名次成员；其余 8 个专业的回缩结果已由三榜原始 list 的
+ * 自洽重构表达，无需在此追加。
+ */
+export const V6_CAP_EXCLUSIONS: Readonly<Record<string, readonly string[]>> = {
+  '0812': ['国防科技大学', '华东师范大学', '中国科学院大学', '中国人民大学']
+}
+
+/** 用户 2026-12-23 拍板：每个专业的入选/院校库上限统一压到 35 所，排名主要看软科学科排名 */
+export const V6_CAP35_PER_DISCIPLINE = 35
+
+/** 第四轮学科评估档位次序（仅用于无 BCSR/GRAS 时的第三级顺位兜底） */
+const FOURTH_ROUND_LEVEL_ORDER: Readonly<Record<string, number>> = {
+  'A+': 1,
+  A: 2,
+  'A-': 3,
+  'B+': 4,
+  B: 5,
+  'B-': 6,
+  'C+': 7,
+  C: 8,
+  'C-': 9
+}
+
+/**
  * ★ 人工纳入清单（INCLUSIONS）—— 与 `EXCLUSIONS` 对称的**强制并入**覆盖清单。
  *
  * ── 为什么需要（2026-11-01 · 1401 集成电路科学与工程）────────────────────────
@@ -817,7 +849,7 @@ function inclusionListFor(code: string): readonly InclusionEntry[] {
 
 /** 某专业的剔除集合（归一化后的小写集合，便于O(1) 查表） */
 function exclusionSetFor(code: string): Set<string> {
-  const raw = EXCLUSIONS[code] ?? []
+  const raw = [...(EXCLUSIONS[code] ?? []), ...(V6_CAP_EXCLUSIONS[code] ?? [])]
   return new Set(raw.map((s) => normalizeSchoolName(s).toLowerCase()))
 }
 
@@ -882,7 +914,16 @@ export interface SyncDisciplineInput {
     subjectCode?: string | null
     chinaMainlandOrder?: Array<{ order: number; world?: string | null; school: string; province?: string | null }>
   }
-  selection?: { phase1Cutoff?: number }
+  selection?: {
+    phase1Cutoff?: number
+    /** 用户 2026-12-23 拍板的入选上限（35）；缺省表示不设上限（合成测试夹具） */
+    phase1Cap?: number
+  }
+  /**
+   * ★ 35 人上限 + 软科优先口径的第四轮学科评估档位辅助表（校名 → A+/A/A-/B+/B/B-/C+/C/C-）。
+   *   仅用于「无 BCSR 且无 GRAS」院校的第三级顺位兜底，不改变候选集合与五态档位派生。
+   */
+  fourthRoundLevels?: Record<string, string> | null
 }
 
 /** 输入：101 计划名单（来自顶层 `program101.schools`） */
@@ -902,6 +943,8 @@ interface Acc {
   bcmrIdx: number
   bcsrIdx: number
   grasIdx: number
+  /** 第四轮学科评估档位次序（越小越强），用于无 BCSR/GRAS 时的第三级兜底 */
+  levelIdx: number
 }
 
 /**
@@ -979,6 +1022,12 @@ export function computePhase1(
   // ── 建索引：归一化校名 → 该校在各榜的名次 / 评级 / 原始下标 ──
   const acc = new Map<string, Acc>()
   const unmatched: string[] = []
+  const levelOrder = new Map<string, number>()
+  for (const [name, level] of Object.entries(discipline.fourthRoundLevels ?? {})) {
+    const k = normalizeSchoolName(name).toLowerCase()
+    const idx = FOURTH_ROUND_LEVEL_ORDER[level] ?? 99
+    if (k !== '') levelOrder.set(k, idx)
+  }
   const touch = (rawSchool: string): Acc | null => {
     const key = normalizeSchoolName(rawSchool).toLowerCase()
     if (key === '') {
@@ -996,6 +1045,8 @@ export function computePhase1(
         bcmrIdx: Number.POSITIVE_INFINITY,
         bcsrIdx: Number.POSITIVE_INFINITY,
         grasIdx: Number.POSITIVE_INFINITY
+        ,
+        levelIdx: levelOrder.get(key) ?? Number.POSITIVE_INFINITY
       }
       acc.set(key, e)
     }
@@ -1097,12 +1148,23 @@ export function computePhase1(
   const excluded = exclusionSetFor(code)
   const kept = candidates.filter((e) => !excluded.has(normalizeSchoolName(e.school).toLowerCase()))
 
-  // ── 排序（幂等）+ 规则 4：档位派生 ──
+  // ── 排序（软科优先 + 三级顺位兜底）+ 规则 4：档位派生 ──
+  // 用户 2026-12-23 拍板：排名主要看软科学科排名（BCSR），每专业压缩到 35 所。
+  //   主键 = BCSR 原始下标（有名次者永远排在无名次者之前）；
+  //   无 BCSR 者依次看 GRAS 中国内地序 → 第四轮学科评估档位 → 校名 localeCompare；
+  //   1401 无 BCSR / GRAS，沿用 BCMR 软科本科专业榜名次为主键。
   kept.sort((a, b) => {
+    if (code === '1401') {
+      return (
+        a.bcmrIdx - b.bcmrIdx ||
+        a.levelIdx - b.levelIdx ||
+        a.school.localeCompare(b.school, 'zh-Hans-CN')
+      )
+    }
     return (
-      a.bcmrIdx - b.bcmrIdx ||
       a.bcsrIdx - b.bcsrIdx ||
       a.grasIdx - b.grasIdx ||
+      a.levelIdx - b.levelIdx ||
       a.school.localeCompare(b.school, 'zh-Hans-CN')
     )
   })
@@ -1160,7 +1222,13 @@ export function computePhase1(
     })
   }
 
-  return [...keptMapped, ...includedMapped]
+  // ── 35 人上限（由证据库 selection.phase1Cap 声明；为 INCLUSIONS 人工纳入院校预留名额）──
+  const cap = discipline.selection?.phase1Cap
+  const capped =
+    typeof cap === 'number' && Number.isFinite(cap)
+      ? keptMapped.slice(0, Math.max(0, cap - includedMapped.length))
+      : keptMapped
+  return [...capped, ...includedMapped]
 }
 
 /**

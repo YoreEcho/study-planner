@@ -108,8 +108,12 @@ interface RawDiscipline {
   updatedAt?: string
   selection?: {
     phase1Cutoff?: unknown
+    /** 用户 2026-12-23 拍板的入选上限（35），缺省表示不设上限 */
+    phase1Cap?: number
     phase1?: { schools?: unknown; counts?: unknown }
   }
+  /** 第四轮学科评估档位（校名→档位），用于软科/GRAS 均缺席时的第三级兜底排序 */
+  fourthRoundLevels?: Record<string, string> | null
   /**
    * 三榜名单（V4.32 · 多专业扩展补声明）。
    *
@@ -614,10 +618,11 @@ async function runRankingSyncInner(options: RankingSyncOptions): Promise<Ranking
       schools = computePhase1(
         {
           code: ep.code,
-          selection: { phase1Cutoff: cutoff },
+          selection: { phase1Cutoff: cutoff, phase1Cap: oldD?.selection?.phase1Cap },
           bcmr: { list: bcmrT },
           bcsr: { list: bcsrT },
-          gras: { chinaMainlandOrder: grasT }
+          gras: { chinaMainlandOrder: grasT },
+          fourthRoundLevels: oldD?.fourthRoundLevels ?? null
         },
         raw.program101 ?? null
       )
@@ -641,6 +646,11 @@ async function runRankingSyncInner(options: RankingSyncOptions): Promise<Ranking
   if (errors.length > 0) {
     return {
       ...base,
+      // 失败轮次没有完整榜单，不得把「空榜单重算」当成名单差异上报
+      added: 0,
+      removed: 0,
+      tierChanged: 0,
+      details: [],
       ok: false,
       wrote: false,
       blockedByDiff: false,

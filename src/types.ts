@@ -514,6 +514,11 @@ export interface University {
   name: string
   enName: string
   motto: string | null
+  /**
+   * 官方英文校训原文。官方英文站未刊载或无官方校训者为 null（不自行翻译），
+   * 核查来源与逐校说明见 docs/evidence/university-english-motto-20261223.md。
+   */
+  mottoEn?: string | null
   location: string
   /** true = 参与每日轮播池；false = 仅库内，可被手动设为当前 */
   inRotation: boolean

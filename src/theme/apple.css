@@ -123,10 +123,10 @@
   font-weight: 500;
 }
 .seg > span.on {
-  background: #ffffff;
+  /* 选中底由 .seg-pill 弹性高亮绘制，此处不再画静态背景：
+     否则切换瞬间目标项会先出现一个静态白块，破坏前沿先跃、后沿跟随的拉伸感。 */
   color: var(--ink);
   font-weight: 600;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
 }
 
 /* 列表行：分隔线是语义分隔，不靠颜色重复表达状态 */
@@ -225,9 +225,8 @@
   -webkit-backdrop-filter: blur(12px) saturate(1.2);
   backdrop-filter: blur(12px) saturate(1.2);
 }
-.seg > span.on {
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
-}
+/* 选中片的投影与内高光统一由 .seg-pill 消费 --seg-pill-shadow，
+   不再给 span.on 叠加含白色内高光的静态 box-shadow。 */
 
 /* 弹窗：MUI 把 Dialog portal 到 body，emotion 注入的 background 特异性高，
    这里对 background 用 !important 覆盖；模糊与边框走普通层叠即可。 */
@@ -559,16 +558,28 @@ html[data-reduce-transparency] .v3-titlebar {
   height: 28px;
   padding: 0;
   /* MUI v9 的 switchBase 是 flex 容器，默认把 thumb 居中；
-     苹果开关的 knob 未选中时贴左，所以改成左对齐 + 选中态平移。 */
+     苹果开关的 knob 未选中时贴左，所以改成左对齐 + 选中态只移动 thumb。 */
   justify-content: flex-start;
+  /* 苹果开关没有 Material 的圆形悬停底/按压水波：MUI 默认的 hover/active
+     叠加色只会盖在 switchBase 上，椭圆与胶囊轨道不重合，选中态还会随
+     switchBase 一起右移露出轨道外——用户看到的正是开关圆角外的暗色块。 */
+  background-color: transparent !important;
+  /* DawnUI 07·30 弹性开关：带轻微过冲的弹簧吸附，而非匀速平移 */
+  transition: transform 260ms var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1));
 }
+.settings-dialog .MuiSwitch-sizeSmall .MuiTouchRipple-root { display: none !important; }
 .settings-dialog .MuiSwitch-sizeSmall .MuiSwitch-thumb {
   width: 24px;
   height: 24px;
   margin: 2px;
   background-color: #fff !important;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18), 0 0 1px rgba(0, 0, 0, 0.12);
+  transition:
+    width 220ms var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1)),
+    margin-left 220ms var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1));
 }
+.settings-dialog .MuiSwitch-sizeSmall .MuiSwitch-switchBase:active .MuiSwitch-thumb { width: 28px; }
+.settings-dialog .MuiSwitch-sizeSmall .MuiSwitch-switchBase.Mui-checked:active .MuiSwitch-thumb { margin-left: 14px; }
 .settings-dialog .MuiSwitch-sizeSmall .MuiSwitch-track {
   width: 44px;
   height: 28px;
@@ -576,8 +587,18 @@ html[data-reduce-transparency] .v3-titlebar {
   opacity: 1 !important;
   background: rgba(120, 120, 128, 0.32);
 }
-.settings-dialog .MuiSwitch-sizeSmall .MuiSwitch-switchBase.Mui-checked { transform: translateX(16px); }
-.settings-dialog .MuiSwitch-sizeSmall .MuiSwitch-switchBase.Mui-checked .MuiSwitch-track { background: var(--brand); }
+/* 选中态只移动 thumb，不整体平移 switchBase：否则 44×28 的 switchBase
+   （及 MUI 的悬停/水波底）会从轨道右侧伸出 16px，点击热区也随之偏移。 */
+.settings-dialog .MuiSwitch-sizeSmall .MuiSwitch-switchBase.Mui-checked { transform: none; }
+.settings-dialog .MuiSwitch-sizeSmall .MuiSwitch-switchBase.Mui-checked .MuiSwitch-thumb { margin-left: 18px; }
+/* MUI v9 把 .MuiSwitch-track 移出 .MuiSwitch-switchBase，作为其兄弟节点渲染；
+   旧的后代选择器 .Mui-checked .MuiSwitch-track 永不命中，导致开/关两态轨道同灰。
+   改用相邻兄弟选择器 + 命中选中态轨道。 */
+.settings-dialog .MuiSwitch-sizeSmall .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track { background: var(--brand); }
+@media (prefers-reduced-motion: reduce) {
+  .settings-dialog .MuiSwitch-sizeSmall .MuiSwitch-switchBase,
+  .settings-dialog .MuiSwitch-sizeSmall .MuiSwitch-thumb { transition: none; }
+}
 
 /* --- 底部说明：11px 注释行，不再是一条灰色横带 --- */
 .settings-dialog .statusbar {

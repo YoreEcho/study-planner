@@ -1001,6 +1001,37 @@ describe('QA-V4.3.3 挂件常驻三行轮盘 · TSX 与 CSS 几何必须同步',
     expect(ipcTs).toContain('peekWidgetWindow: () => BrowserWindow | null')
   })
 
+  it('★★ 关掉挂件开关后，刷新通知等通道不得把窗口重新懒建出来', () => {
+    const ipcTs = read('electron/ipc.ts')
+    const sliceHandler = (name: string): string => {
+      const start = ipcTs.indexOf(`handle('${name}'`)
+      expect(start, `ipc.ts 应有 ${name}`).toBeGreaterThan(-1)
+      const next = ipcTs.indexOf('\n  handle(', start + 10)
+      return ipcTs.slice(start, next > start ? next : start + 800)
+    }
+    for (const ch of ['widget:hide', 'widget:toggle', 'widget:notifyRefresh']) {
+      const body = sliceHandler(ch).replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '')
+      // ensureWidgetWindow(false) 会凭空建窗，createWidgetWindow 的 ready-to-show 随后自动显示：
+      // 设置页关开关 = close(destroy) + saveUiPrefs 成功后的 notifyRefresh，
+      // 之前后者又把挂件建了回来，用户关掉后约 1 秒挂件自己淡入。
+      expect(body, `${ch} 不得用 ensureWidgetWindow(false) 凭空建窗`).not.toMatch(
+        /ensureWidgetWindow\s*\(\s*false\s*\)/
+      )
+    }
+    expect(sliceHandler('widget:notifyRefresh')).toContain('peekWidgetWindow()')
+    expect(sliceHandler('widget:hide')).toContain('peekWidgetWindow()')
+    expect(sliceHandler('widget:toggle')).toContain('peekWidgetWindow()')
+    // widgetOps 中除显式 openFromSettings 外都是对既有窗口的操作，同样不得隐式建窗
+    const mainTs = read('electron/main.ts')
+    const opsStart = mainTs.indexOf('function createWidgetOps')
+    const opsEnd = mainTs.indexOf('function buildTrayMenu', opsStart)
+    const ops = mainTs.slice(opsStart, opsEnd > opsStart ? opsEnd : undefined)
+    expect(ops.length, '应能切出 createWidgetOps 函数体').toBeGreaterThan(0)
+    expect(ops, 'widgetOps 不得用 ensureWidgetWindow(false) 隐式建窗').not.toMatch(
+      /ensureWidgetWindow\s*\(\s*false\s*\)/
+    )
+  })
+
   it('★★ WidgetOps.openSettings 的两份接口副本签名必须一致（V4.11）', () => {
     // electron/main.ts 与 electron/ipc.ts 各有一份 WidgetOps 接口声明。
     // 本轮只改了 main.ts 就跑 tsc，报「Expected 0-1 arguments, but got 2」。

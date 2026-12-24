@@ -137,9 +137,9 @@ export function resolvePin(state: UniversityState, today: string, library?: Univ
 }
 
 /**
- * 徽章计算（§2.5，顺序严格固定）：
- * ① 学科评估等级（disciplineLevel 为 null 时整条不产出）
- * ② 软科「第 N · 前 X%」（notRanked 或 rank 为 null 时不产出；percentileInferred 追加 ` *`）
+ * 徽章计算（§2.5，用户 2026-12-23 拍板「排名主要看软科学科排名」，顺序严格固定）：
+ * ① 软科「第 N · 前 X%」（notRanked 或 rank 为 null 时不产出；percentileInferred 追加 ` *`）
+ * ② 学科评估等级（disciplineLevel 为 null 时整条不产出）
  * ③ QS 标签（仅 qsRank 为数字且 <= 阈值时产出；区间名次 / null 一律不产出）
  */
 export function buildBadges(uni: University, rules?: UniversityLibrary['displayRules']): UniversityBadge[] {
@@ -150,12 +150,7 @@ export function buildBadges(uni: University, rules?: UniversityLibrary['displayR
       ? rules.qsBadgeThreshold
       : DEFAULT_QS_BADGE_THRESHOLD
 
-  // ① 学科评估
-  if (uni.disciplineLevel) {
-    badges.push({ kind: 'discipline', text: `学科评估 ${uni.disciplineLevel}`, tone: 'ghost' })
-  }
-
-  // ② 软科
+  // ① 软科
   //   ★ V4.32：文案按**专业口径**区分 ——
   //     'bcsr'（BCSR2025 学科榜）：「软科第 N · 前 X%」
   //     'bcmr'（BCMR2026 专业榜）：「软科专业榜第 N」（无百分位段，且榜不同、不可横向比较）
@@ -175,6 +170,11 @@ export function buildBadges(uni: University, rules?: UniversityLibrary['displayR
       ...(inferred ? { title: '百分位段为推算值待复核' } : {}),
       ...(isBcmr ? { title: '本专业无 BCSR 学科榜，名次取自 BCMR 2026 本科专业榜' } : {})
     })
+  }
+
+  // ② 学科评估
+  if (uni.disciplineLevel) {
+    badges.push({ kind: 'discipline', text: `学科评估 ${uni.disciplineLevel}`, tone: 'ghost' })
   }
 
   // ③ QS（仅精确名次且 <= 阈值）

@@ -5,6 +5,8 @@
  * 用法（node 路径固定为本机那一份，`npm run` 在本机不可用）：
  *   "C:/Users/32573/.workbuddy/binaries/node/versions/22.22.2-6/node.exe" scripts/sync-rankings.mjs
  *   "C:/Users/32573/.workbuddy/binaries/node/versions/22.22.2-6/node.exe" scripts/sync-rankings.mjs --write
+ *   "...node.exe" scripts/sync-rankings.mjs --bcsr-year=2026        # BCSR 2026 换榜 dry-run
+ *   "...node.exe" scripts/sync-rankings.mjs --bcsr-year=2026 --write --force
  *
  * ── 默认 dry-run，绝不写盘 ────────────────────────────────────────────────
  * 不带 `--write` 时只打印 diff 并写 `docs/ranking-sync-preview.json`（供人工核对），
@@ -35,18 +37,25 @@ import * as esbuild from 'esbuild'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const DATA_FILE = path.join(ROOT, 'public', 'discipline-rankings.json')
-const PREVIEW_FILE = path.join(ROOT, 'docs', 'ranking-sync-preview.json')
+const PREVIEW_NAME = 'ranking-sync-preview.json'
+const PREVIEW_FILE = path.join(ROOT, 'docs', PREVIEW_NAME)
 
 /** BCMR / GRAS 的榜单年份 */
 const YEAR = 2026
 /**
- * BCSR 的 `target_yr` —— **必须独立于 YEAR**，不能用 2026。
- * 实测：BCSR 2026 版截至 2026-10-05 尚未发布（数据文件 `sources.bcsrUpdateCalendar`
- * 有明确记录），现有 202 所名单用的是 **BCSR 2025** 版。
- * 若这里填 2026，接口会返回 2026 版榜单（实测 bcsr 条数与名次整体位移，
- * dry-run 会出现几十条「bcsr 名次变化」的假漂移）。
+ * BCSR 的 `target_yr` —— **必须独立于 YEAR**：BCMR/GRAS 走 2026 版，BCSR 可以是 2025 或 2026 版。
+ * 默认 2025（与落盘数据一致）；BCSR 2026 发布后按 `sources.bcsrSwapSOP` 的「发布即换」决议，
+ * 用 `--bcsr-year=2026` 显式切到 2026 版做 dry-run，人工核对差异清单后再决定是否落盘。
+ * 注意：`yr` 不决定版本（见下方 BCSR_BASELINE_YEAR），真正决定版本的是 `target_yr`。
  */
-const BCSR_TARGET_YEAR = 2025
+const BCSR_YEAR_FLAG = process.argv.find((a) => a.startsWith('--bcsr-year='))
+const BCSR_TARGET_YEAR = BCSR_YEAR_FLAG
+  ? Number(BCSR_YEAR_FLAG.slice('--bcsr-year='.length))
+  : 2025
+if (!Number.isInteger(BCSR_TARGET_YEAR) || BCSR_TARGET_YEAR < 2000 || BCSR_TARGET_YEAR > 2100) {
+  console.error(`✗ --bcsr-year 必须是 2000-2100 的整数，收到：${BCSR_YEAR_FLAG}`)
+  process.exit(1)
+}
 /**
  * BCSR 的对比基准年（`yr` 参数）。
  * 实测：`yr` 不决定榜单版本（`yr=2025` 与 `yr=2023` 返回内容完全相同），
@@ -217,7 +226,8 @@ async function main() {
 
   console.log('软科三榜年度数据同步 · ' + (WRITE ? '★ 写入模式（会改数据文件）' : 'dry-run 模式（不写数据文件）'))
   console.log(`数据文件：${path.relative(ROOT, DATA_FILE)}`)
-  console.log(`当前 version=${raw.version} updatedAt=${raw.updatedAt}　BCMR/GRAS 年份=${YEAR}，BCSR 榜单年=${BCSR_TARGET_YEAR}（基准年=${BCSR_BASELINE_YEAR}）`)
+  console.log(`当前 version=${raw.version} updatedAt=${raw.updatedAt}　BCMR/GRAS 年份=${YEAR}，BCSR 榜单年=${BCSR_TARGET_YEAR}${BCSR_YEAR_FLAG ? '（--bcsr-year 显式指定）' : '（默认）'}（基准年=${BCSR_BASELINE_YEAR}）`)
+  const previewRel = path.relative(ROOT, PREVIEW_FILE)
 
   const results = []
   const errors = []
@@ -253,8 +263,8 @@ async function main() {
     //   **不是错误**。必须像 GRAS 那样先判空整体跳过，否则 fillUrl('') 会拼出畸形 URL
     //   → fetchRanking 抛错 → errors.push → 整个同步任务被判失败。
     let bcsrAll = []
-    if (ep.bcsrUrl === '') {
-      console.log(`[${ep.code}] BCSR：BCSR 2025 未发布该学科门类榜单 → 整体置空（保留数据文件原有 note）`)
+  if (ep.bcsrUrl === '') {
+    console.log(`[${ep.code}] BCSR：BCSR ${BCSR_TARGET_YEAR} 未发布该学科门类榜单 → 整体置空（保留数据文件原有 note）`)
     } else {
       try {
         bcsrAll = await fetchRanking(sync, 'bcsr', fillUrl(ep.bcsrUrl, BCSR_TARGET_YEAR, BCSR_BASELINE_YEAR, BCSR_TARGET_YEAR))
@@ -352,6 +362,7 @@ async function main() {
         mode: WRITE ? 'write' : 'dry-run',
         source: { file: path.relative(ROOT, DATA_FILE), version: raw.version, updatedAt: raw.updatedAt },
         year: YEAR,
+        bcsrTargetYear: BCSR_TARGET_YEAR,
         bcsrBaselineYear: BCSR_BASELINE_YEAR,
         grasOrderMode: 'mainland',
         note:
@@ -383,7 +394,7 @@ async function main() {
     ),
     'utf-8'
   )
-  console.log(`\n预览已写入：${path.relative(ROOT, PREVIEW_FILE)}`)
+  console.log(`\n预览已写入：${previewRel}`)
 
   const S = {
     added: results.reduce((a, r) => a + r.diff.added.length, 0),
@@ -403,7 +414,7 @@ async function main() {
 
   if (!WRITE) {
     console.log('\n当前为 dry-run 模式：未改动任何数据文件。')
-    console.log('人工核对 docs/ranking-sync-preview.json 无误后，再加 --write 落盘。')
+    console.log(`人工核对 ${previewRel} 无误后，再加 --write 落盘（名单变动需再加 --force）。`)
     return
   }
 
@@ -412,8 +423,8 @@ async function main() {
   //   守卫拒绝后无路可走，等于死路。现在补上 --force：把「人工确认」落成一个可执行开关。
   if ((S.added || S.removed || S.tier) && !FORCE) {
     console.error('\n✗ 名单存在变动（新增/移除/档位变化），拒绝自动写入 —— 变动必须人工确认。')
-    console.error('  请核对 docs/ranking-sync-preview.json 后，确认无误再带 --force 重跑：')
-    console.error('    node scripts/sync-rankings.mjs --write --force')
+    console.error(`  请核对 ${previewRel} 后，确认无误再带 --force 重跑：`)
+    console.error(`    node scripts/sync-rankings.mjs${BCSR_YEAR_FLAG ? ` ${BCSR_YEAR_FLAG}` : ''} --write --force`)
     process.exitCode = 1
     return
   }

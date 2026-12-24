@@ -112,7 +112,7 @@ describe('v3-uni 手动指定（pin）', () => {
     expect(t.isPinned).toBe(true)
     expect(t.pinExpiresOn).toBe('2026-10-07')
     expect(t.rotationIndex).toBe(-1) // 不在轮播池内
-    expect(t.badges.map((b) => b.kind)).toEqual(['discipline', 'ruanke', 'qs'])
+    expect(t.badges.map((b) => b.kind)).toEqual(['ruanke', 'discipline', 'qs'])
   })
 
   it('档位换算：1d / 3d / 1w / 1m / forever', () => {

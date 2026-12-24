@@ -1,8 +1,8 @@
 {
-  "version": "2026.10-0811 r1",
-  "updatedAt": "2026-10-31",
-  "libRevision": "1",
-  "revision": "2026.10 rev.1 — 2026-10-31：新增 0811 控制科学与工程（本科专业「自动化」）院校库，共 51 所。名单与档位由 fetch-new-disciplines.mjs 抓取三榜原始证据、derive-new-disciplines.mjs 按 N=39 名次线定档、build-new-library-skeletons.mjs 生成骨架后，由 assemble-new-libraries.mjs 合成。原始证据见 docs/evidence/raw-0811-*.json 与 docs/evidence/phase1-0811-n39.json。disciplineLevel 一律取自教育部第四轮学科评估官方名单，未做任何推断。档位（tier）由 public/discipline-rankings.json 运行时推导，本文件不写 tier。",
+  "version": "2026.10-0811 r3",
+  "updatedAt": "2026-12-23",
+  "libRevision": "3",
+  "revision": "2026.10 rev.1 — 2026-10-31：新增 0811 控制科学与工程（本科专业「自动化」）院校库，共 51 所。名单与档位由 fetch-new-disciplines.mjs 抓取三榜原始证据、derive-new-disciplines.mjs 按 N=39 名次线定档、build-new-library-skeletons.mjs 生成骨架后，由 assemble-new-libraries.mjs 合成。原始证据见 docs/evidence/raw-0811-*.json 与 docs/evidence/phase1-0811-n39.json。disciplineLevel 一律取自教育部第四轮学科评估官方名单，未做任何推断。档位（tier）由 public/discipline-rankings.json 运行时推导，本文件不写 tier。 【2026-12-23 身份字段补齐】补齐英文名 2 条（ecust、jiangnan）；补齐校训 2 条（gdut、cqu）；同批全库核校与口径见 docs/evidence/university-identity-audit-20261223.md。 【2026-12-23 官方英文校训补齐】全库 35 条新增 mottoEn 字段（位于 motto 之后）：按学校官方英文站/官方章程逐校核校，101 所唯一院校中 81 所填官方英文校训原文、20 所无官方英文校训或英译者留 null，逐校来源与理由见 docs/evidence/university-english-motto-20261223.md；libRevision +1、version rN 同步 +1，供老用户库走种子升级通道。",
   "source": {
     "discipline": {
       "name": "教育部第四轮学科评估 · 0811 控制科学与工程",
@@ -36,16 +36,13 @@
     "ruanke": "软科排名（控制科学与工程）。rank = 全国名次；percentile = 层次百分位段；notRanked = true 表示该校未进入该榜。",
     "ruankeDisplay": "展示规则：名次 + 百分位段同时显示，例如「软科第 3 · 前 3%」。",
     "tier": "档位由 public/discipline-rankings.json 在运行时按 rankingPolicy.tier 推导，本文件不写 tier 字段，避免与证据库产生第二处真值来源。core = BCMR2026 评级 A+（9 所）；standard = 其余有评级入选者（36 所）；basic = 有评级但靠名次线入选（4 所）；extended = 无 BCMR 评级但被 GRAS/BCSR 收录（2 所）。",
-    "contentGap": "★ 本版为**骨架合成版**：strengths 全部为空、部分院校身份字段（enName/motto/location/brand/links）为空，需人工按各校官网核实后补录。intro 仅陈述第四轮档位与所在城市两项可核查事实，未引用具体实验室或平台名称。"
+    "contentGap": "★ 本版为**骨架合成版**：strengths 全部为空、部分院校身份字段（enName/motto/location/brand/links）为空，需人工按各校官网核实后补录。intro 仅陈述第四轮档位与所在城市两项可核查事实，未引用具体实验室或平台名称。",
+    "mottoEn": "官方英文校训原文，仅采信学校官方英文站/官方章程刊载的校级英文校训；无官方英文校训或无官方英译者为 null（不自行翻译、不采信第三方百科译法）。逐校核查来源 URL 与理由见 docs/evidence/university-english-motto-20261223.md；101 所唯一院校中 81 所有官方英文校训、20 所留空。"
   },
   "rotation": {
-    "poolSize": 48,
-    "libraryOnly": 3,
-    "excluded": [
-      "scu",
-      "qdu",
-      "nudt"
-    ],
+    "poolSize": 35,
+    "libraryOnly": 0,
+    "excluded": [],
     "fallbackBrand": "#2e5aac"
   },
   "displayRules": {
@@ -53,7 +50,7 @@
     "qsBadgeThreshold": 300,
     "ruankeSource": "bcsr",
     "ruankeColumnLabel": "软科 2025",
-    "note": "主界面院校卡片徽章顺序：① 学科评估等级 ② 软科（名次+百分位段）③ QS 标签（仅 qsRank<=300 时出现）"
+    "note": "主界面院校卡片徽章顺序：① 软科（名次+百分位段）② 学科评估等级 ③ QS 标签（仅 qsRank<=300 时出现）"
   },
   "discipline": {
     "code": "0811",
@@ -132,306 +129,11 @@
   ],
   "universities": [
     {
-      "id": "tsinghua",
-      "name": "清华大学",
-      "enName": "Tsinghua University",
-      "motto": "自强不息，厚德载物",
-      "location": "北京",
-      "inRotation": true,
-      "disciplineLevel": "A+",
-      "qsRank": 14,
-      "qsRankBand": null,
-      "brand": {
-        "primary": "#660874",
-        "secondary": "#D93379",
-        "tint": "#EDE1EE",
-        "deep": "#3B0543"
-      },
-      "colorSource": "学校视觉识别系统（清华紫），由需求方预先确认",
-      "colorCalibrated": true,
-      "intro": "清华大学位于北京，在教育部第四轮学科评估中，控制科学与工程学科获评 A+ 档。BCMR2026 全国第 1、BCSR2025 全国第 1、GRAS2026 控制科学与工程中国内地第 8。",
-      "strengths": [],
-      "links": [
-        {
-          "label": "学校官网",
-          "url": "https://www.tsinghua.edu.cn/"
-        },
-        {
-          "label": "研究生招生网",
-          "url": "https://yz.tsinghua.edu.cn/"
-        }
-      ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
-      "ruanke": {
-        "rank": 1,
-        "percentile": "前3%",
-        "year": 2025
-      }
-    },
-    {
-      "id": "bit",
-      "name": "北京理工大学",
-      "enName": "Beijing Institute of Technology",
-      "motto": "德以明理，学以精工",
-      "location": "北京",
-      "inRotation": true,
-      "disciplineLevel": "A",
-      "qsRank": 243,
-      "qsRankBand": null,
-      "brand": {
-        "primary": "#00713C",
-        "secondary": "#023C20",
-        "tint": "#E0EEE8",
-        "deep": "#004223"
-      },
-      "colorSource": "《北京理工大学章程》第四十六条：校徽主色调为绿色，辅助色为墨绿色和褐色。官方仅公布色名、未公布色值，此处取值为按章程描述近似方案，非官方色值。",
-      "colorCalibrated": false,
-      "intro": "北京理工大学位于北京，在教育部第四轮学科评估中，控制科学与工程学科获评 A 档。BCMR2026 全国第 2、BCSR2025 全国第 5、GRAS2026 控制科学与工程中国内地第 7。",
-      "strengths": [],
-      "links": [
-        {
-          "label": "学校官网",
-          "url": "https://www.bit.edu.cn/"
-        },
-        {
-          "label": "研究生院",
-          "url": "https://grd.bit.edu.cn/"
-        }
-      ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
-      "ruanke": {
-        "rank": 5,
-        "percentile": "前3%",
-        "year": 2025
-      }
-    },
-    {
-      "id": "zju",
-      "name": "浙江大学",
-      "enName": "Zhejiang University",
-      "motto": "求是创新",
-      "location": "浙江·杭州",
-      "inRotation": true,
-      "disciplineLevel": "A+",
-      "qsRank": 47,
-      "qsRankBand": null,
-      "brand": {
-        "primary": "#003F88",
-        "secondary": "#B01F24",
-        "tint": "#E0E8F1",
-        "deep": "#00254F"
-      },
-      "colorSource": "浙江大学视觉形象识别系统：标准色「求是蓝」RGB(0,63,136)=#003F88；主辅助色「创新红」RGB(176,31,36)=#B01F24（2015 年 9 月校务会审议通过）",
-      "colorCalibrated": true,
-      "intro": "浙江大学位于浙江·杭州，在教育部第四轮学科评估中，控制科学与工程学科获评 A+ 档。BCMR2026 全国第 3、BCSR2025 全国第 6、GRAS2026 控制科学与工程中国内地第 6。",
-      "strengths": [],
-      "links": [
-        {
-          "label": "学校官网",
-          "url": "https://www.zju.edu.cn/"
-        },
-        {
-          "label": "研究生院",
-          "url": "https://yjsy.zju.edu.cn/"
-        }
-      ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
-      "ruanke": {
-        "rank": 6,
-        "percentile": "前3%",
-        "year": 2025
-      }
-    },
-    {
-      "id": "sjtu",
-      "name": "上海交通大学",
-      "enName": "Shanghai Jiao Tong University",
-      "motto": "饮水思源，爱国荣校",
-      "location": "上海",
-      "inRotation": true,
-      "disciplineLevel": "A",
-      "qsRank": 36,
-      "qsRankBand": null,
-      "brand": {
-        "primary": "#C8161E",
-        "secondary": "#003B71",
-        "tint": "#F8E3E4",
-        "deep": "#740D11"
-      },
-      "colorSource": "学校视觉识别系统（交大红），由需求方预先确认",
-      "colorCalibrated": true,
-      "intro": "上海交通大学位于上海，在教育部第四轮学科评估中，控制科学与工程学科获评 A 档。BCMR2026 全国第 4、BCSR2025 全国第 7、GRAS2026 控制科学与工程中国内地第 3。",
-      "strengths": [],
-      "links": [
-        {
-          "label": "学校官网",
-          "url": "https://www.sjtu.edu.cn/"
-        },
-        {
-          "label": "研究生招生网",
-          "url": "https://yzb.sjtu.edu.cn/"
-        }
-      ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
-      "ruanke": {
-        "rank": 7,
-        "percentile": "前7%",
-        "year": 2025
-      }
-    },
-    {
-      "id": "beihang",
-      "name": "北京航空航天大学",
-      "enName": "Beihang University",
-      "motto": "德才兼备，知行合一",
-      "location": "北京",
-      "inRotation": true,
-      "disciplineLevel": "A",
-      "qsRank": 349,
-      "qsRankBand": null,
-      "brand": {
-        "primary": "#0060A8",
-        "secondary": "#022B4A",
-        "tint": "#E0ECF5",
-        "deep": "#003861"
-      },
-      "colorSource": "《北京航空航天大学章程》第七十八条：校徽基础色调为「北航蓝」CMYK C100 M60 Y0 K0。官方未公布 RGB，HEX #0060A8 为 ICC 换算推算值。",
-      "colorCalibrated": false,
-      "intro": "北京航空航天大学位于北京，在教育部第四轮学科评估中，控制科学与工程学科获评 A 档。BCMR2026 全国第 5、BCSR2025 全国第 2、GRAS2026 控制科学与工程中国内地第 4。",
-      "strengths": [],
-      "links": [
-        {
-          "label": "学校官网",
-          "url": "https://www.buaa.edu.cn/"
-        },
-        {
-          "label": "研究生招生网",
-          "url": "https://yzb.buaa.edu.cn/"
-        }
-      ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
-      "ruanke": {
-        "rank": 2,
-        "percentile": "前3%",
-        "year": 2025
-      }
-    },
-    {
-      "id": "heu",
-      "name": "哈尔滨工程大学",
-      "enName": "Harbin Engineering University",
-      "motto": "大工至善，大学至真",
-      "location": "黑龙江·哈尔滨",
-      "inRotation": true,
-      "disciplineLevel": "A-",
-      "qsRank": null,
-      "qsRankBand": "1001-1200",
-      "brand": {
-        "primary": "#0051A3",
-        "secondary": "#0A3F79",
-        "tint": "#E1E9F4",
-        "deep": "#002F5E"
-      },
-      "colorSource": "哈尔滨工程大学官网 www.hrbeu.edu.cn 主视觉与样式表（css/style.css）实际用色：主色 #0051A3、深色 #0A3F79、浅色 #E1E9F4；官网标识图片实测同源色 #00429B。官方未公布标准色 HEX，《哈尔滨工程大学章程》第七十四条仅公布校旗蓝色色谱 C100 M98 Y17 K0，故本文件所填为近似值。",
-      "colorCalibrated": false,
-      "intro": "哈尔滨工程大学位于黑龙江·哈尔滨，在教育部第四轮学科评估中，控制科学与工程学科获评 A- 档。BCMR2026 全国第 6、BCSR2025 全国第 11、GRAS2026 控制科学与工程中国内地第 65。",
-      "strengths": [],
-      "links": [
-        {
-          "label": "学校官网",
-          "url": "https://www.hrbeu.edu.cn/"
-        },
-        {
-          "label": "研究生招生网",
-          "url": "https://yzb.hrbeu.edu.cn/"
-        }
-      ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
-      "ruanke": {
-        "rank": 11,
-        "percentile": "前7%",
-        "year": 2025
-      }
-    },
-    {
-      "id": "hit",
-      "name": "哈尔滨工业大学",
-      "enName": "Harbin Institute of Technology",
-      "motto": "规格严格，功夫到家",
-      "location": "黑龙江·哈尔滨（另有威海、深圳校区）",
-      "inRotation": true,
-      "disciplineLevel": "A+",
-      "qsRank": 190,
-      "qsRankBand": null,
-      "brand": {
-        "primary": "#005375",
-        "secondary": "#022B3C",
-        "tint": "#E0EAEE",
-        "deep": "#003044"
-      },
-      "colorSource": "哈尔滨工业大学 VIS 视觉识别系统 A-4-01 色彩规范：哈工大蓝 CMYK C90 M73 Y14 K0 / HEX 005375 / PANTONE 2392C / RAL 5009。红色（庆典红）仅在特殊情况下使用，正常使用以哈工大蓝为主，故不作辅助色。",
-      "colorCalibrated": true,
-      "intro": "哈尔滨工业大学位于黑龙江·哈尔滨（另有威海、深圳校区），在教育部第四轮学科评估中，控制科学与工程学科获评 A+ 档。BCMR2026 全国第 7、BCSR2025 全国第 4、GRAS2026 控制科学与工程中国内地第 5。",
-      "strengths": [],
-      "links": [
-        {
-          "label": "学校官网",
-          "url": "https://www.hit.edu.cn/"
-        },
-        {
-          "label": "研究生招生网",
-          "url": "https://yzb.hit.edu.cn/"
-        }
-      ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
-      "ruanke": {
-        "rank": 4,
-        "percentile": "前3%",
-        "year": 2025
-      }
-    },
-    {
-      "id": "xjtu",
-      "name": "西安交通大学",
-      "enName": "Xi'an Jiaotong University",
-      "motto": "精勤求学，敦笃励志，果毅力行，忠恕任事",
-      "location": "西安",
-      "inRotation": true,
-      "disciplineLevel": "A-",
-      "qsRank": null,
-      "qsRankBand": null,
-      "brand": {
-        "primary": "#C8161E",
-        "secondary": "#004E97",
-        "tint": "#F8E3E4",
-        "deep": "#7A0D12"
-      },
-      "colorSource": "西安交通大学视觉形象识别系统 vi.xjtu.edu.cn「色彩规范」：校徽红色标准值 RGB(200,22,30)、蓝色标准值 RGB(0,78,151)、灰色标准值 RGB(220,220,221)。色值经百度百科「西安交通大学校徽」词条转录，未直接读取 VI 站色卡文件，且 tint/deep 为按主色推衍，故 colorCalibrated 记 false，建议人工按 VI 原件复核。",
-      "colorCalibrated": false,
-      "intro": "西安交通大学位于西安，在教育部第四轮学科评估中，控制科学与工程学科获评 A- 档。BCMR2026 全国第 8、BCSR2025 全国第 10、GRAS2026 控制科学与工程中国内地第 24。",
-      "strengths": [],
-      "links": [
-        {
-          "label": "学校官网",
-          "url": "https://www.xjtu.edu.cn/"
-        },
-        {
-          "label": "研究生招生网",
-          "url": "https://yz.xjtu.edu.cn/"
-        }
-      ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
-      "ruanke": {
-        "rank": 10,
-        "percentile": "前7%",
-        "year": 2025
-      }
-    },
-    {
       "id": "neu",
       "name": "东北大学",
       "enName": "Northeastern University",
       "motto": "自强不息，知行合一",
+      "mottoEn": "Striving constantly for improvement; Behaving in conformity with truth",
       "location": "辽宁·沈阳",
       "inRotation": true,
       "disciplineLevel": "A",
@@ -465,76 +167,154 @@
       }
     },
     {
-      "id": "hust",
-      "name": "华中科技大学",
-      "enName": "Huazhong University of Science and Technology",
-      "motto": "明德厚学，求是创新",
-      "location": "湖北·武汉",
+      "id": "tsinghua",
+      "name": "清华大学",
+      "enName": "Tsinghua University",
+      "motto": "自强不息，厚德载物",
+      "mottoEn": "Self-discipline and Social Commitment",
+      "location": "北京",
       "inRotation": true,
-      "disciplineLevel": "A-",
-      "qsRank": 307,
+      "disciplineLevel": "A+",
+      "qsRank": 14,
       "qsRankBand": null,
       "brand": {
-        "primary": null,
-        "secondary": null,
-        "tint": null,
-        "deep": null
+        "primary": "#660874",
+        "secondary": "#D93379",
+        "tint": "#EDE1EE",
+        "deep": "#3B0543"
       },
-      "colorSource": null,
-      "colorCalibrated": false,
-      "intro": "华中科技大学位于湖北·武汉，在教育部第四轮学科评估中，控制科学与工程学科获评 A- 档。BCMR2026 全国第 10、BCSR2025 全国第 12、GRAS2026 控制科学与工程中国内地第 12。",
+      "colorSource": "学校视觉识别系统（清华紫），由需求方预先确认",
+      "colorCalibrated": true,
+      "intro": "清华大学位于北京，在教育部第四轮学科评估中，控制科学与工程学科获评 A+ 档。BCMR2026 全国第 1、BCSR2025 全国第 1、GRAS2026 控制科学与工程中国内地第 8。",
       "strengths": [],
       "links": [
         {
           "label": "学校官网",
-          "url": "https://www.hust.edu.cn/"
+          "url": "https://www.tsinghua.edu.cn/"
         },
         {
           "label": "研究生招生网",
-          "url": "https://gszs.hust.edu.cn/"
+          "url": "https://yz.tsinghua.edu.cn/"
         }
       ],
       "notes": "strengths 待人工按各校学科特色补录，本版为空。",
       "ruanke": {
-        "rank": 12,
-        "percentile": "前7%",
+        "rank": 1,
+        "percentile": "前3%",
         "year": 2025
       }
     },
     {
-      "id": "seu",
-      "name": "东南大学",
-      "enName": "Southeast University",
-      "motto": "止于至善",
-      "location": "江苏·南京",
+      "id": "beihang",
+      "name": "北京航空航天大学",
+      "enName": "Beihang University",
+      "motto": "德才兼备，知行合一",
+      "mottoEn": "Integrate Virtue with Brilliance and Combine Knowledge with Practice",
+      "location": "北京",
       "inRotation": true,
-      "disciplineLevel": "A-",
-      "qsRank": 335,
+      "disciplineLevel": "A",
+      "qsRank": 349,
       "qsRankBand": null,
       "brand": {
-        "primary": "#4D7C2C",
-        "secondary": "#8A6D1F",
-        "tint": "#EAEFE6",
-        "deep": "#2D481A"
+        "primary": "#0060A8",
+        "secondary": "#022B4A",
+        "tint": "#E0ECF5",
+        "deep": "#003861"
       },
-      "colorSource": "学校视觉识别系统（东南绿），由需求方预先确认",
-      "colorCalibrated": true,
-      "intro": "东南大学位于江苏·南京，在教育部第四轮学科评估中，控制科学与工程学科获评 A- 档。BCMR2026 全国第 11、BCSR2025 全国第 18、GRAS2026 控制科学与工程中国内地第 1。",
+      "colorSource": "《北京航空航天大学章程》第七十八条：校徽基础色调为「北航蓝」CMYK C100 M60 Y0 K0。官方未公布 RGB，HEX #0060A8 为 ICC 换算推算值。",
+      "colorCalibrated": false,
+      "intro": "北京航空航天大学位于北京，在教育部第四轮学科评估中，控制科学与工程学科获评 A 档。BCMR2026 全国第 5、BCSR2025 全国第 2、GRAS2026 控制科学与工程中国内地第 4。",
       "strengths": [],
       "links": [
         {
           "label": "学校官网",
-          "url": "https://www.seu.edu.cn/"
+          "url": "https://www.buaa.edu.cn/"
         },
         {
           "label": "研究生招生网",
-          "url": "https://yzb.seu.edu.cn/"
+          "url": "https://yzb.buaa.edu.cn/"
         }
       ],
       "notes": "strengths 待人工按各校学科特色补录，本版为空。",
       "ruanke": {
-        "rank": 18,
-        "percentile": "前12%",
+        "rank": 2,
+        "percentile": "前3%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "hit",
+      "name": "哈尔滨工业大学",
+      "enName": "Harbin Institute of Technology",
+      "motto": "规格严格，功夫到家",
+      "mottoEn": "Being strict in qualifications for graduates; making every endeavor in educating students.",
+      "location": "黑龙江·哈尔滨（另有威海、深圳校区）",
+      "inRotation": true,
+      "disciplineLevel": "A+",
+      "qsRank": 190,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#005375",
+        "secondary": "#022B3C",
+        "tint": "#E0EAEE",
+        "deep": "#003044"
+      },
+      "colorSource": "哈尔滨工业大学 VIS 视觉识别系统 A-4-01 色彩规范：哈工大蓝 CMYK C90 M73 Y14 K0 / HEX 005375 / PANTONE 2392C / RAL 5009。红色（庆典红）仅在特殊情况下使用，正常使用以哈工大蓝为主，故不作辅助色。",
+      "colorCalibrated": true,
+      "intro": "哈尔滨工业大学位于黑龙江·哈尔滨（另有威海、深圳校区），在教育部第四轮学科评估中，控制科学与工程学科获评 A+ 档。BCMR2026 全国第 7、BCSR2025 全国第 4、GRAS2026 控制科学与工程中国内地第 5。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.hit.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yzb.hit.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 4,
+        "percentile": "前3%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "sjtu",
+      "name": "上海交通大学",
+      "enName": "Shanghai Jiao Tong University",
+      "motto": "饮水思源，爱国荣校",
+      "mottoEn": "Gratitude to Origins, Patriotism to Prosper Alma Mater",
+      "location": "上海",
+      "inRotation": true,
+      "disciplineLevel": "A",
+      "qsRank": 36,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#C8161E",
+        "secondary": "#003B71",
+        "tint": "#F8E3E4",
+        "deep": "#740D11"
+      },
+      "colorSource": "学校视觉识别系统（交大红），由需求方预先确认",
+      "colorCalibrated": true,
+      "intro": "上海交通大学位于上海，在教育部第四轮学科评估中，控制科学与工程学科获评 A 档。BCMR2026 全国第 4、BCSR2025 全国第 7、GRAS2026 控制科学与工程中国内地第 3。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.sjtu.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yzb.sjtu.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 7,
+        "percentile": "前7%",
         "year": 2025
       }
     },
@@ -543,6 +323,7 @@
       "name": "山东大学",
       "enName": "Shandong University",
       "motto": "学无止境，气有浩然",
+      "mottoEn": "Noble in spirit, endless in knowledge",
       "location": "山东·济南",
       "inRotation": true,
       "disciplineLevel": "A-",
@@ -576,10 +357,163 @@
       }
     },
     {
+      "id": "zju",
+      "name": "浙江大学",
+      "enName": "Zhejiang University",
+      "motto": "求是创新",
+      "mottoEn": "Seeking Truth, Pursuing Innovation",
+      "location": "浙江·杭州",
+      "inRotation": true,
+      "disciplineLevel": "A+",
+      "qsRank": 47,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#003F88",
+        "secondary": "#B01F24",
+        "tint": "#E0E8F1",
+        "deep": "#00254F"
+      },
+      "colorSource": "浙江大学视觉形象识别系统：标准色「求是蓝」RGB(0,63,136)=#003F88；主辅助色「创新红」RGB(176,31,36)=#B01F24（2015 年 9 月校务会审议通过）",
+      "colorCalibrated": true,
+      "intro": "浙江大学位于浙江·杭州，在教育部第四轮学科评估中，控制科学与工程学科获评 A+ 档。BCMR2026 全国第 3、BCSR2025 全国第 6、GRAS2026 控制科学与工程中国内地第 6。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.zju.edu.cn/"
+        },
+        {
+          "label": "研究生院",
+          "url": "https://yjsy.zju.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 6,
+        "percentile": "前3%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "bit",
+      "name": "北京理工大学",
+      "enName": "Beijing Institute of Technology",
+      "motto": "德以明理，学以精工",
+      "mottoEn": "Take virtue as the principle, learn to be good at industry",
+      "location": "北京",
+      "inRotation": true,
+      "disciplineLevel": "A",
+      "qsRank": 243,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#00713C",
+        "secondary": "#023C20",
+        "tint": "#E0EEE8",
+        "deep": "#004223"
+      },
+      "colorSource": "《北京理工大学章程》第四十六条：校徽主色调为绿色，辅助色为墨绿色和褐色。官方仅公布色名、未公布色值，此处取值为按章程描述近似方案，非官方色值。",
+      "colorCalibrated": false,
+      "intro": "北京理工大学位于北京，在教育部第四轮学科评估中，控制科学与工程学科获评 A 档。BCMR2026 全国第 2、BCSR2025 全国第 5、GRAS2026 控制科学与工程中国内地第 7。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.bit.edu.cn/"
+        },
+        {
+          "label": "研究生院",
+          "url": "https://grd.bit.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 5,
+        "percentile": "前3%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "xjtu",
+      "name": "西安交通大学",
+      "enName": "Xi'an Jiaotong University",
+      "motto": "精勤求学，敦笃励志，果毅力行，忠恕任事",
+      "mottoEn": "Study assiduously, resolve to succeed, act decisively, and manage affairs with magnanimity.",
+      "location": "西安",
+      "inRotation": true,
+      "disciplineLevel": "A-",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#C8161E",
+        "secondary": "#004E97",
+        "tint": "#F8E3E4",
+        "deep": "#7A0D12"
+      },
+      "colorSource": "西安交通大学视觉形象识别系统 vi.xjtu.edu.cn「色彩规范」：校徽红色标准值 RGB(200,22,30)、蓝色标准值 RGB(0,78,151)、灰色标准值 RGB(220,220,221)。色值经百度百科「西安交通大学校徽」词条转录，未直接读取 VI 站色卡文件，且 tint/deep 为按主色推衍，故 colorCalibrated 记 false，建议人工按 VI 原件复核。",
+      "colorCalibrated": false,
+      "intro": "西安交通大学位于西安，在教育部第四轮学科评估中，控制科学与工程学科获评 A- 档。BCMR2026 全国第 8、BCSR2025 全国第 10、GRAS2026 控制科学与工程中国内地第 24。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.xjtu.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yz.xjtu.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 10,
+        "percentile": "前7%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "heu",
+      "name": "哈尔滨工程大学",
+      "enName": "Harbin Engineering University",
+      "motto": "大工至善，大学至真",
+      "mottoEn": "Great Engineering Towards Perfection, Great Learning Towards Distinction",
+      "location": "黑龙江·哈尔滨",
+      "inRotation": true,
+      "disciplineLevel": "A-",
+      "qsRank": null,
+      "qsRankBand": "1001-1200",
+      "brand": {
+        "primary": "#0051A3",
+        "secondary": "#0A3F79",
+        "tint": "#E1E9F4",
+        "deep": "#002F5E"
+      },
+      "colorSource": "哈尔滨工程大学官网 www.hrbeu.edu.cn 主视觉与样式表（css/style.css）实际用色：主色 #0051A3、深色 #0A3F79、浅色 #E1E9F4；官网标识图片实测同源色 #00429B。官方未公布标准色 HEX，《哈尔滨工程大学章程》第七十四条仅公布校旗蓝色色谱 C100 M98 Y17 K0，故本文件所填为近似值。",
+      "colorCalibrated": false,
+      "intro": "哈尔滨工程大学位于黑龙江·哈尔滨，在教育部第四轮学科评估中，控制科学与工程学科获评 A- 档。BCMR2026 全国第 6、BCSR2025 全国第 11、GRAS2026 控制科学与工程中国内地第 65。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.hrbeu.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yzb.hrbeu.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 11,
+        "percentile": "前7%",
+        "year": 2025
+      }
+    },
+    {
       "id": "nwpu",
       "name": "西北工业大学",
       "enName": "Northwestern Polytechnical University",
       "motto": "公诚勇毅",
+      "mottoEn": "Loyalty, Integrity, Courage, Perseverance",
       "location": "陕西·西安",
       "inRotation": true,
       "disciplineLevel": "B+",
@@ -617,13 +551,14 @@
       }
     },
     {
-      "id": "nankai",
-      "name": "南开大学",
-      "enName": "Nankai University",
-      "motto": "允公允能，日新月异",
-      "location": "天津",
+      "id": "dlut",
+      "name": "大连理工大学",
+      "enName": "Dalian University of Technology",
+      "motto": "海纳百川、自强不息、厚德笃学、知行合一",
+      "mottoEn": "Be Diligent, Rigorous, Practical-Minded, and Creative",
+      "location": "大连",
       "inRotation": true,
-      "disciplineLevel": "B",
+      "disciplineLevel": "B+",
       "qsRank": null,
       "qsRankBand": null,
       "brand": {
@@ -634,22 +569,18 @@
       },
       "colorSource": null,
       "colorCalibrated": false,
-      "intro": "南开大学位于天津，在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。BCMR2026 全国第 14、BCSR2025 全国第 21、GRAS2026 控制科学与工程中国内地第 40。",
+      "intro": "大连理工大学位于大连，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 16、BCSR2025 全国第 13、GRAS2026 控制科学与工程中国内地第 21。",
       "strengths": [],
       "links": [
         {
           "label": "学校官网",
-          "url": "https://www.nankai.edu.cn/"
-        },
-        {
-          "label": "研究生招生网",
-          "url": "https://yzb.nankai.edu.cn/"
+          "url": "https://www.dlut.edu.cn/"
         }
       ],
       "notes": "strengths 待人工按各校学科特色补录，本版为空。",
       "ruanke": {
-        "rank": 21,
-        "percentile": "前12%",
+        "rank": 13,
+        "percentile": "前7%",
         "year": 2025
       }
     },
@@ -658,6 +589,7 @@
       "name": "中南大学",
       "enName": "Central South University",
       "motto": "知行合一，经世致用",
+      "mottoEn": "Seeking Truth, Pursuing Innovation, Integrating Knowledge and Action",
       "location": "湖南·长沙",
       "inRotation": true,
       "disciplineLevel": "A-",
@@ -691,14 +623,15 @@
       }
     },
     {
-      "id": "dlut",
-      "name": "大连理工大学",
-      "enName": "Dalian University of Technology",
-      "motto": "海纳百川、自强不息、厚德笃学、知行合一",
-      "location": "大连",
+      "id": "hust",
+      "name": "华中科技大学",
+      "enName": "Huazhong University of Science and Technology",
+      "motto": "明德厚学，求是创新",
+      "mottoEn": "Virtue, Erudition, Truth, and Innovation",
+      "location": "湖北·武汉",
       "inRotation": true,
-      "disciplineLevel": "B+",
-      "qsRank": null,
+      "disciplineLevel": "A-",
+      "qsRank": 307,
       "qsRankBand": null,
       "brand": {
         "primary": null,
@@ -708,297 +641,22 @@
       },
       "colorSource": null,
       "colorCalibrated": false,
-      "intro": "大连理工大学位于大连，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 16、BCSR2025 全国第 13、GRAS2026 控制科学与工程中国内地第 21。",
+      "intro": "华中科技大学位于湖北·武汉，在教育部第四轮学科评估中，控制科学与工程学科获评 A- 档。BCMR2026 全国第 10、BCSR2025 全国第 12、GRAS2026 控制科学与工程中国内地第 12。",
       "strengths": [],
       "links": [
         {
           "label": "学校官网",
-          "url": "https://www.dlut.edu.cn/"
+          "url": "https://www.hust.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://gszs.hust.edu.cn/"
         }
       ],
       "notes": "strengths 待人工按各校学科特色补录，本版为空。",
       "ruanke": {
-        "rank": 13,
+        "rank": 12,
         "percentile": "前7%",
-        "year": 2025
-      }
-    },
-    {
-      "id": "nuaa",
-      "name": "南京航空航天大学",
-      "enName": "Nanjing University of Aeronautics and Astronautics",
-      "motto": "智周万物，道济天下",
-      "location": "江苏·南京",
-      "inRotation": true,
-      "disciplineLevel": "B+",
-      "qsRank": null,
-      "qsRankBand": null,
-      "brand": {
-        "primary": null,
-        "secondary": null,
-        "tint": null,
-        "deep": null
-      },
-      "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
-      "colorCalibrated": false,
-      "intro": "南京航空航天大学位于江苏·南京，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 17、BCSR2025 全国第 18、GRAS2026 控制科学与工程中国内地第 18。",
-      "strengths": [],
-      "links": [
-        {
-          "label": "学校官网",
-          "url": "https://www.nuaa.edu.cn/"
-        }
-      ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
-      "ruanke": {
-        "rank": 18,
-        "percentile": "前12%",
-        "year": 2025
-      }
-    },
-    {
-      "id": "ustb",
-      "name": "北京科技大学",
-      "enName": "University of Science and Technology Beijing",
-      "motto": "求实鼎新",
-      "location": "北京",
-      "inRotation": true,
-      "disciplineLevel": "B+",
-      "qsRank": null,
-      "qsRankBand": null,
-      "brand": {
-        "primary": "#004DCC",
-        "secondary": "#A10000",
-        "tint": "#E3ECFB",
-        "deep": "#00308A"
-      },
-      "colorSource": "《北京科技大学视觉形象识别系统管理办法（试行）》（校发〔2024〕38 号，vi.ustb.edu.cn/wzgg/index.htm）第八条：学校标准色为「科技蓝」C100 M70 Y20 K0、「钢铁红」C10 M100 Y100 K30、「金属灰」C0 M0 Y0 K30。官方仅公布 CMYK，primary/secondary 为标准 CMYK→RGB 换算值（#004DCC / #A10000），非官方 HEX；tint/deep 为按主色推衍，待人工按 VI 原件复核。",
-      "colorCalibrated": false,
-      "intro": "北京科技大学位于北京，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 18、BCSR2025 全国第 24、GRAS2026 控制科学与工程中国内地第 24。",
-      "strengths": [],
-      "links": [
-        {
-          "label": "学校官网",
-          "url": "https://www.ustb.edu.cn/"
-        },
-        {
-          "label": "视觉形象识别系统",
-          "url": "https://vi.ustb.edu.cn/"
-        }
-      ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
-      "ruanke": {
-        "rank": 24,
-        "percentile": "前12%",
-        "year": 2025
-      }
-    },
-    {
-      "id": "tongji",
-      "name": "同济大学",
-      "enName": "Tongji University",
-      "motto": "同舟共济",
-      "location": "上海",
-      "inRotation": true,
-      "disciplineLevel": "B+",
-      "qsRank": null,
-      "qsRankBand": null,
-      "brand": {
-        "primary": null,
-        "secondary": null,
-        "tint": null,
-        "deep": null
-      },
-      "colorSource": null,
-      "colorCalibrated": false,
-      "intro": "同济大学位于上海，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 18、BCSR2025 全国第 17、GRAS2026 控制科学与工程中国内地第 10。",
-      "strengths": [],
-      "links": [
-        {
-          "label": "学校官网",
-          "url": "https://www.tongji.edu.cn/"
-        },
-        {
-          "label": "研究生招生网",
-          "url": "https://yz.tongji.edu.cn/"
-        }
-      ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
-      "ruanke": {
-        "rank": 17,
-        "percentile": "前12%",
-        "year": 2025
-      }
-    },
-    {
-      "id": "ustc",
-      "name": "中国科学技术大学",
-      "enName": "University of Science and Technology of China",
-      "motto": "红专并进，理实交融",
-      "location": "安徽·合肥",
-      "inRotation": true,
-      "disciplineLevel": "B+",
-      "qsRank": 134,
-      "qsRankBand": null,
-      "brand": {
-        "primary": null,
-        "secondary": null,
-        "tint": null,
-        "deep": null
-      },
-      "colorSource": null,
-      "colorCalibrated": false,
-      "intro": "中国科学技术大学位于安徽·合肥，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 20、BCSR2025 全国第 33、GRAS2026 控制科学与工程中国内地第 24。",
-      "strengths": [],
-      "links": [
-        {
-          "label": "学校官网",
-          "url": "https://www.ustc.edu.cn/"
-        },
-        {
-          "label": "研究生招生网",
-          "url": "https://yz.ustc.edu.cn/"
-        }
-      ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
-      "ruanke": {
-        "rank": 33,
-        "percentile": "前20%",
-        "year": 2025
-      }
-    },
-    {
-      "id": "njust",
-      "name": "南京理工大学",
-      "enName": "Nanjing University of Science and Technology",
-      "motto": "团结 献身 求是 创新",
-      "location": "江苏·南京",
-      "inRotation": true,
-      "disciplineLevel": "B+",
-      "qsRank": null,
-      "qsRankBand": null,
-      "brand": {
-        "primary": null,
-        "secondary": null,
-        "tint": null,
-        "deep": null
-      },
-      "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
-      "colorCalibrated": false,
-      "intro": "南京理工大学位于江苏·南京，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 21、BCSR2025 全国第 16、GRAS2026 控制科学与工程中国内地第 13。",
-      "strengths": [],
-      "links": [
-        {
-          "label": "学校官网",
-          "url": "https://www.njust.edu.cn/"
-        }
-      ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
-      "ruanke": {
-        "rank": 16,
-        "percentile": "前12%",
-        "year": 2025
-      }
-    },
-    {
-      "id": "cqu",
-      "name": "重庆大学",
-      "enName": "Chongqing University",
-      "motto": null,
-      "location": "重庆",
-      "inRotation": true,
-      "disciplineLevel": "B",
-      "qsRank": null,
-      "qsRankBand": null,
-      "brand": {
-        "primary": null,
-        "secondary": null,
-        "tint": null,
-        "deep": null
-      },
-      "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
-      "colorCalibrated": false,
-      "intro": "重庆大学位于重庆，在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。BCMR2026 全国第 22、BCSR2025 全国第 31、GRAS2026 控制科学与工程中国内地第 19。",
-      "strengths": [],
-      "links": [
-        {
-          "label": "学校官网",
-          "url": "https://www.cqu.edu.cn/"
-        },
-        {
-          "label": "微电子与通信工程学院",
-          "url": "https://www.ccee.cqu.edu.cn/"
-        }
-      ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
-      "ruanke": {
-        "rank": 31,
-        "percentile": "前20%",
-        "year": 2025
-      }
-    },
-    {
-      "id": "uestc",
-      "name": "电子科技大学",
-      "enName": "University of Electronic Science and Technology of China",
-      "motto": "求实求真，大气大为",
-      "location": "四川·成都",
-      "inRotation": true,
-      "disciplineLevel": "B",
-      "qsRank": 488,
-      "qsRankBand": null,
-      "brand": {
-        "primary": "#0060ED",
-        "secondary": "#043C8E",
-        "tint": "#E0ECFD",
-        "deep": "#003889"
-      },
-      "colorSource": "电子科技大学视觉形象识别系统（vi.uestc.edu.cn，需校园网访问）。成电蓝 PANTONE 2945C / CMYK C100 M70 Y0 K0，对应 rgb(0,96,237) = #0060ED。官方 VI 站校外 403，CMYK/PANTONE 取自公开转载，RGB 为 ICC 换算推算值。",
-      "colorCalibrated": false,
-      "intro": "电子科技大学位于四川·成都，在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。BCMR2026 全国第 22、BCSR2025 全国第 35、GRAS2026 控制科学与工程中国内地第 24。",
-      "strengths": [],
-      "links": [
-        {
-          "label": "学校官网",
-          "url": "https://www.uestc.edu.cn/"
-        },
-        {
-          "label": "研究生招生网",
-          "url": "https://yz.uestc.edu.cn/"
-        }
-      ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
-      "ruanke": {
-        "rank": 35,
-        "percentile": "前20%",
-        "year": 2025
-      }
-    },
-    {
-      "id": "ecust",
-      "name": "华东理工大学",
-      "enName": null,
-      "motto": "勤奋求实，励志明德",
-      "location": null,
-      "inRotation": true,
-      "disciplineLevel": "B+",
-      "qsRank": null,
-      "qsRankBand": null,
-      "brand": null,
-      "colorSource": null,
-      "colorCalibrated": false,
-      "intro": "华东理工大学在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 24、BCSR2025 全国第 23、GRAS2026 控制科学与工程中国内地第 22。",
-      "strengths": [],
-      "links": [
-        {
-          "label": "学校官网",
-          "url": "https://www.ecust.edu.cn/"
-        }
-      ],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「华东理工大学」。依此补学校官网 https://www.ecust.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.ecust.edu.cn/2022/1012/c617a168667/page.htm（原文：“逐步形成了“勤奋求实，励志明德”的校训”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
-      "ruanke": {
-        "rank": 23,
-        "percentile": "前12%",
         "year": 2025
       }
     },
@@ -1007,6 +665,7 @@
       "name": "湖南大学",
       "enName": "Hunan University",
       "motto": "实事求是，敢为人先",
+      "mottoEn": "Seeking truth from facts, and daring to be pioneers",
       "location": "湖南·长沙",
       "inRotation": true,
       "disciplineLevel": "B",
@@ -1040,39 +699,50 @@
       }
     },
     {
-      "id": "jiangnan",
-      "name": "江南大学",
-      "enName": null,
-      "motto": "笃学尚行，止于至善",
-      "location": null,
+      "id": "seu",
+      "name": "东南大学",
+      "enName": "Southeast University",
+      "motto": "止于至善",
+      "mottoEn": "Strive for Perfection",
+      "location": "江苏·南京",
       "inRotation": true,
-      "disciplineLevel": "B+",
-      "qsRank": null,
+      "disciplineLevel": "A-",
+      "qsRank": 335,
       "qsRankBand": null,
-      "brand": null,
-      "colorSource": null,
-      "colorCalibrated": false,
-      "intro": "江南大学在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 26、BCSR2025 全国第 39、GRAS2026 控制科学与工程中国内地第 40。",
+      "brand": {
+        "primary": "#4D7C2C",
+        "secondary": "#8A6D1F",
+        "tint": "#EAEFE6",
+        "deep": "#2D481A"
+      },
+      "colorSource": "学校视觉识别系统（东南绿），由需求方预先确认",
+      "colorCalibrated": true,
+      "intro": "东南大学位于江苏·南京，在教育部第四轮学科评估中，控制科学与工程学科获评 A- 档。BCMR2026 全国第 11、BCSR2025 全国第 18、GRAS2026 控制科学与工程中国内地第 1。",
       "strengths": [],
       "links": [
         {
           "label": "学校官网",
-          "url": "https://www.jiangnan.edu.cn/"
+          "url": "https://www.seu.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yzb.seu.edu.cn/"
         }
       ],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「江南大学主页」。依此补学校官网 https://www.jiangnan.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.jiangnan.edu.cn/info/1906/11172.htm（原文：“江南大学校训：笃学尚行 止于至善”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
       "ruanke": {
-        "rank": 39,
-        "percentile": "前20%",
+        "rank": 18,
+        "percentile": "前12%",
         "year": 2025
       }
     },
     {
-      "id": "scut",
-      "name": "华南理工大学",
-      "enName": "South China University of Technology",
-      "motto": "博学慎思，明辨笃行",
-      "location": "广东·广州",
+      "id": "tongji",
+      "name": "同济大学",
+      "enName": "Tongji University",
+      "motto": "同舟共济",
+      "mottoEn": "Row together for the same goal",
+      "location": "上海",
       "inRotation": true,
       "disciplineLevel": "B+",
       "qsRank": null,
@@ -1085,68 +755,32 @@
       },
       "colorSource": null,
       "colorCalibrated": false,
-      "intro": "华南理工大学位于广东·广州，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 27、BCSR2025 全国第 29、GRAS2026 控制科学与工程中国内地第 11。",
+      "intro": "同济大学位于上海，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 18、BCSR2025 全国第 17、GRAS2026 控制科学与工程中国内地第 10。",
       "strengths": [],
       "links": [
         {
           "label": "学校官网",
-          "url": "https://www.scut.edu.cn/"
+          "url": "https://www.tongji.edu.cn/"
         },
         {
           "label": "研究生招生网",
-          "url": "https://yz.scut.edu.cn/"
+          "url": "https://yz.tongji.edu.cn/"
         }
       ],
       "notes": "strengths 待人工按各校学科特色补录，本版为空。",
       "ruanke": {
-        "rank": 29,
-        "percentile": "前20%",
+        "rank": 17,
+        "percentile": "前12%",
         "year": 2025
       }
     },
     {
-      "id": "tju",
-      "name": "天津大学",
-      "enName": "Tianjin University",
-      "motto": "实事求是",
-      "location": "天津",
-      "inRotation": true,
-      "disciplineLevel": "B+",
-      "qsRank": 235,
-      "qsRankBand": null,
-      "brand": {
-        "primary": "#1B3A6B",
-        "secondary": "#0D1B30",
-        "tint": "#E4E7ED",
-        "deep": "#10223E"
-      },
-      "colorSource": "天津大学视觉识别系统（北洋蓝），官方未公布标准色值，此处为近似取值。",
-      "colorCalibrated": false,
-      "intro": "天津大学位于天津，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 28、BCSR2025 全国第 27、GRAS2026 控制科学与工程中国内地第 33。",
-      "strengths": [],
-      "links": [
-        {
-          "label": "学校官网",
-          "url": "https://www.tju.edu.cn/"
-        },
-        {
-          "label": "研究生招生网",
-          "url": "https://yzb.tju.edu.cn/"
-        }
-      ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
-      "ruanke": {
-        "rank": 27,
-        "percentile": "前20%",
-        "year": 2025
-      }
-    },
-    {
-      "id": "hdu",
-      "name": "杭州电子科技大学",
-      "enName": "Hangzhou Dianzi University",
-      "motto": "笃学力行，守正求新",
-      "location": "浙江·杭州",
+      "id": "nuaa",
+      "name": "南京航空航天大学",
+      "enName": "Nanjing University of Aeronautics and Astronautics",
+      "motto": "智周万物，道济天下",
+      "mottoEn": "Push the frontiers of knowledge on all fronts, make the world we live in a better place",
+      "location": "江苏·南京",
       "inRotation": true,
       "disciplineLevel": "B+",
       "qsRank": null,
@@ -1157,24 +791,20 @@
         "tint": null,
         "deep": null
       },
-      "colorSource": null,
+      "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
       "colorCalibrated": false,
-      "intro": "杭州电子科技大学位于浙江·杭州，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 29、BCSR2025 全国第 30、GRAS2026 控制科学与工程中国内地第 40。",
+      "intro": "南京航空航天大学位于江苏·南京，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 17、BCSR2025 全国第 18、GRAS2026 控制科学与工程中国内地第 18。",
       "strengths": [],
       "links": [
         {
           "label": "学校官网",
-          "url": "https://www.hdu.edu.cn/"
-        },
-        {
-          "label": "通信工程学院",
-          "url": "https://com.hdu.edu.cn/"
+          "url": "https://www.nuaa.edu.cn/"
         }
       ],
       "notes": "strengths 待人工按各校学科特色补录，本版为空。",
       "ruanke": {
-        "rank": 30,
-        "percentile": "前20%",
+        "rank": 18,
+        "percentile": "前12%",
         "year": 2025
       }
     },
@@ -1182,7 +812,8 @@
       "id": "gdut",
       "name": "广东工业大学",
       "enName": "Guangdong University of Technology",
-      "motto": null,
+      "motto": "团结、勤奋、求是、创新",
+      "mottoEn": null,
       "location": "广东·广州",
       "inRotation": true,
       "disciplineLevel": "A-",
@@ -1212,10 +843,150 @@
       }
     },
     {
+      "id": "njust",
+      "name": "南京理工大学",
+      "enName": "Nanjing University of Science and Technology",
+      "motto": "团结 献身 求是 创新",
+      "mottoEn": "Unity, Dedication, Truth and Innovation",
+      "location": "江苏·南京",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
+      "colorCalibrated": false,
+      "intro": "南京理工大学位于江苏·南京，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 21、BCSR2025 全国第 16、GRAS2026 控制科学与工程中国内地第 13。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.njust.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 16,
+        "percentile": "前12%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "nankai",
+      "name": "南开大学",
+      "enName": "Nankai University",
+      "motto": "允公允能，日新月异",
+      "mottoEn": "Dedication to public interests, acquisition of all-round capability, and aspiration for progress with each passing day",
+      "location": "天津",
+      "inRotation": true,
+      "disciplineLevel": "B",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "南开大学位于天津，在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。BCMR2026 全国第 14、BCSR2025 全国第 21、GRAS2026 控制科学与工程中国内地第 40。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.nankai.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yzb.nankai.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 21,
+        "percentile": "前12%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "ecust",
+      "name": "华东理工大学",
+      "enName": "East China University of Science and Technology",
+      "motto": "勤奋求实，励志明德",
+      "mottoEn": "Diligence, Factuality, Aspiration, and Virtue",
+      "location": null,
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": null,
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "华东理工大学在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 24、BCSR2025 全国第 23、GRAS2026 控制科学与工程中国内地第 22。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.ecust.edu.cn/"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「华东理工大学」。依此补学校官网 https://www.ecust.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.ecust.edu.cn/2022/1012/c617a168667/page.htm（原文：“逐步形成了“勤奋求实，励志明德”的校训”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
+      "ruanke": {
+        "rank": 23,
+        "percentile": "前12%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "sdust",
+      "name": "山东科技大学",
+      "enName": "Shandong University of Science and Technology",
+      "motto": "惟真求新",
+      "mottoEn": "Seek Truth and Innovation",
+      "location": "山东·青岛",
+      "inRotation": true,
+      "disciplineLevel": "B",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "山东科技大学位于山东·青岛，在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。BCMR2026 全国第 45、BCSR2025 全国第 22、GRAS2026 控制科学与工程中国内地第 24。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.sdust.edu.cn/"
+        },
+        {
+          "label": "测绘与空间信息学院",
+          "url": "https://gc.sdust.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 22,
+        "percentile": "前12%",
+        "year": 2025
+      }
+    },
+    {
       "id": "bjut",
       "name": "北京工业大学",
       "enName": "Beijing University of Technology",
       "motto": "不息为体，日新为道",
+      "mottoEn": "Persistent Striving the Principle, Pursuit of Innovation the Path",
       "location": "北京",
       "inRotation": true,
       "disciplineLevel": "B+",
@@ -1253,39 +1024,126 @@
       }
     },
     {
-      "id": "xaut",
-      "name": "西安理工大学",
-      "enName": null,
-      "motto": "祖国、荣誉、责任",
-      "location": null,
+      "id": "ustb",
+      "name": "北京科技大学",
+      "enName": "University of Science and Technology Beijing",
+      "motto": "求实鼎新",
+      "mottoEn": "Seeking Truth and Promoting Innovation",
+      "location": "北京",
       "inRotation": true,
       "disciplineLevel": "B+",
       "qsRank": null,
       "qsRankBand": null,
-      "brand": null,
-      "colorSource": null,
+      "brand": {
+        "primary": "#004DCC",
+        "secondary": "#A10000",
+        "tint": "#E3ECFB",
+        "deep": "#00308A"
+      },
+      "colorSource": "《北京科技大学视觉形象识别系统管理办法（试行）》（校发〔2024〕38 号，vi.ustb.edu.cn/wzgg/index.htm）第八条：学校标准色为「科技蓝」C100 M70 Y20 K0、「钢铁红」C10 M100 Y100 K30、「金属灰」C0 M0 Y0 K30。官方仅公布 CMYK，primary/secondary 为标准 CMYK→RGB 换算值（#004DCC / #A10000），非官方 HEX；tint/deep 为按主色推衍，待人工按 VI 原件复核。",
       "colorCalibrated": false,
-      "intro": "西安理工大学在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 32、BCSR2025 全国第 41。",
+      "intro": "北京科技大学位于北京，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 18、BCSR2025 全国第 24、GRAS2026 控制科学与工程中国内地第 24。",
       "strengths": [],
       "links": [
         {
           "label": "学校官网",
-          "url": "https://www.xaut.edu.cn/"
+          "url": "https://www.ustb.edu.cn/"
+        },
+        {
+          "label": "视觉形象识别系统",
+          "url": "https://vi.ustb.edu.cn/"
         }
       ],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「欢迎访问西安理工大学」。依此补学校官网 https://www.xaut.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.xaut.edu.cn/xxgk/xxxf.htm（原文：“校 训：祖国 荣誉 责任；“祖国、荣誉、责任””）。依此补 motto；仅补上述字段，未据此推断其他字段。",
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
       "ruanke": {
-        "rank": 41,
-        "percentile": "前30%",
+        "rank": 24,
+        "percentile": "前12%",
         "year": 2025
       }
     },
     {
-      "id": "shu",
-      "name": "上海大学",
-      "enName": "Shanghai University",
-      "motto": "自强不息，道济天下",
-      "location": "上海",
+      "id": "scut",
+      "name": "华南理工大学",
+      "enName": "South China University of Technology",
+      "motto": "博学慎思，明辨笃行",
+      "mottoEn": "Study Extensively, Reflect Carefully, Discriminate Clearly, Practice Earnestly",
+      "location": "广东·广州",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "华南理工大学位于广东·广州，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 27、BCSR2025 全国第 29、GRAS2026 控制科学与工程中国内地第 11。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.scut.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yz.scut.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 29,
+        "percentile": "前20%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "hdu",
+      "name": "杭州电子科技大学",
+      "enName": "Hangzhou Dianzi University",
+      "motto": "笃学力行，守正求新",
+      "mottoEn": "Diligent in study, resolute in action, upright and innovative",
+      "location": "浙江·杭州",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "杭州电子科技大学位于浙江·杭州，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 29、BCSR2025 全国第 30、GRAS2026 控制科学与工程中国内地第 40。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.hdu.edu.cn/"
+        },
+        {
+          "label": "通信工程学院",
+          "url": "https://com.hdu.edu.cn/"
+        }
+      ],
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "ruanke": {
+        "rank": 30,
+        "percentile": "前20%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "cqu",
+      "name": "重庆大学",
+      "enName": "Chongqing University",
+      "motto": "耐劳苦，尚俭朴，勤学业，爱国家",
+      "mottoEn": "Endure Toil, Cherish Thrift, Work Hard and Love the Country",
+      "location": "重庆",
       "inRotation": true,
       "disciplineLevel": "B",
       "qsRank": null,
@@ -1298,148 +1156,22 @@
       },
       "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
       "colorCalibrated": false,
-      "intro": "上海大学位于上海，在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。BCMR2026 全国第 33、BCSR2025 全国第 34、GRAS2026 控制科学与工程中国内地第 33。",
+      "intro": "重庆大学位于重庆，在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。BCMR2026 全国第 22、BCSR2025 全国第 31、GRAS2026 控制科学与工程中国内地第 19。",
       "strengths": [],
       "links": [
         {
           "label": "学校官网",
-          "url": "https://www.shu.edu.cn/"
+          "url": "https://www.cqu.edu.cn/"
+        },
+        {
+          "label": "微电子与通信工程学院",
+          "url": "https://www.ccee.cqu.edu.cn/"
         }
       ],
       "notes": "strengths 待人工按各校学科特色补录，本版为空。",
       "ruanke": {
-        "rank": 34,
+        "rank": 31,
         "percentile": "前20%",
-        "year": 2025
-      }
-    },
-    {
-      "id": "bjtu",
-      "name": "北京交通大学",
-      "enName": "Beijing Jiaotong University",
-      "motto": "知行",
-      "location": "北京",
-      "inRotation": true,
-      "disciplineLevel": "B-",
-      "qsRank": null,
-      "qsRankBand": "771-780",
-      "brand": {
-        "primary": "#003690",
-        "secondary": "#E03B22",
-        "tint": "#E0E7F2",
-        "deep": "#001F54"
-      },
-      "colorSource": "北京交通大学官网标准色 C100 M85 Y0 K5 / R0 G54 B144 = #003690（bjtu.edu.cn/xxgk/xxbz/index.htm），由需求方预先确认",
-      "colorCalibrated": true,
-      "intro": "北京交通大学位于北京，在教育部第四轮学科评估中，控制科学与工程学科获评 B- 档。BCMR2026 全国第 34、BCSR2025 全国第 60、GRAS2026 控制科学与工程中国内地第 40。",
-      "strengths": [],
-      "links": [
-        {
-          "label": "学校官网",
-          "url": "https://www.bjtu.edu.cn/"
-        },
-        {
-          "label": "研究生院",
-          "url": "https://gs.bjtu.edu.cn/"
-        }
-      ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
-      "ruanke": {
-        "rank": 60,
-        "percentile": "前30%",
-        "year": 2025
-      }
-    },
-    {
-      "id": "bupt",
-      "name": "北京邮电大学",
-      "enName": "Beijing University of Posts and Telecommunications",
-      "motto": "厚德 博学 敬业 乐群",
-      "location": "北京",
-      "inRotation": true,
-      "disciplineLevel": "B-",
-      "qsRank": null,
-      "qsRankBand": "1001-1200",
-      "brand": {
-        "primary": "#003399",
-        "secondary": "#C82910",
-        "tint": "#E0E7F3",
-        "deep": "#001E59"
-      },
-      "colorSource": "北京邮电大学视觉形象识别系统官网 vi.bupt.edu.cn：标准色「北邮蓝」PANTONE 661C / CMYK C100 M60 Y0 K0 / RGB(0,51,153)；辅助色「中国红」#C82910",
-      "colorCalibrated": true,
-      "intro": "北京邮电大学位于北京，在教育部第四轮学科评估中，控制科学与工程学科获评 B- 档。BCMR2026 全国第 35、BCSR2025 全国第 50。",
-      "strengths": [],
-      "links": [
-        {
-          "label": "学校官网",
-          "url": "https://www.bupt.edu.cn/"
-        },
-        {
-          "label": "视觉识别系统（VI）",
-          "url": "http://vi.bupt.edu.cn/"
-        }
-      ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
-      "ruanke": {
-        "rank": 50,
-        "percentile": "前30%",
-        "year": 2025
-      }
-    },
-    {
-      "id": "ncepu",
-      "name": "华北电力大学",
-      "enName": null,
-      "motto": "团结、勤奋、求实、创新",
-      "location": null,
-      "inRotation": true,
-      "disciplineLevel": "B",
-      "qsRank": null,
-      "qsRankBand": null,
-      "brand": null,
-      "colorSource": null,
-      "colorCalibrated": false,
-      "intro": "华北电力大学在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。BCMR2026 全国第 36、BCSR2025 全国第 42、GRAS2026 控制科学与工程中国内地第 40。",
-      "strengths": [],
-      "links": [
-        {
-          "label": "学校官网",
-          "url": "https://www.ncepu.edu.cn/"
-        }
-      ],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 校训摘自 https://www.ncepu.edu.cn/xxgk/xxjj/index.htm（学校简介）、校训栏“团结、勤奋、求实、创新”。依此补学校官网 https://www.ncepu.edu.cn/、学校简介所载校训「团结、勤奋、求实、创新」；仅补上述字段，未据此推断其他字段。",
-      "ruanke": {
-        "rank": 42,
-        "percentile": "前30%",
-        "year": 2025
-      }
-    },
-    {
-      "id": "buct",
-      "name": "北京化工大学",
-      "enName": null,
-      "motto": "宏德博学，化育天工",
-      "location": null,
-      "inRotation": true,
-      "disciplineLevel": "B+",
-      "qsRank": null,
-      "qsRankBand": null,
-      "brand": null,
-      "colorSource": null,
-      "colorCalibrated": false,
-      "intro": "北京化工大学在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 37、BCSR2025 全国第 53、GRAS2026 控制科学与工程中国内地第 65。",
-      "strengths": [],
-      "links": [
-        {
-          "label": "学校官网",
-          "url": "https://www.buct.edu.cn/main.htm"
-        }
-      ],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「北京化工大学」。依此补学校官网 https://www.buct.edu.cn/main.htm；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.buct.edu.cn/xx/list.htm（原文：“校训释义：“宏德博学”“化育天工””）。依此补 motto；仅补上述字段，未据此推断其他字段。",
-      "ruanke": {
-        "rank": 53,
-        "percentile": "前30%",
         "year": 2025
       }
     },
@@ -1448,6 +1180,7 @@
       "name": "南京邮电大学",
       "enName": "Nanjing University of Posts and Telecommunications",
       "motto": "厚德 弘毅 求是 笃行",
+      "mottoEn": "Morality, persistence, practicality and sincerity",
       "location": "江苏·南京",
       "inRotation": true,
       "disciplineLevel": "C+",
@@ -1481,84 +1214,82 @@
       }
     },
     {
-      "id": "hfut",
-      "name": "合肥工业大学",
-      "enName": "Hefei University of Technology",
-      "motto": null,
-      "location": "安徽·合肥",
-      "inRotation": true,
-      "disciplineLevel": "B-",
-      "qsRank": null,
-      "qsRankBand": null,
-      "brand": {
-        "primary": null,
-        "secondary": null,
-        "tint": null,
-        "deep": null
-      },
-      "colorSource": "seed",
-      "colorCalibrated": false,
-      "intro": "合肥工业大学位于安徽·合肥，在教育部第四轮学科评估中，控制科学与工程学科获评 B- 档。BCMR2026 全国第 39、BCSR2025 全国第 49、GRAS2026 控制科学与工程中国内地第 65。",
-      "strengths": [],
-      "links": [
-        {
-          "label": "学校官网",
-          "url": "https://www.hfut.edu.cn/"
-        }
-      ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
-      "ruanke": {
-        "rank": 49,
-        "percentile": "前30%",
-        "year": 2025
-      }
-    },
-    {
-      "id": "xidian",
-      "name": "西安电子科技大学",
-      "enName": "Xidian University",
-      "motto": "厚德 求真 励学 笃行",
-      "location": "陕西·西安",
+      "id": "tju",
+      "name": "天津大学",
+      "enName": "Tianjin University",
+      "motto": "实事求是",
+      "mottoEn": "Seeking Truth from Facts",
+      "location": "天津",
       "inRotation": true,
       "disciplineLevel": "B+",
-      "qsRank": null,
-      "qsRankBand": "851-900",
+      "qsRank": 235,
+      "qsRankBand": null,
       "brand": {
-        "primary": "#AF2125",
-        "secondary": "#004182",
-        "tint": "#F5E4E5",
-        "deep": "#661315"
+        "primary": "#1B3A6B",
+        "secondary": "#0D1B30",
+        "tint": "#E4E7ED",
+        "deep": "#10223E"
       },
-      "colorSource": "《西安电子科技大学章程》第一百零九条：学校标准色有西电红、西电蓝两种。西电红（CMYK C0 M100 Y100 K20，RGB R175 G33 B37，Pantone S88-1CVS）= #AF2125；西电蓝（CMYK C100 M70 Y0 K10，RGB R0 G65 B130，Pantone S197-1CVS）= #004182。章程两种并列无主次，此处以校徽主体色（红）为主色。",
-      "colorCalibrated": true,
-      "intro": "西安电子科技大学位于陕西·西安，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 40、BCSR2025 全国第 37、GRAS2026 控制科学与工程中国内地第 24。",
+      "colorSource": "天津大学视觉识别系统（北洋蓝），官方未公布标准色值，此处为近似取值。",
+      "colorCalibrated": false,
+      "intro": "天津大学位于天津，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 28、BCSR2025 全国第 27、GRAS2026 控制科学与工程中国内地第 33。",
       "strengths": [],
       "links": [
         {
           "label": "学校官网",
-          "url": "https://www.xidian.edu.cn/"
+          "url": "https://www.tju.edu.cn/"
         },
         {
           "label": "研究生招生网",
-          "url": "https://yz.xidian.edu.cn/"
+          "url": "https://yzb.tju.edu.cn/"
         }
       ],
       "notes": "strengths 待人工按各校学科特色补录，本版为空。",
       "ruanke": {
-        "rank": 37,
+        "rank": 27,
         "percentile": "前20%",
         "year": 2025
       }
     },
     {
-      "id": "scu",
-      "name": "四川大学",
-      "enName": "Sichuan University",
-      "motto": "海纳百川，有容乃大",
-      "location": "四川·成都",
-      "inRotation": false,
-      "disciplineLevel": "C",
+      "id": "jiangnan",
+      "name": "江南大学",
+      "enName": "Jiangnan University",
+      "motto": "笃学尚行，止于至善",
+      "mottoEn": "Learning and Practice to Perfection",
+      "location": null,
+      "inRotation": true,
+      "disciplineLevel": "B+",
       "qsRank": null,
+      "qsRankBand": null,
+      "brand": null,
+      "colorSource": null,
+      "colorCalibrated": false,
+      "intro": "江南大学在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 26、BCSR2025 全国第 39、GRAS2026 控制科学与工程中国内地第 40。",
+      "strengths": [],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.jiangnan.edu.cn/"
+        }
+      ],
+      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「江南大学主页」。依此补学校官网 https://www.jiangnan.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.jiangnan.edu.cn/info/1906/11172.htm（原文：“江南大学校训：笃学尚行 止于至善”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
+      "ruanke": {
+        "rank": 39,
+        "percentile": "前20%",
+        "year": 2025
+      }
+    },
+    {
+      "id": "ustc",
+      "name": "中国科学技术大学",
+      "enName": "University of Science and Technology of China",
+      "motto": "红专并进，理实交融",
+      "mottoEn": "Being patriotic and professional while integrating theory with practice",
+      "location": "安徽·合肥",
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "qsRank": 134,
       "qsRankBand": null,
       "brand": {
         "primary": null,
@@ -1568,50 +1299,56 @@
       },
       "colorSource": null,
       "colorCalibrated": false,
-      "intro": "四川大学位于四川·成都，在教育部第四轮学科评估中，控制科学与工程学科获评 C 档。BCMR2026 全国第 41、BCSR2025 全国第 69、GRAS2026 控制科学与工程中国内地第 15。",
+      "intro": "中国科学技术大学位于安徽·合肥，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 20、BCSR2025 全国第 33、GRAS2026 控制科学与工程中国内地第 24。",
       "strengths": [],
       "links": [
         {
           "label": "学校官网",
-          "url": "https://www.scu.edu.cn/"
+          "url": "https://www.ustc.edu.cn/"
         },
         {
           "label": "研究生招生网",
-          "url": "https://yz.scu.edu.cn/"
+          "url": "https://yz.ustc.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。 第四轮学科评估 C 档：不参与主界面每日轮播池（沿用既有四库的 C/C- 档门槛口径）。",
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
       "ruanke": {
-        "rank": 69,
-        "percentile": "前40%",
+        "rank": 33,
+        "percentile": "前20%",
         "year": 2025
       }
     },
     {
-      "id": "qdu",
-      "name": "青岛大学",
-      "enName": "Qingdao University",
-      "motto": "明德，博学，守正，出奇",
-      "location": null,
-      "inRotation": false,
-      "disciplineLevel": "C",
+      "id": "shu",
+      "name": "上海大学",
+      "enName": "Shanghai University",
+      "motto": "自强不息，道济天下",
+      "mottoEn": "Striving for Excellence and Serving the World",
+      "location": "上海",
+      "inRotation": true,
+      "disciplineLevel": "B",
       "qsRank": null,
       "qsRankBand": null,
-      "brand": null,
-      "colorSource": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
       "colorCalibrated": false,
-      "intro": "青岛大学在教育部第四轮学科评估中，控制科学与工程学科获评 C 档。BCMR2026 全国第 42、BCSR2025 全国第 48、GRAS2026 控制科学与工程中国内地第 33。",
+      "intro": "上海大学位于上海，在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。BCMR2026 全国第 33、BCSR2025 全国第 34、GRAS2026 控制科学与工程中国内地第 33。",
       "strengths": [],
       "links": [
         {
           "label": "学校官网",
-          "url": "https://www.qdu.edu.cn/"
+          "url": "https://www.shu.edu.cn/"
         }
       ],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 第四轮学科评估 C 档：不参与主界面每日轮播池（沿用既有四库的 C/C- 档门槛口径）。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「青岛大学 QINGDAO UNIVERSITY」。依此补学校官网 https://www.qdu.edu.cn/、官网页面标题所载英文名「Qingdao University」；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.qdu.edu.cn/xxgk/xhxx.htm（原文：“青岛大学的校训：明德，博学，守正，出奇”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
+      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
       "ruanke": {
-        "rank": 48,
-        "percentile": "前30%",
+        "rank": 34,
+        "percentile": "前20%",
         "year": 2025
       }
     },
@@ -1620,6 +1357,7 @@
       "name": "中国地质大学（武汉）",
       "enName": "China University of Geosciences (Wuhan)",
       "motto": "艰苦朴素，求真务实",
+      "mottoEn": "Hard Work and Plain Living, Seeking Truth and Pursuing Pragmatism",
       "location": "湖北·武汉",
       "inRotation": true,
       "disciplineLevel": "C+",
@@ -1653,258 +1391,40 @@
       }
     },
     {
-      "id": "sdust",
-      "name": "山东科技大学",
-      "enName": "Shandong University of Science and Technology",
-      "motto": "惟真求新",
-      "location": "山东·青岛",
+      "id": "uestc",
+      "name": "电子科技大学",
+      "enName": "University of Electronic Science and Technology of China",
+      "motto": "求实求真，大气大为",
+      "mottoEn": "Seek Truth, Pursue Excellence; Think Big, Achieve Greatness",
+      "location": "四川·成都",
       "inRotation": true,
       "disciplineLevel": "B",
-      "qsRank": null,
+      "qsRank": 488,
       "qsRankBand": null,
       "brand": {
-        "primary": null,
-        "secondary": null,
-        "tint": null,
-        "deep": null
+        "primary": "#0060ED",
+        "secondary": "#043C8E",
+        "tint": "#E0ECFD",
+        "deep": "#003889"
       },
-      "colorSource": null,
+      "colorSource": "电子科技大学视觉形象识别系统（vi.uestc.edu.cn，需校园网访问）。成电蓝 PANTONE 2945C / CMYK C100 M70 Y0 K0，对应 rgb(0,96,237) = #0060ED。官方 VI 站校外 403，CMYK/PANTONE 取自公开转载，RGB 为 ICC 换算推算值。",
       "colorCalibrated": false,
-      "intro": "山东科技大学位于山东·青岛，在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。BCMR2026 全国第 45、BCSR2025 全国第 22、GRAS2026 控制科学与工程中国内地第 24。",
+      "intro": "电子科技大学位于四川·成都，在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。BCMR2026 全国第 22、BCSR2025 全国第 35、GRAS2026 控制科学与工程中国内地第 24。",
       "strengths": [],
       "links": [
         {
           "label": "学校官网",
-          "url": "https://www.sdust.edu.cn/"
+          "url": "https://www.uestc.edu.cn/"
         },
         {
-          "label": "测绘与空间信息学院",
-          "url": "https://gc.sdust.edu.cn/"
+          "label": "研究生招生网",
+          "url": "https://yz.uestc.edu.cn/"
         }
       ],
       "notes": "strengths 待人工按各校学科特色补录，本版为空。",
       "ruanke": {
-        "rank": 22,
-        "percentile": "前12%",
-        "year": 2025
-      }
-    },
-    {
-      "id": "zjut",
-      "name": "浙江工业大学",
-      "enName": null,
-      "motto": "厚德健行",
-      "location": null,
-      "inRotation": true,
-      "disciplineLevel": "B",
-      "qsRank": null,
-      "qsRankBand": null,
-      "brand": null,
-      "colorSource": null,
-      "colorCalibrated": false,
-      "intro": "浙江工业大学在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。BCMR2026 全国第 47、BCSR2025 全国第 44、GRAS2026 控制科学与工程中国内地第 33。",
-      "strengths": [],
-      "links": [
-        {
-          "label": "学校官网",
-          "url": "https://www.zjut.edu.cn/"
-        }
-      ],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「浙江工业大学」。依此补学校官网 https://www.zjut.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.zjut.edu.cn/4471/list.htm（原文：“秉承“厚德健行”的校训”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
-      "ruanke": {
-        "rank": 44,
-        "percentile": "前30%",
-        "year": 2025
-      }
-    },
-    {
-      "id": "cumt",
-      "name": "中国矿业大学",
-      "enName": "China University of Mining and Technology",
-      "motto": "好学力行，求是创新",
-      "location": "江苏·徐州",
-      "inRotation": true,
-      "disciplineLevel": "B-",
-      "qsRank": null,
-      "qsRankBand": null,
-      "brand": {
-        "primary": null,
-        "secondary": null,
-        "tint": null,
-        "deep": null
-      },
-      "colorSource": null,
-      "colorCalibrated": false,
-      "intro": "中国矿业大学位于江苏·徐州，在教育部第四轮学科评估中，控制科学与工程学科获评 B- 档。BCMR2026 全国第 52、BCSR2025 全国第 39、GRAS2026 控制科学与工程中国内地第 40。",
-      "strengths": [],
-      "links": [
-        {
-          "label": "学校官网",
-          "url": "https://www.cumt.edu.cn/"
-        },
-        {
-          "label": "计算机科学与技术学院/人工智能学院",
-          "url": "https://cs.cumt.edu.cn/"
-        }
-      ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
-      "ruanke": {
-        "rank": 39,
+        "rank": 35,
         "percentile": "前20%",
-        "year": 2025
-      }
-    },
-    {
-      "id": "sustech",
-      "name": "南方科技大学",
-      "enName": null,
-      "motto": "明德求是、日新自强",
-      "location": null,
-      "inRotation": true,
-      "disciplineLevel": null,
-      "qsRank": null,
-      "qsRankBand": null,
-      "brand": null,
-      "colorSource": null,
-      "colorCalibrated": false,
-      "intro": "南方科技大学未出现在教育部第四轮学科评估控制科学与工程学科的官方名单中。BCMR2026 全国第 54、BCSR2025 全国第 38、GRAS2026 控制科学与工程中国内地第 17。",
-      "strengths": [],
-      "links": [
-        {
-          "label": "学校官网",
-          "url": "https://www.sustech.edu.cn/"
-        }
-      ],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「南方科技大学」。依此补学校官网 https://www.sustech.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.sustech.edu.cn/zh/about.html（原文：“践行“明德求是、日新自强”的校训精神”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
-      "ruanke": {
-        "rank": 38,
-        "percentile": "前20%",
-        "year": 2025
-      }
-    },
-    {
-      "id": "ysu",
-      "name": "燕山大学",
-      "enName": null,
-      "motto": "厚德、博学、求是",
-      "location": null,
-      "inRotation": true,
-      "disciplineLevel": "B",
-      "qsRank": null,
-      "qsRankBand": null,
-      "brand": null,
-      "colorSource": null,
-      "colorCalibrated": false,
-      "intro": "燕山大学在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。BCMR2026 全国第 64、BCSR2025 全国第 36、GRAS2026 控制科学与工程中国内地第 40。",
-      "strengths": [],
-      "links": [
-        {
-          "label": "学校官网",
-          "url": "https://www.ysu.edu.cn/"
-        }
-      ],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「燕山大学」。依此补学校官网 https://www.ysu.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.ysu.edu.cn/xxgk/xxzc1.htm（原文：“第四十六条 校训为“厚德、博学、求是””）。依此补 motto；仅补上述字段，未据此推断其他字段。",
-      "ruanke": {
-        "rank": 36,
-        "percentile": "前20%",
-        "year": 2025
-      }
-    },
-    {
-      "id": "ujs",
-      "name": "江苏大学",
-      "enName": null,
-      "motto": "博学、求是、明德",
-      "location": null,
-      "inRotation": true,
-      "disciplineLevel": "B",
-      "qsRank": null,
-      "qsRankBand": null,
-      "brand": null,
-      "colorSource": null,
-      "colorCalibrated": false,
-      "intro": "江苏大学在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。BCMR2026 全国第 74、BCSR2025 全国第 75、GRAS2026 控制科学与工程中国内地第 33。",
-      "strengths": [],
-      "links": [
-        {
-          "label": "学校官网",
-          "url": "https://www.ujs.edu.cn/"
-        }
-      ],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「江苏大学欢迎您！」。依此补学校官网 https://www.ujs.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.ujs.edu.cn/xxgk/xxgk.htm（原文：“秉承“博学、求是、明德”校训”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
-      "ruanke": {
-        "rank": 75,
-        "percentile": "前40%",
-        "year": 2025
-      }
-    },
-    {
-      "id": "nudt",
-      "name": "国防科技大学",
-      "enName": "National University of Defense Technology",
-      "motto": "厚德博学，强军兴国",
-      "location": "湖南·长沙",
-      "inRotation": false,
-      "disciplineLevel": "A",
-      "qsRank": null,
-      "qsRankBand": null,
-      "brand": {
-        "primary": "#C8102E",
-        "secondary": "#700C1C",
-        "tint": "#F8E2E6",
-        "deep": "#74091B"
-      },
-      "colorSource": "国防科技大学官网「五色文化」体系（政治红、军事绿、科技蓝、文化紫、幸福橙）。官方仅公布色名、未公布任何色值，此处取值为按色彩语义近似方案，非官方色值。",
-      "colorCalibrated": false,
-      "intro": "国防科技大学位于湖南·长沙，在教育部第四轮学科评估中，控制科学与工程学科获评 A 档。BCSR2025 全国第 26、GRAS2026 控制科学与工程中国内地第 65。",
-      "strengths": [],
-      "links": [
-        {
-          "label": "学校官网",
-          "url": "https://www.nudt.edu.cn/"
-        }
-      ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。 军队院校：不参与主界面每日轮播池（沿用 0810 对国防科技大学的口径）。",
-      "ruanke": {
-        "rank": 26,
-        "percentile": "前20%",
-        "year": 2025
-      }
-    },
-    {
-      "id": "sysu",
-      "name": "中山大学",
-      "enName": "Sun Yat-sen University",
-      "motto": "博学 审问 慎思 明辨 笃行",
-      "location": "广东·广州（另有珠海、深圳校区）",
-      "inRotation": true,
-      "disciplineLevel": null,
-      "qsRank": 258,
-      "qsRankBand": null,
-      "brand": {
-        "primary": null,
-        "secondary": null,
-        "tint": null,
-        "deep": null
-      },
-      "colorSource": null,
-      "colorCalibrated": false,
-      "intro": "中山大学位于广东·广州（另有珠海、深圳校区），未出现在教育部第四轮学科评估控制科学与工程学科的官方名单中。BCSR2025 全国第 45、GRAS2026 控制科学与工程中国内地第 33。",
-      "strengths": [],
-      "links": [
-        {
-          "label": "学校官网",
-          "url": "https://www.sysu.edu.cn/"
-        },
-        {
-          "label": "研究生院",
-          "url": "https://graduate.sysu.edu.cn/"
-        }
-      ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
-      "ruanke": {
-        "rank": 45,
-        "percentile": "前30%",
         "year": 2025
       }
     }

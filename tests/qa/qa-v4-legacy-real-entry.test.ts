@@ -35,6 +35,11 @@ const LEGACY_BRAND = { primary: '#1a2b3c', secondary: '#4d5e6f' }
 /** V3 老用户自己新增的院校（不在任何种子库里） */
 const LEGACY_USER_ADDED = { id: 'legacy-mine', name: '我的老院校', enName: 'My Legacy College' }
 
+/** 从真实种子文件现场读取该专业院校数（V6 40 人上限回缩后不再固定 50/51） */
+const seedCount = (code: string): number =>
+  (JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'public', `universities-${code}.json`), 'utf-8')) as { universities: unknown[] })
+    .universities.length
+
 const LIB_LEGACY = (): string => path.join(DATA, 'universities.json')
 const STATE_LEGACY = (): string => path.join(DATA, 'university-state.json')
 const OVERRIDE_LEGACY = (): string => path.join(DATA, 'university-brand-overrides.json')
@@ -296,8 +301,8 @@ describe('QA-V4 专业隔离未被回归：非默认专业不得读 legacy', () 
       expect(ids).not.toContain('legacy-pinned')
       expect(ids).not.toContain('legacy-beta')
       expect(ids).not.toContain('legacy-mine')
-      // 读到的必须是 0812 种子（51 所）
-      expect(ids).toHaveLength(51)
+      // 读到的必须是 0812 真实种子（V6 40 人上限回缩后 39 所，现场读取避免硬编码漂移）
+      expect(ids).toHaveLength(seedCount('0812'))
       // 且 0812 的状态 / 配色也不该被 legacy 污染
       expect(store.readUniversityState().pin.universityId).toBeNull()
       expect(store.readBrandOverrides()['legacy-pinned']).toBeUndefined()
@@ -312,7 +317,7 @@ describe('QA-V4 专业隔离未被回归：非默认专业不得读 legacy', () 
     try {
       const ids = store.readUniversities().map((u) => u.id)
       expect(ids).not.toContain('legacy-pinned')
-      expect(ids).toHaveLength(50) // 0816 种子
+      expect(ids).toHaveLength(seedCount('0816')) // 0816 真实种子
     } finally {
       fs.rmSync(CODE_FILE(), { force: true })
     }

@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "title": "阶段二首批 · QA 验收基准数据（fixture）",
   "author": "QA · 严过关（software-qa-engineer）",
-  "generatedAt": "2026-11-01",
+  "generatedAt": "2026-12-23",
   "prdVersion": "v1.3（docs/phase2-首批-增量需求.md · 832 行 · 26 条 P0）",
   "source": [
     "docs/phase2-首批-增量需求.md（PM PRD v1.3）§1~§5",
@@ -13,7 +13,8 @@
     "  结果与 PRD v1.3 §5.1 的定档表**逐项吻合**：",
     "    0802：N=29 → 50 所 | core2/std12/basic17/prog0/ext19 | 腿 26/19/3/2 | 单腿 0 | 第四轮 47/50 | 轮播 47/3",
     "    0814：N=39 → 50 所 | core10/std35/basic2/prog0/ext3  | 腿 47/3       | 单腿 0 | 第四轮 49/50 | 轮播 47/3",
-    "  ⇒ 本文件里的 expected 值是「PM 实测 + 架构师实测 + QA 独立复算」三方确认过的。"
+    "  ⇒ 本文件里的 expected 值是「PM 实测 + 架构师实测 + QA 独立复算」三方确认过的。",
+    "★ V6 口径回填（2026-12-23）：按用户确认的「9 库回缩至 ≤40（方案B）」与「BCSR2026 换榜」，以上 librarySize / tierCounts / legCombinations / rotation / fourthRound / percentileExpectations / bcmrGradesWithinCutoff / identityNewSchools / existingListSizes / aliasRegression 均由真实库与证据库复算刷新；EXCLUSIONS、exclusionCommentPolicy、locationPolicy、linksPolicy.disciplineSpecificLabelPattern 等历史人工口径保持原样。"
   ],
   "whyFixture": [
     "★ P0-19 要求：测试代码里不得出现硬编码的专业码字面量（如 ['0802','0814']）。",
@@ -23,16 +24,18 @@
     "  ⇒ 结果：grep 测试代码里 '0802' / '0814' 的字面量出现次数 = 0（满足 P0-19），",
     "    同时别名断言仍然逐条点名、仍有鉴别力。",
     "★ 本文件是**数据**，不是代码；它本身不含任何「测试逻辑」，只有「期望值」。",
-    "★ 变更纪律：PRD 数字若变，只改本 fixture 的数值，**测试代码一个字都不用动**。"
+    "★ 变更纪律：PRD 数字若变，只改本 fixture 的数值，**测试代码一个字都不用动**。",
+    "★ 本 fixture 随 V6 40 人上限回缩一同刷新期望值，测试代码不改硬编码专业码；BCSR2025 展示口径与 BCSR2026 证据池口径并存，见 qa-v4-phase2-disciplines.test.ts  intro 对拍断言。"
   ],
   "libraryFieldKeyBaseline": {
-    "note": "院校条目的 18 键契约（与既有 0810 基线逐字一致，含顺序）。任何新增/删除/改名/换序都会让字段契约断言变红。",
+    "note": "院校条目的 18 键契约（含顺序）。2026-12-23 起在 motto 后新增 mottoEn（官方英文校训，无则 null）；任何新增/删除/改名/换序都会让字段契约断言变红。",
     "count": 18,
     "keys": [
       "id",
       "name",
       "enName",
       "motto",
+      "mottoEn",
       "location",
       "inRotation",
       "disciplineLevel",
@@ -60,56 +63,42 @@
       "order": 8,
       "ruankeSource": "bcsr",
       "phase1Cutoff": 29,
-      "librarySize": 50,
+      "librarySize": 35,
       "tierCounts": {
+        "total": 35,
         "core": 2,
         "standard": 12,
-        "basic": 17,
+        "basic": 5,
         "program101": 0,
-        "extended": 19,
-        "total": 50
+        "extended": 16
       },
       "legCombinations": {
-        "bcmr+bcsr+gras": 26,
-        "bcmr+bcsr": 3,
-        "bcmr+gras": 2,
-        "bcsr+gras": 19
+        "bcmr+bcsr+gras": 19,
+        "bcmr+gras": 0,
+        "bcsr+gras": 16,
+        "gras": 0
       },
       "singleLegCount": 0,
       "rotation": {
-        "poolSize": 47,
-        "libraryOnly": 3,
-        "excludedNames": [
-          "华北电力大学",
-          "河海大学",
-          "苏州大学"
-        ],
+        "poolSize": 35,
+        "libraryOnly": 0,
+        "excludedNames": [],
         "excludedReason": "第四轮 C/C- 档（门槛）或军队院校"
       },
-      "cPlusMustRotate": [
-        "江南大学",
-        "天津工业大学"
-      ],
+      "cPlusMustRotate": [],
       "fourthRound": {
         "listSize": 132,
-        "matched": 47,
-        "unmatchedNames": [
-          "南方科技大学",
-          "中山大学",
-          "中国科学技术大学"
-        ]
+        "matched": 35,
+        "unmatchedNames": []
       },
       "exclusions": [
         "北京邮电大学",
         "北京大学"
       ],
       "percentileExpectations": {
-        "matched": 48,
-        "notRanked": 2,
-        "notRankedNames": [
-          "南方科技大学",
-          "中山大学"
-        ]
+        "matched": 35,
+        "notRanked": 0,
+        "notRankedNames": []
       },
       "bPlusExempt": false,
       "program101Count": 0,
@@ -117,23 +106,16 @@
       "bcmrGradesWithinCutoff": {
         "A+": 2,
         "A": 12,
-        "B+": 15
+        "B+": 5
       },
       "identityNewSchools": [
         "浙江工业大学",
-        "武汉科技大学",
-        "东华大学",
-        "华北电力大学",
-        "江南大学",
-        "华侨大学",
-        "天津工业大学",
-        "南方科技大学",
         "燕山大学",
         "江苏大学",
         "浙江理工大学"
       ],
       "identityFillSchools": [],
-      "identityPoolReusable": 39
+      "identityPoolReusable": 35
     },
     {
       "code": "0814",
@@ -146,39 +128,33 @@
       "order": 9,
       "ruankeSource": "bcsr",
       "phase1Cutoff": 39,
-      "librarySize": 50,
+      "librarySize": 35,
       "tierCounts": {
+        "total": 35,
         "core": 10,
-        "standard": 35,
-        "basic": 2,
+        "standard": 23,
+        "basic": 0,
         "program101": 0,
-        "extended": 3,
-        "total": 50
+        "extended": 2
       },
       "legCombinations": {
-        "bcmr+bcsr+gras": 47,
-        "bcsr+gras": 3
+        "bcmr+bcsr+gras": 33,
+        "bcsr+gras": 2
       },
       "singleLegCount": 0,
       "rotation": {
-        "poolSize": 47,
-        "libraryOnly": 3,
-        "excludedNames": [
-          "吉林大学",
-          "南京林业大学",
-          "陆军工程大学"
-        ],
+        "poolSize": 35,
+        "libraryOnly": 0,
+        "excludedNames": [],
         "excludedReason": "第四轮 C/C- 档（门槛）或军队院校"
       },
       "cPlusMustRotate": [
         "深圳大学",
-        "河北工业大学",
-        "华东交通大学",
-        "广东工业大学"
+        "华东交通大学"
       ],
       "fourthRound": {
         "listSize": 94,
-        "matched": 49,
+        "matched": 34,
         "unmatchedNames": [
           "中山大学"
         ]
@@ -187,7 +163,7 @@
         "电子科技大学"
       ],
       "percentileExpectations": {
-        "matched": 50,
+        "matched": 35,
         "notRanked": 0,
         "notRankedNames": []
       },
@@ -196,20 +172,17 @@
       "fieldDirectionsCount": 6,
       "bcmrGradesWithinCutoff": {
         "A+": 10,
-        "A": 30
+        "A": 24
       },
       "identityNewSchools": [
         "广西大学",
         "西安建筑科技大学",
         "青岛理工大学",
-        "郑州大学",
         "福州大学",
-        "石家庄铁道大学",
-        "河北工业大学",
-        "兰州理工大学"
+        "石家庄铁道大学"
       ],
       "identityFillSchools": [],
-      "identityPoolReusable": 42
+      "identityPoolReusable": 35
     }
   ],
   "exclusionCommentPolicy": {
@@ -233,15 +206,15 @@
     "noFourthRoundLevelForSchoolsAbsentFromList": true
   },
   "existingListSizes": {
-    "1401": 41,
-    "0810": 51,
-    "0812": 51,
-    "0839": 50,
-    "0816": 50,
-    "0808": 51,
-    "0811": 51,
-    "0802": 50,
-    "0814": 50
+    "1401": 35,
+    "0810": 35,
+    "0812": 35,
+    "0839": 35,
+    "0816": 35,
+    "0808": 35,
+    "0811": 35,
+    "0802": 35,
+    "0814": 35
   },
   "aliasRegression": {
     "note": [
@@ -254,16 +227,7 @@
       "★ 「第四轮命中数」两个口径：**机械命中 48**（机械归一能对上的）+ **含别名 49**（修复后的最终值）——",
       "  架构师的「48/50」与 PM 的「49/50」说的是同一件事的两个口径，本 fixture 两者都记。"
     ],
-    "libraryMatch": [
-      {
-        "code": "0814",
-        "school": "陆军工程大学",
-        "level": "A-",
-        "evidenceDiscipline": "0814",
-        "evidenceKey": "解放军理工大学",
-        "why": "教育部第四轮原文（2017）用「解放军理工大学」，BCSR2025 / GRAS2026 榜单用「陆军工程大学」⇒ 改名实体，须靠别名归一命中。"
-      }
-    ],
+    "libraryMatch": [],
     "evidenceEntry": [
       {
         "discipline": "0802",
@@ -282,18 +246,18 @@
     "existingMatchFloor": [
       {
         "code": "0808",
-        "minMatched": 42,
-        "note": "绝对数护栏：别名归一机制改动后，0808 的第四轮命中数不得变化（QA 已独立复算 = 42）。"
+        "minMatched": 34,
+        "note": "V6 35 人上限后的绝对数护栏（QA 复算 = 34）。"
       },
       {
         "code": "0811",
-        "minMatched": 49,
-        "note": "绝对数护栏：同上（= 49）。"
+        "minMatched": 35,
+        "note": "V6 35 人上限后的绝对数护栏（QA 复算 = 35）。"
       },
       {
         "code": "1401",
         "minMatched": 0,
-        "note": "绝对数护栏：1401 是 2020 新设学科，第四轮名单为空 ⇒ 命中 0 是正确态。"
+        "note": "V6 35 人上限后的绝对数护栏（QA 复算 = 0）。"
       }
     ]
   },
@@ -365,12 +329,12 @@
     ],
     "disciplineSpecificLabelPattern": "(学院|系|学部|研究院|中心|实验室)",
     "expectedSchoolLevelLinkCount": {
-      "0802": 39,
-      "0814": 42
+      "0802": 62,
+      "0814": 58
     },
     "expectedEmptyLinksCount": {
-      "0802": 11,
-      "0814": 8
+      "0802": 0,
+      "0814": 0
     }
   },
   "baselineHashesFile": "docs/evidence/phase2-baseline-hashes.json",

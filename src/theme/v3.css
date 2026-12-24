@@ -210,7 +210,7 @@ html, body {
   white-space: nowrap;
 }
 .badge.ghost   { background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.38); color: #fff; }
-.badge.solid   { background: var(--brand-accent); color: #fff; }
+.badge.solid   { background: var(--brand); color: #fff; }
 .badge.tint    { background: var(--brand-tint); color: var(--brand-on-tint, var(--brand-deep)); }
 .badge.gray    { background: var(--line-3); color: var(--ink-2); }
 .badge.ok      { background: rgba(46, 158, 107, 0.12); color: var(--ok); }
@@ -610,13 +610,28 @@ html, body {
 
 /* ============================ 分段控件 ============================ */
 .seg {
+  position: relative;
   display: inline-flex;
   background: color-mix(in srgb, var(--brand) 7%, transparent);
   border-radius: var(--r-sm);
   padding: 2px;
   gap: 2px;
 }
+/* 弹性白色高亮：由 SegmentedControl.tsx 的双边缘弹簧驱动宽度与位移 */
+.seg-pill {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  bottom: 2px;
+  width: 0;
+  border-radius: var(--r-xs);
+  background: var(--seg-pill-bg, #fff);
+  box-shadow: var(--seg-pill-shadow, 0 1px 3px rgba(0, 0, 0, 0.09));
+  pointer-events: none;
+  will-change: transform, width;
+}
 .seg > span {
+  position: relative;
   padding: 3px 11px;
   font-size: var(--fs-sm);
   border-radius: var(--r-xs);
@@ -626,7 +641,9 @@ html, body {
    *   用户会先怀疑自己没点到。改为 pointer。 */
   cursor: pointer;
   user-select: none;
+  transition: transform var(--dur-fast) var(--ease-spring);
 }
+.seg > span:active { transform: scale(0.96); }
 /* hover 反馈：原先完全没有 —— 分段控件无任何悬停态，
    用户只能靠「点了才知道选中谁」来试探每个选项的位置。 */
 .seg > span:hover:not(.on) { background: color-mix(in srgb, var(--brand) 10%, transparent); }
@@ -639,11 +656,30 @@ html, body {
   border-radius: var(--r-xs);
 }
 .seg > span.on {
-  background: #fff;
+  /* 白色底由 .seg-pill 弹性高亮提供，此处只管文字态 */
   color: var(--brand);
   font-weight: 700;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.09);
 }
+/* ★ .seg > span (0,1,1) 的特异性高于 .sr-only (0,1,0)，会把读屏兜底文本
+   拉回 relative + padding:3px 11px，以 22px 隐形占位挤在控件右侧，
+   造成「右边空了一块」。提高特异性让它彻底退出 flex 排版。 */
+.seg > span.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+  pointer-events: none;
+}
+/* 左栏标题在「今日日程」(4 字) /「课程表」(3 字) 之间切换，
+   给标题留 4 字最小宽度，右侧分段控件就不会随字数左右跳动；
+   控件与左侧标题间额外留 8px（叠加上 .card-hd 的 8px gap = 16px）。 */
+.card.sched .card-hd h3 { min-width: 4.25em; }
+.card-hd .seg { margin-left: var(--sp-2); }
 
 /* ============================ 今日日程 ============================ */
 .sched .card-bd { padding: 6px 8px 8px; }
@@ -945,7 +981,10 @@ html, body {
 
 /* ============================ 徽章 data-tone 选择器（T04：渲染层直出） ============================ */
 .badge[data-tone="ghost"] { background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.38); color: #fff; }
-.badge[data-tone="solid"] { background: var(--brand-accent); color: #fff; }
+/* V6.2：实心徽章（软科名次）统一用院校主色 --brand；
+   原先的 --brand-accent 是官方辅助色（浙大创新红 #B01F24 → 深色提亮 #dc7478），
+   让主排名徽章在主蓝主题上跳成红色，与「院校色同步」直觉相悖。 */
+.badge[data-tone="solid"] { background: var(--brand); color: #fff; }
 .badge[data-tone="tint"]  { background: var(--brand-tint); color: var(--brand-on-tint, var(--brand-deep)); }
 .badge[data-tone="gray"]  { background: var(--line-3); color: var(--ink-2); }
 
@@ -955,6 +994,10 @@ html, body {
 .hero-inner { position: relative; z-index: 2; }
 
 .hero-head { display: flex; align-items: flex-start; gap: 14px; }
+/* V6.1（方案 A「对齐版」）：校徽右侧的文字列，把校名块 / 徽章 / 简介·优势·外链收在同一条左边缘上。
+   flex:1 吃掉中间空间，刷新按钮仍是行尾（margin-left:auto），标题永不与按钮重叠。
+   注意这里只改「左对齐」与纵向序列：徽章不再悬在校徽下方（x=0），外链也不再沉底。 */
+.hero-head-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
 .hero-refresh {
   flex: 0 0 auto;
   width: 30px; height: 30px;
@@ -1051,9 +1094,34 @@ html, body {
   font-size: var(--fs-xl); font-weight: 700; letter-spacing: 1.5px; fill: #fff;
 }
 
+/* 徽章：在 .hero-head-main 里紧跟校名块（margin-top 10，与 .motto 的 7 成同一节奏） */
 .hero-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+/* 徽章错峰弹性入场（学习 DawnUI 07·26 Elastic Tabs 的柱子依次升起） */
+@keyframes badge-spring-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.94); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.hero-badges .badge {
+  animation: badge-spring-in 260ms var(--ease-spring) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+@keyframes chip-spring-in {
+  from { opacity: 0; transform: translateY(5px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.hero-strengths .chip {
+  animation: chip-spring-in 240ms var(--ease-spring) both;
+  animation-delay: calc(var(--i, 0) * 35ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-badges .badge { animation: none; }
+  .hero-strengths .chip { animation: none; }
+  .seg > span { transition: none; }
+}
 
-.hero-foot { margin-top: auto; padding-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+/* V6.1：徽章与外链紧邻成组 —— 去掉原先的 margin-top:auto 吸底（那会把两行之间拉出约 100px 空白）。
+   有简介 / 优势学科时按 简介 → 优势学科 → 外链 紧排；没有时外链就在徽章正下方（间距 8px）。 */
+.hero-foot { margin-top: 8px; padding-top: 0; display: flex; flex-direction: column; gap: 6px; }
 .hero-intro {
   font-size: var(--fs-sm); line-height: 1.6; color: rgba(255, 255, 255, 0.92);
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
@@ -2865,7 +2933,7 @@ select.sel:disabled, input.inp:disabled { color: var(--muted); background: var(-
    *   ④ gap 由 8→6 再收1~2px，留出安全余量。 */
   .hero { flex: 0 0 clamp(156px, 24vh, 268px); height: clamp(156px, 24vh, 268px); }
   /* ★★ padding 是这一档裁切的**真正来源**（2026-10-06 实测定位）。
-   *   逐层量到的高度（探针 heroFit.parts，1024×640 档）：
+   *   逐层量到的高度（探针 heroFit.parts，1024×640 档；V6.1 起徽章与外链都在 .hero-head-main 里）：
    *     hero-head 68（徽章 68 已是矮窗档）+ hero-badges 23 + hero-foot 57
    *     = 148；而 .hero-inner 上下 padding 各12 → 合计 172 > hero 156。
    *   也就是说：**被裁的12px 不是内容太高，而是内边距吃掉了预算。**
@@ -2879,7 +2947,8 @@ select.sel:disabled, input.inp:disabled { color: var(--muted); background: var(-
    *  padding 降到 6+6 后145 + 12 = 157 → 落回一毫。
    *  保守取 6 而不是 0：hero 与标题栏之间需要略底留白，
    *  否则校名下侧会紧贴到 hero 底那条横向信息带上。 */
-  .hero-foot { padding-top: 4px; gap: 5px; }
+  /* V6.1：徽章与外链成组后，矮窗只需保留 6px 的组间距（原先 4px padding-top + 吸底空隙） */
+  .hero-foot { margin-top: 6px; padding-top: 0; gap: 5px; }
   .hero-intro { display: none; }          /* 格言正文：矮窗下最先被牺牲的信息 */
   /* ★ 实测：1024×640 档 padding 收到 6 后仍差 3px，来自本行的 margin-top:8。
    *  改为 4（3+8-4=7 → 仍差 1）仍不够，直接归零：
@@ -2995,6 +3064,7 @@ select.sel:disabled, input.inp:disabled { color: var(--muted); background: var(-
    但保留原生键盘行为（Enter/Space）与 aria-pressed 语义。只作用于本卡，
    不改全局 .seg > span，避免影响其他仍用 span 的分段控件。 */
 .fr-seg > button {
+  position: relative;
   appearance: none;
   border: 0;
   background: transparent;
@@ -3008,10 +3078,10 @@ select.sel:disabled, input.inp:disabled { color: var(--muted); background: var(-
   border-radius: var(--r-xs);
 }
 .fr-seg > button.on {
-  background: var(--card);
+  /* 选中底由 .seg-pill 双边缘弹性高亮绘制，不再画静态卡片底色 */
+  background: transparent;
   color: var(--brand);
   font-weight: 700;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.09);
 }
 
 .fr-list { display: flex; flex-direction: column; }

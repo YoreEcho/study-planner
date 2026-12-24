@@ -13,10 +13,15 @@
  *   （切到该校**用户自己上传的**下一张背景，按命名 `<id>-photo-1.jpg / -2.jpg …` 轮转；**绝不联网**）
  * - V3.2 F1：hero-inner 改两列 grid —— 左列院校信息，右列**.hero-quote-col 格言独立列**
  *   （垂直居中 + 左侧渐变竖分隔线）。旧实现把格言 absolute 压在 hero 底部，
- *   与 .credit（右下 absolute）和 .hero-foot（margin-top:auto）三者撞车；现彻底分离，
+ *   与 .credit（右下 absolute）和 .hero-foot 三者撞车；现彻底分离，
  *   .credit 仍保持右下角 absolute 不动。
  *   格言列自带「☆ 收藏」「↻ 换一条」两个半透明胶囊按钮（F5 删除左栏格言卡后，
  *   格言的操作入口只剩标题栏胶囊与此处）。
+ * - V6.1 左侧布局（方案 A「对齐版」，用户 2026-12-23 拍板并收紧）：
+ *   校徽留在左，校名块 / 徽章 / 简介·优势·外链 一起收进 .hero-head-main（校徽右侧的文字列），
+ *   共用校名的左边缘；徽章与外链紧邻成组，不再靠 margin-top:auto 吸底
+ *   （原先徽章在 x=0 校徽正下方、外链沉在栏底，中间被拉出一大段空白）。
+ *   「刷新背景」按钮仍是行尾（margin-left:auto）固定在右上角。
  *
  * 铁律：组件层不硬编码院校品牌色，一律消费 CSS 变量（--brand*）。
  */
@@ -229,21 +234,84 @@ const UniversityHeroCard: React.FC<UniversityHeroCardProps> = ({
               </svg>
             )}
 
-            <Box className="uni-name">
-              {/*
-                ⚠️ 交互口径（2026-10-06 用户拍板）：院校名**不弹详情** ——
-                hero 已展示简介/优势学科/官方链接，再弹一层全是重复信息。
-                曾短暂做过 .uni-name-btn 点击入口，当晚被否决后撤回；
-                护栏 qa-v414-detail-dialogs.test.ts 断言此处必须是纯文本 Box，勿再加按钮。
-              */}
-              <Box className="cn">{uni.name}</Box>
-              {uni.enName && <Box className="en">{uni.enName}</Box>}
-              {uni.motto && (
-                <Box className="motto">
-                  <Box className="bar" />
-                  <Box className="txt">{uni.motto}</Box>
+            {/* V6.1 文字列：校名 / 徽章 / 简介·优势·外链共用这一条左边缘 */}
+            <Box className="hero-head-main">
+              <Box className="uni-name">
+                {/*
+                  ⚠️ 交互口径（2026-10-06 用户拍板）：院校名**不弹详情** ——
+                  hero 已展示简介/优势学科/官方链接，再弹一层全是重复信息。
+                  曾短暂做过 .uni-name-btn 点击入口，当晚被否决后撤回；
+                  护栏 qa-v414-detail-dialogs.test.ts 断言此处必须是纯文本 Box，勿再加按钮。
+                */}
+                <Box className="cn">{uni.name}</Box>
+                {uni.enName && <Box className="en">{uni.enName}</Box>}
+                {uni.motto && (
+                  <Box className="motto">
+                    <Box className="bar" />
+                    <Box className="txt">{uni.motto}</Box>
+                  </Box>
+                )}
+              </Box>
+
+              {/* 徽章区：直出，零判断。V6.1 收进文字列，与校名同一左边缘 */}
+              {today.badges.length > 0 && (
+                <Box key={today.university.id} className="hero-badges">
+                  {today.badges.map((b, i) => (
+                    <span
+                      key={`${b.kind}-${i}`}
+                      className="badge"
+                      data-tone={b.tone}
+                      title={b.title}
+                      style={{ '--i': i } as React.CSSProperties}
+                    >
+                      {b.text}
+                    </span>
+                  ))}
                 </Box>
               )}
+
+              {/* V6.1 紧跟徽章成组（不再 margin-top:auto 吸底）：简介 / 优势学科 / 官网·研招 */}
+              <Box className="hero-foot">
+                {uni.intro && <Box className="hero-intro">{uni.intro}</Box>}
+                {uni.strengths.length > 0 && (
+                  <Box key={today?.university.id} className="hero-strengths">
+                    {uni.strengths.map((s, i) => {
+                      /**
+                       * V4.15（2026-10-07 用户拍板「方案 B」）：优势学科词条**可点 → 跳搜索引擎检索**。
+                       *
+                       * 为什么不是跳官网：343 个词条里只有 59 所院校有对口学院链接（29%），
+                       * 而那些链接 hero 下方「官方入口」**本来就已经是按钮**了 —— 这里再跳是纯重复。
+                       * 统一走检索才能保证「所有胶囊行为一致」，且零编造（不声称任何权威性）。
+                       *
+                       * ⚠️ title 必须写明「非官方」—— 落到哪些页面由搜索引擎决定，
+                       *    绝不能让用户以为点开的是院校官网。护栏 qa-v415-strength-search.test.ts 会查。
+                       */
+                      const searchUrl = buildStrengthSearchUrl(uni.name, s)
+                      return (
+                        <button
+                          key={i}
+                          type="button"
+                          className="chip strength-chip"
+                          title={`在浏览器搜索「${s} · ${uni.name}」（打开搜索引擎结果，非官方页面）`}
+                          onClick={() => void uniOpenLink(searchUrl)}
+                          style={{ '--i': i } as React.CSSProperties}
+                        >
+                          {s}
+                        </button>
+                      )
+                    })}
+                  </Box>
+                )}
+                {uni.links.length > 0 && (
+                  <Box className="hero-links">
+                    {uni.links.map((l, i) => (
+                      <button key={i} type="button" className="hero-link" onClick={() => void uniOpenLink(l.url)}>
+                        {l.label}
+                      </button>
+                    ))}
+                  </Box>
+                )}
+              </Box>
             </Box>
 
             <button
@@ -255,59 +323,6 @@ const UniversityHeroCard: React.FC<UniversityHeroCardProps> = ({
             >
               <RefreshImageIcon />
             </button>
-          </Box>
-
-          {/* 徽章区：直出，零判断 */}
-          {today.badges.length > 0 && (
-            <Box className="hero-badges">
-              {today.badges.map((b, i) => (
-                <span key={`${b.kind}-${i}`} className="badge" data-tone={b.tone} title={b.title}>
-                  {b.text}
-                </span>
-              ))}
-            </Box>
-          )}
-
-          {/* 底部：简介 / 优势学科 / 官网·研招 */}
-          <Box className="hero-foot">
-            {uni.intro && <Box className="hero-intro">{uni.intro}</Box>}
-            {uni.strengths.length > 0 && (
-              <Box className="hero-strengths">
-                {uni.strengths.map((s, i) => {
-                  /**
-                   * V4.15（2026-10-07 用户拍板「方案 B」）：优势学科词条**可点 → 跳搜索引擎检索**。
-                   *
-                   * 为什么不是跳官网：343 个词条里只有 59 所院校有对口学院链接（29%），
-                   * 而那些链接 hero 下方「官方入口」**本来就已经是按钮**了 —— 这里再跳是纯重复。
-                   * 统一走检索才能保证「所有胶囊行为一致」，且零编造（不声称任何权威性）。
-                   *
-                   * ⚠️ title 必须写明「非官方」—— 落到哪些页面由搜索引擎决定，
-                   *    绝不能让用户以为点开的是院校官网。护栏 qa-v415-strength-search.test.ts 会查。
-                   */
-                  const searchUrl = buildStrengthSearchUrl(uni.name, s)
-                  return (
-                    <button
-                      key={i}
-                      type="button"
-                      className="chip strength-chip"
-                      title={`在浏览器搜索「${s} · ${uni.name}」（打开搜索引擎结果，非官方页面）`}
-                      onClick={() => void uniOpenLink(searchUrl)}
-                    >
-                      {s}
-                    </button>
-                  )
-                })}
-              </Box>
-            )}
-            {uni.links.length > 0 && (
-              <Box className="hero-links">
-                {uni.links.map((l, i) => (
-                  <button key={i} type="button" className="hero-link" onClick={() => void uniOpenLink(l.url)}>
-                    {l.label}
-                  </button>
-                ))}
-              </Box>
-            )}
           </Box>
         </Box>
 

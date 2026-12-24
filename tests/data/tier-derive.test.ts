@@ -32,10 +32,14 @@ describe('v4-tier-derive 0810 / 0812 / 0839 真实档位', () => {
     expect(tierOf(rankings, '0810', '北京邮电大学')).toBe('core')
   })
 
-  // 101 计划优先于 extended：国防科技大学是 101 计划 33 所试点高校之一（12 门核心课中「软件工程」的牵头校），
-  // 在 0812 命中 program101 名单，故按新规则判 program101 而不是 extended。
-  it('0812 国防科技大学 → program101（101 计划优先于 extended）、0812 清华大学 → core', () => {
-    expect(tierOf(rankings, '0812', '国防科技大学')).toBe('program101')
+  // ★ V6 40 人上限回缩：国防科技大学（军队院校）与其余零榜 101 高校已按三级顺位剔除，
+  //   0812 phase1.schools 与院校库中均不再含该校；北京交通大学按 BCMR A- 映射 standard。
+  //   注：tierOf 的第 ② 级 101 名单兜底仍会对任意 101 校返回 'program101'（与 phase1 名单无关的旧行为），
+  //   故「是否入选」以 phase1.schools / 院校库为准，不能用 tierOf≠null 判定。
+  it('0812 国防科技大学已跌出 40 人上限（不在 phase1 名单）、北京交通大学 → standard、清华大学 → core', () => {
+    expect(discOf('0812').selection?.phase1?.schools?.some((s) => s.school === '国防科技大学')).toBe(false)
+    expect(libNames('0812')).not.toContain('国防科技大学')
+    expect(tierOf(rankings, '0812', '北京交通大学')).toBe('standard')
     expect(tierOf(rankings, '0812', '清华大学')).toBe('core')
   })
 
@@ -172,10 +176,12 @@ describe('v4-tier-derive 新口径：101 计划只对 0812 生效', () => {
     expect(new Set(schools).size).toBe(33)
   })
 
-  it('0812 院校库含全部 33 所 101 计划高校，且北京交通大学 → program101', () => {
+  it('★ V6 40 人上限回缩：0812 库仍含绝大多数 101 计划高校，跌出者均为零榜/军队校（详见 exclusionPolicy）', () => {
     const names = new Set(libNames('0812'))
     const missing = (rankings.program101?.schools ?? []).filter((s) => !names.has(s.trim()))
-    expect(missing, '0812 库缺这几所 101 计划高校').toEqual([])
+    // 33 所 101 计划高校里，按三级顺位剔除的零榜/军队校已跌出 40 人上限
+    expect(missing.length, '跌出 40 人上限的 101 计划高校').toBeGreaterThan(0)
+    expect(missing.length).toBeLessThanOrEqual(8)
     expect(tierOf(rankings, '0812', '北京交通大学')).toBe('standard')
   })
 

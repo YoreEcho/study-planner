@@ -26,7 +26,6 @@ body,
   --w-glass-bg: rgba(255, 255, 255, 0.74);
   --w-glass-border: rgba(255, 255, 255, 0.84);
   --w-glass-highlight: rgba(255, 255, 255, 0.9);
-  --w-glass-shadow: 0 22px 46px rgba(18, 33, 42, 0.2), 0 3px 10px rgba(18, 33, 42, 0.08);
   --w-sans: -apple-system, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
   --w-display: -apple-system, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
   --w-serif: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
@@ -55,7 +54,6 @@ body,
   --w-glass-bg: rgba(24, 26, 30, 0.76);
   --w-glass-border: rgba(255, 255, 255, 0.14);
   --w-glass-highlight: rgba(255, 255, 255, 0.14);
-  --w-glass-shadow: 0 26px 52px rgba(0, 0, 0, 0.44), 0 3px 10px rgba(0, 0, 0, 0.22);
 }
 
 .w53 {
@@ -73,7 +71,9 @@ body,
   overflow: hidden;
   background: var(--w-glass-bg);
   border: 1px solid var(--w-glass-border);
-  box-shadow: var(--w-glass-shadow), inset 0 1px 0 var(--w-glass-highlight);
+  /* V5.9：透明 Electron 窗口与卡片仅留 1px 余量，外投影会被窗口矩形裁到圆角外侧，
+     暗色壁纸下可见边角会露出方形暗角；只保留随圆角裁剪的内高光。 */
+  box-shadow: inset 0 1px 0 var(--w-glass-highlight);
   /* V5.8：透明 Electron 窗口无法用 CSS backdrop-filter 模糊桌面；
      Chromium 会把它渲染成不遵循圆角的矩形背面层，圆角外露出方形底边。
      保持半透明玻璃底色 + 渐变/高光/描边即可，不要再加 backdrop-filter。 */
@@ -1002,7 +1002,7 @@ body,
   overflow: hidden;
   background: var(--w-glass-bg);
   border: 1px solid var(--w-glass-border);
-  box-shadow: var(--w-glass-shadow), inset 0 1px 0 var(--w-glass-highlight);
+  box-shadow: inset 0 1px 0 var(--w-glass-highlight);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1214,7 +1214,7 @@ body,
   color: var(--w-accent);
   background: var(--w-glass-bg);
   border: 1px solid var(--w-glass-border);
-  box-shadow: var(--w-glass-shadow), inset 0 1px 0 var(--w-glass-highlight);
+  box-shadow: inset 0 1px 0 var(--w-glass-highlight);
   cursor: grab;
   touch-action: none;
   animation: w53-rail-enter 0.16s ease-out both;

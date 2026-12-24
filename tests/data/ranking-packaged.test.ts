@@ -147,17 +147,18 @@ function bodyForUrl(url: string, fixture: Fixture): unknown {
   throw new Error(`测试假数据未覆盖的 URL：${url}`)
 }
 
-/** 给 080703 的 BCMR 榜多塞一所院校 → 必然产生 diff，触发确认写入路径 */
+/** 给 0810 的 BCMR + BCSR 榜多塞一所院校 → 35 人上限下挤掉第 35 名，必然产生 diff */
 function fetchWithExtraSchool(fixture: Fixture): (url: string) => Promise<Response> {
   return async (url: string) => {
-    if (!url.includes('majorCode=080703')) return jsonResponse(bodyForUrl(url, fixture))
+    const isBcmr = url.includes('majorCode=080703')
+    const isBcsr = url.includes('/bcsr/') && paramOf(url, 'subj_code') === '0810'
+    if (!isBcmr && !isBcsr) return jsonResponse(bodyForUrl(url, fixture))
     const body = bodyForUrl(url, fixture) as { data: { rankings: unknown[] } }
     body.data.rankings.push({
       univCode: 'u',
       univNameCn: '测试新增大学',
-      ranking: '1',
-      grade: 'A',
-      score: 60
+      ranking: isBcsr ? 1 : '1',
+      ...(isBcmr ? { grade: 'A', score: 60 } : {})
     })
     return jsonResponse(body)
   }

@@ -525,7 +525,6 @@ function createWidgetWindow(): BrowserWindow {
       sandbox: true // ★ V4.31：启用 Chromium 沙箱（三窗口同进同退，共用同一 preload）
     }
   })
-
   // ★★ V4.26：建窗时把「磁盘折叠态」用 query 传给渲染层 ━━━━━━━━━━━━━━━━━━━━
   //   渲染层的 collapsed 原本硬编码初始为 false，要等异步 IPC 回来才同步，
   //   而高度 effect 是挂载即同步上报的 —— 于是「磁盘说折叠、首帧却是展开态」
@@ -1249,7 +1248,7 @@ function createWidgetOps(): WidgetOps {
       if (widgetWindow && !widgetWindow.isDestroyed()) persistWidgetBounds(widgetWindow)
     },
     setCollapsed: (collapsed: boolean) => {
-      const win = ensureWidgetWindow(false)
+      const win = peekWidgetWindow()
       if (!win || win.isDestroyed()) return
       const prefs = readUiPrefs()
       if (normalizeWidgetDock(prefs.widgetDock)) return
@@ -1298,7 +1297,7 @@ function createWidgetOps(): WidgetOps {
       persistWidgetBounds(win)
     },
     setInputMode: (enabled: boolean) => {
-      const win = ensureWidgetWindow(false)
+      const win = peekWidgetWindow()
       if (!win || win.isDestroyed()) return
       if (enabled) {
         win.setFocusable(true)
@@ -1329,7 +1328,7 @@ function createWidgetOps(): WidgetOps {
       widgetDockPeek = false
       widgetDockHold = false
       widgetUserDragging = false
-      const win = ensureWidgetWindow(false)
+      const win = peekWidgetWindow()
       if (!win || win.isDestroyed()) return
       const { workArea } = screen.getPrimaryDisplay()
       // 第 5 参传 zoom：与 autoFit 同一口径，避免 150% 缩放下重置出的高度偏低
@@ -1381,7 +1380,7 @@ function createWidgetOps(): WidgetOps {
     beginDrag: () => beginWidgetDrag(),
     endDrag: () => endWidgetDrag(),
     autoFit: (contentH?: number) => {
-      const win = ensureWidgetWindow(false)
+      const win = peekWidgetWindow()
       if (!win || win.isDestroyed()) return
       const prefs = readUiPrefs()
       const dockSide = normalizeWidgetDock(prefs.widgetDock)

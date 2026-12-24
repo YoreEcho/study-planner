@@ -302,17 +302,19 @@ const APP_HTML = `
       <div class="hero-left">
         <div class="hero-head">
           <div class="emblem-plate"><img class="hero-emblem" alt="校徽"></div>
-          <div class="uni-name">
-            <div class="cn">北京交通大学</div>
-            <div class="en">Beijing Jiaotong University</div>
+          <div class="hero-head-main">
+            <div class="uni-name">
+              <div class="cn">北京交通大学</div>
+              <div class="en">Beijing Jiaotong University</div>
+            </div>
+            <div class="hero-badges"><span class="badge" data-tone="brand">双一流</span><span class="badge" data-tone="accent">985</span></div>
+            <div class="hero-foot">
+              <div class="hero-intro">信息与通信工程 · 詹天佑学院 · 通信工程专业排名前列</div>
+              <div class="hero-strengths"><span class="chip">通信与信息系统</span><span class="chip">信号与信息处理</span></div>
+              <div class="hero-links"><button type="button" class="hero-link">官网</button><button type="button" class="hero-link">研招</button></div>
+            </div>
           </div>
           <button type="button" class="hero-refresh" aria-label="刷新背景">⟳</button>
-        </div>
-        <div class="hero-badges"><span class="badge" data-tone="brand">双一流</span><span class="badge" data-tone="accent">985</span></div>
-        <div class="hero-foot">
-          <div class="hero-intro">信息与通信工程 · 詹天佑学院 · 通信工程专业排名前列</div>
-          <div class="hero-strengths"><span class="chip">通信与信息系统</span><span class="chip">信号与信息处理</span></div>
-          <div class="hero-links"><button type="button" class="hero-link">官网</button><button type="button" class="hero-link">研招</button></div>
         </div>
       </div>
       <div class="hero-quote-col">
@@ -666,11 +668,21 @@ app.whenReady().then(async () => {
           heroClientH: hero.clientHeight,
           heroScrollH: hero.scrollHeight,
           clipped: hero.scrollHeight - hero.clientHeight,
-          parts: left ? [...left.children].map(el => ({
-            cls: (typeof el.className==='string'?el.className:''),
-            h: Math.round(el.getBoundingClientRect().height),
-            sh: el.scrollHeight
-          })) : null,
+          /* V6.1：徽章与外链收进 .hero-head-main 后，拆解到该文字列的子元素，保留逐层高度明细 */
+          parts: left ? [...left.children].flatMap(el => {
+            const own = {
+              cls: (typeof el.className==='string'?el.className:''),
+              h: Math.round(el.getBoundingClientRect().height),
+              sh: el.scrollHeight
+            }
+            const main = el.querySelector(':scope > .hero-head-main')
+            if (!main) return [own]
+            return [own, ...[...main.children].map(c => ({
+              cls: (typeof c.className==='string'?c.className:''),
+              h: Math.round(c.getBoundingClientRect().height),
+              sh: c.scrollHeight
+            }))]
+          }) : null,
           leftScrollH: left ? left.scrollHeight : null,
           leftClientH: left ? left.clientHeight : null,
           of: getComputedStyle(hero).overflow

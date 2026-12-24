@@ -130,6 +130,9 @@ html[data-theme="dark"] {
   --glass-bg-rgb: var(--dm-glass-rgb, 25, 32, 43);
   --glass-text: #eef2f8;
   --glass-border: rgba(255, 255, 255, 0.12);
+  /* 深色分段控件选中片：中性亮片 + 内高光（浅色仍由 .seg-pill 默认 #fff） */
+  --seg-pill-bg: rgba(255, 255, 255, 0.14);
+  --seg-pill-shadow: 0 1px 3px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
   --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px color-mix(in srgb, var(--brand) 78%, #ffffff);
   --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.42);
   --shadow-pop: 0 10px 32px rgba(0, 0, 0, 0.55);
@@ -191,11 +194,10 @@ html[data-theme="dark"] .tt-zoom-titlebar {
   background: linear-gradient(120deg, var(--dm-titlebar) 0%, var(--dm-bg) 100%);
 }
 
-/* 浅底选中片在深色里换成中性亮片，避免白底 + 亮品牌字跳色 */
+/* 浅底选中片在深色里换成中性亮片，避免白底 + 亮品牌字跳色；
+   底色与投影已前移到 .seg-pill（--seg-pill-bg），此处只管文字色 */
 html[data-theme="dark"] .seg > span.on {
-  background: rgba(255, 255, 255, 0.14);
   color: var(--ink);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 html[data-theme="dark"] .badge.outline { background: var(--card); color: var(--ink-2); }
 
@@ -227,7 +229,7 @@ html[data-theme="dark"] .btn.primary:hover {
   filter: brightness(1.05);
 }
 html[data-theme="dark"] .badge.solid,
-html[data-theme="dark"] .badge[data-tone="solid"] { color: var(--dm-on-accent-alt, var(--dm-on-accent, #081018)); }
+html[data-theme="dark"] .badge[data-tone="solid"] { color: var(--dm-on-accent, #081018); }
 html[data-theme="dark"] .tt-zoom-chip.on { color: var(--dm-on-accent, #081018); }
 
 /* 课程表（V5.9 方案 A：石墨中性 + 品牌色点睛）
@@ -576,7 +578,7 @@ html[data-theme="dark"] .settings-dialog .set-nav .nav-item.active .cnt {
   color: var(--brand-on-tint, var(--brand));
 }
 html[data-theme="dark"] .settings-dialog .MuiSwitch-sizeSmall .MuiSwitch-track { background: rgba(255, 255, 255, 0.24); }
-html[data-theme="dark"] .settings-dialog .MuiSwitch-sizeSmall .MuiSwitch-switchBase.Mui-checked .MuiSwitch-track { background: color-mix(in srgb, var(--brand) 72%, #000000); }
+html[data-theme="dark"] .settings-dialog .MuiSwitch-sizeSmall .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track { background: var(--brand); }
 html[data-theme="dark"] .settings-dialog .tip { color: var(--muted); }
 html[data-theme="dark"] .settings-dialog .set-embed .MuiInputBase-root { background: var(--set-card); }
 html[data-theme="dark"] .settings-dialog .set-embed legend > span { color: var(--muted); }

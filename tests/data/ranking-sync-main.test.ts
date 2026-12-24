@@ -38,6 +38,7 @@ import {
 } from '../../electron/rankingSync'
 import { registerIpcHandlers, type IpcDeps } from '../../electron/ipc'
 import type { StoreService } from '../../electron/store'
+import { getUserDataPath } from '../../electron/store'
 import type { RankingSyncResult } from '../../src/types'
 import { countEndpointUrls, endpointCodesWithSlot } from '../helpers/discipline-expectations'
 
@@ -527,10 +528,17 @@ describe('rankingSync · dry-run 与名单 diff', () => {
     const before = fs.readFileSync(DATA)
     const r = await runRankingSync({
       fetchImpl: async (url: string) => {
-        if (!url.includes('majorCode=080703')) return jsonResponse(bodyForUrl(url, fixture))
+        const isBcmr = url.includes('majorCode=080703')
+        const isBcsr = url.includes('/bcsr/') && paramOf(url, 'subj_code') === '0810'
+        if (!isBcmr && !isBcsr) return jsonResponse(bodyForUrl(url, fixture))
         const body = bodyForUrl(url, fixture) as { data: { rankings: unknown[] } }
-        // 追加一所榜外院校（rank=1  duplicate 名次在软科是合法并列）→ 名单多一所
-        body.data.rankings.push({ univCode: 'u', univNameCn: '测试新增大学', ranking: '1', grade: 'A', score: 60 })
+        // 追加一所榜外院校（软科优先口径下须同时进 BCSR 才能进 35 人名单）
+        body.data.rankings.push({
+          univCode: 'u',
+          univNameCn: '测试新增大学',
+          ranking: isBcsr ? 1 : '1',
+          ...(isBcmr ? { grade: 'A', score: 60 } : {})
+        })
         return jsonResponse(body)
       },
       dataFilePath: DATA,
@@ -541,7 +549,7 @@ describe('rankingSync · dry-run 与名单 diff', () => {
     expect(r.wrote).toBe(false)
     expect(r.blockedByDiff).toBe(true)
     expect(r.added).toBe(1)
-    expect(r.removed).toBe(0)
+    expect(r.removed).toBe(1) // 35 人上限：挤掉原第 35 名
     expect(r.tierChanged).toBe(0)
     expect(r.message).toContain('名单变动')
     expect(fs.readFileSync(DATA).equals(before)).toBe(true)
@@ -794,6 +802,8 @@ describe('ipc · ranking:sync 成功路径的提示条接线（clearRefreshDue �
   function plantSeedFixture(): void {
     fs.mkdirSync(SEED_DIR, { recursive: true })
     fs.writeFileSync(SEED_FILE, JSON.stringify(fixture, null, 2), 'utf-8')
+    // ★ 清理上一轮写盘用例遗留的覆盖层，使 resolveReadablePath 真正回退到种子夹具
+    fs.rmSync(getUserDataPath('discipline-rankings.json'), { force: true })
   }
 
   /** 注册 handler 并跑一次 ranking:sync，返回结果与 store 的写库记录 */
@@ -834,9 +844,16 @@ describe('ipc · ranking:sync 成功路径的提示条接线（clearRefreshDue �
     //    dry-run 只报 diff、恒为 false —— 本用例第一版就栽在这里。
     vi.spyOn(net, 'fetch').mockImplementation(async (url) => {
       const u = String(url)
-      if (!u.includes('majorCode=080703')) return jsonResponse(bodyForUrl(u, fixture))
+      const isBcmr = u.includes('majorCode=080703')
+      const isBcsr = u.includes('/bcsr/') && paramOf(u, 'subj_code') === '0810'
+      if (!isBcmr && !isBcsr) return jsonResponse(bodyForUrl(u, fixture))
       const body = bodyForUrl(u, fixture) as { data: { rankings: unknown[] } }
-      body.data.rankings.push({ univCode: 'u', univNameCn: '测试新增大学', ranking: '1', grade: 'A', score: 60 })
+      body.data.rankings.push({
+        univCode: 'u',
+        univNameCn: '测试新增大学',
+        ranking: isBcsr ? 1 : '1',
+        ...(isBcmr ? { grade: 'A', score: 60 } : {})
+      })
       return jsonResponse(body)
     })
 

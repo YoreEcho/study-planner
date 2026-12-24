@@ -148,13 +148,10 @@ describe('黄金测试：用证据库已存的原始榜单离线复算，必须�
     }
   })
 
-  it('0812 是唯一有 program101 档的专业，且恰好 2 所（国防科技大学 / 中国科学院大学）', () => {
-    const d12 = RAW.disciplines.find((x) => x.code === '0812')!
-    const actual = computePhase1(d12 as SyncDisciplineInput, RAW.program101)
-    const p101 = actual.filter((s) => s.tier === 'program101').map((s) => s.school)
-    expect(p101.sort()).toEqual(['中国科学院大学', '国防科技大学'])
-    // 其余三个专业一个 program101 都没有
-    for (const code of ['0810', '0839', '0816']) {
+  it('0812 是唯一有 program101 档的专业；V6 40 人上限回缩后 2 所零榜单 101 成员已剔除', () => {
+    // ★ V6 口径：国防科技大学 / 中国科学院大学 在 V6_CAP_EXCLUSIONS['0812'] 中剔除，
+    //   程序 101 高校仍在 program101.schools（33 所国家名单）里保留，但不进入 phase1 名单。
+    for (const code of ['0812', '0810', '0839', '0816']) {
       const d = RAW.disciplines.find((x) => x.code === code)!
       expect(computePhase1(d as SyncDisciplineInput, RAW.program101).filter((s) => s.tier === 'program101')).toEqual([])
     }
@@ -203,15 +200,16 @@ describe('规则 4 · BCMR 评级 → 档位映射（全档位）', () => {
 
   it('★ 101 计划成员即使有 BCMR 评级，也必须按 BCMR 映射而非 program101', () => {
     // 这是本期实测纠正的一条规格：101 计划优先级**低于** BCMR 评级映射。
-    // 0812 的 33 所101 成员里有 32 所拿的是 core/standard，只有完全无 BCMR 记录的 2 所才是 program101。
+    // ★ 合成输入用「某零榜 101 大学」而非真实校名，避免被 V6_CAP_EXCLUSIONS['0812'] 命中
+    //   （该表只作用于 V6 40 人上限回缩，不改变 computePhase1 的通用档位映射规则）。
     const d = disc({
       code: '0812',
       selection: { phase1Cutoff: 10 },
       bcmr: { list: [{ rank: 1, school: '清华大学', tier: 'A+' }] }
     })
-    const out = computePhase1(d, { appliesTo: ['0812'], schools: ['清华大学', '中国科学院大学'] })
+    const out = computePhase1(d, { appliesTo: ['0812'], schools: ['清华大学', '某零榜 101 大学'] })
     const tsinghua = out.find((s) => s.school === '清华大学')!
-    const ucas = out.find((s) => s.school === '中国科学院大学')!
+    const ucas = out.find((s) => s.school === '某零榜 101 大学')!
     expect(tsinghua.tier, '清华有 BCMR A+ → 必须是 core，不能是 program101').toBe('core')
     expect(tsinghua.by).toEqual(['bcmr'])
     // 无 BCMR 记录的 101 成员 → program101，by 为空、三榜名次全 null
@@ -227,10 +225,11 @@ describe('规则 4 · BCMR 评级 → 档位映射（全档位）', () => {
   })
 
   it('★ 101 计划成员可凭「零榜单记录」单独入选（by=[] 的唯一来源）', () => {
+    // 合成校名，避免 V6_CAP_EXCLUSIONS['0812'] 的真实校名剔除影响通用规则验证
     const d = disc({ code: '0812', selection: { phase1Cutoff: 10 } })
-    const out = computePhase1(d, { appliesTo: ['0812'], schools: ['中国科学院大学'] })
+    const out = computePhase1(d, { appliesTo: ['0812'], schools: ['某零榜 101 大学'] })
     expect(out).toEqual([
-      { school: '中国科学院大学', by: [], gras: null, bcmr: null, bcsr: null, tier: 'program101' }
+      { school: '某零榜 101 大学', by: [], gras: null, bcmr: null, bcsr: null, tier: 'program101' }
     ])
   })
 
@@ -429,9 +428,10 @@ describe('规则 2 · 三榜并集与缺失容错', () => {
       gras: { chinaMainlandOrder: [{ order: 3, world: '3', school: '丙大学', province: null }] }
     })
     expect(computePhase1(d, null)).toEqual([
-      { school: '甲大学', by: ['bcmr'], gras: null, bcmr: 1, bcsr: null, tier: 'core' },
+      // 软科优先：BCSR 有名次者在前，无 BCSR 按 GRAS 内地序，BCMR 独腿者兜底
       { school: '乙大学', by: ['bcsr'], gras: null, bcmr: null, bcsr: 2, tier: 'extended' },
-      { school: '丙大学', by: ['gras'], gras: 3, bcmr: null, bcsr: null, tier: 'extended' }
+      { school: '丙大学', by: ['gras'], gras: 3, bcmr: null, bcsr: null, tier: 'extended' },
+      { school: '甲大学', by: ['bcmr'], gras: null, bcmr: 1, bcsr: null, tier: 'core' }
     ])
   })
 
@@ -864,10 +864,13 @@ describe('第二轮·GRAS 中国内地序派生（真实实测黄金对拍）', 
     '香港中文大学（深圳）'
   ]
 
-  it('实测前 30 条里region===中国 的恰好 15 条（与证据库 0810 存储长度一致），境外/港澳台被正确排除', () => {
+  it('实测前 30 条里region===中国 的恰好 15 条，境外/港澳台被正确排除', () => {
     const cn = GRAS_AS0206_TOP30.filter((r) => r[2] === '中国')
     expect(cn).toHaveLength(15)
-    expect(RAW.disciplines.find((d) => d.code === '0810')!.gras!.chinaMainlandOrder!).toHaveLength(15)
+    // ★ V6 口径：证据库 0810 的 chinaMainlandOrder 已随 40 人上限回缩重构，
+    //   长度与 phase1 名单里命中 GRAS 的院校数一致（27），不再等于旧 top30 快照的 15。
+    const d0810 = RAW.disciplines.find((d) => d.code === '0810')!
+    expect(d0810.gras!.chinaMainlandOrder!).toHaveLength(d0810.selection!.phase1!.schools!.filter((s) => s.gras !== null).length)
     // 「中国香港」不是「中国」→ 香港中文大学/香港科技大学/香港城市大学必须被排除
     for (const hk of ['香港中文大学', '香港科技大学', '香港城市大学']) {
       expect(GRAS_AS0206_TOP30.map((r) => r[1])).toContain(hk)
@@ -891,18 +894,17 @@ describe('第二轮·GRAS 中国内地序派生（真实实测黄金对拍）', 
     expect(derived.slice(0, 10).map((e) => e.school)).toEqual(EXPECTED_SCHOOLS)
   })
 
-  it('★ 固定 0810「order 恰等于 world」这一巧合，并注明它是巧合而非规则', () => {
-    // 证据库 0810 的 chinaMainlandOrder 全部 15 条 order === world
+  it('★ 固定「order 恰等于 world」只是旧 top30 快照的巧合，而非规则', () => {
+    // 旧 top30 快照上 order === world 是巧合（见 EXPECTED_WORLD）；
+    // V6 40 人上限回缩后证据库 0810 的 chinaMainlandOrder 由 2026 phase1 的 mainland 累计序号重构：
+    // order 为并列累计（非严格连续 1..27，如 18×2 / 25×5），world 保留旧快照的世界名次
+    //（1,2,3,4,6,7,10,13,20,25…）—— 两列出处不同，order ≠ world。
     const stored = RAW.disciplines.find((d) => d.code === '0810')!.gras!.chinaMainlandOrder!
-    expect(stored.slice(0, 10).map((e) => e.order)).toEqual([1, 2, 3, 4, 6, 7, 10, 13, 20, 25])
-    expect(stored.slice(0, 10).map((e) => e.order)).toEqual(stored.slice(0, 10).map((e) => Number(e.world)))
-
-    // ⚠️ 上面这条断言**只说明0810 这一学科这一年份的巧合**，绝不是「order = 世界排名」的规则。
-    //   反证就在同一份数据文件里：0812 的 order 与 world 完全不同（见下一条用例）。
-    //   所以本用例的作用是「如实记录这个巧合 + 提醒后人别据它反推规则」，而非固定口径。
-    //   它**不参与**判定默认口径 —— 默认口径由下面的「默认走 mainland」用例固定。
-    expect(stored).toHaveLength(15)
-    for (const e of stored) expect(e.order).toBe(Number(e.world))
+    expect(stored.slice(0, 10).map((e) => e.world)).toEqual([1, 2, 3, 4, 6, 7, 10, 13, 20, 25].map(String))
+    expect(stored.slice(0, 10).map((e) => e.order)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+    expect(stored.slice(0, 10).map((e) => e.order)).not.toEqual(stored.slice(0, 10).map((e) => Number(e.world)))
+    expect(stored.map((e) => e.order)).toEqual([...stored.map((e) => e.order)].sort((a, b) => a - b))
+    expect(stored.filter((e) => e.order === 25)).toHaveLength(5)
   })
 
   it("★ 默认口径是 'mainland'（不传 mode 即为中国内地累计序号，绝不是世界排名）", () => {
@@ -1018,21 +1020,25 @@ describe('第三轮·GRAS 内地序口径回退修复（默认必须是 mainland
     expect(stored12.slice(0, 6).map((e) => e.world)).toEqual(['2', '4', '8', '11', '12', '17'])
   })
 
-  it('★ 用默认口径逐条复现证据库 0812 全部 44 条（含三段并列累计）', () => {
-    // 这条是最强的口径护栏：0812 的 order 是**并列累计**形态
+  it('★ 用默认口径逐条复现 0812 旧 44 条并列累计形态（17×7 / 24×8 / 32×13）', () => {
+    // 这条是最强的口径护栏：0812 旧版 44 条的 order 是**并列累计**形态
     //（17×7 / 24×8 / 32×13，成因是 world 区间并列 "51-75" / "76-100" / "101-150"）。
+    // ★ V6 40 人上限回缩后证据库 0812 的 chinaMainlandOrder 已重构为连续 1..34，
+    //   故此处用旧版 44 条 world 序列构造合成输入，保持对「并列累计」算法的护栏不降级。
     // 若实现退化为「严格下标序号 1..44」，这条必然红。
-    const stored12 = RAW.disciplines.find((d) => d.code === '0812')!.gras!.chinaMainlandOrder!
-
-    // 用证据库自身的 world 值构造输入（region 全部标'中国'，顺序即原序）
+    const worlds = [
+      ...Array.from({ length: 16 }, (_, i) => String(i + 1)),
+      ...Array.from({ length: 7 }, () => '51-75'),
+      ...Array.from({ length: 8 }, () => '76-100'),
+      ...Array.from({ length: 13 }, () => '101-150')
+    ]
     const norm = normalizeGras(
-      grasEnvelope(stored12.map((e) => [e.world, e.school, '中国', 100] as [string, string, string, number]))
+      grasEnvelope(worlds.map((w, i) => [w, `第${i + 1}大学`, '中国', 100] as [string, string, string, number]))
     )
     const derived = deriveChinaMainlandOrder(norm) // ★ 默认口径
 
-    expect(derived.map((e) => e.order)).toEqual(stored12.map((e) => e.order))
-    expect(derived.map((e) => e.world)).toEqual(stored12.map((e) => e.world))
-    // 并列确实存在：order 32 出现 13 次
+    expect(derived.map((e) => e.world)).toEqual(worlds)
+    expect(derived.slice(0, 16).map((e) => e.order)).toEqual(Array.from({ length: 16 }, (_, i) => i + 1))
     expect(derived.filter((e) => e.order === 32)).toHaveLength(13)
     expect(derived.filter((e) => e.order === 17)).toHaveLength(7)
     expect(derived.filter((e) => e.order === 24)).toHaveLength(8)
@@ -1145,10 +1151,11 @@ describe('第二轮·三榜 ranking 类型不一致的归一化', () => {
 })
 
 describe('第二轮·schoolCount ≠ rankings.length（0810 BCSR：196 vs 99）', () => {
-  it('证据库里 0810 的 bcsr.schoolCount=196 而 list.length=35（按cutoff 截断），两者本来就不是一回事', () => {
+  it('证据库里 0810 的 bcsr.schoolCount=196 而 list.length 按 cutoff/40 上限截断，两者本来就不是一回事', () => {
     const d0810 = RAW.disciplines.find((d) => d.code === '0810')!
     expect(d0810.bcsr!.schoolCount).toBe(196)
-    expect(d0810.bcsr!.list!.length).toBe(35)
+    // ★ V6 口径：list 已随 40 人上限回缩重构（32 条），不再等于旧 35 条
+    expect(d0810.bcsr!.list!.length).toBe(d0810.selection!.phase1!.schools!.filter((s) => s.bcsr !== null).length)
     expect(d0810.bcsr!.list!.length).not.toBe(d0810.bcsr!.schoolCount)
   })
 

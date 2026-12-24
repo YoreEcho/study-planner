@@ -1,6 +1,6 @@
 /**
  * 离线格言库（F12/G5 + V2 F22）
- * 内置 306 条中文学习格言（id 1..N 连续、text 全库去重）；quoteOfDay 按 'YYYY-MM-DD' FNV-1a 确定性选取，同日同条
+ * 内置 333 条中文学习格言（id 1..N 连续、text 全库去重）；quoteOfDay 按 'YYYY-MM-DD' FNV-1a 确定性选取，同日同条
  * topic 五类：study 学习 / time 时间 / persist 坚持 / method 方法 / life 人生（仅标注，不强制校验比例）
  * 换一条：pickRandomExcept 内存态随机（渲染层临时覆盖，不落盘）
  */
@@ -320,7 +320,35 @@ export const quotes: Quote[] = [
   { id: 303, text: '谁言寸草心，报得三春晖。', author: '孟郊', topic: 'life' },
   { id: 304, text: '忽如一夜春风来，千树万树梨花开。', author: '岑参', topic: 'life' },
   { id: 305, text: '安得广厦千万间，大庇天下寒士俱欢颜。', author: '杜甫', topic: 'life' },
-  { id: 306, text: '文章千古事，得失寸心知。', author: '杜甫', topic: 'method' }
+  { id: 306, text: '文章千古事，得失寸心知。', author: '杜甫', topic: 'method' },
+  // ===== 视频摘录扩充（307-323，抖音「上学读书的意义」截图原句）+ 同类自撰（324-333）=====
+  { id: 307, text: '大多数人是在30岁以后，而不是25岁才找到人生伴侣。', author: '佚名', topic: 'life' },
+  { id: 308, text: '在澳大利亚，买房的平均年龄是36岁，而不是25岁。', author: '佚名', topic: 'life' },
+  { id: 309, text: '百万富翁的平均年龄是57岁，而不是25岁。', author: '佚名', topic: 'life' },
+  { id: 310, text: '社交媒体会让你觉得自己落后了，但你并没有——你正处在你应该在的位置上。', author: '佚名', topic: 'life' },
+  { id: 311, text: '人工智能未必会抢走你的工作，但善用人工智能的人可能会。', author: '佚名', topic: 'study' },
+  { id: 312, text: '不要追逐薪水和头衔，要追逐机会，追逐你想解决的问题。', author: '佚名', topic: 'life' },
+  { id: 313, text: '最好的职业保险是好奇心，要永远保持好奇，尤其是对人保持好奇。', author: '佚名', topic: 'study' },
+  { id: 314, text: '你所讲述的故事——关于你自己、你的工作、你的价值观——将塑造你的机会。', author: '佚名', topic: 'life' },
+  { id: 315, text: '写作要清晰，表达要有说服力，主张要有依据，这些能力永不过时。', author: '佚名', topic: 'method' },
+  { id: 316, text: '学会提出更好的问题，它比拥有完美的答案更重要。', author: '佚名', topic: 'method' },
+  { id: 317, text: '在日益割裂的世界里，能跨学科跨国界把点连成线的人将成为领导者。', author: '佚名', topic: 'study' },
+  { id: 318, text: '思维要放眼全球，行动要立足本地，机会和改变往往从你眼前的人开始。', author: '佚名', topic: 'life' },
+  { id: 319, text: '不要因为害怕不完美，就不敢发表、不敢推介、不敢发声。', author: '佚名', topic: 'persist' },
+  { id: 320, text: '你不需要无所畏惧，只要有勇气迈出下一步。', author: '佚名', topic: 'persist' },
+  { id: 321, text: '要善良，不是出于策略而是日常修炼。', author: '佚名', topic: 'life' },
+  { id: 322, text: '无论在哪个行业哪个场合，人们过了很久可能忘了你说过什么，却会记得你给他们的感受。', author: '佚名', topic: 'life' },
+  { id: 323, text: '你是无声者的代言人：权力很少主动解释自己，无声者很少有发声的平台，这正是你所做之事重要的原因。', author: '佚名', topic: 'life' },
+  { id: 324, text: '你的价值不由头衔定义，而由你解决的问题定义。', author: '佚名', topic: 'life' },
+  { id: 325, text: '机会不会敲门，它藏在你愿意多问的一个问题里。', author: '佚名', topic: 'method' },
+  { id: 326, text: '与其担心被取代，不如先学会与新的工具共处。', author: '佚名', topic: 'study' },
+  { id: 327, text: '好奇心比经验更能陪你走远。', author: '佚名', topic: 'study' },
+  { id: 328, text: '把复杂的事讲清楚，是一种稀缺的能力。', author: '佚名', topic: 'method' },
+  { id: 329, text: '你今天的积累，会在你意想不到的地方兑现。', author: '佚名', topic: 'persist' },
+  { id: 330, text: '别人的进度条不是你的时间表。', author: '佚名', topic: 'life' },
+  { id: 331, text: '不必等到准备好，先迈出第一步，勇气会跟上来。', author: '佚名', topic: 'persist' },
+  { id: 332, text: '真正的专业，是让别人在你离开后依然记得被怎样对待。', author: '佚名', topic: 'life' },
+  { id: 333, text: '跨越边界的人，往往先跨过了自己的犹豫。', author: '佚名', topic: 'persist' }
 ]
 
 /** 当日格言：FNV-1a('YYYY-MM-DD') % quotes.length —— 同一天任意次启动/刷新同一条 */

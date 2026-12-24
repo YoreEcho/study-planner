@@ -16,8 +16,14 @@
  *   Roving Tabindex 规则：只有**选中项** tabIndex=0，其余为 -1。
  *   这样 Tab 一次即进入控件（落在当前选中项上），方向键在内部循环移动，
  *   且移动即选中 —— 与原生 select / Tabs 的行为一致。
+ *
+ * ★ 弹性高亮（2026-12-23，学习 DawnUI 07·26 Elastic Tabs）：
+ *   选中态白色底改为独立的 .seg-pill，由双边缘弹簧驱动（前沿硬、后沿软），
+ *   切换时先拉伸跨过目标再收拢；选项文字与 aria/roving 语义完全不变。
+ *   prefers-reduced-motion 下直接吸附，不启动 rAF。
  */
 import React from 'react'
+import { useElasticHighlight } from '../../lib/useElasticHighlight'
 
 export interface SegOption<T extends string> {
   value: T
@@ -44,6 +50,10 @@ export default function SegmentedControl<T extends string>({
     options.findIndex((o) => o.value === value)
   )
   const current = options[safeIndex]
+
+  // 弹性高亮驱动抽到共享 hook，FrontierCard 的按钮版分段复用同一套弹簧
+  const { rootRef, pillRef, itemRefs: tabRefs } =
+    useElasticHighlight<HTMLDivElement>(safeIndex, options.length)
 
   /** 方向键在选项间循环移动，并立即选中（原生 Tabs 的行为） */
   const move = (delta: number): void => {
@@ -85,12 +95,15 @@ export default function SegmentedControl<T extends string>({
   }
 
   return (
-    <div className={`seg${className ? ` ${className}` : ''}`} role="tablist" aria-label="分段切换">
+    <div ref={rootRef} className={`seg${className ? ` ${className}` : ''}`} role="tablist" aria-label="分段切换">
+      {/* 弹性白色高亮：aria-hidden，位于选项下方，不参与 Tab 序列 */}
+      <div ref={pillRef} className="seg-pill" aria-hidden="true" />
       {options.map((o, i) => {
         const active = i === safeIndex
         return (
           <span
             key={o.value}
+            ref={(el) => { tabRefs.current[i] = el }}
             role="tab"
             aria-selected={active}
             // ★ Roving Tabindex：只有当前项可 Tab 进入，其余 -1。

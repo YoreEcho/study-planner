@@ -66,7 +66,9 @@ describe('QA 所在学校选项：与专业库解耦（0816 场景）', () => {
 
   it('★ 0816 库确实不含该校的 bug 前提成立（否则本测试无意义）', () => {
     const n0816 = namesOf('0816')
-    expect(n0816).toHaveLength(50)
+    // ★ V6 40 人上限回缩后 0816 为 39 所；写成「≤40 且非空」不随库规模漂移
+    expect(n0816.length).toBeGreaterThan(0)
+    expect(n0816.length).toBeLessThanOrEqual(40)
     expect(n0816).not.toContain(SCHOOL_LAYER_SCHOOL)
     // 对照：0810 / 0812 / 0839 三库都含 → 测绘用户是唯一的受害者
     expect(namesOf('0810')).toContain(SCHOOL_LAYER_SCHOOL)
@@ -77,11 +79,11 @@ describe('QA 所在学校选项：与专业库解耦（0816 场景）', () => {
   it('★ 0816 用户能选到北京交通大学 —— 选项来源已与专业解耦', () => {
     const n0816 = namesOf('0816')
     const options = buildSchoolOptions(n0816, undefined, snapFor(undefined).schoolLayerSchool)
-    // 测绘库那 47 所仍在（专业库语义不变），另加不在库内的该校 1 所。
-    // ★ 写成「库内数量 + 1」而非硬编码 48：0816 库规模已由 25 放宽到 47，
-    //   硬编码会让每次调整库规模都要改这里，且漏改时表现为「选项少了 1 所」的假象。
+    // 测绘库院校仍在（专业库语义不变），另加不在库内的该校 1 所。
+    // ★ 只断言「库内数量 + 1」不硬编码总数：库规模随口径调整时不会出现假红。
     expect(options).toHaveLength(n0816.length + 1)
-    expect(options).toHaveLength(51)
+    expect(options.length).toBeGreaterThan(0)
+    expect(options.length).toBeLessThanOrEqual(41)
     expect(options).toContain('武汉大学')
     // ★ 关键断言：不在 0816 库里的该校也必须出现
     expect(options).toContain(SCHOOL_LAYER_SCHOOL)

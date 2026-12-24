@@ -1,6 +1,6 @@
 /**
  * QA V2 补充测试：格言库（F22）
- * 与工程师 tests/core/quotes.test.ts 互补：全库 306 条完整性（id 唯一/字段非空/topic 合法）、
+ * 与工程师 tests/core/quotes.test.ts 互补：全库 333 条完整性（id 唯一/字段非空/topic 合法）、
  * FNV-1a 选取公式逐日交叉验证（quoteOfDay ≡ quotes[fnv1a % len]）、全年分布抽样、
  * pickRandomExcept 全库遍历、同日确定性。
  */
@@ -21,9 +21,9 @@ function allDates2026(): string[] {
   return dates
 }
 
-describe('QA-V2-quotes 全库完整性（306 条）', () => {
-  it('库规模恰为 306 条（与 V2 交付数据集一致）', () => {
-    expect(quotes.length).toBe(306)
+describe('QA-V2-quotes 全库完整性（333 条）', () => {
+  it('库规模恰为 333 条（含视频摘录扩充）', () => {
+    expect(quotes.length).toBe(333)
   })
 
   it('id 全库唯一且为正整数（Set 交叉验证，无重复无跳号）', () => {
@@ -82,7 +82,7 @@ describe('QA-V2-quotes FNV-1a 选取公式一致性', () => {
 })
 
 describe('QA-V2-quotes pickRandomExcept 全库遍历与确定性', () => {
-  it('对全部 306 个 id：随机结果必在库内且 ≠ 当前 id', () => {
+  it('对全部 333 个 id：随机结果必在库内且 ≠ 当前 id', () => {
     for (const cur of quotes) {
       const q = pickRandomExcept(cur.id)
       expect(quotes).toContain(q)

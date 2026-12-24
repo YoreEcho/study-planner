@@ -68,8 +68,8 @@ describe('v3-badges 种子数据基准（rev.4）', () => {
 describe('v3-badges 单个院校案例', () => {
   it('清华大学：三徽章齐全（学科评估 A / 软科第 6 · 前7% / QS #14）', () => {
     const badges = buildBadges(byId('tsinghua'), lib.displayRules)
-    expect(badges.map((b) => b.text)).toEqual(['学科评估 A', '软科第 6 · 前7%', 'QS #14'])
-    expect(badges.map((b) => b.tone)).toEqual(['ghost', 'solid', 'tint'])
+    expect(badges.map((b) => b.text)).toEqual(['软科第 6 · 前7%', '学科评估 A', 'QS #14'])
+    expect(badges.map((b) => b.tone)).toEqual(['solid', 'ghost', 'tint'])
   })
 
   it('北京邮电大学：无 QS 徽章（qsRankBand = 1001-1200）', () => {
@@ -77,7 +77,7 @@ describe('v3-badges 单个院校案例', () => {
     expect(uni.qsRank).toBeNull()
     expect(uni.qsRankBand).toBe('1001-1200')
     const badges = buildBadges(uni, lib.displayRules)
-    expect(badges.map((b) => b.text)).toEqual(['学科评估 A+', '软科第 3 · 前3%'])
+    expect(badges.map((b) => b.text)).toEqual(['软科第 3 · 前3%', '学科评估 A+'])
     expect(badges.some((b) => b.kind === 'qs')).toBe(false)
   })
 
@@ -123,8 +123,8 @@ describe('v3-badges 全库规则一致性', () => {
     )
   })
 
-  it('徽章顺序恒为 学科评估 → 软科 → QS，且绝不出现 undefined / null 文案', () => {
-    const order = ['discipline', 'ruanke', 'qs']
+  it('徽章顺序恒为 软科 → 学科评估 → QS，且绝不出现 undefined / null 文案', () => {
+    const order = ['ruanke', 'discipline', 'qs']
     for (const u of lib.universities) {
       const badges = buildBadges(u, lib.displayRules)
       const kinds = badges.map((b) => b.kind)

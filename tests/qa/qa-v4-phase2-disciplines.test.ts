@@ -582,8 +582,9 @@ describe('P0 · 通用不变量（全部专业 · 数据驱动）', () => {
   })
 
   it('★ 派生军队院校集（被排除且档位非 C/C-）的每一条，intro/notes 必须写明军队院校身份', () => {
-    // ★ 判别力：若把军队院校误当成普通院校放进池子，或误把普通院校当军队院校剔掉 ⇒ 变红。
-    //   派生方式与既有测试同源（被排除 ∧ 档位不是 C/C- ⇒ 另一条排除理由 = 军队院校）。
+    // ★ V6 口径：军队院校已在 40 人上限回缩中全部删除（不保留档案），
+    //   故「被排除 ∧ 档位非 C/C-」的派生集应为空；若仍有此类院校，则必须写明军队身份。
+    // ★ 判别力：若把军队院校误放回池子，或误把普通院校当军队院校剔掉 ⇒ 变红。
     let checked = 0
     for (const code of CATALOG_CODES) {
       for (const u of readLib(code).universities) {
@@ -597,7 +598,7 @@ describe('P0 · 通用不变量（全部专业 · 数据驱动）', () => {
         ).toBe(true)
       }
     }
-    expect(checked, '没有派生出一条军队院校，断言可能已空转').toBeGreaterThan(0)
+    expect(checked, 'V6 回缩后不应残留被排除的非 C/C- 院校（军队院校应已全部删除）').toBe(0)
   })
 
   it('disciplineLevel 只能是第四轮九档之一或 null（null = 未参评，属合法缺省，不得推断）', () => {
@@ -632,19 +633,24 @@ describe('P0 · 通用不变量（全部专业 · 数据驱动）', () => {
     }
   })
 
-  it('★ intro 的三榜名次与证据库逐条对拍（骨架格式的 intro；100% 一致）', () => {
-    // ★ 判别力：改坏 deriveIntro 的名次、或让 intro 与证据库脱节 ⇒ 变红。
+  it('★ intro 的三榜名次与证据库/库内 ruanke 逐条对拍（骨架格式的 intro；100% 一致）', () => {
+    // ★ V6 口径（BCSR2026 换榜后）：证据库 selection.phase1.schools 的 bcsr 为 BCSR2026 名次；
+    //   院校库 displayRules / intro 仍保留 BCSR2025 展示口径（ruanke.year=2025、percentile 为原生 rankPctTop），
+    //   因此 BCMR2026 / GRAS2026 与证据库对拍，BCSR2025 与库内 ruanke.rank 对拍（bcmr 主榜专业无 BCSR 段）。
+    // ★ 判别力：改坏 deriveIntro 的名次、或让 intro 与证据库/库内主榜脱节 ⇒ 变红。
     let checked = 0
     for (const code of CATALOG_CODES) {
       const byName = new Map(phase1Schools(code).map((s) => [s.school, s]))
+      const ruankeSource = readLib(code).displayRules?.ruankeSource
       for (const u of readLib(code).universities) {
         if (!isSkeletonIntro(u.intro)) continue // 手写散文 intro 不受本约束
         const s = byName.get(u.name)
         expect(s, `${code} ${u.name} 在证据库 phase1 名单里找不到`).toBeDefined()
         const got = extractIntroRanks(u.intro)
-        expect(got.bcmr, `${code} ${u.name} 的 intro BCMR 名次与证据库不符：${u.intro}`).toBe(s!.bcmr)
-        expect(got.bcsr, `${code} ${u.name} 的 intro BCSR 名次与证据库不符：${u.intro}`).toBe(s!.bcsr)
-        expect(got.gras, `${code} ${u.name} 的 intro GRAS 名次与证据库不符：${u.intro}`).toBe(s!.gras)
+        expect(got.bcmr, `${code} ${u.name} 的 intro BCMR2026 名次与证据库不符：${u.intro}`).toBe(s!.bcmr)
+        expect(got.gras, `${code} ${u.name} 的 intro GRAS2026 名次与证据库不符：${u.intro}`).toBe(s!.gras)
+        const expectedBcsr2025 = ruankeSource === 'bcsr' ? (u.ruanke?.rank ?? null) : null
+        expect(got.bcsr, `${code} ${u.name} 的 intro BCSR2025 名次与库内 ruanke.rank 不符：${u.intro}`).toBe(expectedBcsr2025)
         checked += 1
       }
     }
@@ -919,8 +925,10 @@ describe.skipIf(PRE_DELIVERY)('P0 · 阶段二首批专项（fixture 驱动）',
           if (by.includes('bcmr')) {
             expect(u.intro, `${spec.code} ${u.name} 的 intro 缺 BCMR 段`).toMatch(/BCMR2026 全国第 \d+/)
           }
-          if (by.includes('bcsr')) {
-            expect(u.intro, `${spec.code} ${u.name} 的 intro 缺 BCSR 段`).toMatch(/BCSR2025 全国第 \d+/)
+          // ★ V6 口径：BCSR2025 段由库内 ruanke.rank 驱动（2025 展示版），
+          //   与证据库 by 中的 BCSR2026 命中允许因换榜而不同（如 0802 中国科学技术大学）。
+          if (u.ruanke?.rank != null) {
+            expect(u.intro, `${spec.code} ${u.name} 的 intro 缺 BCSR2025 段`).toMatch(/BCSR2025 全国第 \d+/)
           }
           if (by.includes('gras')) {
             expect(u.intro, `${spec.code} ${u.name} 的 intro 缺 GRAS 段或学科名不对`).toMatch(
@@ -929,7 +937,7 @@ describe.skipIf(PRE_DELIVERY)('P0 · 阶段二首批专项（fixture 驱动）',
           }
           // ⚠️ 反向判据：**不得**出现没命中的榜的名次（不编造）
           if (!by.includes('bcmr')) expect(u.intro).not.toMatch(/BCMR2026 全国第 \d+/)
-          if (!by.includes('bcsr')) expect(u.intro).not.toMatch(/BCSR2025 全国第 \d+/)
+          if (u.ruanke?.rank == null) expect(u.intro).not.toMatch(/BCSR2025 全国第 \d+/)
           if (!by.includes('gras')) expect(u.intro).not.toMatch(/GRAS2026 .*中国内地第 \d+/)
         }
       })
@@ -1162,7 +1170,8 @@ describe('P0-4b · 改名实体归一（陆军工程大学 ↔ 解放军理工�
   })
 
   it('★ 改名别名派生的档位恰好是 fixture 声明的那几条（不多不少）', () => {
-    // ★ 判别力：额外加一条无据的别名 ⇒ 变红；漏修 0814 陆军工程大学 ⇒ 变红。
+    // ★ V6 口径：0814「陆军工程大学」在 40 人上限回缩中已跌出名单，故 fixture 声明为 0 条；
+    //   判别力：额外加一条无据的别名、或把靠别名派生的院校写回库而 fixture 未声明 ⇒ 变红。
     const aliasByKey = new Map(FIXTURE.aliasRegression.libraryMatch.map((a) => [`${a.code}::${a.school}`, a]))
     const actual: string[] = []
     for (const code of CATALOG_CODES) {
@@ -1178,7 +1187,8 @@ describe('P0-4b · 改名实体归一（陆军工程大学 ↔ 解放军理工�
     expect(actual.sort(), '实际靠改名别名派生的档位与 fixture 声明的不一致').toEqual(expected.sort())
   })
 
-  it.skipIf(PRE_DELIVERY)('★ 0814 的「陆军工程大学」disciplineLevel === "A-"（不是 null），intro 不得写「未出现在官方名单中」', () => {
+  it.skipIf(PRE_DELIVERY || FIXTURE.aliasRegression.libraryMatch.length === 0)(
+    '★ 0814 的「陆军工程大学」disciplineLevel === "A-"（不是 null），intro 不得写「未出现在官方名单中」', () => {
     const alias = FIXTURE.aliasRegression.libraryMatch[0]
     const lib = readLib(alias.code)
     const u = lib.universities.find((x) => x.name === alias.school)
@@ -1190,7 +1200,8 @@ describe('P0-4b · 改名实体归一（陆军工程大学 ↔ 解放军理工�
     )
     // 军队院校口径（R1）：保留在库、不进轮播池
     expect(u!.inRotation, `${alias.code} ${alias.school} 是军队院校，不应进轮播池`).toBe(false)
-  })
+  }
+  )
 })
 
 /* ═══════════════════════════════════════════════════════════════════════════

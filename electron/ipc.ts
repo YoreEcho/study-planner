@@ -902,14 +902,14 @@ export function registerIpcHandlers(deps: IpcDeps): void {
 
   handle('widget:hide', (): void => {
     // 只在已存在时 hide；不存在则什么都不做（不为此触发懒建）
-    const win = ensureWidgetWindow(false)
+    const win = peekWidgetWindow()
     if (win && !win.isDestroyed()) win.hide()
   })
 
   /** 返回切换后的可见性，便于调用方确认结果 */
   handle('widget:toggle', (): boolean => {
-    const win = ensureWidgetWindow(false)
-    if (!win || win.isDestroyed()) {
+    const win = peekWidgetWindow()
+    if (!win) {
       ensureWidgetWindow(true)
       return true
     }
@@ -1000,7 +1000,11 @@ export function registerIpcHandlers(deps: IpcDeps): void {
    * 挂件侧订阅后重拉数据。**平时零开销**（无轮询），也不需要主进程常驻定时器。
    */
   handle('widget:notifyRefresh', (): void => {
-    const win = ensureWidgetWindow(false)
+    // ★ 只发给已经存在的挂件窗口；不能用 ensureWidgetWindow(false)：
+    //   它会凭空建窗，而 createWidgetWindow 的 ready-to-show 会自动显示，
+    //   导致设置页关掉「启用桌面挂件」后（close → destroy），紧跟的刷新通知又把
+    //   挂件重建并显示出来。同 uni:updated 的只读广播，一律走 peek。
+    const win = peekWidgetWindow()
     if (win && !win.isDestroyed() && win.webContents) {
       win.webContents.send('widget:refresh')
     }
