@@ -32,7 +32,11 @@ import { FRONTIER_DATASET } from '../../src/data/frontierUpdates'
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const PUBLIC_FEED = path.join(ROOT, 'public', 'frontier-feed.json')
 const FEED = JSON.parse(fs.readFileSync(PUBLIC_FEED, 'utf-8')) as FrontierFeed
-const ALLOWED = Object.keys(FEED.directions)
+const CATALOG = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'disciplines.json'), 'utf-8')) as {
+  disciplines: Array<{ code: string }>
+}
+// 与主进程一致：动态可覆盖完整学科目录，而不仅是已有方向库的专业。
+const ALLOWED = CATALOG.disciplines.map(({ code }) => code)
 
 const tempDirs: string[] = []
 function tempDir(): string {
@@ -82,9 +86,28 @@ describe('前沿数据包纯函数', () => {
     expect(ALLOWED.length).toBeGreaterThanOrEqual(9)
   })
 
+  it('接受学科目录中已有、尚未配置前沿方向的专业动态', () => {
+    const code = '0714'
+    const directions = { ...FEED.directions }
+    delete directions[code]
+    expect(FEED.updates.items.length).toBeGreaterThan(0)
+    const next: FrontierFeed = {
+      ...FEED,
+      directions,
+      updates: {
+        ...FEED.updates,
+        items: FEED.updates.items.map((item, index) =>
+          index === 0 ? { ...item, disciplineCodes: [code], crossDiscipline: false } : item
+        )
+      }
+    }
+    const checked = validateFrontierFeed(next, ALLOWED)
+    expect(checked.errors).toEqual([])
+    expect(checked.ok).toBe(true)
+  })
+
   it('公开数据包与各专业库/最新动态批次保持一致（发布产物防漂移）', () => {
-    const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'disciplines.json'), 'utf-8'))
-    for (const d of catalog.disciplines as Array<{ code: string }>) {
+    for (const d of CATALOG.disciplines) {
       const libPath = path.join(ROOT, 'public', `universities-${d.code}.json`)
       if (!fs.existsSync(libPath)) continue
       const lib = JSON.parse(fs.readFileSync(libPath, 'utf-8'))
