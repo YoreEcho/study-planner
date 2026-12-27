@@ -32,7 +32,11 @@ import { FRONTIER_DATASET } from '../../src/data/frontierUpdates'
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const PUBLIC_FEED = path.join(ROOT, 'public', 'frontier-feed.json')
 const FEED = JSON.parse(fs.readFileSync(PUBLIC_FEED, 'utf-8')) as FrontierFeed
-const ALLOWED = Object.keys(FEED.directions)
+// 与 electron/main.ts 一致。没有院校库的学科也可以发布论文动态。
+const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'disciplines.json'), 'utf-8')) as {
+  disciplines: Array<{ code: string }>
+}
+const ALLOWED = catalog.disciplines.map((d) => d.code)
 
 const tempDirs: string[] = []
 function tempDir(): string {
@@ -79,12 +83,20 @@ describe('前沿数据包纯函数', () => {
     const checked = validateFrontierFeed(FEED, ALLOWED)
     expect(checked.errors).toEqual([])
     expect(checked.ok).toBe(true)
-    expect(ALLOWED.length).toBeGreaterThanOrEqual(9)
+    expect(Object.keys(FEED.directions).length).toBeGreaterThanOrEqual(9)
+  })
+
+  it('论文可属于没有方向卡片的目录学科，目录外代码仍被拒绝', () => {
+    const feed = structuredClone(FEED)
+    delete feed.directions['0705']
+    feed.updates.items[0].disciplineCodes = ['0705']
+    expect(validateFrontierFeed(feed, ALLOWED).errors).toEqual([])
+    feed.updates.items[0].disciplineCodes = ['9999']
+    expect(validateFrontierFeed(feed, ALLOWED).errors.join('\n')).toContain('未知专业代码 9999')
   })
 
   it('公开数据包与各专业库/最新动态批次保持一致（发布产物防漂移）', () => {
-    const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'disciplines.json'), 'utf-8'))
-    for (const d of catalog.disciplines as Array<{ code: string }>) {
+    for (const d of catalog.disciplines) {
       const libPath = path.join(ROOT, 'public', `universities-${d.code}.json`)
       if (!fs.existsSync(libPath)) continue
       const lib = JSON.parse(fs.readFileSync(libPath, 'utf-8'))

@@ -171,12 +171,16 @@ describe('官方英文校训 mottoEn（2026-12-23 补齐）', () => {
     expect(nulls.size).toBe(20)
   })
 
-  it('逐校核查来源与留空理由已落盘，9 库 fieldNotes.mottoEn 均记录口径', () => {
+  it('核查索引覆盖每个院校 id 和对应英文校训，9 库 fieldNotes.mottoEn 均记录口径', () => {
     const evidence = fs.readFileSync(
       path.resolve(process.cwd(), 'docs/evidence/university-english-motto-20261223.md'), 'utf-8'
     )
     expect(evidence).toContain('| id | 学校 | mottoEn | 核查来源 | 说明 |')
-    for (const id of ids) expect(evidence, id).toContain('| ' + id + ' |')
+    const rows = evidence.split('\n')
+    for (const [id, list] of byId) {
+      const row = rows.find((line) => line.startsWith(`| ${id} |`))
+      expect(row, id).toContain(`| ${list[0].u.mottoEn ?? 'null'} |`)
+    }
     for (const { code, lib } of seeds) {
       expect(typeof lib.fieldNotes?.mottoEn, code).toBe('string')
       expect(String(lib.fieldNotes?.mottoEn), code).toContain('docs/evidence/university-english-motto-20261223.md')

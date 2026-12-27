@@ -55,5 +55,6 @@ docs/survey-bcmr-2026.json
 *.bak
 *.bak-*
 .workbuddy/
-docs/evidence/
+docs/evidence/*
+!docs/evidence/university-english-motto-20261223.md
 docs/*.png
