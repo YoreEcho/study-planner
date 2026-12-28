@@ -52,7 +52,7 @@
     "electron": "^45.7.0",
     "electron-builder": "^25.1.8",
     "esbuild": "^0.24.0",
-    "png-to-ico": "^2.1.0",
+    "png-to-ico": "^3.0.2",
     "typescript": "^7.0.2",
     "vite": "^5.4.8",
     "vitest": "^3.2.7",
