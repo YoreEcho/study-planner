@@ -1,11 +1,11 @@
 {
   "name": "study-planner",
-  "version": "5.11.0",
+  "version": "5.12.0",
   "private": true,
   "description": "学习计划助手 - 本地优先的桌面学习计划工具（周时间表 + 准点提醒 + 文档解析 + 倒计日；支持可配置的在线更新与数据同步）",
   "main": "dist-electron/main.js",
   "scripts": {
-    "build:electron": "esbuild electron/main.ts electron/preload.ts --bundle --platform=node --format=cjs --external:electron --packages=external --outdir=dist-electron",
+    "build:electron": "esbuild electron/main.ts electron/preload.ts --bundle --platform=node --format=cjs --external:electron --packages=external --outdir=dist-electron && node scripts/build-ocr-worker.mjs",
     "dev": "concurrently -k \"vite\" \"npm run build:electron && wait-on tcp:5173 && electron . --dev\"",
     "build": "npm run build:electron && node scripts/check-build-geometry.mjs && vite build --emptyOutDir false",
     "test": "vitest run",

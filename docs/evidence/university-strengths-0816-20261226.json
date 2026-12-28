@@ -1,0 +1,454 @@
+[
+  {
+    "id": "whu",
+    "name": "武汉大学",
+    "strengths": [
+      "大地测量学与测量工程",
+      "摄影测量与遥感",
+      "地图制图学与地理信息工程"
+    ],
+    "sourceUrl": "https://www.sgg.whu.edu.cn/xygk/xyjj.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "大地测量学与测量工程、摄影测量与遥感、地图制图学与地理信息工程",
+    "note": "测绘学院三个二级学术型博士学位授权点"
+  },
+  {
+    "id": "cumt",
+    "name": "中国矿业大学",
+    "strengths": [
+      "矿山空间信息学与沉陷控制工程",
+      "大地测量学与测量工程",
+      "摄影测量与遥感"
+    ],
+    "sourceUrl": "https://ledm.cumt.edu.cn/sysgk/xkjb.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "大地测量学与测量工程、地图制图学与地理信息工程、摄影测量与遥感、矿山空间信息学与沉陷控制工程",
+    "note": "实验室依托的测绘科学与技术二级学科"
+  },
+  {
+    "id": "csu",
+    "name": "中南大学",
+    "strengths": [
+      "测绘仪器装备研发",
+      "合成孔径雷达遥感",
+      "形变监测工程应用"
+    ],
+    "sourceUrl": "https://bsh.csu.edu.cn/ldz/chkxyjs.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "测绘仪器装备研发、合成孔径雷达遥感、形变监测工程应用",
+    "note": "博士后流动站列举的突出优势"
+  },
+  {
+    "id": "tongji",
+    "name": "同济大学",
+    "strengths": [
+      "卫星大地测量学",
+      "高精度工程测量",
+      "城市地理信息工程"
+    ],
+    "sourceUrl": "https://celiang.tongji.edu.cn/Organization/bshldz.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "卫星大地测量学、高精度工程测量、GIS数据处理与质量控制、地学计算与模型模拟、空间信息数据挖掘与表达、城市地理信息工程",
+    "note": "测绘学院博士后流动站主要研究方向"
+  },
+  {
+    "id": "swjtu",
+    "name": "西南交通大学",
+    "strengths": [
+      "卫星定位与导航",
+      "数字摄影测量",
+      "高速铁路及大型工程精密工程测量"
+    ],
+    "sourceUrl": "https://gsee.swjtu.edu.cn/xsky/ysyjlyhyjfx.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "卫星定位与导航；数字摄影测量；高速铁路及大型工程精密工程测量",
+    "note": "测绘科学与技术一级学科优势研究领域"
+  },
+  {
+    "id": "sdust",
+    "name": "山东科技大学",
+    "strengths": [
+      "海洋测绘",
+      "摄影测量与遥感",
+      "大地测量学与测量工程"
+    ],
+    "sourceUrl": "https://gc.sdust.edu.cn/xkjs/xkfx.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "海洋测绘；摄影测量与遥感；大地测量学与测量工程",
+    "note": "仅取一级博士点下所列方向"
+  },
+  {
+    "id": "cug",
+    "name": "中国地质大学（武汉）",
+    "strengths": [
+      "GIS基础平台研究与开发",
+      "空间数据库",
+      "遥感工程应用技术"
+    ],
+    "sourceUrl": "https://xgxy.cug.edu.cn/info/1028/3023.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "GIS基础平台研究与开发、GIS体系架构设计、空间数据库、数字地学模拟与成矿预测、遥感工程应用技术",
+    "note": "学科简介中的技术优势"
+  },
+  {
+    "id": "hpu",
+    "name": "河南理工大学",
+    "strengths": [
+      "矿区形变监测与采动损害防护",
+      "空间定位与导航应用基础",
+      "矿区环境遥感与灾害预警"
+    ],
+    "sourceUrl": "https://chxy.hpu.edu.cn/info/1026/3719.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "矿区形变监测与采动损害防护、空间定位与导航应用基础、矿区环境遥感与灾害预警",
+    "note": "测绘科学与技术硕士点特色领域"
+  },
+  {
+    "id": "lzjtu",
+    "name": "兰州交通大学",
+    "strengths": [
+      "摄影测量与遥感",
+      "地图制图学与地理信息工程",
+      "矿山与地下工程测量"
+    ],
+    "sourceUrl": "https://cdxy.lzjtu.edu.cn/__local/C/C8/9A/CA640B99EE866089C252A2FE46F_F194029B_24D50D.pdf#page=2",
+    "checkedAt": "2026-12-26",
+    "quote": "摄影测量与遥感、地图制图学与地理信息工程、矿山与地下工程测量",
+    "note": "学院巡礼报告中测绘学科所列方向"
+  },
+  {
+    "id": "chd",
+    "name": "长安大学",
+    "strengths": [
+      "大地测量学与测量工程",
+      "摄影测量与遥感",
+      "地图制图学与地理信息工程"
+    ],
+    "sourceUrl": "https://dcxy.chd.edu.cn/info/1053/4405.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "大地测量学与测量工程；摄影测量与遥感；地图制图学与地理信息工程",
+    "note": "学科概况中的博硕士学位点"
+  },
+  {
+    "id": "cumtb",
+    "name": "中国矿业大学（北京）",
+    "strengths": [
+      "大地测量学与测量工程",
+      "摄影测量与遥感",
+      "矿山空间信息学与沉陷控制工程"
+    ],
+    "sourceUrl": "https://dcxy.cumtb.edu.cn/info/1015/1377.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "大地测量学与测量工程；摄影测量与遥感；矿山空间信息学与沉陷控制工程",
+    "note": "地球科学与测绘工程学院研究生学科专业表"
+  },
+  {
+    "id": "nuist",
+    "name": "南京信息工程大学",
+    "strengths": [
+      "摄影测量与遥感",
+      "测绘地理信息技术气象应用",
+      "卫星导航与定位"
+    ],
+    "sourceUrl": "https://jxjy.nuist.edu.cn/_upload/article/files/c8/56/a333184a4f0bb26e06a47d4c1fc4/593f3023-e570-4591-b965-19b824599c79.pdf#page=1",
+    "checkedAt": "2026-12-26",
+    "quote": "摄影测量与遥感、地理信息工程、测绘地理信息技术气象应用、卫星导航与定位",
+    "note": "采用测绘学硕培养方案，排除遥感交叉学科博士点"
+  },
+  {
+    "id": "pku",
+    "name": "北京大学",
+    "strengths": [
+      "遥感科学与技术",
+      "地理信息科学",
+      "卫星导航定位与位置服务"
+    ],
+    "sourceUrl": "https://irsgis.pku.edu.cn/xwdt/4ygydlxxyjs134008.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "遥感科学与技术、地理信息科学、卫星导航定位与位置服务",
+    "note": "承担测绘一级学科教学科研的遥感所研究领域"
+  },
+  {
+    "id": "sysu",
+    "name": "中山大学",
+    "strengths": [
+      "摄影测量与遥感",
+      "大地测量学与测量工程",
+      "极地遥感与全球变化"
+    ],
+    "sourceUrl": "https://sges.sysu.edu.cn/article/1215",
+    "checkedAt": "2026-12-26",
+    "quote": "摄影测量与遥感、大地测量学与测量工程、极地遥感与全球变化",
+    "note": "测绘学位点公布的三个教学研究室"
+  },
+  {
+    "id": "szu",
+    "name": "深圳大学",
+    "strengths": [
+      "城市三维建模",
+      "城市遥感",
+      "自然资源与生态环境遥感"
+    ],
+    "sourceUrl": "https://saup.szu.edu.cn/info/1017/2177.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "城市三维建模；城市遥感；自然资源与生态环境遥感",
+    "note": "地理空间信息研究团队导师公开研究领域"
+  },
+  {
+    "id": "cugb",
+    "name": "中国地质大学（北京）",
+    "strengths": [
+      "大地测量学与测量工程",
+      "数字摄影测量",
+      "资源环境与行星遥感"
+    ],
+    "sourceUrl": "https://bm.cugb.edu.cn/hnyjy/upload/resources/file/2025/04/29/264719.pdf#page=57",
+    "checkedAt": "2026-12-26",
+    "quote": "大地测量学与测量工程；数字摄影测量；资源环境与行星遥感",
+    "note": "0816培养方案中方向名称和研究内容"
+  },
+  {
+    "id": "bucea",
+    "name": "北京建筑大学",
+    "strengths": [
+      "城市高精度测绘与导航定位",
+      "城市典型地物要素与生态环境监测评估",
+      "数字建筑遗产与虚拟修复"
+    ],
+    "sourceUrl": "https://yjsy.bucea.edu.cn/xkjs/xsfc/bjgxgjjxk/fa19b35c4ff24daca8ea0c359f19fe9b.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "城市高精度测绘与导航定位、城市典型地物要素与生态环境监测评估、城市运行精细化管理与服务、数字建筑遗产与虚拟修复",
+    "note": "研究生院城市与建筑特色方向"
+  },
+  {
+    "id": "hhu",
+    "name": "河海大学",
+    "strengths": [
+      "精密工程测量",
+      "卫星大地测量",
+      "数字摄影测量及遥感"
+    ],
+    "sourceUrl": "https://dxy.hhu.edu.cn/6404/list.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "精密工程测量、卫星大地测量、大型建筑物安全监测、数字摄影测量及遥感",
+    "note": "测绘学科简介明确列举的稳定方向"
+  },
+  {
+    "id": "ecut",
+    "name": "东华理工大学",
+    "strengths": [
+      "大地测量学与测量工程",
+      "摄影测量与遥感",
+      "地图制图学与地理信息工程"
+    ],
+    "sourceUrl": "https://yjsy.ecut.edu.cn/_upload/article/files/2a/ad/6166652840b9869c6e4c67565cb8/e3583a57-050c-45eb-af42-ac5ba9d8d223.pdf#page=6",
+    "checkedAt": "2026-12-26",
+    "quote": "01大地测量学与测量工程02摄影测量与遥感03地图制图学与地理信息工程",
+    "note": "东华理工大学2026年博士目录081600前三项，合并表内换行"
+  },
+  {
+    "id": "hnust",
+    "name": "湖南科技大学",
+    "strengths": [
+      "卫星遥感平台研制",
+      "时空智能感知",
+      "全球对地观测"
+    ],
+    "sourceUrl": "https://zs.hnust.edu.cn/yxzl/xyyl/dqkxykjxxgcxy/dkxyjj/index.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "卫星遥感平台研制、空间环境探测、时空智能感知、全球对地观测",
+    "note": "依托测绘遥感信息工程重点实验室等平台的空天中心方向"
+  },
+  {
+    "id": "sdau",
+    "name": "山东建筑大学",
+    "strengths": [
+      "大地测量",
+      "数字摄影测量",
+      "卫星定位及导航"
+    ],
+    "sourceUrl": "https://www.sdjzu.edu.cn/lxyz/list.jsp?urltype=tree.TreeTempUrl&wbtreeid=1100",
+    "checkedAt": "2026-12-26",
+    "quote": "大地测量、数字摄影测量、卫星定位及导航",
+    "note": "山东建筑大学测绘地理信息学院科研平台页列出的空间信息技术方向"
+  },
+  {
+    "id": "glut",
+    "name": "桂林理工大学",
+    "strengths": [
+      "机载 LiDAR 遥感测量",
+      "遥感与地理信息系统"
+    ],
+    "sourceUrl": "https://yjsy.glut.edu.cn/guilinligongdaxue2025nianshuoshiyanjiushengzhaoshengzhuanyejianjiejilianxifangshi.pdf#page=17",
+    "checkedAt": "2026-12-26",
+    "quote": "“机载 LiDAR 遥感测量研究”和“遥感与地理信息系统”",
+    "note": "测绘工程依托的两个八桂学者团队，首项省去研究二字"
+  },
+  {
+    "id": "nnu",
+    "name": "南京师范大学",
+    "strengths": [
+      "三维地理信息系统数据模型",
+      "三维一体化建模"
+    ],
+    "sourceUrl": "https://nnu.geodata.cn/NNUMiniCIM/dataRetrieval.html",
+    "checkedAt": "2026-12-26",
+    "quote": "三维地理信息系统数据模型；三维一体化建模",
+    "note": "取依托南京师范大学的长三角分中心所载该校团队成果，仅反映三维地理信息研究"
+  },
+  {
+    "id": "uestc",
+    "name": "电子科技大学",
+    "strengths": [
+      "大地测量学与测量工程",
+      "摄影测量与遥感",
+      "地图制图学与地理信息工程"
+    ],
+    "sourceUrl": "https://www.med.uestc.edu.cn/__local/6/78/24/8146990F5A7BB27DD8935967DB6_8DCF5F31_2BC3C0.pdf?e=.pdf#page=161",
+    "checkedAt": "2026-12-26",
+    "quote": "大地测量学与测量工程、摄影测量与遥感、地图制图学与地理信息工程",
+    "note": "取校方测绘硕士培养方案列明的三个二级学科"
+  },
+  {
+    "id": "jlu",
+    "name": "吉林大学",
+    "strengths": [
+      "3S综合应用",
+      "摄影测量与遥感数据处理及应用",
+      "地学综合分析建模及应用"
+    ],
+    "sourceUrl": "https://gest.jlu.edu.cn/xkj1.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "3S综合应用；摄影测量与遥感数据处理及应用；地学综合分析建模及应用",
+    "note": "测绘科学与技术学科建设页列出的三个方向"
+  },
+  {
+    "id": "cdut",
+    "name": "成都理工大学",
+    "strengths": [
+      "大地测量学与测量工程",
+      "摄影测量与遥感",
+      "地图制图学与地理信息工程"
+    ],
+    "sourceUrl": "https://gra.cdut.edu.cn/__local/D/69/D5/7104C6BD7D9154AD3388B3A6B70_8DB688D1_F5567D.pdf#page=223",
+    "checkedAt": "2026-12-26",
+    "quote": "大地测量学与测量工程、摄影测量与遥感、地图制图学与地理信息工程",
+    "note": "学位授权点建设报告中的三个培养方向"
+  },
+  {
+    "id": "njupt",
+    "name": "南京邮电大学",
+    "strengths": [
+      "导航与位置服务",
+      "摄影测量与遥感",
+      "地图制图学与地理信息工程"
+    ],
+    "sourceUrl": "https://yzb.njupt.edu.cn/2017/0627/c9050a128511/page.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "“导航与位置服务”、“摄影测量与遥感”和“地图制图学与地理信息工程”",
+    "note": "研究生招生网学院介绍中与测绘对应的三个研究方向"
+  },
+  {
+    "id": "ahu",
+    "name": "安徽大学",
+    "strengths": [
+      "遥感智能融合",
+      "遥感影像水体提取"
+    ],
+    "sourceUrl": "https://www.ahu.edu.cn/_t992/2025/0224/c15059a357849/page.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "遥感智能融合；遥感影像水体提取",
+    "note": "取校方报道的测绘工程学生参与的团队两项遥感研究内容"
+  },
+  {
+    "id": "cqu",
+    "name": "重庆大学",
+    "strengths": [
+      "误差理论",
+      "点云数据处理",
+      "灾害识别与监测"
+    ],
+    "sourceUrl": "https://faculty.cqu.edu.cn/RonghuaYang/zh_CN/index.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "误差理论；点云数据处理；灾害识别与监测",
+    "note": "学校教师平台中大地测量和摄影测量方向导师的研究条目"
+  },
+  {
+    "id": "gzu",
+    "name": "贵州大学",
+    "strengths": [
+      "大地测量学与测量工程",
+      "摄影测量与遥感",
+      "地图制图学与地理信息工程"
+    ],
+    "sourceUrl": "https://mnc.gzu.edu.cn/2018/0305/c22235a223234/page.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "大地测量学与测量工程、摄影测量与遥感、地图制图学与地理信息工程",
+    "note": "矿业学院列出的测绘二级学科硕士点"
+  },
+  {
+    "id": "hfut",
+    "name": "合肥工业大学",
+    "strengths": [
+      "大地测量学与测量工程",
+      "地图制图与地理信息工程",
+      "摄影测量与遥感"
+    ],
+    "sourceUrl": "https://civil.hfut.edu.cn/2018/1028/c8413a186287/page.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "大地测量学与测量工程；地图制图与地理信息工程；摄影测量与遥感",
+    "note": "一级学科硕士点介绍的三个二级学科"
+  },
+  {
+    "id": "kmust",
+    "name": "昆明理工大学",
+    "strengths": [
+      "高原遥感",
+      "山地环境与地质灾害遥感",
+      "国土空间格局演化模拟与优化配置"
+    ],
+    "sourceUrl": "https://bsh.kmust.edu.cn/info/1010/1253.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "高原遥感；山地环境与地质灾害遥感；国土空间格局演化模拟与优化配置",
+    "note": "测绘博士后流动站三个特色学科方向"
+  },
+  {
+    "id": "lntu",
+    "name": "辽宁工程技术大学",
+    "strengths": [
+      "GNSS与多传感器组合导航定位",
+      "遥感影像数据处理与应用",
+      "时空信息采集与服务"
+    ],
+    "sourceUrl": "https://xkc.lntu.edu.cn/info/1121/1452.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "GNSS与多传感器组合导航定位、遥感影像数据处理与应用、时空信息采集与服务",
+    "note": "测绘科学与技术学科简介明确列举的特色领域"
+  },
+  {
+    "id": "nanjing-tech",
+    "name": "南京工业大学",
+    "strengths": [
+      "空间大地测量学理论及应用",
+      "精密工程测量与工业测量",
+      "变形监测与灾害预测"
+    ],
+    "sourceUrl": "https://cge.njtech.edu.cn/info/1023/1698.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "空间大地测量学理论及应用；精密工程测量与工业测量；变形监测与灾害预测",
+    "note": "学院硕士点介绍中主要研究方向前三项"
+  },
+  {
+    "id": "njfu",
+    "name": "南京林业大学",
+    "strengths": [
+      "智能测绘",
+      "北斗导航",
+      "遥感监测"
+    ],
+    "sourceUrl": "https://tumu.njfu.edu.cn/2026/0514/c1848a69851/page.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "智能测绘、北斗导航、遥感监测",
+    "note": "学院公开介绍的测绘工程专业建设领域"
+  }
+]

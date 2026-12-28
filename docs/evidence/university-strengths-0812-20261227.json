@@ -1,0 +1,456 @@
+[
+  {
+    "id": "tsinghua",
+    "name": "清华大学",
+    "strengths": [
+      "计算机系统结构",
+      "计算机软件与理论",
+      "计算机应用技术"
+    ],
+    "sourceUrl": "https://www.cs.tsinghua.edu.cn/info/1013/1001.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "计算机系统结构、计算机软件与理论、计算机应用技术",
+    "note": "学科概况所列二级学科"
+  },
+  {
+    "id": "zju",
+    "name": "浙江大学",
+    "strengths": [
+      "脑机智能",
+      "计算机辅助设计与图形学",
+      "区块链与数据安全"
+    ],
+    "sourceUrl": "https://zdzsc.zju.edu.cn/_s1200/2023/0623/c87513a2775225/page.psp",
+    "checkedAt": "2026-12-27",
+    "quote": "“脑机智能”“计算机辅助设计与图形学”“区块链与数据安全”",
+    "note": "专业介绍列出的重点实验室科研方向"
+  },
+  {
+    "id": "sjtu",
+    "name": "上海交通大学",
+    "strengths": [
+      "新一代人工智能",
+      "云原生计算系统",
+      "领域操作系统与系统软件"
+    ],
+    "sourceUrl": "https://cs.sjtu.edu.cn/bks_zyjs.html",
+    "checkedAt": "2026-12-27",
+    "quote": "新一代人工智能、云原生计算系统、领域操作系统与系统软件",
+    "note": "学院介绍所列核心专业方向"
+  },
+  {
+    "id": "pku",
+    "name": "北京大学",
+    "strengths": [
+      "计算机理论",
+      "系统软件与软件工程",
+      "知识工程"
+    ],
+    "sourceUrl": "https://cs.pku.edu.cn/gywm/gk.htm?eqid=b33fd5270001936b0000000664674490",
+    "checkedAt": "2026-12-27",
+    "quote": "计算机理论、系统软件与软件工程、知识工程",
+    "note": "学院概况介绍的研究领域"
+  },
+  {
+    "id": "beihang",
+    "name": "北京航空航天大学",
+    "strengths": [
+      "人工智能",
+      "智能网联汽车",
+      "系统性能评测"
+    ],
+    "sourceUrl": "https://is.buaa.edu.cn/info/1327/2807.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "人工智能，智能网联汽车，大数据，系统性能评测",
+    "note": "计算机学院阮利导师研究方向"
+  },
+  {
+    "id": "nwpu",
+    "name": "西北工业大学",
+    "strengths": [
+      "计算机系统结构",
+      "网络与信息安全"
+    ],
+    "sourceUrl": "https://en.nwpu.edu.cn/EnglishNew/pyfa/Master2017.pdf#page=84",
+    "checkedAt": "2026-12-27",
+    "quote": "计算机系统结构；网络与信息安全",
+    "note": "硕士培养方案主要研究方向"
+  },
+  {
+    "id": "hust",
+    "name": "华中科技大学",
+    "strengths": [
+      "计算机系统结构",
+      "计算机软件与理论",
+      "计算机应用技术"
+    ],
+    "sourceUrl": "https://cs.hust.edu.cn/xygk/xyjj.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "计算机系统结构、计算机软件与理论、计算机应用技术",
+    "note": "学院简介列出的二级学科"
+  },
+  {
+    "id": "hit",
+    "name": "哈尔滨工业大学",
+    "strengths": [
+      "计算机算法理论",
+      "数据库理论",
+      "数据挖掘"
+    ],
+    "sourceUrl": "https://computing.hit.edu.cn/11460/list.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "计算机算法理论、数据库理论、大数据、数据质量、数据挖掘",
+    "note": "学科海量计算研究方向"
+  },
+  {
+    "id": "bupt",
+    "name": "北京邮电大学",
+    "strengths": [
+      "信息通信网络",
+      "大数据",
+      "物联网"
+    ],
+    "sourceUrl": "https://math.bupt.edu.cn/__local/2/88/D8/AA0A63094F0FC0917F8FAF4289D_D2CDBE7C_AFF79.pdf#page=30",
+    "checkedAt": "2026-12-27",
+    "quote": "信息通信网络、大数据、物联网",
+    "note": "招生资料介绍的学科研究领域"
+  },
+  {
+    "id": "nju",
+    "name": "南京大学",
+    "strengths": [
+      "软件方法学与软件工程",
+      "人工智能与机器学习",
+      "计算机网络与分布式系统"
+    ],
+    "sourceUrl": "https://cs-service.nju.edu.cn/jsj_wfwpt/wx/school_style/detail.html?uid=ab0f56831c4611ed8ea9fa3e61893f00",
+    "checkedAt": "2026-12-27",
+    "quote": "软件方法学与软件工程、人工智能与机器学习、计算机网络与分布式系统",
+    "note": "计算机科学拔尖计划培养领域"
+  },
+  {
+    "id": "uestc",
+    "name": "电子科技大学",
+    "strengths": [
+      "计算机系统结构",
+      "计算机软件与理论",
+      "计算机应用技术"
+    ],
+    "sourceUrl": "https://gr.uestc.edu.cn/attached/papers/204/202510/2025%E5%B9%B4%E5%8D%9A%E5%A3%AB%E7%A0%94%E7%A9%B6%E7%94%9F%E5%9F%B9%E5%85%BB%E6%96%B9%E6%A1%88%20_231149515861.pdf#page=125",
+    "checkedAt": "2026-12-27",
+    "quote": "计算机系统结构、计算机软件与理论、计算机应用技术",
+    "note": "直博生培养方案二级学科"
+  },
+  {
+    "id": "xidian",
+    "name": "西安电子科技大学",
+    "strengths": [
+      "计算机网络与信息安全",
+      "人工智能与模式识别",
+      "智能视觉与类脑科学"
+    ],
+    "sourceUrl": "https://cs.xidian.edu.cn/info/1241/7884.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "计算机网络与信息安全、人工智能与模式识别、智能视觉与类脑科学",
+    "note": "学科硕士培养要求所列领域"
+  },
+  {
+    "id": "fudan",
+    "name": "复旦大学",
+    "strengths": [
+      "大知识理论",
+      "深度学习理论",
+      "图计算算法"
+    ],
+    "sourceUrl": "https://cs.fudan.edu.cn/_t4218/7b/d7/c24781a490455/page.psp",
+    "checkedAt": "2026-12-27",
+    "quote": "大知识理论、深度学习理论、算法及其复杂性、图计算算法",
+    "note": "学科介绍中计算机理论研究方向"
+  },
+  {
+    "id": "sysu",
+    "name": "中山大学",
+    "strengths": [
+      "人工智能",
+      "人机交互与普适计算",
+      "计算机视觉与媒体信息处理"
+    ],
+    "sourceUrl": "https://cse.sysu.edu.cn/sites/sdcs.live1.dpcms8.sysu.edu.cn/files/download/upload/2020ji_ji_suan_ji_ke_xue_yu_ji_zhu_xue_zhu_xue_wei_yi_ji_xue_ke_gong_xue_xue_ke_dai_ma_081200shuo_shi_sheng_pei_yang_fang_an__0.pdf#page=2",
+    "checkedAt": "2026-12-27",
+    "quote": "人工智能，人机交互与普适计算，计算机视觉与媒体信息处理",
+    "note": "学术硕士培养方案研究方向"
+  },
+  {
+    "id": "bit",
+    "name": "北京理工大学",
+    "strengths": [
+      "人工智能",
+      "软件工程",
+      "网络安全"
+    ],
+    "sourceUrl": "https://cs.bit.edu.cn/jgsz/jsjxy1/index.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "人工智能、软件工程、网络安全",
+    "note": "学院介绍所列培养领域"
+  },
+  {
+    "id": "ustc",
+    "name": "中国科学技术大学",
+    "strengths": [
+      "计算机软件与理论",
+      "计算机系统结构",
+      "计算机应用技术"
+    ],
+    "sourceUrl": "https://cs.ustc.edu.cn/xygk/main.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "计算机软件与理论、计算机系统结构、计算机应用技术",
+    "note": "学院概况所列二级学科"
+  },
+  {
+    "id": "hnu",
+    "name": "湖南大学",
+    "strengths": [
+      "计算机软件与理论",
+      "计算机系统结构",
+      "计算机应用技术"
+    ],
+    "sourceUrl": "https://csee.hnu.edu.cn/info/1026/1156.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "计算机软件与理论、计算机系统结构、计算机应用技术",
+    "note": "学科培养方案列举的方向"
+  },
+  {
+    "id": "szu",
+    "name": "深圳大学",
+    "strengths": [
+      "人工智能",
+      "知识表示与推理",
+      "深度学习"
+    ],
+    "sourceUrl": "https://aisc.szu.edu.cn/info/1040/1076.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "人工智能，大数据，知识表示与推理，深度学习",
+    "note": "张昊迪教师研究方向"
+  },
+  {
+    "id": "seu",
+    "name": "东南大学",
+    "strengths": [
+      "计算机应用技术",
+      "计算机软件和理论",
+      "计算机系统结构"
+    ],
+    "sourceUrl": "https://zsb.seu.edu.cn/4909/listm.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "“计算机应用技术”、“计算机软件和理论”、“计算机系统结构”",
+    "note": "学院介绍所列二级学科"
+  },
+  {
+    "id": "tongji",
+    "name": "同济大学",
+    "strengths": [
+      "人工智能",
+      "网络与分布式计算",
+      "计算机软件"
+    ],
+    "sourceUrl": "https://news.tongji.edu.cn/info/1006/88505.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "人工智能；网络与分布式计算；计算机软件",
+    "note": "学校报道所列学院重点攻关领域"
+  },
+  {
+    "id": "qlu",
+    "name": "齐鲁工业大学",
+    "strengths": [
+      "工业大数据与智能制造",
+      "人工智能及其应用",
+      "数据挖掘"
+    ],
+    "sourceUrl": "https://www.qlu.edu.cn/_t2039/xxxy_5824/list.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "工业大数据与智能制造、人工智能及其应用、数据挖掘",
+    "note": "专业介绍特色研究方向"
+  },
+  {
+    "id": "neu",
+    "name": "东北大学",
+    "strengths": [
+      "计算机应用技术",
+      "计算机系统结构",
+      "计算机软件与理论"
+    ],
+    "sourceUrl": "https://www.cse.neu.edu.cn/2019/0130/c6332a157925/page.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "计算机应用技术为国家重点学科，计算机系统结构和计算机软件与理论",
+    "note": "专业介绍所列二级学科"
+  },
+  {
+    "id": "csu",
+    "name": "中南大学",
+    "strengths": [
+      "计算机系统结构",
+      "计算机软件与理论",
+      "计算机应用技术"
+    ],
+    "sourceUrl": "https://gra.csu.edu.cn/__local/6/0D/C4/363EF167D78F5A564C0917834D0_A32DC277_1965AA.pdf#page=24",
+    "checkedAt": "2026-12-27",
+    "quote": "计算机系统结构、02计算机软件与理论、03计算机应用技术",
+    "note": "招生目录所列方向"
+  },
+  {
+    "id": "whu",
+    "name": "武汉大学",
+    "strengths": [
+      "微服务系统构造与智能运维",
+      "智能化软件工程",
+      "机器人流程自动化"
+    ],
+    "sourceUrl": "https://jszy.whu.edu.cn/wangjian4/en/index.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "微服务系统构造与智能运维、AIAgent与认知服务、智能化软件工程、机器人流程自动化",
+    "note": "教师主页服务计算和软件工程研究方向"
+  },
+  {
+    "id": "hdu",
+    "name": "杭州电子科技大学",
+    "strengths": [
+      "计算机软件与理论",
+      "计算机应用技术",
+      "计算机系统结构"
+    ],
+    "sourceUrl": "https://computer.hdu.edu.cn/12282/list.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "计算机软件与理论；计算机应用技术；计算机系统结构",
+    "note": "博士点介绍所列二级学科"
+  },
+  {
+    "id": "ahu",
+    "name": "安徽大学",
+    "strengths": [
+      "人工智能",
+      "网络与信息安全",
+      "大数据分析及应用"
+    ],
+    "sourceUrl": "https://graschool.ahu.edu.cn/_upload/article/files/73/42/377f4e3f4bfaa77af9c3c82852ed/e0701760-077c-454d-abd6-35f884dbee8d.pdf#page=12",
+    "checkedAt": "2026-12-27",
+    "quote": "人工智能；网络与信息安全；大数据分析及应用",
+    "note": "研究生院招生目录081200方向"
+  },
+  {
+    "id": "xjtu",
+    "name": "西安交通大学",
+    "strengths": [
+      "分布式系统与中间件技术",
+      "操作系统与虚拟化技术",
+      "机器学习与数据挖掘"
+    ],
+    "sourceUrl": "https://eiegrad.xjtu.edu.cn/xbgk/xkjs/jsjkxyjsxk1.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "分布式系统与中间件技术；操作系统与虚拟化技术；机器学习与数据挖掘",
+    "note": "学部学科介绍所列研究方向"
+  },
+  {
+    "id": "hfut",
+    "name": "合肥工业大学",
+    "strengths": [
+      "计算机软件与理论",
+      "计算机体系结构",
+      "计算机应用技术"
+    ],
+    "sourceUrl": "https://ci.hfut.edu.cn/info/1009/1001.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "计算机软件与理论、计算机体系结构、计算机应用技术",
+    "note": "学院简介所列二级学科硕士点"
+  },
+  {
+    "id": "jlu",
+    "name": "吉林大学",
+    "strengths": [
+      "知识工程与Agent系统",
+      "智能规划与自动推理",
+      "软件工程与软件自动化"
+    ],
+    "sourceUrl": "https://ccst.jlu.edu.cn/xygk/yzjy.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "知识工程与Agent系统、计算智能、智能规划与自动推理、软件工程与软件自动化",
+    "note": "院长寄语列举的研究领域"
+  },
+  {
+    "id": "njust",
+    "name": "南京理工大学",
+    "strengths": [
+      "计算机系统结构",
+      "计算机软件与理论",
+      "计算机应用技术"
+    ],
+    "sourceUrl": "https://study.njust.edu.cn/_upload/article/files/57/f7/3b9e39364ef1acc16ee679e4a9a0/dee66fc4-e91b-41d1-8323-e8e8b8f56a83.pdf#page=93",
+    "checkedAt": "2026-12-27",
+    "quote": "计算机系统结构、计算机软件与理论、计算机应用技术",
+    "note": "学科培养资料所列方向"
+  },
+  {
+    "id": "cqupt",
+    "name": "重庆邮电大学",
+    "strengths": [
+      "人工智能与知识发现",
+      "信息安全与网络管控",
+      "大数据与云计算"
+    ],
+    "sourceUrl": "https://international.cqupt.edu.cn/__local/0/D6/F3/A9BFD8BE06AD195D76BCDDBB83E_FEB9B86B_10E225.pdf#page=28",
+    "checkedAt": "2026-12-27",
+    "quote": "人工智能与知识发现；信息安全与网络管控；大数据与云计算",
+    "note": "来华留学博士研究生培养方案主要方向"
+  },
+  {
+    "id": "scut",
+    "name": "华南理工大学",
+    "strengths": [
+      "云计算资源管理和能耗优化",
+      "大数据分析算法与深度学习",
+      "分布式系统"
+    ],
+    "sourceUrl": "https://www2.scut.edu.cn/cs/main.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "云计算资源管理和能耗优化、大数据分析算法与深度学习、分布式系统",
+    "note": "计算机学院教师研究方向"
+  },
+  {
+    "id": "bjtu",
+    "name": "北京交通大学",
+    "strengths": [
+      "机器学习",
+      "网络通信",
+      "多媒体处理"
+    ],
+    "sourceUrl": "https://cs.bjtu.edu.cn/xygk/xkjs/index.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "机器学习；网络通信；多媒体处理",
+    "note": "学科建设页介绍的成果转化领域"
+  },
+  {
+    "id": "sdu",
+    "name": "山东大学",
+    "strengths": [
+      "大数据与数据挖掘",
+      "分布式与并行计算",
+      "机器学习与人工智能"
+    ],
+    "sourceUrl": "https://faculty.sdu.edu.cn/panjingchang/zh_CN/index.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "大数据与数据挖掘，分布式与并行计算，软件工程与应用，机器学习与人工智能",
+    "note": "教师主页主要研究方向"
+  },
+  {
+    "id": "dlut",
+    "name": "大连理工大学",
+    "strengths": [
+      "计算机应用技术",
+      "计算机系统结构",
+      "计算机软件与理论"
+    ],
+    "sourceUrl": "https://cs.dlut.edu.cn/info/1316/3519.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "计算机应用技术、计算机系统结构、计算机软件与理论",
+    "note": "学科资料所列主要方向"
+  }
+]

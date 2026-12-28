@@ -2,11 +2,12 @@
  * 院校身份字段（英文名 / 校训 / 英文简称）完整性回归 —— 2026-12-23 补齐后建立。
  *
  * 约束来源：库内 `fieldNotes.motto` ——「仅记录学校官方现行校训；无官方校训者填 null」。
- *   - 九个学科种子库（0802/0808/0810/0811/0812/0814/0816/0839/1401）去重后 101 所院校。
- *   - 北京大学（pku）查无官方校训，是唯一允许 motto 为 null 的院校（见
+ *   - 九个学科种子库（0802/0808/0810/0811/0812/0814/0816/0839/1401）去重后 102 个项目 ID。
+ *   - 北京大学（pku）查无官方校训，与校训待核实的大连理工大学保留空值（见
  *     docs/evidence/university-identity-audit-20261223.md §三）。
  *   - 英文简称表须覆盖当前全部院校 id，且显式登记，不依赖 id.toUpperCase() 兜底。
  */
+import { hasVerifiedStrengths } from './strengths-coverage'
 import { describe, expect, it } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -36,8 +37,8 @@ for (const occ of occurrences) {
 const ids = [...byId.keys()].sort()
 
 describe('院校身份字段完整性（9 库去重院校）', () => {
-  it('9 库去重后共 101 所院校（本批 35×9 冻结口径）', () => {
-    expect(ids).toHaveLength(101)
+  it('9 库去重后共 102 个项目 ID（本批 35×9 冻结口径）', () => {
+    expect(ids).toHaveLength(102)
   })
 
   it('所有院校的 enName 非空、跨库一致', () => {
@@ -49,9 +50,9 @@ describe('院校身份字段完整性（9 库去重院校）', () => {
     expect(bad).toEqual([])
   })
 
-  it('所有校训非空且跨库一致；仅 pku（北京大学）按「无官方校训填 null」保持 null', () => {
+  it('校训跨库一致；北京大学与大连理工大学分别按证据留空', () => {
     const missing = ids.filter((id) => byId.get(id)!.some(({ u }) => !u.motto?.trim()))
-    expect(missing).toEqual(['pku'])
+    expect(missing.sort()).toEqual(['dlut', 'pku'])
 
     const inconsistent: string[] = []
     for (const [id, list] of byId) {
@@ -77,7 +78,7 @@ describe('院校身份字段完整性（9 库去重院校）', () => {
 })
 
 describe('英文简称映射表（universityAbbr）', () => {
-  it('当前 101 所院校全部显式登记（不靠 id.toUpperCase() 兜底）', () => {
+  it('当前 102 个项目 ID全部显式登记（不靠 id.toUpperCase() 兜底）', () => {
     const missing = ids.filter((id) => !Object.prototype.hasOwnProperty.call(UNIVERSITY_ABBR, id))
     expect(missing).toEqual([])
     for (const id of ids) expect(universityAbbr(id)).toBeTruthy()
@@ -119,17 +120,17 @@ describe('英文简称映射表（universityAbbr）', () => {
 })
 
 describe('种子版本元信息', () => {
-  it('官方英文校训补齐后 9 库 libRevision 均已递增，version 的 rN 与之一致', () => {
+  it('字段三态与 九库 优势方向核验后，9 库 libRevision 与 version rN 一致', () => {
     const expected: Record<string, number> = {
-      '0802': 3,
-      '0808': 4,
-      '0810': 4,
-      '0811': 3,
-      '0812': 4,
-      '0814': 4,
-      '0816': 6,
-      '0839': 4,
-      '1401': 3
+      '0802': 10,
+      '0808': 11,
+      '0810': 10,
+      '0811': 10,
+      '0812': 11,
+      '0814': 11,
+      '0816': 13,
+      '0839': 11,
+      '1401': 10
     }
     for (const { code, lib } of seeds) {
       expect(lib.libRevision, code).toBe(String(expected[code]))
@@ -137,26 +138,35 @@ describe('种子版本元信息', () => {
       if (code === '0839') expect(lib.revision, code).not.toContain('【2026-12-23 身份字段补齐】')
       else expect(lib.revision, code).toContain('【2026-12-23 身份字段补齐】')
       expect(lib.revision, code).toContain('【2026-12-23 官方英文校训补齐】')
+      expect(lib.revision, code).toContain('【2026-12-25 字段三态】')
+      expect(lib.revision, code).toContain('mottoEn 写入 fieldStatus 三态声明')
+      if (code === '0816' || code === '0839' || code === '1401') expect(lib.revision, code).toContain('【2026-12-26 优势方向核验】')
+      if (['0811', '0802', '0814', '0810', '0812'].includes(code)) expect(lib.revision, code).toContain('【2026-12-27 优势方向核验】')
+      if (code === '0808') expect(lib.revision, code).toContain('【2026-12-25 优势方向核验】')
+      else expect(lib.revision, code).not.toContain('【2026-12-25 优势方向核验】')
     }
   })
 })
 
 describe('官方英文校训 mottoEn（2026-12-23 补齐）', () => {
-  it('315 条全部写入 mottoEn，且字段顺序紧随 motto，18 键契约一致', () => {
+  it('315 条全部写入 mottoEn，且字段顺序紧随 motto，基础字段顺序一致，校风学风按需附加', () => {
     const expectedKeys = [
       'id', 'name', 'enName', 'motto', 'mottoEn', 'location', 'inRotation',
       'disciplineLevel', 'qsRank', 'qsRankBand', 'brand', 'colorSource',
-      'colorCalibrated', 'intro', 'strengths', 'links', 'notes', 'ruanke'
+      'colorCalibrated', 'intro', 'strengths', 'links', 'notes', 'ruanke', 'fieldStatus'
     ]
     expect(occurrences).toHaveLength(315)
     for (const { code, u } of occurrences) {
-      expect(Object.keys(u).join(','), `${code}/${u.id}`).toBe(expectedKeys.join(','))
+      expect(Object.keys(u).join(','), `${code}/${u.id}`).toBe((u.id === 'dlut' || u.id === 'pku' ? [...expectedKeys, 'schoolCulture'] : expectedKeys).join(','))
       expect('mottoEn' in u, `${code}/${u.id}`).toBe(true)
       expect(u.mottoEn === null || (typeof u.mottoEn === 'string' && u.mottoEn.length > 0), `${code}/${u.id}`).toBe(true)
+      expect(Object.keys(u.fieldStatus ?? {}), `${code}/${u.id}`).toEqual(
+        hasVerifiedStrengths(code) ? ['mottoEn', 'strengths', 'name', 'location', 'links', 'motto'] : ['mottoEn']
+      )
     }
   })
 
-  it('101 所唯一院校的 mottoEn 跨库一致，81 所有官方英文校训、20 所留 null', () => {
+  it('102 个项目 ID的 mottoEn 跨库一致，81 所有官方英文校训、20 所留 null', () => {
     const nonNull = new Set<string>()
     const nulls = new Set<string>()
     for (const [id, list] of byId) {
@@ -168,7 +178,7 @@ describe('官方英文校训 mottoEn（2026-12-23 补齐）', () => {
       else nonNull.add(id)
     }
     expect(nonNull.size).toBe(81)
-    expect(nulls.size).toBe(20)
+    expect(nulls.size).toBe(21)
   })
 
   it('逐校核查来源与留空理由已落盘，9 库 fieldNotes.mottoEn 均记录口径', () => {

@@ -1,0 +1,1450 @@
+[
+  {
+    "id": "tsinghua",
+    "name": "清华大学",
+    "motto": "自强不息，厚德载物",
+    "state": "verified",
+    "sourceUrl": "https://xsg.tsinghua.edu.cn/info/1005/1175.htm",
+    "quote": "自强不息，厚德载物",
+    "title": "也谈清华校训-清华大学校史馆",
+    "codes": [
+      "0802",
+      "0808",
+      "0810",
+      "0811",
+      "0812",
+      "0814",
+      "0839",
+      "1401"
+    ]
+  },
+  {
+    "id": "bit",
+    "name": "北京理工大学",
+    "motto": "德以明理，学以精工",
+    "state": "verified",
+    "sourceUrl": "https://www.bit.edu.cn/xww/lgxb21/a107117.htm",
+    "quote": "德以明理，学以精工",
+    "title": "〖品读校报〗校训之于我",
+    "codes": [
+      "0802",
+      "0810",
+      "0811",
+      "0812",
+      "0839",
+      "1401"
+    ]
+  },
+  {
+    "id": "xjtu",
+    "name": "西安交通大学",
+    "motto": "精勤求学，敦笃励志，果毅力行，忠恕任事",
+    "state": "verified",
+    "sourceUrl": "https://xxgk.xjtu.edu.cn/info/1079/7057.htm",
+    "quote": "精勤求学、敦笃励志、果毅力行、忠恕任事",
+    "title": "西安交通大学章程（2022年修订）",
+    "codes": [
+      "0802",
+      "0808",
+      "0810",
+      "0811",
+      "0812",
+      "0839",
+      "1401"
+    ]
+  },
+  {
+    "id": "hit",
+    "name": "哈尔滨工业大学",
+    "motto": "规格严格，功夫到家",
+    "state": "verified",
+    "sourceUrl": "https://xxgk.hit.edu.cn/_upload/article/files/26/b0/aaf6d58f4c5d8d2dee465d117e04/860ec0df-dd3e-4694-adad-cf91a1ea5109.pdf#page=25",
+    "quote": "规格严格，功夫到家",
+    "title": "会指导下开展工作。",
+    "codes": [
+      "0802",
+      "0808",
+      "0810",
+      "0811",
+      "0812",
+      "0814",
+      "0839",
+      "1401"
+    ]
+  },
+  {
+    "id": "sjtu",
+    "name": "上海交通大学",
+    "motto": "饮水思源，爱国荣校",
+    "state": "verified",
+    "sourceUrl": "https://gk.sjtu.edu.cn/Assets/userfiles/sys_eb538c1c-65ff-4e82-8e6a-a1ef01127fed/files/20201110/20201110211001934.pdf#page=5",
+    "quote": "饮水思源，爱国荣校",
+    "title": "上海交通大学章程",
+    "codes": [
+      "0802",
+      "0808",
+      "0810",
+      "0811",
+      "0812",
+      "0814",
+      "0839",
+      "1401"
+    ]
+  },
+  {
+    "id": "hust",
+    "name": "华中科技大学",
+    "motto": "明德厚学，求是创新",
+    "state": "verified",
+    "sourceUrl": "https://hust.edu.cn/xxgk/xxzc.htm",
+    "quote": "明德、厚学、求是、创新",
+    "title": "学校章程-华中科技大学",
+    "codes": [
+      "0802",
+      "0808",
+      "0810",
+      "0811",
+      "0812",
+      "0814",
+      "0839",
+      "1401"
+    ]
+  },
+  {
+    "id": "nuaa",
+    "name": "南京航空航天大学",
+    "motto": "智周万物，道济天下",
+    "state": "verified",
+    "sourceUrl": "https://nuaa.edu.cn/2021/0308/c14599a237515/page.htm",
+    "quote": "智周万物，道济天下",
+    "title": "2003年3月6日，我校召开今年第三次校长办公会。经讨论，确定“智周万物，道济天下”作为南航校训。",
+    "codes": [
+      "0802",
+      "0808",
+      "0810",
+      "0811",
+      "1401"
+    ]
+  },
+  {
+    "id": "zju",
+    "name": "浙江大学",
+    "motto": "求是创新",
+    "state": "verified",
+    "sourceUrl": "https://www.zju.edu.cn/xx1/listm.htm",
+    "quote": "求是创新",
+    "title": "校训",
+    "codes": [
+      "0802",
+      "0808",
+      "0810",
+      "0811",
+      "0812",
+      "0814",
+      "0839",
+      "1401"
+    ]
+  },
+  {
+    "id": "dlut",
+    "name": "大连理工大学",
+    "motto": null,
+    "state": "unchecked",
+    "sourceUrl": "https://www.dlut.edu.cn/xxgk/dxwh/xf.htm",
+    "quote": "团结、进取、求实、创新",
+    "title": "校风",
+    "culture": "校风：团结、进取、求实、创新",
+    "note": "校级文化页将此语定为校风。原校训字段为大工精神。院系报道口径不同，正式校训待校级材料确认。",
+    "otherSources": [
+      "https://www.dlut.edu.cn/xxgk.htm",
+      "https://lihang.dlut.edu.cn/info/1066/17331.htm"
+    ],
+    "codes": [
+      "0802",
+      "0808",
+      "0810",
+      "0811",
+      "0812",
+      "0814"
+    ]
+  },
+  {
+    "id": "cqu",
+    "name": "重庆大学",
+    "motto": "耐劳苦，尚俭朴，勤学业，爱国家",
+    "state": "verified",
+    "sourceUrl": "https://news.cqu.edu.cn/info/1007/871771.htm",
+    "quote": "耐劳苦，尚俭朴，勤学业，爱国家",
+    "title": "〖重庆日报〗重庆大学校训为训育学生之标准-重庆大学新闻网",
+    "codes": [
+      "0802",
+      "0808",
+      "0810",
+      "0811",
+      "0814",
+      "0816",
+      "0839"
+    ]
+  },
+  {
+    "id": "nwpu",
+    "name": "西北工业大学",
+    "motto": "公诚勇毅",
+    "state": "verified",
+    "sourceUrl": "https://xxgk.nwpu.edu.cn/info/1051/1951.htm",
+    "quote": "公诚勇毅",
+    "title": "西北工业大学章程-学校办信息公开网",
+    "codes": [
+      "0802",
+      "0808",
+      "0810",
+      "0811",
+      "0812",
+      "1401"
+    ]
+  },
+  {
+    "id": "beihang",
+    "name": "北京航空航天大学",
+    "motto": "德才兼备，知行合一",
+    "state": "verified",
+    "sourceUrl": "https://buaa.edu.cn/info/1005/1003.htm",
+    "quote": "德才兼备、知行合一",
+    "title": "北航校训-北京航空航天大学",
+    "codes": [
+      "0802",
+      "0810",
+      "0811",
+      "0812",
+      "0839",
+      "1401"
+    ]
+  },
+  {
+    "id": "hnu",
+    "name": "湖南大学",
+    "motto": "实事求是，敢为人先",
+    "state": "verified",
+    "sourceUrl": "https://www.hnu.edu.cn/info/1096/1261.htm",
+    "quote": "实事求是，敢为人先",
+    "title": "湖南大学校训-湖南大学",
+    "codes": [
+      "0802",
+      "0808",
+      "0811",
+      "0812",
+      "0814",
+      "0839",
+      "1401"
+    ]
+  },
+  {
+    "id": "tju",
+    "name": "天津大学",
+    "motto": "实事求是",
+    "state": "verified",
+    "sourceUrl": "https://www.tju.edu.cn/info/1110/1567.htm",
+    "quote": "实事求是",
+    "title": "校训石-天津大学",
+    "codes": [
+      "0802",
+      "0808",
+      "0810",
+      "0811",
+      "0814"
+    ]
+  },
+  {
+    "id": "seu",
+    "name": "东南大学",
+    "motto": "止于至善",
+    "state": "verified",
+    "sourceUrl": "https://www.seu.edu.cn/p47320c47319/list.psp",
+    "quote": "止于至善",
+    "title": "校训 - 东南大学",
+    "codes": [
+      "0802",
+      "0808",
+      "0810",
+      "0811",
+      "0812",
+      "0814",
+      "0839",
+      "1401"
+    ]
+  },
+  {
+    "id": "jlu",
+    "name": "吉林大学",
+    "motto": "求实创新，励志图强",
+    "state": "verified",
+    "sourceUrl": "https://www.jlu.edu.cn/info/1214/24615.htm",
+    "quote": "求实创新、励志图强",
+    "title": "校训",
+    "codes": [
+      "0802",
+      "0812",
+      "0816",
+      "1401"
+    ]
+  },
+  {
+    "id": "swjtu",
+    "name": "西南交通大学",
+    "motto": "精勤求学，敦笃励志，果毅力行，忠恕任事",
+    "state": "verified",
+    "sourceUrl": "https://zlfz.swjtu.edu.cn/info/1056/1886.htm",
+    "quote": "精勤求学，敦笃励志，果毅力行，忠恕任事",
+    "title": "西南交通大学章程-西南交通大学战略发展处",
+    "codes": [
+      "0802",
+      "0808",
+      "0810",
+      "0814",
+      "0816",
+      "1401"
+    ]
+  },
+  {
+    "id": "tongji",
+    "name": "同济大学",
+    "motto": "同舟共济",
+    "state": "verified",
+    "sourceUrl": "https://www.tongji.edu.cn/xxgk/xxzc.htm",
+    "quote": "同舟共济",
+    "title": "学校章程-同济大学",
+    "codes": [
+      "0802",
+      "0808",
+      "0811",
+      "0812",
+      "0814",
+      "0816",
+      "0839"
+    ]
+  },
+  {
+    "id": "ysu",
+    "name": "燕山大学",
+    "motto": "厚德、博学、求是",
+    "state": "verified",
+    "sourceUrl": "https://www.ysu.edu.cn/xxgk/xxzc1.htm",
+    "quote": "厚德、博学、求是",
+    "title": "学校章程-燕山大学",
+    "codes": [
+      "0802",
+      "0808"
+    ]
+  },
+  {
+    "id": "csu",
+    "name": "中南大学",
+    "motto": "知行合一，经世致用",
+    "state": "verified",
+    "sourceUrl": "https://www.csu.edu.cn/info/1236/9967.htm",
+    "quote": "知行合一、经世致用",
+    "title": "中南大学章程-中南大学",
+    "codes": [
+      "0802",
+      "0811",
+      "0812",
+      "0814",
+      "0816",
+      "1401"
+    ]
+  },
+  {
+    "id": "hfut",
+    "name": "合肥工业大学",
+    "motto": "厚德、笃学、崇实、尚新",
+    "state": "verified",
+    "sourceUrl": "https://news.hfut.edu.cn/info/1011/13883.htm",
+    "quote": "厚德、笃学、崇实、尚新",
+    "title": "李岚清同志惠赠合肥工业大学校训印章-合肥工业大学新闻网",
+    "codes": [
+      "0802",
+      "0808",
+      "0812",
+      "0816"
+    ]
+  },
+  {
+    "id": "njust",
+    "name": "南京理工大学",
+    "motto": "进德修业，志道鼎新",
+    "state": "verified",
+    "sourceUrl": "https://zsb.njust.edu.cn/NanLiGongZSB/detail?id=1278",
+    "quote": "进德修业，志道鼎新",
+    "title": "南京理工大学本科本科招生信息网",
+    "codes": [
+      "0802",
+      "0810",
+      "0811",
+      "0812",
+      "0839",
+      "1401"
+    ]
+  },
+  {
+    "id": "whut",
+    "name": "武汉理工大学",
+    "motto": "厚德博学，追求卓越",
+    "state": "verified",
+    "sourceUrl": "https://www.whut.edu.cn/xuexiaogaikuang/xxjj/",
+    "quote": "厚德博学、追求卓越",
+    "title": "武汉理工大学欢迎您",
+    "codes": [
+      "0802",
+      "0810",
+      "0814"
+    ]
+  },
+  {
+    "id": "scut",
+    "name": "华南理工大学",
+    "motto": "博学慎思，明辨笃行",
+    "state": "verified",
+    "sourceUrl": "https://www.scut.edu.cn/new/9018/list.htm",
+    "quote": "博学慎思 明辨笃行",
+    "title": "学校章程",
+    "codes": [
+      "0802",
+      "0808",
+      "0810",
+      "0811",
+      "0812",
+      "0814",
+      "0839",
+      "1401"
+    ]
+  },
+  {
+    "id": "zstu",
+    "name": "浙江理工大学",
+    "motto": "厚德致远、博学敦行",
+    "state": "verified",
+    "sourceUrl": "https://news.zstu.edu.cn/info/1004/39571.htm",
+    "quote": "厚德致远 博学敦行",
+    "title": "〖学习强国〗刊发我校校训-浙江理工大学新闻网",
+    "codes": [
+      "0802"
+    ]
+  },
+  {
+    "id": "ujs",
+    "name": "江苏大学",
+    "motto": "博学、求是、明德",
+    "state": "verified",
+    "sourceUrl": "https://xsg.ujs.edu.cn/xsyg/xx.htm",
+    "quote": "博学 求是 明德",
+    "title": "校训-江苏大学校史博物馆",
+    "codes": [
+      "0802"
+    ]
+  },
+  {
+    "id": "neu",
+    "name": "东北大学",
+    "motto": "自强不息，知行合一",
+    "state": "verified",
+    "sourceUrl": "https://neu.edu.cn/xygk/xxzc/dbdxzc.htm",
+    "quote": "自强不息、知行合一",
+    "title": "东北大学章程-东北大学",
+    "codes": [
+      "0802",
+      "0808",
+      "0811",
+      "0812"
+    ]
+  },
+  {
+    "id": "gdut",
+    "name": "广东工业大学",
+    "motto": "团结、勤奋、求是、创新",
+    "state": "verified",
+    "sourceUrl": "https://xxgk.gdut.edu.cn/__local/6/EE/2B/6D64DDF8C89AB6FC9FF71C9E3D7_0DDC9DCB_61892.pdf#page=1",
+    "quote": "团结、勤奋、求是、创新",
+    "title": "关于核准《广东工业大学章程（2022年核准稿）》的请示",
+    "codes": [
+      "0802",
+      "0811"
+    ]
+  },
+  {
+    "id": "zjut",
+    "name": "浙江工业大学",
+    "motto": "厚德健行",
+    "state": "verified",
+    "sourceUrl": "https://info.zjut.edu.cn/zjutinfo/UploadFile/2021/9/24/2020zc.pdf#page=2",
+    "quote": "厚德健行",
+    "title": "《浙江工业大学章程》",
+    "codes": [
+      "0802"
+    ]
+  },
+  {
+    "id": "sdu",
+    "name": "山东大学",
+    "motto": "学无止境，气有浩然",
+    "state": "verified",
+    "sourceUrl": "https://www.sdu.edu.cn/sdgk/sdzc.htm",
+    "quote": "学无止境，气有浩然",
+    "title": "山大章程-山东大学 SHANDONG UNIVERSITY",
+    "codes": [
+      "0802",
+      "0808",
+      "0811",
+      "0812",
+      "0814",
+      "0839",
+      "1401"
+    ]
+  },
+  {
+    "id": "ustb",
+    "name": "北京科技大学",
+    "motto": "求实鼎新",
+    "state": "verified",
+    "sourceUrl": "https://www.ustb.edu.cn/xxgk/dxzc/5648.htm",
+    "quote": "求实鼎新",
+    "title": "大学章程_大学章程_北京科技大学",
+    "codes": [
+      "0802",
+      "0811",
+      "0814"
+    ]
+  },
+  {
+    "id": "shu",
+    "name": "上海大学",
+    "motto": "自强不息，道济天下",
+    "state": "verified",
+    "sourceUrl": "https://ece.shu.edu.cn/__local/C/D3/19/F458E13C57214210D2714CE0366_60F0DCAA_335A0.pdf#page=1",
+    "quote": "自强不息、道济天下",
+    "title": "上海大学精神谱系 ",
+    "codes": [
+      "0802",
+      "0810",
+      "0811",
+      "1401"
+    ]
+  },
+  {
+    "id": "bjtu",
+    "name": "北京交通大学",
+    "motto": "知行",
+    "state": "verified",
+    "sourceUrl": "https://news.bjtu.edu.cn/info/1003/19346.htm",
+    "quote": "知行",
+    "title": "新京报报道我校校训故事 北京交大 校训：知行 两字校训强调“学以致用”-北京交通大学新闻网",
+    "codes": [
+      "0802",
+      "0808",
+      "0810",
+      "0812",
+      "0814",
+      "0839"
+    ]
+  },
+  {
+    "id": "bjut",
+    "name": "北京工业大学",
+    "motto": "不息为体，日新为道",
+    "state": "verified",
+    "sourceUrl": "https://xxgk.bjut.edu.cn/info/1008/1591.htm",
+    "quote": "不息为体、日新为道",
+    "title": "北京工业大学章程-北京工业大学信息公开网",
+    "codes": [
+      "0802",
+      "0811",
+      "0814",
+      "0839"
+    ]
+  },
+  {
+    "id": "heu",
+    "name": "哈尔滨工程大学",
+    "motto": "大工至善，大学至真",
+    "state": "verified",
+    "sourceUrl": "https://lg.hrbeu.edu.cn/qlhq/2024/1111/c13945a332012/page.htm",
+    "quote": "大工至善、大学至真",
+    "title": "哈尔滨工程大学章程",
+    "codes": [
+      "0802",
+      "0810",
+      "0811"
+    ]
+  },
+  {
+    "id": "ncepu",
+    "name": "华北电力大学",
+    "motto": "团结、勤奋、求实、创新",
+    "state": "verified",
+    "sourceUrl": "https://www.ncepu.edu.cn/xxgk/xxzc/index.htm",
+    "quote": "团结、勤奋、求实、创新",
+    "title": "学校章程-华北电力大学",
+    "codes": [
+      "0808"
+    ]
+  },
+  {
+    "id": "whu",
+    "name": "武汉大学",
+    "motto": "自强 弘毅 求是 拓新",
+    "state": "verified",
+    "sourceUrl": "https://www.whu.edu.cn/xxgk/wdzc.htm?urltype=tree.TreeTempUrl&wbtreeid=1129",
+    "quote": "自强、弘毅、求是、拓新",
+    "title": "武大章程-武汉大学",
+    "codes": [
+      "0808",
+      "0810",
+      "0812",
+      "0814",
+      "0816",
+      "0839",
+      "1401"
+    ]
+  },
+  {
+    "id": "neepu",
+    "name": "东北电力大学",
+    "motto": "勤奋、严谨、求实、创新",
+    "state": "verified",
+    "sourceUrl": "https://dwygb.neepu.edu.cn/info/1014/3425.htm",
+    "quote": "勤奋、严谨、求实、创新",
+    "title": "学校举行首届研究生年度人物颁奖典礼-东北电力大学党委研究生工作部",
+    "codes": [
+      "0808"
+    ]
+  },
+  {
+    "id": "hebut",
+    "name": "河北工业大学",
+    "motto": "勤慎公忠",
+    "state": "verified",
+    "sourceUrl": "https://hebut.edu.cn/gdgk/dxzc/index.htm",
+    "quote": "勤慎公忠",
+    "title": "河北工业大学",
+    "codes": [
+      "0808"
+    ]
+  },
+  {
+    "id": "hrbust",
+    "name": "哈尔滨理工大学",
+    "motto": "知行统一 博厚悠远",
+    "state": "verified",
+    "sourceUrl": "https://www.hrbust.edu.cn/info/1404/21970.htm",
+    "quote": "知行统一，博厚悠远",
+    "title": "〖校友风采〗校训精神的另一种诠释-哈尔滨理工大学",
+    "codes": [
+      "0808"
+    ]
+  },
+  {
+    "id": "scu",
+    "name": "四川大学",
+    "motto": "海纳百川，有容乃大",
+    "state": "verified",
+    "sourceUrl": "https://www.scu.edu.cn/old/xxgknew/cdbs/xx.htm",
+    "quote": "海纳百川，有容乃大",
+    "title": "校训-四川大学 Sichuan University",
+    "codes": [
+      "0808",
+      "0814",
+      "0839",
+      "1401"
+    ]
+  },
+  {
+    "id": "shiep",
+    "name": "上海电力大学",
+    "motto": "爱国、勤学、务实、奋进",
+    "state": "verified",
+    "sourceUrl": "https://www.shiep.edu.cn/about_suep/list.htm",
+    "quote": "爱国、勤学、务实、奋进",
+    "title": "学校简介",
+    "codes": [
+      "0808"
+    ]
+  },
+  {
+    "id": "cumt",
+    "name": "中国矿业大学",
+    "motto": "崇德尚学",
+    "state": "verified",
+    "sourceUrl": "https://cumt.edu.cn/xxgk/kdzc1/xywhybs.htm",
+    "quote": "崇德尚学",
+    "title": "校园文化与标识-中国矿业大学",
+    "codes": [
+      "0808",
+      "0814",
+      "0816"
+    ]
+  },
+  {
+    "id": "hhu",
+    "name": "河海大学",
+    "motto": "艰苦朴素，实事求是，严格要求，勇于探索",
+    "state": "verified",
+    "sourceUrl": "https://www.hhu.edu.cn/16347/list.htm",
+    "quote": "艰苦朴素、实事求是、严格要求、勇于探索",
+    "title": "大学章程",
+    "codes": [
+      "0808",
+      "0814",
+      "0816"
+    ]
+  },
+  {
+    "id": "csust",
+    "name": "长沙理工大学",
+    "motto": "博学、力行、守正、拓新",
+    "state": "verified",
+    "sourceUrl": "https://www.csust.edu.cn/info/1480/19626.htm",
+    "quote": "博学、力行、守正、拓新",
+    "title": "学校章程-长沙理工大学",
+    "codes": [
+      "0808"
+    ]
+  },
+  {
+    "id": "ctgu",
+    "name": "三峡大学",
+    "motto": "求索",
+    "state": "verified",
+    "sourceUrl": "https://xjc.ctgu.edu.cn/info/1177/1562.htm",
+    "quote": "求索",
+    "title": "校园规划与建设处联合开展“重温校训 扬帆起航”特色支部活动-三峡大学校园规划与建设处",
+    "codes": [
+      "0808"
+    ]
+  },
+  {
+    "id": "tyut",
+    "name": "太原理工大学",
+    "motto": "求实、创新",
+    "state": "verified",
+    "sourceUrl": "https://www.tyut.edu.cn/xxgk1/xxzc.htm",
+    "quote": "求实、创新",
+    "title": "学校章程-太原理工大学",
+    "codes": [
+      "0808"
+    ]
+  },
+  {
+    "id": "sut",
+    "name": "沈阳工业大学",
+    "motto": "自强、笃行",
+    "state": "verified",
+    "sourceUrl": "https://www.sut.edu.cn/info/1008/1503.htm",
+    "quote": "自强、笃行",
+    "title": "“自强 笃行”沈阳工业大学校训诠释-沈阳工业大学官方网站",
+    "codes": [
+      "0808"
+    ]
+  },
+  {
+    "id": "ahu",
+    "name": "安徽大学",
+    "motto": "至诚至坚，博学笃行",
+    "state": "verified",
+    "sourceUrl": "https://job.ahu.edu.cn/_upload/article/files/45/d0/f0fec2f044b694f5404e68735691/30ef0c6f-d001-474e-9160-ff30fea1614a.pdf#page=10",
+    "quote": "至诚至坚，博学笃行",
+    "title": "安大2025届毕业生生源信息（顺序）",
+    "codes": [
+      "0808",
+      "0812",
+      "0816",
+      "1401"
+    ]
+  },
+  {
+    "id": "xidian",
+    "name": "西安电子科技大学",
+    "motto": "厚德、求真、砺学、笃行",
+    "state": "verified",
+    "sourceUrl": "https://www.xidian.edu.cn/xxgk/xxjj1.htm",
+    "quote": "厚德、求真、砺学、笃行",
+    "title": "学校章程",
+    "codes": [
+      "0810",
+      "0812",
+      "0839",
+      "1401"
+    ]
+  },
+  {
+    "id": "uestc",
+    "name": "电子科技大学",
+    "motto": "求实求真，大气大为",
+    "state": "verified",
+    "sourceUrl": "https://newsdata.uestc.edu.cn/upload/attach/085e37947f2d5c017c5f758f8a960178.pdf#page=2",
+    "quote": "求实求真、大气大为",
+    "title": "电子科技大学章程（修订）",
+    "codes": [
+      "0810",
+      "0811",
+      "0812",
+      "0816",
+      "0839",
+      "1401"
+    ]
+  },
+  {
+    "id": "bupt",
+    "name": "北京邮电大学",
+    "motto": "厚德 博学 敬业 乐群",
+    "state": "verified",
+    "sourceUrl": "https://xwb.bupt.edu.cn/info/1069/2714.htm",
+    "quote": "厚德博学 敬业乐群",
+    "title": "北京邮电大学章程-北京邮电大学党委办公室/校长办公室",
+    "codes": [
+      "0810",
+      "0812",
+      "0839"
+    ]
+  },
+  {
+    "id": "ustc",
+    "name": "中国科学技术大学",
+    "motto": "红专并进，理实交融",
+    "state": "verified",
+    "sourceUrl": "https://djyszw.ustc.edu.cn/info/1070/6833.htm",
+    "quote": "红专并进，理实交融",
+    "title": "校训-中国科学技术大学党建与思政网",
+    "codes": [
+      "0810",
+      "0811",
+      "0812",
+      "0839"
+    ]
+  },
+  {
+    "id": "njupt",
+    "name": "南京邮电大学",
+    "motto": "厚德 弘毅 求是 笃行",
+    "state": "verified",
+    "sourceUrl": "https://www.njupt.edu.cn/_t44/2025/1017/c17221a290179/pagem.htm",
+    "quote": "厚德、弘毅、求是、笃行",
+    "title": "南京邮电大学章程",
+    "codes": [
+      "0810",
+      "0811",
+      "0816",
+      "0839",
+      "1401"
+    ]
+  },
+  {
+    "id": "szu",
+    "name": "深圳大学",
+    "motto": "自立、自律、自强",
+    "state": "verified",
+    "sourceUrl": "https://www.szu.edu.cn/info/1161/13328.htm",
+    "quote": "自立、自律、自强",
+    "title": "广东省教育厅核准《深圳大学章程》正式公布实施-深圳大学",
+    "codes": [
+      "0810",
+      "0812",
+      "0814",
+      "0816",
+      "1401"
+    ]
+  },
+  {
+    "id": "pku",
+    "name": "北京大学",
+    "motto": null,
+    "state": "officially_absent",
+    "sourceUrl": "https://www.xsg.pku.edu.cn/details/1563.html",
+    "quote": "北京大学实无校训",
+    "title": "北大校训",
+    "culture": "校风：爱国、进步、民主、科学；学风：勤奋、严谨、求实、创新",
+    "note": "北大校史馆区分校风、学风和校训，明确北京大学实无校训。",
+    "codes": [
+      "0810",
+      "0812",
+      "0816",
+      "1401"
+    ]
+  },
+  {
+    "id": "cqupt",
+    "name": "重庆邮电大学",
+    "motto": "修德 博学 求实 创新",
+    "state": "verified",
+    "sourceUrl": "https://office.cqupt.edu.cn/__local/4/BA/49/E36C64C06158FB27AE89938C9FF_45A5DB65_63FBC.pdf#page=3",
+    "quote": "修德 博学 求实 创新",
+    "title": "重邮委〔2016〕64 号",
+    "codes": [
+      "0810",
+      "0812",
+      "0839"
+    ]
+  },
+  {
+    "id": "sysu",
+    "name": "中山大学",
+    "motto": "博学 审问 慎思 明辨 笃行",
+    "state": "verified",
+    "sourceUrl": "https://www.sysu.edu.cn/news/info/2171/558851.htm",
+    "quote": "博学、审问、慎思、明辨、笃行",
+    "title": "〖人民政协报〗中山大学校训 博学 审问 慎思 明辨 笃行-中山大学新闻网",
+    "codes": [
+      "0810",
+      "0812",
+      "0814",
+      "0816",
+      "0839",
+      "1401"
+    ]
+  },
+  {
+    "id": "cuc",
+    "name": "中国传媒大学",
+    "motto": "立德、敬业、博学、竞先",
+    "state": "verified",
+    "sourceUrl": "https://www.cuc.edu.cn/2023/0728/c10091a210761/page.htm",
+    "quote": "立德、敬业、博学、竞先",
+    "title": "中国传媒大学简介",
+    "codes": [
+      "0810"
+    ]
+  },
+  {
+    "id": "guet",
+    "name": "桂林电子科技大学",
+    "motto": "正德厚学　笃行致新",
+    "state": "verified",
+    "sourceUrl": "https://www.guet.edu.cn/5355/",
+    "quote": "正德厚学、笃行致新",
+    "title": "学校概况",
+    "codes": [
+      "0810"
+    ]
+  },
+  {
+    "id": "cuhksz",
+    "name": "香港中文大学（深圳）",
+    "motto": "博文约礼",
+    "state": "verified",
+    "sourceUrl": "https://admissions.cuhk.edu.cn/page/29",
+    "quote": "博文约礼",
+    "title": "大学概览 | 香港中文大学（深圳）",
+    "codes": [
+      "0810"
+    ]
+  },
+  {
+    "id": "nju",
+    "name": "南京大学",
+    "motto": "诚朴雄伟，励学敦行",
+    "state": "verified",
+    "sourceUrl": "https://dawww.nju.edu.cn/info/3061/69001.htm",
+    "quote": "诚朴雄伟，励学敦行",
+    "title": "南京大学校训：诚朴雄伟 励学敦行-南京大学档案馆",
+    "codes": [
+      "0810",
+      "0812",
+      "1401"
+    ]
+  },
+  {
+    "id": "nankai",
+    "name": "南开大学",
+    "motto": "允公允能，日新月异",
+    "state": "verified",
+    "sourceUrl": "https://aiguo.nankai.edu.cn/2019/0310/c11582a120510/page.htm",
+    "quote": "允公允能，日新月异",
+    "title": "校训纪念碑",
+    "codes": [
+      "0811",
+      "0839",
+      "1401"
+    ]
+  },
+  {
+    "id": "ecust",
+    "name": "华东理工大学",
+    "motto": "勤奋求实，励志明德",
+    "state": "verified",
+    "sourceUrl": "https://www.ecust.edu.cn/2022/1012/c617a168667/page.htm",
+    "quote": "勤奋求实，励志明德",
+    "title": "校名校训校歌",
+    "codes": [
+      "0811"
+    ]
+  },
+  {
+    "id": "sdust",
+    "name": "山东科技大学",
+    "motto": "惟真求新",
+    "state": "verified",
+    "sourceUrl": "https://www.sdust.edu.cn/xxgk/dxzc.htm",
+    "quote": "惟真求新",
+    "title": "大学章程-山东科技大学",
+    "codes": [
+      "0811",
+      "0816"
+    ]
+  },
+  {
+    "id": "hdu",
+    "name": "杭州电子科技大学",
+    "motto": "笃学力行，守正求新",
+    "state": "verified",
+    "sourceUrl": "https://www.hdu.edu.cn/news/2015/0415/c7574a216790/page.htm",
+    "quote": "笃学力行  守正求新",
+    "title": "杭州电子科技大学新校训公示",
+    "codes": [
+      "0811",
+      "0812",
+      "0839"
+    ]
+  },
+  {
+    "id": "jiangnan",
+    "name": "江南大学",
+    "motto": "笃学尚行，止于至善",
+    "state": "verified",
+    "sourceUrl": "https://www.jiangnan.edu.cn/info/1906/11172.htm",
+    "quote": "笃学尚行，止于至善",
+    "title": "江南大学校训-江南大学主页",
+    "codes": [
+      "0811"
+    ]
+  },
+  {
+    "id": "cug",
+    "name": "中国地质大学（武汉）",
+    "motto": "艰苦朴素，求真务实",
+    "state": "verified",
+    "sourceUrl": "https://xcb.cug.edu.cn/info/1019/1615.htm",
+    "quote": "艰苦朴素，求真务实",
+    "title": "中国地质大学（武汉）章程-党委宣传部",
+    "codes": [
+      "0811",
+      "0816"
+    ]
+  },
+  {
+    "id": "fudan",
+    "name": "复旦大学",
+    "motto": "博学而笃志，切问而近思",
+    "state": "verified",
+    "sourceUrl": "https://www.fudan.edu.cn/2019/0505/c831a96311/page.htm",
+    "quote": "博学而笃志，切问而近思",
+    "title": "校训",
+    "codes": [
+      "0812",
+      "0839",
+      "1401"
+    ]
+  },
+  {
+    "id": "qlu",
+    "name": "齐鲁工业大学",
+    "motto": "明德励志，崇实尚能",
+    "state": "verified",
+    "sourceUrl": "https://www.qlu.edu.cn/2021/1110/c2a246903/page.htm",
+    "quote": "明德励志，崇实尚能",
+    "title": "11校（院）办学理念、校训、文化、精神、校徽、校歌",
+    "codes": [
+      "0812",
+      "0839"
+    ]
+  },
+  {
+    "id": "chd",
+    "name": "长安大学",
+    "motto": "弘毅明德，笃学创新",
+    "state": "verified",
+    "sourceUrl": "https://fzgh.chd.edu.cn/info/1113/2379.htm",
+    "quote": "弘毅明德，笃学创新",
+    "title": "《长安大学章程》-长安大学发展规划处",
+    "codes": [
+      "0814",
+      "0816"
+    ]
+  },
+  {
+    "id": "qtech",
+    "name": "青岛理工大学",
+    "motto": "严谨、勤奋、求实、创新",
+    "state": "verified",
+    "sourceUrl": "https://zhanqun.qut.edu.cn/linshi002/info/1028/1825.htm",
+    "quote": "严谨、勤奋、求实、创新",
+    "title": "《青岛理工大学章程》-青岛理工大学审计处",
+    "codes": [
+      "0814"
+    ]
+  },
+  {
+    "id": "ecjtu",
+    "name": "华东交通大学",
+    "motto": "日新其德、止于至善",
+    "state": "verified",
+    "sourceUrl": "https://www.ecjtu.edu.cn/huadongjiaotongdaxuezhangcheng20211029.pdf#page=3",
+    "quote": "日新其德，止于至善",
+    "title": "序言",
+    "codes": [
+      "0814"
+    ]
+  },
+  {
+    "id": "xauat",
+    "name": "西安建筑科技大学",
+    "motto": "自强、笃实、求源、创新",
+    "state": "verified",
+    "sourceUrl": "https://www.xauat.edu.cn/jdgk/dxzc.htm",
+    "quote": "自强、笃实、求源、创新",
+    "title": "大学章程-西安建筑科技大学",
+    "codes": [
+      "0814"
+    ]
+  },
+  {
+    "id": "gzhu",
+    "name": "广州大学",
+    "motto": "博学笃行，与时俱进",
+    "state": "verified",
+    "sourceUrl": "https://dbxb.gzhu.edu.cn/info/1045/1256.htm",
+    "quote": "博学笃行，与时俱进",
+    "title": "广州大学关于公布《广州大学章程》的公告 -广州大学党委办公室校办公室",
+    "codes": [
+      "0814",
+      "0839"
+    ]
+  },
+  {
+    "id": "cqjtu",
+    "name": "重庆交通大学",
+    "motto": "明德行远，交通天下",
+    "state": "verified",
+    "sourceUrl": "https://www.cqjtu.edu.cn/xxgk/lnsb.htm",
+    "quote": "明德行远，交通天下",
+    "title": "理念识别-重庆交通大学--Welcome to Chongqing Jiaotong University !",
+    "codes": [
+      "0814"
+    ]
+  },
+  {
+    "id": "gxu",
+    "name": "广西大学",
+    "motto": "勤恳朴诚，厚学致新",
+    "state": "verified",
+    "sourceUrl": "https://www.gxu.edu.cn/__local/1/0F/69/0DAA3766AA95CAED8F1810641EF_E02B900F_368E2F.pdf#page=23",
+    "quote": "勤恳朴诚，厚学致新",
+    "title": "调拨。",
+    "codes": [
+      "0814"
+    ]
+  },
+  {
+    "id": "bucea",
+    "name": "北京建筑大学",
+    "motto": "实事求是，精益求精",
+    "state": "verified",
+    "sourceUrl": "https://www.bucea.edu.cn/gbxxgk/gbbxln/index.htm",
+    "quote": "实事求是、精益求精",
+    "title": "北京建筑大学",
+    "codes": [
+      "0814",
+      "0816"
+    ]
+  },
+  {
+    "id": "fzu",
+    "name": "福州大学",
+    "motto": "明德至诚，博学远志",
+    "state": "verified",
+    "sourceUrl": "https://www.fzu.edu.cn/info/1041/3746.htm",
+    "quote": "明德至诚，博学远志",
+    "title": "福州大学章程（2021年修正）-福州大学",
+    "codes": [
+      "0814",
+      "1401"
+    ]
+  },
+  {
+    "id": "sttdu",
+    "name": "石家庄铁道大学",
+    "motto": "慎思明辨、知行合一",
+    "state": "verified",
+    "sourceUrl": "https://yjs.stdu.edu.cn/sitedata/yjs/files/zhaosheng/2024/boshi/0boshizhaoshengjianzhang2024fabugao.pdf#page=1",
+    "quote": "慎思明辨、知行合一",
+    "title": "石家庄铁道大学",
+    "codes": [
+      "0814"
+    ]
+  },
+  {
+    "id": "hpu",
+    "name": "河南理工大学",
+    "motto": "明德任责",
+    "state": "verified",
+    "sourceUrl": "https://www.hpu.edu.cn/xxgk1/xxzc.htm",
+    "quote": "明德任责",
+    "title": "学校章程-河南理工大学",
+    "codes": [
+      "0816"
+    ]
+  },
+  {
+    "id": "lzjtu",
+    "name": "兰州交通大学",
+    "motto": "尚德、励志、博学、笃行",
+    "state": "verified",
+    "sourceUrl": "https://www.lzjtu.edu.cn/jdgk/xxjj.htm",
+    "quote": "尚德、励志、博学、笃行",
+    "title": "学校简介-兰州交通大学",
+    "codes": [
+      "0816"
+    ]
+  },
+  {
+    "id": "cumtb",
+    "name": "中国矿业大学（北京）",
+    "motto": "明德至善，好学力行",
+    "state": "verified",
+    "sourceUrl": "https://xxgk.cumtb.edu.cn/info/1182/1359.htm",
+    "quote": "明德至善、好学力行",
+    "title": "中国矿业大学（北京）章程-中国矿业大学（北京）信息公开网",
+    "codes": [
+      "0816"
+    ]
+  },
+  {
+    "id": "nuist",
+    "name": "南京信息工程大学",
+    "motto": "明德格物，立己达人",
+    "state": "verified",
+    "sourceUrl": "https://xs.nuist.edu.cn/xszl/xt/xf_xx_xb_xg_xqr/xx.htm",
+    "quote": "明德格物，立己达人",
+    "title": "校训-南京信息工程大学校史馆",
+    "codes": [
+      "0816",
+      "0839"
+    ]
+  },
+  {
+    "id": "cugb",
+    "name": "中国地质大学（北京）",
+    "motto": "艰苦朴素，求真务实",
+    "state": "verified",
+    "sourceUrl": "https://www.cugb.edu.cn/xxzc.jhtml",
+    "quote": "艰苦朴素、求真务实",
+    "title": "中国地质大学（北京）",
+    "codes": [
+      "0816"
+    ]
+  },
+  {
+    "id": "ecut",
+    "name": "东华理工大学",
+    "motto": "敦本务实、崇义奉公",
+    "state": "verified",
+    "sourceUrl": "https://www.ecut.edu.cn/_s5/lnbs/list.psp",
+    "quote": "敦本务实、崇义奉公",
+    "title": "理念标识",
+    "codes": [
+      "0816"
+    ]
+  },
+  {
+    "id": "hnust",
+    "name": "湖南科技大学",
+    "motto": "唯实惟新，至诚致志",
+    "state": "verified",
+    "sourceUrl": "https://www.hnust.edu.cn/xxgk/xxzc/index.htm",
+    "quote": "唯实惟新、至诚致志",
+    "title": "学校章程 - 湖南科技大学",
+    "codes": [
+      "0816"
+    ]
+  },
+  {
+    "id": "sdau",
+    "name": "山东建筑大学",
+    "motto": "厚德博学 筑基建业",
+    "state": "verified",
+    "sourceUrl": "https://www.sdjzu.edu.cn/aboutus/xxjj.htm",
+    "quote": "厚德博学、筑基建业",
+    "title": "学校简介-山东建筑大学",
+    "codes": [
+      "0816"
+    ]
+  },
+  {
+    "id": "glut",
+    "name": "桂林理工大学",
+    "motto": "厚德笃学 惟实励新",
+    "state": "verified",
+    "sourceUrl": "https://www.glut.edu.cn/info/1073/41848.htm",
+    "quote": "厚德笃学 惟实励新",
+    "title": "〖桂工七秩·岁月回声〗 “厚德笃学，惟实励新”校训的形成与精神内涵-欢迎访问桂林理工大学",
+    "codes": [
+      "0816"
+    ]
+  },
+  {
+    "id": "nnu",
+    "name": "南京师范大学",
+    "motto": "正德厚生，笃学敏行",
+    "state": "verified",
+    "sourceUrl": "https://dxs.moe.gov.cn/zx/a/sy_tt/250907/2018577.shtml?source=sy",
+    "quote": "正德厚生 笃学敏行",
+    "title": "欢迎你，南京师范大学新同学！",
+    "otherSources": [
+      "https://jwc.nnu.edu.cn/__local/8/AF/61/83DD4943E468C9C8B8A168E7B16_207262D7_11F237.pdf#page=1"
+    ],
+    "codes": [
+      "0816"
+    ]
+  },
+  {
+    "id": "cdut",
+    "name": "成都理工大学",
+    "motto": "穷究于理，成就于工",
+    "state": "verified",
+    "sourceUrl": "https://cdutjy.cdut.edu.cn/data/mcit_editor/20261022/2027%E5%B1%8A%E6%AF%95%E4%B8%9A%E7%94%9F%E9%80%89%E5%BD%95%E6%8C%87%E5%8D%97.pdf#page=1",
+    "quote": "穷究于理 成就于工",
+    "title": "成都理工大学",
+    "codes": [
+      "0816"
+    ]
+  },
+  {
+    "id": "gzu",
+    "name": "贵州大学",
+    "motto": "明德至善，博学笃行",
+    "state": "verified",
+    "sourceUrl": "https://jswm.gzu.edu.cn/xsxx/list.htm",
+    "quote": "明德至善，博学笃行",
+    "title": "校史校训",
+    "codes": [
+      "0816"
+    ]
+  },
+  {
+    "id": "kmust",
+    "name": "昆明理工大学",
+    "motto": "明德任责，致知力行",
+    "state": "verified",
+    "sourceUrl": "https://xxgk.kmust.edu.cn/20230601.pdf#page=1",
+    "quote": "明德任责、致知力行",
+    "title": "昆明理工大学章程",
+    "codes": [
+      "0816"
+    ]
+  },
+  {
+    "id": "lntu",
+    "name": "辽宁工程技术大学",
+    "motto": "诚朴求是，博学笃行",
+    "state": "verified",
+    "sourceUrl": "https://www.lntu.edu.cn/info/1027/81991.htm",
+    "quote": "诚朴求是、博学笃行",
+    "title": "我校2026年“大学生自强之星”评选结果揭晓-辽宁工程技术大学",
+    "codes": [
+      "0816"
+    ]
+  },
+  {
+    "id": "nanjing-tech",
+    "name": "南京工业大学",
+    "motto": "明德、厚学、沉毅、笃行",
+    "state": "verified",
+    "sourceUrl": "https://xxgk.njtech.edu.cn/__local/D/FF/61/0C44065E6ED2FD5D209163C0BC4_5D479714_60BFD.pdf#page=3",
+    "quote": "明德、厚学、沉毅、笃行",
+    "title": "部门预算公开",
+    "codes": [
+      "0816"
+    ]
+  },
+  {
+    "id": "njfu",
+    "name": "南京林业大学",
+    "motto": "诚朴雄伟，树木树人",
+    "state": "verified",
+    "sourceUrl": "https://www.njfu.edu.cn/nlxw/20220916/i260798.html",
+    "quote": "诚朴雄伟，树木树人",
+    "title": "我校启用校训和新校徽标志-南林要闻-南京林业大学",
+    "codes": [
+      "0816"
+    ]
+  },
+  {
+    "id": "jnu",
+    "name": "暨南大学",
+    "motto": "忠信笃敬",
+    "state": "verified",
+    "sourceUrl": "https://www.jnu.edu.cn/2514/main.htm",
+    "quote": "忠信笃敬",
+    "title": "学校简介 - 暨南大学 - 华侨最高学府-国家“双一流”建设高校",
+    "codes": [
+      "0839"
+    ]
+  },
+  {
+    "id": "fjnu",
+    "name": "福建师范大学",
+    "motto": "知明行笃，立诚致广",
+    "state": "verified",
+    "sourceUrl": "https://zsb.fjnu.edu.cn/_upload/article/files/3e/91/8e722c6d40649e5207b96232027d/4d376b5d-ba29-4643-bf15-f28aecc956cb.pdf#page=1",
+    "quote": "知明行笃，立诚致广",
+    "title": "0621（整合版）省内省外2024年报考指南（福建省）",
+    "codes": [
+      "0839"
+    ]
+  },
+  {
+    "id": "hainu",
+    "name": "海南大学",
+    "motto": "海纳百川，大道致远",
+    "state": "verified",
+    "sourceUrl": "https://news.hainanu.edu.cn/info/1002/11536.htm",
+    "quote": "海纳百川 大道致远",
+    "title": "“海纳百川，大道致远”被确定为海南大学校训-海南大学新闻网",
+    "codes": [
+      "0839"
+    ]
+  },
+  {
+    "id": "xmu",
+    "name": "厦门大学",
+    "motto": "自强不息，止于至善",
+    "state": "verified",
+    "sourceUrl": "https://www.xmu.edu.cn/sdgl/smdxzc.htm",
+    "quote": "自强不息、止于至善",
+    "title": "厦门大学章程-厦门大学",
+    "codes": [
+      "1401"
+    ]
+  },
+  {
+    "id": "sustech",
+    "name": "南方科技大学",
+    "motto": "明德求是、日新自强",
+    "state": "verified",
+    "sourceUrl": "https://osa.sustech.edu.cn/aid/233.html",
+    "quote": "明德”“求是”“日新”“自强",
+    "title": "校训奖学金-南方科技大学学工在线",
+    "codes": [
+      "1401"
+    ]
+  },
+  {
+    "id": "ecnu",
+    "name": "华东师范大学",
+    "motto": "求实创造，为人师表",
+    "state": "verified",
+    "sourceUrl": "https://www.ecnu.edu.cn/info/1094/72888.htm",
+    "quote": "求实创造，为人师表",
+    "title": "华东师范大学举办第37期新入职教职工培训-华东师范大学",
+    "codes": [
+      "1401"
+    ]
+  }
+]

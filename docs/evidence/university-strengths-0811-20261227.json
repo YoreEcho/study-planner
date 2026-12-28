@@ -1,0 +1,454 @@
+[
+  {
+    "id": "neu",
+    "name": "东北大学",
+    "strengths": [
+      "控制理论与控制工程",
+      "检测技术与自动化装置",
+      "模式识别与智能系统"
+    ],
+    "sourceUrl": "https://www.ise.neu.edu.cn/2019/0105/c338a502/pagem.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "控制理论与控制工程、系统工程、检测技术与自动化装置、模式识别与智能系统",
+    "note": "学科简介所列二级重点学科"
+  },
+  {
+    "id": "tsinghua",
+    "name": "清华大学",
+    "strengths": [
+      "控制理论与控制工程",
+      "模式识别与智能系统",
+      "工业智能与系统"
+    ],
+    "sourceUrl": "https://www.au.tsinghua.edu.cn/yxjj/bxgk.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "控制理论与控制工程；模式识别与智能系统；工业智能与系统",
+    "note": "自动化系一级学科方向"
+  },
+  {
+    "id": "beihang",
+    "name": "北京航空航天大学",
+    "strengths": [
+      "空天仿生智能",
+      "集群智能控制",
+      "工业互联网"
+    ],
+    "sourceUrl": "https://is.buaa.edu.cn/info/1314/2803.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "空天仿生智能、集群智能控制、工业互联网",
+    "note": "学院公布的控制学科方向"
+  },
+  {
+    "id": "hit",
+    "name": "哈尔滨工业大学",
+    "strengths": [
+      "控制理论与控制工程",
+      "模式识别与智能系统"
+    ],
+    "sourceUrl": "https://www.hit.edu.cn/2015/0421/c11575a220694/page.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "控制理论与控制工程；模式识别与智能系统",
+    "note": "校方学位授权表中直接核对的两个控制学科点"
+  },
+  {
+    "id": "sjtu",
+    "name": "上海交通大学",
+    "strengths": [
+      "航空航天信息处理与控制",
+      "特征识别与医学图像处理",
+      "空间信息技术与智能交通"
+    ],
+    "sourceUrl": "https://yjwb.seiee.sjtu.edu.cn/yjwb/info/15241.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "航空航天信息处理与控制；特征识别与医学图像处理；空间信息技术与智能交通",
+    "note": "自动化方向研究领域"
+  },
+  {
+    "id": "sdu",
+    "name": "山东大学",
+    "strengths": [
+      "控制理论与控制工程",
+      "系统工程",
+      "模式识别与智能系统"
+    ],
+    "sourceUrl": "https://control.sdu.edu.cn/info/1052/2244.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "“控制理论与控制工程”、“电力电子与电力传动”、“系统工程”、“模式识别与智能系统”",
+    "note": "自动控制研究所二级学科博士点"
+  },
+  {
+    "id": "zju",
+    "name": "浙江大学",
+    "strengths": [
+      "智能感知与特种检测",
+      "机器人与智能系统",
+      "高端控制装备与系统"
+    ],
+    "sourceUrl": "https://atc.zju.edu.cn/about/detail-32.html",
+    "checkedAt": "2026-12-27",
+    "quote": "智能感知与特种检测、机器人与智能系统、高端控制装备与系统",
+    "note": "控制学院学科方向"
+  },
+  {
+    "id": "bit",
+    "name": "北京理工大学",
+    "strengths": [
+      "控制理论与控制工程",
+      "检测技术与自动化装置",
+      "模式识别与智能系统"
+    ],
+    "sourceUrl": "https://grd.bit.edu.cn/docs/20170830062052934744.pdf#page=1",
+    "checkedAt": "2026-12-27",
+    "quote": "“控制理论与控制工程”、“检测技术与自动化装置”、“系统工程”、“模式识别与智能系统”",
+    "note": "学术研究生培养方案二级学科"
+  },
+  {
+    "id": "xjtu",
+    "name": "西安交通大学",
+    "strengths": [
+      "智能控制理论及其应用",
+      "智能交通系统",
+      "飞行器控制与仿真"
+    ],
+    "sourceUrl": "https://eiegrad.xjtu.edu.cn/xbgk/xkjs/kzkxygcxk1.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "智能控制理论及其应用、智能交通系统、虚拟现实与可视化仿真、过程控制与应用、飞行器控制与仿真",
+    "note": "控制学科介绍研究领域"
+  },
+  {
+    "id": "heu",
+    "name": "哈尔滨工程大学",
+    "strengths": [
+      "群体智能技术",
+      "自主无人系统",
+      "智能导航与定位"
+    ],
+    "sourceUrl": "https://www.hrbeu.edu.cn/__local/4/66/7E/04376DE1533F8264971D5769E68_2697FF26_5CAA9.pdf?e=.pdf#page=1",
+    "checkedAt": "2026-12-27",
+    "quote": "群体智能技术、自主无人系统、智能导航与定位",
+    "note": "校方控制科学与工程人才引进方向"
+  },
+  {
+    "id": "nwpu",
+    "name": "西北工业大学",
+    "strengths": [
+      "控制理论与控制工程",
+      "模式识别与智能系统",
+      "导航、制导与控制"
+    ],
+    "sourceUrl": "https://yzb.nwpu.edu.cn/__local/0/69/82/FDBB5EE7597792F22EE3EAC77A1_D9A03A09_33894D.pdf#page=8",
+    "checkedAt": "2026-12-27",
+    "quote": "控制理论与控制工程；模式识别与智能系统；导航、制导与控制",
+    "note": "招生资料所列主要研究方向"
+  },
+  {
+    "id": "dlut",
+    "name": "大连理工大学",
+    "strengths": [
+      "工业网络智能控制",
+      "复杂系统与控制",
+      "机器人与智能系统"
+    ],
+    "sourceUrl": "https://scse.dlut.edu.cn/xygk/xyjj.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "工业网络智能控制研究所、动力智控研究所、自动化研究所、复杂系统与控制研究所、机器人与智能系统",
+    "note": "取学院研究所名称并去除机构后缀"
+  },
+  {
+    "id": "csu",
+    "name": "中南大学",
+    "strengths": [
+      "有色冶金自动化",
+      "轨道交通节能控制与安全监测",
+      "光电智能测控"
+    ],
+    "sourceUrl": "https://soa.csu.edu.cn/xygk/xyjj.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "“有色冶金自动化”教育部工程研究中心、“轨道交通节能控制与安全监测”湖南省重点实验室、“光电智能测控”",
+    "note": "自动化学院研究中心和重点实验室名称取词"
+  },
+  {
+    "id": "hust",
+    "name": "华中科技大学",
+    "strengths": [
+      "复杂系统控制理论",
+      "决策分析与决策支持",
+      "智能控制与机器人"
+    ],
+    "sourceUrl": "https://aia.hust.edu.cn/info/1177/5771.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "复杂系统控制理论、决策分析与决策支持、电力电子与运动控制、智能控制与机器人",
+    "note": "自动化学院科学研究内容"
+  },
+  {
+    "id": "hnu",
+    "name": "湖南大学",
+    "strengths": [
+      "智能控制",
+      "智能机器人",
+      "机器人视觉"
+    ],
+    "sourceUrl": "https://postdoctor.hnu.edu.cn/ldzjs1/kzkxygc.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "智能控制；智能机器人；机器人视觉",
+    "note": "控制学科博士后流动站研究领域"
+  },
+  {
+    "id": "seu",
+    "name": "东南大学",
+    "strengths": [
+      "控制理论与控制工程",
+      "模式识别与智能系统",
+      "导航制导与控制"
+    ],
+    "sourceUrl": "https://automation.seu.edu.cn/2026/0916/c24459a583355/page.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "“控制理论与控制工程”“模式识别与智能系统”“检测技术与自动化装置”“导航制导与控制”",
+    "note": "一级学科下设方向"
+  },
+  {
+    "id": "tongji",
+    "name": "同济大学",
+    "strengths": [
+      "控制理论与控制工程",
+      "检测技术与自动化装置",
+      "模式识别与智能系统"
+    ],
+    "sourceUrl": "https://cse.tongji.edu.cn/6b/ac/c15895a158636/page.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "控制理论与控制工程；检测技术与自动化装置；模式识别与智能系统",
+    "note": "研究生培养方案所列方向"
+  },
+  {
+    "id": "nuaa",
+    "name": "南京航空航天大学",
+    "strengths": [
+      "控制理论与控制工程",
+      "导航、制导与控制",
+      "模式识别与智能系统"
+    ],
+    "sourceUrl": "https://bsh.nuaa.edu.cn/6326/main.psp",
+    "checkedAt": "2026-12-27",
+    "quote": "控制理论与控制工程、导航、制导与控制、模式识别与智能系统",
+    "note": "一级博士点二级学科"
+  },
+  {
+    "id": "gdut",
+    "name": "广东工业大学",
+    "strengths": [
+      "控制理论与控制工程",
+      "网络信息处理与控制",
+      "模式识别与智能系统"
+    ],
+    "sourceUrl": "https://iipiot.gdut.edu.cn/gk/sysjj.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "控制理论与控制工程学科为核心，以网络信息处理与控制、数据科学与大数据技术、模式识别与智能系统",
+    "note": "重点实验室控制学科及支撑方向"
+  },
+  {
+    "id": "njust",
+    "name": "南京理工大学",
+    "strengths": [
+      "控制理论与控制工程",
+      "检测技术与自动化装置",
+      "模式识别与智能系统"
+    ],
+    "sourceUrl": "https://study.njust.edu.cn/_upload/article/files/e9/78/294a4790438ea060b0c8eeeb7552/e45ed3fe-7757-4b02-954a-94d3745a98da.pdf#page=58",
+    "checkedAt": "2026-12-27",
+    "quote": "“控制理论与控制工程”、“检测技术与自动化装置”、“系统工程”、“模式识别与智能系统”",
+    "note": "博士授权点下设方向"
+  },
+  {
+    "id": "nankai",
+    "name": "南开大学",
+    "strengths": [
+      "手术机器人",
+      "康复机器人"
+    ],
+    "sourceUrl": "https://nkszri.nankai.edu.cn/znjsyjqrxtyjy/list.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "手术机器人方向；康复机器人方向",
+    "note": "智能技术与机器人系统研究院列举的两个机器人方向"
+  },
+  {
+    "id": "ecust",
+    "name": "华东理工大学",
+    "strengths": [
+      "控制理论与控制工程",
+      "模式识别与智能系统",
+      "通信与网络化控制"
+    ],
+    "sourceUrl": "https://cise.ecust.edu.cn/_upload/article/files/0d/2e/eef988174798a97604b22b8a018c/%E9%99%841%EF%BC%9A%E5%AD%A6%E4%BD%8D%E6%8E%88%E6%9D%83%E7%82%B9%E5%BB%BA%E8%AE%BE%E5%B9%B4%E5%BA%A6%E6%8A%A5%E5%91%8A%EF%BC%88%E6%8E%A7%E5%88%B6%E7%A7%91%E5%AD%A6%E4%B8%8E%E5%B7%A5%E7%A8%8B-%E5%AD%A6%E6%9C%AF%EF%BC%892024.pdf#page=2",
+    "checkedAt": "2026-12-27",
+    "quote": "控制理论与控制工程、检测技术与自动化装置、系统工程、模式识别与智能系统、通信与网络化控制",
+    "note": "学位点主要培养方向"
+  },
+  {
+    "id": "sdust",
+    "name": "山东科技大学",
+    "strengths": [
+      "控制理论与控制工程",
+      "模式识别与智能系统",
+      "复杂系统优化与决策"
+    ],
+    "sourceUrl": "https://xindian.sdust.edu.cn/__local/4/77/D0/9C1D486F28DE9D1E1A58156F145_A2B956C2_1B9636.pdf#page=56",
+    "checkedAt": "2026-12-27",
+    "quote": "控制理论与控制工程，检测技术与自动化装置，模式识别与智能系统，复杂系统优化与决策",
+    "note": "硕士点下设方向"
+  },
+  {
+    "id": "bjut",
+    "name": "北京工业大学",
+    "strengths": [
+      "控制理论及控制工程",
+      "模式识别与智能系统",
+      "检测技术与自动化装置"
+    ],
+    "sourceUrl": "https://znxy.bjut.edu.cn/info/1535/1522.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "控制理论及控制工程；模式识别与智能系统；检测技术与自动化装置",
+    "note": "学科介绍中的方向标题"
+  },
+  {
+    "id": "ustb",
+    "name": "北京科技大学",
+    "strengths": [
+      "控制理论与控制工程",
+      "检测技术与自动化装置",
+      "模式识别与智能系统"
+    ],
+    "sourceUrl": "https://saee.ustb.edu.cn/rcpy/yjspy/pyfa_98ecf62a7f884b26a8fc79717fc8ee85/586468041d9d4d3cb1db9844368a0cd3.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "控制理论与控制工程；检测技术与自动化装置；模式识别与智能系统",
+    "note": "自动化学院硕士授权点下设学科"
+  },
+  {
+    "id": "scut",
+    "name": "华南理工大学",
+    "strengths": [
+      "控制与优化",
+      "脑机接口与脑信息处理",
+      "系统工程"
+    ],
+    "sourceUrl": "https://www2.scut.edu.cn/automation/_t1155/36653/list.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "控制与优化；脑机接口与脑信息处理；系统工程",
+    "note": "取学院科研中心和研究所名称"
+  },
+  {
+    "id": "hdu",
+    "name": "杭州电子科技大学",
+    "strengths": [
+      "控制理论与控制工程",
+      "模式识别与智能系统"
+    ],
+    "sourceUrl": "https://ac.hdu.edu.cn/12633/list.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "“控制理论与控制工程”为“十一五”和“十二五”国防特色主干学科，“模式识别与智能系统”",
+    "note": "学院介绍明列的两个控制学科特色方向"
+  },
+  {
+    "id": "cqu",
+    "name": "重庆大学",
+    "strengths": [
+      "控制理论与控制工程",
+      "模式识别与智能系统",
+      "智能机器人与自主无人系统"
+    ],
+    "sourceUrl": "https://yz.cqu.edu.cn/sszyml/2026/13.html",
+    "checkedAt": "2026-12-27",
+    "quote": "控制理论与控制工程；模式识别与智能系统；智能机器人与自主无人系统",
+    "note": "研招目录控制科学与工程方向"
+  },
+  {
+    "id": "njupt",
+    "name": "南京邮电大学",
+    "strengths": [
+      "复杂网络系统分析与控制",
+      "具身智能与装备控制",
+      "模式识别与智能信息处理"
+    ],
+    "sourceUrl": "https://pg.njupt.edu.cn/_upload/article/files/89/55/d4f2f8084c20bb8d4707a41e0ab6/0eafbd0a-db30-498c-b27c-2964aacf57d9.pdf#page=30",
+    "checkedAt": "2026-12-27",
+    "quote": "复杂网络系统分析与控制、具身智能与装备控制、模式识别与智能信息处理",
+    "note": "学术硕士培养方案研究方向"
+  },
+  {
+    "id": "tju",
+    "name": "天津大学",
+    "strengths": [
+      "控制理论与控制工程",
+      "检测技术与自动化装置",
+      "模式识别与智能系统"
+    ],
+    "sourceUrl": "https://seie.tju.edu.cn/xygg/xyjj.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "控制理论与控制工程、检测技术与自动化装置、模式识别与智能系统",
+    "note": "学院简介中控制学科相关二级学科"
+  },
+  {
+    "id": "jiangnan",
+    "name": "江南大学",
+    "strengths": [
+      "控制理论与控制工程",
+      "检测技术与自动化装置",
+      "模式识别与智能系统"
+    ],
+    "sourceUrl": "https://yz.jiangnan.edu.cn/jiangnandaxue2027nianmianxianggangaotaidiquzhaoshoushuoshiyanjiushengzhuanyemulu.pdf#page=12",
+    "checkedAt": "2026-12-27",
+    "quote": "控制理论与控制工程；检测技术与自动化装置；模式识别与智能系统",
+    "note": "招生目录控制学科方向"
+  },
+  {
+    "id": "ustc",
+    "name": "中国科学技术大学",
+    "strengths": [
+      "控制理论与控制工程",
+      "检测技术与自动化装置",
+      "模式识别与智能系统"
+    ],
+    "sourceUrl": "https://gradschool.ustc.edu.cn/static/upload/article/ueditor/68986df9d1ec40cd939433222c1c550b.pdf#page=1",
+    "checkedAt": "2026-12-27",
+    "quote": "控制理论与控制工程；检测技术与自动化装置；模式识别与智能系统",
+    "note": "学科培养方案列举的方向"
+  },
+  {
+    "id": "shu",
+    "name": "上海大学",
+    "strengths": [
+      "控制理论与控制工程",
+      "检测技术与自动化装置",
+      "模式识别与智能系统"
+    ],
+    "sourceUrl": "https://auto.shu.edu.cn/23kzxs.pdf#page=1",
+    "checkedAt": "2026-12-27",
+    "quote": "控制理论与控制工程、检测技术与自动化装置、系统工程、模式识别与智能系统",
+    "note": "控制学科介绍列举的方向"
+  },
+  {
+    "id": "cug",
+    "name": "中国地质大学（武汉）",
+    "strengths": [
+      "智能控制",
+      "过程控制",
+      "机器视觉与机器人控制"
+    ],
+    "sourceUrl": "https://grzy.cug.edu.cn/anjianqi/zh_CN/index/28736/list/index.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "智能控制、过程控制、机器视觉与机器人控制",
+    "note": "安剑奇教师主页研究方向"
+  },
+  {
+    "id": "uestc",
+    "name": "电子科技大学",
+    "strengths": [
+      "复杂系统与智能优化",
+      "新能源系统控制技术",
+      "机器人技术与系统"
+    ],
+    "sourceUrl": "https://gr.uestc.edu.cn/attached/papers/204/202409/2024%E5%B9%B4%E5%8D%9A%E5%A3%AB%E7%A0%94%E7%A9%B6%E7%94%9F%E5%9F%B9%E5%85%BB%E6%96%B9%E6%A1%88_031214331410.pdf#page=55",
+    "checkedAt": "2026-12-27",
+    "quote": "复杂系统与智能优化、新能源系统控制技术、计算机视觉与模式识别、机器人技术与系统",
+    "note": "学术学位培养方案所列方向"
+  }
+]

@@ -48,6 +48,7 @@ extraResources:
     filter:
       - universities*.json
 win:
+  electronLanguages: [zh-CN, zh-TW, en-US]
   # 裁切工具界面全深色、无图标素材，沿用 Electron 默认图标即可，
   # 不去引用主应用的 build/icon.ico（它在 study-planner/ 下，不在本项目）。
   target:

@@ -1,8 +1,8 @@
 {
-  "version": "2026.10-0802 r3",
-  "updatedAt": "2026-12-23",
-  "libRevision": "3",
-  "revision": "2026.10 rev.1 — 2026-10-31：新增 0802 机械工程（本科专业「机械工程」）院校库，共 50 所。名单与档位由 fetch-new-disciplines.mjs 抓取三榜原始证据、derive-new-disciplines.mjs 按 N=29 名次线定档、build-new-library-skeletons.mjs 生成骨架后，由 assemble-new-libraries.mjs 合成。原始证据见 docs/evidence/raw-0802-*.json 与 docs/evidence/phase1-0802-n29.json。disciplineLevel 一律取自教育部第四轮学科评估官方名单，未做任何推断。档位（tier）由 public/discipline-rankings.json 运行时推导，本文件不写 tier。 【2026-12-23 身份字段补齐】补齐英文名 4 条（ysu、zstu、ujs、zjut）；补齐校训 3 条（cqu、hfut、gdut）；同批全库核校与口径见 docs/evidence/university-identity-audit-20261223.md。 【2026-12-23 官方英文校训补齐】全库 35 条新增 mottoEn 字段（位于 motto 之后）：按学校官方英文站/官方章程逐校核校，101 所唯一院校中 81 所填官方英文校训原文、20 所无官方英文校训或英译者留 null，逐校来源与理由见 docs/evidence/university-english-motto-20261223.md；libRevision +1、version rN 同步 +1，供老用户库走种子升级通道。",
+  "version": "2026.10-0802 r10",
+  "updatedAt": "2026-12-27",
+  "libRevision": "10",
+  "revision": "2026.10 rev.1 — 2026-10-31：新增 0802 机械工程（本科专业「机械工程」）院校库，共 50 所。名单与档位由 fetch-new-disciplines.mjs 抓取三榜原始证据、derive-new-disciplines.mjs 按 N=29 名次线定档、build-new-library-skeletons.mjs 生成骨架后，由 assemble-new-libraries.mjs 合成。原始证据见 docs/evidence/raw-0802-*.json 与 docs/evidence/phase1-0802-n29.json。disciplineLevel 一律取自教育部第四轮学科评估官方名单，未做任何推断。档位（tier）由 public/discipline-rankings.json 运行时推导，本文件不写 tier。 【2026-12-23 身份字段补齐】补齐英文名 4 条（ysu、zstu、ujs、zjut）；补齐校训 3 条（cqu、hfut、gdut）；同批全库核校与口径见 docs/evidence/university-identity-audit-20261223.md。 【2026-12-23 官方英文校训补齐】全库 35 条新增 mottoEn 字段（位于 motto 之后）：按学校官方英文站/官方章程逐校核校，101 所唯一院校中 81 所填官方英文校训原文、20 所无官方英文校训或英译者留 null，逐校来源与理由见 docs/evidence/university-english-motto-20261223.md；libRevision +1、version rN 同步 +1，供老用户库走种子升级通道。\n【2026-12-25 字段三态】按 docs/evidence/university-english-motto-20261223.md 为全部记录的 mottoEn 写入 fieldStatus 三态声明（verified=非空官方式值 / officially_absent=核查未见刊载，均附 sourceUrl 与 checkedAt）；未改动 mottoEn 值；libRevision 3 → 4。\n【2026-12-27 优势方向核验】依据校方公开资料核验 35 校共 105 个方向标签，补充字段来源并清理过期说明。libRevision 4 → 5。\n【2026-12-27 校名与所在地核验】35 校逐条匹配教育部名单，校区补充资料见证据表。libRevision 5 → 6。\n【2026-12-27 官网链接核验】35 校逐项核对。libRevision 6 → 7。\n【2026-12-27 官网入口复核】更新可访问的校方或研招网入口，libRevision 7 → 8。\n【2026-12-27 官网入口复核】更新可访问的校方或研招网入口，libRevision 8 → 9。\n【2026-12-27 中文校训核验】逐校核验中文校训，补充有来源的校风或学风展示。libRevision 9 → 10。",
   "source": {
     "discipline": {
       "name": "教育部第四轮学科评估 · 0802 机械工程",
@@ -30,14 +30,17 @@
     "disciplineLevel": "第四轮 0802 机械工程 官方档位，逐条取自教育部学位中心公布名单原文；未出现在官方名单中的院校一律置 null，不做推断。",
     "inRotation": "true = 参与主界面「每日轮播池」；false = 仅存在于院校库（军队院校与第四轮学科评估 C/C- 档院校一律 false，沿用既有四库口径）。",
     "qsRank": "QS 世界大学排名，降级为补充标签：仅当 qsRank 为数字且 <= 300 时才显示「QS #N」标签，否则不显示。",
-    "motto": "仅记录学校官方现行校训；无官方校训者填 null。",
+    "motto": "正式中文校训及其核验状态见 docs/evidence/university-chinese-motto-20261227.md。schoolCulture 为另行标明的校风或学风。",
     "brand": "colorCalibrated 为 false 时 brand 四色依赖 identity；无 identity 者为 null，UI 应回退到中性兜底蓝 #2e5aac。",
     "brandFallback": "#2e5aac",
     "ruanke": "软科排名（机械工程）。rank = 全国名次；percentile = 层次百分位段；notRanked = true 表示该校未进入该榜。",
     "ruankeDisplay": "展示规则：名次 + 百分位段同时显示，例如「软科第 3 · 前 3%」。",
     "tier": "档位由 public/discipline-rankings.json 在运行时按 rankingPolicy.tier 推导，本文件不写 tier 字段，避免与证据库产生第二处真值来源。core = BCMR2026 评级 A+（2 所）；standard = A（12 所）；basic = B+（17 所）；extended = 无 BCMR 评级但被 BCSR2025/GRAS2026 收录（19 所）。",
-    "contentGap": "★ 本版为**骨架合成版**：strengths 全部为空、部分院校身份字段（enName/motto/location/brand/links）为空，需人工按各校官网核实后补录。intro 仅陈述第四轮档位与所在城市两项可核查事实，未引用具体实验室或平台名称。",
-    "mottoEn": "官方英文校训原文，仅采信学校官方英文站/官方章程刊载的校级英文校训；无官方英文校训或无官方英译者为 null（不自行翻译、不采信第三方百科译法）。逐校核查来源 URL 与理由见 docs/evidence/university-english-motto-20261223.md；101 所唯一院校中 81 所有官方英文校训、20 所留空。"
+    "contentGap": "35 校 strengths 均已核验。身份字段及简介的核验状态见各校 notes 与 fieldStatus。",
+    "mottoEn": "官方英文校训原文，仅采信学校官方英文站/官方章程刊载的校级英文校训；无官方英文校训或无官方英译者为 null（不自行翻译、不采信第三方百科译法）。逐校核查来源 URL 与理由见 docs/evidence/university-english-motto-20261223.md；101 所唯一院校中 81 所有官方英文校训、20 所留空。",
+    "strengths": "摘自校方学科、培养方案、科研平台或师资资料，部分仅反映团队或导师方向，不代表官方评估排名。证据见 docs/evidence/university-strengths-0802-20261227.md",
+    "location": "按教育部 2026 年全国普通高等学校名单核对，区级及异地校区信息另据学校公开资料。证据见 docs/evidence/university-location-20261227.md",
+    "links": "逐项核验记录见 docs/evidence/university-links-20261227.json"
   },
   "rotation": {
     "poolSize": 35,
@@ -148,7 +151,11 @@
       "colorSource": "学校视觉识别系统（清华紫），由需求方预先确认",
       "colorCalibrated": true,
       "intro": "清华大学位于北京，在教育部第四轮学科评估中，机械工程学科获评 A+ 档。BCMR2026 全国第 1、BCSR2025 全国第 1、GRAS2026 机械工程中国内地第 1。",
-      "strengths": [],
+      "strengths": [
+        "摩擦学",
+        "制造工程",
+        "机械电子工程"
+      ],
       "links": [
         {
           "label": "学校官网",
@@ -159,11 +166,49 @@
           "url": "https://yz.tsinghua.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 1,
         "percentile": "前3%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://www.tsinghua.edu.cn/en/About/General_Information.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://www.me.tsinghua.edu.cn/bxjj/bxgk.htm",
+          "checkedAt": "2026-12-27",
+          "note": "机械系研究所名称取词"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第3号，学校标识码 4111010003，清华大学，所在地北京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第3号，学校标识码 4111010003，清华大学，所在地北京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.tsinghua.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://xsg.tsinghua.edu.cn/info/1005/1175.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -186,7 +231,11 @@
       "colorSource": "《北京理工大学章程》第四十六条：校徽主色调为绿色，辅助色为墨绿色和褐色。官方仅公布色名、未公布色值，此处取值为按章程描述近似方案，非官方色值。",
       "colorCalibrated": false,
       "intro": "北京理工大学位于北京，在教育部第四轮学科评估中，机械工程学科获评 A 档。BCMR2026 全国第 5、BCSR2025 全国第 2、GRAS2026 机械工程中国内地第 11。",
-      "strengths": [],
+      "strengths": [
+        "高效精密加工",
+        "微小型制造",
+        "激光微纳制造"
+      ],
       "links": [
         {
           "label": "学校官网",
@@ -197,11 +246,49 @@
           "url": "https://grd.bit.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 2,
         "percentile": "前3%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://english.bit.edu.cn/2024-05/29/c_969216.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文 Overview 页写明 Its motto（德以明理，学以精工；旧版译法 virtue to approach truth, knowledge to be profound）"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://me.bit.edu.cn/zsjy/bkszs2023/bkzyjs/b72c7059436548fdb5fa5c1267585f3a.htm",
+          "checkedAt": "2026-12-27",
+          "note": "学科介绍研究领域"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第7号，学校标识码 4111010007，北京理工大学，所在地北京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第7号，学校标识码 4111010007，北京理工大学，所在地北京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.bit.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.bit.edu.cn/xww/lgxb21/a107117.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -224,7 +311,11 @@
       "colorSource": "西安交通大学视觉形象识别系统 vi.xjtu.edu.cn「色彩规范」：校徽红色标准值 RGB(200,22,30)、蓝色标准值 RGB(0,78,151)、灰色标准值 RGB(220,220,221)。色值经百度百科「西安交通大学校徽」词条转录，未直接读取 VI 站色卡文件，且 tint/deep 为按主色推衍，故 colorCalibrated 记 false，建议人工按 VI 原件复核。",
       "colorCalibrated": false,
       "intro": "西安交通大学位于西安，在教育部第四轮学科评估中，机械工程学科获评 A 档。BCMR2026 全国第 4、BCSR2025 全国第 5、GRAS2026 机械工程中国内地第 3。",
-      "strengths": [],
+      "strengths": [
+        "太赫兹检测",
+        "检测机器人",
+        "金属成型"
+      ],
       "links": [
         {
           "label": "学校官网",
@@ -235,11 +326,49 @@
           "url": "https://yz.xjtu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 5,
         "percentile": "前3%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.xjtu.edu.cn/2026-03/25/c_1105002.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://mec.xjtu.edu.cn/info/1319/11906.htm",
+          "checkedAt": "2026-12-27",
+          "note": "学院系所公开研究方向"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2702号，学校标识码 4161010698，西安交通大学，所在地西安市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2702号，学校标识码 4161010698，西安交通大学，所在地西安市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.xjtu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://xxgk.xjtu.edu.cn/info/1079/7057.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -262,7 +391,11 @@
       "colorSource": "哈尔滨工业大学 VIS 视觉识别系统 A-4-01 色彩规范：哈工大蓝 CMYK C90 M73 Y14 K0 / HEX 005375 / PANTONE 2392C / RAL 5009。红色（庆典红）仅在特殊情况下使用，正常使用以哈工大蓝为主，故不作辅助色。",
       "colorCalibrated": true,
       "intro": "哈尔滨工业大学位于黑龙江·哈尔滨（另有威海、深圳校区），在教育部第四轮学科评估中，机械工程学科获评 A+ 档。BCSR2025 全国第 3、GRAS2026 机械工程中国内地第 2。",
-      "strengths": [],
+      "strengths": [
+        "机械制造及其自动化",
+        "机械电子工程",
+        "机械设计及理论"
+      ],
       "links": [
         {
           "label": "学校官网",
@@ -273,11 +406,49 @@
           "url": "https://yzb.hit.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 3,
         "percentile": "前3%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.hit.edu.cn/11938/list.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://yzb.hit.edu.cn/_upload/article/files/d2/ff/921823f74e689b31d2d9443ba9c1/12387a30-a632-4846-8a28-854d931fea8f.pdf#page=1",
+          "checkedAt": "2026-12-27",
+          "note": "机电工程学院机械学科方向"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第604号，学校标识码 4123010213，哈尔滨工业大学，所在地哈尔滨市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第604号，学校标识码 4123010213，哈尔滨工业大学，所在地哈尔滨市。 校区信息另见 https://computing.hit.edu.cn/11440/list.htm"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.hit.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://xxgk.hit.edu.cn/_upload/article/files/26/b0/aaf6d58f4c5d8d2dee465d117e04/860ec0df-dd3e-4694-adad-cf91a1ea5109.pdf#page=25",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -300,7 +471,11 @@
       "colorSource": "学校视觉识别系统（交大红），由需求方预先确认",
       "colorCalibrated": true,
       "intro": "上海交通大学位于上海，在教育部第四轮学科评估中，机械工程学科获评 A+ 档。BCMR2026 全国第 2、BCSR2025 全国第 6、GRAS2026 机械工程中国内地第 5。",
-      "strengths": [],
+      "strengths": [
+        "机械制造及自动化",
+        "机械设计及理论",
+        "机械电子工程"
+      ],
       "links": [
         {
           "label": "学校官网",
@@ -311,11 +486,49 @@
           "url": "https://yzb.sjtu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 6,
         "percentile": "前3%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.sjtu.edu.cn/about-us",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://me.sjtu.edu.cn/YanJS/upload/3-080200%20shuobo.pdf#page=1",
+          "checkedAt": "2026-12-27",
+          "note": "学科介绍二级学科"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第686号，学校标识码 4131010248，上海交通大学，所在地上海市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第686号，学校标识码 4131010248，上海交通大学，所在地上海市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.sjtu.edu.cn/resource/upload/202507/20250722_102005_957.pdf#page=2",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://gk.sjtu.edu.cn/Assets/userfiles/sys_eb538c1c-65ff-4e82-8e6a-a1ef01127fed/files/20201110/20201110211001934.pdf#page=5",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -338,7 +551,11 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "华中科技大学位于湖北·武汉，在教育部第四轮学科评估中，机械工程学科获评 A+ 档。BCSR2025 全国第 4、GRAS2026 机械工程中国内地第 8。",
-      "strengths": [],
+      "strengths": [
+        "机电系统动力学",
+        "振动噪声及其控制",
+        "现代设计方法学"
+      ],
       "links": [
         {
           "label": "学校官网",
@@ -349,11 +566,49 @@
           "url": "https://gszs.hust.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 4,
         "percentile": "前3%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://english.hust.edu.cn/info/1105/4544.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站写明 university motto（明德厚学，求是创新）"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://mse.hust.edu.cn/xygk/zzjg/jxkyejdw/jxsjyqcgcx.htm",
+          "checkedAt": "2026-12-27",
+          "note": "机械设计与汽车工程系研究方向"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1729号，学校标识码 4142010487，华中科技大学，所在地武汉市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1729号，学校标识码 4142010487，华中科技大学，所在地武汉市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.hust.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://hust.edu.cn/xxgk/xxzc.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -376,18 +631,60 @@
       "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
       "colorCalibrated": false,
       "intro": "南京航空航天大学位于江苏·南京，在教育部第四轮学科评估中，机械工程学科获评 A- 档。BCMR2026 全国第 8、BCSR2025 全国第 9、GRAS2026 机械工程中国内地第 14。",
-      "strengths": [],
+      "strengths": [
+        "特种能场精密制造",
+        "先进机械传动系统",
+        "智能制造系统与机器人"
+      ],
       "links": [
         {
           "label": "学校官网",
           "url": "https://www.nuaa.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 9,
         "percentile": "前7%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://arf2023.nuaa.edu.cn/18084/list.htm",
+          "checkedAt": "2026-12-23",
+          "note": "校方英文页写明 school motto（智周万物，道济天下）"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://cmee.nuaa.edu.cn/2672/list.htm",
+          "checkedAt": "2026-12-27",
+          "note": "学科简介六个方向摘选"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第756号，学校标识码 4132010287，南京航空航天大学，所在地南京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第756号，学校标识码 4132010287，南京航空航天大学，所在地南京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.nuaa.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 1 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://nuaa.edu.cn/2021/0308/c14599a237515/page.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -410,7 +707,11 @@
       "colorSource": "浙江大学视觉形象识别系统：标准色「求是蓝」RGB(0,63,136)=#003F88；主辅助色「创新红」RGB(176,31,36)=#B01F24（2015 年 9 月校务会审议通过）",
       "colorCalibrated": true,
       "intro": "浙江大学位于浙江·杭州，在教育部第四轮学科评估中，机械工程学科获评 A 档。BCMR2026 全国第 3、BCSR2025 全国第 8、GRAS2026 机械工程中国内地第 7。",
-      "strengths": [],
+      "strengths": [
+        "机械电子工程",
+        "机械设计及理论",
+        "机械制造及自动化"
+      ],
       "links": [
         {
           "label": "学校官网",
@@ -421,18 +722,56 @@
           "url": "https://yjsy.zju.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 8,
         "percentile": "前7%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://www.zju.edu.cn/english/mission_vision/list.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://atc.zju.edu.cn/about/detail-24.html",
+          "checkedAt": "2026-12-27",
+          "note": "学院二级学科授权点"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第928号，学校标识码 4133010335，浙江大学，所在地杭州市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第928号，学校标识码 4133010335，浙江大学，所在地杭州市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.zju.edu.cn/_upload/article/files/61/d0/004235af4bc4a6871686da300c7b/72e78896-c70d-4c9c-a622-dd5d73059244.pdf#page=2",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.zju.edu.cn/xx1/listm.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
       "id": "dlut",
       "name": "大连理工大学",
       "enName": "Dalian University of Technology",
-      "motto": "海纳百川、自强不息、厚德笃学、知行合一",
+      "motto": null,
       "mottoEn": "Be Diligent, Rigorous, Practical-Minded, and Creative",
       "location": "大连",
       "inRotation": true,
@@ -448,19 +787,62 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "大连理工大学位于大连，在教育部第四轮学科评估中，机械工程学科获评 A 档。BCSR2025 全国第 7、GRAS2026 机械工程中国内地第 9。",
-      "strengths": [],
+      "strengths": [
+        "高性能制造",
+        "精密与超精密加工",
+        "智能机电系统"
+      ],
       "links": [
         {
           "label": "学校官网",
           "url": "https://www.dlut.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 7,
         "percentile": "前7%",
         "year": 2025
-      }
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "http://scse.dlut.edu.cn/en/Introduction/About_us.htm",
+          "checkedAt": "2026-12-23",
+          "note": "校方英文学院页写明 university academic motto（勤奋、严谨、求实、创新）"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://me.dlut.edu.cn/info/1017/4837.htm",
+          "checkedAt": "2026-12-27",
+          "note": "学院明确列举的科研成果领域"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第421号，学校标识码 4121010141，大连理工大学，所在地大连市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第421号，学校标识码 4121010141，大连理工大学，所在地大连市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.dlut.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 1 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "unchecked",
+          "sourceUrl": "https://www.dlut.edu.cn/xxgk/dxwh/xf.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校级文化页将此语定为校风。原校训字段为大工精神。院系报道口径不同，正式校训待校级材料确认。"
+        }
+      },
+      "schoolCulture": "校风：团结、进取、求实、创新"
     },
     {
       "id": "cqu",
@@ -482,18 +864,60 @@
       "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
       "colorCalibrated": false,
       "intro": "重庆大学位于重庆，在教育部第四轮学科评估中，机械工程学科获评 A- 档。BCSR2025 全国第 10、GRAS2026 机械工程中国内地第 20。",
-      "strengths": [],
+      "strengths": [
+        "机械设计及理论",
+        "机械制造及其自动化",
+        "机械电子工程"
+      ],
       "links": [
         {
           "label": "学校官网",
           "url": "https://www.cqu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 10,
         "percentile": "前7%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://accu.cqu.edu.cn/info/1122/2165.htm",
+          "checkedAt": "2026-12-23",
+          "note": "校方英文学院页 School motto（耐劳苦、尚俭朴、勤学业、爱国家）"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://cme.cqu.edu.cn/__local/D/9C/39/8B9A848688D1F01B797B715C79F_5B3D4734_286D52.pdf#page=4",
+          "checkedAt": "2026-12-27",
+          "note": "学科涵盖的二级学科"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2299号，学校标识码 4150010611，重庆大学，所在地重庆市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2299号，学校标识码 4150010611，重庆大学，所在地重庆市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.cqu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 1 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://news.cqu.edu.cn/info/1007/871771.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -516,7 +940,11 @@
       "colorSource": "取自西北工业大学官网首页校名标识图 www.nwpu.edu.cn/images/logo2.png 逐像素实测主色 #0053A3（占比 85.3%），近似值；官方仅公布校徽标准色 CMYK（C100 M70，称「工大蓝」），未公布 HEX。",
       "colorCalibrated": false,
       "intro": "西北工业大学位于陕西·西安，在教育部第四轮学科评估中，机械工程学科获评 B+ 档。BCSR2025 全国第 11、GRAS2026 机械工程中国内地第 6。",
-      "strengths": [],
+      "strengths": [
+        "机械制造及其自动化",
+        "机械设计及理论",
+        "车辆工程"
+      ],
       "links": [
         {
           "label": "学校官网",
@@ -527,11 +955,49 @@
           "url": "https://yzb.nwpu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 11,
         "percentile": "前7%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.nwpu.edu.cn/EnglishNew/AboutNPU/MessagefromthePresident.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://jidian.nwpu.edu.cn/info/1015/1583.htm",
+          "checkedAt": "2026-12-27",
+          "note": "机械工程及自动化系学位授权方向"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2703号，学校标识码 4161010699，西北工业大学，所在地西安市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2703号，学校标识码 4161010699，西北工业大学，所在地西安市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.nwpu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://xxgk.nwpu.edu.cn/info/1051/1951.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -554,7 +1020,11 @@
       "colorSource": "《北京航空航天大学章程》第七十八条：校徽基础色调为「北航蓝」CMYK C100 M60 Y0 K0。官方未公布 RGB，HEX #0060A8 为 ICC 换算推算值。",
       "colorCalibrated": false,
       "intro": "北京航空航天大学位于北京，在教育部第四轮学科评估中，机械工程学科获评 A- 档。BCMR2026 全国第 8、BCSR2025 全国第 12、GRAS2026 机械工程中国内地第 4。",
-      "strengths": [],
+      "strengths": [
+        "机械制造及其自动化",
+        "机械电子工程",
+        "机械设计及理论"
+      ],
       "links": [
         {
           "label": "学校官网",
@@ -565,11 +1035,49 @@
           "url": "https://yzb.buaa.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 12,
         "percentile": "前7%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://ev.buaa.edu.cn/About/University_Motto___Spirit.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://is.buaa.edu.cn/gybh/jxkyjg/bj/jxgcjzdhxy.htm",
+          "checkedAt": "2026-12-27",
+          "note": "学院二级学科"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第6号，学校标识码 4111010006，北京航空航天大学，所在地北京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第6号，学校标识码 4111010006，北京航空航天大学，所在地北京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.buaa.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://buaa.edu.cn/info/1005/1003.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -592,7 +1100,11 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "湖南大学位于湖南·长沙，在教育部第四轮学科评估中，机械工程学科获评 A- 档。BCSR2025 全国第 14、GRAS2026 机械工程中国内地第 18。",
-      "strengths": [],
+      "strengths": [
+        "机械制造及其自动化",
+        "车辆工程",
+        "机械设计及理论"
+      ],
       "links": [
         {
           "label": "学校官网",
@@ -603,11 +1115,49 @@
           "url": "https://gra.hnu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 14,
         "percentile": "前7%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://www-en.hnu.edu.cn/info/1011/1999.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文 Introduction to Hunan University 引述校训「实事求是，敢为人先」"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://mve.hnu.edu.cn/hdjxyyzgcxy/xygk/xksz.htm",
+          "checkedAt": "2026-12-27",
+          "note": "学院学科设置中的授权点"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1864号，学校标识码 4143010532，湖南大学，所在地长沙市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1864号，学校标识码 4143010532，湖南大学，所在地长沙市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.hnu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.hnu.edu.cn/info/1096/1261.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -630,7 +1180,11 @@
       "colorSource": "天津大学视觉识别系统（北洋蓝），官方未公布标准色值，此处为近似取值。",
       "colorCalibrated": false,
       "intro": "天津大学位于天津，在教育部第四轮学科评估中，机械工程学科获评 A 档。BCSR2025 全国第 12、GRAS2026 机械工程中国内地第 10。",
-      "strengths": [],
+      "strengths": [
+        "机械制造及其自动化",
+        "机械电子工程",
+        "机械设计及理论"
+      ],
       "links": [
         {
           "label": "学校官网",
@@ -641,11 +1195,49 @@
           "url": "https://yzb.tju.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 12,
         "percentile": "前7%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.tju.edu.cn/About_TJU1/Visit.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://me.tju.edu.cn/info/2490/37751.htm",
+          "checkedAt": "2026-12-27",
+          "note": "博士点下设二级学科"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第94号，学校标识码 4112010056，天津大学，所在地天津市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第94号，学校标识码 4112010056，天津大学，所在地天津市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.tju.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.tju.edu.cn/info/1110/1567.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -668,7 +1260,11 @@
       "colorSource": "学校视觉识别系统（东南绿），由需求方预先确认",
       "colorCalibrated": true,
       "intro": "东南大学位于江苏·南京，在教育部第四轮学科评估中，机械工程学科获评 B+ 档。BCMR2026 全国第 6、BCSR2025 全国第 23、GRAS2026 机械工程中国内地第 23。",
-      "strengths": [],
+      "strengths": [
+        "机械制造及其自动化",
+        "机械电子工程",
+        "机械设计及理论"
+      ],
       "links": [
         {
           "label": "学校官网",
@@ -679,18 +1275,56 @@
           "url": "https://yzb.seu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 23,
         "percentile": "前12%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://cis.seu.edu.cn/hwenglish/2024/0629/c54341a495890/page.htm",
+          "checkedAt": "2026-12-23",
+          "note": "校方院系双语页对校训「止于至善」给出的 English meaning: Strive for Perfection"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://zsb.seu.edu.cn/4902/list.htm",
+          "checkedAt": "2026-12-27",
+          "note": "机械学院学科建设资料"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第755号，学校标识码 4132010286，东南大学，所在地南京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第755号，学校标识码 4132010286，东南大学，所在地南京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.seu.edu.cn/2/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.seu.edu.cn/p47320c47319/list.psp",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
       "id": "jlu",
       "name": "吉林大学",
       "enName": "Jilin University",
-      "motto": "求实创新，励志图强，艰苦创业",
+      "motto": "求实创新，励志图强",
       "mottoEn": null,
       "location": "吉林·长春",
       "inRotation": true,
@@ -706,18 +1340,60 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "吉林大学位于吉林·长春，在教育部第四轮学科评估中，机械工程学科获评 A- 档。BCMR2026 全国第 10、BCSR2025 全国第 17、GRAS2026 机械工程中国内地第 30。",
-      "strengths": [],
+      "strengths": [
+        "工程装备现代设计理论与方法",
+        "流体传动与自动操纵",
+        "无人驾驶工程车辆"
+      ],
       "links": [
         {
           "label": "学校官网",
           "url": "https://www.jlu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 17,
         "percentile": "前12%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "officially_absent",
+          "sourceUrl": "https://en.jlu.edu.cn/About_JLU/UNIVERSITY_LOGO.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站「University Motto」页未见英文文字（校训以图片呈现）"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://mae.jlu.edu.cn/info/1123/7465.htm",
+          "checkedAt": "2026-12-27",
+          "note": "机械设计及自动化系特色研究方向"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第535号，学校标识码 4122010183，吉林大学，所在地长春市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第535号，学校标识码 4122010183，吉林大学，所在地长春市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.jlu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 1 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.jlu.edu.cn/info/1214/24615.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -740,18 +1416,60 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "西南交通大学位于四川·成都，在教育部第四轮学科评估中，机械工程学科获评 B+ 档。BCSR2025 全国第 15、GRAS2026 机械工程中国内地第 15。",
-      "strengths": [],
+      "strengths": [
+        "机械制造及其自动化",
+        "机械电子工程",
+        "车辆工程"
+      ],
       "links": [
         {
           "label": "学校官网",
           "url": "https://www.swjtu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 15,
         "percentile": "前7%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.swjtu.edu.cn/list4.jsp?urltype=tree.TreeTempUrl&wbtreeid=1011",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://news.swjtu.edu.cn/info/1034/77145.htm",
+          "checkedAt": "2026-12-27",
+          "note": "学院副院长在校方报道中列出的二级学科"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2377号，学校标识码 4151010613，西南交通大学，所在地成都市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2377号，学校标识码 4151010613，西南交通大学，所在地成都市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.swjtu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 1 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://zlfz.swjtu.edu.cn/info/1056/1886.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -774,7 +1492,11 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "同济大学位于上海，在教育部第四轮学科评估中，机械工程学科获评 A- 档。BCSR2025 全国第 18、GRAS2026 机械工程中国内地第 13。",
-      "strengths": [],
+      "strengths": [
+        "机械设计及理论",
+        "现代制造技术",
+        "机械电子工程"
+      ],
       "links": [
         {
           "label": "学校官网",
@@ -785,11 +1507,49 @@
           "url": "https://yz.tongji.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 18,
         "percentile": "前12%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://law.tongji.edu.cn/EN/About_TJL/History_of_TJL.htm",
+          "checkedAt": "2026-12-23",
+          "note": "校方英文学院页引述同济大学校训「同舟共济」"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://mefaculty.tongji.edu.cn/info/1013/1003.htm",
+          "checkedAt": "2026-12-27",
+          "note": "取学院研究所名称"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第685号，学校标识码 4131010247，同济大学，所在地上海市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第685号，学校标识码 4131010247，同济大学，所在地上海市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.tongji.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.tongji.edu.cn/xxgk/xxzc.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -798,7 +1558,7 @@
       "enName": "Yanshan University",
       "motto": "厚德、博学、求是",
       "mottoEn": "Valuing Virtue, Pursuing Knowledge, and Seeking Truth",
-      "location": null,
+      "location": "河北·秦皇岛",
       "inRotation": true,
       "disciplineLevel": "A-",
       "qsRank": null,
@@ -807,18 +1567,60 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "燕山大学在教育部第四轮学科评估中，机械工程学科获评 A- 档。BCSR2025 全国第 16、GRAS2026 机械工程中国内地第 71。",
-      "strengths": [],
+      "strengths": [
+        "机械设计及理论",
+        "机械电子工程",
+        "机械制造及其自动化"
+      ],
       "links": [
         {
           "label": "学校官网",
           "url": "https://www.ysu.edu.cn/"
         }
       ],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「燕山大学」。依此补学校官网 https://www.ysu.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.ysu.edu.cn/xxgk/xxzc1.htm（原文：“第四十六条 校训为“厚德、博学、求是””）。依此补 motto；仅补上述字段，未据此推断其他字段。",
+      "notes": "brand 官方色值待人工核实补录。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「燕山大学」。依此补学校官网 https://www.ysu.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.ysu.edu.cn/xxgk/xxzc1.htm（原文：“第四十六条 校训为“厚德、博学、求是””）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 16,
         "percentile": "前7%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://english.ysu.edu.cn/info/1009/2919.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站引述燕山大学校训「厚德、博学、求是」"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://mec.ysu.edu.cn/info/1087/5156.htm",
+          "checkedAt": "2026-12-27",
+          "note": "机械工程重点学科表"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第172号，学校标识码 4113010216，燕山大学，所在地秦皇岛市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第172号，学校标识码 4113010216，燕山大学，所在地秦皇岛市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.ysu.edu.cn/index.htm",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 1 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.ysu.edu.cn/xxgk/xxzc1.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -841,22 +1643,64 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "中南大学位于湖南·长沙，在教育部第四轮学科评估中，机械工程学科获评 A- 档。BCSR2025 全国第 20、GRAS2026 机械工程中国内地第 20。",
-      "strengths": [],
+      "strengths": [
+        "数字装备与计算制造",
+        "信息器件制造技术与装备",
+        "车辆工程"
+      ],
       "links": [
         {
-          "label": "学校官网",
-          "url": "https://www.csu.edu.cn/"
+          "label": "学校英文官网",
+          "url": "https://en.csu.edu.cn/"
         },
         {
-          "label": "研究生院",
-          "url": "https://gra.csu.edu.cn/"
+          "label": "研究生复试录取办法（研招网）",
+          "url": "https://yz.chsi.com.cn/zsgs/fslq/detailall.action?schCode=10533"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 20,
         "percentile": "前12%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://xysm.csu.edu.cn/info/1226/8969.htm",
+          "checkedAt": "2026-12-23",
+          "note": "校方英文学院页引述中南大学校训「知行合一，经世致用」"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://bsh.csu.edu.cn/ldz/jxgc.htm",
+          "checkedAt": "2026-12-27",
+          "note": "博士后流动站所列博士点"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1865号，学校标识码 4143010533，中南大学，所在地长沙市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1865号，学校标识码 4143010533，中南大学，所在地长沙市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://en.csu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "已复核 2 个入口。逐项来源及访问结果见 docs/evidence/university-links-20261227.json。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.csu.edu.cn/info/1236/9967.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -879,25 +1723,67 @@
       "colorSource": "seed",
       "colorCalibrated": false,
       "intro": "合肥工业大学位于安徽·合肥，在教育部第四轮学科评估中，机械工程学科获评 B+ 档。BCMR2026 全国第 22、BCSR2025 全国第 24、GRAS2026 机械工程中国内地第 71。",
-      "strengths": [],
+      "strengths": [
+        "机械设计及理论",
+        "机械制造及其自动化",
+        "机械电子工程"
+      ],
       "links": [
         {
           "label": "学校官网",
           "url": "https://www.hfut.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 24,
         "percentile": "前12%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.hfut.edu.cn/ABOUT_HFUT/Profile.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://jxxy.hfut.edu.cn/xygk/xyjj.htm",
+          "checkedAt": "2026-12-27",
+          "note": "学院现有学科方向"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1041号，学校标识码 4134010359，合肥工业大学，所在地合肥市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1041号，学校标识码 4134010359，合肥工业大学，所在地合肥市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.hfut.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 1 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://news.hfut.edu.cn/info/1011/13883.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
       "id": "njust",
       "name": "南京理工大学",
       "enName": "Nanjing University of Science and Technology",
-      "motto": "团结 献身 求是 创新",
+      "motto": "进德修业，志道鼎新",
       "mottoEn": "Unity, Dedication, Truth and Innovation",
       "location": "江苏·南京",
       "inRotation": true,
@@ -913,18 +1799,60 @@
       "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
       "colorCalibrated": false,
       "intro": "南京理工大学位于江苏·南京，在教育部第四轮学科评估中，机械工程学科获评 B+ 档。BCMR2026 全国第 11、BCSR2025 全国第 26、GRAS2026 机械工程中国内地第 30。",
-      "strengths": [],
+      "strengths": [
+        "机械设计及理论",
+        "机械制造及其自动化",
+        "机械电子工程"
+      ],
       "links": [
         {
-          "label": "学校官网",
-          "url": "https://www.njust.edu.cn/"
+          "label": "本科招生信息网",
+          "url": "https://zsb.njust.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 26,
         "percentile": "前12%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://english.njust.edu.cn/_t21/main.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官网原文作 Innovationn（多一个 n），已校正拼写笔误"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://sie.njust.edu.cn/_upload/article/files/ac/06/50d9e020411ab5e4dab1c69c4d3a/28ad5eaf-0791-4ab8-8afc-b6cd5a4779f5.pdf#page=35",
+          "checkedAt": "2026-12-27",
+          "note": "学科培养方案覆盖方向"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第757号，学校标识码 4132010288，南京理工大学，所在地南京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第757号，学校标识码 4132010288，南京理工大学，所在地南京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://zsb.njust.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "已复核 1 个入口。逐项来源及访问结果见 docs/evidence/university-links-20261227.json。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://zsb.njust.edu.cn/NanLiGongZSB/detail?id=1278",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -947,18 +1875,60 @@
       "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
       "colorCalibrated": false,
       "intro": "武汉理工大学位于湖北·武汉，在教育部第四轮学科评估中，机械工程学科获评 B+ 档。BCMR2026 全国第 16、BCSR2025 全国第 30、GRAS2026 机械工程中国内地第 37。",
-      "strengths": [],
+      "strengths": [
+        "港口装卸机械产品研发",
+        "物流装备自动化及智能控制",
+        "物流仓储机械系统设计"
+      ],
       "links": [
         {
           "label": "学校官网",
           "url": "https://www.whut.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 30,
         "percentile": "前20%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "http://english.whut.edu.cn/pw",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文校长寄语写明 motto（厚德博学，追求卓越）"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://stle.whut.edu.cn/xkjs/xkjj/202109/t20210927_852640.shtml",
+          "checkedAt": "2026-12-27",
+          "note": "学科介绍列出的装备研发领域"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1736号，学校标识码 4142010497，武汉理工大学，所在地武汉市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1736号，学校标识码 4142010497，武汉理工大学，所在地武汉市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.whut.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 1 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.whut.edu.cn/xuexiaogaikuang/xxjj/",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -981,7 +1951,11 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "华南理工大学位于广东·广州，在教育部第四轮学科评估中，机械工程学科获评 A- 档。BCMR2026 全国第 7、BCSR2025 全国第 22、GRAS2026 机械工程中国内地第 23。",
-      "strengths": [],
+      "strengths": [
+        "高分子智能制造",
+        "精密装备与智能机器人",
+        "激光与增材制造"
+      ],
       "links": [
         {
           "label": "学校官网",
@@ -992,11 +1966,49 @@
           "url": "https://yz.scut.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 22,
         "percentile": "前12%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://www2.scut.edu.cn/jtxy_en/6477/list.htm",
+          "checkedAt": "2026-12-23",
+          "note": "校方英文学院页写明 Committed to SCUT motto（博学慎思，明辨笃行）"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://www2.scut.edu.cn/smae/20485/list.htm",
+          "checkedAt": "2026-12-27",
+          "note": "学院介绍中机械制造研究领域"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2013号，学校标识码 4144010561，华南理工大学，所在地广州市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2013号，学校标识码 4144010561，华南理工大学，所在地广州市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.scut.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.scut.edu.cn/new/9018/list.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -1005,7 +2017,7 @@
       "enName": "Zhejiang Sci-Tech University",
       "motto": "厚德致远、博学敦行",
       "mottoEn": null,
-      "location": null,
+      "location": "浙江·杭州",
       "inRotation": true,
       "disciplineLevel": "B",
       "qsRank": null,
@@ -1014,18 +2026,60 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "浙江理工大学在教育部第四轮学科评估中，机械工程学科获评 B 档。BCSR2025 全国第 28、GRAS2026 机械工程中国内地第 71。",
-      "strengths": [],
+      "strengths": [
+        "机械设计及理论",
+        "机械制造及其自动化",
+        "机械电子工程"
+      ],
       "links": [
         {
           "label": "学校官网",
           "url": "https://www.zstu.edu.cn/"
         }
       ],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「浙江理工大学」。依此补学校官网 https://www.zstu.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.zstu.edu.cn/xxgk/xxjj.htm（原文：“践行“厚德致远、博学敦行”的校训精神”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
+      "notes": "brand 官方色值待人工核实补录。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「浙江理工大学」。依此补学校官网 https://www.zstu.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.zstu.edu.cn/xxgk/xxjj.htm（原文：“践行“厚德致远、博学敦行”的校训精神”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 28,
         "percentile": "前20%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "officially_absent",
+          "sourceUrl": "https://admission.zstu.edu.cn/en/CollegeInfo/70",
+          "checkedAt": "2026-12-23",
+          "note": "英文招生站及校方英文页未见英文文字校训"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://gradschool.zstu.edu.cn/__local/4/8E/A4/DA5BE26AAE9D442C4150C52DA86_144B4599_10F758.pdf?e=.pdf#page=1",
+          "checkedAt": "2026-12-27",
+          "note": "机械学科培养方案"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第931号，学校标识码 4133010338，浙江理工大学，所在地杭州市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第931号，学校标识码 4133010338，浙江理工大学，所在地杭州市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.zstu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 1 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://news.zstu.edu.cn/info/1004/39571.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -1034,7 +2088,7 @@
       "enName": "Jiangsu University",
       "motto": "博学、求是、明德",
       "mottoEn": "Knowledge, Truth, and Virtue",
-      "location": null,
+      "location": "江苏·镇江",
       "inRotation": true,
       "disciplineLevel": "B+",
       "qsRank": null,
@@ -1043,18 +2097,60 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "江苏大学在教育部第四轮学科评估中，机械工程学科获评 B+ 档。BCSR2025 全国第 25、GRAS2026 机械工程中国内地第 30。",
-      "strengths": [],
+      "strengths": [
+        "微纳制造与机电一体化",
+        "激光先进制造技术",
+        "高效精密加工与成形技术"
+      ],
       "links": [
         {
-          "label": "学校官网",
-          "url": "https://www.ujs.edu.cn/"
+          "label": "研招网院校信息",
+          "url": "https://yz.chsi.com.cn/sch/schoolInfo--schId-368200.dhtml"
         }
       ],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「江苏大学欢迎您！」。依此补学校官网 https://www.ujs.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.ujs.edu.cn/xxgk/xxgk.htm（原文：“秉承“博学、求是、明德”校训”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
+      "notes": "brand 官方色值待人工核实补录。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「江苏大学欢迎您！」。依此补学校官网 https://www.ujs.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.ujs.edu.cn/xxgk/xxgk.htm（原文：“秉承“博学、求是、明德”校训”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 25,
         "percentile": "前12%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://eng.ujs.edu.cn/About_JSU/Message_from_the_President.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://sme.ujs.edu.cn/info/1622/40319.htm",
+          "checkedAt": "2026-12-27",
+          "note": "机械学科特色研究方向"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第766号，学校标识码 4132010299，江苏大学，所在地镇江市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第766号，学校标识码 4132010299，江苏大学，所在地镇江市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://yz.chsi.com.cn/sch/schoolInfo--schId-368200.dhtml",
+          "checkedAt": "2026-12-27",
+          "note": "已复核 1 个入口。逐项来源及访问结果见 docs/evidence/university-links-20261227.json。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://xsg.ujs.edu.cn/xsyg/xx.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -1077,18 +2173,60 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "东北大学位于辽宁·沈阳，在教育部第四轮学科评估中，机械工程学科获评 B+ 档。BCMR2026 全国第 12、BCSR2025 全国第 27、GRAS2026 机械工程中国内地第 23。",
-      "strengths": [],
+      "strengths": [
+        "机械制造及其自动化",
+        "机械设计及理论",
+        "机械电子工程"
+      ],
       "links": [
         {
           "label": "学校官网",
           "url": "https://www.neu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 27,
         "percentile": "前12%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://english.neu.edu.cn/About_NEU/University_Logo___University_Motto___University_.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方页写明现行校训为两句合并：Striving constantly for improvement + Behaving in conformity with truth"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://www.me.neu.edu.cn/2019/0404/c3197a92665/page.htm",
+          "checkedAt": "2026-12-27",
+          "note": "学院介绍中的二级学科"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第425号，学校标识码 4121010145，东北大学，所在地沈阳市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第425号，学校标识码 4121010145，东北大学，所在地沈阳市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.neu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 1 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://neu.edu.cn/xygk/xxzc/dbdxzc.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -1111,18 +2249,60 @@
       "colorSource": "seed",
       "colorCalibrated": false,
       "intro": "广东工业大学位于广东·广州，在教育部第四轮学科评估中，机械工程学科获评 B+ 档。BCSR2025 全国第 19、GRAS2026 机械工程中国内地第 30。",
-      "strengths": [],
+      "strengths": [
+        "机械电子工程",
+        "机械制造及其自动化",
+        "机械设计及理论"
+      ],
       "links": [
         {
           "label": "学校官网",
           "url": "https://www.gdut.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 19,
         "percentile": "前12%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "officially_absent",
+          "sourceUrl": "https://english.gdut.edu.cn/",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站及院系英文页未见校级英文校训；管理学院页所述为该院院训"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://yjs.gdut.edu.cn/2023xueshuopeiyangfangan0915-gengxinmulu.pdf#page=6",
+          "checkedAt": "2026-12-27",
+          "note": "学术型硕士培养方案覆盖方向"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2043号，学校标识码 4144011845，广东工业大学，所在地广州市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2043号，学校标识码 4144011845，广东工业大学，所在地广州市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.gdut.edu.cn/index.htm",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 1 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://xxgk.gdut.edu.cn/__local/6/EE/2B/6D64DDF8C89AB6FC9FF71C9E3D7_0DDC9DCB_61892.pdf#page=1",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -1131,7 +2311,7 @@
       "enName": "Zhejiang University of Technology",
       "motto": "厚德健行",
       "mottoEn": "Practice, Creation, Enlightening Virtue, Refining Man",
-      "location": null,
+      "location": "浙江·杭州",
       "inRotation": true,
       "disciplineLevel": "B+",
       "qsRank": null,
@@ -1140,18 +2320,60 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "浙江工业大学在教育部第四轮学科评估中，机械工程学科获评 B+ 档。BCMR2026 全国第 14、BCSR2025 全国第 32、GRAS2026 机械工程中国内地第 71。",
-      "strengths": [],
+      "strengths": [
+        "机电液一体化",
+        "智能制造",
+        "精密加工"
+      ],
       "links": [
         {
           "label": "学校官网",
           "url": "https://www.zjut.edu.cn/"
         }
       ],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「浙江工业大学」。依此补学校官网 https://www.zjut.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.zjut.edu.cn/4471/list.htm（原文：“秉承“厚德健行”的校训”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
+      "notes": "brand 官方色值待人工核实补录。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「浙江工业大学」。依此补学校官网 https://www.zjut.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.zjut.edu.cn/4471/list.htm（原文：“秉承“厚德健行”的校训”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 32,
         "percentile": "前20%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "http://gjxy.zjut.edu.cn/lxgd/en/menu/colleges.html",
+          "checkedAt": "2026-12-23",
+          "note": "校方英文学院页写明 motto"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://homepage.zjut.edu.cn/tdp/",
+          "checkedAt": "2026-12-27",
+          "note": "机械学院教师主页研究方向"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第930号，学校标识码 4133010337，浙江工业大学，所在地杭州市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第930号，学校标识码 4133010337，浙江工业大学，所在地杭州市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.zjut.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 1 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://info.zjut.edu.cn/zjutinfo/UploadFile/2021/9/24/2020zc.pdf#page=2",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -1174,7 +2396,11 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "山东大学位于山东·济南，在教育部第四轮学科评估中，机械工程学科获评 B+ 档。BCSR2025 全国第 29、GRAS2026 机械工程中国内地第 20。",
-      "strengths": [],
+      "strengths": [
+        "机械制造及其自动化",
+        "机械电子工程",
+        "机械设计及理论"
+      ],
       "links": [
         {
           "label": "学校官网",
@@ -1185,11 +2411,49 @@
           "url": "https://yz.sdu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 29,
         "percentile": "前20%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://www.en.sdu.edu.cn/About_SDU/Introduction.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://mech.sdu.edu.cn/xygk/xyjj.htm",
+          "checkedAt": "2026-12-27",
+          "note": "机械学院重点学科"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1375号，学校标识码 4137010422，山东大学，所在地济南市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1375号，学校标识码 4137010422，山东大学，所在地济南市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.sdu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.sdu.edu.cn/sdgk/sdzc.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -1212,18 +2476,60 @@
       "colorSource": "《北京科技大学视觉形象识别系统管理办法（试行）》（校发〔2024〕38 号，vi.ustb.edu.cn/wzgg/index.htm）第八条：学校标准色为「科技蓝」C100 M70 Y20 K0、「钢铁红」C10 M100 Y100 K30、「金属灰」C0 M0 Y0 K30。官方仅公布 CMYK，primary/secondary 为标准 CMYK→RGB 换算值（#004DCC / #A10000），非官方 HEX；tint/deep 为按主色推衍，待人工按 VI 原件复核。",
       "colorCalibrated": false,
       "intro": "北京科技大学位于北京，在教育部第四轮学科评估中，机械工程学科获评 B+ 档。BCMR2026 全国第 15、BCSR2025 全国第 33、GRAS2026 机械工程中国内地第 30。",
-      "strengths": [],
+      "strengths": [
+        "超精密测量与加工",
+        "制造装备可靠性",
+        "多轴联动机床设计与制造"
+      ],
       "links": [
         {
           "label": "学校官网",
           "url": "https://www.ustb.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 33,
         "percentile": "前20%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.ustb.edu.cn/About.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://me.ustb.edu.cn/jgsz/jxzzjzdhx/index.htm",
+          "checkedAt": "2026-12-27",
+          "note": "机械制造及自动化系研究领域"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第8号，学校标识码 4111010008，北京科技大学，所在地北京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第8号，学校标识码 4111010008，北京科技大学，所在地北京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.ustb.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 1 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.ustb.edu.cn/xxgk/dxzc/5648.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -1246,18 +2552,60 @@
       "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
       "colorCalibrated": false,
       "intro": "上海大学位于上海，在教育部第四轮学科评估中，机械工程学科获评 B+ 档。BCMR2026 全国第 30、BCSR2025 全国第 35、GRAS2026 机械工程中国内地第 16。",
-      "strengths": [],
+      "strengths": [
+        "机械制造及其自动化",
+        "机械电子工程",
+        "机械设计及理论"
+      ],
       "links": [
         {
           "label": "学校官网",
           "url": "https://www.shu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 35,
         "percentile": "前20%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://mgi.shu.edu.cn/info/1012/23858.htm",
+          "checkedAt": "2026-12-23",
+          "note": "校方英文学院页写明 Guided by its motto；另见 en.shu.edu.cn Vision & Mission 两条完整校训译文"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://auto.shu.edu.cn/2025PYFA_boshijixiegongcheng.pdf#page=1",
+          "checkedAt": "2026-12-27",
+          "note": "机械工程学科介绍"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第706号，学校标识码 4131010280，上海大学，所在地上海市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第706号，学校标识码 4131010280，上海大学，所在地上海市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.shu.edu.cn/index.htm",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 1 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://ece.shu.edu.cn/__local/C/D3/19/F458E13C57214210D2714CE0366_60F0DCAA_335A0.pdf#page=1",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -1280,7 +2628,11 @@
       "colorSource": "北京交通大学官网标准色 C100 M85 Y0 K5 / R0 G54 B144 = #003690（bjtu.edu.cn/xxgk/xxbz/index.htm），由需求方预先确认",
       "colorCalibrated": true,
       "intro": "北京交通大学位于北京，在教育部第四轮学科评估中，机械工程学科获评 B+ 档。BCMR2026 全国第 13、BCSR2025 全国第 37、GRAS2026 机械工程中国内地第 30。",
-      "strengths": [],
+      "strengths": [
+        "机械制造及其自动化",
+        "机械电子工程",
+        "机械设计及理论"
+      ],
       "links": [
         {
           "label": "学校官网",
@@ -1291,11 +2643,49 @@
           "url": "https://gs.bjtu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 37,
         "percentile": "前20%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.bjtu.edu.cn/AboutBJTU_20161201183113092917/xxjj_20161201183113092917/index.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://mece.bjtu.edu.cn/media/attachments/2022/09/20220915110807_42.pdf#page=1",
+          "checkedAt": "2026-12-27",
+          "note": "机械工程一级学科下设方向"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第4号，学校标识码 4111010004，北京交通大学，所在地北京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第4号，学校标识码 4111010004，北京交通大学，所在地北京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.bjtu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://news.bjtu.edu.cn/info/1003/19346.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -1318,7 +2708,11 @@
       "colorSource": "北京工业大学视觉形象识别系统「工大蓝」：官方公布色值为 CMYK（C100 M10 Y20 K0），出处见学校官网「工大标识」页 www.bjut.edu.cn/dxwh/gdbs1.htm（该页亦载明校徽基本色命名为「工大蓝」、定义来自印刷色定量）。primary 由该 CMYK 换算，secondary / tint / deep 按主色推衍；官方未公布 HEX，本轮亦未做视觉比对，属近似值。",
       "colorCalibrated": false,
       "intro": "北京工业大学位于北京，在教育部第四轮学科评估中，机械工程学科获评 B+ 档。BCMR2026 全国第 18、BCSR2025 全国第 42、GRAS2026 机械工程中国内地第 23。",
-      "strengths": [],
+      "strengths": [
+        "机械制造及其自动化",
+        "机械设计及理论",
+        "机械电子工程"
+      ],
       "links": [
         {
           "label": "学校官网",
@@ -1329,11 +2723,49 @@
           "url": "https://yanzhao.bjut.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 42,
         "percentile": "前20%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://english.bjut.edu.cn/info/1067/8475.htm",
+          "checkedAt": "2026-12-23",
+          "note": "校长英文致辞中对校训「不息为体，日新为道」的官方表述"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://yanzhao.bjut.edu.cn/info/1070/15363.htm",
+          "checkedAt": "2026-12-27",
+          "note": "机械硕士学位点下设方向"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第5号，学校标识码 4111010005，北京工业大学，所在地北京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第5号，学校标识码 4111010005，北京工业大学，所在地北京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.bjut.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://xxgk.bjut.edu.cn/info/1008/1591.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -1356,7 +2788,11 @@
       "colorSource": "哈尔滨工程大学官网 www.hrbeu.edu.cn 主视觉与样式表（css/style.css）实际用色：主色 #0051A3、深色 #0A3F79、浅色 #E1E9F4；官网标识图片实测同源色 #00429B。官方未公布标准色 HEX，《哈尔滨工程大学章程》第七十四条仅公布校旗蓝色色谱 C100 M98 Y17 K0，故本文件所填为近似值。",
       "colorCalibrated": false,
       "intro": "哈尔滨工程大学位于黑龙江·哈尔滨，在教育部第四轮学科评估中，机械工程学科获评 B 档。BCSR2025 全国第 41、GRAS2026 机械工程中国内地第 23。",
-      "strengths": [],
+      "strengths": [
+        "智能制造技术与工程",
+        "舰船特辅技术与装备",
+        "深海智能作业技术"
+      ],
       "links": [
         {
           "label": "学校官网",
@@ -1367,11 +2803,49 @@
           "url": "https://yzb.hrbeu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 41,
         "percentile": "前20%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://english.hrbeu.edu.cn/info/1103/3598.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站70周年报道引述的校训译文"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://meec.hrbeu.edu.cn/12724/list.htm",
+          "checkedAt": "2026-12-27",
+          "note": "学院科研方向"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第606号，学校标识码 4123010217，哈尔滨工程大学，所在地哈尔滨市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第606号，学校标识码 4123010217，哈尔滨工程大学，所在地哈尔滨市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.hrbeu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://lg.hrbeu.edu.cn/qlhq/2024/1111/c13945a332012/page.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     }
   ]

@@ -587,6 +587,7 @@ function readJson<T>(filePath: string, fallback: T): T {
 
 export class StoreService {
   private readonly dir: string
+  private packagedCatalog?: DisciplineCatalog
 
   constructor() {
     this.dir = path.join(app.getPath('userData'), 'data')
@@ -808,9 +809,14 @@ export class StoreService {
 
     // 闸门③：库里含有「种子没有、用户也没打 userAdded 标」的条目 → 那是用户自己写的库，不动
     const seedIds = new Set(seed.universities.map((u) => u.id))
-    if (!this.isLibraryOverwritableBySeed(userLib.universities, seedIds)) return null
+    // 测绘旧种子的 ecust 对应东华理工，仅匹配该专业的原校名。
+    const previous = code === '0816' ? userLib.universities.map(u =>
+      !u.userAdded && u.id === 'ecust' && u.name === '东华理工大学' ? { ...u, id: 'ecut' } : u
+    ) : userLib.universities
+    if (new Set(previous.map(u => u.id)).size !== previous.length) return null
+    if (!this.isLibraryOverwritableBySeed(previous, seedIds)) return null
 
-    const merged = mergeUserAddedUniversities(seed.universities, userLib.universities)
+    const merged = mergeUserAddedUniversities(seed.universities, previous)
     // 兜底色沿用用户库里既有的值（用户可能通过 uni:importFile 导入过自定义兜底色）
     const rotation = computeRotation(merged, userLib.rotation?.fallbackBrand)
     const next: UniversityLibrary = {
@@ -819,6 +825,18 @@ export class StoreService {
       rotation,
       // stripTransientFields：deletable 是 ui 层注入的瞬态字段，绝不能随覆盖写进磁盘
       universities: merged.map(stripTransientFields)
+    }
+    if (previous.some((u, i) => u.id !== userLib.universities[i].id)) {
+      const state = this.readUniversityState(code)
+      if (state.pin.universityId === 'ecust') state.pin.universityId = 'ecut'
+      for (const photo of state.photos) if (photo.universityId === 'ecust') photo.universityId = 'ecut'
+      for (const index of [state.photoIndex, state.lastPhotoAttemptOn]) {
+        if ('ecust' in index) {
+          index.ecut ??= index.ecust
+          delete index.ecust
+        }
+      }
+      this.writeUniversityState(state, code)
     }
     writeJsonAtomic(this.disciplineWritePath('universities', code), next)
     console.info(
@@ -1112,9 +1130,16 @@ export class StoreService {
    */
   readDisciplineCatalog(): DisciplineCatalog {
     try {
+      // 仅缓存只读的 asar 内置目录。开发目录和磁盘回退始终重读。
+      if (this.packagedCatalog) return structuredClone(this.packagedCatalog)
       const seedPath = getSeedPath('disciplines.json')
       if (!fs.existsSync(seedPath)) return normalizeDisciplineCatalog(null)
-      return normalizeDisciplineCatalog(JSON.parse(fs.readFileSync(seedPath, 'utf-8')) as unknown)
+      const catalog = normalizeDisciplineCatalog(JSON.parse(fs.readFileSync(seedPath, 'utf-8')) as unknown)
+      if (app.isPackaged && app.getAppPath().endsWith('.asar') &&
+          seedPath === path.join(app.getAppPath(), 'dist', 'disciplines.json')) {
+        this.packagedCatalog = structuredClone(catalog)
+      }
+      return catalog
     } catch {
       return normalizeDisciplineCatalog(null)
     }

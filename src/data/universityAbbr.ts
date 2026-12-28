@@ -110,6 +110,7 @@ export const UNIVERSITY_ABBR: Record<string, string> = {
   ctgu: 'CTGU', // 三峡大学
   cuc: 'CUC', // 中国传媒大学
   ecjtu: 'ECJTU', // 华东交通大学
+  ecut: 'ECUT', // 东华理工大学
   ecust: 'ECUST', // 华东理工大学
   fjnu: 'FNU', // 福建师范大学
   fzu: 'FZU', // 福州大学

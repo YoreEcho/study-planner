@@ -1,0 +1,3672 @@
+{
+  "generatedAt": "2026-12-28T04:43:03.424Z",
+  "catalogVersion": "2026.12-r1",
+  "snapshotDate": "2026-12-25",
+  "scope": "2022 研究生教育学科专业目录中的 07 理学、08 工学，以及交叉学科中已启用的 1401/1404/1405/1406；共 56 个一级学科。不包含专业学位类别、目录外 annually-approved programs, or 1402/1403/1407.",
+  "totals": {
+    "disciplines": 56,
+    "withLibrary": 9,
+    "withoutLibrary": 47,
+    "universitiesInExistingLibraries": 315,
+    "universityCount": 315,
+    "fieldDirectionCount": 54,
+    "unverifiedRecords": 152,
+    "emptyStrengths": 0,
+    "emptyLinks": 0,
+    "missingMotto": 10,
+    "missingEnName": 0,
+    "missingBrand": 21,
+    "incompleteBrand": 182,
+    "colorSourceEmpty": 143,
+    "colorUncalibrated": 259,
+    "missingDisciplineLevel": 85,
+    "missingQsRank": 200,
+    "missingRuankeRank": 38
+  },
+  "fieldStatus": {
+    "schemaVersion": 1,
+    "asOf": "2026-12-28",
+    "trackedFields": [
+      {
+        "key": "name",
+        "label": "学校名称",
+        "tier": "required",
+        "valueRule": "name 为非空字符串"
+      },
+      {
+        "key": "location",
+        "label": "所在省市",
+        "tier": "required",
+        "valueRule": "location 为非空字符串"
+      },
+      {
+        "key": "links",
+        "label": "官网 / 官方确认链接",
+        "tier": "required",
+        "valueRule": "links 至少含 1 条 url 非空的链接记录"
+      },
+      {
+        "key": "enName",
+        "label": "官方英文名",
+        "tier": "important",
+        "valueRule": "enName 为非空字符串"
+      },
+      {
+        "key": "motto",
+        "label": "官方现行校训",
+        "tier": "important",
+        "valueRule": "motto 为非空字符串；null/空串为 missing"
+      },
+      {
+        "key": "strengths",
+        "label": "学科优势方向",
+        "tier": "important",
+        "valueRule": "strengths 至少含 1 条非空字符串"
+      },
+      {
+        "key": "disciplineLevel",
+        "label": "学科评估 / 建设层级",
+        "tier": "important",
+        "valueRule": "disciplineLevel 为非空字符串"
+      },
+      {
+        "key": "ruanke",
+        "label": "软科最好学科排名",
+        "tier": "important",
+        "valueRule": "ruanke.rank 为有限数字；未上榜或 null 为 missing"
+      },
+      {
+        "key": "mottoEn",
+        "label": "官方英文校训",
+        "tier": "enhanced",
+        "valueRule": "mottoEn 为非空字符串；官方英文站未刊载为 missing（由 evidence 判 officially_absent）"
+      },
+      {
+        "key": "qsRank",
+        "label": "QS 学科排名（名次或区间）",
+        "tier": "enhanced",
+        "valueRule": "qsRank 为有限数字，或 qsRankBand 为非空字符串"
+      },
+      {
+        "key": "brand",
+        "label": "品牌四色（含色值来源）",
+        "tier": "enhanced",
+        "valueRule": "brand 非空且 primary/secondary/tint/deep 四色均为非空字符串为 complete；缺色为 partial；null 为 missing"
+      },
+      {
+        "key": "colorSource",
+        "label": "品牌色来源说明",
+        "tier": "enhanced",
+        "valueRule": "colorSource 为非空字符串"
+      },
+      {
+        "key": "intro",
+        "label": "学校简介",
+        "tier": "enhanced",
+        "valueRule": "intro 为非空字符串"
+      }
+    ],
+    "totals": {
+      "universityCount": 315,
+      "totalSlots": 4095,
+      "byState": {
+        "verified": 1838,
+        "officially_absent": 46,
+        "unchecked": 2211
+      },
+      "byTier": {
+        "required": {
+          "total": 945,
+          "verified": 945,
+          "officially_absent": 0,
+          "unchecked": 0
+        },
+        "important": {
+          "total": 1575,
+          "verified": 620,
+          "officially_absent": 4,
+          "unchecked": 951
+        },
+        "enhanced": {
+          "total": 1575,
+          "verified": 273,
+          "officially_absent": 42,
+          "unchecked": 1260
+        }
+      },
+      "byField": [
+        {
+          "field": "name",
+          "label": "学校名称",
+          "tier": "required",
+          "total": 315,
+          "verified": 315,
+          "officially_absent": 0,
+          "unchecked": 0,
+          "valueComplete": 315,
+          "valuePartial": 0,
+          "valueMissing": 0
+        },
+        {
+          "field": "location",
+          "label": "所在省市",
+          "tier": "required",
+          "total": 315,
+          "verified": 315,
+          "officially_absent": 0,
+          "unchecked": 0,
+          "valueComplete": 315,
+          "valuePartial": 0,
+          "valueMissing": 0
+        },
+        {
+          "field": "links",
+          "label": "官网 / 官方确认链接",
+          "tier": "required",
+          "total": 315,
+          "verified": 315,
+          "officially_absent": 0,
+          "unchecked": 0,
+          "valueComplete": 315,
+          "valuePartial": 0,
+          "valueMissing": 0
+        },
+        {
+          "field": "enName",
+          "label": "官方英文名",
+          "tier": "important",
+          "total": 315,
+          "verified": 0,
+          "officially_absent": 0,
+          "unchecked": 315,
+          "valueComplete": 315,
+          "valuePartial": 0,
+          "valueMissing": 0
+        },
+        {
+          "field": "motto",
+          "label": "官方现行校训",
+          "tier": "important",
+          "total": 315,
+          "verified": 305,
+          "officially_absent": 4,
+          "unchecked": 6,
+          "valueComplete": 305,
+          "valuePartial": 0,
+          "valueMissing": 10
+        },
+        {
+          "field": "strengths",
+          "label": "学科优势方向",
+          "tier": "important",
+          "total": 315,
+          "verified": 315,
+          "officially_absent": 0,
+          "unchecked": 0,
+          "valueComplete": 315,
+          "valuePartial": 0,
+          "valueMissing": 0
+        },
+        {
+          "field": "disciplineLevel",
+          "label": "学科评估 / 建设层级",
+          "tier": "important",
+          "total": 315,
+          "verified": 0,
+          "officially_absent": 0,
+          "unchecked": 315,
+          "valueComplete": 230,
+          "valuePartial": 0,
+          "valueMissing": 85
+        },
+        {
+          "field": "ruanke",
+          "label": "软科最好学科排名",
+          "tier": "important",
+          "total": 315,
+          "verified": 0,
+          "officially_absent": 0,
+          "unchecked": 315,
+          "valueComplete": 277,
+          "valuePartial": 0,
+          "valueMissing": 38
+        },
+        {
+          "field": "mottoEn",
+          "label": "官方英文校训",
+          "tier": "enhanced",
+          "total": 315,
+          "verified": 273,
+          "officially_absent": 42,
+          "unchecked": 0,
+          "valueComplete": 273,
+          "valuePartial": 0,
+          "valueMissing": 42
+        },
+        {
+          "field": "qsRank",
+          "label": "QS 学科排名（名次或区间）",
+          "tier": "enhanced",
+          "total": 315,
+          "verified": 0,
+          "officially_absent": 0,
+          "unchecked": 315,
+          "valueComplete": 115,
+          "valuePartial": 0,
+          "valueMissing": 200
+        },
+        {
+          "field": "brand",
+          "label": "品牌四色（含色值来源）",
+          "tier": "enhanced",
+          "total": 315,
+          "verified": 0,
+          "officially_absent": 0,
+          "unchecked": 315,
+          "valueComplete": 112,
+          "valuePartial": 1,
+          "valueMissing": 202
+        },
+        {
+          "field": "colorSource",
+          "label": "品牌色来源说明",
+          "tier": "enhanced",
+          "total": 315,
+          "verified": 0,
+          "officially_absent": 0,
+          "unchecked": 315,
+          "valueComplete": 172,
+          "valuePartial": 0,
+          "valueMissing": 143
+        },
+        {
+          "field": "intro",
+          "label": "学校简介",
+          "tier": "enhanced",
+          "total": 315,
+          "verified": 0,
+          "officially_absent": 0,
+          "unchecked": 315,
+          "valueComplete": 315,
+          "valuePartial": 0,
+          "valueMissing": 0
+        }
+      ],
+      "recordsWithNoProvenance": 0,
+      "recordsFullyUnchecked": 0,
+      "integrityIssueCount": 0
+    },
+    "issueCount": 0,
+    "issues": []
+  },
+  "rows": [
+    {
+      "code": "0810",
+      "name": "信息与通信工程",
+      "majorName": "通信工程",
+      "majorCode": "080703",
+      "hasLibrary": true,
+      "universityCount": 35,
+      "staticDirectionCount": 6,
+      "updateCount": 11,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": true,
+      "hasMajorMapping": true,
+      "audit": {
+        "universityCount": 35,
+        "fieldDirectionCount": 6,
+        "sourceMissingKeys": [],
+        "topLevelNonEmpty": {
+          "version": true,
+          "updatedAt": true,
+          "source": true,
+          "fieldNotes": true,
+          "displayRules": true,
+          "scope": true,
+          "discipline": true
+        },
+        "unverifiedRecords": 30,
+        "emptyStrengths": 0,
+        "emptyLinks": 0,
+        "missingMotto": 2,
+        "missingEnName": 0,
+        "missingBrand": 0,
+        "incompleteBrand": 16,
+        "colorSourceEmpty": 7,
+        "colorUncalibrated": 25,
+        "missingDisciplineLevel": 1,
+        "missingQsRank": 16,
+        "missingRuankeRank": 6,
+        "fieldStatus": {
+          "universityCount": 35,
+          "totalSlots": 455,
+          "byState": {
+            "verified": 207,
+            "officially_absent": 2,
+            "unchecked": 246
+          },
+          "byTier": {
+            "required": {
+              "total": 105,
+              "verified": 105,
+              "officially_absent": 0,
+              "unchecked": 0
+            },
+            "important": {
+              "total": 175,
+              "verified": 68,
+              "officially_absent": 1,
+              "unchecked": 106
+            },
+            "enhanced": {
+              "total": 175,
+              "verified": 34,
+              "officially_absent": 1,
+              "unchecked": 140
+            }
+          },
+          "byField": [
+            {
+              "field": "name",
+              "label": "学校名称",
+              "tier": "required",
+              "total": 35,
+              "verified": 35,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "location",
+              "label": "所在省市",
+              "tier": "required",
+              "total": 35,
+              "verified": 35,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "links",
+              "label": "官网 / 官方确认链接",
+              "tier": "required",
+              "total": 35,
+              "verified": 35,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "enName",
+              "label": "官方英文名",
+              "tier": "important",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "motto",
+              "label": "官方现行校训",
+              "tier": "important",
+              "total": 35,
+              "verified": 33,
+              "officially_absent": 1,
+              "unchecked": 1,
+              "valueComplete": 33,
+              "valuePartial": 0,
+              "valueMissing": 2
+            },
+            {
+              "field": "strengths",
+              "label": "学科优势方向",
+              "tier": "important",
+              "total": 35,
+              "verified": 35,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "disciplineLevel",
+              "label": "学科评估 / 建设层级",
+              "tier": "important",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 34,
+              "valuePartial": 0,
+              "valueMissing": 1
+            },
+            {
+              "field": "ruanke",
+              "label": "软科最好学科排名",
+              "tier": "important",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 29,
+              "valuePartial": 0,
+              "valueMissing": 6
+            },
+            {
+              "field": "mottoEn",
+              "label": "官方英文校训",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 34,
+              "officially_absent": 1,
+              "unchecked": 0,
+              "valueComplete": 34,
+              "valuePartial": 0,
+              "valueMissing": 1
+            },
+            {
+              "field": "qsRank",
+              "label": "QS 学科排名（名次或区间）",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 19,
+              "valuePartial": 0,
+              "valueMissing": 16
+            },
+            {
+              "field": "brand",
+              "label": "品牌四色（含色值来源）",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 19,
+              "valuePartial": 1,
+              "valueMissing": 15
+            },
+            {
+              "field": "colorSource",
+              "label": "品牌色来源说明",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 28,
+              "valuePartial": 0,
+              "valueMissing": 7
+            },
+            {
+              "field": "intro",
+              "label": "学校简介",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            }
+          ],
+          "recordsWithNoProvenance": 0,
+          "recordsFullyUnchecked": 0,
+          "integrityIssueCount": 0
+        },
+        "fieldStatusIssues": []
+      },
+      "gaps": [
+        "30 校含待核实/占位文字",
+        "2 校校训为空",
+        "16 校品牌色四色不全",
+        "7 校缺色值来源",
+        "1 校学科评估为空",
+        "6 校无软科名次",
+        "16 校无 QS 名次"
+      ]
+    },
+    {
+      "code": "0812",
+      "name": "计算机科学与技术",
+      "majorName": "计算机科学与技术",
+      "majorCode": "080901",
+      "hasLibrary": true,
+      "universityCount": 35,
+      "staticDirectionCount": 6,
+      "updateCount": 11,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": true,
+      "hasMajorMapping": true,
+      "audit": {
+        "universityCount": 35,
+        "fieldDirectionCount": 6,
+        "sourceMissingKeys": [],
+        "topLevelNonEmpty": {
+          "version": true,
+          "updatedAt": true,
+          "source": true,
+          "fieldNotes": true,
+          "displayRules": true,
+          "scope": true,
+          "discipline": true
+        },
+        "unverifiedRecords": 29,
+        "emptyStrengths": 0,
+        "emptyLinks": 0,
+        "missingMotto": 2,
+        "missingEnName": 0,
+        "missingBrand": 0,
+        "incompleteBrand": 20,
+        "colorSourceEmpty": 16,
+        "colorUncalibrated": 27,
+        "missingDisciplineLevel": 2,
+        "missingQsRank": 18,
+        "missingRuankeRank": 9,
+        "fieldStatus": {
+          "universityCount": 35,
+          "totalSlots": 455,
+          "byState": {
+            "verified": 204,
+            "officially_absent": 5,
+            "unchecked": 246
+          },
+          "byTier": {
+            "required": {
+              "total": 105,
+              "verified": 105,
+              "officially_absent": 0,
+              "unchecked": 0
+            },
+            "important": {
+              "total": 175,
+              "verified": 68,
+              "officially_absent": 1,
+              "unchecked": 106
+            },
+            "enhanced": {
+              "total": 175,
+              "verified": 31,
+              "officially_absent": 4,
+              "unchecked": 140
+            }
+          },
+          "byField": [
+            {
+              "field": "name",
+              "label": "学校名称",
+              "tier": "required",
+              "total": 35,
+              "verified": 35,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "location",
+              "label": "所在省市",
+              "tier": "required",
+              "total": 35,
+              "verified": 35,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "links",
+              "label": "官网 / 官方确认链接",
+              "tier": "required",
+              "total": 35,
+              "verified": 35,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "enName",
+              "label": "官方英文名",
+              "tier": "important",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "motto",
+              "label": "官方现行校训",
+              "tier": "important",
+              "total": 35,
+              "verified": 33,
+              "officially_absent": 1,
+              "unchecked": 1,
+              "valueComplete": 33,
+              "valuePartial": 0,
+              "valueMissing": 2
+            },
+            {
+              "field": "strengths",
+              "label": "学科优势方向",
+              "tier": "important",
+              "total": 35,
+              "verified": 35,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "disciplineLevel",
+              "label": "学科评估 / 建设层级",
+              "tier": "important",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 33,
+              "valuePartial": 0,
+              "valueMissing": 2
+            },
+            {
+              "field": "ruanke",
+              "label": "软科最好学科排名",
+              "tier": "important",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 26,
+              "valuePartial": 0,
+              "valueMissing": 9
+            },
+            {
+              "field": "mottoEn",
+              "label": "官方英文校训",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 31,
+              "officially_absent": 4,
+              "unchecked": 0,
+              "valueComplete": 31,
+              "valuePartial": 0,
+              "valueMissing": 4
+            },
+            {
+              "field": "qsRank",
+              "label": "QS 学科排名（名次或区间）",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 17,
+              "valuePartial": 0,
+              "valueMissing": 18
+            },
+            {
+              "field": "brand",
+              "label": "品牌四色（含色值来源）",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 15,
+              "valuePartial": 0,
+              "valueMissing": 20
+            },
+            {
+              "field": "colorSource",
+              "label": "品牌色来源说明",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 19,
+              "valuePartial": 0,
+              "valueMissing": 16
+            },
+            {
+              "field": "intro",
+              "label": "学校简介",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            }
+          ],
+          "recordsWithNoProvenance": 0,
+          "recordsFullyUnchecked": 0,
+          "integrityIssueCount": 0
+        },
+        "fieldStatusIssues": []
+      },
+      "gaps": [
+        "29 校含待核实/占位文字",
+        "2 校校训为空",
+        "20 校品牌色四色不全",
+        "16 校缺色值来源",
+        "2 校学科评估为空",
+        "9 校无软科名次",
+        "18 校无 QS 名次"
+      ]
+    },
+    {
+      "code": "0839",
+      "name": "网络空间安全",
+      "majorName": "信息安全",
+      "majorCode": "080904K",
+      "hasLibrary": true,
+      "universityCount": 35,
+      "staticDirectionCount": 6,
+      "updateCount": 10,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": true,
+      "hasMajorMapping": true,
+      "audit": {
+        "universityCount": 35,
+        "fieldDirectionCount": 6,
+        "sourceMissingKeys": [],
+        "topLevelNonEmpty": {
+          "version": true,
+          "updatedAt": true,
+          "source": true,
+          "fieldNotes": true,
+          "displayRules": true,
+          "scope": true,
+          "discipline": true
+        },
+        "unverifiedRecords": 21,
+        "emptyStrengths": 0,
+        "emptyLinks": 0,
+        "missingMotto": 0,
+        "missingEnName": 0,
+        "missingBrand": 0,
+        "incompleteBrand": 21,
+        "colorSourceEmpty": 16,
+        "colorUncalibrated": 27,
+        "missingDisciplineLevel": 35,
+        "missingQsRank": 20,
+        "missingRuankeRank": 9,
+        "fieldStatus": {
+          "universityCount": 35,
+          "totalSlots": 455,
+          "byState": {
+            "verified": 207,
+            "officially_absent": 3,
+            "unchecked": 245
+          },
+          "byTier": {
+            "required": {
+              "total": 105,
+              "verified": 105,
+              "officially_absent": 0,
+              "unchecked": 0
+            },
+            "important": {
+              "total": 175,
+              "verified": 70,
+              "officially_absent": 0,
+              "unchecked": 105
+            },
+            "enhanced": {
+              "total": 175,
+              "verified": 32,
+              "officially_absent": 3,
+              "unchecked": 140
+            }
+          },
+          "byField": [
+            {
+              "field": "name",
+              "label": "学校名称",
+              "tier": "required",
+              "total": 35,
+              "verified": 35,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "location",
+              "label": "所在省市",
+              "tier": "required",
+              "total": 35,
+              "verified": 35,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "links",
+              "label": "官网 / 官方确认链接",
+              "tier": "required",
+              "total": 35,
+              "verified": 35,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "enName",
+              "label": "官方英文名",
+              "tier": "important",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "motto",
+              "label": "官方现行校训",
+              "tier": "important",
+              "total": 35,
+              "verified": 35,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "strengths",
+              "label": "学科优势方向",
+              "tier": "important",
+              "total": 35,
+              "verified": 35,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "disciplineLevel",
+              "label": "学科评估 / 建设层级",
+              "tier": "important",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 0,
+              "valuePartial": 0,
+              "valueMissing": 35
+            },
+            {
+              "field": "ruanke",
+              "label": "软科最好学科排名",
+              "tier": "important",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 26,
+              "valuePartial": 0,
+              "valueMissing": 9
+            },
+            {
+              "field": "mottoEn",
+              "label": "官方英文校训",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 32,
+              "officially_absent": 3,
+              "unchecked": 0,
+              "valueComplete": 32,
+              "valuePartial": 0,
+              "valueMissing": 3
+            },
+            {
+              "field": "qsRank",
+              "label": "QS 学科排名（名次或区间）",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 15,
+              "valuePartial": 0,
+              "valueMissing": 20
+            },
+            {
+              "field": "brand",
+              "label": "品牌四色（含色值来源）",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 14,
+              "valuePartial": 0,
+              "valueMissing": 21
+            },
+            {
+              "field": "colorSource",
+              "label": "品牌色来源说明",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 19,
+              "valuePartial": 0,
+              "valueMissing": 16
+            },
+            {
+              "field": "intro",
+              "label": "学校简介",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            }
+          ],
+          "recordsWithNoProvenance": 0,
+          "recordsFullyUnchecked": 0,
+          "integrityIssueCount": 0
+        },
+        "fieldStatusIssues": []
+      },
+      "gaps": [
+        "21 校含待核实/占位文字",
+        "21 校品牌色四色不全",
+        "16 校缺色值来源",
+        "35 校学科评估为空",
+        "9 校无软科名次",
+        "20 校无 QS 名次"
+      ]
+    },
+    {
+      "code": "0816",
+      "name": "测绘科学与技术",
+      "majorName": "测绘工程",
+      "majorCode": "081201",
+      "hasLibrary": true,
+      "universityCount": 35,
+      "staticDirectionCount": 6,
+      "updateCount": 11,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": true,
+      "hasMajorMapping": true,
+      "audit": {
+        "universityCount": 35,
+        "fieldDirectionCount": 6,
+        "sourceMissingKeys": [],
+        "topLevelNonEmpty": {
+          "version": true,
+          "updatedAt": true,
+          "source": true,
+          "fieldNotes": true,
+          "displayRules": true,
+          "scope": true,
+          "discipline": true
+        },
+        "unverifiedRecords": 32,
+        "emptyStrengths": 0,
+        "emptyLinks": 0,
+        "missingMotto": 1,
+        "missingEnName": 0,
+        "missingBrand": 0,
+        "incompleteBrand": 33,
+        "colorSourceEmpty": 19,
+        "colorUncalibrated": 35,
+        "missingDisciplineLevel": 10,
+        "missingQsRank": 31,
+        "missingRuankeRank": 13,
+        "fieldStatus": {
+          "universityCount": 35,
+          "totalSlots": 455,
+          "byState": {
+            "verified": 196,
+            "officially_absent": 14,
+            "unchecked": 245
+          },
+          "byTier": {
+            "required": {
+              "total": 105,
+              "verified": 105,
+              "officially_absent": 0,
+              "unchecked": 0
+            },
+            "important": {
+              "total": 175,
+              "verified": 69,
+              "officially_absent": 1,
+              "unchecked": 105
+            },
+            "enhanced": {
+              "total": 175,
+              "verified": 22,
+              "officially_absent": 13,
+              "unchecked": 140
+            }
+          },
+          "byField": [
+            {
+              "field": "name",
+              "label": "学校名称",
+              "tier": "required",
+              "total": 35,
+              "verified": 35,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "location",
+              "label": "所在省市",
+              "tier": "required",
+              "total": 35,
+              "verified": 35,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "links",
+              "label": "官网 / 官方确认链接",
+              "tier": "required",
+              "total": 35,
+              "verified": 35,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "enName",
+              "label": "官方英文名",
+              "tier": "important",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "motto",
+              "label": "官方现行校训",
+              "tier": "important",
+              "total": 35,
+              "verified": 34,
+              "officially_absent": 1,
+              "unchecked": 0,
+              "valueComplete": 34,
+              "valuePartial": 0,
+              "valueMissing": 1
+            },
+            {
+              "field": "strengths",
+              "label": "学科优势方向",
+              "tier": "important",
+              "total": 35,
+              "verified": 35,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "disciplineLevel",
+              "label": "学科评估 / 建设层级",
+              "tier": "important",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 25,
+              "valuePartial": 0,
+              "valueMissing": 10
+            },
+            {
+              "field": "ruanke",
+              "label": "软科最好学科排名",
+              "tier": "important",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 22,
+              "valuePartial": 0,
+              "valueMissing": 13
+            },
+            {
+              "field": "mottoEn",
+              "label": "官方英文校训",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 22,
+              "officially_absent": 13,
+              "unchecked": 0,
+              "valueComplete": 22,
+              "valuePartial": 0,
+              "valueMissing": 13
+            },
+            {
+              "field": "qsRank",
+              "label": "QS 学科排名（名次或区间）",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 4,
+              "valuePartial": 0,
+              "valueMissing": 31
+            },
+            {
+              "field": "brand",
+              "label": "品牌四色（含色值来源）",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 2,
+              "valuePartial": 0,
+              "valueMissing": 33
+            },
+            {
+              "field": "colorSource",
+              "label": "品牌色来源说明",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 16,
+              "valuePartial": 0,
+              "valueMissing": 19
+            },
+            {
+              "field": "intro",
+              "label": "学校简介",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            }
+          ],
+          "recordsWithNoProvenance": 0,
+          "recordsFullyUnchecked": 0,
+          "integrityIssueCount": 0
+        },
+        "fieldStatusIssues": []
+      },
+      "gaps": [
+        "32 校含待核实/占位文字",
+        "1 校校训为空",
+        "33 校品牌色四色不全",
+        "19 校缺色值来源",
+        "10 校学科评估为空",
+        "13 校无软科名次",
+        "31 校无 QS 名次"
+      ]
+    },
+    {
+      "code": "0808",
+      "name": "电气工程",
+      "majorName": "电气工程及其自动化",
+      "majorCode": "080601",
+      "hasLibrary": true,
+      "universityCount": 35,
+      "staticDirectionCount": 6,
+      "updateCount": 12,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": true,
+      "hasMajorMapping": true,
+      "audit": {
+        "universityCount": 35,
+        "fieldDirectionCount": 6,
+        "sourceMissingKeys": [],
+        "topLevelNonEmpty": {
+          "version": true,
+          "updatedAt": true,
+          "source": true,
+          "fieldNotes": true,
+          "displayRules": true,
+          "scope": true,
+          "discipline": true
+        },
+        "unverifiedRecords": 3,
+        "emptyStrengths": 0,
+        "emptyLinks": 0,
+        "missingMotto": 1,
+        "missingEnName": 0,
+        "missingBrand": 8,
+        "incompleteBrand": 18,
+        "colorSourceEmpty": 20,
+        "colorUncalibrated": 29,
+        "missingDisciplineLevel": 1,
+        "missingQsRank": 25,
+        "missingRuankeRank": 0,
+        "fieldStatus": {
+          "universityCount": 35,
+          "totalSlots": 455,
+          "byState": {
+            "verified": 202,
+            "officially_absent": 7,
+            "unchecked": 246
+          },
+          "byTier": {
+            "required": {
+              "total": 105,
+              "verified": 105,
+              "officially_absent": 0,
+              "unchecked": 0
+            },
+            "important": {
+              "total": 175,
+              "verified": 69,
+              "officially_absent": 0,
+              "unchecked": 106
+            },
+            "enhanced": {
+              "total": 175,
+              "verified": 28,
+              "officially_absent": 7,
+              "unchecked": 140
+            }
+          },
+          "byField": [
+            {
+              "field": "name",
+              "label": "学校名称",
+              "tier": "required",
+              "total": 35,
+              "verified": 35,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "location",
+              "label": "所在省市",
+              "tier": "required",
+              "total": 35,
+              "verified": 35,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "links",
+              "label": "官网 / 官方确认链接",
+              "tier": "required",
+              "total": 35,
+              "verified": 35,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "enName",
+              "label": "官方英文名",
+              "tier": "important",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "motto",
+              "label": "官方现行校训",
+              "tier": "important",
+              "total": 35,
+              "verified": 34,
+              "officially_absent": 0,
+              "unchecked": 1,
+              "valueComplete": 34,
+              "valuePartial": 0,
+              "valueMissing": 1
+            },
+            {
+              "field": "strengths",
+              "label": "学科优势方向",
+              "tier": "important",
+              "total": 35,
+              "verified": 35,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "disciplineLevel",
+              "label": "学科评估 / 建设层级",
+              "tier": "important",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 34,
+              "valuePartial": 0,
+              "valueMissing": 1
+            },
+            {
+              "field": "ruanke",
+              "label": "软科最好学科排名",
+              "tier": "important",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "mottoEn",
+              "label": "官方英文校训",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 28,
+              "officially_absent": 7,
+              "unchecked": 0,
+              "valueComplete": 28,
+              "valuePartial": 0,
+              "valueMissing": 7
+            },
+            {
+              "field": "qsRank",
+              "label": "QS 学科排名（名次或区间）",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 10,
+              "valuePartial": 0,
+              "valueMissing": 25
+            },
+            {
+              "field": "brand",
+              "label": "品牌四色（含色值来源）",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 9,
+              "valuePartial": 0,
+              "valueMissing": 26
+            },
+            {
+              "field": "colorSource",
+              "label": "品牌色来源说明",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 15,
+              "valuePartial": 0,
+              "valueMissing": 20
+            },
+            {
+              "field": "intro",
+              "label": "学校简介",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            }
+          ],
+          "recordsWithNoProvenance": 0,
+          "recordsFullyUnchecked": 0,
+          "integrityIssueCount": 0
+        },
+        "fieldStatusIssues": []
+      },
+      "gaps": [
+        "3 校含待核实/占位文字",
+        "1 校校训为空",
+        "8 校缺官方品牌色",
+        "18 校品牌色四色不全",
+        "20 校缺色值来源",
+        "1 校学科评估为空",
+        "25 校无 QS 名次"
+      ]
+    },
+    {
+      "code": "0811",
+      "name": "控制科学与工程",
+      "majorName": "自动化",
+      "majorCode": "080801",
+      "hasLibrary": true,
+      "universityCount": 35,
+      "staticDirectionCount": 6,
+      "updateCount": 11,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": true,
+      "hasMajorMapping": true,
+      "audit": {
+        "universityCount": 35,
+        "fieldDirectionCount": 6,
+        "sourceMissingKeys": [],
+        "topLevelNonEmpty": {
+          "version": true,
+          "updatedAt": true,
+          "source": true,
+          "fieldNotes": true,
+          "displayRules": true,
+          "scope": true,
+          "discipline": true
+        },
+        "unverifiedRecords": 8,
+        "emptyStrengths": 0,
+        "emptyLinks": 0,
+        "missingMotto": 1,
+        "missingEnName": 0,
+        "missingBrand": 2,
+        "incompleteBrand": 18,
+        "colorSourceEmpty": 15,
+        "colorUncalibrated": 30,
+        "missingDisciplineLevel": 0,
+        "missingQsRank": 22,
+        "missingRuankeRank": 0,
+        "fieldStatus": {
+          "universityCount": 35,
+          "totalSlots": 455,
+          "byState": {
+            "verified": 208,
+            "officially_absent": 1,
+            "unchecked": 246
+          },
+          "byTier": {
+            "required": {
+              "total": 105,
+              "verified": 105,
+              "officially_absent": 0,
+              "unchecked": 0
+            },
+            "important": {
+              "total": 175,
+              "verified": 69,
+              "officially_absent": 0,
+              "unchecked": 106
+            },
+            "enhanced": {
+              "total": 175,
+              "verified": 34,
+              "officially_absent": 1,
+              "unchecked": 140
+            }
+          },
+          "byField": [
+            {
+              "field": "name",
+              "label": "学校名称",
+              "tier": "required",
+              "total": 35,
+              "verified": 35,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "location",
+              "label": "所在省市",
+              "tier": "required",
+              "total": 35,
+              "verified": 35,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "links",
+              "label": "官网 / 官方确认链接",
+              "tier": "required",
+              "total": 35,
+              "verified": 35,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "enName",
+              "label": "官方英文名",
+              "tier": "important",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "motto",
+              "label": "官方现行校训",
+              "tier": "important",
+              "total": 35,
+              "verified": 34,
+              "officially_absent": 0,
+              "unchecked": 1,
+              "valueComplete": 34,
+              "valuePartial": 0,
+              "valueMissing": 1
+            },
+            {
+              "field": "strengths",
+              "label": "学科优势方向",
+              "tier": "important",
+              "total": 35,
+              "verified": 35,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "disciplineLevel",
+              "label": "学科评估 / 建设层级",
+              "tier": "important",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "ruanke",
+              "label": "软科最好学科排名",
+              "tier": "important",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "mottoEn",
+              "label": "官方英文校训",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 34,
+              "officially_absent": 1,
+              "unchecked": 0,
+              "valueComplete": 34,
+              "valuePartial": 0,
+              "valueMissing": 1
+            },
+            {
+              "field": "qsRank",
+              "label": "QS 学科排名（名次或区间）",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 13,
+              "valuePartial": 0,
+              "valueMissing": 22
+            },
+            {
+              "field": "brand",
+              "label": "品牌四色（含色值来源）",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 15,
+              "valuePartial": 0,
+              "valueMissing": 20
+            },
+            {
+              "field": "colorSource",
+              "label": "品牌色来源说明",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 20,
+              "valuePartial": 0,
+              "valueMissing": 15
+            },
+            {
+              "field": "intro",
+              "label": "学校简介",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            }
+          ],
+          "recordsWithNoProvenance": 0,
+          "recordsFullyUnchecked": 0,
+          "integrityIssueCount": 0
+        },
+        "fieldStatusIssues": []
+      },
+      "gaps": [
+        "8 校含待核实/占位文字",
+        "1 校校训为空",
+        "2 校缺官方品牌色",
+        "18 校品牌色四色不全",
+        "15 校缺色值来源",
+        "22 校无 QS 名次"
+      ]
+    },
+    {
+      "code": "1401",
+      "name": "集成电路科学与工程",
+      "majorName": "集成电路科学与工程",
+      "majorCode": "080704",
+      "hasLibrary": true,
+      "universityCount": 35,
+      "staticDirectionCount": 6,
+      "updateCount": 11,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": true,
+      "hasMajorMapping": true,
+      "audit": {
+        "universityCount": 35,
+        "fieldDirectionCount": 6,
+        "sourceMissingKeys": [],
+        "topLevelNonEmpty": {
+          "version": true,
+          "updatedAt": true,
+          "source": true,
+          "fieldNotes": true,
+          "displayRules": true,
+          "scope": true,
+          "discipline": true
+        },
+        "unverifiedRecords": 9,
+        "emptyStrengths": 0,
+        "emptyLinks": 0,
+        "missingMotto": 1,
+        "missingEnName": 0,
+        "missingBrand": 2,
+        "incompleteBrand": 18,
+        "colorSourceEmpty": 15,
+        "colorUncalibrated": 28,
+        "missingDisciplineLevel": 35,
+        "missingQsRank": 20,
+        "missingRuankeRank": 1,
+        "fieldStatus": {
+          "universityCount": 35,
+          "totalSlots": 455,
+          "byState": {
+            "verified": 205,
+            "officially_absent": 5,
+            "unchecked": 245
+          },
+          "byTier": {
+            "required": {
+              "total": 105,
+              "verified": 105,
+              "officially_absent": 0,
+              "unchecked": 0
+            },
+            "important": {
+              "total": 175,
+              "verified": 69,
+              "officially_absent": 1,
+              "unchecked": 105
+            },
+            "enhanced": {
+              "total": 175,
+              "verified": 31,
+              "officially_absent": 4,
+              "unchecked": 140
+            }
+          },
+          "byField": [
+            {
+              "field": "name",
+              "label": "学校名称",
+              "tier": "required",
+              "total": 35,
+              "verified": 35,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "location",
+              "label": "所在省市",
+              "tier": "required",
+              "total": 35,
+              "verified": 35,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "links",
+              "label": "官网 / 官方确认链接",
+              "tier": "required",
+              "total": 35,
+              "verified": 35,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "enName",
+              "label": "官方英文名",
+              "tier": "important",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "motto",
+              "label": "官方现行校训",
+              "tier": "important",
+              "total": 35,
+              "verified": 34,
+              "officially_absent": 1,
+              "unchecked": 0,
+              "valueComplete": 34,
+              "valuePartial": 0,
+              "valueMissing": 1
+            },
+            {
+              "field": "strengths",
+              "label": "学科优势方向",
+              "tier": "important",
+              "total": 35,
+              "verified": 35,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "disciplineLevel",
+              "label": "学科评估 / 建设层级",
+              "tier": "important",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 0,
+              "valuePartial": 0,
+              "valueMissing": 35
+            },
+            {
+              "field": "ruanke",
+              "label": "软科最好学科排名",
+              "tier": "important",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 34,
+              "valuePartial": 0,
+              "valueMissing": 1
+            },
+            {
+              "field": "mottoEn",
+              "label": "官方英文校训",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 31,
+              "officially_absent": 4,
+              "unchecked": 0,
+              "valueComplete": 31,
+              "valuePartial": 0,
+              "valueMissing": 4
+            },
+            {
+              "field": "qsRank",
+              "label": "QS 学科排名（名次或区间）",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 15,
+              "valuePartial": 0,
+              "valueMissing": 20
+            },
+            {
+              "field": "brand",
+              "label": "品牌四色（含色值来源）",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 15,
+              "valuePartial": 0,
+              "valueMissing": 20
+            },
+            {
+              "field": "colorSource",
+              "label": "品牌色来源说明",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 20,
+              "valuePartial": 0,
+              "valueMissing": 15
+            },
+            {
+              "field": "intro",
+              "label": "学校简介",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            }
+          ],
+          "recordsWithNoProvenance": 0,
+          "recordsFullyUnchecked": 0,
+          "integrityIssueCount": 0
+        },
+        "fieldStatusIssues": []
+      },
+      "gaps": [
+        "9 校含待核实/占位文字",
+        "1 校校训为空",
+        "2 校缺官方品牌色",
+        "18 校品牌色四色不全",
+        "15 校缺色值来源",
+        "35 校学科评估为空",
+        "1 校无软科名次",
+        "20 校无 QS 名次"
+      ]
+    },
+    {
+      "code": "0802",
+      "name": "机械工程",
+      "majorName": "机械工程",
+      "majorCode": "080201",
+      "hasLibrary": true,
+      "universityCount": 35,
+      "staticDirectionCount": 6,
+      "updateCount": 6,
+      "enabledSources": [
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": true,
+      "hasMajorMapping": true,
+      "audit": {
+        "universityCount": 35,
+        "fieldDirectionCount": 6,
+        "sourceMissingKeys": [],
+        "topLevelNonEmpty": {
+          "version": true,
+          "updatedAt": true,
+          "source": true,
+          "fieldNotes": true,
+          "displayRules": true,
+          "scope": true,
+          "discipline": true
+        },
+        "unverifiedRecords": 11,
+        "emptyStrengths": 0,
+        "emptyLinks": 0,
+        "missingMotto": 1,
+        "missingEnName": 0,
+        "missingBrand": 4,
+        "incompleteBrand": 17,
+        "colorSourceEmpty": 14,
+        "colorUncalibrated": 29,
+        "missingDisciplineLevel": 0,
+        "missingQsRank": 23,
+        "missingRuankeRank": 0,
+        "fieldStatus": {
+          "universityCount": 35,
+          "totalSlots": 455,
+          "byState": {
+            "verified": 206,
+            "officially_absent": 3,
+            "unchecked": 246
+          },
+          "byTier": {
+            "required": {
+              "total": 105,
+              "verified": 105,
+              "officially_absent": 0,
+              "unchecked": 0
+            },
+            "important": {
+              "total": 175,
+              "verified": 69,
+              "officially_absent": 0,
+              "unchecked": 106
+            },
+            "enhanced": {
+              "total": 175,
+              "verified": 32,
+              "officially_absent": 3,
+              "unchecked": 140
+            }
+          },
+          "byField": [
+            {
+              "field": "name",
+              "label": "学校名称",
+              "tier": "required",
+              "total": 35,
+              "verified": 35,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "location",
+              "label": "所在省市",
+              "tier": "required",
+              "total": 35,
+              "verified": 35,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "links",
+              "label": "官网 / 官方确认链接",
+              "tier": "required",
+              "total": 35,
+              "verified": 35,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "enName",
+              "label": "官方英文名",
+              "tier": "important",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "motto",
+              "label": "官方现行校训",
+              "tier": "important",
+              "total": 35,
+              "verified": 34,
+              "officially_absent": 0,
+              "unchecked": 1,
+              "valueComplete": 34,
+              "valuePartial": 0,
+              "valueMissing": 1
+            },
+            {
+              "field": "strengths",
+              "label": "学科优势方向",
+              "tier": "important",
+              "total": 35,
+              "verified": 35,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "disciplineLevel",
+              "label": "学科评估 / 建设层级",
+              "tier": "important",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "ruanke",
+              "label": "软科最好学科排名",
+              "tier": "important",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "mottoEn",
+              "label": "官方英文校训",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 32,
+              "officially_absent": 3,
+              "unchecked": 0,
+              "valueComplete": 32,
+              "valuePartial": 0,
+              "valueMissing": 3
+            },
+            {
+              "field": "qsRank",
+              "label": "QS 学科排名（名次或区间）",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 12,
+              "valuePartial": 0,
+              "valueMissing": 23
+            },
+            {
+              "field": "brand",
+              "label": "品牌四色（含色值来源）",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 14,
+              "valuePartial": 0,
+              "valueMissing": 21
+            },
+            {
+              "field": "colorSource",
+              "label": "品牌色来源说明",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 21,
+              "valuePartial": 0,
+              "valueMissing": 14
+            },
+            {
+              "field": "intro",
+              "label": "学校简介",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            }
+          ],
+          "recordsWithNoProvenance": 0,
+          "recordsFullyUnchecked": 0,
+          "integrityIssueCount": 0
+        },
+        "fieldStatusIssues": []
+      },
+      "gaps": [
+        "11 校含待核实/占位文字",
+        "1 校校训为空",
+        "4 校缺官方品牌色",
+        "17 校品牌色四色不全",
+        "14 校缺色值来源",
+        "23 校无 QS 名次"
+      ]
+    },
+    {
+      "code": "0814",
+      "name": "土木工程",
+      "majorName": "土木工程",
+      "majorCode": "081001",
+      "hasLibrary": true,
+      "universityCount": 35,
+      "staticDirectionCount": 6,
+      "updateCount": 5,
+      "enabledSources": [
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": true,
+      "hasMajorMapping": true,
+      "audit": {
+        "universityCount": 35,
+        "fieldDirectionCount": 6,
+        "sourceMissingKeys": [],
+        "topLevelNonEmpty": {
+          "version": true,
+          "updatedAt": true,
+          "source": true,
+          "fieldNotes": true,
+          "displayRules": true,
+          "scope": true,
+          "discipline": true
+        },
+        "unverifiedRecords": 9,
+        "emptyStrengths": 0,
+        "emptyLinks": 0,
+        "missingMotto": 1,
+        "missingEnName": 0,
+        "missingBrand": 5,
+        "incompleteBrand": 21,
+        "colorSourceEmpty": 21,
+        "colorUncalibrated": 29,
+        "missingDisciplineLevel": 1,
+        "missingQsRank": 25,
+        "missingRuankeRank": 0,
+        "fieldStatus": {
+          "universityCount": 35,
+          "totalSlots": 455,
+          "byState": {
+            "verified": 203,
+            "officially_absent": 6,
+            "unchecked": 246
+          },
+          "byTier": {
+            "required": {
+              "total": 105,
+              "verified": 105,
+              "officially_absent": 0,
+              "unchecked": 0
+            },
+            "important": {
+              "total": 175,
+              "verified": 69,
+              "officially_absent": 0,
+              "unchecked": 106
+            },
+            "enhanced": {
+              "total": 175,
+              "verified": 29,
+              "officially_absent": 6,
+              "unchecked": 140
+            }
+          },
+          "byField": [
+            {
+              "field": "name",
+              "label": "学校名称",
+              "tier": "required",
+              "total": 35,
+              "verified": 35,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "location",
+              "label": "所在省市",
+              "tier": "required",
+              "total": 35,
+              "verified": 35,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "links",
+              "label": "官网 / 官方确认链接",
+              "tier": "required",
+              "total": 35,
+              "verified": 35,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "enName",
+              "label": "官方英文名",
+              "tier": "important",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "motto",
+              "label": "官方现行校训",
+              "tier": "important",
+              "total": 35,
+              "verified": 34,
+              "officially_absent": 0,
+              "unchecked": 1,
+              "valueComplete": 34,
+              "valuePartial": 0,
+              "valueMissing": 1
+            },
+            {
+              "field": "strengths",
+              "label": "学科优势方向",
+              "tier": "important",
+              "total": 35,
+              "verified": 35,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "disciplineLevel",
+              "label": "学科评估 / 建设层级",
+              "tier": "important",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 34,
+              "valuePartial": 0,
+              "valueMissing": 1
+            },
+            {
+              "field": "ruanke",
+              "label": "软科最好学科排名",
+              "tier": "important",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "mottoEn",
+              "label": "官方英文校训",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 29,
+              "officially_absent": 6,
+              "unchecked": 0,
+              "valueComplete": 29,
+              "valuePartial": 0,
+              "valueMissing": 6
+            },
+            {
+              "field": "qsRank",
+              "label": "QS 学科排名（名次或区间）",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 10,
+              "valuePartial": 0,
+              "valueMissing": 25
+            },
+            {
+              "field": "brand",
+              "label": "品牌四色（含色值来源）",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 9,
+              "valuePartial": 0,
+              "valueMissing": 26
+            },
+            {
+              "field": "colorSource",
+              "label": "品牌色来源说明",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 14,
+              "valuePartial": 0,
+              "valueMissing": 21
+            },
+            {
+              "field": "intro",
+              "label": "学校简介",
+              "tier": "enhanced",
+              "total": 35,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 35,
+              "valueComplete": 35,
+              "valuePartial": 0,
+              "valueMissing": 0
+            }
+          ],
+          "recordsWithNoProvenance": 0,
+          "recordsFullyUnchecked": 0,
+          "integrityIssueCount": 0
+        },
+        "fieldStatusIssues": []
+      },
+      "gaps": [
+        "9 校含待核实/占位文字",
+        "1 校校训为空",
+        "5 校缺官方品牌色",
+        "21 校品牌色四色不全",
+        "21 校缺色值来源",
+        "1 校学科评估为空",
+        "25 校无 QS 名次"
+      ]
+    },
+    {
+      "code": "0701",
+      "name": "数学",
+      "majorName": "数学",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 4,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "0702",
+      "name": "物理学",
+      "majorName": "物理学",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 7,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "pubmed",
+        "semantic"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "0703",
+      "name": "化学",
+      "majorName": "化学",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 6,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "pubmed",
+        "semantic"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "0704",
+      "name": "天文学",
+      "majorName": "天文学",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 5,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "0705",
+      "name": "地理学",
+      "majorName": "地理学",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 5,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "0706",
+      "name": "大气科学",
+      "majorName": "大气科学",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 6,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "pubmed",
+        "semantic"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "0707",
+      "name": "海洋科学",
+      "majorName": "海洋科学",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 2,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "pubmed",
+        "semantic"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "0708",
+      "name": "地球物理学",
+      "majorName": "地球物理学",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 4,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "0709",
+      "name": "地质学",
+      "majorName": "地质学",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 2,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "0710",
+      "name": "生物学",
+      "majorName": "生物学",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 6,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "pubmed",
+        "semantic"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "0711",
+      "name": "系统科学",
+      "majorName": "系统科学",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 6,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "pubmed",
+        "semantic"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "0712",
+      "name": "科学技术史",
+      "majorName": "科学技术史",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 2,
+      "enabledSources": [
+        "openalex",
+        "crossref",
+        "semantic"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "0713",
+      "name": "生态学",
+      "majorName": "生态学",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 6,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "pubmed",
+        "semantic"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "0714",
+      "name": "统计学",
+      "majorName": "统计学",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 6,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "pubmed",
+        "semantic"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "0801",
+      "name": "力学",
+      "majorName": "力学",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 5,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "0803",
+      "name": "光学工程",
+      "majorName": "光学工程",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 3,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "0804",
+      "name": "仪器科学与技术",
+      "majorName": "仪器科学与技术",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0805",
+      "name": "材料科学与工程",
+      "majorName": "材料科学与工程",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 6,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "pubmed",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "0806",
+      "name": "冶金工程",
+      "majorName": "冶金工程",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 1,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "0807",
+      "name": "动力工程及工程热物理",
+      "majorName": "动力工程及工程热物理",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 1,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "0809",
+      "name": "电子科学与技术",
+      "majorName": "电子科学与技术",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 3,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "0813",
+      "name": "建筑学",
+      "majorName": "建筑学",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 3,
+      "enabledSources": [
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "0815",
+      "name": "水利工程",
+      "majorName": "水利工程",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 5,
+      "enabledSources": [
+        "openalex",
+        "crossref",
+        "pubmed",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "0817",
+      "name": "化学工程与技术",
+      "majorName": "化学工程与技术",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 2,
+      "enabledSources": [
+        "openalex",
+        "crossref",
+        "pubmed",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "0818",
+      "name": "地质资源与地质工程",
+      "majorName": "地质资源与地质工程",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 1,
+      "enabledSources": [
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "0819",
+      "name": "矿业工程",
+      "majorName": "矿业工程",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 3,
+      "enabledSources": [
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "0820",
+      "name": "石油与天然气工程",
+      "majorName": "石油与天然气工程",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 2,
+      "enabledSources": [
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "0821",
+      "name": "纺织科学与工程",
+      "majorName": "纺织科学与工程",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 3,
+      "enabledSources": [
+        "openalex",
+        "crossref",
+        "pubmed",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "0822",
+      "name": "轻工技术与工程",
+      "majorName": "轻工技术与工程",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 1,
+      "enabledSources": [
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "0823",
+      "name": "交通运输工程",
+      "majorName": "交通运输工程",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 3,
+      "enabledSources": [
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "0824",
+      "name": "船舶与海洋工程",
+      "majorName": "船舶与海洋工程",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 2,
+      "enabledSources": [
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "0825",
+      "name": "航空宇航科学与技术",
+      "majorName": "航空宇航科学与技术",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 2,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "0826",
+      "name": "兵器科学与技术",
+      "majorName": "兵器科学与技术",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 0,
+      "enabledSources": [
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失",
+        "前沿动态为 0 条"
+      ]
+    },
+    {
+      "code": "0827",
+      "name": "核科学与技术",
+      "majorName": "核科学与技术",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 2,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "0828",
+      "name": "农业工程",
+      "majorName": "农业工程",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 4,
+      "enabledSources": [
+        "openalex",
+        "crossref",
+        "pubmed",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "0829",
+      "name": "林业工程",
+      "majorName": "林业工程",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 2,
+      "enabledSources": [
+        "openalex",
+        "crossref",
+        "pubmed",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "0830",
+      "name": "环境科学与工程",
+      "majorName": "环境科学与工程",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 4,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "pubmed",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "0831",
+      "name": "生物医学工程",
+      "majorName": "生物医学工程",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 6,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "pubmed",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "0832",
+      "name": "食品科学与工程",
+      "majorName": "食品科学与工程",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 2,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "pubmed",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "0833",
+      "name": "城乡规划学",
+      "majorName": "城乡规划学",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 1,
+      "enabledSources": [
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "0835",
+      "name": "软件工程",
+      "majorName": "软件工程",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 5,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "0836",
+      "name": "生物工程",
+      "majorName": "生物工程",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 4,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "pubmed",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "0837",
+      "name": "安全科学与工程",
+      "majorName": "安全科学与工程",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 2,
+      "enabledSources": [
+        "openalex",
+        "crossref",
+        "pubmed",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "0838",
+      "name": "公安技术",
+      "majorName": "公安技术",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 1,
+      "enabledSources": [
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "1404",
+      "name": "遥感科学与技术",
+      "majorName": "遥感科学与技术",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 2,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "1405",
+      "name": "智能科学与技术",
+      "majorName": "智能科学与技术",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 3,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "pubmed",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    },
+    {
+      "code": "1406",
+      "name": "纳米科学与工程",
+      "majorName": "纳米科学与工程",
+      "majorCode": "",
+      "hasLibrary": false,
+      "universityCount": 0,
+      "staticDirectionCount": 0,
+      "updateCount": 2,
+      "enabledSources": [
+        "arxiv",
+        "openalex",
+        "crossref",
+        "pubmed",
+        "semantic",
+        "ieee"
+      ],
+      "hasRankingEvidence": false,
+      "hasMajorMapping": false,
+      "audit": null,
+      "gaps": [
+        "本科专业名/代码未映射",
+        "无专业排名证据",
+        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+      ]
+    }
+  ]
+}

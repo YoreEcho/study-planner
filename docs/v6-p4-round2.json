@@ -1,0 +1,504 @@
+{
+  "before": {
+    "size": {
+      "bytes": 893269558,
+      "installer": 250413187,
+      "cropLocale": 42207130,
+      "sizes": {
+        "chrome_100_percent.pak": 568479,
+        "chrome_200_percent.pak": 927818,
+        "d3dcompiler_47.dll": 4753864,
+        "dxcompiler.dll": 25784320,
+        "electron_wer.dll": 425472,
+        "ffmpeg.dll": 3097600,
+        "icudtl.dat": 10824576,
+        "LICENSE.electron.txt": 1096,
+        "LICENSES.chromium.html": 5716797,
+        "locales": 51194848,
+        "resources": 518164019,
+        "resources.pak": 13225243,
+        "snapshot_blob.bin": 374568,
+        "v8_context_snapshot.bin": 753600,
+        "vk_swiftshader.dll": 5453312,
+        "vk_swiftshader_icd.json": 106,
+        "vulkan-1.dll": 957440,
+        "学习计划助手.exe": 251046400,
+        "resources/app-update.yml": 96,
+        "resources/app.asar": 168874303,
+        "resources/app.asar.unpacked": 46639513,
+        "resources/elevate.exe": 107520,
+        "resources/tessdata": 20159757,
+        "resources/uni-image-cropper": 282382830
+      },
+      "asar": [
+        [
+          "dist",
+          57183087
+        ],
+        [
+          "node_modules/pdfjs-dist",
+          32264431
+        ],
+        [
+          "node_modules/@mui/icons-material",
+          18178421
+        ],
+        [
+          "node_modules/react-dom",
+          8066435
+        ],
+        [
+          "node_modules/@mui/material",
+          7788128
+        ],
+        [
+          "node_modules/xlsx",
+          7307813
+        ],
+        [
+          "node_modules/codepage",
+          5655108
+        ],
+        [
+          "node_modules/zlibjs",
+          3721620
+        ],
+        [
+          "node_modules/@babel/parser",
+          1952553
+        ],
+        [
+          "node_modules/@babel/types",
+          1913438
+        ],
+        [
+          "node_modules/@popperjs/core",
+          1426229
+        ],
+        [
+          "node_modules/mammoth",
+          1162239
+        ],
+        [
+          "node_modules/underscore",
+          903945
+        ],
+        [
+          "node_modules/@emotion/react",
+          804405
+        ],
+        [
+          "node_modules/pako",
+          777680
+        ],
+        [
+          "node_modules/source-map",
+          733240
+        ],
+        [
+          "node_modules/@babel/traverse",
+          707492
+        ],
+        [
+          "node_modules/jszip",
+          677964
+        ],
+        [
+          "node_modules/@mui/system",
+          564637
+        ],
+        [
+          "node_modules/@babel/generator",
+          538895
+        ]
+      ]
+    },
+    "zip": 344637082,
+    "paired": [
+      {
+        "readyMs": 955.3651000000001,
+        "widgetMs": 264.34119999999984,
+        "frames": {
+          "fps": 228.48857557122142,
+          "longTasks": 0
+        },
+        "visible": {
+          "privateMiB": 527.70703125,
+          "cpuPercent": 0.6350766288984607,
+          "workingSetMiB": 716.5078125,
+          "gpu3D": 0
+        },
+        "hidden": {
+          "privateMiB": 523.46484375,
+          "cpuPercent": 0.3364465411041839,
+          "workingSetMiB": 712.671875,
+          "gpu3D": 0
+        }
+      },
+      {
+        "readyMs": 922.5262000000002,
+        "widgetMs": 225.11109999999826,
+        "frames": {
+          "fps": 240,
+          "longTasks": 0
+        },
+        "visible": {
+          "privateMiB": 540.25390625,
+          "cpuPercent": 4.496715599501901,
+          "workingSetMiB": 725.19921875,
+          "gpu3D": 0
+        },
+        "hidden": {
+          "privateMiB": 537.31640625,
+          "cpuPercent": 4.617555794426198,
+          "workingSetMiB": 722.44140625,
+          "gpu3D": 0
+        }
+      },
+      {
+        "readyMs": 807.2158999999956,
+        "widgetMs": 218.5879000000059,
+        "frames": {
+          "fps": 239.99999999999997,
+          "longTasks": 0
+        },
+        "visible": {
+          "privateMiB": 535.34375,
+          "cpuPercent": 4.537495801384933,
+          "workingSetMiB": 715.37109375,
+          "gpu3D": 0
+        },
+        "hidden": {
+          "privateMiB": 536.00390625,
+          "cpuPercent": 4.63841228899034,
+          "workingSetMiB": 716.02734375,
+          "gpu3D": 0
+        }
+      }
+    ],
+    "resident": {
+      "readyMs": 828.1908999999999,
+      "interaction": {
+        "frames": 239,
+        "elapsed": 1200,
+        "longTasks": []
+      },
+      "resident": {
+        "privateMiB": 500.41796875,
+        "cpuPercent": 0.49172391409576255,
+        "workingSetMiB": 714.453125,
+        "gpu3D": 0
+      }
+    },
+    "initial": [
+      {
+        "readyMs": 822.0410999999999,
+        "widgetMs": 249.66229999999985,
+        "frames": {
+          "fps": 228.4771522847715,
+          "longTasks": 0
+        },
+        "visible": {
+          "cpuPercent": 12.314984704964631,
+          "workingSetMiB": 737.33203125,
+          "gpu3D": 0
+        },
+        "hidden": {
+          "cpuPercent": 1.458032148869678,
+          "workingSetMiB": 729.75390625,
+          "gpu3D": 0
+        }
+      },
+      {
+        "readyMs": 779.1875999999975,
+        "widgetMs": 185.20800000000236,
+        "frames": {
+          "fps": 239.99999999999997,
+          "longTasks": 0
+        },
+        "visible": {
+          "cpuPercent": 4.450781829456152,
+          "workingSetMiB": 720.11328125,
+          "gpu3D": 0
+        },
+        "hidden": {
+          "cpuPercent": 4.641224358430182,
+          "workingSetMiB": 715.8515625,
+          "gpu3D": 0
+        }
+      },
+      {
+        "readyMs": 821.2592999999979,
+        "widgetMs": 166.04999999999563,
+        "frames": {
+          "fps": 239.98800059997,
+          "longTasks": 0
+        },
+        "visible": {
+          "cpuPercent": 4.295306150862593,
+          "workingSetMiB": 711.83203125,
+          "gpu3D": 0
+        },
+        "hidden": {
+          "cpuPercent": 4.349208798311441,
+          "workingSetMiB": 707.89453125,
+          "gpu3D": 0
+        }
+      }
+    ]
+  },
+  "final": {
+    "size": {
+      "bytes": 706169388,
+      "installer": 227494678,
+      "cropLocale": 1477747,
+      "sizes": {
+        "chrome_100_percent.pak": 568479,
+        "chrome_200_percent.pak": 927818,
+        "d3dcompiler_47.dll": 4753864,
+        "dxcompiler.dll": 25784320,
+        "electron_wer.dll": 425472,
+        "ffmpeg.dll": 3097600,
+        "icudtl.dat": 10824576,
+        "LICENSE.electron.txt": 1096,
+        "LICENSES.chromium.html": 5716797,
+        "locales": 1784367,
+        "resources": 380474330,
+        "resources.pak": 13225243,
+        "snapshot_blob.bin": 374568,
+        "v8_context_snapshot.bin": 753600,
+        "vk_swiftshader.dll": 5453312,
+        "vk_swiftshader_icd.json": 106,
+        "vulkan-1.dll": 957440,
+        "学习计划助手.exe": 251046400,
+        "resources/app-update.yml": 96,
+        "resources/app.asar": 72277933,
+        "resources/app.asar.unpacked": 46275577,
+        "resources/elevate.exe": 107520,
+        "resources/tessdata": 20159757,
+        "resources/uni-image-cropper": 241653447
+      },
+      "asar": [
+        [
+          "node_modules/pdfjs-dist",
+          32264431
+        ],
+        [
+          "node_modules/xlsx",
+          7307813
+        ],
+        [
+          "node_modules/codepage",
+          5655108
+        ],
+        [
+          "dist",
+          5324636
+        ],
+        [
+          "node_modules/zlibjs",
+          3721620
+        ],
+        [
+          "node_modules/@babel/parser",
+          1952553
+        ],
+        [
+          "node_modules/@babel/types",
+          1913438
+        ],
+        [
+          "node_modules/@popperjs/core",
+          1426229
+        ],
+        [
+          "node_modules/tesseract.js",
+          1382109
+        ],
+        [
+          "node_modules/mammoth",
+          1162239
+        ],
+        [
+          "node_modules/underscore",
+          903945
+        ],
+        [
+          "node_modules/pako",
+          777680
+        ],
+        [
+          "node_modules/source-map",
+          733240
+        ],
+        [
+          "node_modules/@babel/traverse",
+          707492
+        ],
+        [
+          "node_modules/jszip",
+          677964
+        ],
+        [
+          "node_modules/@babel/generator",
+          538895
+        ],
+        [
+          "node_modules/yaml",
+          366516
+        ],
+        [
+          "dist-electron",
+          366316
+        ],
+        [
+          "node_modules/cfb",
+          361306
+        ],
+        [
+          "node_modules/csstype",
+          346924
+        ]
+      ]
+    },
+    "zip": 302860788,
+    "paired": [
+      {
+        "readyMs": 813.0526,
+        "widgetMs": 244.44279999999992,
+        "frames": {
+          "fps": 228.48857557122145,
+          "longTasks": 0
+        },
+        "visible": {
+          "privateMiB": 420.3203125,
+          "cpuPercent": 0.5251694557474081,
+          "workingSetMiB": 595.96875,
+          "gpu3D": 0
+        },
+        "hidden": {
+          "privateMiB": 415.4765625,
+          "cpuPercent": 0.6327703720961863,
+          "workingSetMiB": 591.86328125,
+          "gpu3D": 0
+        }
+      },
+      {
+        "readyMs": 621.5188000000016,
+        "widgetMs": 221.1765000000014,
+        "frames": {
+          "fps": 240,
+          "longTasks": 0
+        },
+        "visible": {
+          "privateMiB": 431.34765625,
+          "cpuPercent": 8.718903970571809,
+          "workingSetMiB": 598.01953125,
+          "gpu3D": 0
+        },
+        "hidden": {
+          "privateMiB": 422.30859375,
+          "cpuPercent": 4.597242652836494,
+          "workingSetMiB": 597.875,
+          "gpu3D": 0
+        }
+      },
+      {
+        "readyMs": 687.4782999999952,
+        "widgetMs": 239.92410000000382,
+        "frames": {
+          "fps": 239.98800059996998,
+          "longTasks": 0
+        },
+        "visible": {
+          "privateMiB": 439.00390625,
+          "cpuPercent": 5.615849152505633,
+          "workingSetMiB": 599.46484375,
+          "gpu3D": 0
+        },
+        "hidden": {
+          "privateMiB": 435.046875,
+          "cpuPercent": 4.473949564284251,
+          "workingSetMiB": 596.0703125,
+          "gpu3D": 0
+        }
+      }
+    ],
+    "resident": {
+      "readyMs": 1344.6823,
+      "interaction": {
+        "frames": 251,
+        "elapsed": 1200.1000000000001,
+        "longTasks": []
+      },
+      "resident": {
+        "privateMiB": 436.15625,
+        "cpuPercent": 0.4172547789486303,
+        "workingSetMiB": 627.94921875,
+        "gpu3D": 0
+      }
+    },
+    "initial": [
+      {
+        "readyMs": 716.2997,
+        "widgetMs": 268.9986000000001,
+        "frames": {
+          "fps": 224.98875056247186,
+          "longTasks": 0
+        },
+        "visible": {
+          "privateMiB": 436.921875,
+          "cpuPercent": 0.7774578354601209,
+          "workingSetMiB": 605.2421875,
+          "gpu3D": 0
+        },
+        "hidden": {
+          "privateMiB": 433.703125,
+          "cpuPercent": 0.6725170628673545,
+          "workingSetMiB": 602.29296875,
+          "gpu3D": 0
+        }
+      },
+      {
+        "readyMs": 627.0116000000016,
+        "widgetMs": 218.61709999999948,
+        "frames": {
+          "fps": 239.99999999999997,
+          "longTasks": 0
+        },
+        "visible": {
+          "privateMiB": 418.21484375,
+          "cpuPercent": 4.711988765429874,
+          "workingSetMiB": 596.58984375,
+          "gpu3D": 0
+        },
+        "hidden": {
+          "privateMiB": 418.24609375,
+          "cpuPercent": 4.2785129773413955,
+          "workingSetMiB": 596.73046875,
+          "gpu3D": 0
+        }
+      },
+      {
+        "readyMs": 646.0106000000014,
+        "widgetMs": 204.94479999999749,
+        "frames": {
+          "fps": 240,
+          "longTasks": 0
+        },
+        "visible": {
+          "privateMiB": 425.4921875,
+          "cpuPercent": 4.922251529234295,
+          "workingSetMiB": 596.09765625,
+          "gpu3D": 0
+        },
+        "hidden": {
+          "privateMiB": 425.64453125,
+          "cpuPercent": 4.908064988321044,
+          "workingSetMiB": 596.31640625,
+          "gpu3D": 0
+        }
+      }
+    ]
+  }
+}

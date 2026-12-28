@@ -1,0 +1,6871 @@
+[
+  {
+    "code": "0802",
+    "id": "tsinghua",
+    "name": "清华大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.tsinghua.edu.cn/",
+        "evidence": "https://www.tsinghua.edu.cn/",
+        "title": "清华大学",
+        "http": "200 https://www.tsinghua.edu.cn/",
+        "pageTitle": "清华大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.tsinghua.edu.cn/",
+        "evidence": "https://yz.tsinghua.edu.cn/info/1024/3268.htm",
+        "title": "2027年全国硕士研究生招生考试清华大学（10003）报名公告-清华研究生招生网",
+        "http": "200 https://yz.tsinghua.edu.cn/",
+        "pageTitle": "清华研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0802",
+    "id": "bit",
+    "name": "北京理工大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.bit.edu.cn/",
+        "evidence": "https://www.bit.edu.cn/",
+        "title": "北京理工大学",
+        "http": "200 https://www.bit.edu.cn/",
+        "pageTitle": "北京理工大学"
+      },
+      {
+        "label": "研究生院",
+        "url": "https://grd.bit.edu.cn/",
+        "evidence": "https://grd.bit.edu.cn/pub/swzxyjsy/zsgz/ssyjs/gzzd_ss/256b73c5ca7d41b5b279b8f34dd39192.htm",
+        "title": "北京理工大学2027年招收攻读硕士学位研究生章程-招生简章-北京理工大学研究生院",
+        "http": "200 https://grd.bit.edu.cn/",
+        "pageTitle": "北京理工大学研究生院"
+      }
+    ]
+  },
+  {
+    "code": "0802",
+    "id": "xjtu",
+    "name": "西安交通大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.xjtu.edu.cn/",
+        "evidence": "https://www.xjtu.edu.cn/",
+        "title": "西安交通大学",
+        "http": "200 https://www.xjtu.edu.cn/",
+        "pageTitle": "西安交通大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.xjtu.edu.cn/",
+        "evidence": "https://yz.xjtu.edu.cn/__local/4/9C/00/20B5D6DA603ECA728FA124FDE21_FBE23D89_4395C.pdf#page=1",
+        "title": "西安交通大学政务OA系统",
+        "http": "200 https://yz.xjtu.edu.cn/",
+        "pageTitle": "西安交通大学研究生招生信息网",
+        "previousHttp": "000 https://yz.xjtu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0802",
+    "id": "hit",
+    "name": "哈尔滨工业大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.hit.edu.cn/",
+        "evidence": "https://www.hit.edu.cn/",
+        "title": "哈尔滨工业大学",
+        "http": "200 https://www.hit.edu.cn/",
+        "pageTitle": "哈尔滨工业大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.hit.edu.cn/",
+        "evidence": "https://yzb.hit.edu.cn/2026/1008/c22276a402442/page.htm",
+        "title": "哈尔滨工业大学2027年全国硕士研究生招生考试网上报名公告",
+        "http": "200 https://yzb.hit.edu.cn/",
+        "pageTitle": "哈尔滨工业大学-研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0802",
+    "id": "sjtu",
+    "name": "上海交通大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.sjtu.edu.cn/",
+        "evidence": "https://www.sjtu.edu.cn/resource/upload/202507/20250722_102005_957.pdf#page=2",
+        "title": "1. 学校基本情况\n\n<table id=\"e1\">\n<tr><td>学校名称</td><td>上海",
+        "http": "200 https://www.sjtu.edu.cn/",
+        "pageTitle": "上海交通大学中文主页门户网站"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.sjtu.edu.cn/",
+        "evidence": "https://yzb.sjtu.edu.cn/post/3784",
+        "title": "上海交通大学2027年硕士研究生招生章程 - 上海交通大学研究生招生网",
+        "http": "200 https://yzb.sjtu.edu.cn/",
+        "pageTitle": "首页 - 上海交通大学研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0802",
+    "id": "hust",
+    "name": "华中科技大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.hust.edu.cn/",
+        "evidence": "https://www.hust.edu.cn/",
+        "title": "华中科技大学",
+        "http": "200 https://www.hust.edu.cn/",
+        "pageTitle": "华中科技大学",
+        "previousHttp": "000 https://www.hust.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://gszs.hust.edu.cn/",
+        "evidence": "https://gszs.hust.edu.cn/info/1106/4114.htm",
+        "title": "华中科技大学研究生招生严正声明",
+        "http": "200 https://gszs.hust.edu.cn/",
+        "pageTitle": "华中科技大学研究生招生信息网"
+      }
+    ]
+  },
+  {
+    "code": "0802",
+    "id": "nuaa",
+    "name": "南京航空航天大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.nuaa.edu.cn/",
+        "evidence": "https://www.nuaa.edu.cn/",
+        "title": "南京航空航天大学",
+        "http": "200 https://www.nuaa.edu.cn/",
+        "pageTitle": "南京航空航天大学"
+      }
+    ]
+  },
+  {
+    "code": "0802",
+    "id": "zju",
+    "name": "浙江大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.zju.edu.cn/",
+        "evidence": "https://www.zju.edu.cn/_upload/article/files/61/d0/004235af4bc4a6871686da300c7b/72e78896-c70d-4c9c-a622-dd5d73059244.pdf#page=2",
+        "title": "0000001",
+        "http": "200 https://www.zju.edu.cn/",
+        "pageTitle": "浙江大学",
+        "previousHttp": "000 https://www.zju.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "研究生院",
+        "url": "https://yjsy.zju.edu.cn/",
+        "evidence": "https://yjsy.zju.edu.cn/open/pyfacx",
+        "title": "研究生教育管理信息系统",
+        "http": "200 https://yjsy.zju.edu.cn/",
+        "pageTitle": "研究生教育管理信息系统"
+      }
+    ]
+  },
+  {
+    "code": "0802",
+    "id": "dlut",
+    "name": "大连理工大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.dlut.edu.cn/",
+        "evidence": "https://www.dlut.edu.cn/",
+        "title": "大连理工大学",
+        "http": "200 https://www.dlut.edu.cn/",
+        "pageTitle": "大连理工大学"
+      }
+    ]
+  },
+  {
+    "code": "0802",
+    "id": "cqu",
+    "name": "重庆大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.cqu.edu.cn/",
+        "evidence": "https://www.cqu.edu.cn/",
+        "title": "重庆大学",
+        "http": "200 https://www.cqu.edu.cn/",
+        "pageTitle": "重庆大学"
+      }
+    ]
+  },
+  {
+    "code": "0802",
+    "id": "nwpu",
+    "name": "西北工业大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.nwpu.edu.cn/",
+        "evidence": "https://www.nwpu.edu.cn/",
+        "title": "西北工业大学",
+        "http": "200 https://www.nwpu.edu.cn/",
+        "pageTitle": "西北工业大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.nwpu.edu.cn/",
+        "evidence": "https://yzb.nwpu.edu.cn/__local/4/CB/BE/179826F4006F34E0C7DFC63A716_2631ABC9_2A02E1.pdf#page=3",
+        "title": "PowerPoint Presentation",
+        "http": "200 https://yzb.nwpu.edu.cn/",
+        "pageTitle": "研究生招生信息网"
+      }
+    ]
+  },
+  {
+    "code": "0802",
+    "id": "beihang",
+    "name": "北京航空航天大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.buaa.edu.cn/",
+        "evidence": "https://www.buaa.edu.cn/",
+        "title": "北京航空航天大学",
+        "http": "200 https://www.buaa.edu.cn/",
+        "pageTitle": "北京航空航天大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.buaa.edu.cn/",
+        "evidence": "https://yzb.buaa.edu.cn/info/1036/3631.htm",
+        "title": "北航招收2027年学历硕士研究生招生简章-研究生招生信息网-北京航空航天大学研究生招生网",
+        "http": "200 https://yzb.buaa.edu.cn/",
+        "pageTitle": "研究生招生信息网-北京航空航天大学研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0802",
+    "id": "hnu",
+    "name": "湖南大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.hnu.edu.cn/",
+        "evidence": "https://www.hnu.edu.cn/",
+        "title": "湖南大学",
+        "http": "200 https://www.hnu.edu.cn/",
+        "pageTitle": "湖南大学"
+      },
+      {
+        "label": "研究生院",
+        "url": "https://gra.hnu.edu.cn/",
+        "evidence": "https://gra.hnu.edu.cn/info/1075/10621.htm",
+        "title": "湖南大学2027年硕士研究生招生章程-湖南大学研究生院",
+        "http": "200 https://gra.hnu.edu.cn/",
+        "pageTitle": "湖南大学研究生院"
+      }
+    ]
+  },
+  {
+    "code": "0802",
+    "id": "tju",
+    "name": "天津大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.tju.edu.cn/",
+        "evidence": "https://www.tju.edu.cn/",
+        "title": "天津大学",
+        "http": "200 https://www.tju.edu.cn/",
+        "pageTitle": "天津大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.tju.edu.cn/",
+        "evidence": "https://yzb.tju.edu.cn/xwzx/zxxx/202510/P020251009530207138233.pdf#page=2",
+        "title": "目录\n\n一、天津大学简介 .....................................",
+        "http": "200 https://yzb.tju.edu.cn/",
+        "pageTitle": "����ѧ�о���������"
+      }
+    ]
+  },
+  {
+    "code": "0802",
+    "id": "seu",
+    "name": "东南大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.seu.edu.cn/",
+        "evidence": "https://www.seu.edu.cn/2/",
+        "title": "首页 - 东南大学",
+        "http": "200 https://www.seu.edu.cn/",
+        "pageTitle": "东南大学-Southeast University"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.seu.edu.cn/",
+        "evidence": "https://yzb.seu.edu.cn/_upload/article/files/e6/79/66dc70184574a4ca762a48082642/495f7036-7656-4d99-a5b8-28ff16a44235.pdf#page=4",
+        "title": "东南大学动力电气人",
+        "http": "200 https://yzb.seu.edu.cn/",
+        "pageTitle": "研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0802",
+    "id": "jlu",
+    "name": "吉林大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.jlu.edu.cn/",
+        "evidence": "https://www.jlu.edu.cn/",
+        "title": "吉林大学",
+        "http": "200 https://www.jlu.edu.cn/",
+        "pageTitle": "吉林大学"
+      }
+    ]
+  },
+  {
+    "code": "0802",
+    "id": "swjtu",
+    "name": "西南交通大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.swjtu.edu.cn/",
+        "evidence": "https://www.swjtu.edu.cn/",
+        "title": "西南交通大学",
+        "http": "200 https://www.swjtu.edu.cn/",
+        "pageTitle": "西南交通大学"
+      }
+    ]
+  },
+  {
+    "code": "0802",
+    "id": "tongji",
+    "name": "同济大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.tongji.edu.cn/",
+        "evidence": "https://www.tongji.edu.cn/",
+        "title": "同济大学",
+        "http": "200 https://www.tongji.edu.cn/",
+        "pageTitle": "同济大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.tongji.edu.cn/",
+        "evidence": "https://yz.tongji.edu.cn/",
+        "title": "同济大学研究生招生网",
+        "http": "200 https://yz.tongji.edu.cn/",
+        "pageTitle": "同济大学研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0802",
+    "id": "ysu",
+    "name": "燕山大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.ysu.edu.cn/",
+        "evidence": "https://www.ysu.edu.cn/index.htm",
+        "title": "燕山大学",
+        "http": "200 https://www.ysu.edu.cn/",
+        "pageTitle": "燕山大学"
+      }
+    ]
+  },
+  {
+    "code": "0802",
+    "id": "csu",
+    "name": "中南大学",
+    "links": [
+      {
+        "label": "学校英文官网",
+        "url": "https://en.csu.edu.cn/",
+        "evidence": "https://en.csu.edu.cn/",
+        "title": "Central South University",
+        "http": "200 https://en.csu.edu.cn/",
+        "pageTitle": "Central South University",
+        "previousUrl": "https://www.csu.edu.cn/",
+        "previousHttp": "000 https://www.csu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "研究生复试录取办法（研招网）",
+        "url": "https://yz.chsi.com.cn/zsgs/fslq/detailall.action?schCode=10533",
+        "evidence": "https://yz.chsi.com.cn/zsgs/fslq/detailall.action?schCode=10533",
+        "title": "复试录取办法_全国硕士研究生招生信息公开平台",
+        "http": "200 https://yz.chsi.com.cn/zsgs/fslq/detailall.action?schCode=10533",
+        "pageTitle": "复试录取办法_全国硕士研究生招生信息公开平台",
+        "previousHttp": "000 https://gra.csu.edu.cn/",
+        "reviewMethod": "本机 Edge GET，核对正文机构名称",
+        "previousUrl": "https://gra.csu.edu.cn/"
+      }
+    ]
+  },
+  {
+    "code": "0802",
+    "id": "hfut",
+    "name": "合肥工业大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.hfut.edu.cn/",
+        "evidence": "https://www.hfut.edu.cn/",
+        "title": "合肥工业大学",
+        "http": "200 https://www.hfut.edu.cn/",
+        "pageTitle": "合肥工业大学"
+      }
+    ]
+  },
+  {
+    "code": "0802",
+    "id": "njust",
+    "name": "南京理工大学",
+    "links": [
+      {
+        "label": "本科招生信息网",
+        "url": "https://zsb.njust.edu.cn/",
+        "evidence": "https://zsb.njust.edu.cn/",
+        "title": "南京理工大学招生办-首页",
+        "http": "200 https://zsb.njust.edu.cn/",
+        "pageTitle": "南京理工大学招生办-首页",
+        "previousUrl": "https://www.njust.edu.cn/",
+        "previousHttp": "202 https://www.njust.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0802",
+    "id": "whut",
+    "name": "武汉理工大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.whut.edu.cn/",
+        "evidence": "https://www.whut.edu.cn/",
+        "title": "武汉理工大学欢迎您",
+        "http": "200 https://www.whut.edu.cn/",
+        "pageTitle": "武汉理工大学欢迎您"
+      }
+    ]
+  },
+  {
+    "code": "0802",
+    "id": "scut",
+    "name": "华南理工大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.scut.edu.cn/",
+        "evidence": "https://www.scut.edu.cn/",
+        "title": "华南理工大学",
+        "http": "200 https://www.scut.edu.cn/new/",
+        "pageTitle": "华南理工大学",
+        "previousHttp": "000 https://www.scut.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.scut.edu.cn/",
+        "evidence": "https://yz.scut.edu.cn/2026/1020/c30112a638153/page.htm",
+        "title": "关于公示华南理工大学2027年接收推荐免试（含强基转段）研究生名单及公布统考可用计划的通知",
+        "http": "200 https://yz.scut.edu.cn/",
+        "pageTitle": "华南理工大学研究生招生网",
+        "previousHttp": "000 https://yz.scut.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0802",
+    "id": "zstu",
+    "name": "浙江理工大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.zstu.edu.cn/",
+        "evidence": "https://www.zstu.edu.cn/",
+        "title": "浙江理工大学",
+        "http": "200 https://www.zstu.edu.cn/",
+        "pageTitle": "浙江理工大学"
+      }
+    ]
+  },
+  {
+    "code": "0802",
+    "id": "ujs",
+    "name": "江苏大学",
+    "links": [
+      {
+        "label": "研招网院校信息",
+        "url": "https://yz.chsi.com.cn/sch/schoolInfo--schId-368200.dhtml",
+        "evidence": "https://yz.chsi.com.cn/sch/schoolInfo--schId-368200.dhtml",
+        "title": "江苏大学_院校信息_中国研究生招生信息网",
+        "http": "200 https://yz.chsi.com.cn/sch/schoolInfo--schId-368200.dhtml",
+        "pageTitle": "江苏大学_院校信息_中国研究生招生信息网",
+        "previousHttp": "000 https://www.ujs.edu.cn/",
+        "reviewMethod": "本机 Edge GET，核对正文机构名称",
+        "previousUrl": "https://www.ujs.edu.cn/"
+      }
+    ]
+  },
+  {
+    "code": "0802",
+    "id": "neu",
+    "name": "东北大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.neu.edu.cn/",
+        "evidence": "https://www.neu.edu.cn/",
+        "title": "东北大学",
+        "http": "200 https://www.neu.edu.cn/",
+        "pageTitle": "东北大学"
+      }
+    ]
+  },
+  {
+    "code": "0802",
+    "id": "gdut",
+    "name": "广东工业大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.gdut.edu.cn/",
+        "evidence": "https://www.gdut.edu.cn/index.htm",
+        "title": "广东工业大学",
+        "http": "200 https://www.gdut.edu.cn/",
+        "pageTitle": "广东工业大学"
+      }
+    ]
+  },
+  {
+    "code": "0802",
+    "id": "zjut",
+    "name": "浙江工业大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.zjut.edu.cn/",
+        "evidence": "https://www.zjut.edu.cn/",
+        "title": "浙江工业大学",
+        "http": "200 https://www.zjut.edu.cn/",
+        "pageTitle": "浙江工业大学"
+      }
+    ]
+  },
+  {
+    "code": "0802",
+    "id": "sdu",
+    "name": "山东大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.sdu.edu.cn/",
+        "evidence": "https://www.sdu.edu.cn/",
+        "title": "山东大学 SHANDONG UNIVERSITY",
+        "http": "200 https://www.sdu.edu.cn/",
+        "pageTitle": "山东大学 SHANDONG UNIVERSITY"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.sdu.edu.cn/",
+        "evidence": "https://yz.sdu.edu.cn/info/1003/1505.htm",
+        "title": "\n山东大学2027年硕士研究生招生章程-山东大学研究生招生信息网",
+        "http": "200 https://yz.sdu.edu.cn/",
+        "pageTitle": "山东大学研究生招生信息网"
+      }
+    ]
+  },
+  {
+    "code": "0802",
+    "id": "ustb",
+    "name": "北京科技大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.ustb.edu.cn/",
+        "evidence": "https://www.ustb.edu.cn/",
+        "title": "北京科技大学",
+        "http": "200 https://www.ustb.edu.cn/",
+        "pageTitle": "北京科技大学"
+      }
+    ]
+  },
+  {
+    "code": "0802",
+    "id": "shu",
+    "name": "上海大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.shu.edu.cn/",
+        "evidence": "https://www.shu.edu.cn/index.htm",
+        "title": "上海大学",
+        "http": "200 https://www.shu.edu.cn/",
+        "pageTitle": "上海大学"
+      }
+    ]
+  },
+  {
+    "code": "0802",
+    "id": "bjtu",
+    "name": "北京交通大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.bjtu.edu.cn/",
+        "evidence": "https://www.bjtu.edu.cn/",
+        "title": "北京交通大学",
+        "http": "200 https://www.bjtu.edu.cn/",
+        "pageTitle": "北京交通大学"
+      },
+      {
+        "label": "研究生院",
+        "url": "https://gs.bjtu.edu.cn/",
+        "evidence": "https://gs.bjtu.edu.cn/tzgg/zstzgg/5f9b7b7e45ae494189f586f1a383ca62.htm",
+        "title": "研究生院",
+        "http": "200 https://gs.bjtu.edu.cn/",
+        "pageTitle": "研究生院"
+      }
+    ]
+  },
+  {
+    "code": "0802",
+    "id": "bjut",
+    "name": "北京工业大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.bjut.edu.cn/",
+        "evidence": "https://www.bjut.edu.cn/",
+        "title": "北京工业大学|Beijing University of Technology",
+        "http": "200 https://www.bjut.edu.cn/",
+        "pageTitle": "北京工业大学|Beijing University of Technology"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yanzhao.bjut.edu.cn/",
+        "evidence": "https://yanzhao.bjut.edu.cn/info/1410/6906.htm",
+        "title": "北京工业大学各学院联系方式-北京工业大学研究生招生网",
+        "http": "200 https://yanzhao.bjut.edu.cn/",
+        "pageTitle": "北京工业大学研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0802",
+    "id": "heu",
+    "name": "哈尔滨工程大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.hrbeu.edu.cn/",
+        "evidence": "https://www.hrbeu.edu.cn/",
+        "title": "哈尔滨工程大学",
+        "http": "200 https://www.hrbeu.edu.cn/",
+        "pageTitle": "哈尔滨工程大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.hrbeu.edu.cn/",
+        "evidence": "https://yzb.hrbeu.edu.cn/3258/list.htm",
+        "title": "学校简介",
+        "http": "200 https://yzb.hrbeu.edu.cn/",
+        "pageTitle": "研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0808",
+    "id": "xjtu",
+    "name": "西安交通大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.xjtu.edu.cn/",
+        "evidence": "https://www.xjtu.edu.cn/",
+        "title": "西安交通大学",
+        "http": "200 https://www.xjtu.edu.cn/",
+        "pageTitle": "西安交通大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.xjtu.edu.cn/",
+        "evidence": "https://yz.xjtu.edu.cn/__local/4/9C/00/20B5D6DA603ECA728FA124FDE21_FBE23D89_4395C.pdf#page=1",
+        "title": "西安交通大学政务OA系统",
+        "http": "200 https://yz.xjtu.edu.cn/",
+        "pageTitle": "西安交通大学研究生招生信息网",
+        "previousHttp": "000 https://yz.xjtu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0808",
+    "id": "hust",
+    "name": "华中科技大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.hust.edu.cn/",
+        "evidence": "https://www.hust.edu.cn/",
+        "title": "华中科技大学",
+        "http": "200 https://www.hust.edu.cn/",
+        "pageTitle": "华中科技大学",
+        "previousHttp": "000 https://www.hust.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://gszs.hust.edu.cn/",
+        "evidence": "https://gszs.hust.edu.cn/info/1106/4114.htm",
+        "title": "华中科技大学研究生招生严正声明",
+        "http": "200 https://gszs.hust.edu.cn/",
+        "pageTitle": "华中科技大学研究生招生信息网"
+      }
+    ]
+  },
+  {
+    "code": "0808",
+    "id": "tsinghua",
+    "name": "清华大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.tsinghua.edu.cn/",
+        "evidence": "https://www.tsinghua.edu.cn/",
+        "title": "清华大学",
+        "http": "200 https://www.tsinghua.edu.cn/",
+        "pageTitle": "清华大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.tsinghua.edu.cn/",
+        "evidence": "https://yz.tsinghua.edu.cn/info/1024/3268.htm",
+        "title": "2027年全国硕士研究生招生考试清华大学（10003）报名公告-清华研究生招生网",
+        "http": "200 https://yz.tsinghua.edu.cn/",
+        "pageTitle": "清华研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0808",
+    "id": "ncepu",
+    "name": "华北电力大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.ncepu.edu.cn/",
+        "evidence": "https://www.ncepu.edu.cn/",
+        "title": "华北电力大学",
+        "http": "200 https://www.ncepu.edu.cn/",
+        "pageTitle": "华北电力大学"
+      }
+    ]
+  },
+  {
+    "code": "0808",
+    "id": "hit",
+    "name": "哈尔滨工业大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.hit.edu.cn/",
+        "evidence": "https://www.hit.edu.cn/",
+        "title": "哈尔滨工业大学",
+        "http": "200 https://www.hit.edu.cn/",
+        "pageTitle": "哈尔滨工业大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.hit.edu.cn/",
+        "evidence": "https://yzb.hit.edu.cn/2026/1008/c22276a402442/page.htm",
+        "title": "哈尔滨工业大学2027年全国硕士研究生招生考试网上报名公告",
+        "http": "200 https://yzb.hit.edu.cn/",
+        "pageTitle": "哈尔滨工业大学-研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0808",
+    "id": "hnu",
+    "name": "湖南大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.hnu.edu.cn/",
+        "evidence": "https://www.hnu.edu.cn/",
+        "title": "湖南大学",
+        "http": "200 https://www.hnu.edu.cn/",
+        "pageTitle": "湖南大学"
+      },
+      {
+        "label": "研究生院",
+        "url": "https://gra.hnu.edu.cn/",
+        "evidence": "https://gra.hnu.edu.cn/info/1075/10621.htm",
+        "title": "湖南大学2027年硕士研究生招生章程-湖南大学研究生院",
+        "http": "200 https://gra.hnu.edu.cn/",
+        "pageTitle": "湖南大学研究生院"
+      }
+    ]
+  },
+  {
+    "code": "0808",
+    "id": "cqu",
+    "name": "重庆大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.cqu.edu.cn/",
+        "evidence": "https://www.cqu.edu.cn/",
+        "title": "重庆大学",
+        "http": "200 https://www.cqu.edu.cn/",
+        "pageTitle": "重庆大学"
+      },
+      {
+        "label": "微电子与通信工程学院硕士招生目录（2026）",
+        "url": "https://yz.cqu.edu.cn/sszyml/2026/12.html",
+        "evidence": "https://yz.cqu.edu.cn/sszyml/2026/12.html",
+        "title": "重庆大学研究生招生信息网（测试版）",
+        "http": "200 https://yz.cqu.edu.cn/sszyml/2026/12.html",
+        "pageTitle": "重庆大学研究生招生信息网（测试版）",
+        "previousUrl": "https://www.ccee.cqu.edu.cn/",
+        "previousHttp": "000 https://www.ccee.cqu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0808",
+    "id": "zju",
+    "name": "浙江大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.zju.edu.cn/",
+        "evidence": "https://www.zju.edu.cn/_upload/article/files/61/d0/004235af4bc4a6871686da300c7b/72e78896-c70d-4c9c-a622-dd5d73059244.pdf#page=2",
+        "title": "0000001",
+        "http": "200 https://www.zju.edu.cn/",
+        "pageTitle": "浙江大学",
+        "previousHttp": "000 https://www.zju.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "研究生院",
+        "url": "https://yjsy.zju.edu.cn/",
+        "evidence": "https://yjsy.zju.edu.cn/open/pyfacx",
+        "title": "研究生教育管理信息系统",
+        "http": "200 https://yjsy.zju.edu.cn/",
+        "pageTitle": "研究生教育管理信息系统"
+      }
+    ]
+  },
+  {
+    "code": "0808",
+    "id": "tju",
+    "name": "天津大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.tju.edu.cn/",
+        "evidence": "https://www.tju.edu.cn/",
+        "title": "天津大学",
+        "http": "200 https://www.tju.edu.cn/",
+        "pageTitle": "天津大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.tju.edu.cn/",
+        "evidence": "https://yzb.tju.edu.cn/xwzx/zxxx/202510/P020251009530207138233.pdf#page=2",
+        "title": "目录\n\n一、天津大学简介 .....................................",
+        "http": "200 https://yzb.tju.edu.cn/",
+        "pageTitle": "����ѧ�о���������"
+      }
+    ]
+  },
+  {
+    "code": "0808",
+    "id": "swjtu",
+    "name": "西南交通大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.swjtu.edu.cn/",
+        "evidence": "https://www.swjtu.edu.cn/",
+        "title": "西南交通大学",
+        "http": "200 https://www.swjtu.edu.cn/",
+        "pageTitle": "西南交通大学"
+      },
+      {
+        "label": "地球科学与环境工程学院",
+        "url": "https://gsee.swjtu.edu.cn/",
+        "evidence": "https://gsee.swjtu.edu.cn/info/1064/3728.htm",
+        "title": "西南交大希望学院招聘信息-地球科学与工程学院",
+        "http": "200 https://gsee.swjtu.edu.cn/",
+        "pageTitle": "地球科学与工程学院",
+        "previousHttp": "503 https://gsee.swjtu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0808",
+    "id": "seu",
+    "name": "东南大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.seu.edu.cn/",
+        "evidence": "https://www.seu.edu.cn/2/",
+        "title": "首页 - 东南大学",
+        "http": "200 https://www.seu.edu.cn/",
+        "pageTitle": "东南大学-Southeast University"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.seu.edu.cn/",
+        "evidence": "https://yzb.seu.edu.cn/_upload/article/files/e6/79/66dc70184574a4ca762a48082642/495f7036-7656-4d99-a5b8-28ff16a44235.pdf#page=4",
+        "title": "东南大学动力电气人",
+        "http": "200 https://yzb.seu.edu.cn/",
+        "pageTitle": "研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0808",
+    "id": "sjtu",
+    "name": "上海交通大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.sjtu.edu.cn/",
+        "evidence": "https://www.sjtu.edu.cn/resource/upload/202507/20250722_102005_957.pdf#page=2",
+        "title": "1. 学校基本情况\n\n<table id=\"e1\">\n<tr><td>学校名称</td><td>上海",
+        "http": "200 https://www.sjtu.edu.cn/",
+        "pageTitle": "上海交通大学中文主页门户网站"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.sjtu.edu.cn/",
+        "evidence": "https://yzb.sjtu.edu.cn/post/3784",
+        "title": "上海交通大学2027年硕士研究生招生章程 - 上海交通大学研究生招生网",
+        "http": "200 https://yzb.sjtu.edu.cn/",
+        "pageTitle": "首页 - 上海交通大学研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0808",
+    "id": "nuaa",
+    "name": "南京航空航天大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.nuaa.edu.cn/",
+        "evidence": "https://www.nuaa.edu.cn/",
+        "title": "南京航空航天大学",
+        "http": "200 https://www.nuaa.edu.cn/",
+        "pageTitle": "南京航空航天大学"
+      }
+    ]
+  },
+  {
+    "code": "0808",
+    "id": "sdu",
+    "name": "山东大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.sdu.edu.cn/",
+        "evidence": "https://www.sdu.edu.cn/",
+        "title": "山东大学 SHANDONG UNIVERSITY",
+        "http": "200 https://www.sdu.edu.cn/",
+        "pageTitle": "山东大学 SHANDONG UNIVERSITY"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.sdu.edu.cn/",
+        "evidence": "https://yz.sdu.edu.cn/info/1003/1505.htm",
+        "title": "\n山东大学2027年硕士研究生招生章程-山东大学研究生招生信息网",
+        "http": "200 https://yz.sdu.edu.cn/",
+        "pageTitle": "山东大学研究生招生信息网"
+      }
+    ]
+  },
+  {
+    "code": "0808",
+    "id": "whu",
+    "name": "武汉大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.whu.edu.cn/",
+        "evidence": "https://www.whu.edu.cn/",
+        "title": "武汉大学",
+        "http": "200 https://www.whu.edu.cn/",
+        "pageTitle": "武汉大学",
+        "previousHttp": "000 https://www.whu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "武汉大学研究生招生信息网",
+        "url": "https://wdyz.whu.edu.cn/",
+        "evidence": "https://wdyz.whu.edu.cn/",
+        "title": "武汉大学研究生招生信息网",
+        "http": "200 https://wdyz.whu.edu.cn/",
+        "pageTitle": "武汉大学研究生招生信息网"
+      }
+    ]
+  },
+  {
+    "code": "0808",
+    "id": "neepu",
+    "name": "东北电力大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.neepu.edu.cn/",
+        "evidence": "https://www.neepu.edu.cn/xqzl/xxgk.htm",
+        "title": "学校概况-东北电力大学",
+        "http": "200 https://www.neepu.edu.cn/",
+        "pageTitle": "东北电力大学"
+      }
+    ]
+  },
+  {
+    "code": "0808",
+    "id": "hebut",
+    "name": "河北工业大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.hebut.edu.cn/",
+        "evidence": "https://www.hebut.edu.cn/",
+        "title": "河北工业大学",
+        "http": "200 https://www.hebut.edu.cn/",
+        "pageTitle": "河北工业大学"
+      }
+    ]
+  },
+  {
+    "code": "0808",
+    "id": "nwpu",
+    "name": "西北工业大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.nwpu.edu.cn/",
+        "evidence": "https://www.nwpu.edu.cn/",
+        "title": "西北工业大学",
+        "http": "200 https://www.nwpu.edu.cn/",
+        "pageTitle": "西北工业大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.nwpu.edu.cn/",
+        "evidence": "https://yzb.nwpu.edu.cn/__local/4/CB/BE/179826F4006F34E0C7DFC63A716_2631ABC9_2A02E1.pdf#page=3",
+        "title": "PowerPoint Presentation",
+        "http": "200 https://yzb.nwpu.edu.cn/",
+        "pageTitle": "研究生招生信息网"
+      },
+      {
+        "label": "电子信息学院",
+        "url": "https://dianzi.nwpu.edu.cn/",
+        "evidence": "https://dianzi.nwpu.edu.cn/info/1437/13401.htm",
+        "title": "院长直播间|走进西工大，关注电子信息学院-电子信息学院",
+        "http": "200 https://dianzi.nwpu.edu.cn/",
+        "pageTitle": "电子信息学院"
+      }
+    ]
+  },
+  {
+    "code": "0808",
+    "id": "scut",
+    "name": "华南理工大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.scut.edu.cn/",
+        "evidence": "https://www.scut.edu.cn/",
+        "title": "华南理工大学",
+        "http": "200 https://www.scut.edu.cn/new/",
+        "pageTitle": "华南理工大学",
+        "previousHttp": "000 https://www.scut.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.scut.edu.cn/",
+        "evidence": "https://yz.scut.edu.cn/2026/1020/c30112a638153/page.htm",
+        "title": "关于公示华南理工大学2027年接收推荐免试（含强基转段）研究生名单及公布统考可用计划的通知",
+        "http": "200 https://yz.scut.edu.cn/",
+        "pageTitle": "华南理工大学研究生招生网",
+        "previousHttp": "000 https://yz.scut.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0808",
+    "id": "hrbust",
+    "name": "哈尔滨理工大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.hrbust.edu.cn/",
+        "evidence": "https://www.hrbust.edu.cn/xxgklink/xxjj.htm",
+        "title": "学校简介-哈尔滨理工大学",
+        "http": "200 https://www.hrbust.edu.cn/",
+        "pageTitle": "哈尔滨理工大学"
+      }
+    ]
+  },
+  {
+    "code": "0808",
+    "id": "hfut",
+    "name": "合肥工业大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.hfut.edu.cn/",
+        "evidence": "https://www.hfut.edu.cn/",
+        "title": "合肥工业大学",
+        "http": "200 https://www.hfut.edu.cn/",
+        "pageTitle": "合肥工业大学"
+      }
+    ]
+  },
+  {
+    "code": "0808",
+    "id": "scu",
+    "name": "四川大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.scu.edu.cn/",
+        "evidence": "https://www.scu.edu.cn/",
+        "title": "四川大学 Sichuan University",
+        "http": "200 https://www.scu.edu.cn/",
+        "pageTitle": "四川大学 Sichuan University"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.scu.edu.cn/",
+        "evidence": "https://yz.scu.edu.cn/zsxx/Details/a9e04641-aa5f-401f-892e-f069c0f8ecb2",
+        "title": "四川大学2027年硕士研究生招生章程_四川大学研究生招生信息网",
+        "http": "200 https://yz.scu.edu.cn/",
+        "pageTitle": "首页_四川大学研究生招生信息网"
+      }
+    ]
+  },
+  {
+    "code": "0808",
+    "id": "shiep",
+    "name": "上海电力大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.shiep.edu.cn/",
+        "evidence": "https://www.shiep.edu.cn/overview/list.htm",
+        "title": "学校简介",
+        "http": "200 https://www.shiep.edu.cn/",
+        "pageTitle": "上海电力大学 Shanghai University of Electric Power",
+        "previousHttp": "000 https://www.shiep.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0808",
+    "id": "bjtu",
+    "name": "北京交通大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.bjtu.edu.cn/",
+        "evidence": "https://www.bjtu.edu.cn/",
+        "title": "北京交通大学",
+        "http": "200 https://www.bjtu.edu.cn/",
+        "pageTitle": "北京交通大学"
+      },
+      {
+        "label": "研究生院",
+        "url": "https://gs.bjtu.edu.cn/",
+        "evidence": "https://gs.bjtu.edu.cn/tzgg/zstzgg/5f9b7b7e45ae494189f586f1a383ca62.htm",
+        "title": "研究生院",
+        "http": "200 https://gs.bjtu.edu.cn/",
+        "pageTitle": "研究生院"
+      }
+    ]
+  },
+  {
+    "code": "0808",
+    "id": "neu",
+    "name": "东北大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.neu.edu.cn/",
+        "evidence": "https://www.neu.edu.cn/",
+        "title": "东北大学",
+        "http": "200 https://www.neu.edu.cn/",
+        "pageTitle": "东北大学"
+      },
+      {
+        "label": "计算机科学与工程学院",
+        "url": "http://www.cse.neu.edu.cn/6279/list.htm",
+        "evidence": "https://www.cse.neu.edu.cn/6316/list.htm",
+        "title": "广纳英才",
+        "http": "200 http://www.cse.neu.edu.cn/6279/list.htm",
+        "pageTitle": "学院简介"
+      }
+    ]
+  },
+  {
+    "code": "0808",
+    "id": "cumt",
+    "name": "中国矿业大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.cumt.edu.cn/",
+        "evidence": "https://www.cumt.edu.cn/",
+        "title": "中国矿业大学",
+        "http": "200 https://www.cumt.edu.cn/",
+        "pageTitle": "中国矿业大学",
+        "previousHttp": "000 https://www.cumt.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "计算机科学与技术学院/人工智能学院",
+        "url": "https://cs.cumt.edu.cn/",
+        "evidence": "https://cs.cumt.edu.cn/tzgg.htm",
+        "title": "通知公告-计算机科学与技术学院/人工智能学院",
+        "http": "200 https://cs.cumt.edu.cn/",
+        "pageTitle": "计算机科学与技术学院/人工智能学院",
+        "previousHttp": "000 https://cs.cumt.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0808",
+    "id": "hhu",
+    "name": "河海大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.hhu.edu.cn/",
+        "evidence": "https://www.hhu.edu.cn/",
+        "title": "河海大学-Hohai University",
+        "http": "200 https://www.hhu.edu.cn/",
+        "pageTitle": "河海大学-Hohai University",
+        "previousHttp": "000 https://www.hhu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "信息科学与工程学院",
+        "url": "https://ise.hhu.edu.cn/",
+        "evidence": "https://ise.hhu.edu.cn/_upload/article/files/1a/4b/2a83c1664d668e9f7841e197034f/926d3e71-59a3-496e-a718-0680a08b1191.pdf#page=27",
+        "title": "<visual_element id=\"e1\">",
+        "http": "200 https://ise.hhu.edu.cn/",
+        "pageTitle": "河海大学信息科学与工程学院"
+      }
+    ]
+  },
+  {
+    "code": "0808",
+    "id": "csust",
+    "name": "长沙理工大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.csust.edu.cn/",
+        "evidence": "https://www.csust.edu.cn/index.htm",
+        "title": "长沙理工大学",
+        "http": "200 https://www.csust.edu.cn/",
+        "pageTitle": "长沙理工大学"
+      }
+    ]
+  },
+  {
+    "code": "0808",
+    "id": "ctgu",
+    "name": "三峡大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.ctgu.edu.cn/",
+        "evidence": "https://www.ctgu.edu.cn/",
+        "title": "三峡大学",
+        "http": "200 https://www.ctgu.edu.cn/",
+        "pageTitle": "三峡大学"
+      }
+    ]
+  },
+  {
+    "code": "0808",
+    "id": "tyut",
+    "name": "太原理工大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.tyut.edu.cn/",
+        "evidence": "https://www.tyut.edu.cn/",
+        "title": "太原理工大学",
+        "http": "200 https://www.tyut.edu.cn/",
+        "pageTitle": "太原理工大学",
+        "previousHttp": "000 https://www.tyut.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0808",
+    "id": "dlut",
+    "name": "大连理工大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.dlut.edu.cn/",
+        "evidence": "https://www.dlut.edu.cn/",
+        "title": "大连理工大学",
+        "http": "200 https://www.dlut.edu.cn/",
+        "pageTitle": "大连理工大学"
+      }
+    ]
+  },
+  {
+    "code": "0808",
+    "id": "tongji",
+    "name": "同济大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.tongji.edu.cn/",
+        "evidence": "https://www.tongji.edu.cn/",
+        "title": "同济大学",
+        "http": "200 https://www.tongji.edu.cn/",
+        "pageTitle": "同济大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.tongji.edu.cn/",
+        "evidence": "https://yz.tongji.edu.cn/",
+        "title": "同济大学研究生招生网",
+        "http": "200 https://yz.tongji.edu.cn/",
+        "pageTitle": "同济大学研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0808",
+    "id": "sut",
+    "name": "沈阳工业大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.sut.edu.cn/",
+        "evidence": "https://www.sut.edu.cn/",
+        "title": "沈阳工业大学官方网站",
+        "http": "200 https://www.sut.edu.cn/",
+        "pageTitle": "沈阳工业大学官方网站"
+      }
+    ]
+  },
+  {
+    "code": "0808",
+    "id": "ahu",
+    "name": "安徽大学",
+    "links": [
+      {
+        "label": "研招网院校信息",
+        "url": "https://yz.chsi.com.cn/sch/schoolInfo--schId-368224.dhtml",
+        "evidence": "https://yz.chsi.com.cn/sch/schoolInfo--schId-368224.dhtml",
+        "title": "安徽大学_院校信息_中国研究生招生信息网",
+        "http": "200 https://yz.chsi.com.cn/sch/schoolInfo--schId-368224.dhtml",
+        "pageTitle": "安徽大学_院校信息_中国研究生招生信息网",
+        "previousHttp": "000 https://www.ahu.edu.cn/",
+        "reviewMethod": "本机 Edge GET，核对正文机构名称",
+        "previousUrl": "https://www.ahu.edu.cn/"
+      }
+    ]
+  },
+  {
+    "code": "0808",
+    "id": "ysu",
+    "name": "燕山大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.ysu.edu.cn/",
+        "evidence": "https://www.ysu.edu.cn/index.htm",
+        "title": "燕山大学",
+        "http": "200 https://www.ysu.edu.cn/",
+        "pageTitle": "燕山大学"
+      }
+    ]
+  },
+  {
+    "code": "0810",
+    "id": "xidian",
+    "name": "西安电子科技大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.xidian.edu.cn/",
+        "evidence": "https://www.xidian.edu.cn/",
+        "title": "西安电子科技大学",
+        "http": "200 https://www.xidian.edu.cn/",
+        "pageTitle": "西安电子科技大学"
+      },
+      {
+        "label": "硕士研究生招生",
+        "url": "https://gr.xidian.edu.cn/yjsy/yjszs.htm",
+        "evidence": "https://gr.xidian.edu.cn/yjsy/yjszs.htm",
+        "title": "硕士研究生招生",
+        "http": "200 https://gr.xidian.edu.cn/yjsy/yjszs.htm",
+        "pageTitle": "硕士研究生招生-研究生院-西安电子科技大学"
+      }
+    ]
+  },
+  {
+    "code": "0810",
+    "id": "uestc",
+    "name": "电子科技大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.uestc.edu.cn/",
+        "evidence": "https://www.uestc.edu.cn/",
+        "title": "电子科技大学",
+        "http": "200 https://www.uestc.edu.cn/",
+        "pageTitle": "电子科技大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.uestc.edu.cn/",
+        "evidence": "https://yz.uestc.edu.cn/info/1081/5968.htm",
+        "title": "电子科技大学2027年硕士研究生招生章程-电子科技大学研究生招生网",
+        "http": "200 https://yz.uestc.edu.cn/",
+        "pageTitle": "电子科技大学研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0810",
+    "id": "bupt",
+    "name": "北京邮电大学",
+    "links": [
+      {
+        "label": "学校章程（校长办公室）",
+        "url": "https://xwb.bupt.edu.cn/info/1069/2714.htm",
+        "evidence": "https://xwb.bupt.edu.cn/info/1069/2714.htm",
+        "title": "北京邮电大学章程-北京邮电大学党委办公室/校长办公室",
+        "http": "200 https://xwb.bupt.edu.cn/info/1069/2714.htm",
+        "pageTitle": "北京邮电大学章程-北京邮电大学党委办公室/校长办公室",
+        "previousUrl": "https://www.bupt.edu.cn/",
+        "previousHttp": "412 https://www.bupt.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "视觉识别系统（VI）",
+        "url": "http://vi.bupt.edu.cn/",
+        "evidence": "https://vi.bupt.edu.cn/info/1102/1060.htm",
+        "title": "西土城路校区 摩斯码路-北京邮电大学视觉形象识别系统",
+        "http": "200 https://vi.bupt.edu.cn/",
+        "pageTitle": "北京邮电大学视觉形象识别系统"
+      }
+    ]
+  },
+  {
+    "code": "0810",
+    "id": "seu",
+    "name": "东南大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.seu.edu.cn/",
+        "evidence": "https://www.seu.edu.cn/2/",
+        "title": "首页 - 东南大学",
+        "http": "200 https://www.seu.edu.cn/",
+        "pageTitle": "东南大学-Southeast University"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.seu.edu.cn/",
+        "evidence": "https://yzb.seu.edu.cn/_upload/article/files/e6/79/66dc70184574a4ca762a48082642/495f7036-7656-4d99-a5b8-28ff16a44235.pdf#page=4",
+        "title": "东南大学动力电气人",
+        "http": "200 https://yzb.seu.edu.cn/",
+        "pageTitle": "研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0810",
+    "id": "bit",
+    "name": "北京理工大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.bit.edu.cn/",
+        "evidence": "https://www.bit.edu.cn/",
+        "title": "北京理工大学",
+        "http": "200 https://www.bit.edu.cn/",
+        "pageTitle": "北京理工大学"
+      },
+      {
+        "label": "研究生院",
+        "url": "https://grd.bit.edu.cn/",
+        "evidence": "https://grd.bit.edu.cn/pub/swzxyjsy/zsgz/ssyjs/gzzd_ss/256b73c5ca7d41b5b279b8f34dd39192.htm",
+        "title": "北京理工大学2027年招收攻读硕士学位研究生章程-招生简章-北京理工大学研究生院",
+        "http": "200 https://grd.bit.edu.cn/",
+        "pageTitle": "北京理工大学研究生院"
+      }
+    ]
+  },
+  {
+    "code": "0810",
+    "id": "tsinghua",
+    "name": "清华大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.tsinghua.edu.cn/",
+        "evidence": "https://www.tsinghua.edu.cn/",
+        "title": "清华大学",
+        "http": "200 https://www.tsinghua.edu.cn/",
+        "pageTitle": "清华大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.tsinghua.edu.cn/",
+        "evidence": "https://yz.tsinghua.edu.cn/info/1024/3268.htm",
+        "title": "2027年全国硕士研究生招生考试清华大学（10003）报名公告-清华研究生招生网",
+        "http": "200 https://yz.tsinghua.edu.cn/",
+        "pageTitle": "清华研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0810",
+    "id": "beihang",
+    "name": "北京航空航天大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.buaa.edu.cn/",
+        "evidence": "https://www.buaa.edu.cn/",
+        "title": "北京航空航天大学",
+        "http": "200 https://www.buaa.edu.cn/",
+        "pageTitle": "北京航空航天大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.buaa.edu.cn/",
+        "evidence": "https://yzb.buaa.edu.cn/info/1036/3631.htm",
+        "title": "北航招收2027年学历硕士研究生招生简章-研究生招生信息网-北京航空航天大学研究生招生网",
+        "http": "200 https://yzb.buaa.edu.cn/",
+        "pageTitle": "研究生招生信息网-北京航空航天大学研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0810",
+    "id": "bjtu",
+    "name": "北京交通大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.bjtu.edu.cn/",
+        "evidence": "https://www.bjtu.edu.cn/",
+        "title": "北京交通大学",
+        "http": "200 https://www.bjtu.edu.cn/",
+        "pageTitle": "北京交通大学"
+      },
+      {
+        "label": "研究生院",
+        "url": "https://gs.bjtu.edu.cn/",
+        "evidence": "https://gs.bjtu.edu.cn/tzgg/zstzgg/5f9b7b7e45ae494189f586f1a383ca62.htm",
+        "title": "研究生院",
+        "http": "200 https://gs.bjtu.edu.cn/",
+        "pageTitle": "研究生院"
+      }
+    ]
+  },
+  {
+    "code": "0810",
+    "id": "sjtu",
+    "name": "上海交通大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.sjtu.edu.cn/",
+        "evidence": "https://www.sjtu.edu.cn/resource/upload/202507/20250722_102005_957.pdf#page=2",
+        "title": "1. 学校基本情况\n\n<table id=\"e1\">\n<tr><td>学校名称</td><td>上海",
+        "http": "200 https://www.sjtu.edu.cn/",
+        "pageTitle": "上海交通大学中文主页门户网站"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.sjtu.edu.cn/",
+        "evidence": "https://yzb.sjtu.edu.cn/post/3784",
+        "title": "上海交通大学2027年硕士研究生招生章程 - 上海交通大学研究生招生网",
+        "http": "200 https://yzb.sjtu.edu.cn/",
+        "pageTitle": "首页 - 上海交通大学研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0810",
+    "id": "hit",
+    "name": "哈尔滨工业大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.hit.edu.cn/",
+        "evidence": "https://www.hit.edu.cn/",
+        "title": "哈尔滨工业大学",
+        "http": "200 https://www.hit.edu.cn/",
+        "pageTitle": "哈尔滨工业大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.hit.edu.cn/",
+        "evidence": "https://yzb.hit.edu.cn/2026/1008/c22276a402442/page.htm",
+        "title": "哈尔滨工业大学2027年全国硕士研究生招生考试网上报名公告",
+        "http": "200 https://yzb.hit.edu.cn/",
+        "pageTitle": "哈尔滨工业大学-研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0810",
+    "id": "ustc",
+    "name": "中国科学技术大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.ustc.edu.cn/",
+        "evidence": "https://www.ustc.edu.cn/index/lxwm.htm",
+        "title": "联系我们-中国科学技术大学",
+        "http": "200 https://www.ustc.edu.cn/",
+        "pageTitle": "中国科学技术大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.ustc.edu.cn/",
+        "evidence": "https://yz.ustc.edu.cn/static/upload/article/file/1791419807139/cc09c5357d10427baef869c3b5b43411.pdf#page=1",
+        "title": "中国科学技术大学\n\n# 2027年硕士研究生招生章程\n\n## 第一章 总则\n\n**第一条**　为做好",
+        "http": "200 https://yz.ustc.edu.cn/",
+        "pageTitle": "中国科学技术大学-研究生招生在线"
+      }
+    ]
+  },
+  {
+    "code": "0810",
+    "id": "njupt",
+    "name": "南京邮电大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.njupt.edu.cn/",
+        "evidence": "https://www.njupt.edu.cn/",
+        "title": "南京邮电大学",
+        "http": "200 https://www.njupt.edu.cn/",
+        "pageTitle": "南京邮电大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.njupt.edu.cn/",
+        "evidence": "https://yzb.njupt.edu.cn/2026/0520/c7797a302266/page.htm",
+        "title": "筑梦南邮 研途丰硕 | 南京邮电大学2027年硕士研究生招生线上宣讲会精彩来袭！",
+        "http": "200 https://yzb.njupt.edu.cn/",
+        "pageTitle": "南京邮电大学 研究生招生信息网"
+      }
+    ]
+  },
+  {
+    "code": "0810",
+    "id": "heu",
+    "name": "哈尔滨工程大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.hrbeu.edu.cn/",
+        "evidence": "https://www.hrbeu.edu.cn/",
+        "title": "哈尔滨工程大学",
+        "http": "200 https://www.hrbeu.edu.cn/",
+        "pageTitle": "哈尔滨工程大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.hrbeu.edu.cn/",
+        "evidence": "https://yzb.hrbeu.edu.cn/3258/list.htm",
+        "title": "学校简介",
+        "http": "200 https://yzb.hrbeu.edu.cn/",
+        "pageTitle": "研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0810",
+    "id": "nuaa",
+    "name": "南京航空航天大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.nuaa.edu.cn/",
+        "evidence": "https://www.nuaa.edu.cn/",
+        "title": "南京航空航天大学",
+        "http": "200 https://www.nuaa.edu.cn/",
+        "pageTitle": "南京航空航天大学"
+      }
+    ]
+  },
+  {
+    "code": "0810",
+    "id": "nwpu",
+    "name": "西北工业大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.nwpu.edu.cn/",
+        "evidence": "https://www.nwpu.edu.cn/",
+        "title": "西北工业大学",
+        "http": "200 https://www.nwpu.edu.cn/",
+        "pageTitle": "西北工业大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.nwpu.edu.cn/",
+        "evidence": "https://yzb.nwpu.edu.cn/__local/4/CB/BE/179826F4006F34E0C7DFC63A716_2631ABC9_2A02E1.pdf#page=3",
+        "title": "PowerPoint Presentation",
+        "http": "200 https://yzb.nwpu.edu.cn/",
+        "pageTitle": "研究生招生信息网"
+      },
+      {
+        "label": "电子信息学院",
+        "url": "https://dianzi.nwpu.edu.cn/",
+        "evidence": "https://dianzi.nwpu.edu.cn/info/1437/13401.htm",
+        "title": "院长直播间|走进西工大，关注电子信息学院-电子信息学院",
+        "http": "200 https://dianzi.nwpu.edu.cn/",
+        "pageTitle": "电子信息学院"
+      }
+    ]
+  },
+  {
+    "code": "0810",
+    "id": "szu",
+    "name": "深圳大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.szu.edu.cn/",
+        "evidence": "https://www.szu.edu.cn/",
+        "title": "深圳大学",
+        "http": "200 https://www.szu.edu.cn/",
+        "pageTitle": "深圳大学"
+      },
+      {
+        "label": "电子与信息工程学院",
+        "url": "https://ceie.szu.edu.cn/",
+        "evidence": "https://ceie.szu.edu.cn/index.htm",
+        "title": "深圳大学电子与信息工程学院",
+        "http": "200 https://ceie.szu.edu.cn/",
+        "pageTitle": "深圳大学电子与信息工程学院",
+        "previousHttp": "000 https://ceie.szu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0810",
+    "id": "pku",
+    "name": "北京大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.pku.edu.cn/",
+        "evidence": "https://www.pku.edu.cn/",
+        "title": "北京大学",
+        "http": "200 https://www.pku.edu.cn/",
+        "pageTitle": "北京大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://admission.pku.edu.cn/",
+        "evidence": "https://admission.pku.edu.cn/docs/20261008162609970607.pdf?CSRFT=EJNY-6YCW-UX79-6N1M-GZQD-N7DJ-TLLY-FNWK#page=1",
+        "title": "# 北京大学 2027 年硕士研究生招生简章（校本部）",
+        "http": "200 https://admission.pku.edu.cn/",
+        "pageTitle": "北京大学研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0810",
+    "id": "hust",
+    "name": "华中科技大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.hust.edu.cn/",
+        "evidence": "https://www.hust.edu.cn/",
+        "title": "华中科技大学",
+        "http": "200 https://www.hust.edu.cn/",
+        "pageTitle": "华中科技大学",
+        "previousHttp": "000 https://www.hust.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://gszs.hust.edu.cn/",
+        "evidence": "https://gszs.hust.edu.cn/info/1106/4114.htm",
+        "title": "华中科技大学研究生招生严正声明",
+        "http": "200 https://gszs.hust.edu.cn/",
+        "pageTitle": "华中科技大学研究生招生信息网"
+      }
+    ]
+  },
+  {
+    "code": "0810",
+    "id": "zju",
+    "name": "浙江大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.zju.edu.cn/",
+        "evidence": "https://www.zju.edu.cn/_upload/article/files/61/d0/004235af4bc4a6871686da300c7b/72e78896-c70d-4c9c-a622-dd5d73059244.pdf#page=2",
+        "title": "0000001",
+        "http": "200 https://www.zju.edu.cn/",
+        "pageTitle": "浙江大学",
+        "previousHttp": "000 https://www.zju.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "研究生院",
+        "url": "https://yjsy.zju.edu.cn/",
+        "evidence": "https://yjsy.zju.edu.cn/open/pyfacx",
+        "title": "研究生教育管理信息系统",
+        "http": "200 https://yjsy.zju.edu.cn/",
+        "pageTitle": "研究生教育管理信息系统"
+      }
+    ]
+  },
+  {
+    "code": "0810",
+    "id": "scut",
+    "name": "华南理工大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.scut.edu.cn/",
+        "evidence": "https://www.scut.edu.cn/",
+        "title": "华南理工大学",
+        "http": "200 https://www.scut.edu.cn/new/",
+        "pageTitle": "华南理工大学",
+        "previousHttp": "000 https://www.scut.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.scut.edu.cn/",
+        "evidence": "https://yz.scut.edu.cn/2026/1020/c30112a638153/page.htm",
+        "title": "关于公示华南理工大学2027年接收推荐免试（含强基转段）研究生名单及公布统考可用计划的通知",
+        "http": "200 https://yz.scut.edu.cn/",
+        "pageTitle": "华南理工大学研究生招生网",
+        "previousHttp": "000 https://yz.scut.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0810",
+    "id": "xjtu",
+    "name": "西安交通大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.xjtu.edu.cn/",
+        "evidence": "https://www.xjtu.edu.cn/",
+        "title": "西安交通大学",
+        "http": "200 https://www.xjtu.edu.cn/",
+        "pageTitle": "西安交通大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.xjtu.edu.cn/",
+        "evidence": "https://yz.xjtu.edu.cn/__local/4/9C/00/20B5D6DA603ECA728FA124FDE21_FBE23D89_4395C.pdf#page=1",
+        "title": "西安交通大学政务OA系统",
+        "http": "200 https://yz.xjtu.edu.cn/",
+        "pageTitle": "西安交通大学研究生招生信息网",
+        "previousHttp": "000 https://yz.xjtu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0810",
+    "id": "cqupt",
+    "name": "重庆邮电大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.cqupt.edu.cn/",
+        "evidence": "https://www.cqupt.edu.cn/",
+        "title": "重庆邮电大学",
+        "http": "200 https://www.cqupt.edu.cn/",
+        "pageTitle": "重庆邮电大学"
+      },
+      {
+        "label": "通信与信息工程学院",
+        "url": "https://scie.cqupt.edu.cn/",
+        "evidence": "https://scie.cqupt.edu.cn/",
+        "title": "通信学院|重庆邮电大学通信与信息工程学院",
+        "http": "200 https://scie.cqupt.edu.cn/",
+        "pageTitle": "通信学院|重庆邮电大学通信与信息工程学院"
+      }
+    ]
+  },
+  {
+    "code": "0810",
+    "id": "swjtu",
+    "name": "西南交通大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.swjtu.edu.cn/",
+        "evidence": "https://www.swjtu.edu.cn/",
+        "title": "西南交通大学",
+        "http": "200 https://www.swjtu.edu.cn/",
+        "pageTitle": "西南交通大学"
+      },
+      {
+        "label": "地球科学与环境工程学院",
+        "url": "https://gsee.swjtu.edu.cn/",
+        "evidence": "https://gsee.swjtu.edu.cn/info/1064/3728.htm",
+        "title": "西南交大希望学院招聘信息-地球科学与工程学院",
+        "http": "200 https://gsee.swjtu.edu.cn/",
+        "pageTitle": "地球科学与工程学院",
+        "previousHttp": "503 https://gsee.swjtu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0810",
+    "id": "sysu",
+    "name": "中山大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.sysu.edu.cn/",
+        "evidence": "https://www.sysu.edu.cn/index.htm",
+        "title": "中山大学 SUN YAT-SEN UNIVERSITY",
+        "http": "200 https://www.sysu.edu.cn/",
+        "pageTitle": "中山大学 SUN YAT-SEN UNIVERSITY"
+      },
+      {
+        "label": "研究生院",
+        "url": "https://graduate.sysu.edu.cn/",
+        "evidence": "https://graduate.sysu.edu.cn/node/72",
+        "title": "中山大学研究生院发展概况 | 中山大学研究生院",
+        "http": "200 https://graduate.sysu.edu.cn/",
+        "pageTitle": "中山大学研究生院",
+        "previousHttp": "000 https://graduate.sysu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0810",
+    "id": "shu",
+    "name": "上海大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.shu.edu.cn/",
+        "evidence": "https://www.shu.edu.cn/index.htm",
+        "title": "上海大学",
+        "http": "200 https://www.shu.edu.cn/",
+        "pageTitle": "上海大学"
+      }
+    ]
+  },
+  {
+    "code": "0810",
+    "id": "cuc",
+    "name": "中国传媒大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.cuc.edu.cn/",
+        "evidence": "https://www.cuc.edu.cn/main.htm",
+        "title": "中国传媒大学",
+        "http": "200 https://www.cuc.edu.cn/",
+        "pageTitle": "中国传媒大学",
+        "previousHttp": "000 https://www.cuc.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "英文官网",
+        "url": "https://en.cuc.edu.cn/",
+        "evidence": "https://en.cuc.edu.cn/2023/0726/c10109a233780/page.htm",
+        "title": "\n欢迎来到中国传媒大学",
+        "http": "200 https://en.cuc.edu.cn/",
+        "pageTitle": "Communication University of China",
+        "previousHttp": "000 https://en.cuc.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0810",
+    "id": "whut",
+    "name": "武汉理工大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.whut.edu.cn/",
+        "evidence": "https://www.whut.edu.cn/",
+        "title": "武汉理工大学欢迎您",
+        "http": "200 https://www.whut.edu.cn/",
+        "pageTitle": "武汉理工大学欢迎您"
+      }
+    ]
+  },
+  {
+    "code": "0810",
+    "id": "whu",
+    "name": "武汉大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.whu.edu.cn/",
+        "evidence": "https://www.whu.edu.cn/",
+        "title": "武汉大学",
+        "http": "200 https://www.whu.edu.cn/",
+        "pageTitle": "武汉大学",
+        "previousHttp": "000 https://www.whu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "武汉大学研究生招生信息网",
+        "url": "https://wdyz.whu.edu.cn/",
+        "evidence": "https://wdyz.whu.edu.cn/",
+        "title": "武汉大学研究生招生信息网",
+        "http": "200 https://wdyz.whu.edu.cn/",
+        "pageTitle": "武汉大学研究生招生信息网"
+      }
+    ]
+  },
+  {
+    "code": "0810",
+    "id": "dlut",
+    "name": "大连理工大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.dlut.edu.cn/",
+        "evidence": "https://www.dlut.edu.cn/",
+        "title": "大连理工大学",
+        "http": "200 https://www.dlut.edu.cn/",
+        "pageTitle": "大连理工大学"
+      }
+    ]
+  },
+  {
+    "code": "0810",
+    "id": "njust",
+    "name": "南京理工大学",
+    "links": [
+      {
+        "label": "本科招生信息网",
+        "url": "https://zsb.njust.edu.cn/",
+        "evidence": "https://zsb.njust.edu.cn/",
+        "title": "南京理工大学招生办-首页",
+        "http": "200 https://zsb.njust.edu.cn/",
+        "pageTitle": "南京理工大学招生办-首页",
+        "previousUrl": "https://www.njust.edu.cn/",
+        "previousHttp": "202 https://www.njust.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0810",
+    "id": "guet",
+    "name": "桂林电子科技大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.guet.edu.cn/main.htm",
+        "evidence": "https://www.guet.edu.cn/main.htm",
+        "title": "桂林电子科技大学",
+        "http": "200 https://www.guet.edu.cn/main.htm",
+        "pageTitle": "桂林电子科技大学",
+        "previousUrl": "https://www.guet.edu.cn/",
+        "previousHttp": "404 https://www.guet.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "形象识别",
+        "url": "https://www.guet.edu.cn/xxsb/",
+        "evidence": "https://www.guet.edu.cn/",
+        "title": "桂林电子科技大学",
+        "http": "200 https://www.guet.edu.cn/xxsb/",
+        "pageTitle": "形象识别"
+      }
+    ]
+  },
+  {
+    "code": "0810",
+    "id": "cqu",
+    "name": "重庆大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.cqu.edu.cn/",
+        "evidence": "https://www.cqu.edu.cn/",
+        "title": "重庆大学",
+        "http": "200 https://www.cqu.edu.cn/",
+        "pageTitle": "重庆大学"
+      },
+      {
+        "label": "微电子与通信工程学院硕士招生目录（2026）",
+        "url": "https://yz.cqu.edu.cn/sszyml/2026/12.html",
+        "evidence": "https://yz.cqu.edu.cn/sszyml/2026/12.html",
+        "title": "重庆大学研究生招生信息网（测试版）",
+        "http": "200 https://yz.cqu.edu.cn/sszyml/2026/12.html",
+        "pageTitle": "重庆大学研究生招生信息网（测试版）",
+        "previousUrl": "https://www.ccee.cqu.edu.cn/",
+        "previousHttp": "000 https://www.ccee.cqu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0810",
+    "id": "cuhksz",
+    "name": "香港中文大学（深圳）",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.cuhk.edu.cn/zh-hans",
+        "evidence": "https://www.cuhk.edu.cn/zh-hans",
+        "title": "首页 | 香港中文大学（深圳）",
+        "http": "200 https://www.cuhk.edu.cn/zh-hans",
+        "pageTitle": "首页 | 香港中文大学（深圳）",
+        "previousUrl": "https://cuhk.edu.cn/",
+        "previousHttp": "302 https://dp-dashboard.cuhk.edu.cn/webmaster-prod/user",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "理工学院",
+        "url": "https://sse.cuhk.edu.cn/",
+        "evidence": "https://sse.cuhk.edu.cn/article/1273",
+        "title": "港中大（深圳）理工学院研究型博士项目2023年全国优秀大学生夏令营活动报名开启！ | 香港中文大学（深圳）理工学院",
+        "http": "200 https://sse.cuhk.edu.cn/",
+        "pageTitle": "首页 | 香港中文大学（深圳）理工学院"
+      }
+    ]
+  },
+  {
+    "code": "0810",
+    "id": "tju",
+    "name": "天津大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.tju.edu.cn/",
+        "evidence": "https://www.tju.edu.cn/",
+        "title": "天津大学",
+        "http": "200 https://www.tju.edu.cn/",
+        "pageTitle": "天津大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.tju.edu.cn/",
+        "evidence": "https://yzb.tju.edu.cn/xwzx/zxxx/202510/P020251009530207138233.pdf#page=2",
+        "title": "目录\n\n一、天津大学简介 .....................................",
+        "http": "200 https://yzb.tju.edu.cn/",
+        "pageTitle": "����ѧ�о���������"
+      }
+    ]
+  },
+  {
+    "code": "0810",
+    "id": "nju",
+    "name": "南京大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.nju.edu.cn/",
+        "evidence": "https://www.nju.edu.cn/",
+        "title": "南京大学",
+        "http": "200 https://www.nju.edu.cn/",
+        "pageTitle": "南京大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.nju.edu.cn/",
+        "evidence": "https://yzb.nju.edu.cn/",
+        "title": "研究生招生网",
+        "http": "200 https://yzb.nju.edu.cn/",
+        "pageTitle": "研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0811",
+    "id": "neu",
+    "name": "东北大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.neu.edu.cn/",
+        "evidence": "https://www.neu.edu.cn/",
+        "title": "东北大学",
+        "http": "200 https://www.neu.edu.cn/",
+        "pageTitle": "东北大学"
+      },
+      {
+        "label": "计算机科学与工程学院",
+        "url": "http://www.cse.neu.edu.cn/6279/list.htm",
+        "evidence": "https://www.cse.neu.edu.cn/6316/list.htm",
+        "title": "广纳英才",
+        "http": "200 http://www.cse.neu.edu.cn/6279/list.htm",
+        "pageTitle": "学院简介"
+      }
+    ]
+  },
+  {
+    "code": "0811",
+    "id": "tsinghua",
+    "name": "清华大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.tsinghua.edu.cn/",
+        "evidence": "https://www.tsinghua.edu.cn/",
+        "title": "清华大学",
+        "http": "200 https://www.tsinghua.edu.cn/",
+        "pageTitle": "清华大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.tsinghua.edu.cn/",
+        "evidence": "https://yz.tsinghua.edu.cn/info/1024/3268.htm",
+        "title": "2027年全国硕士研究生招生考试清华大学（10003）报名公告-清华研究生招生网",
+        "http": "200 https://yz.tsinghua.edu.cn/",
+        "pageTitle": "清华研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0811",
+    "id": "beihang",
+    "name": "北京航空航天大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.buaa.edu.cn/",
+        "evidence": "https://www.buaa.edu.cn/",
+        "title": "北京航空航天大学",
+        "http": "200 https://www.buaa.edu.cn/",
+        "pageTitle": "北京航空航天大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.buaa.edu.cn/",
+        "evidence": "https://yzb.buaa.edu.cn/info/1036/3631.htm",
+        "title": "北航招收2027年学历硕士研究生招生简章-研究生招生信息网-北京航空航天大学研究生招生网",
+        "http": "200 https://yzb.buaa.edu.cn/",
+        "pageTitle": "研究生招生信息网-北京航空航天大学研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0811",
+    "id": "hit",
+    "name": "哈尔滨工业大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.hit.edu.cn/",
+        "evidence": "https://www.hit.edu.cn/",
+        "title": "哈尔滨工业大学",
+        "http": "200 https://www.hit.edu.cn/",
+        "pageTitle": "哈尔滨工业大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.hit.edu.cn/",
+        "evidence": "https://yzb.hit.edu.cn/2026/1008/c22276a402442/page.htm",
+        "title": "哈尔滨工业大学2027年全国硕士研究生招生考试网上报名公告",
+        "http": "200 https://yzb.hit.edu.cn/",
+        "pageTitle": "哈尔滨工业大学-研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0811",
+    "id": "sjtu",
+    "name": "上海交通大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.sjtu.edu.cn/",
+        "evidence": "https://www.sjtu.edu.cn/resource/upload/202507/20250722_102005_957.pdf#page=2",
+        "title": "1. 学校基本情况\n\n<table id=\"e1\">\n<tr><td>学校名称</td><td>上海",
+        "http": "200 https://www.sjtu.edu.cn/",
+        "pageTitle": "上海交通大学中文主页门户网站"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.sjtu.edu.cn/",
+        "evidence": "https://yzb.sjtu.edu.cn/post/3784",
+        "title": "上海交通大学2027年硕士研究生招生章程 - 上海交通大学研究生招生网",
+        "http": "200 https://yzb.sjtu.edu.cn/",
+        "pageTitle": "首页 - 上海交通大学研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0811",
+    "id": "sdu",
+    "name": "山东大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.sdu.edu.cn/",
+        "evidence": "https://www.sdu.edu.cn/",
+        "title": "山东大学 SHANDONG UNIVERSITY",
+        "http": "200 https://www.sdu.edu.cn/",
+        "pageTitle": "山东大学 SHANDONG UNIVERSITY"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.sdu.edu.cn/",
+        "evidence": "https://yz.sdu.edu.cn/info/1003/1505.htm",
+        "title": "\n山东大学2027年硕士研究生招生章程-山东大学研究生招生信息网",
+        "http": "200 https://yz.sdu.edu.cn/",
+        "pageTitle": "山东大学研究生招生信息网"
+      }
+    ]
+  },
+  {
+    "code": "0811",
+    "id": "zju",
+    "name": "浙江大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.zju.edu.cn/",
+        "evidence": "https://www.zju.edu.cn/_upload/article/files/61/d0/004235af4bc4a6871686da300c7b/72e78896-c70d-4c9c-a622-dd5d73059244.pdf#page=2",
+        "title": "0000001",
+        "http": "200 https://www.zju.edu.cn/",
+        "pageTitle": "浙江大学",
+        "previousHttp": "000 https://www.zju.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "研究生院",
+        "url": "https://yjsy.zju.edu.cn/",
+        "evidence": "https://yjsy.zju.edu.cn/open/pyfacx",
+        "title": "研究生教育管理信息系统",
+        "http": "200 https://yjsy.zju.edu.cn/",
+        "pageTitle": "研究生教育管理信息系统"
+      }
+    ]
+  },
+  {
+    "code": "0811",
+    "id": "bit",
+    "name": "北京理工大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.bit.edu.cn/",
+        "evidence": "https://www.bit.edu.cn/",
+        "title": "北京理工大学",
+        "http": "200 https://www.bit.edu.cn/",
+        "pageTitle": "北京理工大学"
+      },
+      {
+        "label": "研究生院",
+        "url": "https://grd.bit.edu.cn/",
+        "evidence": "https://grd.bit.edu.cn/pub/swzxyjsy/zsgz/ssyjs/gzzd_ss/256b73c5ca7d41b5b279b8f34dd39192.htm",
+        "title": "北京理工大学2027年招收攻读硕士学位研究生章程-招生简章-北京理工大学研究生院",
+        "http": "200 https://grd.bit.edu.cn/",
+        "pageTitle": "北京理工大学研究生院"
+      }
+    ]
+  },
+  {
+    "code": "0811",
+    "id": "xjtu",
+    "name": "西安交通大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.xjtu.edu.cn/",
+        "evidence": "https://www.xjtu.edu.cn/",
+        "title": "西安交通大学",
+        "http": "200 https://www.xjtu.edu.cn/",
+        "pageTitle": "西安交通大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.xjtu.edu.cn/",
+        "evidence": "https://yz.xjtu.edu.cn/__local/4/9C/00/20B5D6DA603ECA728FA124FDE21_FBE23D89_4395C.pdf#page=1",
+        "title": "西安交通大学政务OA系统",
+        "http": "200 https://yz.xjtu.edu.cn/",
+        "pageTitle": "西安交通大学研究生招生信息网",
+        "previousHttp": "000 https://yz.xjtu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0811",
+    "id": "heu",
+    "name": "哈尔滨工程大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.hrbeu.edu.cn/",
+        "evidence": "https://www.hrbeu.edu.cn/",
+        "title": "哈尔滨工程大学",
+        "http": "200 https://www.hrbeu.edu.cn/",
+        "pageTitle": "哈尔滨工程大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.hrbeu.edu.cn/",
+        "evidence": "https://yzb.hrbeu.edu.cn/3258/list.htm",
+        "title": "学校简介",
+        "http": "200 https://yzb.hrbeu.edu.cn/",
+        "pageTitle": "研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0811",
+    "id": "nwpu",
+    "name": "西北工业大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.nwpu.edu.cn/",
+        "evidence": "https://www.nwpu.edu.cn/",
+        "title": "西北工业大学",
+        "http": "200 https://www.nwpu.edu.cn/",
+        "pageTitle": "西北工业大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.nwpu.edu.cn/",
+        "evidence": "https://yzb.nwpu.edu.cn/__local/4/CB/BE/179826F4006F34E0C7DFC63A716_2631ABC9_2A02E1.pdf#page=3",
+        "title": "PowerPoint Presentation",
+        "http": "200 https://yzb.nwpu.edu.cn/",
+        "pageTitle": "研究生招生信息网"
+      },
+      {
+        "label": "电子信息学院",
+        "url": "https://dianzi.nwpu.edu.cn/",
+        "evidence": "https://dianzi.nwpu.edu.cn/info/1437/13401.htm",
+        "title": "院长直播间|走进西工大，关注电子信息学院-电子信息学院",
+        "http": "200 https://dianzi.nwpu.edu.cn/",
+        "pageTitle": "电子信息学院"
+      }
+    ]
+  },
+  {
+    "code": "0811",
+    "id": "dlut",
+    "name": "大连理工大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.dlut.edu.cn/",
+        "evidence": "https://www.dlut.edu.cn/",
+        "title": "大连理工大学",
+        "http": "200 https://www.dlut.edu.cn/",
+        "pageTitle": "大连理工大学"
+      }
+    ]
+  },
+  {
+    "code": "0811",
+    "id": "csu",
+    "name": "中南大学",
+    "links": [
+      {
+        "label": "学校英文官网",
+        "url": "https://en.csu.edu.cn/",
+        "evidence": "https://en.csu.edu.cn/",
+        "title": "Central South University",
+        "http": "200 https://en.csu.edu.cn/",
+        "pageTitle": "Central South University",
+        "previousUrl": "https://www.csu.edu.cn/",
+        "previousHttp": "000 https://www.csu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "研究生复试录取办法（研招网）",
+        "url": "https://yz.chsi.com.cn/zsgs/fslq/detailall.action?schCode=10533",
+        "evidence": "https://yz.chsi.com.cn/zsgs/fslq/detailall.action?schCode=10533",
+        "title": "复试录取办法_全国硕士研究生招生信息公开平台",
+        "http": "200 https://yz.chsi.com.cn/zsgs/fslq/detailall.action?schCode=10533",
+        "pageTitle": "复试录取办法_全国硕士研究生招生信息公开平台",
+        "previousHttp": "000 https://gra.csu.edu.cn/",
+        "reviewMethod": "本机 Edge GET，核对正文机构名称",
+        "previousUrl": "https://gra.csu.edu.cn/"
+      }
+    ]
+  },
+  {
+    "code": "0811",
+    "id": "hust",
+    "name": "华中科技大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.hust.edu.cn/",
+        "evidence": "https://www.hust.edu.cn/",
+        "title": "华中科技大学",
+        "http": "200 https://www.hust.edu.cn/",
+        "pageTitle": "华中科技大学",
+        "previousHttp": "000 https://www.hust.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://gszs.hust.edu.cn/",
+        "evidence": "https://gszs.hust.edu.cn/info/1106/4114.htm",
+        "title": "华中科技大学研究生招生严正声明",
+        "http": "200 https://gszs.hust.edu.cn/",
+        "pageTitle": "华中科技大学研究生招生信息网"
+      }
+    ]
+  },
+  {
+    "code": "0811",
+    "id": "hnu",
+    "name": "湖南大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.hnu.edu.cn/",
+        "evidence": "https://www.hnu.edu.cn/",
+        "title": "湖南大学",
+        "http": "200 https://www.hnu.edu.cn/",
+        "pageTitle": "湖南大学"
+      },
+      {
+        "label": "研究生院",
+        "url": "https://gra.hnu.edu.cn/",
+        "evidence": "https://gra.hnu.edu.cn/info/1075/10621.htm",
+        "title": "湖南大学2027年硕士研究生招生章程-湖南大学研究生院",
+        "http": "200 https://gra.hnu.edu.cn/",
+        "pageTitle": "湖南大学研究生院"
+      }
+    ]
+  },
+  {
+    "code": "0811",
+    "id": "seu",
+    "name": "东南大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.seu.edu.cn/",
+        "evidence": "https://www.seu.edu.cn/2/",
+        "title": "首页 - 东南大学",
+        "http": "200 https://www.seu.edu.cn/",
+        "pageTitle": "东南大学-Southeast University"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.seu.edu.cn/",
+        "evidence": "https://yzb.seu.edu.cn/_upload/article/files/e6/79/66dc70184574a4ca762a48082642/495f7036-7656-4d99-a5b8-28ff16a44235.pdf#page=4",
+        "title": "东南大学动力电气人",
+        "http": "200 https://yzb.seu.edu.cn/",
+        "pageTitle": "研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0811",
+    "id": "tongji",
+    "name": "同济大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.tongji.edu.cn/",
+        "evidence": "https://www.tongji.edu.cn/",
+        "title": "同济大学",
+        "http": "200 https://www.tongji.edu.cn/",
+        "pageTitle": "同济大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.tongji.edu.cn/",
+        "evidence": "https://yz.tongji.edu.cn/",
+        "title": "同济大学研究生招生网",
+        "http": "200 https://yz.tongji.edu.cn/",
+        "pageTitle": "同济大学研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0811",
+    "id": "nuaa",
+    "name": "南京航空航天大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.nuaa.edu.cn/",
+        "evidence": "https://www.nuaa.edu.cn/",
+        "title": "南京航空航天大学",
+        "http": "200 https://www.nuaa.edu.cn/",
+        "pageTitle": "南京航空航天大学"
+      }
+    ]
+  },
+  {
+    "code": "0811",
+    "id": "gdut",
+    "name": "广东工业大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.gdut.edu.cn/",
+        "evidence": "https://www.gdut.edu.cn/index.htm",
+        "title": "广东工业大学",
+        "http": "200 https://www.gdut.edu.cn/",
+        "pageTitle": "广东工业大学"
+      }
+    ]
+  },
+  {
+    "code": "0811",
+    "id": "njust",
+    "name": "南京理工大学",
+    "links": [
+      {
+        "label": "本科招生信息网",
+        "url": "https://zsb.njust.edu.cn/",
+        "evidence": "https://zsb.njust.edu.cn/",
+        "title": "南京理工大学招生办-首页",
+        "http": "200 https://zsb.njust.edu.cn/",
+        "pageTitle": "南京理工大学招生办-首页",
+        "previousUrl": "https://www.njust.edu.cn/",
+        "previousHttp": "202 https://www.njust.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0811",
+    "id": "nankai",
+    "name": "南开大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.nankai.edu.cn/",
+        "evidence": "https://www.nankai.edu.cn/",
+        "title": "南开大学",
+        "http": "200 https://www.nankai.edu.cn/",
+        "pageTitle": "南开大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.nankai.edu.cn/",
+        "evidence": "https://yzb.nankai.edu.cn/2585/list.htm",
+        "title": "招生目录",
+        "http": "200 https://yzb.nankai.edu.cn/",
+        "pageTitle": "南开大学研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0811",
+    "id": "ecust",
+    "name": "华东理工大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.ecust.edu.cn/",
+        "evidence": "https://www.ecust.edu.cn/846/list.htm",
+        "title": "华东理工大学",
+        "http": "200 https://www.ecust.edu.cn/",
+        "pageTitle": "华东理工大学"
+      }
+    ]
+  },
+  {
+    "code": "0811",
+    "id": "sdust",
+    "name": "山东科技大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.sdust.edu.cn/",
+        "evidence": "https://www.sdust.edu.cn/",
+        "title": "山东科技大学",
+        "http": "200 https://www.sdust.edu.cn/",
+        "pageTitle": "山东科技大学",
+        "previousHttp": "000 https://www.sdust.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "测绘与空间信息学院",
+        "url": "https://gc.sdust.edu.cn/",
+        "evidence": "https://gc.sdust.edu.cn/info/1065/7271.htm",
+        "title": "感恩回访母校，我为山科代言（二）-山东科技大学测绘与空间信息学院",
+        "http": "200 https://gc.sdust.edu.cn/",
+        "pageTitle": "山东科技大学测绘与空间信息学院",
+        "previousHttp": "000 https://gc.sdust.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0811",
+    "id": "bjut",
+    "name": "北京工业大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.bjut.edu.cn/",
+        "evidence": "https://www.bjut.edu.cn/",
+        "title": "北京工业大学|Beijing University of Technology",
+        "http": "200 https://www.bjut.edu.cn/",
+        "pageTitle": "北京工业大学|Beijing University of Technology"
+      },
+      {
+        "label": "网络空间安全学院",
+        "url": "https://cst.bjut.edu.cn/",
+        "evidence": "https://cst.bjut.edu.cn/info/1622/1459.htm",
+        "title": "学位点介绍-北京工业大学网络空间安全学院",
+        "http": "200 https://cst.bjut.edu.cn/",
+        "pageTitle": "北京工业大学网络空间安全学院"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yanzhao.bjut.edu.cn/",
+        "evidence": "https://yanzhao.bjut.edu.cn/info/1410/6906.htm",
+        "title": "北京工业大学各学院联系方式-北京工业大学研究生招生网",
+        "http": "200 https://yanzhao.bjut.edu.cn/",
+        "pageTitle": "北京工业大学研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0811",
+    "id": "ustb",
+    "name": "北京科技大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.ustb.edu.cn/",
+        "evidence": "https://www.ustb.edu.cn/",
+        "title": "北京科技大学",
+        "http": "200 https://www.ustb.edu.cn/",
+        "pageTitle": "北京科技大学"
+      },
+      {
+        "label": "视觉形象识别系统",
+        "url": "https://vi.ustb.edu.cn/",
+        "evidence": "https://vi.ustb.edu.cn/wzgg/be0275b2d9814d7e938316558c84deae.htm",
+        "title": "北京科技大学视觉形象识别系统管理办法（试行）_网站公告_北京科技大学视觉形象识别系统",
+        "http": "200 https://vi.ustb.edu.cn/",
+        "pageTitle": "北京科技大学视觉形象识别系统"
+      }
+    ]
+  },
+  {
+    "code": "0811",
+    "id": "scut",
+    "name": "华南理工大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.scut.edu.cn/",
+        "evidence": "https://www.scut.edu.cn/",
+        "title": "华南理工大学",
+        "http": "200 https://www.scut.edu.cn/new/",
+        "pageTitle": "华南理工大学",
+        "previousHttp": "000 https://www.scut.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.scut.edu.cn/",
+        "evidence": "https://yz.scut.edu.cn/2026/1020/c30112a638153/page.htm",
+        "title": "关于公示华南理工大学2027年接收推荐免试（含强基转段）研究生名单及公布统考可用计划的通知",
+        "http": "200 https://yz.scut.edu.cn/",
+        "pageTitle": "华南理工大学研究生招生网",
+        "previousHttp": "000 https://yz.scut.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0811",
+    "id": "hdu",
+    "name": "杭州电子科技大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.hdu.edu.cn/",
+        "evidence": "https://www.hdu.edu.cn/",
+        "title": "杭州电子科技大学网站",
+        "http": "200 https://www.hdu.edu.cn/",
+        "pageTitle": "杭州电子科技大学"
+      },
+      {
+        "label": "通信工程学院",
+        "url": "https://com.hdu.edu.cn/",
+        "evidence": "https://com.hdu.edu.cn/2025/0311/c12383a275959/page.htm",
+        "title": "杭州电子科技大学通信工程学院诚聘海内外优秀人才",
+        "http": "200 https://com.hdu.edu.cn/",
+        "pageTitle": "杭州电子科技大学通信工程学院"
+      }
+    ]
+  },
+  {
+    "code": "0811",
+    "id": "cqu",
+    "name": "重庆大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.cqu.edu.cn/",
+        "evidence": "https://www.cqu.edu.cn/",
+        "title": "重庆大学",
+        "http": "200 https://www.cqu.edu.cn/",
+        "pageTitle": "重庆大学"
+      },
+      {
+        "label": "微电子与通信工程学院硕士招生目录（2026）",
+        "url": "https://yz.cqu.edu.cn/sszyml/2026/12.html",
+        "evidence": "https://yz.cqu.edu.cn/sszyml/2026/12.html",
+        "title": "重庆大学研究生招生信息网（测试版）",
+        "http": "200 https://yz.cqu.edu.cn/sszyml/2026/12.html",
+        "pageTitle": "重庆大学研究生招生信息网（测试版）",
+        "previousUrl": "https://www.ccee.cqu.edu.cn/",
+        "previousHttp": "000 https://www.ccee.cqu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0811",
+    "id": "njupt",
+    "name": "南京邮电大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.njupt.edu.cn/",
+        "evidence": "https://www.njupt.edu.cn/",
+        "title": "南京邮电大学",
+        "http": "200 https://www.njupt.edu.cn/",
+        "pageTitle": "南京邮电大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.njupt.edu.cn/",
+        "evidence": "https://yzb.njupt.edu.cn/2026/0520/c7797a302266/page.htm",
+        "title": "筑梦南邮 研途丰硕 | 南京邮电大学2027年硕士研究生招生线上宣讲会精彩来袭！",
+        "http": "200 https://yzb.njupt.edu.cn/",
+        "pageTitle": "南京邮电大学 研究生招生信息网"
+      }
+    ]
+  },
+  {
+    "code": "0811",
+    "id": "tju",
+    "name": "天津大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.tju.edu.cn/",
+        "evidence": "https://www.tju.edu.cn/",
+        "title": "天津大学",
+        "http": "200 https://www.tju.edu.cn/",
+        "pageTitle": "天津大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.tju.edu.cn/",
+        "evidence": "https://yzb.tju.edu.cn/xwzx/zxxx/202510/P020251009530207138233.pdf#page=2",
+        "title": "目录\n\n一、天津大学简介 .....................................",
+        "http": "200 https://yzb.tju.edu.cn/",
+        "pageTitle": "����ѧ�о���������"
+      }
+    ]
+  },
+  {
+    "code": "0811",
+    "id": "jiangnan",
+    "name": "江南大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.jiangnan.edu.cn/",
+        "evidence": "https://www.jiangnan.edu.cn/",
+        "title": "江南大学主页",
+        "http": "200 https://www.jiangnan.edu.cn/",
+        "pageTitle": "江南大学主页"
+      }
+    ]
+  },
+  {
+    "code": "0811",
+    "id": "ustc",
+    "name": "中国科学技术大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.ustc.edu.cn/",
+        "evidence": "https://www.ustc.edu.cn/index/lxwm.htm",
+        "title": "联系我们-中国科学技术大学",
+        "http": "200 https://www.ustc.edu.cn/",
+        "pageTitle": "中国科学技术大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.ustc.edu.cn/",
+        "evidence": "https://yz.ustc.edu.cn/static/upload/article/file/1791419807139/cc09c5357d10427baef869c3b5b43411.pdf#page=1",
+        "title": "中国科学技术大学\n\n# 2027年硕士研究生招生章程\n\n## 第一章 总则\n\n**第一条**　为做好",
+        "http": "200 https://yz.ustc.edu.cn/",
+        "pageTitle": "中国科学技术大学-研究生招生在线"
+      }
+    ]
+  },
+  {
+    "code": "0811",
+    "id": "shu",
+    "name": "上海大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.shu.edu.cn/",
+        "evidence": "https://www.shu.edu.cn/index.htm",
+        "title": "上海大学",
+        "http": "200 https://www.shu.edu.cn/",
+        "pageTitle": "上海大学"
+      }
+    ]
+  },
+  {
+    "code": "0811",
+    "id": "cug",
+    "name": "中国地质大学（武汉）",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.cug.edu.cn/",
+        "evidence": "https://www.cug.edu.cn/xxgk/lxwm.htm",
+        "title": "联系我们-欢迎访问中国地质大学！",
+        "http": "200 https://www.cug.edu.cn/",
+        "pageTitle": "欢迎访问中国地质大学！"
+      },
+      {
+        "label": "计算机学院、软件学院",
+        "url": "https://cs.cug.edu.cn/",
+        "evidence": "https://cs.cug.edu.cn/bkspy/zmbkjyhzxm.htm",
+        "title": "中美本科教育合作项目-中国地质大学计算机与智能学院、软件学院",
+        "http": "200 https://cs.cug.edu.cn/",
+        "pageTitle": "中国地质大学计算机与智能学院、软件学院"
+      }
+    ]
+  },
+  {
+    "code": "0811",
+    "id": "uestc",
+    "name": "电子科技大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.uestc.edu.cn/",
+        "evidence": "https://www.uestc.edu.cn/",
+        "title": "电子科技大学",
+        "http": "200 https://www.uestc.edu.cn/",
+        "pageTitle": "电子科技大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.uestc.edu.cn/",
+        "evidence": "https://yz.uestc.edu.cn/info/1081/5968.htm",
+        "title": "电子科技大学2027年硕士研究生招生章程-电子科技大学研究生招生网",
+        "http": "200 https://yz.uestc.edu.cn/",
+        "pageTitle": "电子科技大学研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0812",
+    "id": "tsinghua",
+    "name": "清华大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.tsinghua.edu.cn/",
+        "evidence": "https://www.tsinghua.edu.cn/",
+        "title": "清华大学",
+        "http": "200 https://www.tsinghua.edu.cn/",
+        "pageTitle": "清华大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.tsinghua.edu.cn/",
+        "evidence": "https://yz.tsinghua.edu.cn/info/1024/3268.htm",
+        "title": "2027年全国硕士研究生招生考试清华大学（10003）报名公告-清华研究生招生网",
+        "http": "200 https://yz.tsinghua.edu.cn/",
+        "pageTitle": "清华研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0812",
+    "id": "zju",
+    "name": "浙江大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.zju.edu.cn/",
+        "evidence": "https://www.zju.edu.cn/_upload/article/files/61/d0/004235af4bc4a6871686da300c7b/72e78896-c70d-4c9c-a622-dd5d73059244.pdf#page=2",
+        "title": "0000001",
+        "http": "200 https://www.zju.edu.cn/",
+        "pageTitle": "浙江大学",
+        "previousHttp": "000 https://www.zju.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "研究生院",
+        "url": "https://yjsy.zju.edu.cn/",
+        "evidence": "https://yjsy.zju.edu.cn/open/pyfacx",
+        "title": "研究生教育管理信息系统",
+        "http": "200 https://yjsy.zju.edu.cn/",
+        "pageTitle": "研究生教育管理信息系统"
+      }
+    ]
+  },
+  {
+    "code": "0812",
+    "id": "sjtu",
+    "name": "上海交通大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.sjtu.edu.cn/",
+        "evidence": "https://www.sjtu.edu.cn/resource/upload/202507/20250722_102005_957.pdf#page=2",
+        "title": "1. 学校基本情况\n\n<table id=\"e1\">\n<tr><td>学校名称</td><td>上海",
+        "http": "200 https://www.sjtu.edu.cn/",
+        "pageTitle": "上海交通大学中文主页门户网站"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.sjtu.edu.cn/",
+        "evidence": "https://yzb.sjtu.edu.cn/post/3784",
+        "title": "上海交通大学2027年硕士研究生招生章程 - 上海交通大学研究生招生网",
+        "http": "200 https://yzb.sjtu.edu.cn/",
+        "pageTitle": "首页 - 上海交通大学研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0812",
+    "id": "pku",
+    "name": "北京大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.pku.edu.cn/",
+        "evidence": "https://www.pku.edu.cn/",
+        "title": "北京大学",
+        "http": "200 https://www.pku.edu.cn/",
+        "pageTitle": "北京大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://admission.pku.edu.cn/",
+        "evidence": "https://admission.pku.edu.cn/docs/20261008162609970607.pdf?CSRFT=EJNY-6YCW-UX79-6N1M-GZQD-N7DJ-TLLY-FNWK#page=1",
+        "title": "# 北京大学 2027 年硕士研究生招生简章（校本部）",
+        "http": "200 https://admission.pku.edu.cn/",
+        "pageTitle": "北京大学研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0812",
+    "id": "beihang",
+    "name": "北京航空航天大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.buaa.edu.cn/",
+        "evidence": "https://www.buaa.edu.cn/",
+        "title": "北京航空航天大学",
+        "http": "200 https://www.buaa.edu.cn/",
+        "pageTitle": "北京航空航天大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.buaa.edu.cn/",
+        "evidence": "https://yzb.buaa.edu.cn/info/1036/3631.htm",
+        "title": "北航招收2027年学历硕士研究生招生简章-研究生招生信息网-北京航空航天大学研究生招生网",
+        "http": "200 https://yzb.buaa.edu.cn/",
+        "pageTitle": "研究生招生信息网-北京航空航天大学研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0812",
+    "id": "nwpu",
+    "name": "西北工业大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.nwpu.edu.cn/",
+        "evidence": "https://www.nwpu.edu.cn/",
+        "title": "西北工业大学",
+        "http": "200 https://www.nwpu.edu.cn/",
+        "pageTitle": "西北工业大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.nwpu.edu.cn/",
+        "evidence": "https://yzb.nwpu.edu.cn/__local/4/CB/BE/179826F4006F34E0C7DFC63A716_2631ABC9_2A02E1.pdf#page=3",
+        "title": "PowerPoint Presentation",
+        "http": "200 https://yzb.nwpu.edu.cn/",
+        "pageTitle": "研究生招生信息网"
+      },
+      {
+        "label": "电子信息学院",
+        "url": "https://dianzi.nwpu.edu.cn/",
+        "evidence": "https://dianzi.nwpu.edu.cn/info/1437/13401.htm",
+        "title": "院长直播间|走进西工大，关注电子信息学院-电子信息学院",
+        "http": "200 https://dianzi.nwpu.edu.cn/",
+        "pageTitle": "电子信息学院"
+      }
+    ]
+  },
+  {
+    "code": "0812",
+    "id": "hust",
+    "name": "华中科技大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.hust.edu.cn/",
+        "evidence": "https://www.hust.edu.cn/",
+        "title": "华中科技大学",
+        "http": "200 https://www.hust.edu.cn/",
+        "pageTitle": "华中科技大学",
+        "previousHttp": "000 https://www.hust.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://gszs.hust.edu.cn/",
+        "evidence": "https://gszs.hust.edu.cn/info/1106/4114.htm",
+        "title": "华中科技大学研究生招生严正声明",
+        "http": "200 https://gszs.hust.edu.cn/",
+        "pageTitle": "华中科技大学研究生招生信息网"
+      }
+    ]
+  },
+  {
+    "code": "0812",
+    "id": "hit",
+    "name": "哈尔滨工业大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.hit.edu.cn/",
+        "evidence": "https://www.hit.edu.cn/",
+        "title": "哈尔滨工业大学",
+        "http": "200 https://www.hit.edu.cn/",
+        "pageTitle": "哈尔滨工业大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.hit.edu.cn/",
+        "evidence": "https://yzb.hit.edu.cn/2026/1008/c22276a402442/page.htm",
+        "title": "哈尔滨工业大学2027年全国硕士研究生招生考试网上报名公告",
+        "http": "200 https://yzb.hit.edu.cn/",
+        "pageTitle": "哈尔滨工业大学-研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0812",
+    "id": "bupt",
+    "name": "北京邮电大学",
+    "links": [
+      {
+        "label": "学校章程（校长办公室）",
+        "url": "https://xwb.bupt.edu.cn/info/1069/2714.htm",
+        "evidence": "https://xwb.bupt.edu.cn/info/1069/2714.htm",
+        "title": "北京邮电大学章程-北京邮电大学党委办公室/校长办公室",
+        "http": "200 https://xwb.bupt.edu.cn/info/1069/2714.htm",
+        "pageTitle": "北京邮电大学章程-北京邮电大学党委办公室/校长办公室",
+        "previousUrl": "https://www.bupt.edu.cn/",
+        "previousHttp": "412 https://www.bupt.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "视觉识别系统（VI）",
+        "url": "http://vi.bupt.edu.cn/",
+        "evidence": "https://vi.bupt.edu.cn/info/1102/1060.htm",
+        "title": "西土城路校区 摩斯码路-北京邮电大学视觉形象识别系统",
+        "http": "200 https://vi.bupt.edu.cn/",
+        "pageTitle": "北京邮电大学视觉形象识别系统"
+      }
+    ]
+  },
+  {
+    "code": "0812",
+    "id": "nju",
+    "name": "南京大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.nju.edu.cn/",
+        "evidence": "https://www.nju.edu.cn/",
+        "title": "南京大学",
+        "http": "200 https://www.nju.edu.cn/",
+        "pageTitle": "南京大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.nju.edu.cn/",
+        "evidence": "https://yzb.nju.edu.cn/",
+        "title": "研究生招生网",
+        "http": "200 https://yzb.nju.edu.cn/",
+        "pageTitle": "研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0812",
+    "id": "uestc",
+    "name": "电子科技大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.uestc.edu.cn/",
+        "evidence": "https://www.uestc.edu.cn/",
+        "title": "电子科技大学",
+        "http": "200 https://www.uestc.edu.cn/",
+        "pageTitle": "电子科技大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.uestc.edu.cn/",
+        "evidence": "https://yz.uestc.edu.cn/info/1081/5968.htm",
+        "title": "电子科技大学2027年硕士研究生招生章程-电子科技大学研究生招生网",
+        "http": "200 https://yz.uestc.edu.cn/",
+        "pageTitle": "电子科技大学研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0812",
+    "id": "xidian",
+    "name": "西安电子科技大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.xidian.edu.cn/",
+        "evidence": "https://www.xidian.edu.cn/",
+        "title": "西安电子科技大学",
+        "http": "200 https://www.xidian.edu.cn/",
+        "pageTitle": "西安电子科技大学"
+      },
+      {
+        "label": "硕士研究生招生",
+        "url": "https://gr.xidian.edu.cn/yjsy/yjszs.htm",
+        "evidence": "https://gr.xidian.edu.cn/yjsy/yjszs.htm",
+        "title": "硕士研究生招生",
+        "http": "200 https://gr.xidian.edu.cn/yjsy/yjszs.htm",
+        "pageTitle": "硕士研究生招生-研究生院-西安电子科技大学"
+      }
+    ]
+  },
+  {
+    "code": "0812",
+    "id": "fudan",
+    "name": "复旦大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.fudan.edu.cn/",
+        "evidence": "https://www.fudan.edu.cn/",
+        "title": "复旦大学 Fudan University",
+        "http": "200 https://www.fudan.edu.cn/",
+        "pageTitle": "复旦大学 Fudan University"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://gsao.fudan.edu.cn/",
+        "evidence": "https://gsao.fudan.edu.cn/_upload/article/files/87/ea/c834de04484c8f77f2022b120a08/455602cf-37b0-46bf-91d9-77c0dd375414.pdf#page=1",
+        "title": "复旦大学2023 年面向香港、澳门、台湾",
+        "http": "200 https://gsao.fudan.edu.cn/",
+        "pageTitle": "复旦大学研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0812",
+    "id": "sysu",
+    "name": "中山大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.sysu.edu.cn/",
+        "evidence": "https://www.sysu.edu.cn/index.htm",
+        "title": "中山大学 SUN YAT-SEN UNIVERSITY",
+        "http": "200 https://www.sysu.edu.cn/",
+        "pageTitle": "中山大学 SUN YAT-SEN UNIVERSITY"
+      },
+      {
+        "label": "研究生院",
+        "url": "https://graduate.sysu.edu.cn/",
+        "evidence": "https://graduate.sysu.edu.cn/node/72",
+        "title": "中山大学研究生院发展概况 | 中山大学研究生院",
+        "http": "200 https://graduate.sysu.edu.cn/",
+        "pageTitle": "中山大学研究生院",
+        "previousHttp": "000 https://graduate.sysu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0812",
+    "id": "bit",
+    "name": "北京理工大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.bit.edu.cn/",
+        "evidence": "https://www.bit.edu.cn/",
+        "title": "北京理工大学",
+        "http": "200 https://www.bit.edu.cn/",
+        "pageTitle": "北京理工大学"
+      },
+      {
+        "label": "研究生院",
+        "url": "https://grd.bit.edu.cn/",
+        "evidence": "https://grd.bit.edu.cn/pub/swzxyjsy/zsgz/ssyjs/gzzd_ss/256b73c5ca7d41b5b279b8f34dd39192.htm",
+        "title": "北京理工大学2027年招收攻读硕士学位研究生章程-招生简章-北京理工大学研究生院",
+        "http": "200 https://grd.bit.edu.cn/",
+        "pageTitle": "北京理工大学研究生院"
+      }
+    ]
+  },
+  {
+    "code": "0812",
+    "id": "ustc",
+    "name": "中国科学技术大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.ustc.edu.cn/",
+        "evidence": "https://www.ustc.edu.cn/index/lxwm.htm",
+        "title": "联系我们-中国科学技术大学",
+        "http": "200 https://www.ustc.edu.cn/",
+        "pageTitle": "中国科学技术大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.ustc.edu.cn/",
+        "evidence": "https://yz.ustc.edu.cn/static/upload/article/file/1791419807139/cc09c5357d10427baef869c3b5b43411.pdf#page=1",
+        "title": "中国科学技术大学\n\n# 2027年硕士研究生招生章程\n\n## 第一章 总则\n\n**第一条**　为做好",
+        "http": "200 https://yz.ustc.edu.cn/",
+        "pageTitle": "中国科学技术大学-研究生招生在线"
+      }
+    ]
+  },
+  {
+    "code": "0812",
+    "id": "hnu",
+    "name": "湖南大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.hnu.edu.cn/",
+        "evidence": "https://www.hnu.edu.cn/",
+        "title": "湖南大学",
+        "http": "200 https://www.hnu.edu.cn/",
+        "pageTitle": "湖南大学"
+      },
+      {
+        "label": "研究生院",
+        "url": "https://gra.hnu.edu.cn/",
+        "evidence": "https://gra.hnu.edu.cn/info/1075/10621.htm",
+        "title": "湖南大学2027年硕士研究生招生章程-湖南大学研究生院",
+        "http": "200 https://gra.hnu.edu.cn/",
+        "pageTitle": "湖南大学研究生院"
+      }
+    ]
+  },
+  {
+    "code": "0812",
+    "id": "szu",
+    "name": "深圳大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.szu.edu.cn/",
+        "evidence": "https://www.szu.edu.cn/",
+        "title": "深圳大学",
+        "http": "200 https://www.szu.edu.cn/",
+        "pageTitle": "深圳大学"
+      }
+    ]
+  },
+  {
+    "code": "0812",
+    "id": "seu",
+    "name": "东南大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.seu.edu.cn/",
+        "evidence": "https://www.seu.edu.cn/2/",
+        "title": "首页 - 东南大学",
+        "http": "200 https://www.seu.edu.cn/",
+        "pageTitle": "东南大学-Southeast University"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.seu.edu.cn/",
+        "evidence": "https://yzb.seu.edu.cn/_upload/article/files/e6/79/66dc70184574a4ca762a48082642/495f7036-7656-4d99-a5b8-28ff16a44235.pdf#page=4",
+        "title": "东南大学动力电气人",
+        "http": "200 https://yzb.seu.edu.cn/",
+        "pageTitle": "研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0812",
+    "id": "tongji",
+    "name": "同济大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.tongji.edu.cn/",
+        "evidence": "https://www.tongji.edu.cn/",
+        "title": "同济大学",
+        "http": "200 https://www.tongji.edu.cn/",
+        "pageTitle": "同济大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.tongji.edu.cn/",
+        "evidence": "https://yz.tongji.edu.cn/",
+        "title": "同济大学研究生招生网",
+        "http": "200 https://yz.tongji.edu.cn/",
+        "pageTitle": "同济大学研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0812",
+    "id": "qlu",
+    "name": "齐鲁工业大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.qlu.edu.cn/",
+        "evidence": "https://www.qlu.edu.cn/",
+        "title": "齐鲁工业大学",
+        "http": "200 https://www.qlu.edu.cn/",
+        "pageTitle": "齐鲁工业大学"
+      },
+      {
+        "label": "计算机科学与技术专业",
+        "url": "https://cpnis.qlu.edu.cn/jsjkxyjs/list.htm",
+        "evidence": "https://cpnis.qlu.edu.cn/jsjkxyjs/list.htm",
+        "title": "计算机科学与技术专业",
+        "http": "200 https://cpnis.qlu.edu.cn/jsjkxyjs/list.htm",
+        "pageTitle": "计算机科学与技术"
+      }
+    ]
+  },
+  {
+    "code": "0812",
+    "id": "neu",
+    "name": "东北大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.neu.edu.cn/",
+        "evidence": "https://www.neu.edu.cn/",
+        "title": "东北大学",
+        "http": "200 https://www.neu.edu.cn/",
+        "pageTitle": "东北大学"
+      },
+      {
+        "label": "计算机科学与工程学院",
+        "url": "http://www.cse.neu.edu.cn/6279/list.htm",
+        "evidence": "https://www.cse.neu.edu.cn/6316/list.htm",
+        "title": "广纳英才",
+        "http": "200 http://www.cse.neu.edu.cn/6279/list.htm",
+        "pageTitle": "学院简介"
+      }
+    ]
+  },
+  {
+    "code": "0812",
+    "id": "csu",
+    "name": "中南大学",
+    "links": [
+      {
+        "label": "学校英文官网",
+        "url": "https://en.csu.edu.cn/",
+        "evidence": "https://en.csu.edu.cn/",
+        "title": "Central South University",
+        "http": "200 https://en.csu.edu.cn/",
+        "pageTitle": "Central South University",
+        "previousUrl": "https://www.csu.edu.cn/",
+        "previousHttp": "000 https://www.csu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "研究生复试录取办法（研招网）",
+        "url": "https://yz.chsi.com.cn/zsgs/fslq/detailall.action?schCode=10533",
+        "evidence": "https://yz.chsi.com.cn/zsgs/fslq/detailall.action?schCode=10533",
+        "title": "复试录取办法_全国硕士研究生招生信息公开平台",
+        "http": "200 https://yz.chsi.com.cn/zsgs/fslq/detailall.action?schCode=10533",
+        "pageTitle": "复试录取办法_全国硕士研究生招生信息公开平台",
+        "previousHttp": "000 https://gra.csu.edu.cn/",
+        "reviewMethod": "本机 Edge GET，核对正文机构名称",
+        "previousUrl": "https://gra.csu.edu.cn/"
+      }
+    ]
+  },
+  {
+    "code": "0812",
+    "id": "whu",
+    "name": "武汉大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.whu.edu.cn/",
+        "evidence": "https://www.whu.edu.cn/",
+        "title": "武汉大学",
+        "http": "200 https://www.whu.edu.cn/",
+        "pageTitle": "武汉大学",
+        "previousHttp": "000 https://www.whu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "武汉大学研究生招生信息网",
+        "url": "https://wdyz.whu.edu.cn/",
+        "evidence": "https://wdyz.whu.edu.cn/",
+        "title": "武汉大学研究生招生信息网",
+        "http": "200 https://wdyz.whu.edu.cn/",
+        "pageTitle": "武汉大学研究生招生信息网"
+      }
+    ]
+  },
+  {
+    "code": "0812",
+    "id": "hdu",
+    "name": "杭州电子科技大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.hdu.edu.cn/",
+        "evidence": "https://www.hdu.edu.cn/",
+        "title": "杭州电子科技大学网站",
+        "http": "200 https://www.hdu.edu.cn/",
+        "pageTitle": "杭州电子科技大学"
+      },
+      {
+        "label": "计算机学院",
+        "url": "http://cs.hdu.edu.cn/main.htm",
+        "evidence": "https://cs.hdu.edu.cn/_upload/article/files/3c/89/28949328473190c6cde829d501ad/fff53242-03e3-49f0-b039-51e0bb22a431.pdf#page=1",
+        "title": "计算机学院\n2025 年硕士研究生招生复试录取工作实施细则\n为做好我院2025 年硕士研究生招生复试",
+        "http": "200 https://webvpn.hdu.edu.cn/?returnUrl=https%3A%2F%2Fhttps-cs-hdu-edu-cn-443.webvpn.hdu.edu.cn%2Fmain.htm",
+        "pageTitle": ""
+      }
+    ]
+  },
+  {
+    "code": "0812",
+    "id": "ahu",
+    "name": "安徽大学",
+    "links": [
+      {
+        "label": "研招网院校信息",
+        "url": "https://yz.chsi.com.cn/sch/schoolInfo--schId-368224.dhtml",
+        "evidence": "https://yz.chsi.com.cn/sch/schoolInfo--schId-368224.dhtml",
+        "title": "安徽大学_院校信息_中国研究生招生信息网",
+        "http": "200 https://yz.chsi.com.cn/sch/schoolInfo--schId-368224.dhtml",
+        "pageTitle": "安徽大学_院校信息_中国研究生招生信息网",
+        "previousHttp": "000 https://www.ahu.edu.cn/",
+        "reviewMethod": "本机 Edge GET，核对正文机构名称",
+        "previousUrl": "https://www.ahu.edu.cn/"
+      }
+    ]
+  },
+  {
+    "code": "0812",
+    "id": "xjtu",
+    "name": "西安交通大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.xjtu.edu.cn/",
+        "evidence": "https://www.xjtu.edu.cn/",
+        "title": "西安交通大学",
+        "http": "200 https://www.xjtu.edu.cn/",
+        "pageTitle": "西安交通大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.xjtu.edu.cn/",
+        "evidence": "https://yz.xjtu.edu.cn/__local/4/9C/00/20B5D6DA603ECA728FA124FDE21_FBE23D89_4395C.pdf#page=1",
+        "title": "西安交通大学政务OA系统",
+        "http": "200 https://yz.xjtu.edu.cn/",
+        "pageTitle": "西安交通大学研究生招生信息网",
+        "previousHttp": "000 https://yz.xjtu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0812",
+    "id": "hfut",
+    "name": "合肥工业大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.hfut.edu.cn/",
+        "evidence": "https://www.hfut.edu.cn/",
+        "title": "合肥工业大学",
+        "http": "200 https://www.hfut.edu.cn/",
+        "pageTitle": "合肥工业大学"
+      }
+    ]
+  },
+  {
+    "code": "0812",
+    "id": "jlu",
+    "name": "吉林大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.jlu.edu.cn/",
+        "evidence": "https://www.jlu.edu.cn/",
+        "title": "吉林大学",
+        "http": "200 https://www.jlu.edu.cn/",
+        "pageTitle": "吉林大学"
+      },
+      {
+        "label": "地球探测科学与技术学院",
+        "url": "https://gest.jlu.edu.cn/",
+        "evidence": "https://gest.jlu.edu.cn/xyg/xrld.htm",
+        "title": "现任领导-地球探测科学与技术研究",
+        "http": "200 https://gest.jlu.edu.cn/",
+        "pageTitle": "地球探测科学与技术研究"
+      }
+    ]
+  },
+  {
+    "code": "0812",
+    "id": "njust",
+    "name": "南京理工大学",
+    "links": [
+      {
+        "label": "本科招生信息网",
+        "url": "https://zsb.njust.edu.cn/",
+        "evidence": "https://zsb.njust.edu.cn/",
+        "title": "南京理工大学招生办-首页",
+        "http": "200 https://zsb.njust.edu.cn/",
+        "pageTitle": "南京理工大学招生办-首页",
+        "previousUrl": "https://www.njust.edu.cn/",
+        "previousHttp": "202 https://www.njust.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0812",
+    "id": "cqupt",
+    "name": "重庆邮电大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.cqupt.edu.cn/",
+        "evidence": "https://www.cqupt.edu.cn/",
+        "title": "重庆邮电大学",
+        "http": "200 https://www.cqupt.edu.cn/",
+        "pageTitle": "重庆邮电大学"
+      },
+      {
+        "label": "计算机科学与技术学院（示范性软件学院）",
+        "url": "https://cs.cqupt.edu.cn/",
+        "evidence": "https://cs.cqupt.edu.cn/__local/1/BB/0F/68143BF48CEEB0E7227C0E00DFE_638DC739_2A5BD3.pdf?e=.pdf#page=4",
+        "title": "<4D6963726F736F667420576F7264202D20B1BEBFC6D7A8D2B5C5E0D1F8B7BDB0B8A3A832303132B0E63F32303133C4EAD0DEB6A9A3A92E646F63>",
+        "http": "200 https://cs.cqupt.edu.cn/",
+        "pageTitle": "重庆邮电大学计算机科学与技术学院（示范性软件学院）"
+      }
+    ]
+  },
+  {
+    "code": "0812",
+    "id": "scut",
+    "name": "华南理工大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.scut.edu.cn/",
+        "evidence": "https://www.scut.edu.cn/",
+        "title": "华南理工大学",
+        "http": "200 https://www.scut.edu.cn/new/",
+        "pageTitle": "华南理工大学",
+        "previousHttp": "000 https://www.scut.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.scut.edu.cn/",
+        "evidence": "https://yz.scut.edu.cn/2026/1020/c30112a638153/page.htm",
+        "title": "关于公示华南理工大学2027年接收推荐免试（含强基转段）研究生名单及公布统考可用计划的通知",
+        "http": "200 https://yz.scut.edu.cn/",
+        "pageTitle": "华南理工大学研究生招生网",
+        "previousHttp": "000 https://yz.scut.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0812",
+    "id": "bjtu",
+    "name": "北京交通大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.bjtu.edu.cn/",
+        "evidence": "https://www.bjtu.edu.cn/",
+        "title": "北京交通大学",
+        "http": "200 https://www.bjtu.edu.cn/",
+        "pageTitle": "北京交通大学"
+      },
+      {
+        "label": "研究生院",
+        "url": "https://gs.bjtu.edu.cn/",
+        "evidence": "https://gs.bjtu.edu.cn/tzgg/zstzgg/5f9b7b7e45ae494189f586f1a383ca62.htm",
+        "title": "研究生院",
+        "http": "200 https://gs.bjtu.edu.cn/",
+        "pageTitle": "研究生院"
+      }
+    ]
+  },
+  {
+    "code": "0812",
+    "id": "sdu",
+    "name": "山东大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.sdu.edu.cn/",
+        "evidence": "https://www.sdu.edu.cn/",
+        "title": "山东大学 SHANDONG UNIVERSITY",
+        "http": "200 https://www.sdu.edu.cn/",
+        "pageTitle": "山东大学 SHANDONG UNIVERSITY"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.sdu.edu.cn/",
+        "evidence": "https://yz.sdu.edu.cn/info/1003/1505.htm",
+        "title": "\n山东大学2027年硕士研究生招生章程-山东大学研究生招生信息网",
+        "http": "200 https://yz.sdu.edu.cn/",
+        "pageTitle": "山东大学研究生招生信息网"
+      }
+    ]
+  },
+  {
+    "code": "0812",
+    "id": "dlut",
+    "name": "大连理工大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.dlut.edu.cn/",
+        "evidence": "https://www.dlut.edu.cn/",
+        "title": "大连理工大学",
+        "http": "200 https://www.dlut.edu.cn/",
+        "pageTitle": "大连理工大学"
+      }
+    ]
+  },
+  {
+    "code": "0814",
+    "id": "tongji",
+    "name": "同济大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.tongji.edu.cn/",
+        "evidence": "https://www.tongji.edu.cn/",
+        "title": "同济大学",
+        "http": "200 https://www.tongji.edu.cn/",
+        "pageTitle": "同济大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.tongji.edu.cn/",
+        "evidence": "https://yz.tongji.edu.cn/",
+        "title": "同济大学研究生招生网",
+        "http": "200 https://yz.tongji.edu.cn/",
+        "pageTitle": "同济大学研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0814",
+    "id": "seu",
+    "name": "东南大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.seu.edu.cn/",
+        "evidence": "https://www.seu.edu.cn/2/",
+        "title": "首页 - 东南大学",
+        "http": "200 https://www.seu.edu.cn/",
+        "pageTitle": "东南大学-Southeast University"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.seu.edu.cn/",
+        "evidence": "https://yzb.seu.edu.cn/_upload/article/files/e6/79/66dc70184574a4ca762a48082642/495f7036-7656-4d99-a5b8-28ff16a44235.pdf#page=4",
+        "title": "东南大学动力电气人",
+        "http": "200 https://yzb.seu.edu.cn/",
+        "pageTitle": "研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0814",
+    "id": "hit",
+    "name": "哈尔滨工业大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.hit.edu.cn/",
+        "evidence": "https://www.hit.edu.cn/",
+        "title": "哈尔滨工业大学",
+        "http": "200 https://www.hit.edu.cn/",
+        "pageTitle": "哈尔滨工业大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.hit.edu.cn/",
+        "evidence": "https://yzb.hit.edu.cn/2026/1008/c22276a402442/page.htm",
+        "title": "哈尔滨工业大学2027年全国硕士研究生招生考试网上报名公告",
+        "http": "200 https://yzb.hit.edu.cn/",
+        "pageTitle": "哈尔滨工业大学-研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0814",
+    "id": "zju",
+    "name": "浙江大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.zju.edu.cn/",
+        "evidence": "https://www.zju.edu.cn/_upload/article/files/61/d0/004235af4bc4a6871686da300c7b/72e78896-c70d-4c9c-a622-dd5d73059244.pdf#page=2",
+        "title": "0000001",
+        "http": "200 https://www.zju.edu.cn/",
+        "pageTitle": "浙江大学",
+        "previousHttp": "000 https://www.zju.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "研究生院",
+        "url": "https://yjsy.zju.edu.cn/",
+        "evidence": "https://yjsy.zju.edu.cn/open/pyfacx",
+        "title": "研究生教育管理信息系统",
+        "http": "200 https://yjsy.zju.edu.cn/",
+        "pageTitle": "研究生教育管理信息系统"
+      }
+    ]
+  },
+  {
+    "code": "0814",
+    "id": "cqu",
+    "name": "重庆大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.cqu.edu.cn/",
+        "evidence": "https://www.cqu.edu.cn/",
+        "title": "重庆大学",
+        "http": "200 https://www.cqu.edu.cn/",
+        "pageTitle": "重庆大学"
+      }
+    ]
+  },
+  {
+    "code": "0814",
+    "id": "szu",
+    "name": "深圳大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.szu.edu.cn/",
+        "evidence": "https://www.szu.edu.cn/",
+        "title": "深圳大学",
+        "http": "200 https://www.szu.edu.cn/",
+        "pageTitle": "深圳大学"
+      }
+    ]
+  },
+  {
+    "code": "0814",
+    "id": "tsinghua",
+    "name": "清华大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.tsinghua.edu.cn/",
+        "evidence": "https://www.tsinghua.edu.cn/",
+        "title": "清华大学",
+        "http": "200 https://www.tsinghua.edu.cn/",
+        "pageTitle": "清华大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.tsinghua.edu.cn/",
+        "evidence": "https://yz.tsinghua.edu.cn/info/1024/3268.htm",
+        "title": "2027年全国硕士研究生招生考试清华大学（10003）报名公告-清华研究生招生网",
+        "http": "200 https://yz.tsinghua.edu.cn/",
+        "pageTitle": "清华研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0814",
+    "id": "hnu",
+    "name": "湖南大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.hnu.edu.cn/",
+        "evidence": "https://www.hnu.edu.cn/",
+        "title": "湖南大学",
+        "http": "200 https://www.hnu.edu.cn/",
+        "pageTitle": "湖南大学"
+      },
+      {
+        "label": "研究生院",
+        "url": "https://gra.hnu.edu.cn/",
+        "evidence": "https://gra.hnu.edu.cn/info/1075/10621.htm",
+        "title": "湖南大学2027年硕士研究生招生章程-湖南大学研究生院",
+        "http": "200 https://gra.hnu.edu.cn/",
+        "pageTitle": "湖南大学研究生院"
+      }
+    ]
+  },
+  {
+    "code": "0814",
+    "id": "swjtu",
+    "name": "西南交通大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.swjtu.edu.cn/",
+        "evidence": "https://www.swjtu.edu.cn/",
+        "title": "西南交通大学",
+        "http": "200 https://www.swjtu.edu.cn/",
+        "pageTitle": "西南交通大学"
+      }
+    ]
+  },
+  {
+    "code": "0814",
+    "id": "sdu",
+    "name": "山东大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.sdu.edu.cn/",
+        "evidence": "https://www.sdu.edu.cn/",
+        "title": "山东大学 SHANDONG UNIVERSITY",
+        "http": "200 https://www.sdu.edu.cn/",
+        "pageTitle": "山东大学 SHANDONG UNIVERSITY"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.sdu.edu.cn/",
+        "evidence": "https://yz.sdu.edu.cn/info/1003/1505.htm",
+        "title": "\n山东大学2027年硕士研究生招生章程-山东大学研究生招生信息网",
+        "http": "200 https://yz.sdu.edu.cn/",
+        "pageTitle": "山东大学研究生招生信息网"
+      }
+    ]
+  },
+  {
+    "code": "0814",
+    "id": "bjut",
+    "name": "北京工业大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.bjut.edu.cn/",
+        "evidence": "https://www.bjut.edu.cn/",
+        "title": "北京工业大学|Beijing University of Technology",
+        "http": "200 https://www.bjut.edu.cn/",
+        "pageTitle": "北京工业大学|Beijing University of Technology"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yanzhao.bjut.edu.cn/",
+        "evidence": "https://yanzhao.bjut.edu.cn/info/1410/6906.htm",
+        "title": "北京工业大学各学院联系方式-北京工业大学研究生招生网",
+        "http": "200 https://yanzhao.bjut.edu.cn/",
+        "pageTitle": "北京工业大学研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0814",
+    "id": "hhu",
+    "name": "河海大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.hhu.edu.cn/",
+        "evidence": "https://www.hhu.edu.cn/",
+        "title": "河海大学-Hohai University",
+        "http": "200 https://www.hhu.edu.cn/",
+        "pageTitle": "河海大学-Hohai University",
+        "previousHttp": "000 https://www.hhu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0814",
+    "id": "dlut",
+    "name": "大连理工大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.dlut.edu.cn/",
+        "evidence": "https://www.dlut.edu.cn/",
+        "title": "大连理工大学",
+        "http": "200 https://www.dlut.edu.cn/",
+        "pageTitle": "大连理工大学"
+      }
+    ]
+  },
+  {
+    "code": "0814",
+    "id": "chd",
+    "name": "长安大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.chd.edu.cn/",
+        "evidence": "https://www.chd.edu.cn/",
+        "title": "长安大学",
+        "http": "200 https://www.chd.edu.cn/",
+        "pageTitle": "长安大学"
+      }
+    ]
+  },
+  {
+    "code": "0814",
+    "id": "csu",
+    "name": "中南大学",
+    "links": [
+      {
+        "label": "学校英文官网",
+        "url": "https://en.csu.edu.cn/",
+        "evidence": "https://en.csu.edu.cn/",
+        "title": "Central South University",
+        "http": "200 https://en.csu.edu.cn/",
+        "pageTitle": "Central South University",
+        "previousUrl": "https://www.csu.edu.cn/",
+        "previousHttp": "000 https://www.csu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "研究生复试录取办法（研招网）",
+        "url": "https://yz.chsi.com.cn/zsgs/fslq/detailall.action?schCode=10533",
+        "evidence": "https://yz.chsi.com.cn/zsgs/fslq/detailall.action?schCode=10533",
+        "title": "复试录取办法_全国硕士研究生招生信息公开平台",
+        "http": "200 https://yz.chsi.com.cn/zsgs/fslq/detailall.action?schCode=10533",
+        "pageTitle": "复试录取办法_全国硕士研究生招生信息公开平台",
+        "previousHttp": "000 https://gra.csu.edu.cn/",
+        "reviewMethod": "本机 Edge GET，核对正文机构名称",
+        "previousUrl": "https://gra.csu.edu.cn/"
+      }
+    ]
+  },
+  {
+    "code": "0814",
+    "id": "hust",
+    "name": "华中科技大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.hust.edu.cn/",
+        "evidence": "https://www.hust.edu.cn/",
+        "title": "华中科技大学",
+        "http": "200 https://www.hust.edu.cn/",
+        "pageTitle": "华中科技大学",
+        "previousHttp": "000 https://www.hust.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://gszs.hust.edu.cn/",
+        "evidence": "https://gszs.hust.edu.cn/info/1106/4114.htm",
+        "title": "华中科技大学研究生招生严正声明",
+        "http": "200 https://gszs.hust.edu.cn/",
+        "pageTitle": "华中科技大学研究生招生信息网"
+      }
+    ]
+  },
+  {
+    "code": "0814",
+    "id": "qtech",
+    "name": "青岛理工大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.qut.edu.cn/",
+        "evidence": "https://www.qut.edu.cn/xqzl.htm",
+        "title": "校情总览-青岛理工大学",
+        "http": "200 https://www.qut.edu.cn/",
+        "pageTitle": "青岛理工大学"
+      }
+    ]
+  },
+  {
+    "code": "0814",
+    "id": "ecjtu",
+    "name": "华东交通大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.ecjtu.edu.cn/",
+        "evidence": "https://www.ecjtu.edu.cn/gyjd/xxjj1.htm",
+        "title": "学校简介-华东交通大学",
+        "http": "200 https://www.ecjtu.edu.cn/",
+        "pageTitle": "华东交通大学"
+      }
+    ]
+  },
+  {
+    "code": "0814",
+    "id": "xauat",
+    "name": "西安建筑科技大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.xauat.edu.cn/",
+        "evidence": "https://www.xauat.edu.cn/",
+        "title": "西安建筑科技大学",
+        "http": "200 https://www.xauat.edu.cn/",
+        "pageTitle": "西安建筑科技大学"
+      }
+    ]
+  },
+  {
+    "code": "0814",
+    "id": "gzhu",
+    "name": "广州大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.gzhu.edu.cn/",
+        "evidence": "https://www.gzhu.edu.cn/info/1255/10225.htm",
+        "title": "学校章程-广州大学",
+        "http": "200 https://www.gzhu.edu.cn/",
+        "pageTitle": "广州大学"
+      },
+      {
+        "label": "研究生院",
+        "url": "https://yjsy.gzhu.edu.cn/",
+        "evidence": "https://yjsy.gzhu.edu.cn/zsxx/zsjz.htm",
+        "title": "招生简章-广州大学研究生院",
+        "http": "200 https://yjsy.gzhu.edu.cn/",
+        "pageTitle": "广州大学研究生院"
+      }
+    ]
+  },
+  {
+    "code": "0814",
+    "id": "whu",
+    "name": "武汉大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.whu.edu.cn/",
+        "evidence": "https://www.whu.edu.cn/",
+        "title": "武汉大学",
+        "http": "200 https://www.whu.edu.cn/",
+        "pageTitle": "武汉大学",
+        "previousHttp": "000 https://www.whu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "武汉大学研究生招生信息网",
+        "url": "https://wdyz.whu.edu.cn/",
+        "evidence": "https://wdyz.whu.edu.cn/",
+        "title": "武汉大学研究生招生信息网",
+        "http": "200 https://wdyz.whu.edu.cn/",
+        "pageTitle": "武汉大学研究生招生信息网"
+      }
+    ]
+  },
+  {
+    "code": "0814",
+    "id": "tju",
+    "name": "天津大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.tju.edu.cn/",
+        "evidence": "https://www.tju.edu.cn/",
+        "title": "天津大学",
+        "http": "200 https://www.tju.edu.cn/",
+        "pageTitle": "天津大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.tju.edu.cn/",
+        "evidence": "https://yzb.tju.edu.cn/xwzx/zxxx/202510/P020251009530207138233.pdf#page=2",
+        "title": "目录\n\n一、天津大学简介 .....................................",
+        "http": "200 https://yzb.tju.edu.cn/",
+        "pageTitle": "����ѧ�о���������"
+      }
+    ]
+  },
+  {
+    "code": "0814",
+    "id": "cqjtu",
+    "name": "重庆交通大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.cqjtu.edu.cn/",
+        "evidence": "https://www.cqjtu.edu.cn/",
+        "title": "重庆交通大学--Welcome to Chongqing Jiaotong University !",
+        "http": "200 https://www.cqjtu.edu.cn/",
+        "pageTitle": "重庆交通大学--Welcome to Chongqing Jiaotong University !"
+      }
+    ]
+  },
+  {
+    "code": "0814",
+    "id": "gxu",
+    "name": "广西大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.gxu.edu.cn/",
+        "evidence": "https://www.gxu.edu.cn/",
+        "title": "广西大学",
+        "http": "200 https://www.gxu.edu.cn/",
+        "pageTitle": "广西大学"
+      }
+    ]
+  },
+  {
+    "code": "0814",
+    "id": "cumt",
+    "name": "中国矿业大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.cumt.edu.cn/",
+        "evidence": "https://www.cumt.edu.cn/",
+        "title": "中国矿业大学",
+        "http": "200 https://www.cumt.edu.cn/",
+        "pageTitle": "中国矿业大学",
+        "previousHttp": "000 https://www.cumt.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0814",
+    "id": "scut",
+    "name": "华南理工大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.scut.edu.cn/",
+        "evidence": "https://www.scut.edu.cn/",
+        "title": "华南理工大学",
+        "http": "200 https://www.scut.edu.cn/new/",
+        "pageTitle": "华南理工大学",
+        "previousHttp": "000 https://www.scut.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.scut.edu.cn/",
+        "evidence": "https://yz.scut.edu.cn/2026/1020/c30112a638153/page.htm",
+        "title": "关于公示华南理工大学2027年接收推荐免试（含强基转段）研究生名单及公布统考可用计划的通知",
+        "http": "200 https://yz.scut.edu.cn/",
+        "pageTitle": "华南理工大学研究生招生网",
+        "previousHttp": "000 https://yz.scut.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0814",
+    "id": "bjtu",
+    "name": "北京交通大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.bjtu.edu.cn/",
+        "evidence": "https://www.bjtu.edu.cn/",
+        "title": "北京交通大学",
+        "http": "200 https://www.bjtu.edu.cn/",
+        "pageTitle": "北京交通大学"
+      },
+      {
+        "label": "研究生院",
+        "url": "https://gs.bjtu.edu.cn/",
+        "evidence": "https://gs.bjtu.edu.cn/tzgg/zstzgg/5f9b7b7e45ae494189f586f1a383ca62.htm",
+        "title": "研究生院",
+        "http": "200 https://gs.bjtu.edu.cn/",
+        "pageTitle": "研究生院"
+      }
+    ]
+  },
+  {
+    "code": "0814",
+    "id": "ustb",
+    "name": "北京科技大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.ustb.edu.cn/",
+        "evidence": "https://www.ustb.edu.cn/",
+        "title": "北京科技大学",
+        "http": "200 https://www.ustb.edu.cn/",
+        "pageTitle": "北京科技大学"
+      }
+    ]
+  },
+  {
+    "code": "0814",
+    "id": "sysu",
+    "name": "中山大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.sysu.edu.cn/",
+        "evidence": "https://www.sysu.edu.cn/index.htm",
+        "title": "中山大学 SUN YAT-SEN UNIVERSITY",
+        "http": "200 https://www.sysu.edu.cn/",
+        "pageTitle": "中山大学 SUN YAT-SEN UNIVERSITY"
+      },
+      {
+        "label": "研究生院",
+        "url": "https://graduate.sysu.edu.cn/",
+        "evidence": "https://graduate.sysu.edu.cn/node/72",
+        "title": "中山大学研究生院发展概况 | 中山大学研究生院",
+        "http": "200 https://graduate.sysu.edu.cn/",
+        "pageTitle": "中山大学研究生院",
+        "previousHttp": "000 https://graduate.sysu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0814",
+    "id": "bucea",
+    "name": "北京建筑大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.bucea.edu.cn/",
+        "evidence": "https://www.bucea.edu.cn/",
+        "title": "北京建筑大学",
+        "http": "200 https://www.bucea.edu.cn/",
+        "pageTitle": "北京建筑大学"
+      }
+    ]
+  },
+  {
+    "code": "0814",
+    "id": "fzu",
+    "name": "福州大学",
+    "links": [
+      {
+        "label": "学校简介",
+        "url": "https://zsb.fzu.edu.cn/xxgk/xxjj.htm",
+        "evidence": "https://zsb.fzu.edu.cn/xxgk/xxjj.htm",
+        "title": "学校简介-福州大学招生考试中心",
+        "http": "200 https://zsb.fzu.edu.cn/xxgk/xxjj.htm",
+        "pageTitle": "学校简介-福州大学招生考试中心",
+        "previousUrl": "https://www.fzu.edu.cn/",
+        "previousHttp": "000 https://www.fzu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0814",
+    "id": "sttdu",
+    "name": "石家庄铁道大学",
+    "links": [
+      {
+        "label": "研招网院校简介",
+        "url": "https://yz.chsi.com.cn/sch/schoolInfo--schId-367983%2CcategoryId-477697.dhtml",
+        "evidence": "https://yz.chsi.com.cn/sch/schoolInfo--schId-367983%2CcategoryId-477697.dhtml",
+        "title": "石家庄铁道大学_院校信息_中国研究生招生信息网",
+        "http": "200 https://yz.chsi.com.cn/sch/schoolInfo--schId-367983%2CcategoryId-477697.dhtml",
+        "pageTitle": "石家庄铁道大学_院校信息_中国研究生招生信息网",
+        "previousUrl": "https://www.stdu.edu.cn/",
+        "previousHttp": "000 https://www.stdu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0814",
+    "id": "scu",
+    "name": "四川大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.scu.edu.cn/",
+        "evidence": "https://www.scu.edu.cn/",
+        "title": "四川大学 Sichuan University",
+        "http": "200 https://www.scu.edu.cn/",
+        "pageTitle": "四川大学 Sichuan University"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.scu.edu.cn/",
+        "evidence": "https://yz.scu.edu.cn/zsxx/Details/a9e04641-aa5f-401f-892e-f069c0f8ecb2",
+        "title": "四川大学2027年硕士研究生招生章程_四川大学研究生招生信息网",
+        "http": "200 https://yz.scu.edu.cn/",
+        "pageTitle": "首页_四川大学研究生招生信息网"
+      }
+    ]
+  },
+  {
+    "code": "0814",
+    "id": "sjtu",
+    "name": "上海交通大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.sjtu.edu.cn/",
+        "evidence": "https://www.sjtu.edu.cn/resource/upload/202507/20250722_102005_957.pdf#page=2",
+        "title": "1. 学校基本情况\n\n<table id=\"e1\">\n<tr><td>学校名称</td><td>上海",
+        "http": "200 https://www.sjtu.edu.cn/",
+        "pageTitle": "上海交通大学中文主页门户网站"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.sjtu.edu.cn/",
+        "evidence": "https://yzb.sjtu.edu.cn/post/3784",
+        "title": "上海交通大学2027年硕士研究生招生章程 - 上海交通大学研究生招生网",
+        "http": "200 https://yzb.sjtu.edu.cn/",
+        "pageTitle": "首页 - 上海交通大学研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0814",
+    "id": "whut",
+    "name": "武汉理工大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.whut.edu.cn/",
+        "evidence": "https://www.whut.edu.cn/",
+        "title": "武汉理工大学欢迎您",
+        "http": "200 https://www.whut.edu.cn/",
+        "pageTitle": "武汉理工大学欢迎您"
+      }
+    ]
+  },
+  {
+    "code": "0816",
+    "id": "whu",
+    "name": "武汉大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.whu.edu.cn/",
+        "evidence": "https://www.whu.edu.cn/",
+        "title": "武汉大学",
+        "http": "200 https://www.whu.edu.cn/",
+        "pageTitle": "武汉大学",
+        "previousHttp": "000 https://www.whu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "武汉大学研究生招生信息网",
+        "url": "https://wdyz.whu.edu.cn/",
+        "evidence": "https://wdyz.whu.edu.cn/",
+        "title": "武汉大学研究生招生信息网",
+        "http": "200 https://wdyz.whu.edu.cn/",
+        "pageTitle": "武汉大学研究生招生信息网"
+      }
+    ]
+  },
+  {
+    "code": "0816",
+    "id": "cumt",
+    "name": "中国矿业大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.cumt.edu.cn/",
+        "evidence": "https://www.cumt.edu.cn/",
+        "title": "中国矿业大学",
+        "http": "200 https://www.cumt.edu.cn/",
+        "pageTitle": "中国矿业大学",
+        "previousHttp": "000 https://www.cumt.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "环境与测绘学院",
+        "url": "https://cesi.cumt.edu.cn/",
+        "evidence": "https://cesi.cumt.edu.cn/__local/1/72/FC/80872DEA50586A3BA10F4EF6FEA_39D810BC_11D535.pdf#page=14",
+        "title": "# 中国矿业大学简介\n\n中国矿业大学是教育部直属的全国重点高校，是教育部、应急管理部与江苏省人民政府",
+        "http": "200 https://cesi.cumt.edu.cn/",
+        "pageTitle": "中国矿业大学环境与测绘学院",
+        "previousHttp": "000 https://cesi.cumt.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0816",
+    "id": "csu",
+    "name": "中南大学",
+    "links": [
+      {
+        "label": "学校英文官网",
+        "url": "https://en.csu.edu.cn/",
+        "evidence": "https://en.csu.edu.cn/",
+        "title": "Central South University",
+        "http": "200 https://en.csu.edu.cn/",
+        "pageTitle": "Central South University",
+        "previousUrl": "https://www.csu.edu.cn/",
+        "previousHttp": "000 https://www.csu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "地球科学与信息物理学院招生联系方式（研招网）",
+        "url": "https://yz.chsi.com.cn/sch/schoolInfo--schId-368393,categoryId-466182.dhtml#:~:text=%E5%9C%B0%E7%90%83%E7%A7%91%E5%AD%A6%E4%B8%8E%E4%BF%A1%E6%81%AF%E7%89%A9%E7%90%86%E5%AD%A6%E9%99%A2",
+        "evidence": "https://yz.chsi.com.cn/sch/schoolInfo--schId-368393,categoryId-466182.dhtml#:~:text=%E5%9C%B0%E7%90%83%E7%A7%91%E5%AD%A6%E4%B8%8E%E4%BF%A1%E6%81%AF%E7%89%A9%E7%90%86%E5%AD%A6%E9%99%A2",
+        "title": "中南大学_院校信息_中国研究生招生信息网",
+        "http": "200 https://yz.chsi.com.cn/sch/schoolInfo--schId-368393,categoryId-466182.dhtml#:~:text=%E5%9C%B0%E7%90%83%E7%A7%91%E5%AD%A6%E4%B8%8E%E4%BF%A1%E6%81%AF%E7%89%A9%E7%90%86%E5%AD%A6%E9%99%A2",
+        "pageTitle": "中南大学_院校信息_中国研究生招生信息网",
+        "previousHttp": "000 https://gip.csu.edu.cn/",
+        "reviewMethod": "本机 Edge GET，核对正文机构名称",
+        "previousUrl": "https://gip.csu.edu.cn/"
+      }
+    ]
+  },
+  {
+    "code": "0816",
+    "id": "tongji",
+    "name": "同济大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.tongji.edu.cn/",
+        "evidence": "https://www.tongji.edu.cn/",
+        "title": "同济大学",
+        "http": "200 https://www.tongji.edu.cn/",
+        "pageTitle": "同济大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.tongji.edu.cn/",
+        "evidence": "https://yz.tongji.edu.cn/",
+        "title": "同济大学研究生招生网",
+        "http": "200 https://yz.tongji.edu.cn/",
+        "pageTitle": "同济大学研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0816",
+    "id": "swjtu",
+    "name": "西南交通大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.swjtu.edu.cn/",
+        "evidence": "https://www.swjtu.edu.cn/",
+        "title": "西南交通大学",
+        "http": "200 https://www.swjtu.edu.cn/",
+        "pageTitle": "西南交通大学"
+      },
+      {
+        "label": "地球科学与环境工程学院",
+        "url": "https://gsee.swjtu.edu.cn/",
+        "evidence": "https://gsee.swjtu.edu.cn/info/1064/3728.htm",
+        "title": "西南交大希望学院招聘信息-地球科学与工程学院",
+        "http": "200 https://gsee.swjtu.edu.cn/",
+        "pageTitle": "地球科学与工程学院",
+        "previousHttp": "503 https://gsee.swjtu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0816",
+    "id": "sdust",
+    "name": "山东科技大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.sdust.edu.cn/",
+        "evidence": "https://www.sdust.edu.cn/",
+        "title": "山东科技大学",
+        "http": "200 https://www.sdust.edu.cn/",
+        "pageTitle": "山东科技大学",
+        "previousHttp": "000 https://www.sdust.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "测绘与空间信息学院",
+        "url": "https://gc.sdust.edu.cn/",
+        "evidence": "https://gc.sdust.edu.cn/info/1065/7271.htm",
+        "title": "感恩回访母校，我为山科代言（二）-山东科技大学测绘与空间信息学院",
+        "http": "200 https://gc.sdust.edu.cn/",
+        "pageTitle": "山东科技大学测绘与空间信息学院",
+        "previousHttp": "000 https://gc.sdust.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0816",
+    "id": "cug",
+    "name": "中国地质大学（武汉）",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.cug.edu.cn/",
+        "evidence": "https://www.cug.edu.cn/xxgk/lxwm.htm",
+        "title": "联系我们-欢迎访问中国地质大学！",
+        "http": "200 https://www.cug.edu.cn/",
+        "pageTitle": "欢迎访问中国地质大学！"
+      },
+      {
+        "label": "地理与信息工程学院",
+        "url": "https://xgxy.cug.edu.cn/",
+        "evidence": "https://xgxy.cug.edu.cn/xygk/zzjg/dzzhbgs/zr.htm",
+        "title": "主任-中国地质大学地理与信息工程学院",
+        "http": "200 https://xgxy.cug.edu.cn/",
+        "pageTitle": "中国地质大学地理与信息工程学院"
+      }
+    ]
+  },
+  {
+    "code": "0816",
+    "id": "hpu",
+    "name": "河南理工大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.hpu.edu.cn/",
+        "evidence": "https://www.hpu.edu.cn/xxgk1/xxzc.htm",
+        "title": "学校章程-河南理工大学",
+        "http": "200 https://www.hpu.edu.cn/",
+        "pageTitle": "河南理工大学"
+      },
+      {
+        "label": "测绘与国土信息工程学院",
+        "url": "https://chxy.hpu.edu.cn/",
+        "evidence": "https://chxy.hpu.edu.cn/info/1050/1075.htm",
+        "title": "地理学学科简介-河南理工大学测绘与空天信息学院",
+        "http": "200 https://chxy.hpu.edu.cn/",
+        "pageTitle": "河南理工大学测绘与空天信息学院"
+      }
+    ]
+  },
+  {
+    "code": "0816",
+    "id": "lzjtu",
+    "name": "兰州交通大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.lzjtu.edu.cn/",
+        "evidence": "https://www.lzjtu.edu.cn/",
+        "title": "兰州交通大学",
+        "http": "200 https://www.lzjtu.edu.cn/",
+        "pageTitle": "兰州交通大学"
+      },
+      {
+        "label": "学校机构设置（含测绘与地理信息学院）",
+        "url": "https://www.lzjtu.edu.cn/jdgk/jgsz.htm",
+        "evidence": "https://www.lzjtu.edu.cn/jdgk/jgsz.htm",
+        "title": "机构设置-兰州交通大学",
+        "http": "200 https://www.lzjtu.edu.cn/jdgk/jgsz.htm",
+        "pageTitle": "机构设置-兰州交通大学",
+        "previousUrl": "https://cdxy.lzjtu.edu.cn/",
+        "previousHttp": "412 https://cdxy.lzjtu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0816",
+    "id": "chd",
+    "name": "长安大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.chd.edu.cn/",
+        "evidence": "https://www.chd.edu.cn/",
+        "title": "长安大学",
+        "http": "200 https://www.chd.edu.cn/",
+        "pageTitle": "长安大学"
+      },
+      {
+        "label": "地质工程与测绘学院",
+        "url": "https://dcxy.chd.edu.cn/",
+        "evidence": "https://dcxy.chd.edu.cn/info/1008/8135.htm",
+        "title": "地“新”引力丨新生入学早知道-入学须知篇-长安大学地质工程与测绘学院",
+        "http": "200 https://dcxy.chd.edu.cn/",
+        "pageTitle": "长安大学地质工程与测绘学院"
+      }
+    ]
+  },
+  {
+    "code": "0816",
+    "id": "cumtb",
+    "name": "中国矿业大学（北京）",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.cumtb.edu.cn/",
+        "evidence": "https://www.cumtb.edu.cn/",
+        "title": "中国矿业大学（北京）",
+        "http": "200 https://www.cumtb.edu.cn/",
+        "pageTitle": "中国矿业大学（北京）"
+      },
+      {
+        "label": "地球科学与测绘工程学院",
+        "url": "https://dcxy.cumtb.edu.cn/",
+        "evidence": "https://dcxy.cumtb.edu.cn/xygk.htm",
+        "title": "学院概况-地球科学与测绘工程学院-中国矿业大学（北京）",
+        "http": "200 https://dcxy.cumtb.edu.cn/",
+        "pageTitle": "地球科学与测绘工程学院-中国矿业大学（北京）"
+      }
+    ]
+  },
+  {
+    "code": "0816",
+    "id": "nuist",
+    "name": "南京信息工程大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.nuist.edu.cn/",
+        "evidence": "https://www.nuist.edu.cn/xxgk/xxzc1.htm",
+        "title": "学校章程-南京信息工程大学",
+        "http": "200 https://www.nuist.edu.cn/",
+        "pageTitle": "南京信息工程大学"
+      },
+      {
+        "label": "遥感与测绘工程学院",
+        "url": "https://ycxy.nuist.edu.cn/",
+        "evidence": "https://ycxy.nuist.edu.cn/2025/1231/c65a294048/pagem.htm",
+        "title": "遥测院海内外人才招聘公告",
+        "http": "200 https://ycxy.nuist.edu.cn/main.htm",
+        "pageTitle": "遥感与测绘工程学院"
+      }
+    ]
+  },
+  {
+    "code": "0816",
+    "id": "pku",
+    "name": "北京大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.pku.edu.cn/",
+        "evidence": "https://www.pku.edu.cn/",
+        "title": "北京大学",
+        "http": "200 https://www.pku.edu.cn/",
+        "pageTitle": "北京大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://admission.pku.edu.cn/",
+        "evidence": "https://admission.pku.edu.cn/docs/20261008162609970607.pdf?CSRFT=EJNY-6YCW-UX79-6N1M-GZQD-N7DJ-TLLY-FNWK#page=1",
+        "title": "# 北京大学 2027 年硕士研究生招生简章（校本部）",
+        "http": "200 https://admission.pku.edu.cn/",
+        "pageTitle": "北京大学研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0816",
+    "id": "sysu",
+    "name": "中山大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.sysu.edu.cn/",
+        "evidence": "https://www.sysu.edu.cn/index.htm",
+        "title": "中山大学 SUN YAT-SEN UNIVERSITY",
+        "http": "200 https://www.sysu.edu.cn/",
+        "pageTitle": "中山大学 SUN YAT-SEN UNIVERSITY"
+      },
+      {
+        "label": "研究生院",
+        "url": "https://graduate.sysu.edu.cn/",
+        "evidence": "https://graduate.sysu.edu.cn/node/72",
+        "title": "中山大学研究生院发展概况 | 中山大学研究生院",
+        "http": "200 https://graduate.sysu.edu.cn/",
+        "pageTitle": "中山大学研究生院",
+        "previousHttp": "000 https://graduate.sysu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0816",
+    "id": "szu",
+    "name": "深圳大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.szu.edu.cn/",
+        "evidence": "https://www.szu.edu.cn/",
+        "title": "深圳大学",
+        "http": "200 https://www.szu.edu.cn/",
+        "pageTitle": "深圳大学"
+      }
+    ]
+  },
+  {
+    "code": "0816",
+    "id": "cugb",
+    "name": "中国地质大学（北京）",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.cugb.edu.cn/",
+        "evidence": "https://www.cugb.edu.cn/",
+        "title": "中国地质大学（北京）",
+        "http": "200 https://www.cugb.edu.cn/",
+        "pageTitle": "首页-中国地质大学（北京）"
+      },
+      {
+        "label": "土地科学技术学院",
+        "url": "https://slst.cugb.edu.cn/",
+        "evidence": "https://slst.cugb.edu.cn/",
+        "title": "土地科学技术学院",
+        "http": "200 https://slst.cugb.edu.cn/",
+        "pageTitle": "土地科学技术学院"
+      }
+    ]
+  },
+  {
+    "code": "0816",
+    "id": "bucea",
+    "name": "北京建筑大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.bucea.edu.cn/",
+        "evidence": "https://www.bucea.edu.cn/",
+        "title": "北京建筑大学",
+        "http": "200 https://www.bucea.edu.cn/",
+        "pageTitle": "北京建筑大学"
+      },
+      {
+        "label": "测绘与城市空间信息学院",
+        "url": "https://chxy.bucea.edu.cn/",
+        "evidence": "https://chxy.bucea.edu.cn/zsjy/zs/lxszs/effdffd49962462c95f750c9c516904c.htm",
+        "title": "测绘与城市空间信息学院",
+        "http": "200 https://chxy.bucea.edu.cn/",
+        "pageTitle": "测绘与城市空间信息学院"
+      }
+    ]
+  },
+  {
+    "code": "0816",
+    "id": "hhu",
+    "name": "河海大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.hhu.edu.cn/",
+        "evidence": "https://www.hhu.edu.cn/",
+        "title": "河海大学-Hohai University",
+        "http": "200 https://www.hhu.edu.cn/",
+        "pageTitle": "河海大学-Hohai University",
+        "previousHttp": "000 https://www.hhu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "地球科学与工程学院",
+        "url": "https://dxy.hhu.edu.cn/",
+        "evidence": "https://dxy.hhu.edu.cn/_upload/article/files/6c/6c/57ab87c444799e2f6fd5e01d34d9/7bf7f3dd-460d-4e6b-a59b-7060b29a0dc4.pdf#page=25",
+        "title": "Microsoft Word - 会议日程.1.dot",
+        "http": "200 https://dxy.hhu.edu.cn/",
+        "pageTitle": "河海大学—地球科学与工程学院",
+        "previousHttp": "000 https://dxy.hhu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0816",
+    "id": "ecut",
+    "name": "东华理工大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.ecut.edu.cn/",
+        "evidence": "https://www.ecut.edu.cn/?gkfrom=card",
+        "title": "东华理工大学",
+        "http": "200 https://www.ecut.edu.cn/main.htm",
+        "pageTitle": "东华理工大学"
+      }
+    ]
+  },
+  {
+    "code": "0816",
+    "id": "hnust",
+    "name": "湖南科技大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.hnust.edu.cn/",
+        "evidence": "https://www.hnust.edu.cn/",
+        "title": "湖南科技大学",
+        "http": "200 https://www.hnust.edu.cn/",
+        "pageTitle": "湖南科技大学"
+      },
+      {
+        "label": "地球科学与空间信息工程学院",
+        "url": "https://dxy.hnust.edu.cn/",
+        "evidence": "https://dxy.hnust.edu.cn/",
+        "title": "地球科学与空间信息工程学院",
+        "http": "200 https://dxy.hnust.edu.cn/",
+        "pageTitle": "地球科学与空间信息工程学院"
+      }
+    ]
+  },
+  {
+    "code": "0816",
+    "id": "sdau",
+    "name": "山东建筑大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.sdjzu.edu.cn/",
+        "evidence": "https://www.sdjzu.edu.cn/",
+        "title": "山东建筑大学",
+        "http": "200 https://www.sdjzu.edu.cn/",
+        "pageTitle": "山东建筑大学",
+        "previousHttp": "000 https://www.sdjzu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0816",
+    "id": "glut",
+    "name": "桂林理工大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.glut.edu.cn/",
+        "evidence": "https://www.glut.edu.cn/",
+        "title": "欢迎访问桂林理工大学",
+        "http": "200 https://www.glut.edu.cn/",
+        "pageTitle": "欢迎访问桂林理工大学",
+        "previousHttp": "000 https://www.glut.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0816",
+    "id": "nnu",
+    "name": "南京师范大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.nnu.edu.cn/",
+        "evidence": "https://www.nnu.edu.cn/",
+        "title": "南京师范大学",
+        "http": "200 https://www.nnu.edu.cn/",
+        "pageTitle": "南京师范大学"
+      },
+      {
+        "label": "地理科学学院数据平台",
+        "url": "https://nnu.geodata.cn/aboutus.html",
+        "evidence": "https://nnu.geodata.cn/aboutus.html",
+        "title": "地理科学学院数据平台",
+        "http": "200 https://nnu.geodata.cn/aboutus.html",
+        "pageTitle": "国家地球系统科学数据共享平台 -- 关于我们"
+      }
+    ]
+  },
+  {
+    "code": "0816",
+    "id": "uestc",
+    "name": "电子科技大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.uestc.edu.cn/",
+        "evidence": "https://www.uestc.edu.cn/",
+        "title": "电子科技大学",
+        "http": "200 https://www.uestc.edu.cn/",
+        "pageTitle": "电子科技大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.uestc.edu.cn/",
+        "evidence": "https://yz.uestc.edu.cn/info/1081/5968.htm",
+        "title": "电子科技大学2027年硕士研究生招生章程-电子科技大学研究生招生网",
+        "http": "200 https://yz.uestc.edu.cn/",
+        "pageTitle": "电子科技大学研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0816",
+    "id": "jlu",
+    "name": "吉林大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.jlu.edu.cn/",
+        "evidence": "https://www.jlu.edu.cn/",
+        "title": "吉林大学",
+        "http": "200 https://www.jlu.edu.cn/",
+        "pageTitle": "吉林大学"
+      },
+      {
+        "label": "地球探测科学与技术学院",
+        "url": "https://gest.jlu.edu.cn/",
+        "evidence": "https://gest.jlu.edu.cn/xyg/xrld.htm",
+        "title": "现任领导-地球探测科学与技术研究",
+        "http": "200 https://gest.jlu.edu.cn/",
+        "pageTitle": "地球探测科学与技术研究"
+      }
+    ]
+  },
+  {
+    "code": "0816",
+    "id": "cdut",
+    "name": "成都理工大学",
+    "links": [
+      {
+        "label": "研招网院校简介",
+        "url": "https://yz.chsi.com.cn/sch/schoolInfo--schId-368481%2CcategoryId-463657.dhtml",
+        "evidence": "https://yz.chsi.com.cn/sch/schoolInfo--schId-368481%2CcategoryId-463657.dhtml",
+        "title": "成都理工大学_院校信息_中国研究生招生信息网",
+        "http": "200 https://yz.chsi.com.cn/sch/schoolInfo--schId-368481%2CcategoryId-463657.dhtml",
+        "pageTitle": "成都理工大学_院校信息_中国研究生招生信息网",
+        "previousUrl": "https://www.cdut.edu.cn/",
+        "previousHttp": "412 https://www.cdut.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0816",
+    "id": "njupt",
+    "name": "南京邮电大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.njupt.edu.cn/",
+        "evidence": "https://www.njupt.edu.cn/",
+        "title": "南京邮电大学",
+        "http": "200 https://www.njupt.edu.cn/",
+        "pageTitle": "南京邮电大学"
+      }
+    ]
+  },
+  {
+    "code": "0816",
+    "id": "ahu",
+    "name": "安徽大学",
+    "links": [
+      {
+        "label": "研招网院校信息",
+        "url": "https://yz.chsi.com.cn/sch/schoolInfo--schId-368224.dhtml",
+        "evidence": "https://yz.chsi.com.cn/sch/schoolInfo--schId-368224.dhtml",
+        "title": "安徽大学_院校信息_中国研究生招生信息网",
+        "http": "200 https://yz.chsi.com.cn/sch/schoolInfo--schId-368224.dhtml",
+        "pageTitle": "安徽大学_院校信息_中国研究生招生信息网",
+        "previousHttp": "000 https://www.ahu.edu.cn/",
+        "reviewMethod": "本机 Edge GET，核对正文机构名称",
+        "previousUrl": "https://www.ahu.edu.cn/"
+      }
+    ]
+  },
+  {
+    "code": "0816",
+    "id": "cqu",
+    "name": "重庆大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.cqu.edu.cn/",
+        "evidence": "https://www.cqu.edu.cn/",
+        "title": "重庆大学",
+        "http": "200 https://www.cqu.edu.cn/",
+        "pageTitle": "重庆大学"
+      }
+    ]
+  },
+  {
+    "code": "0816",
+    "id": "gzu",
+    "name": "贵州大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.gzu.edu.cn/",
+        "evidence": "https://www.gzu.edu.cn/",
+        "title": "贵州大学",
+        "http": "200 https://www.gzu.edu.cn/",
+        "pageTitle": "贵州大学"
+      }
+    ]
+  },
+  {
+    "code": "0816",
+    "id": "hfut",
+    "name": "合肥工业大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.hfut.edu.cn/",
+        "evidence": "https://www.hfut.edu.cn/",
+        "title": "合肥工业大学",
+        "http": "200 https://www.hfut.edu.cn/",
+        "pageTitle": "合肥工业大学"
+      }
+    ]
+  },
+  {
+    "code": "0816",
+    "id": "kmust",
+    "name": "昆明理工大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.kmust.edu.cn/",
+        "evidence": "https://www.kmust.edu.cn/",
+        "title": "昆明理工大学",
+        "http": "200 https://www.kmust.edu.cn/",
+        "pageTitle": "昆明理工大学"
+      }
+    ]
+  },
+  {
+    "code": "0816",
+    "id": "lntu",
+    "name": "辽宁工程技术大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.lntu.edu.cn/",
+        "evidence": "https://www.lntu.edu.cn/",
+        "title": "辽宁工程技术大学",
+        "http": "200 https://www.lntu.edu.cn/",
+        "pageTitle": "辽宁工程技术大学"
+      }
+    ]
+  },
+  {
+    "code": "0816",
+    "id": "nanjing-tech",
+    "name": "南京工业大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.njtech.edu.cn/",
+        "evidence": "https://www.njtech.edu.cn/",
+        "title": "南京工业大学",
+        "http": "200 https://www.njtech.edu.cn/",
+        "pageTitle": "南京工业大学"
+      }
+    ]
+  },
+  {
+    "code": "0816",
+    "id": "njfu",
+    "name": "南京林业大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.njfu.edu.cn/",
+        "evidence": "https://www.njfu.edu.cn/",
+        "title": "南京林业大学",
+        "http": "200 https://www.njfu.edu.cn/",
+        "pageTitle": "南京林业大学"
+      }
+    ]
+  },
+  {
+    "code": "0839",
+    "id": "gzhu",
+    "name": "广州大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.gzhu.edu.cn/",
+        "evidence": "https://www.gzhu.edu.cn/info/1255/10225.htm",
+        "title": "学校章程-广州大学",
+        "http": "200 https://www.gzhu.edu.cn/",
+        "pageTitle": "广州大学"
+      },
+      {
+        "label": "研究生院",
+        "url": "https://yjsy.gzhu.edu.cn/",
+        "evidence": "https://yjsy.gzhu.edu.cn/zsxx/zsjz.htm",
+        "title": "招生简章-广州大学研究生院",
+        "http": "200 https://yjsy.gzhu.edu.cn/",
+        "pageTitle": "广州大学研究生院"
+      }
+    ]
+  },
+  {
+    "code": "0839",
+    "id": "bit",
+    "name": "北京理工大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.bit.edu.cn/",
+        "evidence": "https://www.bit.edu.cn/",
+        "title": "北京理工大学",
+        "http": "200 https://www.bit.edu.cn/",
+        "pageTitle": "北京理工大学"
+      },
+      {
+        "label": "研究生院",
+        "url": "https://grd.bit.edu.cn/",
+        "evidence": "https://grd.bit.edu.cn/pub/swzxyjsy/zsgz/ssyjs/gzzd_ss/256b73c5ca7d41b5b279b8f34dd39192.htm",
+        "title": "北京理工大学2027年招收攻读硕士学位研究生章程-招生简章-北京理工大学研究生院",
+        "http": "200 https://grd.bit.edu.cn/",
+        "pageTitle": "北京理工大学研究生院"
+      }
+    ]
+  },
+  {
+    "code": "0839",
+    "id": "bupt",
+    "name": "北京邮电大学",
+    "links": [
+      {
+        "label": "学校章程（校长办公室）",
+        "url": "https://xwb.bupt.edu.cn/info/1069/2714.htm",
+        "evidence": "https://xwb.bupt.edu.cn/info/1069/2714.htm",
+        "title": "北京邮电大学章程-北京邮电大学党委办公室/校长办公室",
+        "http": "200 https://xwb.bupt.edu.cn/info/1069/2714.htm",
+        "pageTitle": "北京邮电大学章程-北京邮电大学党委办公室/校长办公室",
+        "previousUrl": "https://www.bupt.edu.cn/",
+        "previousHttp": "412 https://www.bupt.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "视觉识别系统（VI）",
+        "url": "http://vi.bupt.edu.cn/",
+        "evidence": "https://vi.bupt.edu.cn/info/1102/1060.htm",
+        "title": "西土城路校区 摩斯码路-北京邮电大学视觉形象识别系统",
+        "http": "200 https://vi.bupt.edu.cn/",
+        "pageTitle": "北京邮电大学视觉形象识别系统"
+      }
+    ]
+  },
+  {
+    "code": "0839",
+    "id": "xidian",
+    "name": "西安电子科技大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.xidian.edu.cn/",
+        "evidence": "https://www.xidian.edu.cn/",
+        "title": "西安电子科技大学",
+        "http": "200 https://www.xidian.edu.cn/",
+        "pageTitle": "西安电子科技大学"
+      },
+      {
+        "label": "硕士研究生招生",
+        "url": "https://gr.xidian.edu.cn/yjsy/yjszs.htm",
+        "evidence": "https://gr.xidian.edu.cn/yjsy/yjszs.htm",
+        "title": "硕士研究生招生",
+        "http": "200 https://gr.xidian.edu.cn/yjsy/yjszs.htm",
+        "pageTitle": "硕士研究生招生-研究生院-西安电子科技大学"
+      }
+    ]
+  },
+  {
+    "code": "0839",
+    "id": "tsinghua",
+    "name": "清华大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.tsinghua.edu.cn/",
+        "evidence": "https://www.tsinghua.edu.cn/",
+        "title": "清华大学",
+        "http": "200 https://www.tsinghua.edu.cn/",
+        "pageTitle": "清华大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.tsinghua.edu.cn/",
+        "evidence": "https://yz.tsinghua.edu.cn/info/1024/3268.htm",
+        "title": "2027年全国硕士研究生招生考试清华大学（10003）报名公告-清华研究生招生网",
+        "http": "200 https://yz.tsinghua.edu.cn/",
+        "pageTitle": "清华研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0839",
+    "id": "sdu",
+    "name": "山东大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.sdu.edu.cn/",
+        "evidence": "https://www.sdu.edu.cn/",
+        "title": "山东大学 SHANDONG UNIVERSITY",
+        "http": "200 https://www.sdu.edu.cn/",
+        "pageTitle": "山东大学 SHANDONG UNIVERSITY"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.sdu.edu.cn/",
+        "evidence": "https://yz.sdu.edu.cn/info/1003/1505.htm",
+        "title": "\n山东大学2027年硕士研究生招生章程-山东大学研究生招生信息网",
+        "http": "200 https://yz.sdu.edu.cn/",
+        "pageTitle": "山东大学研究生招生信息网"
+      }
+    ]
+  },
+  {
+    "code": "0839",
+    "id": "jnu",
+    "name": "暨南大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.jnu.edu.cn/",
+        "evidence": "https://www.jnu.edu.cn/",
+        "title": "暨南大学-华侨最高学府-国家“双一流”建设高校",
+        "http": "200 https://www.jnu.edu.cn/",
+        "pageTitle": "暨南大学-华侨最高学府-国家“双一流”建设高校"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.jnu.edu.cn/",
+        "evidence": "https://yz.jnu.edu.cn/",
+        "title": "研招网",
+        "http": "200 https://yz.jnu.edu.cn/",
+        "pageTitle": "研招网"
+      }
+    ]
+  },
+  {
+    "code": "0839",
+    "id": "beihang",
+    "name": "北京航空航天大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.buaa.edu.cn/",
+        "evidence": "https://www.buaa.edu.cn/",
+        "title": "北京航空航天大学",
+        "http": "200 https://www.buaa.edu.cn/",
+        "pageTitle": "北京航空航天大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.buaa.edu.cn/",
+        "evidence": "https://yzb.buaa.edu.cn/info/1036/3631.htm",
+        "title": "北航招收2027年学历硕士研究生招生简章-研究生招生信息网-北京航空航天大学研究生招生网",
+        "http": "200 https://yzb.buaa.edu.cn/",
+        "pageTitle": "研究生招生信息网-北京航空航天大学研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0839",
+    "id": "xjtu",
+    "name": "西安交通大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.xjtu.edu.cn/",
+        "evidence": "https://www.xjtu.edu.cn/",
+        "title": "西安交通大学",
+        "http": "200 https://www.xjtu.edu.cn/",
+        "pageTitle": "西安交通大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.xjtu.edu.cn/",
+        "evidence": "https://yz.xjtu.edu.cn/__local/4/9C/00/20B5D6DA603ECA728FA124FDE21_FBE23D89_4395C.pdf#page=1",
+        "title": "西安交通大学政务OA系统",
+        "http": "200 https://yz.xjtu.edu.cn/",
+        "pageTitle": "西安交通大学研究生招生信息网",
+        "previousHttp": "000 https://yz.xjtu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0839",
+    "id": "whu",
+    "name": "武汉大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.whu.edu.cn/",
+        "evidence": "https://www.whu.edu.cn/",
+        "title": "武汉大学",
+        "http": "200 https://www.whu.edu.cn/",
+        "pageTitle": "武汉大学",
+        "previousHttp": "000 https://www.whu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "武汉大学研究生招生信息网",
+        "url": "https://wdyz.whu.edu.cn/",
+        "evidence": "https://wdyz.whu.edu.cn/",
+        "title": "武汉大学研究生招生信息网",
+        "http": "200 https://wdyz.whu.edu.cn/",
+        "pageTitle": "武汉大学研究生招生信息网"
+      }
+    ]
+  },
+  {
+    "code": "0839",
+    "id": "zju",
+    "name": "浙江大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.zju.edu.cn/",
+        "evidence": "https://www.zju.edu.cn/_upload/article/files/61/d0/004235af4bc4a6871686da300c7b/72e78896-c70d-4c9c-a622-dd5d73059244.pdf#page=2",
+        "title": "0000001",
+        "http": "200 https://www.zju.edu.cn/",
+        "pageTitle": "浙江大学",
+        "previousHttp": "000 https://www.zju.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "研究生院",
+        "url": "https://yjsy.zju.edu.cn/",
+        "evidence": "https://yjsy.zju.edu.cn/open/pyfacx",
+        "title": "研究生教育管理信息系统",
+        "http": "200 https://yjsy.zju.edu.cn/",
+        "pageTitle": "研究生教育管理信息系统"
+      }
+    ]
+  },
+  {
+    "code": "0839",
+    "id": "uestc",
+    "name": "电子科技大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.uestc.edu.cn/",
+        "evidence": "https://www.uestc.edu.cn/",
+        "title": "电子科技大学",
+        "http": "200 https://www.uestc.edu.cn/",
+        "pageTitle": "电子科技大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.uestc.edu.cn/",
+        "evidence": "https://yz.uestc.edu.cn/info/1081/5968.htm",
+        "title": "电子科技大学2027年硕士研究生招生章程-电子科技大学研究生招生网",
+        "http": "200 https://yz.uestc.edu.cn/",
+        "pageTitle": "电子科技大学研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0839",
+    "id": "fudan",
+    "name": "复旦大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.fudan.edu.cn/",
+        "evidence": "https://www.fudan.edu.cn/",
+        "title": "复旦大学 Fudan University",
+        "http": "200 https://www.fudan.edu.cn/",
+        "pageTitle": "复旦大学 Fudan University"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://gsao.fudan.edu.cn/",
+        "evidence": "https://gsao.fudan.edu.cn/_upload/article/files/87/ea/c834de04484c8f77f2022b120a08/455602cf-37b0-46bf-91d9-77c0dd375414.pdf#page=1",
+        "title": "复旦大学2023 年面向香港、澳门、台湾",
+        "http": "200 https://gsao.fudan.edu.cn/",
+        "pageTitle": "复旦大学研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0839",
+    "id": "ustc",
+    "name": "中国科学技术大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.ustc.edu.cn/",
+        "evidence": "https://www.ustc.edu.cn/index/lxwm.htm",
+        "title": "联系我们-中国科学技术大学",
+        "http": "200 https://www.ustc.edu.cn/",
+        "pageTitle": "中国科学技术大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.ustc.edu.cn/",
+        "evidence": "https://yz.ustc.edu.cn/static/upload/article/file/1791419807139/cc09c5357d10427baef869c3b5b43411.pdf#page=1",
+        "title": "中国科学技术大学\n\n# 2027年硕士研究生招生章程\n\n## 第一章 总则\n\n**第一条**　为做好",
+        "http": "200 https://yz.ustc.edu.cn/",
+        "pageTitle": "中国科学技术大学-研究生招生在线"
+      }
+    ]
+  },
+  {
+    "code": "0839",
+    "id": "sjtu",
+    "name": "上海交通大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.sjtu.edu.cn/",
+        "evidence": "https://www.sjtu.edu.cn/resource/upload/202507/20250722_102005_957.pdf#page=2",
+        "title": "1. 学校基本情况\n\n<table id=\"e1\">\n<tr><td>学校名称</td><td>上海",
+        "http": "200 https://www.sjtu.edu.cn/",
+        "pageTitle": "上海交通大学中文主页门户网站"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.sjtu.edu.cn/",
+        "evidence": "https://yzb.sjtu.edu.cn/post/3784",
+        "title": "上海交通大学2027年硕士研究生招生章程 - 上海交通大学研究生招生网",
+        "http": "200 https://yzb.sjtu.edu.cn/",
+        "pageTitle": "首页 - 上海交通大学研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0839",
+    "id": "hust",
+    "name": "华中科技大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.hust.edu.cn/",
+        "evidence": "https://www.hust.edu.cn/",
+        "title": "华中科技大学",
+        "http": "200 https://www.hust.edu.cn/",
+        "pageTitle": "华中科技大学",
+        "previousHttp": "000 https://www.hust.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://gszs.hust.edu.cn/",
+        "evidence": "https://gszs.hust.edu.cn/info/1106/4114.htm",
+        "title": "华中科技大学研究生招生严正声明",
+        "http": "200 https://gszs.hust.edu.cn/",
+        "pageTitle": "华中科技大学研究生招生信息网"
+      }
+    ]
+  },
+  {
+    "code": "0839",
+    "id": "hit",
+    "name": "哈尔滨工业大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.hit.edu.cn/",
+        "evidence": "https://www.hit.edu.cn/",
+        "title": "哈尔滨工业大学",
+        "http": "200 https://www.hit.edu.cn/",
+        "pageTitle": "哈尔滨工业大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.hit.edu.cn/",
+        "evidence": "https://yzb.hit.edu.cn/2026/1008/c22276a402442/page.htm",
+        "title": "哈尔滨工业大学2027年全国硕士研究生招生考试网上报名公告",
+        "http": "200 https://yzb.hit.edu.cn/",
+        "pageTitle": "哈尔滨工业大学-研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0839",
+    "id": "seu",
+    "name": "东南大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.seu.edu.cn/",
+        "evidence": "https://www.seu.edu.cn/2/",
+        "title": "首页 - 东南大学",
+        "http": "200 https://www.seu.edu.cn/",
+        "pageTitle": "东南大学-Southeast University"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.seu.edu.cn/",
+        "evidence": "https://yzb.seu.edu.cn/_upload/article/files/e6/79/66dc70184574a4ca762a48082642/495f7036-7656-4d99-a5b8-28ff16a44235.pdf#page=4",
+        "title": "东南大学动力电气人",
+        "http": "200 https://yzb.seu.edu.cn/",
+        "pageTitle": "研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0839",
+    "id": "nankai",
+    "name": "南开大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.nankai.edu.cn/",
+        "evidence": "https://www.nankai.edu.cn/",
+        "title": "南开大学",
+        "http": "200 https://www.nankai.edu.cn/",
+        "pageTitle": "南开大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.nankai.edu.cn/",
+        "evidence": "https://yzb.nankai.edu.cn/2585/list.htm",
+        "title": "招生目录",
+        "http": "200 https://yzb.nankai.edu.cn/",
+        "pageTitle": "南开大学研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0839",
+    "id": "sysu",
+    "name": "中山大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.sysu.edu.cn/",
+        "evidence": "https://www.sysu.edu.cn/index.htm",
+        "title": "中山大学 SUN YAT-SEN UNIVERSITY",
+        "http": "200 https://www.sysu.edu.cn/",
+        "pageTitle": "中山大学 SUN YAT-SEN UNIVERSITY"
+      },
+      {
+        "label": "研究生院",
+        "url": "https://graduate.sysu.edu.cn/",
+        "evidence": "https://graduate.sysu.edu.cn/node/72",
+        "title": "中山大学研究生院发展概况 | 中山大学研究生院",
+        "http": "200 https://graduate.sysu.edu.cn/",
+        "pageTitle": "中山大学研究生院",
+        "previousHttp": "000 https://graduate.sysu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0839",
+    "id": "scu",
+    "name": "四川大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.scu.edu.cn/",
+        "evidence": "https://www.scu.edu.cn/",
+        "title": "四川大学 Sichuan University",
+        "http": "200 https://www.scu.edu.cn/",
+        "pageTitle": "四川大学 Sichuan University"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.scu.edu.cn/",
+        "evidence": "https://yz.scu.edu.cn/zsxx/Details/a9e04641-aa5f-401f-892e-f069c0f8ecb2",
+        "title": "四川大学2027年硕士研究生招生章程_四川大学研究生招生信息网",
+        "http": "200 https://yz.scu.edu.cn/",
+        "pageTitle": "首页_四川大学研究生招生信息网"
+      }
+    ]
+  },
+  {
+    "code": "0839",
+    "id": "njust",
+    "name": "南京理工大学",
+    "links": [
+      {
+        "label": "本科招生信息网",
+        "url": "https://zsb.njust.edu.cn/",
+        "evidence": "https://zsb.njust.edu.cn/",
+        "title": "南京理工大学招生办-首页",
+        "http": "200 https://zsb.njust.edu.cn/",
+        "pageTitle": "南京理工大学招生办-首页",
+        "previousUrl": "https://www.njust.edu.cn/",
+        "previousHttp": "202 https://www.njust.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0839",
+    "id": "nuist",
+    "name": "南京信息工程大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.nuist.edu.cn/",
+        "evidence": "https://www.nuist.edu.cn/xxgk/xxzc1.htm",
+        "title": "学校章程-南京信息工程大学",
+        "http": "200 https://www.nuist.edu.cn/",
+        "pageTitle": "南京信息工程大学"
+      },
+      {
+        "label": "电子与信息工程学院",
+        "url": "https://dxy.nuist.edu.cn/",
+        "evidence": "https://dxy.nuist.edu.cn/info/1037/6525.htm",
+        "title": "电子与信息工程学院2027年推荐免试研究生复试及录取办法-南京信息工程大学-电子与信息工程学院",
+        "http": "200 https://dxy.nuist.edu.cn/",
+        "pageTitle": "南京信息工程大学-电子与信息工程学院",
+        "previousHttp": "418 https://dxy.nuist.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0839",
+    "id": "fjnu",
+    "name": "福建师范大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.fjnu.edu.cn/",
+        "evidence": "https://www.fjnu.edu.cn/main.htm",
+        "title": "福建师范大学",
+        "http": "200 https://www.fjnu.edu.cn/main.htm",
+        "pageTitle": "福建师范大学"
+      },
+      {
+        "label": "计算机与网络空间安全学院",
+        "url": "https://ccs.fjnu.edu.cn/",
+        "evidence": "https://ccs.fjnu.edu.cn/bkzs/list1.htm",
+        "title": "本科生招生",
+        "http": "200 https://ccs.fjnu.edu.cn/main.htm",
+        "pageTitle": "计算机与网络空间安全学院"
+      }
+    ]
+  },
+  {
+    "code": "0839",
+    "id": "hdu",
+    "name": "杭州电子科技大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.hdu.edu.cn/",
+        "evidence": "https://www.hdu.edu.cn/",
+        "title": "杭州电子科技大学网站",
+        "http": "200 https://www.hdu.edu.cn/",
+        "pageTitle": "杭州电子科技大学"
+      },
+      {
+        "label": "网络空间安全学院",
+        "url": "https://cybers.hdu.edu.cn/",
+        "evidence": "https://cybers.hdu.edu.cn/2026/0528/c12814a297006/page.htm",
+        "title": "2026年招生宣传手册——欢迎报考杭州电子科技大学网络空间安全学院！",
+        "http": "200 https://cybers.hdu.edu.cn/",
+        "pageTitle": "杭州电子科技大学网络空间安全学院"
+      }
+    ]
+  },
+  {
+    "code": "0839",
+    "id": "hainu",
+    "name": "海南大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.hainanu.edu.cn/",
+        "evidence": "https://www.hainanu.edu.cn/",
+        "title": "海南大学 | Hainan University",
+        "http": "200 https://www.hainanu.edu.cn/",
+        "pageTitle": "海南大学 | Hainan University"
+      },
+      {
+        "label": "网络空间安全学院（密码学院）",
+        "url": "https://scs.hainanu.edu.cn/",
+        "evidence": "https://scs.hainanu.edu.cn/info/1029/1871.htm",
+        "title": "海南大学2021年全日制本科招生章程-网络空间安全学院（密码学院）",
+        "http": "200 https://scs.hainanu.edu.cn/",
+        "pageTitle": "网络空间安全学院（密码学院）"
+      }
+    ]
+  },
+  {
+    "code": "0839",
+    "id": "bjtu",
+    "name": "北京交通大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.bjtu.edu.cn/",
+        "evidence": "https://www.bjtu.edu.cn/",
+        "title": "北京交通大学",
+        "http": "200 https://www.bjtu.edu.cn/",
+        "pageTitle": "北京交通大学"
+      },
+      {
+        "label": "研究生院",
+        "url": "https://gs.bjtu.edu.cn/",
+        "evidence": "https://gs.bjtu.edu.cn/tzgg/zstzgg/5f9b7b7e45ae494189f586f1a383ca62.htm",
+        "title": "研究生院",
+        "http": "200 https://gs.bjtu.edu.cn/",
+        "pageTitle": "研究生院"
+      }
+    ]
+  },
+  {
+    "code": "0839",
+    "id": "bjut",
+    "name": "北京工业大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.bjut.edu.cn/",
+        "evidence": "https://www.bjut.edu.cn/",
+        "title": "北京工业大学|Beijing University of Technology",
+        "http": "200 https://www.bjut.edu.cn/",
+        "pageTitle": "北京工业大学|Beijing University of Technology"
+      },
+      {
+        "label": "网络空间安全学院",
+        "url": "https://cst.bjut.edu.cn/",
+        "evidence": "https://cst.bjut.edu.cn/info/1622/1459.htm",
+        "title": "学位点介绍-北京工业大学网络空间安全学院",
+        "http": "200 https://cst.bjut.edu.cn/",
+        "pageTitle": "北京工业大学网络空间安全学院"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yanzhao.bjut.edu.cn/",
+        "evidence": "https://yanzhao.bjut.edu.cn/info/1410/6906.htm",
+        "title": "北京工业大学各学院联系方式-北京工业大学研究生招生网",
+        "http": "200 https://yanzhao.bjut.edu.cn/",
+        "pageTitle": "北京工业大学研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "0839",
+    "id": "cqupt",
+    "name": "重庆邮电大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.cqupt.edu.cn/",
+        "evidence": "https://www.cqupt.edu.cn/",
+        "title": "重庆邮电大学",
+        "http": "200 https://www.cqupt.edu.cn/",
+        "pageTitle": "重庆邮电大学"
+      },
+      {
+        "label": "网络空间安全与信息法学院",
+        "url": "https://sl.cqupt.edu.cn/",
+        "evidence": "https://sl.cqupt.edu.cn/",
+        "title": "网络空间安全与信息法学院",
+        "http": "200 https://sl.cqupt.edu.cn/",
+        "pageTitle": "网络空间安全与信息法学院"
+      }
+    ]
+  },
+  {
+    "code": "0839",
+    "id": "njupt",
+    "name": "南京邮电大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.njupt.edu.cn/",
+        "evidence": "https://www.njupt.edu.cn/",
+        "title": "南京邮电大学",
+        "http": "200 https://www.njupt.edu.cn/",
+        "pageTitle": "南京邮电大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.njupt.edu.cn/",
+        "evidence": "https://yzb.njupt.edu.cn/2026/0520/c7797a302266/page.htm",
+        "title": "筑梦南邮 研途丰硕 | 南京邮电大学2027年硕士研究生招生线上宣讲会精彩来袭！",
+        "http": "200 https://yzb.njupt.edu.cn/",
+        "pageTitle": "南京邮电大学 研究生招生信息网"
+      }
+    ]
+  },
+  {
+    "code": "0839",
+    "id": "qlu",
+    "name": "齐鲁工业大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.qlu.edu.cn/",
+        "evidence": "https://www.qlu.edu.cn/",
+        "title": "齐鲁工业大学",
+        "http": "200 https://www.qlu.edu.cn/",
+        "pageTitle": "齐鲁工业大学"
+      },
+      {
+        "label": "计算机科学与技术专业",
+        "url": "https://cpnis.qlu.edu.cn/jsjkxyjs/list.htm",
+        "evidence": "https://cpnis.qlu.edu.cn/jsjkxyjs/list.htm",
+        "title": "计算机科学与技术专业",
+        "http": "200 https://cpnis.qlu.edu.cn/jsjkxyjs/list.htm",
+        "pageTitle": "计算机科学与技术"
+      }
+    ]
+  },
+  {
+    "code": "0839",
+    "id": "cqu",
+    "name": "重庆大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.cqu.edu.cn/",
+        "evidence": "https://www.cqu.edu.cn/",
+        "title": "重庆大学",
+        "http": "200 https://www.cqu.edu.cn/",
+        "pageTitle": "重庆大学"
+      }
+    ]
+  },
+  {
+    "code": "0839",
+    "id": "hnu",
+    "name": "湖南大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.hnu.edu.cn/",
+        "evidence": "https://www.hnu.edu.cn/",
+        "title": "湖南大学",
+        "http": "200 https://www.hnu.edu.cn/",
+        "pageTitle": "湖南大学"
+      },
+      {
+        "label": "研究生院",
+        "url": "https://gra.hnu.edu.cn/",
+        "evidence": "https://gra.hnu.edu.cn/info/1075/10621.htm",
+        "title": "湖南大学2027年硕士研究生招生章程-湖南大学研究生院",
+        "http": "200 https://gra.hnu.edu.cn/",
+        "pageTitle": "湖南大学研究生院"
+      }
+    ]
+  },
+  {
+    "code": "0839",
+    "id": "scut",
+    "name": "华南理工大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.scut.edu.cn/",
+        "evidence": "https://www.scut.edu.cn/",
+        "title": "华南理工大学",
+        "http": "200 https://www.scut.edu.cn/new/",
+        "pageTitle": "华南理工大学",
+        "previousHttp": "000 https://www.scut.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.scut.edu.cn/",
+        "evidence": "https://yz.scut.edu.cn/2026/1020/c30112a638153/page.htm",
+        "title": "关于公示华南理工大学2027年接收推荐免试（含强基转段）研究生名单及公布统考可用计划的通知",
+        "http": "200 https://yz.scut.edu.cn/",
+        "pageTitle": "华南理工大学研究生招生网",
+        "previousHttp": "000 https://yz.scut.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "0839",
+    "id": "tongji",
+    "name": "同济大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.tongji.edu.cn/",
+        "evidence": "https://www.tongji.edu.cn/",
+        "title": "同济大学",
+        "http": "200 https://www.tongji.edu.cn/",
+        "pageTitle": "同济大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.tongji.edu.cn/",
+        "evidence": "https://yz.tongji.edu.cn/",
+        "title": "同济大学研究生招生网",
+        "http": "200 https://yz.tongji.edu.cn/",
+        "pageTitle": "同济大学研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "1401",
+    "id": "tsinghua",
+    "name": "清华大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.tsinghua.edu.cn/",
+        "evidence": "https://www.tsinghua.edu.cn/",
+        "title": "清华大学",
+        "http": "200 https://www.tsinghua.edu.cn/",
+        "pageTitle": "清华大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.tsinghua.edu.cn/",
+        "evidence": "https://yz.tsinghua.edu.cn/info/1024/3268.htm",
+        "title": "2027年全国硕士研究生招生考试清华大学（10003）报名公告-清华研究生招生网",
+        "http": "200 https://yz.tsinghua.edu.cn/",
+        "pageTitle": "清华研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "1401",
+    "id": "sjtu",
+    "name": "上海交通大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.sjtu.edu.cn/",
+        "evidence": "https://www.sjtu.edu.cn/resource/upload/202507/20250722_102005_957.pdf#page=2",
+        "title": "1. 学校基本情况\n\n<table id=\"e1\">\n<tr><td>学校名称</td><td>上海",
+        "http": "200 https://www.sjtu.edu.cn/",
+        "pageTitle": "上海交通大学中文主页门户网站"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.sjtu.edu.cn/",
+        "evidence": "https://yzb.sjtu.edu.cn/post/3784",
+        "title": "上海交通大学2027年硕士研究生招生章程 - 上海交通大学研究生招生网",
+        "http": "200 https://yzb.sjtu.edu.cn/",
+        "pageTitle": "首页 - 上海交通大学研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "1401",
+    "id": "xjtu",
+    "name": "西安交通大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.xjtu.edu.cn/",
+        "evidence": "https://www.xjtu.edu.cn/",
+        "title": "西安交通大学",
+        "http": "200 https://www.xjtu.edu.cn/",
+        "pageTitle": "西安交通大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.xjtu.edu.cn/",
+        "evidence": "https://yz.xjtu.edu.cn/__local/4/9C/00/20B5D6DA603ECA728FA124FDE21_FBE23D89_4395C.pdf#page=1",
+        "title": "西安交通大学政务OA系统",
+        "http": "200 https://yz.xjtu.edu.cn/",
+        "pageTitle": "西安交通大学研究生招生信息网",
+        "previousHttp": "000 https://yz.xjtu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "1401",
+    "id": "fudan",
+    "name": "复旦大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.fudan.edu.cn/",
+        "evidence": "https://www.fudan.edu.cn/",
+        "title": "复旦大学 Fudan University",
+        "http": "200 https://www.fudan.edu.cn/",
+        "pageTitle": "复旦大学 Fudan University"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://gsao.fudan.edu.cn/",
+        "evidence": "https://gsao.fudan.edu.cn/_upload/article/files/87/ea/c834de04484c8f77f2022b120a08/455602cf-37b0-46bf-91d9-77c0dd375414.pdf#page=1",
+        "title": "复旦大学2023 年面向香港、澳门、台湾",
+        "http": "200 https://gsao.fudan.edu.cn/",
+        "pageTitle": "复旦大学研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "1401",
+    "id": "pku",
+    "name": "北京大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.pku.edu.cn/",
+        "evidence": "https://www.pku.edu.cn/",
+        "title": "北京大学",
+        "http": "200 https://www.pku.edu.cn/",
+        "pageTitle": "北京大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://admission.pku.edu.cn/",
+        "evidence": "https://admission.pku.edu.cn/docs/20261008162609970607.pdf?CSRFT=EJNY-6YCW-UX79-6N1M-GZQD-N7DJ-TLLY-FNWK#page=1",
+        "title": "# 北京大学 2027 年硕士研究生招生简章（校本部）",
+        "http": "200 https://admission.pku.edu.cn/",
+        "pageTitle": "北京大学研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "1401",
+    "id": "uestc",
+    "name": "电子科技大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.uestc.edu.cn/",
+        "evidence": "https://www.uestc.edu.cn/",
+        "title": "电子科技大学",
+        "http": "200 https://www.uestc.edu.cn/",
+        "pageTitle": "电子科技大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.uestc.edu.cn/",
+        "evidence": "https://yz.uestc.edu.cn/info/1081/5968.htm",
+        "title": "电子科技大学2027年硕士研究生招生章程-电子科技大学研究生招生网",
+        "http": "200 https://yz.uestc.edu.cn/",
+        "pageTitle": "电子科技大学研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "1401",
+    "id": "xidian",
+    "name": "西安电子科技大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.xidian.edu.cn/",
+        "evidence": "https://www.xidian.edu.cn/",
+        "title": "西安电子科技大学",
+        "http": "200 https://www.xidian.edu.cn/",
+        "pageTitle": "西安电子科技大学"
+      },
+      {
+        "label": "硕士研究生招生",
+        "url": "https://gr.xidian.edu.cn/yjsy/yjszs.htm",
+        "evidence": "https://gr.xidian.edu.cn/yjsy/yjszs.htm",
+        "title": "硕士研究生招生",
+        "http": "200 https://gr.xidian.edu.cn/yjsy/yjszs.htm",
+        "pageTitle": "硕士研究生招生-研究生院-西安电子科技大学"
+      }
+    ]
+  },
+  {
+    "code": "1401",
+    "id": "beihang",
+    "name": "北京航空航天大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.buaa.edu.cn/",
+        "evidence": "https://www.buaa.edu.cn/",
+        "title": "北京航空航天大学",
+        "http": "200 https://www.buaa.edu.cn/",
+        "pageTitle": "北京航空航天大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.buaa.edu.cn/",
+        "evidence": "https://yzb.buaa.edu.cn/info/1036/3631.htm",
+        "title": "北航招收2027年学历硕士研究生招生简章-研究生招生信息网-北京航空航天大学研究生招生网",
+        "http": "200 https://yzb.buaa.edu.cn/",
+        "pageTitle": "研究生招生信息网-北京航空航天大学研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "1401",
+    "id": "zju",
+    "name": "浙江大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.zju.edu.cn/",
+        "evidence": "https://www.zju.edu.cn/_upload/article/files/61/d0/004235af4bc4a6871686da300c7b/72e78896-c70d-4c9c-a622-dd5d73059244.pdf#page=2",
+        "title": "0000001",
+        "http": "200 https://www.zju.edu.cn/",
+        "pageTitle": "浙江大学",
+        "previousHttp": "000 https://www.zju.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "研究生院",
+        "url": "https://yjsy.zju.edu.cn/",
+        "evidence": "https://yjsy.zju.edu.cn/open/pyfacx",
+        "title": "研究生教育管理信息系统",
+        "http": "200 https://yjsy.zju.edu.cn/",
+        "pageTitle": "研究生教育管理信息系统"
+      }
+    ]
+  },
+  {
+    "code": "1401",
+    "id": "nju",
+    "name": "南京大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.nju.edu.cn/",
+        "evidence": "https://www.nju.edu.cn/",
+        "title": "南京大学",
+        "http": "200 https://www.nju.edu.cn/",
+        "pageTitle": "南京大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.nju.edu.cn/",
+        "evidence": "https://yzb.nju.edu.cn/",
+        "title": "研究生招生网",
+        "http": "200 https://yzb.nju.edu.cn/",
+        "pageTitle": "研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "1401",
+    "id": "hust",
+    "name": "华中科技大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.hust.edu.cn/",
+        "evidence": "https://www.hust.edu.cn/",
+        "title": "华中科技大学",
+        "http": "200 https://www.hust.edu.cn/",
+        "pageTitle": "华中科技大学",
+        "previousHttp": "000 https://www.hust.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://gszs.hust.edu.cn/",
+        "evidence": "https://gszs.hust.edu.cn/info/1106/4114.htm",
+        "title": "华中科技大学研究生招生严正声明",
+        "http": "200 https://gszs.hust.edu.cn/",
+        "pageTitle": "华中科技大学研究生招生信息网"
+      }
+    ]
+  },
+  {
+    "code": "1401",
+    "id": "nwpu",
+    "name": "西北工业大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.nwpu.edu.cn/",
+        "evidence": "https://www.nwpu.edu.cn/",
+        "title": "西北工业大学",
+        "http": "200 https://www.nwpu.edu.cn/",
+        "pageTitle": "西北工业大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.nwpu.edu.cn/",
+        "evidence": "https://yzb.nwpu.edu.cn/__local/4/CB/BE/179826F4006F34E0C7DFC63A716_2631ABC9_2A02E1.pdf#page=3",
+        "title": "PowerPoint Presentation",
+        "http": "200 https://yzb.nwpu.edu.cn/",
+        "pageTitle": "研究生招生信息网"
+      },
+      {
+        "label": "电子信息学院",
+        "url": "https://dianzi.nwpu.edu.cn/",
+        "evidence": "https://dianzi.nwpu.edu.cn/info/1437/13401.htm",
+        "title": "院长直播间|走进西工大，关注电子信息学院-电子信息学院",
+        "http": "200 https://dianzi.nwpu.edu.cn/",
+        "pageTitle": "电子信息学院"
+      }
+    ]
+  },
+  {
+    "code": "1401",
+    "id": "sysu",
+    "name": "中山大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.sysu.edu.cn/",
+        "evidence": "https://www.sysu.edu.cn/index.htm",
+        "title": "中山大学 SUN YAT-SEN UNIVERSITY",
+        "http": "200 https://www.sysu.edu.cn/",
+        "pageTitle": "中山大学 SUN YAT-SEN UNIVERSITY"
+      },
+      {
+        "label": "研究生院",
+        "url": "https://graduate.sysu.edu.cn/",
+        "evidence": "https://graduate.sysu.edu.cn/node/72",
+        "title": "中山大学研究生院发展概况 | 中山大学研究生院",
+        "http": "200 https://graduate.sysu.edu.cn/",
+        "pageTitle": "中山大学研究生院",
+        "previousHttp": "000 https://graduate.sysu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "1401",
+    "id": "hit",
+    "name": "哈尔滨工业大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.hit.edu.cn/",
+        "evidence": "https://www.hit.edu.cn/",
+        "title": "哈尔滨工业大学",
+        "http": "200 https://www.hit.edu.cn/",
+        "pageTitle": "哈尔滨工业大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.hit.edu.cn/",
+        "evidence": "https://yzb.hit.edu.cn/2026/1008/c22276a402442/page.htm",
+        "title": "哈尔滨工业大学2027年全国硕士研究生招生考试网上报名公告",
+        "http": "200 https://yzb.hit.edu.cn/",
+        "pageTitle": "哈尔滨工业大学-研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "1401",
+    "id": "whu",
+    "name": "武汉大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.whu.edu.cn/",
+        "evidence": "https://www.whu.edu.cn/",
+        "title": "武汉大学",
+        "http": "200 https://www.whu.edu.cn/",
+        "pageTitle": "武汉大学",
+        "previousHttp": "000 https://www.whu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "武汉大学研究生招生信息网",
+        "url": "https://wdyz.whu.edu.cn/",
+        "evidence": "https://wdyz.whu.edu.cn/",
+        "title": "武汉大学研究生招生信息网",
+        "http": "200 https://wdyz.whu.edu.cn/",
+        "pageTitle": "武汉大学研究生招生信息网"
+      }
+    ]
+  },
+  {
+    "code": "1401",
+    "id": "bit",
+    "name": "北京理工大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.bit.edu.cn/",
+        "evidence": "https://www.bit.edu.cn/",
+        "title": "北京理工大学",
+        "http": "200 https://www.bit.edu.cn/",
+        "pageTitle": "北京理工大学"
+      },
+      {
+        "label": "研究生院",
+        "url": "https://grd.bit.edu.cn/",
+        "evidence": "https://grd.bit.edu.cn/pub/swzxyjsy/zsgz/ssyjs/gzzd_ss/256b73c5ca7d41b5b279b8f34dd39192.htm",
+        "title": "北京理工大学2027年招收攻读硕士学位研究生章程-招生简章-北京理工大学研究生院",
+        "http": "200 https://grd.bit.edu.cn/",
+        "pageTitle": "北京理工大学研究生院"
+      }
+    ]
+  },
+  {
+    "code": "1401",
+    "id": "jlu",
+    "name": "吉林大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.jlu.edu.cn/",
+        "evidence": "https://www.jlu.edu.cn/",
+        "title": "吉林大学",
+        "http": "200 https://www.jlu.edu.cn/",
+        "pageTitle": "吉林大学"
+      },
+      {
+        "label": "通信工程学院",
+        "url": "https://dce.jlu.edu.cn/",
+        "evidence": "https://dce.jlu.edu.cn/bkzszyjs.htm",
+        "title": "本科招生专业介绍-吉林大学通信工程学院",
+        "http": "200 https://dce.jlu.edu.cn/",
+        "pageTitle": "吉林大学通信工程学院"
+      }
+    ]
+  },
+  {
+    "code": "1401",
+    "id": "nankai",
+    "name": "南开大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.nankai.edu.cn/",
+        "evidence": "https://www.nankai.edu.cn/",
+        "title": "南开大学",
+        "http": "200 https://www.nankai.edu.cn/",
+        "pageTitle": "南开大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.nankai.edu.cn/",
+        "evidence": "https://yzb.nankai.edu.cn/2585/list.htm",
+        "title": "招生目录",
+        "http": "200 https://yzb.nankai.edu.cn/",
+        "pageTitle": "南开大学研究生招生网"
+      }
+    ]
+  },
+  {
+    "code": "1401",
+    "id": "xmu",
+    "name": "厦门大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.xmu.edu.cn/",
+        "evidence": "https://www.xmu.edu.cn/",
+        "title": "厦门大学",
+        "http": "200 https://www.xmu.edu.cn/",
+        "pageTitle": "厦门大学"
+      },
+      {
+        "label": "计算机科学与技术系",
+        "url": "https://cs.xmu.edu.cn/",
+        "evidence": "https://cs.xmu.edu.cn/",
+        "title": "厦门大学计算机科学与技术系",
+        "http": "200 https://cs.xmu.edu.cn/",
+        "pageTitle": "厦门大学计算机科学与技术系"
+      }
+    ]
+  },
+  {
+    "code": "1401",
+    "id": "sustech",
+    "name": "南方科技大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.sustech.edu.cn/",
+        "evidence": "https://www.sustech.edu.cn/",
+        "title": "南方科技大学",
+        "http": "200 https://www.sustech.edu.cn/",
+        "pageTitle": "南方科技大学"
+      }
+    ]
+  },
+  {
+    "code": "1401",
+    "id": "njupt",
+    "name": "南京邮电大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.njupt.edu.cn/",
+        "evidence": "https://www.njupt.edu.cn/",
+        "title": "南京邮电大学",
+        "http": "200 https://www.njupt.edu.cn/",
+        "pageTitle": "南京邮电大学"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.njupt.edu.cn/",
+        "evidence": "https://yzb.njupt.edu.cn/2026/0520/c7797a302266/page.htm",
+        "title": "筑梦南邮 研途丰硕 | 南京邮电大学2027年硕士研究生招生线上宣讲会精彩来袭！",
+        "http": "200 https://yzb.njupt.edu.cn/",
+        "pageTitle": "南京邮电大学 研究生招生信息网"
+      }
+    ]
+  },
+  {
+    "code": "1401",
+    "id": "scut",
+    "name": "华南理工大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.scut.edu.cn/",
+        "evidence": "https://www.scut.edu.cn/",
+        "title": "华南理工大学",
+        "http": "200 https://www.scut.edu.cn/new/",
+        "pageTitle": "华南理工大学",
+        "previousHttp": "000 https://www.scut.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.scut.edu.cn/",
+        "evidence": "https://yz.scut.edu.cn/2026/1020/c30112a638153/page.htm",
+        "title": "关于公示华南理工大学2027年接收推荐免试（含强基转段）研究生名单及公布统考可用计划的通知",
+        "http": "200 https://yz.scut.edu.cn/",
+        "pageTitle": "华南理工大学研究生招生网",
+        "previousHttp": "000 https://yz.scut.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "1401",
+    "id": "ecnu",
+    "name": "华东师范大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.ecnu.edu.cn/",
+        "evidence": "https://www.ecnu.edu.cn/",
+        "title": "华东师范大学",
+        "http": "200 https://www.ecnu.edu.cn/",
+        "pageTitle": "华东师范大学"
+      }
+    ]
+  },
+  {
+    "code": "1401",
+    "id": "njust",
+    "name": "南京理工大学",
+    "links": [
+      {
+        "label": "本科招生信息网",
+        "url": "https://zsb.njust.edu.cn/",
+        "evidence": "https://zsb.njust.edu.cn/",
+        "title": "南京理工大学招生办-首页",
+        "http": "200 https://zsb.njust.edu.cn/",
+        "pageTitle": "南京理工大学招生办-首页",
+        "previousUrl": "https://www.njust.edu.cn/",
+        "previousHttp": "202 https://www.njust.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "1401",
+    "id": "sdu",
+    "name": "山东大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.sdu.edu.cn/",
+        "evidence": "https://www.sdu.edu.cn/",
+        "title": "山东大学 SHANDONG UNIVERSITY",
+        "http": "200 https://www.sdu.edu.cn/",
+        "pageTitle": "山东大学 SHANDONG UNIVERSITY"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.sdu.edu.cn/",
+        "evidence": "https://yz.sdu.edu.cn/info/1003/1505.htm",
+        "title": "\n山东大学2027年硕士研究生招生章程-山东大学研究生招生信息网",
+        "http": "200 https://yz.sdu.edu.cn/",
+        "pageTitle": "山东大学研究生招生信息网"
+      }
+    ]
+  },
+  {
+    "code": "1401",
+    "id": "nuaa",
+    "name": "南京航空航天大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.nuaa.edu.cn/",
+        "evidence": "https://www.nuaa.edu.cn/",
+        "title": "南京航空航天大学",
+        "http": "200 https://www.nuaa.edu.cn/",
+        "pageTitle": "南京航空航天大学"
+      }
+    ]
+  },
+  {
+    "code": "1401",
+    "id": "fzu",
+    "name": "福州大学",
+    "links": [
+      {
+        "label": "学校简介",
+        "url": "https://zsb.fzu.edu.cn/xxgk/xxjj.htm",
+        "evidence": "https://zsb.fzu.edu.cn/xxgk/xxjj.htm",
+        "title": "学校简介-福州大学招生考试中心",
+        "http": "200 https://zsb.fzu.edu.cn/xxgk/xxjj.htm",
+        "pageTitle": "学校简介-福州大学招生考试中心",
+        "previousUrl": "https://www.fzu.edu.cn/",
+        "previousHttp": "000 https://www.fzu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "1401",
+    "id": "shu",
+    "name": "上海大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.shu.edu.cn/",
+        "evidence": "https://www.shu.edu.cn/index.htm",
+        "title": "上海大学",
+        "http": "200 https://www.shu.edu.cn/",
+        "pageTitle": "上海大学"
+      }
+    ]
+  },
+  {
+    "code": "1401",
+    "id": "scu",
+    "name": "四川大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.scu.edu.cn/",
+        "evidence": "https://www.scu.edu.cn/",
+        "title": "四川大学 Sichuan University",
+        "http": "200 https://www.scu.edu.cn/",
+        "pageTitle": "四川大学 Sichuan University"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yz.scu.edu.cn/",
+        "evidence": "https://yz.scu.edu.cn/zsxx/Details/a9e04641-aa5f-401f-892e-f069c0f8ecb2",
+        "title": "四川大学2027年硕士研究生招生章程_四川大学研究生招生信息网",
+        "http": "200 https://yz.scu.edu.cn/",
+        "pageTitle": "首页_四川大学研究生招生信息网"
+      }
+    ]
+  },
+  {
+    "code": "1401",
+    "id": "szu",
+    "name": "深圳大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.szu.edu.cn/",
+        "evidence": "https://www.szu.edu.cn/",
+        "title": "深圳大学",
+        "http": "200 https://www.szu.edu.cn/",
+        "pageTitle": "深圳大学"
+      },
+      {
+        "label": "电子与信息工程学院",
+        "url": "https://ceie.szu.edu.cn/",
+        "evidence": "https://ceie.szu.edu.cn/index.htm",
+        "title": "深圳大学电子与信息工程学院",
+        "http": "200 https://ceie.szu.edu.cn/",
+        "pageTitle": "深圳大学电子与信息工程学院",
+        "previousHttp": "000 https://ceie.szu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "1401",
+    "id": "csu",
+    "name": "中南大学",
+    "links": [
+      {
+        "label": "学校英文官网",
+        "url": "https://en.csu.edu.cn/",
+        "evidence": "https://en.csu.edu.cn/",
+        "title": "Central South University",
+        "http": "200 https://en.csu.edu.cn/",
+        "pageTitle": "Central South University",
+        "previousUrl": "https://www.csu.edu.cn/",
+        "previousHttp": "000 https://www.csu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      },
+      {
+        "label": "研究生复试录取办法（研招网）",
+        "url": "https://yz.chsi.com.cn/zsgs/fslq/detailall.action?schCode=10533",
+        "evidence": "https://yz.chsi.com.cn/zsgs/fslq/detailall.action?schCode=10533",
+        "title": "复试录取办法_全国硕士研究生招生信息公开平台",
+        "http": "200 https://yz.chsi.com.cn/zsgs/fslq/detailall.action?schCode=10533",
+        "pageTitle": "复试录取办法_全国硕士研究生招生信息公开平台",
+        "previousHttp": "000 https://gra.csu.edu.cn/",
+        "reviewMethod": "本机 Edge GET，核对正文机构名称",
+        "previousUrl": "https://gra.csu.edu.cn/"
+      }
+    ]
+  },
+  {
+    "code": "1401",
+    "id": "swjtu",
+    "name": "西南交通大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.swjtu.edu.cn/",
+        "evidence": "https://www.swjtu.edu.cn/",
+        "title": "西南交通大学",
+        "http": "200 https://www.swjtu.edu.cn/",
+        "pageTitle": "西南交通大学"
+      },
+      {
+        "label": "地球科学与环境工程学院",
+        "url": "https://gsee.swjtu.edu.cn/",
+        "evidence": "https://gsee.swjtu.edu.cn/info/1064/3728.htm",
+        "title": "西南交大希望学院招聘信息-地球科学与工程学院",
+        "http": "200 https://gsee.swjtu.edu.cn/",
+        "pageTitle": "地球科学与工程学院",
+        "previousHttp": "503 https://gsee.swjtu.edu.cn/",
+        "reviewMethod": "本机 Edge GET"
+      }
+    ]
+  },
+  {
+    "code": "1401",
+    "id": "hnu",
+    "name": "湖南大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.hnu.edu.cn/",
+        "evidence": "https://www.hnu.edu.cn/",
+        "title": "湖南大学",
+        "http": "200 https://www.hnu.edu.cn/",
+        "pageTitle": "湖南大学"
+      },
+      {
+        "label": "研究生院",
+        "url": "https://gra.hnu.edu.cn/",
+        "evidence": "https://gra.hnu.edu.cn/info/1075/10621.htm",
+        "title": "湖南大学2027年硕士研究生招生章程-湖南大学研究生院",
+        "http": "200 https://gra.hnu.edu.cn/",
+        "pageTitle": "湖南大学研究生院"
+      }
+    ]
+  },
+  {
+    "code": "1401",
+    "id": "ahu",
+    "name": "安徽大学",
+    "links": [
+      {
+        "label": "研招网院校信息",
+        "url": "https://yz.chsi.com.cn/sch/schoolInfo--schId-368224.dhtml",
+        "evidence": "https://yz.chsi.com.cn/sch/schoolInfo--schId-368224.dhtml",
+        "title": "安徽大学_院校信息_中国研究生招生信息网",
+        "http": "200 https://yz.chsi.com.cn/sch/schoolInfo--schId-368224.dhtml",
+        "pageTitle": "安徽大学_院校信息_中国研究生招生信息网",
+        "previousHttp": "000 https://www.ahu.edu.cn/",
+        "reviewMethod": "本机 Edge GET，核对正文机构名称",
+        "previousUrl": "https://www.ahu.edu.cn/"
+      }
+    ]
+  },
+  {
+    "code": "1401",
+    "id": "seu",
+    "name": "东南大学",
+    "links": [
+      {
+        "label": "学校官网",
+        "url": "https://www.seu.edu.cn/",
+        "evidence": "https://www.seu.edu.cn/2/",
+        "title": "首页 - 东南大学",
+        "http": "200 https://www.seu.edu.cn/",
+        "pageTitle": "东南大学-Southeast University"
+      },
+      {
+        "label": "研究生招生网",
+        "url": "https://yzb.seu.edu.cn/",
+        "evidence": "https://yzb.seu.edu.cn/_upload/article/files/e6/79/66dc70184574a4ca762a48082642/495f7036-7656-4d99-a5b8-28ff16a44235.pdf#page=4",
+        "title": "东南大学动力电气人",
+        "http": "200 https://yzb.seu.edu.cn/",
+        "pageTitle": "研究生招生网"
+      }
+    ]
+  }
+]

@@ -6,6 +6,7 @@
 
 // ===== 基础 =====
 import type { WidgetDockSide } from './lib/widgetDock'
+import type { FieldStatusMap } from './lib/universityFieldStatus'
 
 export type Weekday = 1 | 2 | 3 | 4 | 5 | 6 | 7 // 1=周一 … 7=周日
 export type EntryType = 'course' | 'exam' | 'study' | 'custom'
@@ -513,6 +514,8 @@ export interface University {
   id: string
   name: string
   enName: string
+  /** 学校公布的校风或学风，含类别标签。 */
+  schoolCulture?: string
   motto: string | null
   /**
    * 官方英文校训原文。官方英文站未刊载或无官方校训者为 null（不自行翻译），
@@ -545,6 +548,12 @@ export interface University {
    * ⚠️ 绝不落盘：`writeUniversities` 写盘前会主动剥离此字段。
    */
   deletable?: boolean
+  /**
+   * V6 P1：字段三态台账（verified / officially_absent / unchecked）。
+   * 可选：缺省时所有受控字段按 unchecked 处理；声明与校验见 src/lib/universityFieldStatus.ts。
+   * 用户新增的记录暂不写该字段；任何字段值被人工改动后，对应声明必须失效为 unchecked。
+   */
+  fieldStatus?: FieldStatusMap
 }
 
 /** 院校库文件（public/universities.json 种子 与 userData/data/universities.json 同构） */
