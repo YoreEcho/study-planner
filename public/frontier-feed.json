@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T21:54:20.708Z",
+  "generatedAt": "2026-12-28T01:25:42.954Z",
   "directions": {
     "1401": [
       {
@@ -456,7 +456,7 @@
   "updates": {
     "schemaVersion": 1,
     "edition": "2026-12-28",
-    "generatedAt": "2026-12-27T21:54:20.708Z",
+    "generatedAt": "2026-12-28T01:25:42.954Z",
     "items": [
       {
         "id": "doi-10-1002-cssc-71315-7f7cc717",
@@ -733,7 +733,6 @@
       {
         "id": "doi-10-17721-1728-2713-115-05-bb9ee955",
         "disciplineCodes": [
-          "0711",
           "0813",
           "0824"
         ],
@@ -744,6 +743,36 @@
         "publishedAt": "2026-12-28",
         "sourceName": "Crossref",
         "sourceUrl": "https://doi.org/10.17721/1728-2713.115.05",
+        "contentType": "paper",
+        "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
+        "id": "doi-10-2339-politeknik-1950467-8af3d26e",
+        "disciplineCodes": [
+          "1404"
+        ],
+        "crossDiscipline": false,
+        "title": "Impact of Illumination Wavelength on Isopropanol Sensing Performance of MAPbI₃…",
+        "summary": "GIn the present work, the structural, morphological, optical, and isopropanol (IPA) sensing performance of a methylammonium lead iodide (MAPbI₃, 1:1.4)-based thin film sensor was systematically inves…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-28",
+        "sourceName": "Crossref",
+        "sourceUrl": "https://doi.org/10.2339/politeknik.1950467",
+        "contentType": "paper",
+        "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
+        "id": "doi-10-2339-politeknik-1964322-9bbf19c9",
+        "disciplineCodes": [
+          "0702"
+        ],
+        "crossDiscipline": false,
+        "title": "A Multi-Objective Distributionally Robust Optimization Model for Photovoltaic-B…",
+        "summary": "The increasing uncertainty associated with photovoltaic (PV) generation and load demand poses significant challenges to the economic and sustainable operation of microgrids. This study develops a mul…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-28",
+        "sourceName": "Crossref",
+        "sourceUrl": "https://doi.org/10.2339/politeknik.1964322",
         "contentType": "paper",
         "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者"
       },
@@ -867,6 +896,21 @@
         "sourceUrl": "https://doi.org/10.31772/2712-8970-2026-27-4-721-728",
         "contentType": "paper",
         "licenseNote": "OpenAlex 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
+        "id": "doi-10-3389-fbuil-2026-2028350-38992efc",
+        "disciplineCodes": [
+          "0815"
+        ],
+        "crossDiscipline": false,
+        "title": "Durability and hydraulic erosion resistance of xanthan gum–treated silty sand f…",
+        "summary": "Bridge scour is a major threat to the stability and serviceability of bridge foundations, creating a need for sustainable and durable soil-treatment strategies. This study evaluated the environmental…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-28",
+        "sourceName": "Crossref",
+        "sourceUrl": "https://doi.org/10.3389/fbuil.2026.2028350",
+        "contentType": "paper",
+        "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者"
       },
       {
         "id": "doi-10-37399-2686-9241-2026-4-176-192-4d662f48",
@@ -1064,6 +1108,21 @@
         "licenseNote": "OpenAlex 元数据与原文摘要节选，原文版权归原作者"
       },
       {
+        "id": "doi-10-62985-j-huit-ojs-vol26-no6-789-eac3274a",
+        "disciplineCodes": [
+          "0808"
+        ],
+        "crossDiscipline": false,
+        "title": "LOAD FREQUENCY REGULATION BY USING FUZZY-PID TECHNIQUE IN ELECTRICITY GRIDS INT…",
+        "summary": "This study addresses the frequency stability problem in power systems integrated with renewable energy sources by employing a Fuzzy–PID (FPID) control strategy. The incorporation of fuzzy logic into…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-28",
+        "sourceName": "Crossref",
+        "sourceUrl": "https://doi.org/10.62985/j.huit_ojs.vol26.no6.789",
+        "contentType": "paper",
+        "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
         "id": "doi-10-63119-jea18-2026-8981e360",
         "disciplineCodes": [
           "0703"
@@ -1077,6 +1136,36 @@
         "sourceUrl": "https://doi.org/10.63119/jea18.2026",
         "contentType": "paper",
         "licenseNote": "OpenAlex 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
+        "id": "doi-10-63697-jessp-2026-10192-78a55aec",
+        "disciplineCodes": [
+          "0825"
+        ],
+        "crossDiscipline": false,
+        "title": "Aeronautics of the Ramayana: Decoding Vimānas as ancient aerospace systems thro…",
+        "summary": "The Pushpaka Vimāna, described extensively in the Rāmāyaṇa and supported across various Vedic and classical Sanskrit treatises, represents an intricate convergence of technological design, vibrationa…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-28",
+        "sourceName": "Crossref",
+        "sourceUrl": "https://doi.org/10.63697/jessp.2026.10192",
+        "contentType": "paper",
+        "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
+        "id": "doi-10-65206-pajes-2017780-d1159718",
+        "disciplineCodes": [
+          "0711"
+        ],
+        "crossDiscipline": false,
+        "title": "Seismic performance of single-story industrial steel structures with distinct t…",
+        "summary": "Context—Industrial structures are built in large numbers and occupy a crucial functional role. These specialized structures have different requirements depending on their intended use, and one of the…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-28",
+        "sourceName": "Crossref",
+        "sourceUrl": "https://doi.org/10.65206/pajes.2017780",
+        "contentType": "paper",
+        "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者"
       },
       {
         "id": "doi-10-68906-umsh-ekoinfo-5-568-2a80a0b2",
@@ -1139,6 +1228,36 @@
         "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者"
       },
       {
+        "id": "doi-10-1002-suco-70901-aea5a217",
+        "disciplineCodes": [
+          "0821"
+        ],
+        "crossDiscipline": false,
+        "title": "Finite element modeling of chemically prestressed carbon textile reinforced con…",
+        "summary": "Abstract Carbon textile reinforcement, combined with high‐strength concrete, enables the production of ultra‐thin, durable concrete plates for a wide range of structural applications. However, these…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-27",
+        "sourceName": "Crossref",
+        "sourceUrl": "https://doi.org/10.1002/suco.70901",
+        "contentType": "paper",
+        "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
+        "id": "doi-10-1002-suco-70946-1b9bc052",
+        "disciplineCodes": [
+          "0805"
+        ],
+        "crossDiscipline": false,
+        "title": "Study on the mechanism of enhancing the water resistance of cement‐based materi…",
+        "summary": "Abstract Water ingress is a major contributor to the deterioration of concrete, while conventional surface‐applied protective coatings are susceptible to aging, cracking, and interfacial debonding du…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-27",
+        "sourceName": "Crossref",
+        "sourceUrl": "https://doi.org/10.1002/suco.70946",
+        "contentType": "paper",
+        "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
         "id": "doi-10-1029-2026gl125854-bb475105",
         "disciplineCodes": [
           "0706"
@@ -1150,6 +1269,21 @@
         "publishedAt": "2026-12-27",
         "sourceName": "Crossref",
         "sourceUrl": "https://doi.org/10.1029/2026gl125854",
+        "contentType": "paper",
+        "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
+        "id": "doi-10-1111-rge-70052-23a71e7b",
+        "disciplineCodes": [
+          "0709"
+        ],
+        "crossDiscipline": false,
+        "title": "Hyperspectral Detection of Rare Earth Element Mineralization in Carbonatites of…",
+        "summary": "ABSTRACT The detection and mapping of rare earth elements (REEs) in the carbonatites of northern Pakistan are important for assessing the region's mineral resource potential. This study evaluated the…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-27",
+        "sourceName": "Crossref",
+        "sourceUrl": "https://doi.org/10.1111/rge.70052",
         "contentType": "paper",
         "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者"
       },
