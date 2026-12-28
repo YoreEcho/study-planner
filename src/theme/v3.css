@@ -347,6 +347,7 @@ html, body {
 .v3-titlebar .tb-btn {
   width: 30px;
   height: 30px;
+  padding: 0;
   border-radius: var(--r-sm);
   display: grid;
   place-items: center;
