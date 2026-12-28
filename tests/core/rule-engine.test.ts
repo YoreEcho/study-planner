@@ -330,3 +330,64 @@ describe('matchWeekday 三态（中文/数字/英文，P1-④ 回归）', () => 
     expect(matchWeekday('高等数学')).toBeNull()
   })
 })
+
+describe('图片 OCR 周课表逐行回退', () => {
+  it('保留原文，合并中文分字并区分课程和教室', () => {
+    const line = '周 一 08:00-09:50 高 等 数 学 思 源 302'
+    const r = extract([line, '星 期 三 10：00－11：40 线 性 代 数 A 101', '周五 13:00-14:00 大 学 英 语'], PERIOD_TIMES, '课表.PNG', NOW)
+    expect(r.items).toMatchObject([
+      { kind: 'weekly', weekday: 1, startTime: '08:00', endTime: '09:50', title: '高等数学', location: '思源302', sourceLine: line },
+      { weekday: 3, title: '线性代数', location: 'A101' },
+      { weekday: 5, title: '大学英语' }
+    ])
+    expect(r.items[0].confidence).toBeLessThan(0.6)
+    for (const text of ['高等数学 思源302', '高等数学 思 源 302', '高 等 数 学 思源302']) {
+      expect(extract(['周一 08:00-09:50 ' + text], PERIOD_TIMES, 'a.png', NOW).items[0])
+        .toMatchObject({ title: '高等数学', location: '思源302' })
+    }
+    expect(r.unrecognized).toEqual([])
+  })
+
+  it.each(['高 等 数 学', '高等 数学', '大 学 英 语', '计 算 机 网 络 基 础'])(
+    '纯数字教室不能吞掉课程名末尾的汉字 %s', course => {
+      const row = '周 一 08:00-09:50 ' + course + ' 302'
+      const result = extract([row], PERIOD_TIMES, 'a.png', NOW)
+      expect(result.items[0]).toMatchObject({ title: course.replaceAll(' ', ''), location: '302', sourceLine: row })
+      expect(result.items[0].confidence).toBeLessThan(0.6)
+    }
+  )
+
+  it.each(['高 等 数 学 思 源 302 1-16周(单)', '高等数学 思源302 1-16周(单)', '高 等 数 学 1-16周(单) 思源 302'])(
+    '周次与教室的顺序不影响图片解析 %s', content => {
+      const row = '周 一 08:00-09:50 ' + content
+      expect(extract([row], PERIOD_TIMES, 'a.jpg', NOW).items[0]).toMatchObject({
+        title: '高等数学', location: '思源302', weeksRaw: '1-16周(单)', sourceLine: row
+      })
+    }
+  )
+
+  it('保留短英文课程名和独立楼号，拒绝只有教室的分字行', () => {
+    const rows = ['Java 302', '大学 Java 302', '高 等 数 学 教 三 302', '物 理 XG 402', '思 源 302']
+    const result = extract(rows.map(r => '周 一 08:00-09:50 ' + r), PERIOD_TIMES, 'a.png', NOW)
+    expect(result.items).toMatchObject([
+      { title: 'Java', location: '302' },
+      { title: '大学 Java', location: '302' },
+      { title: '高等数学', location: '教三302' },
+      { title: '物理', location: 'XG402' }
+    ])
+    expect(result.unrecognized).toHaveLength(1)
+  })
+
+  it('不能把非法小时的末一位重新解析为周课表时间', () => {
+    const rows = ['周一 38:00-09:00 高等数学', '周 一 08:00-09:500 高 等 数 学']
+    const parsed = extract(rows, PERIOD_TIMES, 'a.png', NOW)
+    expect(parsed.items).toHaveLength(0)
+    expect(parsed.unrecognized).toHaveLength(2)
+  })
+
+  it('拒绝无效时间和缺少课程名的识别结果，不改写非图片行', () => {
+    expect(extract(['周 一 10:00-08:00 物 理', '周 一 25:00-26:00 英 语', '周 一 08:00-09:00 A 301', '周 一 08:00-09:00'], PERIOD_TIMES, 'a.jpg', NOW).items).toHaveLength(0)
+    expect(extract(['周 一 08:00-09:50 高 等 数 学 思 源 302'], PERIOD_TIMES, 'a.xlsx', NOW).items).toHaveLength(0)
+    expect(extract(['周五 09:00-10:00 Data Science A301'], PERIOD_TIMES, 'a.jpeg', NOW).items[0]).toMatchObject({ title: 'Data Science', location: 'A301' })
+  })
+})

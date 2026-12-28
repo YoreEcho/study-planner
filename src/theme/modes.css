@@ -531,7 +531,7 @@ html[data-theme="dark"] .settings-dialog.MuiDialog-paper {
   border-color: var(--set-line);
   color: var(--ink);
 }
-html[data-theme="dark"] .settings-dialog .MuiDialogTitle-root {
+html[data-theme="dark"] .settings-dialog .set-toolbar {
   background: var(--set-sidebar);
   border-bottom-color: var(--set-hair);
   color: var(--ink);

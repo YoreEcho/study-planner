@@ -444,7 +444,7 @@ html[data-reduce-transparency] .v3-titlebar {
 }
 
 /* --- 工具栏：13px 窗口名 + 右侧「关闭」（替换原先浮在纸上的底部按钮条） --- */
-.settings-dialog .MuiDialogTitle-root {
+.settings-dialog .set-toolbar {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -458,8 +458,8 @@ html[data-reduce-transparency] .v3-titlebar {
   letter-spacing: 0.01em;
   color: var(--ink);
 }
-.settings-dialog .MuiDialogTitle-root .sp { flex: 1; }
-.settings-dialog .MuiDialogTitle-root .set-close {
+.settings-dialog .set-toolbar .sp { flex: 1; }
+.settings-dialog .set-toolbar .set-close {
   border: 0;
   font-family: inherit;
   cursor: pointer;
@@ -472,7 +472,7 @@ html[data-reduce-transparency] .v3-titlebar {
   color: var(--brand);
   background: transparent;
 }
-.settings-dialog .MuiDialogTitle-root .set-close:hover {
+.settings-dialog .set-toolbar .set-close:hover {
   background: var(--brand-tint);
 }
 
@@ -1872,3 +1872,12 @@ html[data-reduce-transparency] .v3-titlebar {
   font-weight: 700;
   animation: settings-select 180ms var(--ease);
 }
+
+.settings-dialog .settings-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+.settings-loading { margin: auto; padding: 24px; }

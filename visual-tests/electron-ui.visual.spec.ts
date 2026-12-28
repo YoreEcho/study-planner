@@ -240,6 +240,8 @@ test('capture the desktop UI screens', async () => {
     await actionBar.getByRole('button', { name: '导入日程' }).click()
     await expect(page.getByText('导入日程 · 提取时间安排')).toBeVisible()
     await capture(page, 'import-document-wizard')
+    await page.keyboard.press('Escape')
+    await expect(page.getByText('导入日程 · 提取时间安排')).toBeHidden()
 
     await page.evaluate(async () => {
       const api = (window as Window & {
@@ -256,6 +258,29 @@ test('capture the desktop UI screens', async () => {
     await widget.emulateMedia({ reducedMotion: 'reduce' })
     await expect(widget.locator('.w53-card')).toHaveCSS('animation-duration', '0.2s')
     await capture(widget, 'desktop-widget')
+
+    // 挂件发起的新请求应能重定向已打开的设置，不影响下次从主窗口进入。
+    const widgetSettings = widget.getByRole('button', { name: '打开设置' })
+    const pane = page.locator('[data-pane-content]')
+    await widgetSettings.click()
+    await expect(page.locator('#sec-widget')).toBeVisible()
+    await appearance.click()
+    await expect(pane).toHaveAttribute('data-active', 'appearance')
+    await widgetSettings.click()
+    await expect(pane).toHaveAttribute('data-active', 'widget')
+    await library.click()
+    await search.fill('清华')
+    await widgetSettings.click()
+    await expect(pane).toHaveAttribute('data-active', 'widget')
+    await library.click()
+    await expect(search).toHaveValue('清华')
+    await page.locator('.set-close').click()
+    await expect(page.locator('.settings-dialog')).toBeHidden()
+    await settingsButton.click()
+    await expect(pane).toHaveAttribute('data-active', 'general')
+    await page.locator('.set-close').click()
+    await expect(page.locator('.settings-dialog')).toBeHidden()
+
     await widget.getByRole('button', { name: /快捷添加/ }).click()
     await widget.waitForTimeout(150)
     await capture(widget, 'desktop-widget-quick-add')

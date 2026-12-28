@@ -195,9 +195,9 @@ function SettingsContent(props: React.ComponentProps<SettingsComponent>) {
   }, [])
   if (View) return <View {...props} />
   return (
-    <Box sx={{ m: 'auto', p: 3 }} role={failed ? 'alert' : 'status'}>
+    <div className="settings-loading" role={failed ? 'alert' : 'status'}>
       {failed ? '设置加载失败，请关闭后重新打开。' : '正在加载设置…'}
-    </Box>
+    </div>
   )
 }
 
@@ -403,7 +403,12 @@ const App: React.FC = () => {
   const [entryDialog, setEntryDialog] = useState<EntryDialogState>({ open: false, initial: null })
   const [settingsOpen, setSettingsOpen] = useState(false)
   // ★ V4.11：设置页要滚动到的分区锚点（'widget' = 桌面挂件分区；null = 只开页不滚动）
-  const [settingsSection, setSettingsSection] = useState<'widget' | null>(null)
+  const [{ section: settingsSection, id: settingsRequestId }, setSettingsRequest] =
+    useState<{ section: 'widget' | null; id: number }>({ section: null, id: 0 })
+  const openSettings = useCallback((section: 'widget' | null) => {
+    setSettingsRequest(previous => ({ section, id: previous.id + 1 }))
+    setSettingsOpen(true)
+  }, [])
   const [importDocOpen, setImportDocOpen] = useState(false)
   const [importScheduleOpen, setImportScheduleOpen] = useState(false)
 
@@ -624,10 +629,9 @@ const App: React.FC = () => {
   //   用户随后自己切页不会被下一次无关的 openSettings 拽回去。
   useEffect(() => {
     return onOpenSettings((payload) => {
-      setSettingsSection(payload?.section === 'widget' ? 'widget' : null)
-      setSettingsOpen(true)
+      openSettings(payload?.section === 'widget' ? 'widget' : null)
     })
-  }, [])
+  }, [openSettings])
 
   // ===== V4.3：挂件底栏「主界面」→ 唤起本窗口并回到今日主页 =====
   // ★ 关键是**关掉设置页**：用户从设置页里点挂件的「主界面」，
@@ -1075,7 +1079,7 @@ const App: React.FC = () => {
                 <DarkModeOutlinedIcon fontSize="small" />
               )}
             </IconButton>
-            <IconButton className="tb-btn settings-trigger" color="inherit" title="设置" onClick={() => React.startTransition(() => setSettingsOpen(true))}>
+            <IconButton className="tb-btn settings-trigger" color="inherit" title="设置" onClick={() => React.startTransition(() => openSettings(null))}>
               <SettingsIcon fontSize="small" />
             </IconButton>
             <WindowControls
@@ -1359,6 +1363,7 @@ const App: React.FC = () => {
         {/* ===== Dialog 挂载：设置 ===== */}
         <Dialog
           open={settingsOpen}
+          aria-labelledby="settings-title"
           transitionDuration={{ enter: 160, exit: 120 }}
           onClose={() => setSettingsOpen(false)}
           maxWidth="xl"
@@ -1368,30 +1373,27 @@ const App: React.FC = () => {
         >
           {/* 工具栏（macOS 设置窗口形态）：13px 窗口名 + 右侧「关闭」；
               原先底部 DialogActions 的蓝字按钮浮在半透明纸上，是「不好看」的主要来源之一。 */}
-          <DialogTitle className="set-toolbar">
-            <span className="tt">设置</span>
+          <div className="set-toolbar">
+            <span className="tt" id="settings-title">设置</span>
             <span className="sp" />
             <button type="button" className="set-close" onClick={() => setSettingsOpen(false)}>
               关闭
             </button>
-          </DialogTitle>
-          {/* ★★ Paper 高度只给到 Dialog 一层，DialogContent 内还有一层内容区。
-              这层必须 display:flex + flexDirection:column，否则子元素 .v3-settings
-              的 flex:1 没有参照系，高度约束落空（这正是 v3-settings 双重算高的根因）。
-              同时关掉 DialogContent 自带的 overflow:auto —— 滚动已由
-              .v3-settings 内部各页签负责，外层再滚会出现双滚动条。 */}
-          <DialogContent sx={{ p: 0, display: 'flex', flexDirection: 'column', minHeight: 0, overflow: 'hidden' }}>
+          </div>
+          {/* 设置面板独占滚动，外框只提供高度约束。 */}
+          <div className="settings-body">
             <SettingsContent
               settings={settings}
               onRefresh={refreshAll}
               onSnackbar={showSnackbar}
               initialTab={settingsSection === 'widget' ? 'widget' : 'general'}
               focusSection={settingsSection}
+              requestId={settingsRequestId}
               resolvedTheme={resolvedTheme}
               // 设置页内改「卡片不透明度 / 毛玻璃模糊强度」→ 立刻回传，无需关窗即生效
               onUiPrefsSaved={setUiPrefs}
             />
-          </DialogContent>
+          </div>
         </Dialog>
 
         {/* ===== 应用更新提示 / 下载 / 确认安装 ===== */}
