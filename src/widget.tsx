@@ -65,7 +65,7 @@ import {
   widgetTermWeekText,
   type WidgetNextClass
 } from './lib/widgetData'
-import { switchExitDelay } from './lib/widgetTransition'
+import { WIDGET_EXIT_MS } from './lib/widgetTransition'
 import type { CountdownItem } from './lib/countdownUrgency'
 import type { WidgetSections } from './types'
 
@@ -663,15 +663,6 @@ function App(): JSX.Element {
       })
       return
     }
-    // 减少动效：动画被全局规则压没，延迟必须同步归零（见 switchExitDelay 注释）
-    const delay = switchExitDelay(window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-    if (delay === 0) {
-      setCollapsed(next)
-      void widgetSetCollapsed(next).catch((err) => {
-        console.error('[widget] set collapsed failed:', err instanceof Error ? err.message : String(err))
-      })
-      return
-    }
     setExiting(next ? 'collapsed' : 'expanded')
     switchTimerRef.current = window.setTimeout(() => {
       switchTimerRef.current = null
@@ -686,7 +677,7 @@ function App(): JSX.Element {
       void widgetSetCollapsed(next).catch((err) => {
         console.error('[widget] set collapsed failed:', err instanceof Error ? err.message : String(err))
       })
-    }, delay)
+    }, WIDGET_EXIT_MS)
   }, [])
 
   /**

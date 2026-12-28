@@ -311,6 +311,33 @@ export function scoreConfidence(parts: MatchParts): number {
   return Math.min(1, Math.max(0, Math.round(score * 100) / 100))
 }
 
+// 只纠正图片中「周 一 08:00-09:50 …」一类前缀。禁止从非法时间中截取子串。
+function normalizeOcrWeekly(line: string): string | null {
+  const day = /^(周|星 ?期|礼 ?拜) ?([一二三四五六日天1-7]) */.exec(line)
+  if (!day) return line
+  const rest = line.slice(day[0].length)
+  const time = TIME_RANGE_RE.exec(rest)
+  if (!time) return line
+  if (time.index !== 0) return /^\d+:/.test(rest) ? null : line
+  if (/^\d/.test(rest.slice(time[0].length))) return null
+  return '周' + day[2] + ' ' + rest
+}
+
+// 先用原规则分离周次、教室与课程，再合并课程汉字。纯数字教室前仅接受有依据的
+// 楼名（已知楼名、楼号、字母代号），不能一律把课程最后两个字划入地点。
+function repairOcrTitle(parts: MatchParts): MatchParts {
+  let title = parts.title.replace(/([\u4e00-\u9fff]) (?=[\u4e00-\u9fff])/g, '$1')
+  let location = parts.location
+  if (location && /^\d{2,4}室?$/.test(location)) {
+    const building = /(?:(?:^| )(?:[A-Z]{1,4}|[a-z])|思源|教[一二三四五六七八九十]|[一二三四五六七八九十]教)$/.exec(title)
+    if (building) {
+      location = building[0].trim() + location
+      title = title.slice(0, building.index).trim()
+    }
+  }
+  return title === parts.title ? parts : { ...parts, title, location }
+}
+
 /**
  * 规则引擎主入口：逐行提取
  * @param lines 文本行（docx 段落 / xlsx 行拼接 / pdf 聚合行）
@@ -326,8 +353,14 @@ export function extract(
   const unrecognized: { sourceLine: string; reason: string }[] = []
   const currentYear = Number((nowDateStr ?? todayFallback()).slice(0, 4))
 
+  const isImage = /\.(?:png|jpe?g)$/i.test(sourceFile)
   for (const raw of lines) {
-    const line = normalizeLine(raw)
+    const normalized = normalizeLine(raw)
+    const line = isImage ? normalizeOcrWeekly(normalized) : normalized
+    if (line === null) {
+      unrecognized.push({ sourceLine: raw.trim().slice(0, 80), reason: '时间格式不正确' })
+      continue
+    }
     if (!line) continue
 
     // 无任何时间信号的行（章节标题等）静默丢弃，不计入 unrecognized
@@ -339,6 +372,12 @@ export function extract(
     if (!parts) parts = matchPeriod(line, periodTimes)
     if (!parts) parts = matchWeekly(line)
 
+    const original = parts
+    if (isImage && parts?.kind === 'weekly') {
+      if (parts.startTime && parts.endTime && parts.endTime <= parts.startTime) parts = null
+      else if (/^周[一二三四五六日天1-7] \d+:/.test(line)) parts = repairOcrTitle(parts)
+    }
+    const repaired = normalized !== line || original !== parts
     if (!parts || !parts.title) {
       unrecognized.push({
         sourceLine: raw.trim().slice(0, 80),
@@ -357,7 +396,7 @@ export function extract(
       endTime: parts.endTime,
       location: parts.location,
       type: inferType(parts.title),
-      confidence: scoreConfidence(parts),
+      confidence: repaired ? Math.min(0.55, scoreConfidence(parts)) : scoreConfidence(parts),
       sourceLine: raw.trim().slice(0, 120),
       sourceFile,
       weeksRaw: parts.weeksRaw

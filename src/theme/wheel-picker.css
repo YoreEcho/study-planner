@@ -227,10 +227,6 @@
   gap: 18px;
   padding: 0 2px;
 }
-/* 减少动效：tokens.css 的全局规则已压缩时长，此处兜底独立加载弹窗样式的页面 */
-@media (prefers-reduced-motion: reduce) {
-  .wheel-dialog { animation-duration: 0.01ms; }
-}
 .wheel-dialog-title {
   flex: none;
   white-space: nowrap;
@@ -435,14 +431,5 @@
   }
   .wheel-btn {
     height: 30px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .wheel-overlay,
-  .wheel-dialog {
-    animation: none;
-  }
-  .wheel-col-track {
-    transition-duration: 0.01ms;
   }
 }

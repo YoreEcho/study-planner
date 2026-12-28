@@ -1,7 +1,7 @@
 /**
  * 弹性动效（学习 DawnUI 07·26 Elastic Tabs / 07·30 Elastic Switch）回归：
  *   ① src/lib/spring.ts 的二阶弹簧积分、双边缘拉伸与越界阻尼；
- *   ② SegmentedControl 的 .seg-pill 弹性高亮与 reduced-motion 吸附；
+ *   ② SegmentedControl 的 .seg-pill 弹性高亮与 失焦吸附；
  *   ③ tokens.css / v3.css 的弹簧曲线与徽章错峰入场。
  */
 import { describe, expect, it } from 'vitest'
@@ -57,7 +57,7 @@ describe('弹性动画内核', () => {
     expect(end.settled).toBe(true)
   })
 
-  it('snap 直接就位（prefers-reduced-motion 路径）', () => {
+  it('snap 直接就位（失焦路径）', () => {
     const h = new ElasticHighlight(0, 50)
     expect(h.snap(100, 150)).toEqual({ left: 100, width: 50, settled: true })
   })
@@ -86,21 +86,22 @@ describe('分段控件弹性高亮与徽章入场 CSS 落地', () => {
     expect(seg).toMatch(/useElasticHighlight<HTMLDivElement>/)
     expect(hook).toMatch(/import \{ ElasticHighlight \} from '\.\/spring'/)
     expect(seg).toMatch(/className="seg-pill"/)
-    expect(hook).toMatch(/prefers-reduced-motion: reduce/)
+    expect(hook).not.toContain('prefers-reduced-motion')
+    expect(hook).toContain('!document.hasFocus()')
     expect(hook).toMatch(/document\.hidden/)
     expect(seg).toMatch(/tabIndex=\{active \? 0 : -1\}/)
   })
 
-  it('CSS 令牌与 reduced-motion 兜底齐备', () => {
+  it('CSS 动效令牌不受系统动画开关影响', () => {
     expect(tokens).toMatch(/--ease-spring:\s*cubic-bezier\(0\.34,\s*1\.56,\s*0\.64,\s*1\)/)
     expect(v3).toMatch(/\.seg\s*\{[^}]*position:\s*relative/)
     expect(v3).toMatch(/\.seg-pill\s*\{/)
     expect(v3).toMatch(/@keyframes badge-spring-in/)
-    expect(v3).toMatch(/@media \(prefers-reduced-motion: reduce\)/)
+    for (const css of [v3, tokens, apple, wheel]) expect(css).not.toContain('prefers-reduced-motion')
     expect(hero).toMatch(/'--i':\s*i/)
   })
 
-  it('设置页开关、弹窗与优势学科也消费弹性曲线并保留 reduced-motion 兜底', () => {
+  it('设置页开关、弹窗与优势学科也消费弹性曲线', () => {
     expect(apple).toMatch(/\.MuiSwitch-switchBase\s*\{[^}]*transition:\s*transform 260ms var\(--ease-spring/)
     expect(apple).toMatch(/\.MuiSwitch-switchBase:active \.MuiSwitch-thumb\s*\{\s*width:\s*28px;/)
     expect(wheel).toMatch(/animation:\s*wheel-dialog-in 0\.24s var\(--ease-spring/)

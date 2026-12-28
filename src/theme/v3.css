@@ -912,7 +912,7 @@ html, body {
   font-size: var(--fs-sm);
   font-variant-numeric: tabular-nums;
   cursor: pointer;
-  transition: all .12s ease;
+  transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
 .tt-zoom-chip:hover { border-color: var(--brand); color: var(--brand); }
 .tt-zoom-chip.on {
@@ -1112,11 +1112,6 @@ html, body {
 .hero-strengths .chip {
   animation: chip-spring-in 240ms var(--ease-spring) both;
   animation-delay: calc(var(--i, 0) * 35ms);
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-badges .badge { animation: none; }
-  .hero-strengths .chip { animation: none; }
-  .seg > span { transition: none; }
 }
 
 /* V6.1：徽章与外链紧邻成组 —— 去掉原先的 margin-top:auto 吸底（那会把两行之间拉出约 100px 空白）。
@@ -2904,7 +2899,6 @@ select.sel:disabled, input.inp:disabled { color: var(--muted); background: var(-
  *   ② max-height:600px  极矮窗 → 进一步压缩，并允许右栏内部滚动
  *   ③ max-width:1080px  窄窗  → 三栏收为两栏，右栏落到左栏下方
  *   ④ max-width: 860px超窄窗 → 两栏收为单栏
- *   ⑤prefers-reduced-motion 动效降级（无障碍，与尺寸无关，单独一条）
  *
  * ⚠️ 断点值不要拍脑袋改：960/1180/1200 都是 main.ts 里的实际窗口尺寸，
  *    1080/860 是 960 最小窗下方留余量的推导值。
@@ -3029,22 +3023,6 @@ select.sel:disabled, input.inp:disabled { color: var(--muted); background: var(-
   .set-nav .grp { display: none; }      /* 分组标题在横向条下无意义 */
 }
 
-/* ---------- ⑤ 动效降级（无障碍） ---------- */
-@media (prefers-reduced-motion: reduce) {
-  /* 尊重系统「减少动态效果」：关掉所有过渡与动画。
-   * 全局选择器是这里唯一合理的用法 —— 无法逐个组件标注，
-   * 且未声明 transition 的元素本就不会动，不受影响。 */
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-  /* 倒计时/进度类依赖动画表达「进行中」，降级后补一个静态标记 */
-  .seg .ind { transition: none !important; }
-}
 
 /* ================================================================
  * 前沿卡 · 方向 + 近期动态（2026-12-14 用户拍板合并进既有卡）
@@ -3427,9 +3405,6 @@ select.sel:disabled, input.inp:disabled { color: var(--muted); background: var(-
   .wheel-dialog.dp-dialog { gap: 6px; padding: 12px 14px 10px; }
   .dp-list { max-height: 42vh; }
   .dp-hint { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .dp-chevron { transition: none; }
 }
 
 /* ---------------- V4.16：主界面「专注时长」卡（柱 + 平均虚线的组合统计图） ----------------

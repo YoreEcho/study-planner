@@ -196,8 +196,8 @@ describe('QA-令牌 · 响应式断点已就位', () => {
     expect(stripCssComments(heroBlock![1])).toMatch(/height:\s*clamp\(/)
   })
 
-  it('尊重 prefers-reduced-motion（无障碍动效降级）', () => {
-    expect(stripCssComments(v3Css)).toMatch(/@media\s*\(prefers-reduced-motion:\s*reduce\)/)
+  it('主界面动效独立于系统偏好', () => {
+    expect(stripCssComments(v3Css)).not.toMatch(/@media\s*\(prefers-reduced-motion:\s*reduce\)/)
   })
 })
 

@@ -50,7 +50,7 @@ import {
   snapFocusMinutes,
   widgetTermWeekText
 } from '../../src/lib/widgetData'
-import { WIDGET_ENTER_MS, WIDGET_EXIT_MS, switchExitDelay } from '../../src/lib/widgetTransition'
+import { WIDGET_ENTER_MS, WIDGET_EXIT_MS } from '../../src/lib/widgetTransition'
 import type {
   CourseEntry,
   HolidayDay,
@@ -1256,8 +1256,8 @@ describe('V4.20 · 挂件激励语「为了没有泪水的明天」（静态源�
  * 沿用项目既有口径：渲染层依赖 React/浏览器环境，而本项目**刻意没装** jsdom /
  * @testing-library（离线桌面应用，测试全在 Node 环境跑）—— 故这里仍是
  * **QA 静态源码断言**：断言源码确实具备需求点名的每一件事。
- * 纯逻辑部分（时长常量、reduced-motion 归零）走真实函数调用；
- * 几何与动画链路（keyframes 命中、reduced-motion 下 animation-duration 被压没）
+ * 纯逻辑部分（时长常量）走真实函数调用；
+ * 几何与动画链路（keyframes 命中、系统偏好不改变时长）
  * 由 scripts/probe-widget-motto.cjs 用 headless Edge + CDP 实测。
  */
 describe('V4.24 · 折叠/展开过渡与两态控件（静态源码断言）', () => {
@@ -1290,11 +1290,9 @@ describe('V4.24 · 折叠/展开过渡与两态控件（静态源码断言）', 
     expect(WIDGET_ENTER_MS).toBe(base)
   })
 
-  it('★ switchExitDelay：减少动效下延迟归零（动画被压没时不许留输入迟滞）', () => {
-    // tokens.css 全局规则把 animation-duration 压到 0.01ms，此时若还按 120ms
-    // 延迟切换，用户体感是「点了没反应、卡一下才换」—— 比没有动画更糟。
-    expect(switchExitDelay(false)).toBe(WIDGET_EXIT_MS)
-    expect(switchExitDelay(true)).toBe(0)
+  it('挂件始终按退场时长切换', () => {
+    expect(widgetTsx).toContain('}, WIDGET_EXIT_MS)')
+    expect(widgetTsx).not.toContain('prefers-reduced-motion')
   })
 
   it('★ 两态控件：.wg-caret 载体 + 可访问名 + 静态角度差 180°', () => {
@@ -1317,7 +1315,7 @@ describe('V4.24 · 折叠/展开过渡与两态控件（静态源码断言）', 
     expect(widgetTsx).toContain("' wg-enter-expanded'")
     expect(widgetTsx).toContain('` wg-exit-to-${exiting}`')
     // ② 退场播完才真正切换（setExiting → setTimeout → setCollapsed + IPC）
-    expect(widgetTsx).toContain('switchExitDelay(')
+    expect(widgetTsx).toContain('WIDGET_EXIT_MS')
     expect(widgetTsx).toContain('switchTimerRef.current = window.setTimeout(')
     expect(widgetTsx).toContain('setExiting(next ?')
     // ③ 打断语义：过渡中再次点击不排队不吞点击，立即切到新目标
@@ -1366,7 +1364,7 @@ describe('V4.24 · 折叠/展开过渡与两态控件（静态源码断言）', 
   })
 
   it('★ 图标翻转关键帧：to 帧必须等于该态静态 transform', () => {
-    // reduced-motion 下动画被压没时元素停在 to 帧 —— 折叠态必须停 180°、
+    // 动画结束时元素停在 to 帧 —— 折叠态必须停 180°、
     // 展开态必须停 0°，否则「降级」会把图标停成反向，状态标识直接反了。
     // ★ 同样要防花括号截断：非贪婪吃到关键帧收尾括号为止。
     expect(widgetCss).toMatch(/@keyframes\s+wg-caret-to-up\s*\{[\s\S]*?rotate\(180deg\)/)
@@ -1389,13 +1387,10 @@ describe('V4.24 · 折叠/展开过渡与两态控件（静态源码断言）', 
     expect(widgetCss).toMatch(/\.wg-icobtn::after\s*\{[^}]*inset:\s*-3px/)
   })
 
-  it('★ 减少动效链路：tokens.css 全局降级命中挂件文档（widget.tsx 显式引入）', () => {
-    // 挂件是独立文档，全局 :focus-visible / reduced-motion 能不能命中
-    // 取决于 import 链 —— widget.tsx 必须显式引入 tokens.css（三连 import 之一）
+  it('挂件使用统一时长，不随系统动效偏好改变', () => {
     expect(widgetTsx).toContain("import './theme/tokens.css'")
-    expect(tokensCss).toContain('@media (prefers-reduced-motion: reduce)')
-    expect(tokensCss).toMatch(/animation-duration:\s*0\.01ms\s*!important/)
-    expect(tokensCss).toMatch(/transition-duration:\s*0\.01ms\s*!important/)
+    expect(tokensCss).not.toContain('prefers-reduced-motion')
+    expect(widgetCss).not.toContain('prefers-reduced-motion')
   })
 
   it('★ 探针同步：probe-widget-motto.cjs 验新关键帧与 reduced-motion 实测', () => {

@@ -20,7 +20,7 @@
  * ★ 弹性高亮（2026-12-23，学习 DawnUI 07·26 Elastic Tabs）：
  *   选中态白色底改为独立的 .seg-pill，由双边缘弹簧驱动（前沿硬、后沿软），
  *   切换时先拉伸跨过目标再收拢；选项文字与 aria/roving 语义完全不变。
- *   prefers-reduced-motion 下直接吸附，不启动 rAF。
+ *   窗口隐藏或失焦时直接吸附，不启动 rAF。
  */
 import React from 'react'
 import { useElasticHighlight } from '../../lib/useElasticHighlight'
@@ -55,11 +55,16 @@ export default function SegmentedControl<T extends string>({
   const { rootRef, pillRef, itemRefs: tabRefs } =
     useElasticHighlight<HTMLDivElement>(safeIndex, options.length)
 
+  const select = (index: number): void => {
+    tabRefs.current[index]?.focus({ preventScroll: true })
+    onChange(options[index].value)
+  }
+
   /** 方向键在选项间循环移动，并立即选中（原生 Tabs 的行为） */
   const move = (delta: number): void => {
     if (options.length === 0) return
     const next = (safeIndex + delta + options.length) % options.length
-    onChange(options[next].value)
+    select(next)
   }
 
   const handleKeyDown = (e: React.KeyboardEvent, index: number): void => {
@@ -76,11 +81,11 @@ export default function SegmentedControl<T extends string>({
         break
       case 'Home':
         e.preventDefault()
-        onChange(options[0].value)
+        select(0)
         break
       case 'End':
         e.preventDefault()
-        onChange(options[options.length - 1].value)
+        select(options.length - 1)
         break
       case 'Enter':
       case ' ':

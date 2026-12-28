@@ -526,7 +526,7 @@ async function main() {
     /--motto-hl-soft:\s*rgba\(123,\s*163,\s*220,\s*\.42\)/.test(v3Text)
   const hasBrandDeep = /--brand-deep:\s*#19315F/.test(v3Text)
   /* ★ V4.24 追加验货：过渡关键帧 / .wg-caret / 两态接线也必须落在产物里 ——
-     否则下面「动画命中 / reduced-motion 降级」两组判据量的就是旧样式。 */
+     否则下面「动画命中 / 系统偏好切换」两组判据量的就是旧样式。 */
   const hasCaretRule = /\.wg-caret\s*\{[^}]*display:\s*inline-block/.test(widgetText)
   const hasCaretFlip = /\.wg-collapsed \.wg-caret\s*\{[^}]*rotate\(180deg\)/.test(widgetText)
   const hasEnterKf = /@keyframes\s+wg-enter-(?:collapsed|expanded)\s*\{/.test(widgetText)
@@ -949,9 +949,9 @@ html, body {
         )
       }
 
-      // ---------- V4.24 过渡链路：静态角度 / 动画接线 / reduced-motion 降级 ----------
+      // ---------- V4.24 过渡链路：静态角度 / 动画接线 / 系统偏好切换 ----------
       // 为什么这组判据必须在探针里而不是只靠单测：单测钉的是**源码**，
-      // 动画是否真的命中 DOM、reduced-motion 是否真的把时长压没，只有
+      // 动画是否真的命中 DOM、系统偏好是否影响时长，只有
       // 在真实渲染环境里量 computed style 才知道。
       const evalIn = async (expression) => {
         const r = await cdp.send('Runtime.evaluate', { expression, returnByValue: true })
@@ -1122,11 +1122,7 @@ html, body {
         !!(reskin.restored && reskin.before && reskin.restored.mottoBg === reskin.before.mottoBg)
       )
 
-      // ③ reduced-motion 降级：全局规则（tokens.css）必须命中挂件文档 ——
-      //    把 animation-duration 压到 0.01ms；渲染层侧同步把 setTimeout 归零
-      //    （src/lib/widgetTransition.ts 的 switchExitDelay，由单测钉住）。
-      //    ★ 0.01ms 的 computed 值是 '1e-05s'（Chromium 统一换算成秒、科学计数），
-      //      不是字面 '0.01ms' —— 三种等价写法都认，关键是「被压没了」这个事实。
+      // ③ 系统要求减少动画时，挂件仍使用同一套入场时长。
       await cdp.send('Emulation.setEmulatedMedia', {
         media: '',
         features: [{ name: 'prefers-reduced-motion', value: 'reduce' }]
@@ -1139,9 +1135,9 @@ html, body {
         return JSON.stringify({ dur: cs.animationDuration, name: cs.animationName });
       })()`)
       await cdp.send('Emulation.setEmulatedMedia', { media: '', features: [] })
-      const reducedOk = ['1e-05s', '0.00001s', '0.01ms'].includes(reduced.dur)
+      const reducedOk = reduced.dur === '0.2s'
       check(
-        `V4.24：reduced-motion 下入场动画时长被压没（实测 ${reduced.dur}，动画名仍为 ${reduced.name}）`,
+        `V4.24：reduced-motion 下入场动画仍为 200ms（实测 ${reduced.dur}，动画名仍为 ${reduced.name}）`,
         reducedOk && reduced.name === 'wg-enter-collapsed'
       )
     }

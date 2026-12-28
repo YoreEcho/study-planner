@@ -519,6 +519,7 @@ html[data-theme="dark"] .sched-empty { color: var(--muted); }
 html[data-theme="dark"] .set-embed .MuiPaper-root { color: var(--ink); }
 
 /* ---------- 设置窗口 ---------- */
+html[data-theme="dark"] .settings-dialog .background-action[aria-pressed="true"] { color: var(--dm-on-accent); }
 html[data-theme="dark"] .settings-dialog.MuiDialog-paper {
   --set-surface: var(--dm-bg);
   --set-sidebar: color-mix(in srgb, var(--dm-bg) 88%, var(--dm-surface));
@@ -530,7 +531,7 @@ html[data-theme="dark"] .settings-dialog.MuiDialog-paper {
   border-color: var(--set-line);
   color: var(--ink);
 }
-html[data-theme="dark"] .settings-dialog .MuiDialogTitle-root {
+html[data-theme="dark"] .settings-dialog .set-toolbar {
   background: var(--set-sidebar);
   border-bottom-color: var(--set-hair);
   color: var(--ink);
@@ -583,8 +584,7 @@ html[data-theme="dark"] .settings-dialog .tip { color: var(--muted); }
 html[data-theme="dark"] .settings-dialog .set-embed .MuiInputBase-root { background: var(--set-card); }
 html[data-theme="dark"] .settings-dialog .set-embed legend > span { color: var(--muted); }
 
-/* 外观页配色 demo（.skin-demo）：浅色仍由组件内联 --brand* 预览各色卡；
-   深色下组件不再内联，统一继承 applyBrandTheme 的深色派生变量，玻璃/面与文字同步换深。 */
+/* 「跟随今日院校」的预览由组件按该院校生成深色变量。 */
 html[data-theme="dark"] .settings-dialog .skin-demo {
   border-color: var(--set-line);
 }

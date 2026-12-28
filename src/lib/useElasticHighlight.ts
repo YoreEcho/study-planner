@@ -3,7 +3,7 @@
  *
  * 供 .seg 家族共用：SegmentedControl（span 版）与 FrontierCard（button 版）。
  * 高亮块由独立的 .seg-pill 承载，前沿先跃、后沿跟随；rAF/ResizeObserver
- * 只改 DOM 样式，不触发 React 重渲染，prefers-reduced-motion 下直接吸附。
+ * 只改 DOM 样式，不触发 React 重渲染，失焦时直接吸附。
  */
 import { useCallback, useLayoutEffect, useRef } from 'react'
 import { ElasticHighlight } from './spring'
@@ -43,11 +43,7 @@ export function useElasticHighlight<T extends HTMLElement>(
     cancelAnimationFrame(rafRef.current)
     rafRef.current = 0
     // 首帧 / 窗口隐藏（Chromium 冻结 rAF）/ 减弱动效：直接就位，避免高亮与选中项错位
-    if (
-      first ||
-      document.hidden ||
-      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-    ) {
+    if (first || document.hidden || !document.hasFocus()) {
       apply(hl.snap(left, right))
       return
     }
@@ -66,6 +62,11 @@ export function useElasticHighlight<T extends HTMLElement>(
 
   useLayoutEffect(() => {
     animate()
+    const settle = (): void => {
+      if (rafRef.current) animate()
+    }
+    window.addEventListener('blur', settle)
+    document.addEventListener('visibilitychange', settle)
     const item = itemRefs.current[activeIndex]
     // 位于暂未显示的面板内的分段控件首帧 offsetWidth=0；面板显示后补一次就位
     const ro =
@@ -76,6 +77,8 @@ export function useElasticHighlight<T extends HTMLElement>(
         : null
     if (item && ro) ro.observe(item)
     return () => {
+      window.removeEventListener('blur', settle)
+      document.removeEventListener('visibilitychange', settle)
       ro?.disconnect()
       cancelAnimationFrame(rafRef.current)
       rafRef.current = 0

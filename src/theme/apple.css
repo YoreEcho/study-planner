@@ -163,7 +163,7 @@
  * ============================================================= */
 
 
-/* 无障碍：高对比度与减少动态效果沿用 v3.css / apple-design 的建议，
+/* 无障碍：高对比度沿用 v3.css / apple-design 的建议，
    这里只补深色玻璃在 prefers-contrast 下的边框强度。 */
 @media (prefers-contrast: more) {
   .card { border-width: 1px; }
@@ -413,6 +413,17 @@ html[data-reduce-transparency] .v3-titlebar {
  * ========================================================================== */
 
 .settings-dialog.MuiDialog-paper {
+  /* Dialog 管理键盘、焦点与遮罩。静态纸面避免每次换肤后重新插入 Paper 样式。 */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: calc(100% - 64px);
+  max-width: 1536px;
+  height: 88vh;
+  max-height: calc(100% - 64px);
+  margin: 32px;
+  color: var(--ink);
+  outline: none;
   --set-surface: #f2f2f7;
   --set-sidebar: #eaeaef;
   --set-card: #ffffff;
@@ -433,7 +444,7 @@ html[data-reduce-transparency] .v3-titlebar {
 }
 
 /* --- 工具栏：13px 窗口名 + 右侧「关闭」（替换原先浮在纸上的底部按钮条） --- */
-.settings-dialog .MuiDialogTitle-root {
+.settings-dialog .set-toolbar {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -447,8 +458,11 @@ html[data-reduce-transparency] .v3-titlebar {
   letter-spacing: 0.01em;
   color: var(--ink);
 }
-.settings-dialog .MuiDialogTitle-root .sp { flex: 1; }
-.settings-dialog .MuiDialogTitle-root .set-close {
+.settings-dialog .set-toolbar .sp { flex: 1; }
+.settings-dialog .set-toolbar .set-close {
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
   min-width: 0;
   height: 28px;
   padding: 0 12px;
@@ -458,7 +472,7 @@ html[data-reduce-transparency] .v3-titlebar {
   color: var(--brand);
   background: transparent;
 }
-.settings-dialog .MuiDialogTitle-root .set-close:hover {
+.settings-dialog .set-toolbar .set-close:hover {
   background: var(--brand-tint);
 }
 
@@ -595,10 +609,6 @@ html[data-reduce-transparency] .v3-titlebar {
    旧的后代选择器 .Mui-checked .MuiSwitch-track 永不命中，导致开/关两态轨道同灰。
    改用相邻兄弟选择器 + 命中选中态轨道。 */
 .settings-dialog .MuiSwitch-sizeSmall .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track { background: var(--brand); }
-@media (prefers-reduced-motion: reduce) {
-  .settings-dialog .MuiSwitch-sizeSmall .MuiSwitch-switchBase,
-  .settings-dialog .MuiSwitch-sizeSmall .MuiSwitch-thumb { transition: none; }
-}
 
 /* --- 底部说明：11px 注释行，不再是一条灰色横带 --- */
 .settings-dialog .statusbar {
@@ -849,7 +859,15 @@ html[data-reduce-transparency] .v3-titlebar {
   text-align: center;
   color: var(--muted);
 }
-.sched-empty-ic { color: var(--line-4); margin-bottom: 2px; }
+.sched-empty-ic {
+  color: var(--brand);
+  background: var(--brand-tint);
+  border-radius: 16px;
+  width: 56px;
+  height: 56px;
+  padding: 11px;
+  margin-bottom: 6px;
+}
 .sched-empty-title { font-size: var(--fs-lg); font-weight: 600; color: var(--ink); }
 .sched-empty-desc {
   margin: 0;
@@ -1663,3 +1681,203 @@ html[data-reduce-transparency] .v3-titlebar {
   font-size: 11.5px;
   line-height: 1.6;
 }
+
+/* 设置分区只过渡标题，切换时保留表单与滚动容器。 */
+.settings-dialog .content {
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+.settings-dialog .set-close:focus-visible,
+.settings-dialog .theme-choice:focus-visible,
+.settings-dialog [data-pane-nav] .nav-item:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+  box-shadow: none;
+}
+.settings-dialog [data-pane-header] h2 {
+  animation: settings-heading-in var(--dur-fast) var(--ease);
+}
+.settings-dialog [data-pane-nav] .nav-item {
+  transition: background-color var(--dur-fast) var(--ease);
+}
+@keyframes settings-heading-in {
+  from { opacity: .75; transform: translateY(2px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  .settings-dialog .set-nav { flex-basis: 176px; }
+  .settings-dialog .content { padding: 16px 18px 22px; }
+  .settings-dialog [data-pane-header] { margin-bottom: 12px; }
+}
+
+.settings-dialog [data-pane-header] {
+  max-width: 920px;
+  margin-inline: auto;
+}
+@media (min-width: 1440px) {
+  .settings-dialog [data-pane-header] { max-width: 980px; }
+}
+
+/* 背景控件使用静态样式，避免首次切换主题时动态插入按钮规则。 */
+.settings-dialog .background-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 64px;
+  min-height: 30px;
+  padding: 3px 9px;
+  gap: 4px;
+  font: inherit;
+  font-size: var(--fs-base);
+  font-weight: 500;
+  color: var(--brand);
+  border: 1px solid color-mix(in srgb, currentColor 50%, transparent);
+  border-radius: 7px;
+  background: transparent;
+  cursor: pointer;
+}
+.settings-dialog .background-action.plain { border-color: transparent; }
+.settings-dialog .background-action:hover:enabled { background: var(--brand-tint); }
+.settings-dialog .background-action[aria-pressed="true"] {
+  background: var(--brand);
+  color: white;
+  border-color: transparent;
+}
+.settings-dialog .background-action:disabled { cursor: default; opacity: .55; }
+.settings-dialog .background-action:focus-visible { box-shadow: var(--focus-ring); }
+
+/* 反馈只移动图标或按钮本身，不改变布局，也不等待动画结束再执行操作。 */
+.settings-trigger svg {
+  transition: transform 160ms var(--ease);
+}
+.settings-trigger:is(:hover, :focus-visible) svg { transform: rotate(24deg); }
+.settings-trigger:active svg { transform: rotate(32deg) scale(.9); }
+
+.settings-dialog .set-nav .nav-item.active .ic,
+.settings-dialog .theme-choice[aria-checked="true"] .tp-dot {
+  animation: settings-select 180ms var(--ease);
+}
+.settings-dialog :is(.background-action, .set-close, .btn-add),
+.settings-dialog .theme-choice .tp-card {
+  transition: transform var(--dur-fast) var(--ease);
+}
+.settings-dialog .theme-choice:is(:hover, :focus-visible) .tp-card {
+  transform: translateY(-2px);
+}
+.settings-dialog .theme-choice:active .tp-card,
+.settings-dialog :is(.background-action, .set-close, .btn-add):enabled:active {
+  transform: scale(.96);
+  transition-duration: 70ms;
+}
+@keyframes settings-select {
+  from { transform: scale(.88); }
+  60% { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+
+/* 操作条、空状态和格言区共用短按反馈。 */
+.action-bar .btn { gap: 6px; min-height: 32px; }
+.action-bar .btn svg { font-size: 16px; }
+.action-bar .btn.primary svg { font-size: 18px; }
+.action-bar .btn:not(.primary) svg { color: var(--muted); }
+.action-bar .btn:not(.primary):hover svg { color: var(--brand); }
+.action-bar .btn,
+.sched-empty-actions .btn,
+.hero .hq-btn,
+.settings-dialog .sw-card {
+  transition: transform var(--dur-fast) var(--ease),
+    background-color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+:is(.action-bar, .sched-empty-actions) .btn:enabled:is(:hover, :focus-visible),
+.hero .hq-btn:is(:hover, :focus-visible),
+.settings-dialog .sw-card:is(:hover, :focus-visible) {
+  transform: translateY(-1px);
+}
+:is(.action-bar, .sched-empty-actions) .btn:enabled:active,
+.hero .hq-btn:enabled:active,
+.settings-dialog .sw-card:active {
+  transform: scale(.97);
+  transition-duration: 70ms;
+}
+.hero .hq-btn { min-height: 28px; font-size: var(--fs-sm); }
+.hero .hq-btn span { font-size: 15px; line-height: 1; transition: transform 180ms var(--ease); }
+.hero .hq-btn[aria-pressed="true"] span { animation: settings-select 180ms var(--ease); }
+.hero .hq-btn:last-child:is(:hover, :focus-visible) span { transform: rotate(55deg); }
+.hero .hq-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.hero .hq-text { animation: quote-arrive 180ms var(--ease); }
+@keyframes quote-arrive {
+  from { opacity: .65; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 导航选中态增加形状提示，不只依赖颜色。 */
+.settings-dialog .set-nav .nav-item { position: relative; }
+.settings-dialog .set-nav .nav-item.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 3px;
+  height: 16px;
+  border-radius: 3px;
+  background: currentColor;
+  animation: nav-indicator-in 140ms var(--ease);
+}
+@keyframes nav-indicator-in {
+  from { transform: scaleY(.35); opacity: .5; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+
+/* 单选项覆盖整行，色卡和添加按钮独立命中，避免一次选择重复写入。 */
+.settings-dialog #page-skin .opt { position: relative; }
+.settings-dialog .palette-mode {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+.settings-dialog .opt:has(.palette-mode:focus-visible),
+.settings-dialog .sw-card:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+.settings-dialog .swatches :is(.sw-card, .btn-add) {
+  position: relative;
+  z-index: 2;
+}
+.settings-dialog .sw-card {
+  text-align: left;
+  font-family: inherit;
+  color: var(--ink);
+}
+.settings-dialog .sw-card :is(.nm, .hex) {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.settings-dialog .sw-card.sel::after {
+  content: "✓";
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 21px;
+  line-height: 21px;
+  text-align: center;
+  border-radius: 50%;
+  background: var(--set-card);
+  color: var(--ink);
+  font-weight: 700;
+  animation: settings-select 180ms var(--ease);
+}
+
+.settings-dialog .settings-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+.settings-loading { margin: auto; padding: 24px; }

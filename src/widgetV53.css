@@ -995,6 +995,7 @@ body,
 
 /* ── 折叠态（320×94） ── */
 .w53.w53-collapsed {
+  animation: w53-rail-enter var(--dur-fast, 120ms) var(--ease, ease-out);
   width: 320px;
   height: 94px;
   padding: 12px 14px 11px 18px;
@@ -1319,15 +1320,6 @@ body,
 }
 
 /* ── 无障碍 / 降级 ── */
-@media (prefers-reduced-motion: reduce) {
-  .w53 *,
-  .w53-rail *,
-  .w53-card,
-  .w53-rail {
-    transition: none !important;
-    animation: none !important;
-  }
-}
 
 @media (prefers-reduced-transparency: reduce) {
   .w53-card,
