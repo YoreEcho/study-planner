@@ -220,4 +220,4 @@ study-planner/
 - 主项目与 `uni-image-cropper/` 均采用 [MIT License](LICENSE)。
 - 内置的院校、专业、节假日、榜单与前沿动态数据来源于公开渠道，仅供个人学习与研究用途，版权归原权利人所有；如需商业使用或再分发，请先自行核实授权（逐项记录见 [`docs/data-provenance.md`](docs/data-provenance.md)）。如有异议，请通过仓库 Issue 联系维护者处理。
 - 感谢开源社区：Electron、React、MUI、Vite、esbuild、mammoth、PDF.js、SheetJS、Tesseract.js、Playwright、Vitest 等。
-- 应用内的打赏弹窗为兼容旧安装流程保留；公开仓库版本使用中性占位图，不收录个人收款码。欢迎通过 Star、Issue 与 PR 支持项目。
+- 如果学习计划助手对你有帮助，欢迎给仓库点 Star、提交 Issue 或贡献代码。也可以在应用的「设置 → 关于 → 支持作者」中用微信扫码打赏，或直接查看[微信收款码](src/assets/donate-qr.jpg)。打赏完全自愿，金额随意，不影响任何功能。
