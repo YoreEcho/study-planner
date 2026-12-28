@@ -124,19 +124,21 @@ const UniversityHeroCard: React.FC<UniversityHeroCardProps> = ({
   const quoteCol = hasQuote ? (
     <Box className="hero-quote-col">
       <Box className="hq-mark">❝</Box>
-      <Box className="hq-text">{quoteText}</Box>
+      <Box key={quoteText} className="hq-text">{quoteText}</Box>
       {quoteAuthor && quoteAuthor.trim() ? <Box className="hq-author">—— {quoteAuthor}</Box> : null}
       <Box className="hq-ops">
         <button
           type="button"
           className={`hq-btn${isFavorite ? ' on' : ''}`}
+          aria-pressed={!!isFavorite}
           title={isFavorite ? '取消收藏这条格言' : '收藏这条格言'}
           onClick={() => onToggleFavorite?.()}
         >
-          {isFavorite ? '★ 已收藏' : '☆ 收藏'}
+          <span aria-hidden="true">{isFavorite ? '★' : '☆'}</span>
+          {isFavorite ? '已收藏' : '收藏'}
         </button>
         <button type="button" className="hq-btn" title="换一条格言" onClick={() => onNextQuote?.()}>
-          ↻ 换一条
+          <span aria-hidden="true">↻</span>换一条
         </button>
       </Box>
     </Box>

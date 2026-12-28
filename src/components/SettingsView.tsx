@@ -76,6 +76,7 @@ import {
 import { quotes } from '../data/quotes'
 import { universityAbbr } from '../data/universityAbbr'
 import { resolveBrand } from '../lib/brand'
+import { deriveDarkPalette } from '../theme/darkPalette'
 import type { ResolvedTheme } from '../lib/themeMode'
 import { buildSchoolOptions } from '../lib/schoolOptions'
 import {
@@ -359,6 +360,33 @@ const SettingsView: React.FC<SettingsViewProps> = ({
   // ===== 当前页签 =====
   // ★ V4.11：初值取 initialTab（挂件 ⚙ 用它落在「常规」页）
   const [tab, setTab] = useState<SettingsTab>(initialTab)
+  // 首次进入才挂载分区，返回时保留尚未保存的表单和子组件状态。
+  const [visited, setVisited] = useState(() => new Set<SettingsTab>([initialTab]))
+  // 每次绘制后只追加下一组，按顺序保留已挂载的控件和键盘焦点。
+  const [groups, setGroups] = useState({ general: 0, appearance: 1 })
+  useEffect(() => {
+    if (tab !== 'general' && tab !== 'appearance') return
+    const limit = tab === 'general' ? 2 : 7
+    if (groups[tab] >= limit) return
+    let timer: number | undefined
+    const frame = requestAnimationFrame(() => {
+      timer = window.setTimeout(() => {
+        React.startTransition(() => setGroups(prev => ({ ...prev, [tab]: Math.min(limit, prev[tab] + 1) })))
+      }, 0)
+    })
+    return () => {
+      cancelAnimationFrame(frame)
+      clearTimeout(timer)
+    }
+  }, [tab, groups])
+  const selectTab = (next: SettingsTab): void => {
+    // 在面板 DOM 变更前复位，避免提交时同步计算新面板布局。
+    if (next !== tab && paneRef.current) paneRef.current.scrollTop = 0
+    React.startTransition(() => {
+      if (!visited.has(next)) setVisited(previous => new Set(previous).add(next))
+      setTab(next)
+    })
+  }
 
   /**
    * 系统层面的「减少透明 / 高对比」实时状态。
@@ -389,6 +417,8 @@ const SettingsView: React.FC<SettingsViewProps> = ({
       mqForced.removeEventListener('change', sync)
     }
   }, [])
+
+  const paneRef = useRef<HTMLDivElement>(null)
 
   // ===== 打赏对话框（V4.27）=====
   // gen 页签「支持作者」卡片的入口态；安装首启弹窗走 App.tsx，两边共用同一个组件
@@ -527,6 +557,10 @@ const SettingsView: React.FC<SettingsViewProps> = ({
   const loadUiPrefs = useCallback(async (): Promise<void> => {
     try {
       const prefs = await uiGetPrefs()
+      const savedCard = prefs.fixedColor
+      if (savedCard) {
+        setColorCards(cards => cards.some(c => c.hex === savedCard.hex) ? cards : [...cards, savedCard])
+      }
       setUiPrefs(prefs)
       lastPrefsRef.current = prefs
     } catch (err) {
@@ -1108,16 +1142,21 @@ const SettingsView: React.FC<SettingsViewProps> = ({
 
   // ---------------------------------------------------------------- 外观页：配色方案
 
-  /** 当前生效的预览配色（follow → 今日院校派生色；fixed → 手选色卡） */
-  const skinPreview = useMemo(() => {
-    const card = uiPrefs?.fixedColor ?? null
-    if (uiPrefs?.colorMode === 'fixed' && card) {
-      return { hex: card.hex, deep: card.deep, c2: card.c2, tint: card.tint }
-    }
-    const rb = resolveBrand(todayUniversity?.brand ?? null)
-    // secondary 对应设计稿的「辅助色」位置（大面积第二色），accent 为官方辅助色
-    return { hex: rb.primary, deep: rb.deep, c2: rb.secondary, tint: rb.tint, accent: rb.accent }
-  }, [uiPrefs?.colorMode, uiPrefs?.fixedColor, todayUniversity])
+  // 预览的是「跟随今日院校」，不能被当前选中的固定色覆盖。
+  const schoolPreview = useMemo(() => {
+    const brand = resolveBrand(todayUniversity?.brand ?? null)
+    const dark = resolvedTheme === 'dark' ? deriveDarkPalette(brand) : null
+    return {
+      '--brand': dark?.accent ?? brand.primary,
+      '--brand-2': dark?.accent2 ?? brand.secondary,
+      '--brand-deep': dark?.deep ?? brand.deep,
+      '--brand-tint': dark?.tint ?? brand.tint,
+      '--brand-on-tint': dark?.onTint ?? brand.deep,
+      '--dm-deep': dark?.deep,
+      '--dm-titlebar': dark?.titlebar,
+      '--dm-surface': dark?.surface
+    } as React.CSSProperties
+  }, [resolvedTheme, todayUniversity])
 
   const todayName = todayUniversity?.name ?? '—'
   const todayMotto = todayUniversity?.motto || todayUniversity?.schoolCulture || ''
@@ -1334,6 +1373,23 @@ const SettingsView: React.FC<SettingsViewProps> = ({
     { key: 'about', icon: <InfoOutlinedIcon fontSize="small" />, label: '关于', group: 'system' }
   ]
 
+  const navigate = (event: React.KeyboardEvent<HTMLElement>): void => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+    const buttons = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('button:not(:disabled)'))
+    const index = buttons.indexOf(event.target as HTMLButtonElement)
+    if (index < 0) return
+    const targets: Record<string, number> = {
+      Home: 0, End: buttons.length - 1,
+      ArrowUp: index - 1, ArrowLeft: index - 1,
+      ArrowDown: index + 1, ArrowRight: index + 1
+    }
+    if (!Object.hasOwn(targets, event.key)) return
+    event.preventDefault()
+    const target = buttons[(targets[event.key] + buttons.length) % buttons.length]
+    target.focus()
+    if (target.getAttribute('role') === 'radio') target.click()
+  }
+
   /** 按 group 渲染导航，分组标题简短（sidebars.md：两级以内、标题简洁） */
   const navGroups: { key: 'customize' | 'content' | 'system'; label: string }[] = [
     { key: 'customize', label: '个性化' },
@@ -1345,7 +1401,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
     <div className="v3-settings">
       <div className="set-body">
         {/* ===================== 左侧导航 ===================== */}
-        <nav className="set-nav" data-pane-nav>
+        <nav className="set-nav" data-pane-nav aria-label="设置分区" onKeyDown={navigate}>
           {navGroups.map((g) => (
             <React.Fragment key={g.key}>
               <div className="grp">{g.label}</div>
@@ -1360,7 +1416,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                     className={`nav-item${tab === item.key ? ' active' : ''}`}
                     aria-current={tab === item.key ? 'page' : undefined}
                     data-tab={item.key}
-                    onClick={() => setTab(item.key)}
+                    onClick={() => selectTab(item.key)}
                   >
                     <span className="ic">{item.icon}</span>
                     {item.label}
@@ -1378,20 +1434,21 @@ const SettingsView: React.FC<SettingsViewProps> = ({
         </nav>
 
         {/* ===================== 右侧内容 ===================== */}
-        <div className="content" data-pane-content data-active={tab}>
+        <div ref={paneRef} className="content" data-pane-content data-active={tab}>
           {/* 统一分区标题：随 pane 变化；原来的三个 .page-hd 由 CSS 隐藏，避免三处标题并存 */}
           <div className="page-hd" data-pane-header>
-            <h2>{PANE_META[tab]}</h2>
+            <h2 key={tab} aria-live="polite">{PANE_META[tab]}</h2>
           </div>
 
           {/* ========================= 外观 ========================= */}
           <div className={`page${tab === 'appearance' ? ' active' : ''}`} id="page-skin" data-pane="appearance">
+            {visited.has('appearance') && <>
             {/* ---------- 显示模式（浅色 / 深色 / 跟随系统） ---------- */}
             <div className="sec" id="sec-theme-mode">
               <div className="sec-t">
                 <span>显示模式</span>
               </div>
-              <div className="theme-mode-row" role="radiogroup" aria-label="显示模式">
+              <div className="theme-mode-row" role="radiogroup" aria-label="显示模式" onKeyDown={navigate}>
                 {([
                   { value: 'light' as const, label: '浅色', hint: '明亮清爽' },
                   { value: 'dark' as const, label: '深色', hint: '夜间护眼' },
@@ -1405,6 +1462,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                       className={`theme-choice${selected ? ' sel' : ''}`}
                       role="radio"
                       aria-checked={selected}
+                      tabIndex={selected ? 0 : -1}
                       data-theme-choice={item.value}
                       onClick={() => void saveUiPrefs({ themeMode: item.value })}
                     >
@@ -1425,6 +1483,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
             </div>
 
             {/* ---------- 主题配色 ---------- */}
+            {groups.appearance >= 2 && (
             <div className="sec">
               <div className="sec-t">
                 <span>主题配色</span>
@@ -1434,42 +1493,29 @@ const SettingsView: React.FC<SettingsViewProps> = ({
               <div
                 className={`opt${uiPrefs?.colorMode !== 'fixed' ? ' sel' : ''}`}
                 id="opt-follow"
-                role="radio"
-                aria-checked={uiPrefs?.colorMode !== 'fixed'}
-                tabIndex={0}
-                onClick={() => void handlePickColorMode('follow')}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault()
-                    void handlePickColorMode('follow')
-                  }
-                }}
               >
+                <input
+                  className="palette-mode"
+                  type="radio"
+                  name="palette-mode"
+                  aria-label="跟随今日院校标准色"
+                  checked={uiPrefs?.colorMode !== 'fixed'}
+                  onChange={() => void handlePickColorMode('follow')}
+                />
                 <span className="radio" />
                 <div className="body">
                   <div className="tt">
-                    {uiPrefs?.colorMode !== 'fixed' ? '⦿' : '○'} 跟随今日院校标准色
+                    跟随今日院校标准色
                   </div>
                   {/* 局部预览：内联 --brand* 只作用于本 demo 块（全局注入归 T04） */}
-                  <div
-                    className="skin-demo"
-                    style={
-                      resolvedTheme === 'dark'
-                        ? undefined
-                        : ({
-                            '--brand': skinPreview.hex,
-                            '--brand-deep': skinPreview.deep,
-                            '--brand-2': skinPreview.c2,
-                            '--brand-tint': skinPreview.tint
-                          } as React.CSSProperties)
-                    }
-                  >
+                  <div className="skin-demo" style={schoolPreview}>
                     <div className="l">
                       <div className="n">{todayName}</div>
                       <div className="m">{todayMotto}</div>
                       <div className="en">{todayEnName}</div>
                     </div>
                     <div className="r">
+                      {groups.appearance >= 3 && <>
                       <div className="row">
                         <span className="chip">学科评估 {levelText(todayUniversity?.disciplineLevel ?? null)}</span>
                         {todayUniversity?.ruanke && !todayUniversity.ruanke.notRanked && todayUniversity.ruanke.rank != null && (
@@ -1484,29 +1530,29 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                         <b style={{ color: 'var(--brand)' }}>90 天</b>
                         <span style={{ color: 'var(--brand-2)' }}>链接色 ↗</span>
                       </div>
+                      </>}
                     </div>
                   </div>
                 </div>
               </div>
 
               {/* 固定色 */}
+              {groups.appearance >= 4 && (
               <div
                 className={`opt${uiPrefs?.colorMode === 'fixed' ? ' sel' : ''}`}
                 id="opt-fixed"
-                role="radio"
-                aria-checked={uiPrefs?.colorMode === 'fixed'}
-                tabIndex={0}
-                onClick={() => void handlePickColorMode('fixed')}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault()
-                    void handlePickColorMode('fixed')
-                  }
-                }}
               >
+                <input
+                  className="palette-mode"
+                  type="radio"
+                  name="palette-mode"
+                  aria-label="固定色"
+                  checked={uiPrefs?.colorMode === 'fixed'}
+                  onChange={() => void handlePickColorMode('fixed')}
+                />
                 <span className="radio" />
                 <div className="body">
-                  <div className="tt">{uiPrefs?.colorMode === 'fixed' ? '⦿' : '○'} 固定色（可读性保底）</div>
+                  <div className="tt">固定色（可读性保底）</div>
                   <div className="swatches">
                     {colorCards.map((card) => {
                       // ★ 选中判定提到 map 回调内：原先内联在模板字符串里，
@@ -1514,11 +1560,10 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                       const isSel =
                         uiPrefs?.colorMode === 'fixed' && uiPrefs?.fixedColor?.hex === card.hex
                       return (
-                      <div
+                      <button
+                        type="button"
                         key={`${card.hex}-${card.name}`}
                         className={`sw-card${isSel ? ' sel' : ''}`}
-                        role="button"
-                        tabIndex={0}
                         aria-pressed={isSel}
                         data-hex={card.hex}
                         // ★ 选中态外圈注入 --sw-sel = 该色卡自身主色。
@@ -1532,20 +1577,14 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                           isSel ? ({ '--sw-sel': card.hex } as React.CSSProperties) : undefined
                         }
                         onClick={() => void handlePickColorCard(card)}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter' || e.key === ' ') {
-                            e.preventDefault()
-                            void handlePickColorCard(card)
-                          }
-                        }}
                       >
-                        <div className="bar">
+                        <span className="bar">
                           <i style={{ background: card.hex }} />
                           <i style={{ background: card.c2 }} />
-                        </div>
-                        <div className="nm">{card.name}</div>
-                        <div className="hex">{card.hex}</div>
-                      </div>
+                        </span>
+                        <span className="nm">{card.name}</span>
+                        <span className="hex">{card.hex}</span>
+                      </button>
                       )
                     })}
                     <button className="btn-add" type="button" onClick={() => void handleAddCurrentColor()}>
@@ -1554,9 +1593,11 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                   </div>
                 </div>
               </div>
+              )}
             </div>
-
+            )}
             {/* ---------- 卡片与背景 ---------- */}
+            {groups.appearance >= 5 && (
             <div className="sec">
               <div className="sec-t">
                 <span>卡片与背景</span>
@@ -1657,6 +1698,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                   不是另写一套演示样式。作用有二：
                     ① 无背景图时（卡片背后是纯色，模糊本就没有可观察内容）也能看出材质差异；
                     ② 系统降级生效时，这里同样变成实底 —— 预览与主界面永远说同一句话。 */}
+              {groups.appearance >= 6 && <>
               <div className="mat-preview" data-state={reduceActive ? 'solid' : 'glass'}>
                 <div className="mat-preview-scene" aria-hidden="true">
                   <span className="p1" />
@@ -1672,9 +1714,12 @@ const SettingsView: React.FC<SettingsViewProps> = ({
               <div className="mat-preview-cap">
                 材质预览{reduceActive ? ' · 当前为实底' : ''}
               </div>
+              </>}
             </div>
 
+            )}
             {/* ---------- 背景图 ---------- */}
+            {groups.appearance >= 7 && (
             <div className="sec">
               <div className="sec-t">
                 <span>背景图</span>
@@ -1701,17 +1746,16 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                     </span>
                   </span>
                   <span className="ctl">
-                    <Button size="small" variant="outlined" onClick={() => void handleImportImage()}>
+                    <button type="button" className="background-action" onClick={() => void handleImportImage()}>
                       上传本地图片…
-                    </Button>
-                    <Button
-                      size="small"
-                      variant="text"
+                    </button>
+                    <button type="button"
+                      className="background-action plain"
                       disabled={!uiPrefs?.customBgPath}
                       onClick={() => void handleResetBgImage()}
                     >
                       恢复默认
-                    </Button>
+                    </button>
                   </span>
                 </div>
                 <div className="hr" />
@@ -1734,15 +1778,15 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                   </span>
                   <span className="ctl">
                     {CAROUSEL_INTERVAL_OPTIONS.map((opt) => (
-                      <Button
+                      <button type="button"
                         key={opt.value}
-                        size="small"
-                        variant={(uiPrefs?.bgCarouselSeconds ?? 60) === opt.value ? 'contained' : 'outlined'}
+                        className="background-action"
+                        aria-pressed={(uiPrefs?.bgCarouselSeconds ?? 60) === opt.value}
                         disabled={!(uiPrefs?.bgAutoCarousel ?? false)}
                         onClick={() => void saveUiPrefs({ bgCarouselSeconds: opt.value })}
                       >
                         {opt.label}
-                      </Button>
+                      </button>
                     ))}
                   </span>
                 </div>
@@ -1756,31 +1800,31 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                     ) : null}
                   </span>
                   <span className="ctl">
-                    <Button
-                      size="small"
-                      variant="outlined"
-                      startIcon={<PlayArrowIcon />}
+                    <button type="button"
+                      className="background-action"
                       disabled={cropperBusy}
                       onClick={() => void handleLaunchCropper()}
                     >
-                      启动裁切工具
-                    </Button>
-                    <Button
-                      size="small"
-                      variant="text"
+                      <PlayArrowIcon fontSize="small" />启动裁切工具
+                    </button>
+                    <button type="button"
+                      className="background-action plain"
                       disabled={cropperBusy}
                       onClick={() => void handlePickCropperPath()}
                     >
                       指定目录…
-                    </Button>
+                    </button>
                   </span>
                 </div>
               </div>
             </div>
+            )}
+            </>}
           </div>
 
           {/* ========================= 院校库 ========================= */}
           <div className={`page${tab === 'university' ? ' active' : ''}`} id="page-lib" data-pane="university">
+            {visited.has('university') && <>
             {/* ---------- 当前专业（V4：切专业 → 院校库 / 前沿方向 / 配色一起换，课表与计划不受影响） ---------- */}
             <div className="sec" id="sec-discipline">
               <div className="sec-t">
@@ -1961,11 +2005,13 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 <b>{visibleUniversities.length}</b> 所）
               </span>
             </div>
+            </>}
           </div>
 
           {/* ========================= 常规 ========================= */}
           <div className={`page${GEN_PANES.includes(tab) ? ' active' : ''}`} id="page-gen" data-pane="gen">
             {/* ---------- 启动与常驻 ---------- */}
+            {groups.general >= 1 && (
             <div className="sec" data-pane="general">
               <div className="sec-t">
                 <span>启动与常驻</span>
@@ -1989,11 +2035,13 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 </div>
               </div>
             </div>
+            )}
 
             {/* ---------- 桌面挂件（V4.1 阶段 4） ---------- */}
             {/* ★ id="sec-widget"：挂件头部 ⚙ 跳转的滚动锚点（V4.11）。
                做法照抄下方 #sec-discipline 的既有约定，不另立一套机制。
                滚动容器是 .content（v3.css 的 overflow:auto），见 tab/section 的 useEffect。 */}
+            {visited.has('widget') && (
             <div className="sec" id="sec-widget" data-pane="widget">
               <div className="sec-t">
                 <span>显示</span>
@@ -2072,8 +2120,10 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 </div>
               </div>
             </div>
+            )}
 
             {/* ---------- 院校数据更新 ---------- */}
+            {visited.has('data') && (
             <div className="sec" data-pane="data">
               <div className="sec-t">
                 <span>院校数据更新</span>
@@ -2111,11 +2161,13 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 </div>
               </div>
             </div>
+            )}
 
             {/* ---------- 在线更新（前沿数据源 / 频率） ---------- */}
-            <OnlineUpdateSettings onSnackbar={onSnackbar} section="frontier" />
+            {visited.has('data') && <OnlineUpdateSettings onSnackbar={onSnackbar} section="frontier" />}
 
             {/* ---------- 所在学校（P0-①：校级假日层按校名生效） ---------- */}
+            {visited.has('calendar') && (
             <div className="sec" data-pane="calendar">
               <div className="sec-t">
                 <span>所在学校</span>
@@ -2136,8 +2188,10 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 </div>
               </div>
             </div>
+            )}
 
             {/* ---------- 提醒 ---------- */}
+            {groups.general >= 2 && (
             <div className="sec" data-pane="general">
               <div className="sec-t">
                 <span>提醒</span>
@@ -2196,8 +2250,10 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 </div>
               </div>
             </div>
+            )}
 
             {/* ---------- 学期设置（自院校库页迁入，避免两处维护） ---------- */}
+            {visited.has('calendar') && (
             <div className="sec" data-pane="calendar">
               <div className="sec-t">
                 <span>学期设置</span>
@@ -2206,8 +2262,10 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 <TermSettingsPanel defaultTerm={termSettings} onSnackbar={onSnackbar} onSave={onRefresh} />
               </div>
             </div>
+            )}
 
             {/* ---------- 节假日与校历（V4 新增） ---------- */}
+            {visited.has('calendar') && (
             <div className="sec" data-pane="calendar">
               <div className="sec-t">
                 <span>节假日与校历</span>
@@ -2388,8 +2446,10 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 </div>
               </div>
             </div>
+            )}
 
             {/* ---------- 节次映射（保留原功能） ---------- */}
+            {visited.has('calendar') && (
             <div className="sec" data-pane="calendar">
               <div className="sec-t">
                 <span>节次-时间映射</span>
@@ -2472,11 +2532,13 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 </Box>
               </div>
             </div>
+            )}
 
             {/* ---------- 应用更新（GitHub Release） ---------- */}
-            <OnlineUpdateSettings onSnackbar={onSnackbar} section="app" />
+            {visited.has('about') && <OnlineUpdateSettings onSnackbar={onSnackbar} section="app" />}
 
             {/* ---------- 数据（保留） ---------- */}
+            {visited.has('data') && (
             <div className="sec" data-pane="data">
               <div className="sec-t">
                 <span>数据</span>
@@ -2515,8 +2577,10 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 </div>
               </div>
             </div>
+            )}
 
             {/* ---------- 格言收藏（保留） ---------- */}
+            {visited.has('about') && (
             <div className="sec" data-pane="about">
               <div className="sec-t">
                 <span>格言收藏</span>
@@ -2557,12 +2621,16 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 )}
               </div>
             </div>
+            )}
 
+            {visited.has('about') && (
             <div data-pane="about">
               <Divider sx={{ my: 1.5 }} />
             </div>
+            )}
 
             {/* ---------- 支持作者（打赏，V4.27） ---------- */}
+            {visited.has('about') && (
             <div className="sec" id="sec-donate" data-pane="about">
               <div className="sec-t">
                 <span>支持作者</span>
@@ -2585,6 +2653,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                 </div>
               </div>
             </div>
+            )}
 
           </div>
         </div>

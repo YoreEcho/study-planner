@@ -27,6 +27,8 @@ import SystemUpdateAltIcon from '@mui/icons-material/SystemUpdateAlt'
 import DarkModeOutlinedIcon from '@mui/icons-material/DarkModeOutlined'
 import LightModeOutlinedIcon from '@mui/icons-material/LightModeOutlined'
 import AddIcon from '@mui/icons-material/Add'
+import CalendarIcon from '@mui/icons-material/CalendarMonthOutlined'
+import DocumentIcon from '@mui/icons-material/DescriptionOutlined'
 import type {
   CourseEntry,
   Discipline,
@@ -176,7 +178,28 @@ function todayCountText(courseCount: number, planCount: number): string {
   return parts.join(' · ')
 }
 
-const SettingsView = React.lazy(() => import('./components/SettingsView'))
+type SettingsComponent = typeof import('./components/SettingsView').default
+
+// 让弹窗先完成挂载和焦点管理，模块返回时只更新内容区。重新打开可重试。
+function SettingsContent(props: React.ComponentProps<SettingsComponent>) {
+  const [View, setView] = useState<SettingsComponent | null>(null)
+  const [failed, setFailed] = useState(false)
+  useEffect(() => {
+    let active = true
+    void import('./components/SettingsView')
+      .then(module => {
+        if (active) React.startTransition(() => setView(() => module.default))
+      })
+      .catch(() => { if (active) setFailed(true) })
+    return () => { active = false }
+  }, [])
+  if (View) return <View {...props} />
+  return (
+    <Box sx={{ m: 'auto', p: 3 }} role={failed ? 'alert' : 'status'}>
+      {failed ? '设置加载失败，请关闭后重新打开。' : '正在加载设置…'}
+    </Box>
+  )
+}
 
 const App: React.FC = () => {
   // 在线更新服务（主进程推送状态）：仅用于前沿数据展示与应用更新提示，离线时保持原有回退。
@@ -1052,7 +1075,7 @@ const App: React.FC = () => {
                 <DarkModeOutlinedIcon fontSize="small" />
               )}
             </IconButton>
-            <IconButton className="tb-btn" color="inherit" title="设置" onClick={() => setSettingsOpen(true)}>
+            <IconButton className="tb-btn settings-trigger" color="inherit" title="设置" onClick={() => React.startTransition(() => setSettingsOpen(true))}>
               <SettingsIcon fontSize="small" />
             </IconButton>
             <WindowControls
@@ -1092,13 +1115,13 @@ const App: React.FC = () => {
         {/* ===== 方案 B：统一操作条（集中所有创建/导入入口；左栏头只留分段切换） ===== */}
         <Box className="action-bar">
           <button className="btn primary" onClick={openNewEntry}>
-            ＋ 新建计划
+            <AddIcon />新建计划
           </button>
           <button className="btn" onClick={() => setImportScheduleOpen(true)}>
-            导入课表
+            <CalendarIcon />导入课表
           </button>
           <button className="btn" onClick={() => setImportDocOpen(true)}>
-            导入日程…
+            <DocumentIcon />导入日程…
           </button>
         </Box>
 
@@ -1336,19 +1359,21 @@ const App: React.FC = () => {
         {/* ===== Dialog 挂载：设置 ===== */}
         <Dialog
           open={settingsOpen}
+          transitionDuration={{ enter: 160, exit: 120 }}
           onClose={() => setSettingsOpen(false)}
           maxWidth="xl"
           fullWidth
-          slotProps={{ paper: { className: 'settings-dialog', sx: { height: '88vh' } } }}
+          slots={{ paper: 'div' }}
+          slotProps={{ paper: { className: 'settings-dialog' } }}
         >
           {/* 工具栏（macOS 设置窗口形态）：13px 窗口名 + 右侧「关闭」；
               原先底部 DialogActions 的蓝字按钮浮在半透明纸上，是「不好看」的主要来源之一。 */}
           <DialogTitle className="set-toolbar">
             <span className="tt">设置</span>
             <span className="sp" />
-            <Button size="small" className="set-close" onClick={() => setSettingsOpen(false)}>
+            <button type="button" className="set-close" onClick={() => setSettingsOpen(false)}>
               关闭
-            </Button>
+            </button>
           </DialogTitle>
           {/* ★★ Paper 高度只给到 Dialog 一层，DialogContent 内还有一层内容区。
               这层必须 display:flex + flexDirection:column，否则子元素 .v3-settings
@@ -1356,8 +1381,7 @@ const App: React.FC = () => {
               同时关掉 DialogContent 自带的 overflow:auto —— 滚动已由
               .v3-settings 内部各页签负责，外层再滚会出现双滚动条。 */}
           <DialogContent sx={{ p: 0, display: 'flex', flexDirection: 'column', minHeight: 0, overflow: 'hidden' }}>
-            <React.Suspense fallback={<span role="status">正在加载设置…</span>}>
-              <SettingsView
+            <SettingsContent
               settings={settings}
               onRefresh={refreshAll}
               onSnackbar={showSnackbar}
@@ -1366,8 +1390,7 @@ const App: React.FC = () => {
               resolvedTheme={resolvedTheme}
               // 设置页内改「卡片不透明度 / 毛玻璃模糊强度」→ 立刻回传，无需关窗即生效
               onUiPrefsSaved={setUiPrefs}
-              />
-            </React.Suspense>
+            />
           </DialogContent>
         </Dialog>
 

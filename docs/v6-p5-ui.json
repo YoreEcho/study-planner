@@ -1,0 +1,329 @@
+{
+  "p5-1": [
+    {
+      "rate": 1,
+      "compact": false,
+      "action": "dialog",
+      "contentDetectedMs": 315.1000000014901,
+      "fps": 214.99999999999994,
+      "maxGap": 24.90000000000009,
+      "longTasks": [],
+      "scrollTop": 0,
+      "overflow": 0,
+      "theme": "light"
+    },
+    {
+      "rate": 1,
+      "compact": false,
+      "action": "switch",
+      "contentDetectedMs": 33.5,
+      "fps": 206.25,
+      "maxGap": 66.69999999999982,
+      "longTasks": [],
+      "scrollTop": 0,
+      "overflow": 0,
+      "theme": "light"
+    },
+    {
+      "rate": 1,
+      "compact": false,
+      "action": "scroll",
+      "contentDetectedMs": 1.5999999977648258,
+      "fps": 212.5,
+      "maxGap": 54.19999999999982,
+      "longTasks": [],
+      "scrollTop": 911.3333129882812,
+      "overflow": 0,
+      "theme": "light",
+      "returnScroll": 0
+    },
+    {
+      "rate": 1,
+      "compact": true,
+      "action": "dialog",
+      "contentDetectedMs": 17.299999997019768,
+      "fps": 217.5,
+      "maxGap": 25,
+      "longTasks": [],
+      "scrollTop": 0,
+      "overflow": 0,
+      "theme": "dark"
+    },
+    {
+      "rate": 1,
+      "compact": true,
+      "action": "switch",
+      "contentDetectedMs": 18.800000000745058,
+      "fps": 236.25,
+      "maxGap": 16.800000000000182,
+      "longTasks": [],
+      "scrollTop": 0,
+      "overflow": 0,
+      "theme": "dark"
+    },
+    {
+      "rate": 1,
+      "compact": true,
+      "action": "scroll",
+      "contentDetectedMs": 1.199999999254942,
+      "fps": 240,
+      "maxGap": 4.400000000000546,
+      "longTasks": [],
+      "scrollTop": 1043.3333740234375,
+      "overflow": 0,
+      "theme": "dark",
+      "returnScroll": 4
+    }
+  ],
+  "p5ux-1": [
+    {
+      "rate": 1,
+      "compact": false,
+      "action": "dialog",
+      "contentDetectedMs": 32.899999998509884,
+      "fps": 226.22172228471436,
+      "maxGap": 29.200000000000045,
+      "longTasks": [],
+      "scrollTop": 0,
+      "overflow": 0,
+      "theme": "light"
+    },
+    {
+      "rate": 1,
+      "compact": false,
+      "action": "switch",
+      "contentDetectedMs": 20.800000000745058,
+      "fps": 222.47219097612802,
+      "maxGap": 50,
+      "longTasks": [],
+      "scrollTop": 0,
+      "overflow": 0,
+      "theme": "light"
+    },
+    {
+      "rate": 1,
+      "compact": false,
+      "action": "scroll",
+      "contentDetectedMs": 1.2999999970197678,
+      "fps": 221.33797562795317,
+      "maxGap": 54.20000000000027,
+      "longTasks": [],
+      "scrollTop": 916,
+      "overflow": 0,
+      "theme": "light",
+      "returnScroll": 0
+    },
+    {
+      "rate": 1,
+      "compact": true,
+      "action": "dialog",
+      "contentDetectedMs": 13.200000002980232,
+      "fps": 237.5,
+      "maxGap": 12.5,
+      "longTasks": [],
+      "scrollTop": 0,
+      "overflow": 0,
+      "theme": "dark"
+    },
+    {
+      "rate": 1,
+      "compact": true,
+      "action": "switch",
+      "contentDetectedMs": 5.400000002235174,
+      "fps": 240,
+      "maxGap": 4.399999999999636,
+      "longTasks": [],
+      "scrollTop": 0,
+      "overflow": 0,
+      "theme": "dark"
+    },
+    {
+      "rate": 1,
+      "compact": true,
+      "action": "scroll",
+      "contentDetectedMs": 3.600000001490116,
+      "fps": 240,
+      "maxGap": 4.300000000000182,
+      "longTasks": [],
+      "scrollTop": 1025.3333740234375,
+      "overflow": 0,
+      "theme": "dark",
+      "returnScroll": 0
+    }
+  ],
+  "p5-4": [
+    {
+      "rate": 4,
+      "compact": false,
+      "action": "dialog",
+      "contentDetectedMs": 391.30000000074506,
+      "fps": 81.98669201520912,
+      "maxGap": 204.0999999999999,
+      "longTasks": [
+        60,
+        209,
+        168
+      ],
+      "scrollTop": 0,
+      "overflow": 0,
+      "theme": "light"
+    },
+    {
+      "rate": 4,
+      "compact": false,
+      "action": "switch",
+      "contentDetectedMs": 404.69999999925494,
+      "fps": 68.75,
+      "maxGap": 250,
+      "longTasks": [
+        249,
+        153,
+        158
+      ],
+      "scrollTop": 0,
+      "overflow": 0,
+      "theme": "light"
+    },
+    {
+      "rate": 4,
+      "compact": false,
+      "action": "scroll",
+      "contentDetectedMs": 0.6000000014901161,
+      "fps": 127.4840644919386,
+      "maxGap": 162.5,
+      "longTasks": [
+        159,
+        141
+      ],
+      "scrollTop": 911.3333129882812,
+      "overflow": 0,
+      "theme": "light",
+      "returnScroll": 0
+    },
+    {
+      "rate": 4,
+      "compact": true,
+      "action": "dialog",
+      "contentDetectedMs": 226.19999999925494,
+      "fps": 31.09066036562619,
+      "maxGap": 312.5,
+      "longTasks": [
+        210,
+        266,
+        166
+      ],
+      "scrollTop": 0,
+      "overflow": 0,
+      "theme": "dark"
+    },
+    {
+      "rate": 4,
+      "compact": true,
+      "action": "switch",
+      "contentDetectedMs": 167.80000000074506,
+      "fps": 188.75,
+      "maxGap": 162.5,
+      "longTasks": [
+        166
+      ],
+      "scrollTop": 0,
+      "overflow": 0,
+      "theme": "dark"
+    },
+    {
+      "rate": 4,
+      "compact": true,
+      "action": "scroll",
+      "contentDetectedMs": 4.199999999254942,
+      "fps": 239.9700037495315,
+      "maxGap": 4.300000000001091,
+      "longTasks": [],
+      "scrollTop": 1043.3333740234375,
+      "overflow": 0,
+      "theme": "dark",
+      "returnScroll": 4
+    }
+  ],
+  "p5ux-4": [
+    {
+      "rate": 4,
+      "compact": false,
+      "action": "dialog",
+      "contentDetectedMs": 174.30000000074506,
+      "fps": 184.05670936450687,
+      "maxGap": 116.59999999999991,
+      "longTasks": [
+        115
+      ],
+      "scrollTop": 0,
+      "overflow": 0,
+      "theme": "light"
+    },
+    {
+      "rate": 4,
+      "compact": false,
+      "action": "switch",
+      "contentDetectedMs": 132.90000000223517,
+      "fps": 186.25,
+      "maxGap": 120.90000000000009,
+      "longTasks": [
+        110
+      ],
+      "scrollTop": 0,
+      "overflow": 0,
+      "theme": "light"
+    },
+    {
+      "rate": 4,
+      "compact": false,
+      "action": "scroll",
+      "contentDetectedMs": 3.699999999254942,
+      "fps": 211.39020144242718,
+      "maxGap": 54.19999999999982,
+      "longTasks": [],
+      "scrollTop": 916,
+      "overflow": 0,
+      "theme": "light",
+      "returnScroll": 0
+    },
+    {
+      "rate": 4,
+      "compact": true,
+      "action": "dialog",
+      "contentDetectedMs": 94,
+      "fps": 207.5,
+      "maxGap": 87.5,
+      "longTasks": [
+        86
+      ],
+      "scrollTop": 0,
+      "overflow": 0,
+      "theme": "dark"
+    },
+    {
+      "rate": 4,
+      "compact": true,
+      "action": "switch",
+      "contentDetectedMs": 35,
+      "fps": 233.69157710572335,
+      "maxGap": 25,
+      "longTasks": [],
+      "scrollTop": 0,
+      "overflow": 0,
+      "theme": "dark"
+    },
+    {
+      "rate": 4,
+      "compact": true,
+      "action": "scroll",
+      "contentDetectedMs": 4.399999998509884,
+      "fps": 240,
+      "maxGap": 5.100000000000364,
+      "longTasks": [],
+      "scrollTop": 1026,
+      "overflow": 0,
+      "theme": "dark",
+      "returnScroll": 0
+    }
+  ]
+}

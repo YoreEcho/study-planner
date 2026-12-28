@@ -876,10 +876,6 @@
  *   子节点）—— 所以入场动画必须挂在会被替换的子节点上（`> *`），挂在根元素上
  *   不会因「节点未重挂」而重放。退场则相反：class 加上即播，无需重挂。
  *
- * ★ 减少动效：tokens.css 的全局规则把 animation/transition-duration 压到
- *   0.01ms（widget.tsx import 了它，对本文档生效），渲染层的 setTimeout
- *   延迟同步归零（src/lib/widgetTransition.ts 的 switchExitDelay）——
- *   这条链路由 probe-widget-motto.cjs 用 CDP setEmulatedMedia 实测。
  * ============================================================= */
 
 /* 图标字形载体：inline 元素吃不到 transform，必须包成 inline-block。
@@ -919,8 +915,7 @@
 
 /* 图标翻转：与内容动画同程播放。两棵互斥树之间 transition 桥不了未挂载元素，
    旋转只能由 keyframes 承载；入场/退场用同一组关键帧保证角度连续。
-   ⚠️ 关键帧 to 帧必须等于该态的静态 transform —— 否则 reduced-motion 下动画
-   被压没时会停错角度（折叠态应停 180°、展开态应停 0°）。 */
+   ⚠️ 关键帧 to 帧必须等于该态的静态 transform —— 否则动画结束时会停错角度（折叠态应停 180°、展开态应停 0°）。 */
 .wg-enter-collapsed .wg-caret { animation: wg-caret-to-up var(--dur-base) var(--ease); }
 .wg-exit-to-collapsed .wg-caret { animation: wg-caret-to-up var(--dur-fast) var(--ease) forwards; }
 .wg-enter-expanded .wg-caret { animation: wg-caret-to-down var(--dur-base) var(--ease); }

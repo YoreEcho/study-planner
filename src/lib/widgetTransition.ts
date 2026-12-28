@@ -26,16 +26,3 @@ export const WIDGET_EXIT_MS = 120
 
 /** 入场时长（ms）≡ tokens.css 的 --dur-base：新内容淡入+归位，柔和平稳 */
 export const WIDGET_ENTER_MS = 200
-
-/**
- * 退场阶段实际要等待的毫秒数。
- *
- * ★ 减少动效（prefers-reduced-motion: reduce）下必须归零：
- *   tokens.css 的全局规则会把 animation-duration 压到 0.01ms，退场动画等于
- *   「瞬间完成」—— 此时若还按 120ms 延迟切换，用户体感是「点了没反应、
- *   卡一下才换」，比没有动画更糟。故这里与 CSS 降级保持同一判断：
- *   动画没了，延迟也归零。
- */
-export function switchExitDelay(reduceMotion: boolean): number {
-  return reduceMotion ? 0 : WIDGET_EXIT_MS
-}
