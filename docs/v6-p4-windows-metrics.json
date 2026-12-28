@@ -1,0 +1,348 @@
+{
+  "before": {
+    "size": {
+      "bytes": 893269558,
+      "installer": 250413187,
+      "cropLocale": 42207130,
+      "sizes": {
+        "chrome_100_percent.pak": 568479,
+        "chrome_200_percent.pak": 927818,
+        "d3dcompiler_47.dll": 4753864,
+        "dxcompiler.dll": 25784320,
+        "electron_wer.dll": 425472,
+        "ffmpeg.dll": 3097600,
+        "icudtl.dat": 10824576,
+        "LICENSE.electron.txt": 1096,
+        "LICENSES.chromium.html": 5716797,
+        "locales": 51194848,
+        "resources": 518164019,
+        "resources.pak": 13225243,
+        "snapshot_blob.bin": 374568,
+        "v8_context_snapshot.bin": 753600,
+        "vk_swiftshader.dll": 5453312,
+        "vk_swiftshader_icd.json": 106,
+        "vulkan-1.dll": 957440,
+        "学习计划助手.exe": 251046400,
+        "resources/app-update.yml": 96,
+        "resources/app.asar": 168874303,
+        "resources/app.asar.unpacked": 46639513,
+        "resources/elevate.exe": 107520,
+        "resources/tessdata": 20159757,
+        "resources/uni-image-cropper": 282382830
+      },
+      "asar": [
+        [
+          "dist",
+          57183087
+        ],
+        [
+          "node_modules/pdfjs-dist",
+          32264431
+        ],
+        [
+          "node_modules/@mui/icons-material",
+          18178421
+        ],
+        [
+          "node_modules/react-dom",
+          8066435
+        ],
+        [
+          "node_modules/@mui/material",
+          7788128
+        ],
+        [
+          "node_modules/xlsx",
+          7307813
+        ],
+        [
+          "node_modules/codepage",
+          5655108
+        ],
+        [
+          "node_modules/zlibjs",
+          3721620
+        ],
+        [
+          "node_modules/@babel/parser",
+          1952553
+        ],
+        [
+          "node_modules/@babel/types",
+          1913438
+        ],
+        [
+          "node_modules/@popperjs/core",
+          1426229
+        ],
+        [
+          "node_modules/mammoth",
+          1162239
+        ],
+        [
+          "node_modules/underscore",
+          903945
+        ],
+        [
+          "node_modules/@emotion/react",
+          804405
+        ],
+        [
+          "node_modules/pako",
+          777680
+        ],
+        [
+          "node_modules/source-map",
+          733240
+        ],
+        [
+          "node_modules/@babel/traverse",
+          707492
+        ],
+        [
+          "node_modules/jszip",
+          677964
+        ],
+        [
+          "node_modules/@mui/system",
+          564637
+        ],
+        [
+          "node_modules/@babel/generator",
+          538895
+        ]
+      ]
+    },
+    "zipBytes": 344637082,
+    "runs": [
+      {
+        "readyMs": 822.0410999999999,
+        "widgetMs": 249.66229999999985,
+        "frames": {
+          "fps": 228.4771522847715,
+          "longTasks": 0
+        },
+        "visible": {
+          "cpuPercent": 12.314984704964631,
+          "workingSetMiB": 737.33203125,
+          "gpu3D": 0
+        },
+        "hidden": {
+          "cpuPercent": 1.458032148869678,
+          "workingSetMiB": 729.75390625,
+          "gpu3D": 0
+        }
+      },
+      {
+        "readyMs": 779.1875999999975,
+        "widgetMs": 185.20800000000236,
+        "frames": {
+          "fps": 239.99999999999997,
+          "longTasks": 0
+        },
+        "visible": {
+          "cpuPercent": 4.450781829456152,
+          "workingSetMiB": 720.11328125,
+          "gpu3D": 0
+        },
+        "hidden": {
+          "cpuPercent": 4.641224358430182,
+          "workingSetMiB": 715.8515625,
+          "gpu3D": 0
+        }
+      },
+      {
+        "readyMs": 821.2592999999979,
+        "widgetMs": 166.04999999999563,
+        "frames": {
+          "fps": 239.98800059997,
+          "longTasks": 0
+        },
+        "visible": {
+          "cpuPercent": 4.295306150862593,
+          "workingSetMiB": 711.83203125,
+          "gpu3D": 0
+        },
+        "hidden": {
+          "cpuPercent": 4.349208798311441,
+          "workingSetMiB": 707.89453125,
+          "gpu3D": 0
+        }
+      }
+    ],
+    "cropReadyMs": 3090
+  },
+  "after": {
+    "size": {
+      "bytes": 757260739,
+      "installer": 230966483,
+      "cropLocale": 1477747,
+      "sizes": {
+        "chrome_100_percent.pak": 568479,
+        "chrome_200_percent.pak": 927818,
+        "d3dcompiler_47.dll": 4753864,
+        "dxcompiler.dll": 25784320,
+        "electron_wer.dll": 425472,
+        "ffmpeg.dll": 3097600,
+        "icudtl.dat": 10824576,
+        "LICENSE.electron.txt": 1096,
+        "LICENSES.chromium.html": 5716797,
+        "locales": 1784367,
+        "resources": 431565681,
+        "resources.pak": 13225243,
+        "snapshot_blob.bin": 374568,
+        "v8_context_snapshot.bin": 753600,
+        "vk_swiftshader.dll": 5453312,
+        "vk_swiftshader_icd.json": 106,
+        "vulkan-1.dll": 957440,
+        "学习计划助手.exe": 251046400,
+        "resources/app-update.yml": 96,
+        "resources/app.asar": 123369284,
+        "resources/app.asar.unpacked": 46275577,
+        "resources/elevate.exe": 107520,
+        "resources/tessdata": 20159757,
+        "resources/uni-image-cropper": 241653447
+      },
+      "asar": [
+        [
+          "dist",
+          56360587
+        ],
+        [
+          "node_modules/pdfjs-dist",
+          32264431
+        ],
+        [
+          "node_modules/xlsx",
+          7307813
+        ],
+        [
+          "node_modules/codepage",
+          5655108
+        ],
+        [
+          "node_modules/zlibjs",
+          3721620
+        ],
+        [
+          "node_modules/@babel/parser",
+          1952553
+        ],
+        [
+          "node_modules/@babel/types",
+          1913438
+        ],
+        [
+          "node_modules/@popperjs/core",
+          1426229
+        ],
+        [
+          "node_modules/tesseract.js",
+          1382109
+        ],
+        [
+          "node_modules/mammoth",
+          1162239
+        ],
+        [
+          "node_modules/underscore",
+          903945
+        ],
+        [
+          "node_modules/pako",
+          777680
+        ],
+        [
+          "node_modules/source-map",
+          733240
+        ],
+        [
+          "node_modules/@babel/traverse",
+          707492
+        ],
+        [
+          "node_modules/jszip",
+          677964
+        ],
+        [
+          "node_modules/@babel/generator",
+          538895
+        ],
+        [
+          "node_modules/yaml",
+          366516
+        ],
+        [
+          "dist-electron",
+          366340
+        ],
+        [
+          "node_modules/cfb",
+          361306
+        ],
+        [
+          "node_modules/csstype",
+          346924
+        ]
+      ]
+    },
+    "zipBytes": 317932598,
+    "runs": [
+      {
+        "readyMs": 752.4969000000001,
+        "widgetMs": 217.34400000000005,
+        "frames": {
+          "fps": 227.97720227977203,
+          "longTasks": 0
+        },
+        "visible": {
+          "cpuPercent": 0.5573987812036385,
+          "workingSetMiB": 650.3671875,
+          "gpu3D": 0
+        },
+        "hidden": {
+          "cpuPercent": 0.6377247231870676,
+          "workingSetMiB": 646.21875,
+          "gpu3D": 0
+        }
+      },
+      {
+        "readyMs": 688.5286999999989,
+        "widgetMs": 183.60770000000048,
+        "frames": {
+          "fps": 239.99999999999997,
+          "longTasks": 0
+        },
+        "visible": {
+          "cpuPercent": 4.181267564882053,
+          "workingSetMiB": 652.76171875,
+          "gpu3D": 0
+        },
+        "hidden": {
+          "cpuPercent": 4.110548576078089,
+          "workingSetMiB": 648.15234375,
+          "gpu3D": 0
+        }
+      },
+      {
+        "readyMs": 695.9323999999979,
+        "widgetMs": 188.4213000000018,
+        "frames": {
+          "fps": 239.98800059997,
+          "longTasks": 0
+        },
+        "visible": {
+          "cpuPercent": 0.5317858509984545,
+          "workingSetMiB": 643.9140625,
+          "gpu3D": 0
+        },
+        "hidden": {
+          "cpuPercent": 4.608824032128371,
+          "workingSetMiB": 643.96875,
+          "gpu3D": 0
+        }
+      }
+    ],
+    "cropReadyMs": 1235
+  }
+}

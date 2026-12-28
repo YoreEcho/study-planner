@@ -121,8 +121,8 @@ export function getTesseractRuntimePaths(): TesseractRuntimePaths {
   if (!app.isPackaged) return {}
   const unpackedNodeModules = path.join(process.resourcesPath, 'app.asar.unpacked', 'node_modules')
   return {
-    // 注意：tesseract.js 包内实际只发布 worker.min.js（无 worker.js）
-    workerPath: path.join(unpackedNodeModules, 'tesseract.js', 'dist', 'worker.min.js'),
+    // worker_threads 需要 Node 入口，打包时将其依赖合入独立 worker。
+    workerPath: path.join(process.resourcesPath, 'app.asar.unpacked', 'dist-electron', 'ocr-worker.cjs'),
     corePath: path.join(unpackedNodeModules, 'tesseract.js-core')
   }
 }
@@ -1614,22 +1614,16 @@ if (!app.requestSingleInstanceLock()) {
     // V3 第二批：移除系统菜单栏（纯本地桌面工具，无需 Edit/View/Help 等内置菜单）
     Menu.setApplicationMenu(null)
 
+    // 先让 Chromium 启动主窗渲染进程。同步初始化和 IPC 注册在本轮事件循环内完成。
+    mainWindow = createMainWindow()
     store = new StoreService()
 
-    // V3 第二批：开机自启状态与系统同步（以系统实际状态为准，避免设置漂移）
-    try {
-      syncAutoLaunch(store)
-    } catch (err) {
-      console.error('[main] syncAutoLaunch failed:', err instanceof Error ? err.message : String(err))
-    }
     // V3：年度（9/1）院校库更新幂等调度，启动时跑一次；uni:today 会惰性再检查一次
     try {
       runDailyJobs(store)
     } catch (err) {
       console.error('[main] runDailyJobs failed:', err instanceof Error ? err.message : String(err))
     }
-    mainWindow = createMainWindow()
-    reminderWindow = createReminderWindow()
     onlineUpdates = new OnlineUpdates({
       userDataDir: app.getPath('userData'),
       allowedCodes: store.readDisciplineCatalog().disciplines.map((d) => d.code),
@@ -1659,7 +1653,24 @@ if (!app.requestSingleInstanceLock()) {
       onlineUpdates
     })
 
-// 等待提醒小窗渲染层加载完成再启动调度器（5s 超时兜底不阻断启动）
+    // 首屏和隐藏提醒页避免同时解析公共组件。隐藏启动、慢加载也有时间上限。
+    const firstWindow = mainWindow
+    if (!startHidden && firstWindow.webContents.isLoading()) {
+      await new Promise<void>((resolve) => {
+        const finish = (): void => {
+          clearTimeout(timeout)
+          firstWindow.removeListener('ready-to-show', finish)
+          // 给首帧后的 React 数据刷新留出一个短窗口，避免抢占首次交互。
+          setTimeout(resolve, 75)
+        }
+        const timeout = setTimeout(finish, 425)
+        firstWindow.once('ready-to-show', finish)
+      })
+    }
+    if (quitting) return
+    reminderWindow = createReminderWindow()
+
+    // 等待提醒小窗渲染层加载完成再启动调度器（5s 超时兜底不阻断启动）
     const waitLoaded = (win: BrowserWindow | null): Promise<void> =>
       new Promise((resolve) => {
         if (!win || win.isDestroyed()) return resolve()
@@ -1671,6 +1682,7 @@ if (!app.requestSingleInstanceLock()) {
         })
       })
     await waitLoaded(reminderWindow)
+    if (quitting) return
 
     // 调度器：tick → 匹配 → 去重 → 合并 → 小窗 + silent 通知
     scheduler = new SchedulerService({
@@ -1692,6 +1704,13 @@ if (!app.requestSingleInstanceLock()) {
     })
     scheduler.start()
     onlineUpdates.start()
+
+    // V3 第二批：开机自启状态与系统同步（以系统实际状态为准，避免设置漂移）
+    try {
+      syncAutoLaunch(store)
+    } catch (err) {
+      console.error('[main] syncAutoLaunch failed:', err instanceof Error ? err.message : String(err))
+    }
 
     // 托盘（默认开启；trayEnabled=false 时不创建）
     const settings = store.readSettings()

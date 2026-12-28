@@ -35,6 +35,7 @@ export default defineConfig({
   },
   build: {
     outDir: 'dist',
+    manifest: true,
     rollupOptions: {
       input: {
         index: path.resolve(rootDir, 'index.html'),

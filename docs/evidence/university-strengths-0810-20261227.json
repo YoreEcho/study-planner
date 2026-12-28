@@ -1,0 +1,451 @@
+[
+  {
+    "id": "xidian",
+    "name": "西安电子科技大学",
+    "strengths": [
+      "通信与信息系统",
+      "信号与信息处理"
+    ],
+    "sourceUrl": "https://see.xidian.edu.cn/jzsy/kxyj/xkjs.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "通信与信息系统、信号与信息处理",
+    "note": "学科建设页两项二级学科"
+  },
+  {
+    "id": "uestc",
+    "name": "电子科技大学",
+    "strengths": [
+      "移动通信",
+      "多媒体通信",
+      "光纤通信"
+    ],
+    "sourceUrl": "https://www.sice.uestc.edu.cn/info/1055/1059.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "移动通信、多媒体通信，光纤通信",
+    "note": "通信与信息系统学科研究领域"
+  },
+  {
+    "id": "bupt",
+    "name": "北京邮电大学",
+    "strengths": [
+      "无线通信",
+      "卫星通信",
+      "图像与语音处理"
+    ],
+    "sourceUrl": "https://math.bupt.edu.cn/__local/E/7D/40/58846FA7B36F7F96A44D6344BC0_FF992DAF_B7682.pdf#page=82",
+    "checkedAt": "2026-12-27",
+    "quote": "无线通信、卫星通信、光通信、广播电视、通信网络、物联网、信息网络、信息安全、信号处理、检测与估计、图像与语音处理",
+    "note": "学术硕士培养方案所列领域"
+  },
+  {
+    "id": "seu",
+    "name": "东南大学",
+    "strengths": [
+      "移动通信",
+      "智能信息处理",
+      "水声信号处理"
+    ],
+    "sourceUrl": "https://radio.seu.edu.cn/2020/1022/c30553a350754/pagem.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "移动通信；智能信息处理；水声信号处理",
+    "note": "学科直博培养方案特色方向"
+  },
+  {
+    "id": "bit",
+    "name": "北京理工大学",
+    "strengths": [
+      "高效空间信号处理技术",
+      "宽带卫星传输与网络技术",
+      "空天地一体化信息网络"
+    ],
+    "sourceUrl": "https://grd.bit.edu.cn/docs/2019-09/20190919070201057972.pdf#page=103",
+    "checkedAt": "2026-12-27",
+    "quote": "高效空间信号处理技术；宽带卫星传输与网络技术；空天地一体化信息网络",
+    "note": "学术学位培养方案研究内容"
+  },
+  {
+    "id": "tsinghua",
+    "name": "清华大学",
+    "strengths": [
+      "无线通信",
+      "信号处理",
+      "计算机视觉"
+    ],
+    "sourceUrl": "https://www.sigs.tsinghua.edu.cn/2023/0608/c1053a63698/page.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "无线通信、信号处理、图像处理、计算机视觉",
+    "note": "信息与通信工程研究方向"
+  },
+  {
+    "id": "beihang",
+    "name": "北京航空航天大学",
+    "strengths": [
+      "通信系统设计",
+      "通信系统安全",
+      "现代通信中信号处理"
+    ],
+    "sourceUrl": "https://www.ee.buaa.edu.cn/info/1160/19902.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "通信系统设计、通信系统安全、现代通信中信号处理",
+    "note": "王祖林教授研究方向"
+  },
+  {
+    "id": "bjtu",
+    "name": "北京交通大学",
+    "strengths": [
+      "光通信",
+      "无线通信",
+      "网络通信与网络安全"
+    ],
+    "sourceUrl": "https://eie.bjtu.edu.cn/media/attachments/2026/04/20260402102008_99.pdf#page=1",
+    "checkedAt": "2026-12-27",
+    "quote": "光通信、无线通信、网络通信与网络安全",
+    "note": "通信工程专硕培养资料所列方向"
+  },
+  {
+    "id": "sjtu",
+    "name": "上海交通大学",
+    "strengths": [
+      "图像编码与传输",
+      "视频分析与管理",
+      "网络计算与服务"
+    ],
+    "sourceUrl": "https://icne.sjtu.edu.cn/szzc.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "图像编码与传输、视频分析与管理、网络计算与服务",
+    "note": "图像通信与网络工程研究所研究方向"
+  },
+  {
+    "id": "hit",
+    "name": "哈尔滨工业大学",
+    "strengths": [
+      "无线通信",
+      "协作网络编码",
+      "水声通信"
+    ],
+    "sourceUrl": "https://homepage.hit.edu.cn/yanghongjuan",
+    "checkedAt": "2026-12-27",
+    "quote": "无线通信、协作网络编码、水声通信",
+    "note": "杨洪娟教师主页研究方向"
+  },
+  {
+    "id": "ustc",
+    "name": "中国科学技术大学",
+    "strengths": [
+      "通信与信息系统",
+      "信号与信息处理"
+    ],
+    "sourceUrl": "https://gradschool.ustc.edu.cn/static/upload/article/ueditor/1758537974429-544487.pdf#page=1",
+    "checkedAt": "2026-12-27",
+    "quote": "通信与信息系统（学科代码：081001）、信号与信息处理",
+    "note": "学科硕士培养方案二级学科"
+  },
+  {
+    "id": "njupt",
+    "name": "南京邮电大学",
+    "strengths": [
+      "语义通信",
+      "通信感知计算一体化",
+      "新型多址接入"
+    ],
+    "sourceUrl": "https://yzb.njupt.edu.cn/2026/1008/c7795a309303/page.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "语义通信、大规模/超大规模MIMO、通信感知计算一体化、新型多址接入",
+    "note": "研究生招生专业方向介绍"
+  },
+  {
+    "id": "heu",
+    "name": "哈尔滨工程大学",
+    "strengths": [
+      "水下通信与网络技术",
+      "智能信息与图像处理技术"
+    ],
+    "sourceUrl": "https://studyheu.hrbeu.edu.cn/__local/D/8D/F9/BD5216067F48C936EC6D2532AE9_28470D8F_57508.pdf?e=.pdf#page=1",
+    "checkedAt": "2026-12-27",
+    "quote": "水下通信与网络技术；智能信息与图像处理技术",
+    "note": "来华留学硕士培养方案主要方向"
+  },
+  {
+    "id": "nuaa",
+    "name": "南京航空航天大学",
+    "strengths": [
+      "移动通信技术",
+      "信息论、编码理论及应用",
+      "宽带通信网"
+    ],
+    "sourceUrl": "https://bsh.nuaa.edu.cn/6330/list.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "移动通信技术；信息论、编码理论及应用；宽带通信网",
+    "note": "学科研究方向列表"
+  },
+  {
+    "id": "nwpu",
+    "name": "西北工业大学",
+    "strengths": [
+      "先进遥感与智能信息处理",
+      "卫星通信与导航",
+      "下一代无线通信与物联网"
+    ],
+    "sourceUrl": "https://dianzi.nwpu.edu.cn/info/1515/11462.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "先进遥感与智能信息处理、卫星通信与导航、下一代无线通信与物联网",
+    "note": "学科定位及特色"
+  },
+  {
+    "id": "szu",
+    "name": "深圳大学",
+    "strengths": [
+      "光纤通信",
+      "空间光通信",
+      "高速光信号处理"
+    ],
+    "sourceUrl": "https://lxs.szu.edu.cn/info/1222/2358.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "光纤通信、空间光通信、高速光信号处理",
+    "note": "信息与通信工程导师研究领域"
+  },
+  {
+    "id": "pku",
+    "name": "北京大学",
+    "strengths": [
+      "宽带无线通信",
+      "声学信号处理",
+      "全息信息处理"
+    ],
+    "sourceUrl": "https://ele.pku.edu.cn/yjzxhsys/xxytxyjs.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "宽带无线通信；声学信号处理；全息信息处理",
+    "note": "信息与通信研究所研究内容"
+  },
+  {
+    "id": "hust",
+    "name": "华中科技大学",
+    "strengths": [
+      "移动通信与光通信",
+      "软件无线电",
+      "微弱信号检测与处理"
+    ],
+    "sourceUrl": "https://eic.hust.edu.cn/aprofessor/jinjiang/",
+    "checkedAt": "2026-12-27",
+    "quote": "移动通信与光通信；信号处理技术；电子对抗与雷达；软件无线电；现代电子设备与系统设计；微弱信号检测与处理",
+    "note": "金江教师研究方向"
+  },
+  {
+    "id": "zju",
+    "name": "浙江大学",
+    "strengths": [
+      "6G多天线系统优化算法",
+      "语义通信",
+      "机器学习在无线通信中的应用"
+    ],
+    "sourceUrl": "https://person.zju.edu.cn/ylcai/776811.html",
+    "checkedAt": "2026-12-27",
+    "quote": "6G多天线系统优化算法、语义通信，以及机器学习在无线通信中的应用",
+    "note": "蔡云龙教师研究方向"
+  },
+  {
+    "id": "scut",
+    "name": "华南理工大学",
+    "strengths": [
+      "无线携能通信",
+      "超声通信与探测",
+      "高效无线能量传输技术"
+    ],
+    "sourceUrl": "https://www2.scut.edu.cn/ee/xxytxgc_36364/list3.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "无线携能通信、超声通信与探测科研工作，特别是高效无线能量传输技术",
+    "note": "学科师资页列出的研究领域"
+  },
+  {
+    "id": "xjtu",
+    "name": "西安交通大学",
+    "strengths": [
+      "通信与信息系统",
+      "信号与信息处理",
+      "天线与雷达系统"
+    ],
+    "sourceUrl": "https://dice.xjtu.edu.cn/info/1009/3076.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "通信与信息系统、信号与信息处理、天线与雷达系统",
+    "note": "学位点三个研究方向"
+  },
+  {
+    "id": "cqupt",
+    "name": "重庆邮电大学",
+    "strengths": [
+      "目标探测",
+      "无线通信",
+      "环境感知"
+    ],
+    "sourceUrl": "https://faculty.cqupt.edu.cn/luozhongtao/zh_CN/index.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "目标探测、无线通信、环境感知",
+    "note": "通信与信息工程学院罗忠涛教师研究领域"
+  },
+  {
+    "id": "swjtu",
+    "name": "西南交通大学",
+    "strengths": [
+      "信号处理",
+      "图像处理"
+    ],
+    "sourceUrl": "https://yz.swjtu.edu.cn/~10063",
+    "checkedAt": "2026-12-27",
+    "quote": "研究方向为信号处理、图像处理",
+    "note": "研招网导师研究领域"
+  },
+  {
+    "id": "sysu",
+    "name": "中山大学",
+    "strengths": [
+      "射频移动通信技术与信道信号处理",
+      "光通信技术与光信号处理",
+      "雷达探测技术与信号处理"
+    ],
+    "sourceUrl": "https://seit.sysu.edu.cn/research/direction/xxtx",
+    "checkedAt": "2026-12-27",
+    "quote": "射频移动通信技术与信道信号处理、光通信技术与光信号处理、雷达探测技术与信号处理",
+    "note": "学科特色方向"
+  },
+  {
+    "id": "shu",
+    "name": "上海大学",
+    "strengths": [
+      "光纤通信网络",
+      "空间激光通信",
+      "宽带无线通信"
+    ],
+    "sourceUrl": "https://gmis.shu.edu.cn/ZSJZ/SS/2026/ShowMajor.php-ID%3D1057.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "光纤通信网络、光纤传感网络，空间激光通信、宽带无线通信",
+    "note": "研究生院介绍的学科特色"
+  },
+  {
+    "id": "cuc",
+    "name": "中国传媒大学",
+    "strengths": [
+      "智能视音频技术",
+      "5G/6G与智能媒体通信"
+    ],
+    "sourceUrl": "https://xxgk.cuc.edu.cn/_upload/article/files/00/30/947e505046aab73e011d0942ea03/938d1029-464d-43e8-8c9e-aad4c9c088d3.pdf#page=3",
+    "checkedAt": "2026-12-27",
+    "quote": "智能视音频技术5G/6G与智能媒体通信",
+    "note": "学位授权点报告的通信与信息系统方向"
+  },
+  {
+    "id": "whut",
+    "name": "武汉理工大学",
+    "strengths": [
+      "新型智能通信网络与系统",
+      "云计算与移动计算"
+    ],
+    "sourceUrl": "https://ai.whut.edu.cn/szdw/jsml/202509/t20250919_1349721.shtml",
+    "checkedAt": "2026-12-27",
+    "quote": "新型智能通信网络与系统、云计算与移动计算",
+    "note": "教师主页中的通信网络相关研究方向"
+  },
+  {
+    "id": "whu",
+    "name": "武汉大学",
+    "strengths": [
+      "北斗高精度授时",
+      "GNSS接收机",
+      "低轨卫星导航"
+    ],
+    "sourceUrl": "https://jszy.whu.edu.cn/xkjslb.jsp?id=4997&lang=zh_CN&st=1&urltype=tsites.DisciplineTeacherList&wbtreeid=1007",
+    "checkedAt": "2026-12-27",
+    "quote": "北斗高精度授时、GNSS接收机、低轨卫星导航",
+    "note": "信息与通信工程师资页研究方向"
+  },
+  {
+    "id": "dlut",
+    "name": "大连理工大学",
+    "strengths": [
+      "认知无线电技术",
+      "移动通信系统联合资源管理技术",
+      "卫星通信和空间激光通信技术"
+    ],
+    "sourceUrl": "https://ice.dlut.edu.cn/szdw/szdw_azc.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "认知无线电技术；移动通信系统联合资源管理技术；卫星通信和空间激光通信技术",
+    "note": "学院师资页研究内容"
+  },
+  {
+    "id": "njust",
+    "name": "南京理工大学",
+    "strengths": [
+      "网络切片",
+      "网络功能虚拟化",
+      "网络多智能体抗干扰博弈"
+    ],
+    "sourceUrl": "https://gs.njust.edu.cn/_upload/article/files/36/a4/ba0975a84d2a8625b73a973d03d8/fc06a6b8-c1b2-422d-8fa2-b6873fd026f3.pdf#page=66",
+    "checkedAt": "2026-12-27",
+    "quote": "网络切片和网络功能虚拟化、人物融合的雾计算和区块链架构、网络多智能体抗干扰博弈",
+    "note": "学科培养方案无线通信与智能网联研究内容"
+  },
+  {
+    "id": "guet",
+    "name": "桂林电子科技大学",
+    "strengths": [
+      "宽带与智能信息处理",
+      "宽带无线通信与系统安全",
+      "认知通信理论与技术"
+    ],
+    "sourceUrl": "https://www.guet.edu.cn/_upload/article/files/64/08/195407d04a049f0eb00b15eee299/49fa3a6c-0fe1-4513-a0e5-18a7a6614b8f.pdf#page=16",
+    "checkedAt": "2026-12-27",
+    "quote": "宽带与智能信息处理、宽带无线通信与系统安全、远距离无线通信关键技术、认知通信理论与技术",
+    "note": "081000学科研究方向"
+  },
+  {
+    "id": "cqu",
+    "name": "重庆大学",
+    "strengths": [
+      "5G/6G无线通信",
+      "通信信号处理",
+      "软件无线电"
+    ],
+    "sourceUrl": "https://faculty.cqu.edu.cn/JinglanOu/zh_CN/index.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "5G/6G无线通信、通信信号处理、软件无线电",
+    "note": "欧静兰教师主页研究方向"
+  },
+  {
+    "id": "cuhksz",
+    "name": "香港中文大学（深圳）",
+    "strengths": [
+      "智能通信",
+      "无人机/卫星通信",
+      "无线信能同传"
+    ],
+    "sourceUrl": "https://sse.cuhk.edu.cn/article/1972",
+    "checkedAt": "2026-12-27",
+    "quote": "智能通信，无人机/卫星通信，无线信能同传",
+    "note": "理工学院无线通信学者研究方向"
+  },
+  {
+    "id": "tju",
+    "name": "天津大学",
+    "strengths": [
+      "无线通信",
+      "软件无线电",
+      "容错信号处理"
+    ],
+    "sourceUrl": "https://faculty.tju.edu.cn/GaoZhen/",
+    "checkedAt": "2026-12-27",
+    "quote": "无线通信、软件无线电和容错信号处理",
+    "note": "教师主页研究方向"
+  },
+  {
+    "id": "nju",
+    "name": "南京大学",
+    "strengths": [
+      "多媒体通信",
+      "空间信息网络",
+      "无线通信与网络"
+    ],
+    "sourceUrl": "https://ese.nju.edu.cn/e6/e8/c22522a845544/page.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "多媒体通信、信号处理系统与集成电路、宽带网与智能交通、空间信息网络、无线通信与网络",
+    "note": "通信与信息系统实验室名称取词"
+  }
+]

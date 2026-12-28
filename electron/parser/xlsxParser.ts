@@ -4,13 +4,13 @@
  * - 合并单元格：SheetJS 不展开，垂直合并由 courseTableParser 的"首列为空继承上一非空行"机制处理
  * 纯核心模块，禁止 import electron
  */
-import * as XLSX from 'xlsx'
 import type { XlsxParseResult } from '../../src/types'
 import { assertSheetCount, assertSheetRows } from './limits'
 
 export async function parseXlsx(filePath: string): Promise<XlsxParseResult> {
   const fs = await import('node:fs/promises')
   const buffer = await fs.readFile(filePath)
+  const XLSX = await import('xlsx')
   const wb = XLSX.read(buffer, { type: 'buffer' })
 
   // ★ 表数闸在展开任何工作表**之前**：SheetNames 是元数据，代价为零；

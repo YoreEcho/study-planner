@@ -115,7 +115,7 @@ import type { RightCardKey } from './lib/rightRail'
 import CountdownSection from './components/CountdownSection'
 import EntryDialog from './components/EntryDialog'
 import DonateDialog from './components/DonateDialog'
-import SettingsView from './components/SettingsView'
+
 import { WheelSelectField } from './components/WheelPicker'
 import ImportWizard from './components/ImportWizard'
 import { ScheduleImportWizard } from './components/ScheduleImport'
@@ -175,6 +175,8 @@ function todayCountText(courseCount: number, planCount: number): string {
   if (planCount > 0) parts.push(`${planCount} 项计划`)
   return parts.join(' · ')
 }
+
+const SettingsView = React.lazy(() => import('./components/SettingsView'))
 
 const App: React.FC = () => {
   // 在线更新服务（主进程推送状态）：仅用于前沿数据展示与应用更新提示，离线时保持原有回退。
@@ -771,6 +773,7 @@ const App: React.FC = () => {
     const seconds = uiPrefs.bgCarouselSeconds
     if (typeof seconds !== 'number' || !Number.isFinite(seconds) || seconds <= 0) return
     const timer = setInterval((): void => {
+      if (document.hidden) return
       const id = currentUniIdRef.current
       if (!id) return
       // 自动轮播为「无感」切换：不弹 snackbar，避免每隔几十秒打断用户
@@ -1353,7 +1356,8 @@ const App: React.FC = () => {
               同时关掉 DialogContent 自带的 overflow:auto —— 滚动已由
               .v3-settings 内部各页签负责，外层再滚会出现双滚动条。 */}
           <DialogContent sx={{ p: 0, display: 'flex', flexDirection: 'column', minHeight: 0, overflow: 'hidden' }}>
-            <SettingsView
+            <React.Suspense fallback={<span role="status">正在加载设置…</span>}>
+              <SettingsView
               settings={settings}
               onRefresh={refreshAll}
               onSnackbar={showSnackbar}
@@ -1362,7 +1366,8 @@ const App: React.FC = () => {
               resolvedTheme={resolvedTheme}
               // 设置页内改「卡片不透明度 / 毛玻璃模糊强度」→ 立刻回传，无需关窗即生效
               onUiPrefsSaved={setUiPrefs}
-            />
+              />
+            </React.Suspense>
           </DialogContent>
         </Dialog>
 

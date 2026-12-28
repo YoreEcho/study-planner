@@ -3,23 +3,33 @@
  * Read-only audit of study-planner discipline / university data gaps.
  *
  * Outputs:
- *   docs/data-gap-checklist-20261221.md
- *   docs/data-gap-checklist-20261221.json
+ *   docs/data-gap-checklist-20261225.md
+ *   docs/data-gap-checklist-20261225.json
  *
  * The audit never fills a field and never calls a network service. A null or
  * empty value is reported as a gap *candidate*: null can also be a legitimate
  * official absence (e.g. a school with no published motto), so an editor must
  * distinguish "not applicable / officially absent" from "not yet checked".
+ *
+ * V6 P1：字段三态（verified / officially_absent / unchecked）由
+ * src/lib/universityFieldStatus.ts 唯一实现；本脚本只汇总覆盖率与完整性问题，
+ * 不再自行定义状态。旧的 docs/data-gap-checklist-20261221.* 是 v5.10.0 快照，保留不动。
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadLibModule } from './load-ts-module.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
 const publicDir = path.join(root, 'public');
 const docsDir = path.join(root, 'docs');
 const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
+const SNAPSHOT_DATE = '2026-12-25';
+
+const FIELD = await loadLibModule('universityFieldStatus');
+/** 审计基准日：用于拒绝晚于当天的 checkedAt。 */
+const AS_OF = new Date().toISOString().slice(0, 10);
 
 const catalog = readJson(path.join(publicDir, 'disciplines.json'));
 const feed = readJson(path.join(publicDir, 'frontier-feed.json'));
@@ -45,6 +55,10 @@ function nonEmptyString(value) {
 
 function auditLibrary(lib) {
   const universities = Array.isArray(lib?.universities) ? lib.universities : [];
+  const fieldEvaluations = universities.map((u) => FIELD.evaluateRecordFieldStatus(u, { asOf: AS_OF }));
+  const fieldStatus = FIELD.aggregateFieldStatus(fieldEvaluations);
+  const fieldStatusIssues = fieldEvaluations.flatMap((record) =>
+    record.issues.map((issue) => ({ id: record.id, ...issue })));
   const count = (fn) => universities.filter(fn).length;
   const brandMissing = (u) => !u.brand || typeof u.brand !== 'object';
   const brandIncomplete = (u) =>
@@ -78,6 +92,9 @@ function auditLibrary(lib) {
     missingDisciplineLevel: count((u) => !nonEmptyString(u.disciplineLevel)),
     missingQsRank: count((u) => u.qsRank == null && u.qsRankBand == null),
     missingRuankeRank: count((u) => !u.ruanke || u.ruanke.rank == null),
+    // V6 P1：三态覆盖率（只统计生效状态；完整性问题明细见 fieldStatusIssues）
+    fieldStatus,
+    fieldStatusIssues,
   };
 }
 
@@ -150,9 +167,58 @@ const totals = existing.reduce((acc, r) => {
   return acc;
 }, {});
 
+/** 把各库的三态汇总相加（只做加法，不重新定义状态）。 */
+function mergeFieldStatus(libRows) {
+  const zeroCounts = () => ({ total: 0, verified: 0, officially_absent: 0, unchecked: 0 });
+  const byState = { verified: 0, officially_absent: 0, unchecked: 0 };
+  const byTier = { required: zeroCounts(), important: zeroCounts(), enhanced: zeroCounts() };
+  const byFieldMap = new Map(
+    FIELD.TRACKED_FIELDS.map((def) => [def.key, {
+      field: def.key, label: def.label, tier: def.tier, total: 0,
+      verified: 0, officially_absent: 0, unchecked: 0,
+      valueComplete: 0, valuePartial: 0, valueMissing: 0,
+    }]));
+  const merged = {
+    universityCount: 0, totalSlots: 0, byState, byTier, byField: [],
+    recordsWithNoProvenance: 0, recordsFullyUnchecked: 0, integrityIssueCount: 0,
+  };
+  for (const row of libRows) {
+    const c = row.audit?.fieldStatus;
+    if (!c) continue;
+    merged.universityCount += c.universityCount;
+    merged.totalSlots += c.totalSlots;
+    merged.recordsWithNoProvenance += c.recordsWithNoProvenance;
+    merged.recordsFullyUnchecked += c.recordsFullyUnchecked;
+    merged.integrityIssueCount += c.integrityIssueCount;
+    for (const state of FIELD.FIELD_STATES) {
+      byState[state] += c.byState[state];
+      for (const tier of FIELD.FIELD_TIERS) {
+        byTier[tier][state] += c.byTier[tier][state];
+      }
+    }
+    for (const tier of FIELD.FIELD_TIERS) {
+      byTier[tier].total += c.byTier[tier].total;
+    }
+    for (const f of c.byField) {
+      const acc = byFieldMap.get(f.field);
+      if (!acc) continue;
+      for (const key of ['total', 'verified', 'officially_absent', 'unchecked', 'valueComplete', 'valuePartial', 'valueMissing']) {
+        acc[key] += f[key];
+      }
+    }
+  }
+  merged.byField = FIELD.TRACKED_FIELDS.map((def) => byFieldMap.get(def.key));
+  return merged;
+}
+
+const fieldStatusTotals = mergeFieldStatus(existing);
+const fieldStatusIssues = existing.flatMap((r) =>
+  (r.audit.fieldStatusIssues ?? []).map((issue) => ({ library: r.code, ...issue })));
+
 const report = {
   generatedAt: new Date().toISOString(),
   catalogVersion: catalog.version,
+  snapshotDate: SNAPSHOT_DATE,
   scope: '2022 研究生教育学科专业目录中的 07 理学、08 工学，以及交叉学科中已启用的 1401/1404/1405/1406；共 56 个一级学科。不包含专业学位类别、目录外 annually-approved programs, or 1402/1403/1407.',
   totals: {
     disciplines: rows.length,
@@ -161,11 +227,21 @@ const report = {
     universitiesInExistingLibraries: totals.universityCount ?? 0,
     ...totals,
   },
+  fieldStatus: {
+    schemaVersion: 1,
+    asOf: AS_OF,
+    trackedFields: FIELD.TRACKED_FIELDS.map((def) => ({
+      key: def.key, label: def.label, tier: def.tier, valueRule: def.valueRule,
+    })),
+    totals: fieldStatusTotals,
+    issueCount: fieldStatusIssues.length,
+    issues: fieldStatusIssues,
+  },
   rows,
 };
 
-const outJson = path.join(docsDir, 'data-gap-checklist-20261221.json');
-const outMd = path.join(docsDir, 'data-gap-checklist-20261221.md');
+const outJson = path.join(docsDir, 'data-gap-checklist-20261225.json');
+const outMd = path.join(docsDir, 'data-gap-checklist-20261225.md');
 fs.writeFileSync(outJson, `${JSON.stringify(report, null, 2)}\n`, 'utf8');
 
 const short = (r) => {
@@ -175,14 +251,15 @@ const short = (r) => {
 const gapCell = (r) => r.gaps.map((g) => g.replace(/\|/g, '\\|')).join('；');
 
 const md = [];
-md.push('# 56 个理工一级学科 · 数据缺口清单（2026-12-21 只读审计）');
+md.push(`# 56 个理工一级学科 · 数据缺口清单（${SNAPSHOT_DATE} 只读审计）`);
 md.push('');
-md.push(`> 自动生成：\`scripts/audit-data-gaps.mjs\`（只读，不联网、不写字段数据）。目录版本：\`${catalog.version}\`。`);
+md.push(`> 自动生成：\`scripts/audit-data-gaps.mjs\`（只读，不联网、不写字段数据）。目录版本：\`${catalog.version}\`。本文件取代 2026-12-21 的 v5.10.0 快照；旧快照保留不动，不再代表当前数据。`);
 md.push('');
 md.push('## 口径与限制');
 md.push('');
 md.push('- 范围：2022 版《研究生教育学科专业目录》中 07 理学 14 个、08 工学 38 个，以及当前启用的交叉学科 1401/1404/1405/1406 共 4 个，合计 56 个一级学科。2025 年“超常布局”等年度目录外学位点（如多校的“低空技术与工程”）与专业学位类别不在本表内；是否纳入需确认。');
-md.push('- “空 / 缺失”是**候选缺口**，不等于必须编造一个值：官方未公布校训、学校未参加或未进入某排名、某轮学科评估未覆盖该学科，都应作为可追溯的“官方未发布/不适用”状态处理。');
+md.push('- “空 / 缺失”是**候选缺口**，不等于必须编造一个值，也不等于已经确认官方未公布：只有写入 `officially_absent` 声明并附来源与核查日期后，才算有证据的官方未公布/不适用。');
+md.push('- **值缺口与三态覆盖率是两套口径**：原始值缺口统计空值/缺色候选，不代表字段质量结论；三态覆盖率只统计 `fieldStatus` 声明（见下节）。本快照中只有 `mottoEn` 依据 2026-12-23 的逐校官方英文校训核查记录写入了声明，其余 12 个受控字段全部是 `unchecked`，**不能据此宣称院校库已达到 V6 达标线**。');
 md.push('- 只有 9 个旧库有文件；其余 47 个没有院校库文件，不存在任何可逐校审计的数据。');
 md.push('');
 md.push('## 总览');
@@ -205,6 +282,58 @@ md.push(`| 颜色未标定（colorCalibrated != true） | ${totals.colorUncalibr
 md.push(`| 学科评估为空的院校记录 | ${totals.missingDisciplineLevel ?? 0} |`);
 md.push(`| 无软科名次的院校记录 | ${totals.missingRuankeRank ?? 0} |`);
 md.push(`| 无 QS 名次/区间的院校记录 | ${totals.missingQsRank ?? 0} |`);
+md.push('');
+md.push('## 字段三态覆盖率（V6 P1）');
+md.push('');
+md.push(`三态定义与值口径见 [docs/university-field-status-spec.md](university-field-status-spec.md)；实现唯一源为 \`src/lib/universityFieldStatus.ts\`。审计基准日（asOf）：\`${AS_OF}\`。`);
+md.push('');
+md.push('| 项目 | 数量 |');
+md.push('| --- | ---: |');
+md.push(`| 受控字段数 × 院校记录数 = 字段槽位 | ${fieldStatusTotals.totalSlots}（${FIELD.TRACKED_FIELDS.length} × ${fieldStatusTotals.universityCount}） |`);
+md.push(`| verified（官方来源 + 完整值） | ${fieldStatusTotals.byState.verified} |`);
+md.push(`| officially_absent（官方未公布/不适用 + 证据 + 空值） | ${fieldStatusTotals.byState.officially_absent} |`);
+md.push(`| unchecked（未核实） | ${fieldStatusTotals.byState.unchecked} |`);
+md.push(`| 已有交代（verified + officially_absent） | ${fieldStatusTotals.byState.verified + fieldStatusTotals.byState.officially_absent}（${((fieldStatusTotals.byState.verified + fieldStatusTotals.byState.officially_absent) * 100 / Math.max(1, fieldStatusTotals.totalSlots)).toFixed(2)}%） |`);
+md.push(`| 完整性问题（非法声明/证据缺失/值-状态矛盾） | ${fieldStatusTotals.integrityIssueCount} |`);
+md.push(`| 13 个字段均无任何声明的院校记录 | ${fieldStatusTotals.recordsWithNoProvenance} |`);
+md.push('');
+md.push('### 分档覆盖率');
+md.push('');
+md.push('| 层级 | 字段槽位 | verified | officially_absent | unchecked | 已有交代 |');
+md.push('| --- | ---: | ---: | ---: | ---: | ---: |');
+for (const tier of FIELD.FIELD_TIERS) {
+  const c = fieldStatusTotals.byTier[tier];
+  md.push(`| ${FIELD.FIELD_TIER_LABELS[tier]}（${tier}） | ${c.total} | ${c.verified} | ${c.officially_absent} | ${c.unchecked} | ${c.total ? ((c.verified + c.officially_absent) * 100 / c.total).toFixed(2) + '%' : '0%'} |`);
+}
+md.push('');
+md.push('### 分字段覆盖率');
+md.push('');
+md.push('| 字段 | 名称 | 层级 | 槽位 | verified | officially_absent | unchecked | 值完整 | 值部分 | 值缺失 |');
+md.push('| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |');
+for (const f of fieldStatusTotals.byField) {
+  md.push(`| \`${f.field}\` | ${f.label} | ${FIELD.FIELD_TIER_LABELS[f.tier]} | ${f.total} | ${f.verified} | ${f.officially_absent} | ${f.unchecked} | ${f.valueComplete} | ${f.valuePartial} | ${f.valueMissing} |`);
+}
+md.push('');
+md.push('### 分库覆盖率');
+md.push('');
+md.push('| 代码 | 校数 | 槽位 | verified | officially_absent | unchecked | 已有交代 | 完整性问题 |');
+md.push('| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |');
+for (const r of existing) {
+  const c = r.audit.fieldStatus;
+  md.push(`| ${r.code} | ${c.universityCount} | ${c.totalSlots} | ${c.byState.verified} | ${c.byState.officially_absent} | ${c.byState.unchecked} | ${c.totalSlots ? ((c.byState.verified + c.byState.officially_absent) * 100 / c.totalSlots).toFixed(2) + '%' : '0%'} | ${c.integrityIssueCount} |`);
+}
+md.push('');
+md.push('### 完整性问题明细');
+md.push('');
+if (!fieldStatusIssues.length) {
+  md.push('无：所有已写入的声明均通过格式、证据与值-状态一致性校验。');
+} else {
+  md.push('| 代码 | 院校 | 字段 | 问题代码 | 说明 |');
+  md.push('| --- | --- | --- | --- | --- |');
+  for (const i of fieldStatusIssues) {
+    md.push(`| ${i.library} | ${i.id} | ${i.field} | \`${i.code}\` | ${i.message.replace(/\|/g, '\\|')} |`);
+  }
+}
 md.push('');
 md.push('## 每个专业的一级缺口表');
 md.push('');
@@ -238,13 +367,20 @@ md.push(`- 静态专业方向：${existing.length} 个旧专业各 6 条，共 $
 md.push(`- 前沿动态：本批 feed 共 ${updates.length} 条，覆盖 ${updatesByCode.size} 个专业；其余 ${rows.length - updatesByCode.size} 个专业为 0。`);
 md.push(`- 配置层：56 个专业在 \`config/frontier-daily-sources.json\` 均有至少 1 个 enabled 来源（配置存在 ≠ 已真实抓到并写入条目）。`);
 md.push('');
-md.push('## 下一步工作法（待范围确认后执行）');
+md.push('## 下一步工作法（说明）');
 md.push('');
-md.push('1. **统一状态枚举**：每个字段三态：`verified`（有官方来源及抓取时间）、`officially_absent`（官方明确未公布/不适用，带证据）、`unchecked`（尚未查证）。UI 不再显示“待补充”，只显示经核实的值或明确的官方未公开/不适用；不编造值。');
+md.push('1. **统一状态枚举（已落地）**：每个字段三态：`verified`（有官方来源及核查日期）、`officially_absent`（官方未公布/不适用，带证据）、`unchecked`（尚未查证）。规范、JSON Schema、共享实现与本文覆盖率由同一份 `TRACKED_FIELDS` 定义驱动；后续 UI 接入时，未核实字段只能显示为空态/建设中，不得显示占位文字，不编造值。');
 md.push('2. **先定范围**：目录口径（仅 56 个 2022 一级学科，还是并入年度目录外学位点/专业学位类别）；院校覆盖口径（该学科全部学位授予单位，还是双一流/软科上榜等既有入选池）。');
-md.push('3. **按专业分批**：每批先补齐目录映射与院校名单（来自官方学位授权名单并记录年度批次），再逐校核对字段；原始证据存 URL、发布日期、访问日期、原文摘录，写入字段级 provenance。');
-md.push('4. **每个专业独立审核**：校数、字段完整率、来源可追溯率、占位清零率；通过后才由空态切换为可用库。');
+md.push('3. **按专业分批**：每批先补齐目录映射与院校名单（来自官方学位授权名单并记录年度批次），再逐校核对字段；原始证据存 URL、发布日期、访问日期、原文摘录，写入字段级 `fieldStatus` 声明（`sourceUrl` + `checkedAt` + `note`）。');
+md.push('4. **每个专业独立审核**：校数、三态覆盖率（必备字段的 verified 比例）、来源可追溯率、完整性问题数、占位清零率；通过后才由空态切换为可用库。');
 md.push('5. **禁止用邻近专业数据填充**：如 0808 的院校数据不能直接当成 0804 光学工程的院校数据，除非官方文件或学校官网明确支持。');
 
 fs.writeFileSync(outMd, `${md.join('\n')}\n`, 'utf8');
-console.log(JSON.stringify({ md: outMd, json: outJson, totals: report.totals }, null, 2));
+console.log(JSON.stringify({
+  md: outMd, json: outJson, totals: report.totals,
+  fieldStatus: { asOf: AS_OF, ...fieldStatusTotals.byState, totalSlots: fieldStatusTotals.totalSlots, integrityIssueCount: fieldStatusTotals.integrityIssueCount },
+}, null, 2));
+if (fieldStatusIssues.length) {
+  console.error(`字段三态完整性问题 ${fieldStatusIssues.length} 条，详见 ${outJson}`);
+  process.exitCode = 1;
+}

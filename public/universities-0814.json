@@ -1,8 +1,8 @@
 {
-  "version": "2026.10-0814 r4",
-  "updatedAt": "2026-12-23",
-  "libRevision": "4",
-  "revision": "2026.10 rev.1 — 2026-10-31：新增 0814 土木工程（本科专业「土木工程」）院校库，共 50 所。名单与档位由 fetch-new-disciplines.mjs 抓取三榜原始证据、derive-new-disciplines.mjs 按 N=39 名次线定档、build-new-library-skeletons.mjs 生成骨架后，由 assemble-new-libraries.mjs 合成。原始证据见 docs/evidence/raw-0814-*.json 与 docs/evidence/phase1-0814-n39.json。disciplineLevel 一律取自教育部第四轮学科评估官方名单，未做任何推断。档位（tier）由 public/discipline-rankings.json 运行时推导，本文件不写 tier。 【2026-12-22 rev.2】2026 换榜补建档：新增池有库无 1 所（浙江工业大学 zjut），全库 50→51，轮播池 47→48。身份字段复用 0802 库已核验档案；disciplineLevel 按第四轮官方名单核对，未收录者记 null；软科名次沿用 bcsr.list 2025；档位仍由 public/discipline-rankings.json 运行时推导，本文件不写 tier。 【2026-12-23 身份字段补齐】补齐英文名 5 条（qtech、xauat、gxu、fzu、sttdu）；补齐校训 3 条（cqu、qtech、cqjtu）；统一跨库口径 1 条（szu）；同批全库核校与口径见 docs/evidence/university-identity-audit-20261223.md。 【2026-12-23 官方英文校训补齐】全库 35 条新增 mottoEn 字段（位于 motto 之后）：按学校官方英文站/官方章程逐校核校，101 所唯一院校中 81 所填官方英文校训原文、20 所无官方英文校训或英译者留 null，逐校来源与理由见 docs/evidence/university-english-motto-20261223.md；libRevision +1、version rN 同步 +1，供老用户库走种子升级通道。",
+  "version": "2026.10-0814 r11",
+  "updatedAt": "2026-12-27",
+  "libRevision": "11",
+  "revision": "2026.10 rev.1 — 2026-10-31：新增 0814 土木工程（本科专业「土木工程」）院校库，共 50 所。名单与档位由 fetch-new-disciplines.mjs 抓取三榜原始证据、derive-new-disciplines.mjs 按 N=39 名次线定档、build-new-library-skeletons.mjs 生成骨架后，由 assemble-new-libraries.mjs 合成。原始证据见 docs/evidence/raw-0814-*.json 与 docs/evidence/phase1-0814-n39.json。disciplineLevel 一律取自教育部第四轮学科评估官方名单，未做任何推断。档位（tier）由 public/discipline-rankings.json 运行时推导，本文件不写 tier。 【2026-12-22 rev.2】2026 换榜补建档：新增池有库无 1 所（浙江工业大学 zjut），全库 50→51，轮播池 47→48。身份字段复用 0802 库已核验档案；disciplineLevel 按第四轮官方名单核对，未收录者记 null；软科名次沿用 bcsr.list 2025；档位仍由 public/discipline-rankings.json 运行时推导，本文件不写 tier。 【2026-12-23 身份字段补齐】补齐英文名 5 条（qtech、xauat、gxu、fzu、sttdu）；补齐校训 3 条（cqu、qtech、cqjtu）；统一跨库口径 1 条（szu）；同批全库核校与口径见 docs/evidence/university-identity-audit-20261223.md。 【2026-12-23 官方英文校训补齐】全库 35 条新增 mottoEn 字段（位于 motto 之后）：按学校官方英文站/官方章程逐校核校，101 所唯一院校中 81 所填官方英文校训原文、20 所无官方英文校训或英译者留 null，逐校来源与理由见 docs/evidence/university-english-motto-20261223.md；libRevision +1、version rN 同步 +1，供老用户库走种子升级通道。\n【2026-12-25 字段三态】按 docs/evidence/university-english-motto-20261223.md 为全部记录的 mottoEn 写入 fieldStatus 三态声明（verified=非空官方式值 / officially_absent=核查未见刊载，均附 sourceUrl 与 checkedAt）；未改动 mottoEn 值；libRevision 4 → 5。\n【2026-12-27 优势方向核验】依据校方公开资料核验 35 校共 103 个方向标签，补充字段来源并清理过期说明。libRevision 5 → 6。\n【2026-12-27 校名与所在地核验】35 校逐条匹配教育部名单，校区补充资料见证据表。libRevision 6 → 7。\n【2026-12-27 官网链接核验】35 校逐项核对。libRevision 7 → 8。\n【2026-12-27 官网入口复核】更新可访问的校方或研招网入口，libRevision 8 → 9。\n【2026-12-27 官网入口复核】更新可访问的校方或研招网入口，libRevision 9 → 10。\n【2026-12-27 中文校训核验】逐校核验中文校训，补充有来源的校风或学风展示。libRevision 10 → 11。",
   "source": {
     "discipline": {
       "name": "教育部第四轮学科评估 · 0814 土木工程",
@@ -30,14 +30,17 @@
     "disciplineLevel": "第四轮 0814 土木工程 官方档位，逐条取自教育部学位中心公布名单原文；未出现在官方名单中的院校一律置 null，不做推断。",
     "inRotation": "true = 参与主界面「每日轮播池」；false = 仅存在于院校库（军队院校与第四轮学科评估 C/C- 档院校一律 false，沿用既有四库口径）。",
     "qsRank": "QS 世界大学排名，降级为补充标签：仅当 qsRank 为数字且 <= 300 时才显示「QS #N」标签，否则不显示。",
-    "motto": "仅记录学校官方现行校训；无官方校训者填 null。",
+    "motto": "正式中文校训及其核验状态见 docs/evidence/university-chinese-motto-20261227.md。schoolCulture 为另行标明的校风或学风。",
     "brand": "colorCalibrated 为 false 时 brand 四色依赖 identity；无 identity 者为 null，UI 应回退到中性兜底蓝 #2e5aac。",
     "brandFallback": "#2e5aac",
     "ruanke": "软科排名（土木工程）。rank = 全国名次；percentile = 层次百分位段；notRanked = true 表示该校未进入该榜。",
     "ruankeDisplay": "展示规则：名次 + 百分位段同时显示，例如「软科第 3 · 前 3%」。",
     "tier": "档位由 public/discipline-rankings.json 在运行时按 rankingPolicy.tier 推导，本文件不写 tier 字段，避免与证据库产生第二处真值来源。core = BCMR2026 评级 A+（10 所）；standard = A（35 所）；basic = B+（2 所）；extended = 无 BCMR 评级但被 BCSR2025/GRAS2026 收录（3 所）。",
-    "contentGap": "★ 本版为**骨架合成版**：strengths 全部为空、部分院校身份字段（enName/motto/location/brand/links）为空，需人工按各校官网核实后补录。intro 仅陈述第四轮档位与所在城市两项可核查事实，未引用具体实验室或平台名称。",
-    "mottoEn": "官方英文校训原文，仅采信学校官方英文站/官方章程刊载的校级英文校训；无官方英文校训或无官方英译者为 null（不自行翻译、不采信第三方百科译法）。逐校核查来源 URL 与理由见 docs/evidence/university-english-motto-20261223.md；101 所唯一院校中 81 所有官方英文校训、20 所留空。"
+    "contentGap": "35 校 strengths 均已核验。身份字段及简介的核验状态见各校 notes 与 fieldStatus。",
+    "mottoEn": "官方英文校训原文，仅采信学校官方英文站/官方章程刊载的校级英文校训；无官方英文校训或无官方英译者为 null（不自行翻译、不采信第三方百科译法）。逐校核查来源 URL 与理由见 docs/evidence/university-english-motto-20261223.md；101 所唯一院校中 81 所有官方英文校训、20 所留空。",
+    "strengths": "摘自校方学科、培养方案、科研平台或师资资料，部分仅反映团队或导师方向，不代表官方评估排名。证据见 docs/evidence/university-strengths-0814-20261227.md",
+    "location": "按教育部 2026 年全国普通高等学校名单核对，区级及异地校区信息另据学校公开资料。证据见 docs/evidence/university-location-20261227.md",
+    "links": "逐项核验记录见 docs/evidence/university-links-20261227.json"
   },
   "rotation": {
     "poolSize": 35,
@@ -148,7 +151,11 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "同济大学位于上海，在教育部第四轮学科评估中，土木工程学科获评 A+ 档。BCMR2026 全国第 1、BCSR2025 全国第 1、GRAS2026 土木工程中国内地第 1。",
-      "strengths": [],
+      "strengths": [
+        "结构工程",
+        "岩土工程",
+        "桥梁与隧道工程"
+      ],
       "links": [
         {
           "label": "学校官网",
@@ -159,11 +166,49 @@
           "url": "https://yz.tongji.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 1,
         "percentile": "前3%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://law.tongji.edu.cn/EN/About_TJL/History_of_TJL.htm",
+          "checkedAt": "2026-12-23",
+          "note": "校方英文学院页引述同济大学校训「同舟共济」"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://civileng.tongji.edu.cn/18051/list.htm",
+          "checkedAt": "2026-12-27",
+          "note": "土木学院列出的二级重点学科"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第685号，学校标识码 4131010247，同济大学，所在地上海市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第685号，学校标识码 4131010247，同济大学，所在地上海市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.tongji.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.tongji.edu.cn/xxgk/xxzc.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -186,7 +231,11 @@
       "colorSource": "学校视觉识别系统（东南绿），由需求方预先确认",
       "colorCalibrated": true,
       "intro": "东南大学位于江苏·南京，在教育部第四轮学科评估中，土木工程学科获评 A+ 档。BCMR2026 全国第 3、BCSR2025 全国第 2、GRAS2026 土木工程中国内地第 2。",
-      "strengths": [],
+      "strengths": [
+        "大型工程结构施工技术",
+        "重大工程建设安全与环境",
+        "工程项目全寿命周期管理"
+      ],
       "links": [
         {
           "label": "学校官网",
@@ -197,11 +246,49 @@
           "url": "https://yzb.seu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 2,
         "percentile": "前3%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://cis.seu.edu.cn/hwenglish/2024/0629/c54341a495890/page.htm",
+          "checkedAt": "2026-12-23",
+          "note": "校方院系双语页对校训「止于至善」给出的 English meaning: Strive for Perfection"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://civil.seu.edu.cn/1120/list.htm",
+          "checkedAt": "2026-12-27",
+          "note": "土木工程建造与管理研究方向"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第755号，学校标识码 4132010286，东南大学，所在地南京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第755号，学校标识码 4132010286，东南大学，所在地南京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.seu.edu.cn/2/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.seu.edu.cn/p47320c47319/list.psp",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -224,7 +311,11 @@
       "colorSource": "哈尔滨工业大学 VIS 视觉识别系统 A-4-01 色彩规范：哈工大蓝 CMYK C90 M73 Y14 K0 / HEX 005375 / PANTONE 2392C / RAL 5009。红色（庆典红）仅在特殊情况下使用，正常使用以哈工大蓝为主，故不作辅助色。",
       "colorCalibrated": true,
       "intro": "哈尔滨工业大学位于黑龙江·哈尔滨（另有威海、深圳校区），在教育部第四轮学科评估中，土木工程学科获评 A 档。BCMR2026 全国第 6、BCSR2025 全国第 8、GRAS2026 土木工程中国内地第 5。",
-      "strengths": [],
+      "strengths": [
+        "结构工程",
+        "防灾减灾工程及防护工程",
+        "岩土工程"
+      ],
       "links": [
         {
           "label": "学校官网",
@@ -235,11 +326,49 @@
           "url": "https://yzb.hit.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 8,
         "percentile": "前7%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.hit.edu.cn/11938/list.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://civil.hit.edu.cn/8441/list.htm",
+          "checkedAt": "2026-12-27",
+          "note": "学院公布的二级学科"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第604号，学校标识码 4123010213，哈尔滨工业大学，所在地哈尔滨市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第604号，学校标识码 4123010213，哈尔滨工业大学，所在地哈尔滨市。 校区信息另见 https://computing.hit.edu.cn/11440/list.htm"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.hit.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://xxgk.hit.edu.cn/_upload/article/files/26/b0/aaf6d58f4c5d8d2dee465d117e04/860ec0df-dd3e-4694-adad-cf91a1ea5109.pdf#page=25",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -262,7 +391,10 @@
       "colorSource": "浙江大学视觉形象识别系统：标准色「求是蓝」RGB(0,63,136)=#003F88；主辅助色「创新红」RGB(176,31,36)=#B01F24（2015 年 9 月校务会审议通过）",
       "colorCalibrated": true,
       "intro": "浙江大学位于浙江·杭州，在教育部第四轮学科评估中，土木工程学科获评 A 档。BCMR2026 全国第 5、BCSR2025 全国第 5、GRAS2026 土木工程中国内地第 7。",
-      "strengths": [],
+      "strengths": [
+        "混凝土结构长期性能",
+        "建筑固废资源化利用"
+      ],
       "links": [
         {
           "label": "学校官网",
@@ -273,11 +405,49 @@
           "url": "https://yjsy.zju.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 5,
         "percentile": "前3%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://www.zju.edu.cn/english/mission_vision/list.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://person.zju.edu.cn/yuxizhao/567289.html",
+          "checkedAt": "2026-12-27",
+          "note": "结构工程研究所赵羽习教授研究方向"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第928号，学校标识码 4133010335，浙江大学，所在地杭州市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第928号，学校标识码 4133010335，浙江大学，所在地杭州市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.zju.edu.cn/_upload/article/files/61/d0/004235af4bc4a6871686da300c7b/72e78896-c70d-4c9c-a622-dd5d73059244.pdf#page=2",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.zju.edu.cn/xx1/listm.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -300,18 +470,60 @@
       "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
       "colorCalibrated": false,
       "intro": "重庆大学位于重庆，在教育部第四轮学科评估中，土木工程学科获评 B+ 档。BCMR2026 全国第 2、BCSR2025 全国第 3、GRAS2026 土木工程中国内地第 4。",
-      "strengths": [],
+      "strengths": [
+        "海洋岩土工程",
+        "岩土离心机模型试验",
+        "砂桩碎石桩复合地基"
+      ],
       "links": [
         {
           "label": "学校官网",
           "url": "https://www.cqu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 3,
         "percentile": "前3%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://accu.cqu.edu.cn/info/1122/2165.htm",
+          "checkedAt": "2026-12-23",
+          "note": "校方英文学院页 School motto（耐劳苦、尚俭朴、勤学业、爱国家）"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://faculty.cqu.edu.cn/JiangtaoYi/zh_CN/tzybd/367277/list/index.htm",
+          "checkedAt": "2026-12-27",
+          "note": "土木工程学院易江涛教师研究领域"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2299号，学校标识码 4150010611，重庆大学，所在地重庆市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2299号，学校标识码 4150010611，重庆大学，所在地重庆市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.cqu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 1 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://news.cqu.edu.cn/info/1007/871771.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -334,18 +546,60 @@
       "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
       "colorCalibrated": false,
       "intro": "深圳大学位于广东·深圳，在教育部第四轮学科评估中，土木工程学科获评 C+ 档。BCMR2026 全国第 19、BCSR2025 全国第 9、GRAS2026 土木工程中国内地第 19。",
-      "strengths": [],
+      "strengths": [
+        "结构工程",
+        "防灾减灾工程及防护工程",
+        "土木工程材料"
+      ],
       "links": [
         {
           "label": "学校官网",
           "url": "https://www.szu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 9,
         "percentile": "前7%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.szu.edu.cn/About/About2.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://ce.szu.edu.cn/info/4591/62741.htm",
+          "checkedAt": "2026-12-27",
+          "note": "土木工程学术硕士培养方案研究方向"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2031号，学校标识码 4144010590，深圳大学，所在地深圳市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2031号，学校标识码 4144010590，深圳大学，所在地深圳市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.szu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 1 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.szu.edu.cn/info/1161/13328.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -368,7 +622,11 @@
       "colorSource": "学校视觉识别系统（清华紫），由需求方预先确认",
       "colorCalibrated": true,
       "intro": "清华大学位于北京，在教育部第四轮学科评估中，土木工程学科获评 A 档。BCMR2026 全国第 4、BCSR2025 全国第 4、GRAS2026 土木工程中国内地第 3。",
-      "strengths": [],
+      "strengths": [
+        "结构工程",
+        "岩土工程",
+        "工程信息技术"
+      ],
       "links": [
         {
           "label": "学校官网",
@@ -379,11 +637,49 @@
           "url": "https://yz.tsinghua.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 4,
         "percentile": "前3%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://www.tsinghua.edu.cn/en/About/General_Information.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://www.sigs.tsinghua.edu.cn/2023/0608/c1053a63700/page.htm",
+          "checkedAt": "2026-12-27",
+          "note": "深圳国际研究生院土木工程方向"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第3号，学校标识码 4111010003，清华大学，所在地北京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第3号，学校标识码 4111010003，清华大学，所在地北京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.tsinghua.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://xsg.tsinghua.edu.cn/info/1005/1175.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -406,7 +702,11 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "湖南大学位于湖南·长沙，在教育部第四轮学科评估中，土木工程学科获评 A- 档。BCMR2026 全国第 7、BCSR2025 全国第 7、GRAS2026 土木工程中国内地第 6。",
-      "strengths": [],
+      "strengths": [
+        "结构工程",
+        "岩土工程",
+        "市政工程"
+      ],
       "links": [
         {
           "label": "学校官网",
@@ -417,11 +717,49 @@
           "url": "https://gra.hnu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 7,
         "percentile": "前7%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://www-en.hnu.edu.cn/info/1011/1999.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文 Introduction to Hunan University 引述校训「实事求是，敢为人先」"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://postdoctor.hnu.edu.cn/ldzjs1/tmgc.htm",
+          "checkedAt": "2026-12-27",
+          "note": "博士后流动站学科介绍"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1864号，学校标识码 4143010532，湖南大学，所在地长沙市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1864号，学校标识码 4143010532，湖南大学，所在地长沙市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.hnu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.hnu.edu.cn/info/1096/1261.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -444,18 +782,60 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "西南交通大学位于四川·成都，在教育部第四轮学科评估中，土木工程学科获评 A- 档。BCMR2026 全国第 9、BCSR2025 全国第 6、GRAS2026 土木工程中国内地第 16。",
-      "strengths": [],
+      "strengths": [
+        "铁道工程",
+        "桥梁工程",
+        "地下工程"
+      ],
       "links": [
         {
           "label": "学校官网",
           "url": "https://www.swjtu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 6,
         "percentile": "前7%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.swjtu.edu.cn/list4.jsp?urltype=tree.TreeTempUrl&wbtreeid=1011",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://leeds.swjtu.edu.cn/info/1019/2324.htm",
+          "checkedAt": "2026-12-27",
+          "note": "土木工程专业设置的方向"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2377号，学校标识码 4151010613，西南交通大学，所在地成都市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2377号，学校标识码 4151010613，西南交通大学，所在地成都市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.swjtu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 1 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://zlfz.swjtu.edu.cn/info/1056/1886.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -478,7 +858,11 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "山东大学位于山东·济南，在教育部第四轮学科评估中，土木工程学科获评 B+ 档。BCSR2025 全国第 10、GRAS2026 土木工程中国内地第 24。",
-      "strengths": [],
+      "strengths": [
+        "岩土工程",
+        "防灾减灾工程与防护工程",
+        "结构工程"
+      ],
       "links": [
         {
           "label": "学校官网",
@@ -489,11 +873,49 @@
           "url": "https://yz.sdu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 10,
         "percentile": "前7%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://www.en.sdu.edu.cn/About_SDU/Introduction.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://www.tjsl.sdu.edu.cn/info/1057/12230.htm",
+          "checkedAt": "2026-12-27",
+          "note": "土木学位授权点研究领域"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1375号，学校标识码 4137010422，山东大学，所在地济南市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1375号，学校标识码 4137010422，山东大学，所在地济南市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.sdu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.sdu.edu.cn/sdgk/sdzc.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -516,7 +938,11 @@
       "colorSource": "北京工业大学视觉形象识别系统「工大蓝」：官方公布色值为 CMYK（C100 M10 Y20 K0），出处见学校官网「工大标识」页 www.bjut.edu.cn/dxwh/gdbs1.htm（该页亦载明校徽基本色命名为「工大蓝」、定义来自印刷色定量）。primary 由该 CMYK 换算，secondary / tint / deep 按主色推衍；官方未公布 HEX，本轮亦未做视觉比对，属近似值。",
       "colorCalibrated": false,
       "intro": "北京工业大学位于北京，在教育部第四轮学科评估中，土木工程学科获评 A 档。BCMR2026 全国第 14、BCSR2025 全国第 11、GRAS2026 土木工程中国内地第 8。",
-      "strengths": [],
+      "strengths": [
+        "岩土工程",
+        "结构工程",
+        "防灾减灾工程及防护工程"
+      ],
       "links": [
         {
           "label": "学校官网",
@@ -527,11 +953,49 @@
           "url": "https://yanzhao.bjut.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 11,
         "percentile": "前7%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://english.bjut.edu.cn/info/1067/8475.htm",
+          "checkedAt": "2026-12-23",
+          "note": "校长英文致辞中对校训「不息为体，日新为道」的官方表述"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://caup.bjut.edu.cn/__local/7/8E/64/183D779B6D333DA472F9EC846FC_CB3CDB7F_5C9284.pdf#page=89",
+          "checkedAt": "2026-12-27",
+          "note": "国际研究生培养方案覆盖领域"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第5号，学校标识码 4111010005，北京工业大学，所在地北京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第5号，学校标识码 4111010005，北京工业大学，所在地北京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.bjut.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://xxgk.bjut.edu.cn/info/1008/1591.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -554,25 +1018,67 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "河海大学位于江苏·南京，在教育部第四轮学科评估中，土木工程学科获评 A- 档。BCMR2026 全国第 10、BCSR2025 全国第 14、GRAS2026 土木工程中国内地第 15。",
-      "strengths": [],
+      "strengths": [
+        "岩土工程",
+        "结构工程",
+        "桥梁与隧道工程"
+      ],
       "links": [
         {
           "label": "学校官网",
           "url": "https://www.hhu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 14,
         "percentile": "前12%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "officially_absent",
+          "sourceUrl": "https://en.hhu.edu.cn/2012/1018/c13132a204926/page.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站「HHU at a Glance」只有 University Motto 小标题与图片，无英文文字"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://ccte.hhu.edu.cn/_upload/article/files/e0/85/e9db7c5d4647bce6172c76b7aec0/23a5f783-7f67-4657-9f4c-fb53531b27f0.pdf#page=1",
+          "checkedAt": "2026-12-27",
+          "note": "建筑与土木工程研究方向"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第763号，学校标识码 4132010294，河海大学，所在地南京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第763号，学校标识码 4132010294，河海大学，所在地南京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.hhu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 1 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.hhu.edu.cn/16347/list.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
       "id": "dlut",
       "name": "大连理工大学",
       "enName": "Dalian University of Technology",
-      "motto": "海纳百川、自强不息、厚德笃学、知行合一",
+      "motto": null,
       "mottoEn": "Be Diligent, Rigorous, Practical-Minded, and Creative",
       "location": "大连",
       "inRotation": true,
@@ -588,19 +1094,62 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "大连理工大学位于大连，在教育部第四轮学科评估中，土木工程学科获评 A- 档。BCMR2026 全国第 8、BCSR2025 全国第 13、GRAS2026 土木工程中国内地第 11。",
-      "strengths": [],
+      "strengths": [
+        "岩土工程",
+        "桥梁与隧道工程",
+        "结构工程"
+      ],
       "links": [
         {
           "label": "学校官网",
           "url": "https://www.dlut.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 13,
         "percentile": "前12%",
         "year": 2025
-      }
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "http://scse.dlut.edu.cn/en/Introduction/About_us.htm",
+          "checkedAt": "2026-12-23",
+          "note": "校方英文学院页写明 university academic motto（勤奋、严谨、求实、创新）"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://civil.dlut.edu.cn/xgk/xjj.htm",
+          "checkedAt": "2026-12-27",
+          "note": "土木学科二级博士点"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第421号，学校标识码 4121010141，大连理工大学，所在地大连市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第421号，学校标识码 4121010141，大连理工大学，所在地大连市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.dlut.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 1 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "unchecked",
+          "sourceUrl": "https://www.dlut.edu.cn/xxgk/dxwh/xf.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校级文化页将此语定为校风。原校训字段为大工精神。院系报道口径不同，正式校训待校级材料确认。"
+        }
+      },
+      "schoolCulture": "校风：团结、进取、求实、创新"
     },
     {
       "id": "chd",
@@ -622,18 +1171,60 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "长安大学位于陕西·西安，在教育部第四轮学科评估中，土木工程学科获评 B 档。BCMR2026 全国第 24、BCSR2025 全国第 15、GRAS2026 土木工程中国内地第 20。",
-      "strengths": [],
+      "strengths": [
+        "桥梁与隧道工程",
+        "岩土工程",
+        "防灾减灾工程及防护工程"
+      ],
       "links": [
         {
           "label": "学校官网",
           "url": "https://www.chd.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 15,
         "percentile": "前12%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "officially_absent",
+          "sourceUrl": "http://en.chd.edu.cn/ChangAnInfo/single-8.shtml",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站未见英文文字校训；第三方百科译法未采信"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://highway.chd.edu.cn/info/1008/11504.htm",
+          "checkedAt": "2026-12-27",
+          "note": "公路学院二级学科中土木相关方向"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2712号，学校标识码 4161010710，长安大学，所在地西安市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2712号，学校标识码 4161010710，长安大学，所在地西安市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.chd.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 1 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://fzgh.chd.edu.cn/info/1113/2379.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -656,22 +1247,64 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "中南大学位于湖南·长沙，在教育部第四轮学科评估中，土木工程学科获评 A- 档。BCMR2026 全国第 12、BCSR2025 全国第 12、GRAS2026 土木工程中国内地第 9。",
-      "strengths": [],
+      "strengths": [
+        "岩土工程",
+        "结构工程",
+        "土木工程材料"
+      ],
       "links": [
         {
-          "label": "学校官网",
-          "url": "https://www.csu.edu.cn/"
+          "label": "学校英文官网",
+          "url": "https://en.csu.edu.cn/"
         },
         {
-          "label": "研究生院",
-          "url": "https://gra.csu.edu.cn/"
+          "label": "研究生复试录取办法（研招网）",
+          "url": "https://yz.chsi.com.cn/zsgs/fslq/detailall.action?schCode=10533"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 12,
         "percentile": "前12%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://xysm.csu.edu.cn/info/1226/8969.htm",
+          "checkedAt": "2026-12-23",
+          "note": "校方英文学院页引述中南大学校训「知行合一，经世致用」"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://bsh.csu.edu.cn/ldz/tmgc.htm",
+          "checkedAt": "2026-12-27",
+          "note": "土木工程博士后站涵盖方向"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1865号，学校标识码 4143010533，中南大学，所在地长沙市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1865号，学校标识码 4143010533，中南大学，所在地长沙市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://en.csu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "已复核 2 个入口。逐项来源及访问结果见 docs/evidence/university-links-20261227.json。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.csu.edu.cn/info/1236/9967.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -694,7 +1327,11 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "华中科技大学位于湖北·武汉，在教育部第四轮学科评估中，土木工程学科获评 B+ 档。BCMR2026 全国第 15、BCSR2025 全国第 18、GRAS2026 土木工程中国内地第 17。",
-      "strengths": [],
+      "strengths": [
+        "数字建造与工程安全",
+        "轨道交通智慧桥梁",
+        "控制结构"
+      ],
       "links": [
         {
           "label": "学校官网",
@@ -705,11 +1342,49 @@
           "url": "https://gszs.hust.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 18,
         "percentile": "前12%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://english.hust.edu.cn/info/1105/4544.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站写明 university motto（明德厚学，求是创新）"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://civil.hust.edu.cn/info/1230/18376.htm",
+          "checkedAt": "2026-12-27",
+          "note": "取学院工程研究中心与重点实验室名称"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1729号，学校标识码 4142010487，华中科技大学，所在地武汉市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1729号，学校标识码 4142010487，华中科技大学，所在地武汉市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.hust.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://hust.edu.cn/xxgk/xxzc.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -718,7 +1393,7 @@
       "enName": "Qingdao University of Technology",
       "motto": "严谨、勤奋、求实、创新",
       "mottoEn": "Preciseness Diligence Integrity Innovation",
-      "location": null,
+      "location": "山东·青岛",
       "inRotation": true,
       "disciplineLevel": "B",
       "qsRank": null,
@@ -727,18 +1402,60 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "青岛理工大学在教育部第四轮学科评估中，土木工程学科获评 B 档。BCMR2026 全国第 25、BCSR2025 全国第 20、GRAS2026 土木工程中国内地第 26。",
-      "strengths": [],
+      "strengths": [
+        "结构工程",
+        "防灾减灾工程及防护工程",
+        "桥梁与隧道工程"
+      ],
       "links": [
         {
           "label": "学校官网",
           "url": "https://www.qut.edu.cn/"
         }
       ],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「青岛理工大学」。依此补学校官网 https://www.qut.edu.cn/；仅补上述字段，未据此推断其他字段。",
+      "notes": "brand 官方色值待人工核实补录。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「青岛理工大学」。依此补学校官网 https://www.qut.edu.cn/；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 20,
         "percentile": "前12%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://english.qut.edu.cn/About_QUT/Motto_Spirit.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://civil.qut.edu.cn/info/1188/10176.htm",
+          "checkedAt": "2026-12-27",
+          "note": "学院毕业生专业方向介绍"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1381号，学校标识码 4137010429，青岛理工大学，所在地青岛市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1381号，学校标识码 4137010429，青岛理工大学，所在地青岛市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.qut.edu.cn/xqzl.htm",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 1 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://zhanqun.qut.edu.cn/linshi002/info/1028/1825.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -761,18 +1478,60 @@
       "colorSource": "未取得可核查的官方配色，渲染时使用 #003690 兜底色",
       "colorCalibrated": false,
       "intro": "华东交通大学位于江西·南昌，在教育部第四轮学科评估中，土木工程学科获评 C+ 档。BCMR2026 全国第 43、BCSR2025 全国第 22、GRAS2026 土木工程中国内地第 68。",
-      "strengths": [],
+      "strengths": [
+        "基坑工程",
+        "隧道工程",
+        "智能岩土工程技术"
+      ],
       "links": [
         {
           "label": "学校官网",
           "url": "https://www.ecjtu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 22,
         "percentile": "前20%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "officially_absent",
+          "sourceUrl": "https://eng.ecjtu.edu.cn/Education/Overview.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站未见英文文字校训；第三方译法未采信"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://tj.ecjtu.edu.cn/info/1008/1781.htm",
+          "checkedAt": "2026-12-27",
+          "note": "岩土工程研究所研究方向"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1256号，学校标识码 4136010404，华东交通大学，所在地南昌市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1256号，学校标识码 4136010404，华东交通大学，所在地南昌市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.ecjtu.edu.cn/gyjd/xxjj1.htm",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 1 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.ecjtu.edu.cn/huadongjiaotongdaxuezhangcheng20211029.pdf#page=3",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -781,7 +1540,7 @@
       "enName": "Xi'an University of Architecture and Technology",
       "motto": "自强、笃实、求源、创新",
       "mottoEn": "Striving for Self-Reliance, Practicing Diligence, Seeking the Source, Pioneering Innovation",
-      "location": null,
+      "location": "陕西·西安",
       "inRotation": true,
       "disciplineLevel": "B+",
       "qsRank": null,
@@ -790,18 +1549,60 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "西安建筑科技大学在教育部第四轮学科评估中，土木工程学科获评 B+ 档。BCMR2026 全国第 21、BCSR2025 全国第 24、GRAS2026 土木工程中国内地第 12。",
-      "strengths": [],
+      "strengths": [
+        "结构工程",
+        "防灾减灾工程及防护工程",
+        "岩土工程"
+      ],
       "links": [
         {
           "label": "学校官网",
           "url": "https://www.xauat.edu.cn/"
         }
       ],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「西安建筑科技大学」。依此补学校官网 https://www.xauat.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.xauat.edu.cn/jdgk/xxjj.htm（原文：“凝练了“自强、笃实、求源、创新”的校训”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
+      "notes": "brand 官方色值待人工核实补录。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「西安建筑科技大学」。依此补学校官网 https://www.xauat.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.xauat.edu.cn/jdgk/xxjj.htm（原文：“凝练了“自强、笃实、求源、创新”的校训”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 24,
         "percentile": "前20%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://www.xauat.edu.cn/gwyw/About/General_Information.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://bsse.xauat.edu.cn/__local/4/6C/E2/92E208E2AF7C52F0F1DB9086302_0D951E79_149726.pdf#page=1",
+          "checkedAt": "2026-12-27",
+          "note": "学位点下设方向"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2707号，学校标识码 4161010703，西安建筑科技大学，所在地西安市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2707号，学校标识码 4161010703，西安建筑科技大学，所在地西安市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.xauat.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 1 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.xauat.edu.cn/jdgk/dxzc.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -824,7 +1625,11 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "广州大学位于广东·广州，在教育部第四轮学科评估中，土木工程学科获评 B+ 档。BCMR2026 全国第 25、BCSR2025 全国第 19、GRAS2026 土木工程中国内地第 18。",
-      "strengths": [],
+      "strengths": [
+        "岩土工程",
+        "结构工程",
+        "市政工程"
+      ],
       "links": [
         {
           "label": "学校官网",
@@ -835,11 +1640,49 @@
           "url": "https://yjsy.gzhu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 19,
         "percentile": "前12%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://english.gzhu.edu.cn/About_GU___Rankings/Vision_Mission___Strategic_Goals.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://zsjy.gzhu.edu.cn/info/1262/12310.htm",
+          "checkedAt": "2026-12-27",
+          "note": "土木学院学位授权点"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2034号，学校标识码 4144011078，广州大学，所在地广州市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2034号，学校标识码 4144011078，广州大学，所在地广州市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.gzhu.edu.cn/info/1255/10225.htm",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://dbxb.gzhu.edu.cn/info/1045/1256.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -862,22 +1705,64 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "武汉大学位于湖北·武汉，在教育部第四轮学科评估中，土木工程学科获评 B+ 档。BCMR2026 全国第 13、BCSR2025 全国第 17、GRAS2026 土木工程中国内地第 21。",
-      "strengths": [],
+      "strengths": [
+        "高性能金属结构",
+        "光伏支架结构",
+        "钢结构腐蚀与评估"
+      ],
       "links": [
         {
           "label": "学校官网",
           "url": "https://www.whu.edu.cn/"
         },
         {
-          "label": "研究生院",
-          "url": "https://gs.whu.edu.cn/"
+          "label": "武汉大学研究生招生信息网",
+          "url": "https://wdyz.whu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 17,
         "percentile": "前12%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.whu.edu.cn/About/WHU_History.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://jszy.whu.edu.cn/yuanhuanxin/zh_CN/index/433359/list/index.htm",
+          "checkedAt": "2026-12-27",
+          "note": "袁焕鑫教师主页结构工程研究方向"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1728号，学校标识码 4142010486，武汉大学，所在地武汉市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1728号，学校标识码 4142010486，武汉大学，所在地武汉市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.whu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.whu.edu.cn/xxgk/wdzc.htm?urltype=tree.TreeTempUrl&wbtreeid=1129",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -900,7 +1785,11 @@
       "colorSource": "天津大学视觉识别系统（北洋蓝），官方未公布标准色值，此处为近似取值。",
       "colorCalibrated": false,
       "intro": "天津大学位于天津，在教育部第四轮学科评估中，土木工程学科获评 A- 档。BCMR2026 全国第 17、BCSR2025 全国第 23、GRAS2026 土木工程中国内地第 10。",
-      "strengths": [],
+      "strengths": [
+        "软土地基与地下工程",
+        "混凝土结构、材料及其耐久性",
+        "工程结构灾害效应及防灾减灾"
+      ],
       "links": [
         {
           "label": "学校官网",
@@ -911,11 +1800,49 @@
           "url": "https://yzb.tju.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 23,
         "percentile": "前20%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.tju.edu.cn/About_TJU1/Visit.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://www.tju.edu.cn/info/1058/77402.htm",
+          "checkedAt": "2026-12-27",
+          "note": "滨海土木工程结构与安全研究方向"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第94号，学校标识码 4112010056，天津大学，所在地天津市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第94号，学校标识码 4112010056，天津大学，所在地天津市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.tju.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.tju.edu.cn/info/1110/1567.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -938,18 +1865,60 @@
       "colorSource": "seed",
       "colorCalibrated": false,
       "intro": "重庆交通大学位于重庆·南岸，在教育部第四轮学科评估中，土木工程学科获评 B 档。BCMR2026 全国第 19、BCSR2025 全国第 16、GRAS2026 土木工程中国内地第 33。",
-      "strengths": [],
+      "strengths": [
+        "岩土基本特性及本构关系",
+        "地质灾害",
+        "地基基础"
+      ],
       "links": [
         {
           "label": "学校官网",
           "url": "https://www.cqjtu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 16,
         "percentile": "前12%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "http://sise.cqjtu.edu.cn/EnglishVersion1/Overview/Department/ai.htm",
+          "checkedAt": "2026-12-23",
+          "note": "校方英文院系页引述校训「明德行远，交通天下」"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://rsc.cqjtu.edu.cn/__local/8/18/64/A3DA9668E7599C25282041BE115_9177D598_1368CE.pdf#page=14",
+          "checkedAt": "2026-12-27",
+          "note": "王俊杰教授岩土研究方向"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2301号，学校标识码 4150010618，重庆交通大学，所在地重庆市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2301号，学校标识码 4150010618，重庆交通大学，所在地重庆市。 校区信息另见 https://zs.cqjtu.edu.cn/contact"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.cqjtu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 1 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.cqjtu.edu.cn/xxgk/lnsb.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -958,7 +1927,7 @@
       "enName": "Guangxi University",
       "motto": "勤恳朴诚，厚学致新",
       "mottoEn": "Diligence, Sincerity, Knowledge and Innovation",
-      "location": null,
+      "location": "广西·南宁",
       "inRotation": true,
       "disciplineLevel": "B-",
       "qsRank": null,
@@ -967,25 +1936,66 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "广西大学在教育部第四轮学科评估中，土木工程学科获评 B- 档。BCMR2026 全国第 18、BCSR2025 全国第 20、GRAS2026 土木工程中国内地第 25。",
-      "strengths": [],
+      "strengths": [
+        "新型与智能结构",
+        "结构健康监测"
+      ],
       "links": [
         {
           "label": "学校官网",
           "url": "https://www.gxu.edu.cn/"
         }
       ],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「广西大学」。依此补学校官网 https://www.gxu.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.gxu.edu.cn/xdgl1/xxbs1.htm（原文：“广西大学校训 / 校训释义：勤恳朴诚；厚学致新”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
+      "notes": "brand 官方色值待人工核实补录。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「广西大学」。依此补学校官网 https://www.gxu.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.gxu.edu.cn/xdgl1/xxbs1.htm（原文：“广西大学校训 / 校训释义：勤恳朴诚；厚学致新”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 20,
         "percentile": "前12%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://sef.gxu.edu.cn/info/10635/91705.htm",
+          "checkedAt": "2026-12-23",
+          "note": "校方英文学院页引述广西大学校训；gxu.edu.cn/en 新闻另作 \"diligence and sincerity\""
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://tmjz.gxu.edu.cn/__local/2/46/7A/2776261F755721C11DCE43DA272_AC6B1AFE_3626D.pdf#page=1",
+          "checkedAt": "2026-12-27",
+          "note": "限取081400土木工程同一导师的两项研究方向"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2177号，学校标识码 4145010593，广西大学，所在地南宁市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2177号，学校标识码 4145010593，广西大学，所在地南宁市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.gxu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 1 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.gxu.edu.cn/__local/1/0F/69/0DAA3766AA95CAED8F1810641EF_E02B900F_368E2F.pdf#page=23",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
       "id": "cumt",
       "name": "中国矿业大学",
       "enName": "China University of Mining and Technology",
-      "motto": "好学力行，求是创新",
+      "motto": "崇德尚学",
       "mottoEn": null,
       "location": "江苏·徐州",
       "inRotation": true,
@@ -1001,18 +2011,60 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "中国矿业大学位于江苏·徐州，在教育部第四轮学科评估中，土木工程学科获评 B+ 档。BCMR2026 全国第 27、BCSR2025 全国第 24、GRAS2026 土木工程中国内地第 33。",
-      "strengths": [],
+      "strengths": [
+        "岩土工程",
+        "结构工程",
+        "防灾减灾工程及防护工程"
+      ],
       "links": [
         {
           "label": "学校官网",
           "url": "https://www.cumt.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 24,
         "percentile": "前20%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "officially_absent",
+          "sourceUrl": "https://cumt.edu.cn/xxgk/kdzc1/xywhybs.htm",
+          "checkedAt": "2026-12-23",
+          "note": "章程第九十四条仅载中文校训「崇德尚学」，英文站未见官方英译"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://cace.cumt.edu.cn/info/1231/21885.htm",
+          "checkedAt": "2026-12-27",
+          "note": "土木一级学科博士点涵盖方向"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第759号，学校标识码 4132010290，中国矿业大学，所在地徐州市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第759号，学校标识码 4132010290，中国矿业大学，所在地徐州市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.cumt.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 1 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://cumt.edu.cn/xxgk/kdzc1/xywhybs.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -1035,7 +2087,11 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "华南理工大学位于广东·广州，在教育部第四轮学科评估中，土木工程学科获评 B+ 档。BCMR2026 全国第 21、BCSR2025 全国第 27、GRAS2026 土木工程中国内地第 13。",
-      "strengths": [],
+      "strengths": [
+        "地下结构",
+        "地基处理",
+        "岩土动力学与抗震工程"
+      ],
       "links": [
         {
           "label": "学校官网",
@@ -1046,11 +2102,49 @@
           "url": "https://yz.scut.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 27,
         "percentile": "前20%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://www2.scut.edu.cn/jtxy_en/6477/list.htm",
+          "checkedAt": "2026-12-23",
+          "note": "校方英文学院页写明 Committed to SCUT motto（博学慎思，明辨笃行）"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://www2.scut.edu.cn/_upload/article/files/6f/be/4c4236d84a52a702c68a4fabca52/dbacf086-8774-4600-878f-8c3d3aaac207.pdf#page=2",
+          "checkedAt": "2026-12-27",
+          "note": "学术型硕士培养方案岩土工程研究内容"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2013号，学校标识码 4144010561，华南理工大学，所在地广州市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2013号，学校标识码 4144010561，华南理工大学，所在地广州市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.scut.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.scut.edu.cn/new/9018/list.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -1073,7 +2167,11 @@
       "colorSource": "北京交通大学官网标准色 C100 M85 Y0 K5 / R0 G54 B144 = #003690（bjtu.edu.cn/xxgk/xxbz/index.htm），由需求方预先确认",
       "colorCalibrated": true,
       "intro": "北京交通大学位于北京，在教育部第四轮学科评估中，土木工程学科获评 B+ 档。BCMR2026 全国第 16、BCSR2025 全国第 28、GRAS2026 土木工程中国内地第 22。",
-      "strengths": [],
+      "strengths": [
+        "隧道及地下工程",
+        "桥梁工程",
+        "结构工程"
+      ],
       "links": [
         {
           "label": "学校官网",
@@ -1084,11 +2182,49 @@
           "url": "https://gs.bjtu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 28,
         "percentile": "前20%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.bjtu.edu.cn/AboutBJTU_20161201183113092917/xxjj_20161201183113092917/index.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://ghyxkc.bjtu.edu.cn/xkjs/xkgk/186251.htm",
+          "checkedAt": "2026-12-27",
+          "note": "学科建设处列出的学科方向"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第4号，学校标识码 4111010004，北京交通大学，所在地北京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第4号，学校标识码 4111010004，北京交通大学，所在地北京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.bjtu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://news.bjtu.edu.cn/info/1003/19346.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -1111,18 +2247,60 @@
       "colorSource": "《北京科技大学视觉形象识别系统管理办法（试行）》（校发〔2024〕38 号，vi.ustb.edu.cn/wzgg/index.htm）第八条：学校标准色为「科技蓝」C100 M70 Y20 K0、「钢铁红」C10 M100 Y100 K30、「金属灰」C0 M0 Y0 K30。官方仅公布 CMYK，primary/secondary 为标准 CMYK→RGB 换算值（#004DCC / #A10000），非官方 HEX；tint/deep 为按主色推衍，待人工按 VI 原件复核。",
       "colorCalibrated": false,
       "intro": "北京科技大学位于北京，在教育部第四轮学科评估中，土木工程学科获评 B 档。BCMR2026 全国第 33、BCSR2025 全国第 29、GRAS2026 土木工程中国内地第 33。",
-      "strengths": [],
+      "strengths": [
+        "岩土工程",
+        "结构工程",
+        "供热、供燃气、通风及空调工程"
+      ],
       "links": [
         {
           "label": "学校官网",
           "url": "https://www.ustb.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 29,
         "percentile": "前20%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.ustb.edu.cn/About.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://sfc.ustb.edu.cn/kxyj/kyfx/ebbf6b01743a445199fd7ba01b378efc.htm",
+          "checkedAt": "2026-12-27",
+          "note": "未来城市学院土木工程科研方向表二级学科"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第8号，学校标识码 4111010008，北京科技大学，所在地北京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第8号，学校标识码 4111010008，北京科技大学，所在地北京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.ustb.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 1 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.ustb.edu.cn/xxgk/dxzc/5648.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -1145,7 +2323,11 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "中山大学位于广东·广州（另有珠海、深圳校区），未出现在教育部第四轮学科评估土木工程学科的官方名单中。BCSR2025 全国第 36、GRAS2026 土木工程中国内地第 26。",
-      "strengths": [],
+      "strengths": [
+        "重大基础设施安全维护",
+        "城市地下空间开发利用",
+        "海洋土木工程"
+      ],
       "links": [
         {
           "label": "学校官网",
@@ -1156,11 +2338,49 @@
           "url": "https://graduate.sysu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 36,
         "percentile": "前30%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://www.sysu.edu.cn/sysuen/index/Special_topics.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站引述孙中山先生手书校训的官方英译"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://civil.sysu.edu.cn/article/154",
+          "checkedAt": "2026-12-27",
+          "note": "土木学院三项特色学科方向"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2010号，学校标识码 4144010558，中山大学，所在地广州市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2010号，学校标识码 4144010558，中山大学，所在地广州市。 校区信息另见 https://www.sysu.edu.cn/xxg/zdjj1/xxgk.htm"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.sysu.edu.cn/index.htm",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.sysu.edu.cn/news/info/2171/558851.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -1183,18 +2403,60 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "北京建筑大学位于北京，在教育部第四轮学科评估中，土木工程学科获评 B 档。BCMR2026 全国第 28、BCSR2025 全国第 30、GRAS2026 土木工程中国内地第 53。",
-      "strengths": [],
+      "strengths": [
+        "岩土工程",
+        "结构工程",
+        "桥梁与隧道工程"
+      ],
       "links": [
         {
           "label": "学校官网",
           "url": "https://www.bucea.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 30,
         "percentile": "前20%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "officially_absent",
+          "sourceUrl": "http://english.bucea.edu.cn/about",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站未见英文文字校训；第三方百科译法未采信"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://xww.bucea.edu.cn/tgx/17e1cb2c9cc54f84863fa798240d0c40.htm",
+          "checkedAt": "2026-12-27",
+          "note": "土木工程学科建设会议公布的学科方向"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第15号，学校标识码 4111010016，北京建筑大学，所在地北京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第15号，学校标识码 4111010016，北京建筑大学，所在地北京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.bucea.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 1 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.bucea.edu.cn/gbxxgk/gbbxln/index.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -1203,7 +2465,7 @@
       "enName": "Fuzhou University",
       "motto": "明德至诚，博学远志",
       "mottoEn": "In the endless pursuit of virtue and learning",
-      "location": null,
+      "location": "福建·福州",
       "inRotation": true,
       "disciplineLevel": "B",
       "qsRank": null,
@@ -1212,18 +2474,60 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "福州大学在教育部第四轮学科评估中，土木工程学科获评 B 档。BCMR2026 全国第 31、BCSR2025 全国第 34、GRAS2026 土木工程中国内地第 26。",
-      "strengths": [],
+      "strengths": [
+        "结构工程",
+        "桥梁与隧道工程",
+        "岩土工程"
+      ],
       "links": [
         {
-          "label": "学校官网",
-          "url": "https://www.fzu.edu.cn/"
+          "label": "学校简介",
+          "url": "https://zsb.fzu.edu.cn/xxgk/xxjj.htm"
         }
       ],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「福州大学」。依此补学校官网 https://www.fzu.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.fzu.edu.cn/xxgk/xxzc.htm（原文：“第一百一十六条 学校校训是“明德至诚，博学远志””）。依此补 motto；仅补上述字段，未据此推断其他字段。",
+      "notes": "brand 官方色值待人工核实补录。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「福州大学」。依此补学校官网 https://www.fzu.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.fzu.edu.cn/xxgk/xxzc.htm（原文：“第一百一十六条 学校校训是“明德至诚，博学远志””）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 34,
         "percentile": "前30%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.fzu.edu.cn/About_FZU.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://civil.fzu.edu.cn/xygk/xyjj.htm",
+          "checkedAt": "2026-12-27",
+          "note": "土木工程学院简介所列二级学科"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1167号，学校标识码 4135010386，福州大学，所在地福州市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1167号，学校标识码 4135010386，福州大学，所在地福州市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://zsb.fzu.edu.cn/xxgk/xxjj.htm",
+          "checkedAt": "2026-12-27",
+          "note": "已复核 1 个入口。逐项来源及访问结果见 docs/evidence/university-links-20261227.json。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.fzu.edu.cn/info/1041/3746.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -1232,7 +2536,7 @@
       "enName": "Shijiazhuang Tiedao University",
       "motto": "慎思明辨、知行合一",
       "mottoEn": "Virtuousness, Erudition, Commitment, Perfection",
-      "location": null,
+      "location": "河北·石家庄",
       "inRotation": true,
       "disciplineLevel": "B+",
       "qsRank": null,
@@ -1241,18 +2545,60 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "石家庄铁道大学在教育部第四轮学科评估中，土木工程学科获评 B+ 档。BCMR2026 全国第 32、BCSR2025 全国第 32、GRAS2026 土木工程中国内地第 68。",
-      "strengths": [],
+      "strengths": [
+        "桥梁工程",
+        "地下工程",
+        "智能建造"
+      ],
       "links": [
         {
-          "label": "学校官网",
-          "url": "https://www.stdu.edu.cn/"
+          "label": "研招网院校简介",
+          "url": "https://yz.chsi.com.cn/sch/schoolInfo--schId-367983%2CcategoryId-477697.dhtml"
         }
       ],
-      "notes": "身份字段（enName / motto / location / links / brand）待人工核实补录。 strengths 待人工按各校学科特色补录，本版为空。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「石家庄铁道大学」。依此补学校官网 https://www.stdu.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.stdu.edu.cn/index.php/about/xxjj.html（原文：“形成了“慎思明辨、知行合一”的校训”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
+      "notes": "brand 官方色值待人工核实补录。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「石家庄铁道大学」。依此补学校官网 https://www.stdu.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.stdu.edu.cn/index.php/about/xxjj.html（原文：“形成了“慎思明辨、知行合一”的校训”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
       "ruanke": {
         "rank": 32,
         "percentile": "前20%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.sdut.edu.cn/2395/list.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文 Campus Overview 页写明 motto（厚德、博学、笃行、至善）"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://tmxy.stdu.edu.cn/uploads/files/20230906/bddb4744d23e50bba5f9fa2b003be2c0.pdf#page=1",
+          "checkedAt": "2026-12-27",
+          "note": "土木工程专业培养方向"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第171号，学校标识码 4113010107，石家庄铁道大学，所在地石家庄市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第171号，学校标识码 4113010107，石家庄铁道大学，所在地石家庄市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://yz.chsi.com.cn/sch/schoolInfo--schId-367983%2CcategoryId-477697.dhtml",
+          "checkedAt": "2026-12-27",
+          "note": "已复核 1 个入口。逐项来源及访问结果见 docs/evidence/university-links-20261227.json。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://yjs.stdu.edu.cn/sitedata/yjs/files/zhaosheng/2024/boshi/0boshizhaoshengjianzhang2024fabugao.pdf#page=1",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -1275,7 +2621,11 @@
       "colorSource": null,
       "colorCalibrated": false,
       "intro": "四川大学位于四川·成都，在教育部第四轮学科评估中，土木工程学科获评 B 档。BCMR2026 全国第 23、BCSR2025 全国第 26、GRAS2026 土木工程中国内地第 26。",
-      "strengths": [],
+      "strengths": [
+        "岩土工程",
+        "结构工程",
+        "市政工程"
+      ],
       "links": [
         {
           "label": "学校官网",
@@ -1286,11 +2636,49 @@
           "url": "https://yz.scu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 26,
         "percentile": "前20%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "officially_absent",
+          "sourceUrl": "http://en.scu.edu.cn/About_SCU.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文 About SCU 页未见英文文字校训"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://acem.scu.edu.cn/info/1003/4252.htm",
+          "checkedAt": "2026-12-27",
+          "note": "一级博士授权点下设方向"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2376号，学校标识码 4151010610，四川大学，所在地成都市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2376号，学校标识码 4151010610，四川大学，所在地成都市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.scu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.scu.edu.cn/old/xxgknew/cdbs/xx.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -1313,7 +2701,11 @@
       "colorSource": "学校视觉识别系统（交大红），由需求方预先确认",
       "colorCalibrated": true,
       "intro": "上海交通大学位于上海，在教育部第四轮学科评估中，土木工程学科获评 B+ 档。BCMR2026 全国第 11、BCSR2025 全国第 31、GRAS2026 土木工程中国内地第 14。",
-      "strengths": [],
+      "strengths": [
+        "岩土工程",
+        "结构工程",
+        "防灾减灾工程及防护工程"
+      ],
       "links": [
         {
           "label": "学校官网",
@@ -1324,11 +2716,49 @@
           "url": "https://yzb.sjtu.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 31,
         "percentile": "前20%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.sjtu.edu.cn/about-us",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://naoce.sjtu.edu.cn/zzjg_yx/3102.html",
+          "checkedAt": "2026-12-27",
+          "note": "土木工程系二级学科"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第686号，学校标识码 4131010248，上海交通大学，所在地上海市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第686号，学校标识码 4131010248，上海交通大学，所在地上海市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.sjtu.edu.cn/resource/upload/202507/20250722_102005_957.pdf#page=2",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://gk.sjtu.edu.cn/Assets/userfiles/sys_eb538c1c-65ff-4e82-8e6a-a1ef01127fed/files/20201110/20201110211001934.pdf#page=5",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     },
     {
@@ -1351,18 +2781,60 @@
       "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
       "colorCalibrated": false,
       "intro": "武汉理工大学位于湖北·武汉，在教育部第四轮学科评估中，土木工程学科获评 B 档。BCMR2026 全国第 28、BCSR2025 全国第 42、GRAS2026 土木工程中国内地第 23。",
-      "strengths": [],
+      "strengths": [
+        "岩土工程",
+        "结构工程",
+        "市政工程"
+      ],
       "links": [
         {
           "label": "学校官网",
           "url": "https://www.whut.edu.cn/"
         }
       ],
-      "notes": "strengths 待人工按各校学科特色补录，本版为空。",
+      "notes": null,
       "ruanke": {
         "rank": 42,
         "percentile": "前30%",
         "year": 2025
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "http://english.whut.edu.cn/pw",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文校长寄语写明 motto（厚德博学，追求卓越）"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://scca.whut.edu.cn/public/upload/2025/08/26/1756214811-64.pdf#page=12",
+          "checkedAt": "2026-12-27",
+          "note": "土木工程二级学科博士点"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1736号，学校标识码 4142010497，武汉理工大学，所在地武汉市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1736号，学校标识码 4142010497，武汉理工大学，所在地武汉市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.whut.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 1 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.whut.edu.cn/xuexiaogaikuang/xxjj/",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        }
       }
     }
   ]

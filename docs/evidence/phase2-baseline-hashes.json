@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "title": "阶段二首批 · 既有 7 专业基线指纹（回归对比用）",
-  "generatedAt": "2026-12-23",
+  "generatedAt": "2026-12-25",
   "generatedBy": "QA · 严过关（software-qa-engineer）",
   "repoRoot": "D://ForeEcho//WorkBuddy//2026-09-29-16-41-32//study-planner",
   "gitHead": "7a34910",
@@ -29,7 +29,19 @@
     "★ 2026-12-23 35 人上限 + 软科（BCSR）优先口径（用户确认）：9 库全部按 BCSR 升序重排并裁至 35，既有 7 库亦在此列；故刷新 mustNotChange 中 7 个文件的 sha256/bytes 作为新基线。刷新后本红线仍对后续任何字节级改动生效。",
     "★ 2026-12-23 35 人上限 + 软科（BCSR）优先口径（用户确认）：9 库全部按 BCSR 升序重排并裁至 35，既有 7 库亦在此列；故刷新 mustNotChange 中 7 个文件的 sha256/bytes 作为新基线。刷新后本红线仍对后续任何字节级改动生效。",
     "★ 2026-12-23 院校身份字段补齐（用户要求：英文名/校训/英文简称）：既有 7 库中 0810/0812/0816/0808/0811/1401 有字段或版本元信息变化，故刷新这 6 个文件的 sha256/bytes；0839 无字段变化保持原指纹。核校证据见 docs/evidence/university-identity-audit-20261223.md。刷新后红线对后续任何字节级改动继续生效。",
-    "★ 2026-12-23 官方英文校训补齐（用户要求）：9 库 315 条全部新增 mottoEn 字段、libRevision 与 version 同步 +1，既有 7 库均在 mustNotChange 内；故刷新这 7 个文件的 sha256/bytes 作为新基线。核校证据见 docs/evidence/university-english-motto-20261223.md。刷新后红线对后续任何字节级改动继续生效。"
+    "★ 2026-12-23 官方英文校训补齐（用户要求）：9 库 315 条全部新增 mottoEn 字段、libRevision 与 version 同步 +1，既有 7 库均在 mustNotChange 内；故刷新这 7 个文件的 sha256/bytes 作为新基线。核校证据见 docs/evidence/university-english-motto-20261223.md。刷新后红线对后续任何字节级改动继续生效。",
+    "★ 2026-12-25 V6 P1 字段三态种子（mottoEn verified/officially_absent 声明写入 + libRevision/version 递增）：既有 7 库均有字段与版本元信息变化，故刷新 mustNotChange 中 7 个文件的 sha256/bytes 作为新基线；随后 red line 对后续任何字节级改动继续生效。规则见 docs/university-field-status-spec.md，证据见 docs/evidence/university-english-motto-20261223.md。",
+    "★ 2026-12-25 V6 P2 首批（0808 优势方向核验）：向 0808 全库 35 条写入 strengths（官方页面逐校核验，证据见 docs/evidence/university-strengths-0808-20261225.md）及 fieldStatus.strengths 声明，清理过时占位并递增 libRevision/version。0808 属 mustNotChange，故刷新该文件的 sha256/bytes 作为新基线，其余 6 个既有库未动；红线对后续任何字节级改动继续生效。",
+    "2026-12-26 V6 P2 核验 0839 的 9 校优势方向，更新至 r6，仅刷新该库指纹。证据见 docs/evidence/university-strengths-0839-20261226.md。",
+    "2026-12-26 V6 P2 续核 0839 剩余 26 校优势方向，版本 r7，仅刷新该库指纹。证据见 docs/evidence/university-strengths-0839-20261226.md。",
+    "2026-12-26 V6 P2 核验 0816 全部 35 校优势方向，版本 r8，仅刷新该库指纹。证据见 docs/evidence/university-strengths-0816-20261226.md。",
+    "2026-12-26 V6 P2 核验 1401 全部 35 校优势方向，版本 r5，仅刷新该库指纹。证据见 docs/evidence/university-strengths-1401-20261226.md。",
+    "2026-12-27 V6 P2 核验 0811、0802、0814、0810、0812 五库 175 校次优势方向，刷新基线内 0811、0810、0812 指纹。逐校证据见 docs/evidence/university-strengths-学科代码-20261227.md。",
+    "2026-12-27 校名与所在地核验，九库 315 条，更新七库指纹。证据见 docs/evidence/university-location-20261227.md。",
+    "2026-12-27 九库链接核验，纠正两校身份来源，更新七库指纹及身份多值清单。",
+    "2026-12-27 官网入口复核，更新受影响种子库指纹。",
+    "2026-12-27 官网入口复核，更新受影响种子库指纹。",
+    "2026-12-27 九库中文校训复核，更新七库种子指纹。"
   ],
   "baselineCatalog": {
     "note": "交付前的专业目录状态。用于「交付前闸门」——闸门只允许处于这个状态或已完整交付，不允许中间态。",
@@ -49,44 +61,44 @@
   "mustNotChange": [
     {
       "path": "public/universities-0810.json",
-      "sha256": "53273c269d5aa63808087be8f1e8c8f050e6dfbce76a6c1aeb5732b1461e074f",
-      "bytes": 82125,
+      "sha256": "5918565ca39947287a362b127e486da37959047e1a61315ae8d271e7a9b0dfd7",
+      "bytes": 147823,
       "why": "既有 7 专业之一：院校库不得有任何字段变化（逐字节判据）"
     },
     {
       "path": "public/universities-0812.json",
-      "sha256": "cca50be42bfa1c83c43263578620555a83f7489278fb87605128bc253d456936",
-      "bytes": 90780,
+      "sha256": "abbd1d33daf443a5e27f6dbacc1e7303f2bb3a918810c0c7e89449d475ec3c60",
+      "bytes": 157066,
       "why": "既有 7 专业之一：院校库不得有任何字段变化（逐字节判据）"
     },
     {
       "path": "public/universities-0839.json",
-      "sha256": "25db0dec6395bcc98609945515d8dfe6e40cd41dda916e45b57fc560e0d2b370",
-      "bytes": 100911,
+      "sha256": "50b91174f3e7b6acd38f0a2852579b1cc415195ea42e93f1d5b60b8bf67cf621",
+      "bytes": 166611,
       "why": "既有 7 专业之一：院校库不得有任何字段变化（逐字节判据）"
     },
     {
       "path": "public/universities-0816.json",
-      "sha256": "ffeb34d2c0ea2a5dfc1b7e751403e81926d4e84eae7681f97755e8f40c6dea13",
-      "bytes": 95490,
+      "sha256": "551e7f1508873f7814424fd077419f52397daa6503f434a96430a8dad0d38c31",
+      "bytes": 160444,
       "why": "既有 7 专业之一：院校库不得有任何字段变化（逐字节判据）"
     },
     {
       "path": "public/universities-0808.json",
-      "sha256": "3489855366677b694960bcb53ef9c62eb7a40e574bf4a7a7bd082401e0f73b33",
-      "bytes": 52627,
+      "sha256": "8631a48fb9f9e4987d115eb069e4b15ceb7e186cf4c7c28a56905d5db12e5dc3",
+      "bytes": 123223,
       "why": "既有 7 专业之一：院校库不得有任何字段变化（逐字节判据）"
     },
     {
       "path": "public/universities-0811.json",
-      "sha256": "dca031c836dd00dc3706a38a5219aa9cdaacd9f5a2b69cbc0332a88c3ab49498",
-      "bytes": 56085,
+      "sha256": "4f0d6015e422221abc011b5fb6894bbac6285ec7d2d279f88e968d655ebfd31a",
+      "bytes": 125275,
       "why": "既有 7 专业之一：院校库不得有任何字段变化（逐字节判据）"
     },
     {
       "path": "public/universities-1401.json",
-      "sha256": "e9ef856137ff42a8e335908ef0305e6ed950d4646e50e470db5f6984fb8a5338",
-      "bytes": 54971,
+      "sha256": "88e1e219842077a9a6d838c578f961456eb53beccc8a98d4a9a65f121aa75f7f",
+      "bytes": 123630,
       "why": "既有 7 专业之一：院校库不得有任何字段变化（逐字节判据）"
     }
   ],
@@ -244,13 +256,14 @@
       "0811": 35
     },
     "libraryFieldKeyBaseline": {
-      "note": "院校条目的 18 键契约（与 0810 基线逐字一致，含顺序）。任何新增/删除/改名/换序都会让字段契约断言变红。",
-      "count": 18,
+      "note": "院校条目的 19 键契约（含顺序）。2026-12-23 起在 motto 后新增 mottoEn（官方英文校训，无则 null）；2026-12-25 V6 P1 起末尾新增 fieldStatus（字段三态声明，当前仅 mottoEn 有种子声明）。任何新增/删除/改名/换序都会让字段契约断言变红。",
+      "count": 19,
       "keys": [
         "id",
         "name",
         "enName",
         "motto",
+        "mottoEn",
         "location",
         "inRotation",
         "disciplineLevel",
@@ -263,7 +276,8 @@
         "strengths",
         "links",
         "notes",
-        "ruanke"
+        "ruanke",
+        "fieldStatus"
       ]
     },
     "exclusionsBaseline": {
@@ -295,7 +309,7 @@
     "identityPoolMultiValue": {
       "note": [
         "★ 按 **id** 分组（P0-22 的硬要求：用归一化校名做 key 会把「中国矿业大学（北京）」与「中国矿业大学」合并 ⇒ 假的「跨库多值」）后的实测多值清单。",
-        "⚠️ PRD v1.3 P0-22 写的是「location 多值 4 所、enName 多值 0 所」—— **实测各多 1 所（`ecust` 华东理工大学）**，故断言按「多数值规则 + 并列取格式更完整者」实现。"
+        "2026-12-27 按学校拆分 ecust 与 ecut，所在地多值 4 所。"
       ],
       "locationMultiValue": [
         {
@@ -329,33 +343,13 @@
             "辽宁·大连"
           ],
           "majority": "大连"
-        },
-        {
-          "id": "ecust",
-          "values": [
-            "江西·抚州",
-            null
-          ],
-          "majority": "江西·抚州",
-          "note": "与 null 并列 1:1 ⇒ 取格式更完整者"
         }
       ],
-      "enNameMultiValue": [
-        {
-          "id": "ecust",
-          "values": [
-            "East China University of Science and Technology",
-            null
-          ],
-          "majority": "East China University of Science and Technology",
-          "note": "与 null 并列 1:1 ⇒ 取格式更完整者"
-        }
-      ],
+      "enNameMultiValue": [],
       "brandMultiValueIds": [
         "njupt",
         "ustb",
-        "guet",
-        "ecust"
+        "guet"
       ],
       "mottoMultiValueIds": [
         "njupt",

@@ -1120,7 +1120,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
   }, [uiPrefs?.colorMode, uiPrefs?.fixedColor, todayUniversity])
 
   const todayName = todayUniversity?.name ?? '—'
-  const todayMotto = todayUniversity?.motto ?? '自强不息，厚德载物'
+  const todayMotto = todayUniversity?.motto || todayUniversity?.schoolCulture || ''
   const todayEnName = todayUniversity?.enName ?? ''
 
   /** 切换配色模式 */

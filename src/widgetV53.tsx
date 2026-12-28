@@ -355,15 +355,26 @@ function App(): JSX.Element | null {
     if (lastBrandRef.current) applyBrandTheme(lastBrandRef.current, isDark ? 'dark' : 'light')
   }, [isDark])
 
-  // 每秒刷新计时
+  // 只有日程倒计时需要秒级刷新。隐藏后停钟，重新显示时立即校准。
+  const needsSeconds = plans.length > 0 || courses.length > 0
   useEffect(() => {
-    const id = window.setInterval(() => {
-      const n = Date.now()
-      setNowMs(n)
+    let timer: number | undefined
+    const tick = (): void => {
+      window.clearTimeout(timer)
+      if (document.hidden) return
+      const now = Date.now()
+      setNowMs(now)
       if (todayStr() !== today) void load()
-    }, 1000)
-    return () => window.clearInterval(id)
-  }, [load, today])
+      const interval = needsSeconds ? 1000 : 60_000
+      timer = window.setTimeout(tick, interval - now % interval)
+    }
+    tick()
+    document.addEventListener('visibilitychange', tick)
+    return () => {
+      window.clearTimeout(timer)
+      document.removeEventListener('visibilitychange', tick)
+    }
+  }, [load, today, needsSeconds])
 
   // 专注秒表
   useEffect(() => {
@@ -408,7 +419,7 @@ function App(): JSX.Element | null {
       ro.disconnect()
       if (raf) window.cancelAnimationFrame(raf)
     }
-  }, [dock, peek, quick, durationOpen, collapsed, focusLeft, focusActive, focusMinutes, brandPrimary, isDark])
+  }, [dock, peek, quick, durationOpen, collapsed, focusActive, focusMinutes, brandPrimary, isDark])
 
   // 快捷添加打开时临时放开键盘输入并保持停靠悬停态
   useEffect(() => {

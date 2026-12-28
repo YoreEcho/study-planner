@@ -2,7 +2,6 @@
  * docx 解析器：mammoth → 纯文本行 + 表格二维数组（正则解析 <table>）
  * 纯核心模块，禁止 import electron
  */
-import mammoth from 'mammoth'
 import type { DocxParseResult } from '../../src/types'
 
 /** 从 mammoth HTML 输出中提取全部表格为 string[][][]（每表 → 行 → 单元格） */
@@ -50,6 +49,7 @@ function decodeHtml(s: string): string {
 export async function parseDocx(filePath: string): Promise<DocxParseResult> {
   const buffer = await import('node:fs/promises').then((fs) => fs.readFile(filePath))
 
+  const { default: mammoth } = await import('mammoth')
   // 1) HTML（含表格）——用于表格提取
   const htmlResult = await mammoth.convertToHtml({ buffer })
   const tables = extractTablesFromHtml(htmlResult.value)

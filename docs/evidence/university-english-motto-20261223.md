@@ -32,7 +32,7 @@
 | dlut | 大连理工大学 | Be Diligent, Rigorous, Practical-Minded, and Creative | http://scse.dlut.edu.cn/en/Introduction/About_us.htm | 校方英文学院页写明 university academic motto（勤奋、严谨、求实、创新） |
 | ecjtu | 华东交通大学 | `null` | https://eng.ecjtu.edu.cn/Education/Overview.htm | 官方英文站未见英文文字校训；第三方译法未采信 |
 | ecnu | 华东师范大学 | Seek truth, foster originality, and live up to the name of a teacher | https://aebs.ecnu.edu.cn/english/wastwwhinawwormalwwniversity/list.htm | 校方英文学院页写明 Adhering to the university motto of "Seek truth, foster originality, and live up to the name of a teacher"（求实创造，为人师表） |
-| ecust | 东华理工大学 | Diligence, Factuality, Aspiration, and Virtue | https://www.ecust.edu.cn/en/Overview/list.htm | 官方英文 Overview 页写明 The motto of ECUST（勤奋求实，励志明德） |
+| ecust | 华东理工大学 | Diligence, Factuality, Aspiration, and Virtue | https://www.ecust.edu.cn/en/Overview/list.htm | 官方英文 Overview 页写明 The motto of ECUST（勤奋求实，励志明德） |
 | fjnu | 福建师范大学 | To Know and to Act, with Devotion and Wit | https://math.fjnu.edu.cn/_upload/tpl/01/09/265/template265/001/about2.html | 校方英文学院页写明 FNU’s motto（知明行笃，立诚致广） |
 | fudan | 复旦大学 | Rich in knowledge and tenacious of purposes, inquiring with earnestness and reflecting with self-practice | https://www.fudan.edu.cn/en/2019/0403/c374a95563/page.psp | 官方英文 Fudan Vision 写明拉丁文校训 scientia et studium, quaestio et cogitatio 及其英文释义 |
 | fzu | 福州大学 | In the endless pursuit of virtue and learning | https://en.fzu.edu.cn/About_FZU.htm | 官方英文站/章程刊载 |
@@ -78,7 +78,8 @@
 | qtech | 青岛理工大学 | Preciseness Diligence Integrity Innovation | https://english.qut.edu.cn/About_QUT/Motto_Spirit.htm | 官方英文站/章程刊载 |
 | scu | 四川大学 | `null` | http://en.scu.edu.cn/About_SCU.htm | 官方英文 About SCU 页未见英文文字校训 |
 | scut | 华南理工大学 | Study Extensively, Reflect Carefully, Discriminate Clearly, Practice Earnestly | https://www2.scut.edu.cn/jtxy_en/6477/list.htm | 校方英文学院页写明 Committed to SCUT motto（博学慎思，明辨笃行） |
-| sdau | 山东建筑大学 | To climb higher, you must start from the bottom. | https://english.sdau.edu.cn/AboutSDAU/list.htm | 官方英文站/章程刊载 |
+| sdau | 山东建筑大学 | striving for virtue and knowledge to build foundation for career success | https://www.sdjzu.edu.cn/english/About_SJU/Introduction.htm | 学校英文简介 Campus Culture 段列明校训。 |
+| ecut | 东华理工大学 | null | https://www.ecut.edu.cn/_s5/lnbs/list.psp | 学校理念标识页列出中文校训，核对该页及英文站后未见官方英译。 |
 | sdu | 山东大学 | Noble in spirit, endless in knowledge | https://www.en.sdu.edu.cn/About_SDU/Introduction.htm | 官方英文站/章程刊载 |
 | sdust | 山东科技大学 | Seek Truth and Innovation | https://en.sdust.edu.cn/About_SDUST.htm | 官方英文站/章程刊载 |
 | seu | 东南大学 | Strive for Perfection | https://cis.seu.edu.cn/hwenglish/2024/0629/c54341a495890/page.htm | 校方院系双语页对校训「止于至善」给出的 English meaning: Strive for Perfection |

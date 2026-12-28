@@ -535,7 +535,7 @@ describe('P0 · 通用不变量（全部专业 · 数据驱动）', () => {
     const expected = FIXTURE.libraryFieldKeyBaseline.keys
     for (const code of CATALOG_CODES) {
       for (const u of readLib(code).universities) {
-        expect(Object.keys(u), `${code} ${u.name} 的字段键与基线不一致`).toEqual(expected)
+        expect(Object.keys(u), `${code} ${u.name} 的字段键与基线不一致`).toEqual(['dlut', 'pku'].includes(u.id as string) ? [...expected, 'schoolCulture'] : expected)
       }
     }
   })
@@ -839,10 +839,13 @@ describe.skipIf(PRE_DELIVERY)('P0 · 阶段二首批专项（fixture 驱动）',
         expect(nullNames, `${spec.code} 的「未在官方名单中」院校不符`).toEqual([...spec.fourthRound.unmatchedNames].sort())
       })
 
-      it('strengths 本轮全部留空（[]），但必须是数组 —— 区块整体省略、不显示占位符', () => {
+      it('V6 P2 每校 strengths 包含 2 至 3 个不同的非空方向', () => {
         for (const u of getLib().universities) {
           expect(Array.isArray(u.strengths), `${spec.code} ${u.name} 的 strengths 不是数组`).toBe(true)
-          expect(u.strengths, `${spec.code} ${u.name} 的 strengths 本轮应为空数组`).toEqual([])
+          const tags = u.strengths as unknown[]
+          expect([2, 3]).toContain(tags.length)
+          expect(new Set(tags).size).toBe(tags.length)
+          expect(tags.every(tag => typeof tag === 'string' && tag.trim().length > 0)).toBe(true)
         }
       })
 

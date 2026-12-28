@@ -346,6 +346,8 @@ function doBuild() {
     'esbuild → dist-electron'
   )
 
+  run(NODE, [path.join('scripts', 'build-ocr-worker.mjs')], esbuildEnv, 'build OCR worker')
+
   // 3) 几何常量一致性校验（读 dist-electron 与源码比对）
   run(NODE, [path.join('scripts', 'check-build-geometry.mjs')], viteEnv, 'check-build-geometry')
 

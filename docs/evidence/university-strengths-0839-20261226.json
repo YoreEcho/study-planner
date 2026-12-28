@@ -1,0 +1,454 @@
+[
+  {
+    "id": "gzhu",
+    "name": "广州大学",
+    "strengths": [
+      "智能攻防及应用",
+      "物联网应用及安全",
+      "大数据应用及安全"
+    ],
+    "sourceUrl": "https://hp.gzhu.edu.cn/institutes/wlkjaqxy.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "1、智能攻防及应用；2、物联网应用及安全；3、大数据应用及安全",
+    "note": "取研究方向前三项，沿用方向原文而非研究所简称"
+  },
+  {
+    "id": "bit",
+    "name": "北京理工大学",
+    "strengths": [
+      "网络安全",
+      "密码学及应用",
+      "空天网络通信安全"
+    ],
+    "sourceUrl": "https://cst.bit.edu.cn/xygk/xyjj/index.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "网络安全、密码学及应用、空天网络通信安全",
+    "note": "取学院重点建设的后三个学科方向"
+  },
+  {
+    "id": "bupt",
+    "name": "北京邮电大学",
+    "strengths": [
+      "系统安全与灾备技术",
+      "无线通信安全",
+      "大数据与人工智能安全"
+    ],
+    "sourceUrl": "https://math.bupt.edu.cn/__local/E/7D/40/58846FA7B36F7F96A44D6344BC0_FF992DAF_B7682.pdf#page=124",
+    "checkedAt": "2026-12-26",
+    "quote": "系统安全与灾备技术、无线通信安全、大数据与人工智能安全",
+    "note": "取2024级学术学位硕士研究生培养方案网安一级学科方向"
+  },
+  {
+    "id": "xidian",
+    "name": "西安电子科技大学",
+    "strengths": [
+      "密码学理论与技术",
+      "网络安全",
+      "系统安全"
+    ],
+    "sourceUrl": "https://ce.xidian.edu.cn/info/1348/6223.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "主要研究方向为密码学理论与技术、网络安全、系统安全、数据安全",
+    "note": "学术型博士培养方案列出的主要研究方向"
+  },
+  {
+    "id": "tsinghua",
+    "name": "清华大学",
+    "strengths": [
+      "网络和系统安全",
+      "网络应用及安全",
+      "密码学及应用"
+    ],
+    "sourceUrl": "https://www.insc.tsinghua.edu.cn/info/1131/2413.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "网络和系统安全研究室、网络应用及安全研究室、密码学及应用研究室",
+    "note": "研究院教学科研栏目摘选三间研究室，去除研究室后缀"
+  },
+  {
+    "id": "sdu",
+    "name": "山东大学",
+    "strengths": [
+      "密码理论与技术",
+      "数论代数安全计算",
+      "网络与系统安全"
+    ],
+    "sourceUrl": "https://cst.qd.sdu.edu.cn/xygk/xyjj.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "形成密码理论与技术、数论代数安全计算和网络与系统安全三个研究方向",
+    "note": "取学院依托的密码技术与信息安全教育部重点实验室所列方向"
+  },
+  {
+    "id": "jnu",
+    "name": "暨南大学",
+    "strengths": [
+      "密码学及应用",
+      "网络与系统安全",
+      "人工智能安全"
+    ],
+    "sourceUrl": "https://cybsec.jnu.edu.cn/2026/0313/c39683a851622/page.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "密码学及应用、网络与系统安全、人工智能安全、应用安全",
+    "note": "网安学院2026年招聘启事列出的方向"
+  },
+  {
+    "id": "beihang",
+    "name": "北京航空航天大学",
+    "strengths": [
+      "可信计算",
+      "空天信息网络安全",
+      "工业互联网安全"
+    ],
+    "sourceUrl": "https://cst.buaa.edu.cn/info/1040/1121.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "可信计算、操作系统安全；空天信息网络安全、工业互联网安全",
+    "note": "网安学院科研机构页列出的系统和网络安全研究方向"
+  },
+  {
+    "id": "xjtu",
+    "name": "西安交通大学",
+    "strengths": [
+      "网络空间安全基础",
+      "网络空间大数据处理与内容安全",
+      "软件系统安全"
+    ],
+    "sourceUrl": "https://gsen.xjtu.edu.cn/FacultyofElectroniandInformationEngineering.pdf#page=12",
+    "checkedAt": "2026-12-26",
+    "quote": "网络空间安全基础、网络空间大数据处理与内容安全、信息物理融合系统（CPS）安全和软件系统安全",
+    "note": "取国际研究生培养方案网安学科第一、二、四项"
+  },
+  {
+    "id": "whu",
+    "name": "武汉大学",
+    "strengths": [
+      "系统安全与可信计算",
+      "网络安全",
+      "大数据分析与人工智能安全"
+    ],
+    "sourceUrl": "https://news.whu.edu.cn/info/1002/52074.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "系统安全与可信计算、网络安全、密码学、大数据分析与人工智能安全4个研究生培养方向",
+    "note": "学校新闻网介绍的网安专业研究生培养方向"
+  },
+  {
+    "id": "zju",
+    "name": "浙江大学",
+    "strengths": [
+      "数据安全与隐私",
+      "软硬件系统安全",
+      "人工智能安全"
+    ],
+    "sourceUrl": "https://icsr.zju.edu.cn/kyfx/list.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "数据安全与隐私；软硬件系统安全；人工智能安全",
+    "note": "网安学院科研方向页的前三个一级标题"
+  },
+  {
+    "id": "uestc",
+    "name": "电子科技大学",
+    "strengths": [
+      "无线通信网络安全",
+      "互联网基础设施安全",
+      "物联网安全体系结构"
+    ],
+    "sourceUrl": "https://gr.uestc.edu.cn/attached/papers/204/202409/2024%E5%B9%B4%E5%8D%9A%E5%A3%AB%E7%A0%94%E7%A9%B6%E7%94%9F%E5%9F%B9%E5%85%BB%E6%96%B9%E6%A1%88_031214331410.pdf#page=73",
+    "checkedAt": "2026-12-26",
+    "quote": "无线通信网络安全、互联网基础设施安全、无线传感器网络安全、物联网安全体系结构",
+    "note": "2024年网络空间安全学术学位博士培养方案所列研究内容"
+  },
+  {
+    "id": "fudan",
+    "name": "复旦大学",
+    "strengths": [
+      "智能系统安全",
+      "互联网技术与智能监管",
+      "多媒体与AI安全"
+    ],
+    "sourceUrl": "https://hr.fudan.edu.cn/b6/25/c4825a767525/page.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "“智能系统安全”、“互联网技术与智能监管”、“多媒体与AI安全”",
+    "note": "网安博士后流动站列出的特色研究方向"
+  },
+  {
+    "id": "ustc",
+    "name": "中国科学技术大学",
+    "strengths": [
+      "量子信息安全",
+      "人工智能安全",
+      "网络安全与应用安全"
+    ],
+    "sourceUrl": "https://yz1.ustc.edu.cn/sszs_2024/index_29.shtml",
+    "checkedAt": "2026-12-26",
+    "quote": "网络安全与应用安全、计算机系统安全、量子信息安全、无线感知与安全、人工智能安全",
+    "note": "2024年网安学院招生简章列出的主要研究方向"
+  },
+  {
+    "id": "sjtu",
+    "name": "上海交通大学",
+    "strengths": [
+      "软件与系统安全",
+      "5G/6G移动通信安全",
+      "太空网络安全"
+    ],
+    "sourceUrl": "https://cs.sjtu.edu.cn/yjjg/811.html",
+    "checkedAt": "2026-12-26",
+    "quote": "主要聚焦软件与系统安全、网络脆弱性检测与分析、5G/6G移动通信安全、太空网络安全",
+    "note": "系统安全研究所列出的重点研究方向"
+  },
+  {
+    "id": "hust",
+    "name": "华中科技大学",
+    "strengths": [
+      "软件与系统安全",
+      "人工智能与数据安全",
+      "网络与基础设施安全"
+    ],
+    "sourceUrl": "https://cse.hust.edu.cn/szdw/axsjs/xxaqx.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "涵盖软件与系统安全、人工智能与数据安全、网络与基础设施安全三大方向",
+    "note": "网安学院信息安全系列明的三大方向"
+  },
+  {
+    "id": "hit",
+    "name": "哈尔滨工业大学",
+    "strengths": [
+      "互联网基础设施安全",
+      "信息内容安全",
+      "人工智能安全"
+    ],
+    "sourceUrl": "https://cys.hit.edu.cn/xygk.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "聚焦互联网基础设施安全、信息内容安全、人工智能安全",
+    "note": "网安学院概况列出的重点领域"
+  },
+  {
+    "id": "seu",
+    "name": "东南大学",
+    "strengths": [
+      "智能安全",
+      "系统与内容安全",
+      "芯片安全"
+    ],
+    "sourceUrl": "https://cyber.seu.edu.cn/18193/list.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "智能安全、系统与内容安全2个研究团队；密码学和芯片安全2个研究团队",
+    "note": "学院人才需求页中智能安全系和密码科学与技术系的团队名称"
+  },
+  {
+    "id": "nankai",
+    "name": "南开大学",
+    "strengths": [
+      "系统与软件安全",
+      "数据与智能安全",
+      "物联网安全"
+    ],
+    "sourceUrl": "https://ndst.nankai.edu.cn/xsyj/list.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "（三）系统与软件安全；（四）数据与智能安全；（五）物联网安全",
+    "note": "实验室研究方向第三至第五项"
+  },
+  {
+    "id": "sysu",
+    "name": "中山大学",
+    "strengths": [
+      "密码学及应用",
+      "网络与系统安全",
+      "信息内容安全"
+    ],
+    "sourceUrl": "https://scst.sysu.edu.cn/about",
+    "checkedAt": "2026-12-26",
+    "quote": "密码学及应用、网络与系统安全、信息内容安全",
+    "note": "学院简介第二至第四项，保留原标签"
+  },
+  {
+    "id": "scu",
+    "name": "四川大学",
+    "strengths": [
+      "计算机网络与安全",
+      "网络与可信计算",
+      "信息安全"
+    ],
+    "sourceUrl": "https://ccs.scu.edu.cn/yxgk/xyjj.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "计算机网络与安全研究所、网络与可信计算研究所和信息安全研究所",
+    "note": "学院简介中三个研究所名称去除机构后缀"
+  },
+  {
+    "id": "njust",
+    "name": "南京理工大学",
+    "strengths": [
+      "密码技术与数据安全",
+      "软件与智能安全",
+      "网络系统安全"
+    ],
+    "sourceUrl": "https://sie.njust.edu.cn/_upload/article/files/ac/06/50d9e020411ab5e4dab1c69c4d3a/968e6a6f-50b2-4b1c-adaa-f92af931001a.pdf#page=122",
+    "checkedAt": "2026-12-26",
+    "quote": "密码技术与数据安全、软件与智能安全、网络系统安全、网络信息内容安全四大核心研究方向",
+    "note": "0839培养方案列出的前三个核心方向"
+  },
+  {
+    "id": "nuist",
+    "name": "南京信息工程大学",
+    "strengths": [
+      "数据安全与权属保护",
+      "智能媒体安全",
+      "区块链安全"
+    ],
+    "sourceUrl": "https://cse.nuist.edu.cn/9917/list.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "数据安全与权属保护、智能媒体安全、区块链安全",
+    "note": "取学院明确列出的科研优势前三项"
+  },
+  {
+    "id": "fjnu",
+    "name": "福建师范大学",
+    "strengths": [
+      "网络安全与密码技术",
+      "5G应用安全"
+    ],
+    "sourceUrl": "https://ccs.fjnu.edu.cn/wlkjaq/list.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "福建省网络安全与密码技术重点实验室；工信部首批5G应用安全创新示范中心",
+    "note": "一级博士点列出的重点实验室和示范中心名称，取两个明确领域"
+  },
+  {
+    "id": "hdu",
+    "name": "杭州电子科技大学",
+    "strengths": [
+      "数字媒体取证",
+      "数据安全治理",
+      "保密技术与智能治理"
+    ],
+    "sourceUrl": "https://cybers.hdu.edu.cn/12497/list.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "数字媒体取证国际联合实验室、数据安全治理浙江省工程研究中心、浙江省保密技术与智能治理实验室",
+    "note": "取三个科研平台名称，去除地区和机构类型"
+  },
+  {
+    "id": "hainu",
+    "name": "海南大学",
+    "strengths": [
+      "密码学及应用",
+      "网络与系统安全",
+      "应用与数据安全及新兴信息技术安全"
+    ],
+    "sourceUrl": "https://scs.hainanu.edu.cn/info/1017/8672.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "01密码学及应用02网络与系统安全03应用与数据安全及新兴信息技术安全",
+    "note": "仅取083900硕士和博士共同列出的三个方向"
+  },
+  {
+    "id": "bjtu",
+    "name": "北京交通大学",
+    "strengths": [
+      "物联网安全",
+      "人工智能安全",
+      "密码协议及应用"
+    ],
+    "sourceUrl": "https://cst.bjtu.edu.cn/szdw/rczp/3beac2554a0e4982bdd9ff88407e36f1.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "在物联网安全、区块链、人工智能安全、密码协议及应用等方面取得了一系列成果",
+    "note": "学院官网列出的科研成果领域"
+  },
+  {
+    "id": "bjut",
+    "name": "北京工业大学",
+    "strengths": [
+      "密码学及应用",
+      "网络与系统安全",
+      "信息内容安全"
+    ],
+    "sourceUrl": "https://cst.bjut.edu.cn/info/1622/1459.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "重点对密码学及应用、网络与系统安全、信息内容安全",
+    "note": "学位点介绍列出的前三个学科方向"
+  },
+  {
+    "id": "cqupt",
+    "name": "重庆邮电大学",
+    "strengths": [
+      "网络安全与智能管控",
+      "网络空间取证与治理",
+      "现代密码学与数据保护"
+    ],
+    "sourceUrl": "https://cybersec-lab.cqupt.edu.cn/",
+    "checkedAt": "2026-12-26",
+    "quote": "网络安全与智能管控、 网络空间取证与治理、网络用户行为与舆情分析、现代密码学与数据保护",
+    "note": "网络空间与信息安全重庆市重点实验室列出的方向"
+  },
+  {
+    "id": "njupt",
+    "name": "南京邮电大学",
+    "strengths": [
+      "网络安全",
+      "系统安全",
+      "数据与应用安全"
+    ],
+    "sourceUrl": "https://cs.njupt.edu.cn/bsd/list.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "1、网络安全；2、系统安全；4、数据与应用安全",
+    "note": "网络空间安全博士点列出的第一、二、四项"
+  },
+  {
+    "id": "qlu",
+    "name": "齐鲁工业大学",
+    "strengths": [
+      "网络与系统安全",
+      "数据安全与隐私保护",
+      "新兴信息技术安全"
+    ],
+    "sourceUrl": "https://cpnis.qlu.edu.cn/wlkjaq/list.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "网络与系统安全、数据安全与隐私保护、新兴信息技术安全",
+    "note": "取学科介绍列出的全部三个方向"
+  },
+  {
+    "id": "cqu",
+    "name": "重庆大学",
+    "strengths": [
+      "轨交数据治理与安全",
+      "计算智能与信息安全"
+    ],
+    "sourceUrl": "https://faculty.cqu.edu.cn/JunqingLe/zh_CN/index.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "轨交数据治理与安全实验室负责人；计算智能与信息安全团队骨干",
+    "note": "学校教师主页明列的实验室与团队名称，仅取两个机构对应领域，不推断学位点设置"
+  },
+  {
+    "id": "hnu",
+    "name": "湖南大学",
+    "strengths": [
+      "关键基础设施安全",
+      "数据安全与隐私保护",
+      "系统安全与保密"
+    ],
+    "sourceUrl": "https://postdoctor.hnu.edu.cn/ldzjs1/wlkjaq.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "关键基础设施安全、信息内容安全、AI安全、数据安全与隐私保护、系统安全与保密",
+    "note": "网络空间安全博士后流动站列出的特色领域"
+  },
+  {
+    "id": "scut",
+    "name": "华南理工大学",
+    "strengths": [
+      "多媒体信息安全",
+      "大数据与云计算隐私保护",
+      "公钥密码学"
+    ],
+    "sourceUrl": "https://www2.scut.edu.cn/cs/p39840c45307/list.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "多媒体信息安全、图像处理与模式识别、大数据与云计算隐私保护；公钥密码学、密码协议",
+    "note": "学院师资表中仅选网络空间安全团队成员列出的研究方向"
+  },
+  {
+    "id": "tongji",
+    "name": "同济大学",
+    "strengths": [
+      "网络空间治理",
+      "智能系统安全"
+    ],
+    "sourceUrl": "https://cs.tongji.edu.cn/info/1065/3495.htm",
+    "checkedAt": "2026-12-26",
+    "quote": "研究方向：网络空间治理、大数据与跨语种智能理解、智能系统安全",
+    "note": "学院师资页网安专业导师所列方向，仅摘录直接涉及网安的两项"
+  }
+]

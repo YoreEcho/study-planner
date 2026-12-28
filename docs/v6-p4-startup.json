@@ -1,0 +1,246 @@
+{
+  "trial": [
+    {
+      "before": {
+        "readyMs": 957.3319,
+        "reminderMs": 958.0082999999998
+      },
+      "speed": {
+        "readyMs": 1468.7273,
+        "reminderMs": 1649.5541999999998
+      }
+    },
+    {
+      "speed": {
+        "readyMs": 803.8501,
+        "reminderMs": 922.9311
+      },
+      "before": {
+        "readyMs": 971.1470999999999,
+        "reminderMs": 971.9604999999999
+      }
+    },
+    {
+      "before": {
+        "readyMs": 896.6596999999999,
+        "reminderMs": 897.4742999999999
+      },
+      "speed": {
+        "readyMs": 711.5559,
+        "reminderMs": 827.4347
+      }
+    },
+    {
+      "speed": {
+        "readyMs": 737.3338,
+        "reminderMs": 852.4796
+      },
+      "before": {
+        "readyMs": 926.9111,
+        "reminderMs": 927.7292
+      }
+    },
+    {
+      "before": {
+        "readyMs": 942.0014999999999,
+        "reminderMs": 942.5878
+      },
+      "speed": {
+        "readyMs": 764.6025,
+        "reminderMs": 820.8583000000001
+      }
+    },
+    {
+      "speed": {
+        "readyMs": 726.9785999999999,
+        "reminderMs": 867.7820000000002
+      },
+      "before": {
+        "readyMs": 938.3329000000001,
+        "reminderMs": 939.1012000000001
+      }
+    },
+    {
+      "before": {
+        "readyMs": 937.7687,
+        "reminderMs": 938.4859
+      },
+      "speed": {
+        "readyMs": 756.5359,
+        "reminderMs": 875.8353000000001
+      }
+    },
+    {
+      "speed": {
+        "readyMs": 765.6138,
+        "reminderMs": 886.7012000000001
+      },
+      "before": {
+        "readyMs": 969.8836,
+        "reminderMs": 970.6083
+      }
+    },
+    {
+      "before": {
+        "readyMs": 925.903,
+        "reminderMs": 926.6433
+      },
+      "speed": {
+        "readyMs": 722.0595000000001,
+        "reminderMs": 836.3456999999999
+      }
+    },
+    {
+      "speed": {
+        "readyMs": 728.0688,
+        "reminderMs": 851.7708
+      },
+      "before": {
+        "readyMs": 933.81,
+        "reminderMs": 934.5811000000001
+      }
+    },
+    {
+      "before": {
+        "readyMs": 944.338,
+        "reminderMs": 945.2746
+      },
+      "speed": {
+        "readyMs": 755.3686,
+        "reminderMs": 878.6573
+      }
+    },
+    {
+      "speed": {
+        "readyMs": 809.3907,
+        "reminderMs": 919.3232
+      },
+      "before": {
+        "readyMs": 962.6164,
+        "reminderMs": 963.553
+      }
+    }
+  ],
+  "final": [
+    {
+      "before": {
+        "readyMs": 942.2217999999999,
+        "reminderMs": 943.1661
+      },
+      "speed": {
+        "readyMs": 811.4347,
+        "reminderMs": 936.7489
+      }
+    },
+    {
+      "speed": {
+        "readyMs": 760.2269,
+        "reminderMs": 885.0641
+      },
+      "before": {
+        "readyMs": 908.7748999999999,
+        "reminderMs": 909.5569
+      }
+    },
+    {
+      "before": {
+        "readyMs": 904.6115,
+        "reminderMs": 905.3227999999999
+      },
+      "speed": {
+        "readyMs": 674.796,
+        "reminderMs": 806.3496
+      }
+    },
+    {
+      "speed": {
+        "readyMs": 703.9928,
+        "reminderMs": 818.0794000000001
+      },
+      "before": {
+        "readyMs": 891.6075999999999,
+        "reminderMs": 892.3833000000001
+      }
+    },
+    {
+      "before": {
+        "readyMs": 856.8358000000001,
+        "reminderMs": 857.5764000000001
+      },
+      "speed": {
+        "readyMs": 783.6276,
+        "reminderMs": 844.1783000000001
+      }
+    },
+    {
+      "speed": {
+        "readyMs": 702.2206,
+        "reminderMs": 821.8509
+      },
+      "before": {
+        "readyMs": 858.3570000000001,
+        "reminderMs": 859.1555
+      }
+    },
+    {
+      "before": {
+        "readyMs": 847.1818999999999,
+        "reminderMs": 847.9694000000001
+      },
+      "speed": {
+        "readyMs": 694.183,
+        "reminderMs": 814.2541
+      }
+    },
+    {
+      "speed": {
+        "readyMs": 708.1485,
+        "reminderMs": 830.1681
+      },
+      "before": {
+        "readyMs": 888.5336,
+        "reminderMs": 889.3585
+      }
+    },
+    {
+      "before": {
+        "readyMs": 881.0379999999999,
+        "reminderMs": 881.7289999999999
+      },
+      "speed": {
+        "readyMs": 686.6378,
+        "reminderMs": 804.2023
+      }
+    },
+    {
+      "speed": {
+        "readyMs": 658.0378999999999,
+        "reminderMs": 828.0088
+      },
+      "before": {
+        "readyMs": 978.5198,
+        "reminderMs": 979.3916999999999
+      }
+    },
+    {
+      "before": {
+        "readyMs": 1029.4773,
+        "reminderMs": 1030.2789
+      },
+      "speed": {
+        "readyMs": 833.9436000000001,
+        "reminderMs": 965.4922000000001
+      }
+    },
+    {
+      "speed": {
+        "readyMs": 701.4654,
+        "reminderMs": 866.7275999999999
+      },
+      "before": {
+        "readyMs": 956.9386999999999,
+        "reminderMs": 957.6105
+      }
+    }
+  ]
+}

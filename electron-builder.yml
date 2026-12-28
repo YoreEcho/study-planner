@@ -3,12 +3,16 @@ productName: 学习计划助手
 directories:
   output: release
   buildResources: build
+beforePack: scripts/filter-renderer.cjs
 files:
   - dist/**
+  - "!dist/**/*.bak-*"
+  # React and MUI are bundled in the renderer by Vite.
+  - "!node_modules/{@mui,@emotion,react,react-dom}/**/*"
   - dist-electron/**
   - package.json
 asarUnpack:
-  - node_modules/tesseract.js/**
+  - dist-electron/ocr-worker.cjs
   - node_modules/tesseract.js-core/**
 extraResources:
   - from: assets/tessdata
@@ -29,6 +33,7 @@ extraResources:
   - from: release-cropper/win-unpacked
     to: uni-image-cropper
 win:
+  electronLanguages: [zh-CN, zh-TW, en-US]
   icon: build/icon.ico
   target:
     - target: nsis

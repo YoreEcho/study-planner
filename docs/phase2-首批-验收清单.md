@@ -106,7 +106,7 @@ node scripts/verify-subject-codes.mjs --check 0802 0814     # 期望：退出码
 
 | 断言 | 判据 |
 |---|---|
-| `院校条目的字段键集合 = 18 键基线（含顺序）` | 与 0810 基线逐字一致；改名/换序/多一个键都变红 |
+| `院校条目的字段键集合 = 19 键基线（含顺序）` | 与 0810 基线逐字一致；改名/换序/多一个键都变红（V6 P1 起在 18 键末尾追加 `fieldStatus`，见 `docs/university-field-status-spec.md`） |
 | `strengths / links 必须是数组` | `null` 计数 = 0（`UniversityHeroCard` 读 `.length` 会抛 TypeError） |
 | `strengths 本轮全部留空（[]）` | 区块整体省略，不显示占位符 |
 | `links 只允许校级链接` | 零条学院/系/学部级学科专属链接 |

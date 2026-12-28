@@ -1,0 +1,457 @@
+[
+  {
+    "id": "tsinghua",
+    "name": "清华大学",
+    "strengths": [
+      "摩擦学",
+      "制造工程",
+      "机械电子工程"
+    ],
+    "sourceUrl": "https://www.me.tsinghua.edu.cn/bxjj/bxgk.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "摩擦学；制造工程；机械电子工程",
+    "note": "机械系研究所名称取词"
+  },
+  {
+    "id": "bit",
+    "name": "北京理工大学",
+    "strengths": [
+      "高效精密加工",
+      "微小型制造",
+      "激光微纳制造"
+    ],
+    "sourceUrl": "https://me.bit.edu.cn/zsjy/bkszs2023/bkzyjs/b72c7059436548fdb5fa5c1267585f3a.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "高效精密加工、微小型制造、数字化制造、激光微纳制造",
+    "note": "学科介绍研究领域"
+  },
+  {
+    "id": "xjtu",
+    "name": "西安交通大学",
+    "strengths": [
+      "太赫兹检测",
+      "检测机器人",
+      "金属成型"
+    ],
+    "sourceUrl": "https://mec.xjtu.edu.cn/info/1319/11906.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "太赫兹检测、检测机器人、航空复合材料、冲击动力学、金属成型",
+    "note": "学院系所公开研究方向"
+  },
+  {
+    "id": "hit",
+    "name": "哈尔滨工业大学",
+    "strengths": [
+      "机械制造及其自动化",
+      "机械电子工程",
+      "机械设计及理论"
+    ],
+    "sourceUrl": "https://yzb.hit.edu.cn/_upload/article/files/d2/ff/921823f74e689b31d2d9443ba9c1/12387a30-a632-4846-8a28-854d931fea8f.pdf#page=1",
+    "checkedAt": "2026-12-27",
+    "quote": "机械制造及其自动化、机械电子工程、机械设计及理论",
+    "note": "机电工程学院机械学科方向"
+  },
+  {
+    "id": "sjtu",
+    "name": "上海交通大学",
+    "strengths": [
+      "机械制造及自动化",
+      "机械设计及理论",
+      "机械电子工程"
+    ],
+    "sourceUrl": "https://me.sjtu.edu.cn/YanJS/upload/3-080200%20shuobo.pdf#page=1",
+    "checkedAt": "2026-12-27",
+    "quote": "机械制造及自动化、机械设计及理论、机械电子工程",
+    "note": "学科介绍二级学科"
+  },
+  {
+    "id": "hust",
+    "name": "华中科技大学",
+    "strengths": [
+      "机电系统动力学",
+      "振动噪声及其控制",
+      "现代设计方法学"
+    ],
+    "sourceUrl": "https://mse.hust.edu.cn/xygk/zzjg/jxkyejdw/jxsjyqcgcx.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "机电系统动力学；振动噪声及其控制；现代设计方法学",
+    "note": "机械设计与汽车工程系研究方向"
+  },
+  {
+    "id": "nuaa",
+    "name": "南京航空航天大学",
+    "strengths": [
+      "特种能场精密制造",
+      "先进机械传动系统",
+      "智能制造系统与机器人"
+    ],
+    "sourceUrl": "https://cmee.nuaa.edu.cn/2672/list.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "特种能场精密制造；先进机械传动系统；智能制造系统与机器人",
+    "note": "学科简介六个方向摘选"
+  },
+  {
+    "id": "zju",
+    "name": "浙江大学",
+    "strengths": [
+      "机械电子工程",
+      "机械设计及理论",
+      "机械制造及自动化"
+    ],
+    "sourceUrl": "https://atc.zju.edu.cn/about/detail-24.html",
+    "checkedAt": "2026-12-27",
+    "quote": "机械电子工程、机械设计及理论、机械制造及自动化",
+    "note": "学院二级学科授权点"
+  },
+  {
+    "id": "dlut",
+    "name": "大连理工大学",
+    "strengths": [
+      "高性能制造",
+      "精密与超精密加工",
+      "智能机电系统"
+    ],
+    "sourceUrl": "https://me.dlut.edu.cn/info/1017/4837.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "高性能制造、精密与超精密加工、微纳制造、智能机电系统",
+    "note": "学院明确列举的科研成果领域"
+  },
+  {
+    "id": "cqu",
+    "name": "重庆大学",
+    "strengths": [
+      "机械设计及理论",
+      "机械制造及其自动化",
+      "机械电子工程"
+    ],
+    "sourceUrl": "https://cme.cqu.edu.cn/__local/D/9C/39/8B9A848688D1F01B797B715C79F_5B3D4734_286D52.pdf#page=4",
+    "checkedAt": "2026-12-27",
+    "quote": "机械设计及理论、机械制造及其自动化、机械电子工程",
+    "note": "学科涵盖的二级学科"
+  },
+  {
+    "id": "nwpu",
+    "name": "西北工业大学",
+    "strengths": [
+      "机械制造及其自动化",
+      "机械设计及理论",
+      "车辆工程"
+    ],
+    "sourceUrl": "https://jidian.nwpu.edu.cn/info/1015/1583.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "机械制造及其自动化、机械设计及理论、车辆工程",
+    "note": "机械工程及自动化系学位授权方向"
+  },
+  {
+    "id": "beihang",
+    "name": "北京航空航天大学",
+    "strengths": [
+      "机械制造及其自动化",
+      "机械电子工程",
+      "机械设计及理论"
+    ],
+    "sourceUrl": "https://is.buaa.edu.cn/gybh/jxkyjg/bj/jxgcjzdhxy.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "机械制造及其自动化、机械电子工程、机械设计及理论",
+    "note": "学院二级学科"
+  },
+  {
+    "id": "hnu",
+    "name": "湖南大学",
+    "strengths": [
+      "机械制造及其自动化",
+      "车辆工程",
+      "机械设计及理论"
+    ],
+    "sourceUrl": "https://mve.hnu.edu.cn/hdjxyyzgcxy/xygk/xksz.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "机械制造及其自动化；车辆工程；机械设计及理论",
+    "note": "学院学科设置中的授权点"
+  },
+  {
+    "id": "tju",
+    "name": "天津大学",
+    "strengths": [
+      "机械制造及其自动化",
+      "机械电子工程",
+      "机械设计及理论"
+    ],
+    "sourceUrl": "https://me.tju.edu.cn/info/2490/37751.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "机械制造及其自动化、机械电子工程、机械设计及理论",
+    "note": "博士点下设二级学科"
+  },
+  {
+    "id": "seu",
+    "name": "东南大学",
+    "strengths": [
+      "机械制造及其自动化",
+      "机械电子工程",
+      "机械设计及理论"
+    ],
+    "sourceUrl": "https://zsb.seu.edu.cn/4902/list.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "机械制造及其自动化；机械电子工程；机械设计及理论",
+    "note": "机械学院学科建设资料"
+  },
+  {
+    "id": "jlu",
+    "name": "吉林大学",
+    "strengths": [
+      "工程装备现代设计理论与方法",
+      "流体传动与自动操纵",
+      "无人驾驶工程车辆"
+    ],
+    "sourceUrl": "https://mae.jlu.edu.cn/info/1123/7465.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "工程装备现代设计理论与方法；流体传动与自动操纵；无人驾驶工程车辆",
+    "note": "机械设计及自动化系特色研究方向"
+  },
+  {
+    "id": "swjtu",
+    "name": "西南交通大学",
+    "strengths": [
+      "机械制造及其自动化",
+      "机械电子工程",
+      "车辆工程"
+    ],
+    "sourceUrl": "https://news.swjtu.edu.cn/info/1034/77145.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "机械制造及其自动化、机械电子工程、机械设计及理论、车辆工程",
+    "note": "学院副院长在校方报道中列出的二级学科"
+  },
+  {
+    "id": "tongji",
+    "name": "同济大学",
+    "strengths": [
+      "机械设计及理论",
+      "现代制造技术",
+      "机械电子工程"
+    ],
+    "sourceUrl": "https://mefaculty.tongji.edu.cn/info/1013/1003.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "机械设计及理论研究所、现代制造技术研究所、机械电子工程",
+    "note": "取学院研究所名称"
+  },
+  {
+    "id": "ysu",
+    "name": "燕山大学",
+    "strengths": [
+      "机械设计及理论",
+      "机械电子工程",
+      "机械制造及其自动化"
+    ],
+    "sourceUrl": "https://mec.ysu.edu.cn/info/1087/5156.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "机械设计及理论；机械电子工程；机械制造及其自动化",
+    "note": "机械工程重点学科表"
+  },
+  {
+    "id": "csu",
+    "name": "中南大学",
+    "strengths": [
+      "数字装备与计算制造",
+      "信息器件制造技术与装备",
+      "车辆工程"
+    ],
+    "sourceUrl": "https://bsh.csu.edu.cn/ldz/jxgc.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "数字装备与计算制造、信息器件制造技术与装备、车辆工程",
+    "note": "博士后流动站所列博士点"
+  },
+  {
+    "id": "hfut",
+    "name": "合肥工业大学",
+    "strengths": [
+      "机械设计及理论",
+      "机械制造及其自动化",
+      "机械电子工程"
+    ],
+    "sourceUrl": "https://jxxy.hfut.edu.cn/xygk/xyjj.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "机械设计及理论、机械制造及其自动化、机械电子工程",
+    "note": "学院现有学科方向"
+  },
+  {
+    "id": "njust",
+    "name": "南京理工大学",
+    "strengths": [
+      "机械设计及理论",
+      "机械制造及其自动化",
+      "机械电子工程"
+    ],
+    "sourceUrl": "https://sie.njust.edu.cn/_upload/article/files/ac/06/50d9e020411ab5e4dab1c69c4d3a/28ad5eaf-0791-4ab8-8afc-b6cd5a4779f5.pdf#page=35",
+    "checkedAt": "2026-12-27",
+    "quote": "机械设计及理论、机械制造及其自动化、机械电子工程",
+    "note": "学科培养方案覆盖方向"
+  },
+  {
+    "id": "whut",
+    "name": "武汉理工大学",
+    "strengths": [
+      "港口装卸机械产品研发",
+      "物流装备自动化及智能控制",
+      "物流仓储机械系统设计"
+    ],
+    "sourceUrl": "https://stle.whut.edu.cn/xkjs/xkjj/202109/t20210927_852640.shtml",
+    "checkedAt": "2026-12-27",
+    "quote": "港口装卸机械产品研发、港口物流关键技术研究、物流装备自动化及智能控制、物流仓储机械系统设计",
+    "note": "学科介绍列出的装备研发领域"
+  },
+  {
+    "id": "scut",
+    "name": "华南理工大学",
+    "strengths": [
+      "高分子智能制造",
+      "精密装备与智能机器人",
+      "激光与增材制造"
+    ],
+    "sourceUrl": "https://www2.scut.edu.cn/smae/20485/list.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "高分子智能制造、精密装备与智能机器人、智能电动汽车、工业人工智能、智能测控与高端装备、激光与增材制造",
+    "note": "学院介绍中机械制造研究领域"
+  },
+  {
+    "id": "zstu",
+    "name": "浙江理工大学",
+    "strengths": [
+      "机械设计及理论",
+      "机械制造及其自动化",
+      "机械电子工程"
+    ],
+    "sourceUrl": "https://gradschool.zstu.edu.cn/__local/4/8E/A4/DA5BE26AAE9D442C4150C52DA86_144B4599_10F758.pdf?e=.pdf#page=1",
+    "checkedAt": "2026-12-27",
+    "quote": "机械设计及理论、机械制造及其自动化、机械电子工程",
+    "note": "机械学科培养方案"
+  },
+  {
+    "id": "ujs",
+    "name": "江苏大学",
+    "strengths": [
+      "微纳制造与机电一体化",
+      "激光先进制造技术",
+      "高效精密加工与成形技术"
+    ],
+    "sourceUrl": "https://sme.ujs.edu.cn/info/1622/40319.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "微纳制造与机电一体化、激光先进制造技术、新能源汽车及其智能控制技术、机械系统智能化设计理论、高效精密加工与成形技术",
+    "note": "机械学科特色研究方向"
+  },
+  {
+    "id": "neu",
+    "name": "东北大学",
+    "strengths": [
+      "机械制造及其自动化",
+      "机械设计及理论",
+      "机械电子工程"
+    ],
+    "sourceUrl": "https://www.me.neu.edu.cn/2019/0404/c3197a92665/page.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "“机械制造及其自动化”、“机械设计及理论”、“机械电子工程”",
+    "note": "学院介绍中的二级学科"
+  },
+  {
+    "id": "gdut",
+    "name": "广东工业大学",
+    "strengths": [
+      "机械电子工程",
+      "机械制造及其自动化",
+      "机械设计及理论"
+    ],
+    "sourceUrl": "https://yjs.gdut.edu.cn/2023xueshuopeiyangfangan0915-gengxinmulu.pdf#page=6",
+    "checkedAt": "2026-12-27",
+    "quote": "机械电子工程、机械制造及其自动化、机械设计及理论",
+    "note": "学术型硕士培养方案覆盖方向"
+  },
+  {
+    "id": "zjut",
+    "name": "浙江工业大学",
+    "strengths": [
+      "机电液一体化",
+      "智能制造",
+      "精密加工"
+    ],
+    "sourceUrl": "https://homepage.zjut.edu.cn/tdp/",
+    "checkedAt": "2026-12-27",
+    "quote": "机电液一体化、智能制造、精密加工",
+    "note": "机械学院教师主页研究方向"
+  },
+  {
+    "id": "sdu",
+    "name": "山东大学",
+    "strengths": [
+      "机械制造及其自动化",
+      "机械电子工程",
+      "机械设计及理论"
+    ],
+    "sourceUrl": "https://mech.sdu.edu.cn/xygk/xyjj.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "机械制造及其自动化；机械电子工程；机械设计及理论",
+    "note": "机械学院重点学科"
+  },
+  {
+    "id": "ustb",
+    "name": "北京科技大学",
+    "strengths": [
+      "超精密测量与加工",
+      "制造装备可靠性",
+      "多轴联动机床设计与制造"
+    ],
+    "sourceUrl": "https://me.ustb.edu.cn/jgsz/jxzzjzdhx/index.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "超精密测量与加工、制造装备可靠性、多轴联动机床设计与制造",
+    "note": "机械制造及自动化系研究领域"
+  },
+  {
+    "id": "shu",
+    "name": "上海大学",
+    "strengths": [
+      "机械制造及其自动化",
+      "机械电子工程",
+      "机械设计及理论"
+    ],
+    "sourceUrl": "https://auto.shu.edu.cn/2025PYFA_boshijixiegongcheng.pdf#page=1",
+    "checkedAt": "2026-12-27",
+    "quote": "机械制造及其自动化；机械电子工程；机械设计及理论",
+    "note": "机械工程学科介绍"
+  },
+  {
+    "id": "bjtu",
+    "name": "北京交通大学",
+    "strengths": [
+      "机械制造及其自动化",
+      "机械电子工程",
+      "机械设计及理论"
+    ],
+    "sourceUrl": "https://mece.bjtu.edu.cn/media/attachments/2022/09/20220915110807_42.pdf#page=1",
+    "checkedAt": "2026-12-27",
+    "quote": "机械制造及其自动化、机械电子工程、机械设计及理论",
+    "note": "机械工程一级学科下设方向"
+  },
+  {
+    "id": "bjut",
+    "name": "北京工业大学",
+    "strengths": [
+      "机械制造及其自动化",
+      "机械设计及理论",
+      "机械电子工程"
+    ],
+    "sourceUrl": "https://yanzhao.bjut.edu.cn/info/1070/15363.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "机械制造及其自动化、机械设计及理论、机械电子工程",
+    "note": "机械硕士学位点下设方向"
+  },
+  {
+    "id": "heu",
+    "name": "哈尔滨工程大学",
+    "strengths": [
+      "智能制造技术与工程",
+      "舰船特辅技术与装备",
+      "深海智能作业技术"
+    ],
+    "sourceUrl": "https://meec.hrbeu.edu.cn/12724/list.htm",
+    "checkedAt": "2026-12-27",
+    "quote": "智能制造技术与工程、舰船特辅技术与装备、深海智能作业技术",
+    "note": "学院科研方向"
+  }
+]

@@ -1,10 +1,10 @@
-# 学习计划助手 V6 迭代方案（确认口径版）
+# 学习计划助手 V6 迭代方案（现状更新 2026-12-27）
 
-> **状态：方案已回填确认口径并存档；按用户指示等待开发通知，暂不开发。**
-> 基线：`v5.10.0`（commit `03423b7`，2026-12-22）｜制定日期：2026-12-22｜口径确认：2026-12-22
-> 本文件记录用户提出的 V6 需求、现状测量、可行性评估、推荐实施顺序、验收口径、已确认口径与 V6 版本号规则。用户已确认专业目录、院校入池与排序口径、数据状态、校徽素材方向、性能基准与取舍优先级；但按用户指示「先不要进行开发……等我通知再开始开发」：**收到明确开发通知前，不进入实施、不编写业务代码、不修改数据文件、不创建 V6 标签或发布。**
+> **九库校名、所在地、官网链接及优势方向已完成，最新交接见 §十三。** 基线 v5.11.0（784fdc9）。本轮未提交、未发布。§一至九保留原方案，排名及 35 校上限见 §十一，§十二为历史快照。
 
 ## 一、结论摘要
+
+> 注（2026-12-26）：以下 §一–§九 是 2026-12-22 规划时的原文，按当时「尚未开发」的状态撰写；实际完成度、当前数据快照与下一步建议一律见 §十三（§十二 为 2026-12-25 历史快照）。
 
 V6 的 8 项诉求并不是同一种工作，混在一起排期会导致「界面改了很多、数据仍然只有 9 个专业」或「为了补数据把启动速度拖慢」。建议分成三条线并行规划、分批验收：
 
@@ -27,7 +27,7 @@ P0 确认范围与口径（不写业务代码）
 
 > 原则：**数据可以分批扩展，架构不能每个专业改一次。** 先把字段状态、来源证据、验证脚本和内容发布边界定好，再谈「补全所有」。
 
-## 二、当前基线（只读测量）
+## 二、方案制定时基线（v5.10.0 只读测量，历史快照；最新快照见 §十三）
 
 测量口径：`public/disciplines.json`、`public/universities-*.json`、`public/frontier-feed.json`、公开榜单与格言文件；与现有审计文档相互核对。
 
@@ -158,10 +158,10 @@ P0 确认范围与口径（不写业务代码）
 
 > 用户要求明确。自 V6 起，产品里程碑、`package.json`、Windows 版本资源、Git 标签、GitHub Release 与更新检查统一使用同一套语义化版本号。
 
-1. **基线与格式**：`V6` 表示 `6.x` 产品线；正式应用版本为 `6.<minor>.<patch>`，Git 标签与 GitHub Release 标签为 `v6.<minor>.<patch>`。上一已发布版本 `v5.10.0` 的下一版本是 **`6.0.0`**，不写成 `6.10.0`。
+1. **基线与格式**：`V6` 表示 `6.x` 产品线；正式应用版本为 `6.<minor>.<patch>`，Git 标签与 GitHub Release 标签为 `v6.<minor>.<patch>`。已发布的 `v5.11.0`（2026-12-25 的 V6 地基过渡版，见 §十二）之后，V6 正式版本从 **`6.0.0`** 起，不写成 `6.10.0`。
 2. **递增规则**：
    - **major**：V6 期间保持 `6`；只有发生不兼容的数据/配置结构或架构大改才升到下一个大版本。
-   - **minor**：每完成一个经确认的用户可见功能/内容批次里程碑，递增 `6.<minor>.0`（如 `6.1.0`、`6.2.0`）。发布切分建议：P1–P3 的基础与首批试点验收后发布 `6.0.0`；之后的重大里程碑逐个递增 minor，不为尚未发生的批次预先编号。具体节点在开发启动后随发布计划确认。
+   - **minor**：每完成一个经确认的用户可见功能/内容批次里程碑，递增 `6.<minor>.0`（如 `6.1.0`、`6.2.0`）。发布切分建议：P1–P3 的基础与首批试点验收后发布 `6.0.0`；之后的重大里程碑逐个递增 minor，不为尚未发生的批次预先编号。具体节点在开发启动后随发布计划确认。（`v5.11.0` 已提前发布 P1/P2 地基的过渡版，不改变 V6 正式版本从 `6.0.0` 起；何时发 `6.0.0` 待用户确认。）
    - **patch**：向后兼容的 bug 修复、安全修复、性能/体验小修、内容更正且不扩展功能范围时递增 `6.<minor>.<patch>`（如 `6.0.1`）。
 3. **预发布**：开发验收可用 `6.<minor>.<patch>-beta.<N>` / `-rc.<N>` 标签并标记 GitHub Pre-release；预发布只供测试，不设 Latest、不进入默认正式版更新。现有「仅检查正式版」行为保持不变。
 4. **正式发布**：只有全量验证通过、过发布清单的正式版才创建正式 tag、设为 Latest 并成为应用更新候选；版本只单向升级，不静默降级；发布说明写清应用版本和配套数据/内容版本。
@@ -173,7 +173,7 @@ P0 确认范围与口径（不写业务代码）
 
 **排序原则：** 先修基础与标准 → 先做可复制的垂直样板 → 再做结构性性能工程 → 最后批量铺开并持续发布。数据批次和性能优化不要互相阻塞，但同一时段只开有限工作线，避免「处处半成品」。
 
-**执行状态（2026-12-22）：** 目前只完成 P0 的方案与口径确认，**P1 及之后均未开始**；必须等待你明确通知「开始开发」后才启动。
+**执行状态（2026-12-22 历史记录）：** 当时只完成 P0 的方案与口径确认，P1 及之后均未开始。**现状（2026-12-27）：开发已于 2026-12-23 启动并发布 v5.11.0；排名地基、V6 P1 字段三态与 P2 首批 0808 已完成，其余仍待推进；按阶段的最新完成情况见 §十三。** 表中「≤40 / 40 所」是当时口径，现行口径为 **每专业 ≤35 所**（§十一）。
 
 | 阶段 | 建议名称 | 主要交付 | 涉及需求 | 退出条件 |
 |---|---|---|---|---|
@@ -257,8 +257,8 @@ P0 确认范围与口径（不写业务代码）
 - 基线代码：`v5.10.0` / `03423b7`（`main` 已推送并发布 GitHub Release v5.10.0）。
 - 参考文档：`docs/data-gap-checklist-20261221.md`、`docs/data-provenance.md`、`docs/frontier-updates-and-discipline-expansion-plan.md`、`docs/frontier-daily-automation.md`。
 - 确认回填：2026-12-22（V6 口径确认与版本号规则）。
-- 实施回填：2026-12-23（见 §十、§十一，P1 换榜 + P2 补建档与 40 人上限回缩，随后按用户新拍板调整为 **35 人上限 + 软科/GRAS 优先三级顺位 + 软科徽章前置**，全量测试与类型检查通过；未提交/推送）。
-- 本文件状态：**V6 方案已存档并回填确认口径；P1/P2 数据地基已按 §十一 最新口径实施并验收，未提交/推送。**
+- 实施回填：2026-12-23（见 §十、§十一，P1 换榜 + P2 补建档与 40 人上限回缩，随后按用户新拍板调整为 **35 人上限 + 软科/GRAS 优先三级顺位 + 软科徽章前置**，全量测试与类型检查通过）；2026-12-25 已随 `v5.11.0` 提交、推送并发布（commit `784fdc9`，tag `v5.11.0`，GitHub Release 含三资产；见 §十二）。
+- 本文件状态：**§一–§九 为 v5.10.0 历史方案原文；§十一 为当前生效口径；§十二 为 2026-12-25 历史快照；§十三 为 2026-12-26 最新现状与接手说明。**
 
 ## 十、P2 实施回填与验收口径修订（2026-12-23）
 
@@ -314,3 +314,236 @@ P0 确认范围与口径（不写业务代码）
 
 - `npx tsc --noEmit`：通过（0 错误）。
 - `npx vitest run`：**121 个测试文件、2619 通过 / 1 skipped / 0 失败**（总 2620）。
+
+## 十二、历史快照：v5.11.0 发布时状态（2026-12-25）
+
+> 本节是 2026-12-25 v5.11.0 刚发布时的历史快照，**已被 §十三（2026-12-26）取代**：其中「P1 三态未开始」「290 条占位 / 190 条空优势方向」「124 文件 / 2649 通过」「先做 P1 收尾」等表述均已过期。请直接读 §十三。
+
+### 12.1 当前版本与发布
+
+| 项目 | 现状 |
+|---|---|
+| 版本 | `5.11.0`：`package.json`、Git tag `v5.11.0`、GitHub Release 三处一致 |
+| 代码 | `HEAD = origin/main = 784fdc9`，提交 `release: v5.11.0 V6 ranking foundation, cap 35 and polish`（76 files changed，+27772 / −22049） |
+| GitHub Release | https://github.com/YoreEcho/study-planner/releases/tag/v5.11.0 （正式 Latest；面向 Windows x64，未购买代码签名） |
+| 交付物 | `study-planner-setup-5.11.0.exe` 250,229,854 B（SHA-256 `6701a41db756775ba08f1ad84d1b9ac991d1a4bf9798f79ee7da5e799aaf65a8`）；安装器 zip 250,045,520 B（`bf8b03436f25c3d2c0e2ac4702dfdfe2872d45d1b3f421f04fd1673ff3741f5e`）；绿色版 zip 344,244,310 B（`564798fae0957a0c0d55d1da5939e4f8104ae515fe4bcfc2003819965c3fdbce`） |
+| 版本性质 | `v5.11.0` 是 V6 地基过渡版（用户指示 push + 发布新版本），**不是** V6 正式版；V6 正式版本仍从 `6.0.0` 起（§四已同步） |
+| 发布验证 | `npx tsc --noEmit` 0 错误；全量 vitest **124 个测试文件、2649 通过 / 1 skipped / 0 失败**；`npm run build` 成功；三资产 SHA-256 与本地一致 |
+| 工作树 | 已跟踪文件无未提交改动；剩 14 个未跟踪本地探针/草稿（见 12.6） |
+
+### 12.2 v5.11.0 已落地的工作（对应原计划阶段）
+
+1. **P1 排名地基（完成）**
+   - BCSR2026 换榜：`public/discipline-rankings.json` 的 `selection.phase1.schools` 与 `bcsr2026` 来源元数据更新；9/9 专业满足 `computePhase1(RAW) == selection.phase1.schools`。
+   - 上限声明式落盘：9 专业 `selection.phase1Cap = 35`；`computePhase1` 读取该字段（无字段的夹具不设上限）。
+   - 三级顺位（当前生效口径，详见 §十一）：第一顺位 **BCSR 优先、缺席时看 GRAS**；第二顺位 学科评估档位；第三顺位 院校层次（`public/school-tiers.json`，经 `fourthRoundLevels` 参与）；兜底 现有池顺序。**BCMR 只决定档位（core/standard/basic），不参与入池排序；不合成综合名次。**
+   - 剔除口径：军队院校与 C/C- 档照旧剔除（`V6_CAP_EXCLUSIONS`）。
+   - 新增 `public/school-tiers.json`（136 所：`985` 34、`211` 39、`dual` 9、`other` 54；生成脚本 `scripts/gen-school-tiers.mjs`、`scripts/tag-school-tier.mjs`）。
+   - 证据：`docs/evidence/bcsr-percentiles.json`、`docs/cap35-preview.json`、`docs/evidence/phase2-baseline-hashes.json`、`tests/fixtures/phase2-first-batch.fixture.json`。
+2. **P2 上限回缩（完成）**
+   - 9 库各裁至 **35 条**，合计 **315 条**（0802/0808/0810/0811/0812/0814/0816/0839/1401）；`rotation` 块重算为 `poolSize=35 / libraryOnly=0 / excluded=[]`，库内 `inRotation` 全为 true；phase1 名单与库内名单逐条一致。
+   - 写盘前备份：`docs/evidence/backup-cap35-20261223/`。
+   - 待注意：院校库 `intro`、`ruanke.rank`（year=2025，列名「软科 2025」）仍为 BCSR2025 展层；证据库 `bcsr`、`selection.phase1.schools[].bcsr` 为 BCSR2026 —— 两版本快照并存，不是数据错误（QA 不变量见 §10.3）。
+3. **P2 数据清理（部分完成，远未清零）**
+   - 已完成：全部 315 条 `enName` 有值（0 空）；315 条均有英文简称映射（`src/data/universityAbbr.ts`；`tests/data/university-identity.test.ts`）；官方英文校训按英文官网核对后写入（无官方英文校训的留空并标注）；官方链接空仅剩 1 条；校训空 4 条（全部为北京大学，跨库重复，按官方口径留空）。
+   - **未完成**：占位/待核实文字、优势方向、品牌四色、色值来源、学科评估缺口等大量仍在（实测数字见 12.3）。
+4. **体验与界面（部分完成，随 v5.11.0 发布）**
+   - 首页 hero 左栏改版（方案预览见 `docs/design/hero-left-v60-options.html` 与 `docs/design/hero-left-v60-previews/`）。
+   - 弹性动效扩展：`src/lib/spring.ts`、`src/lib/useElasticHighlight.ts`，回归 `tests/ui/elastic-motion.test.ts`。
+   - 设置页开关「暗角」修复：`src/theme/apple.css`（开关底座 MUI `.MuiSwitch-switchBase` 背景全状态透明、关闭波纹层；保留轨道颜色与弹性过渡），回归 `tests/ui/switch-and-badge-colors.test.ts`（86 行）。
+   - 桌面挂件透明/暗角与吸附、倒计日卡片、课表、专注计时、浅深主题色彩等修复（`electron/main.ts`、`electron/ipc.ts`、`src/widgetV53.css`、`src/theme/*`）。
+   - 徽章展示顺序已统一为 **软科 → 学科评估 → QS**（`electron/universityService.ts`、`src/components/v3/settings/UniversityPane.tsx`；旧 PRD/设计文档中的「学科评估→软科→QS」作废）。
+5. **未开始/未完成**：P1 的字段三态规范、数据校验与覆盖看板刷新、性能与体积基准报告、自动更新链路盘点、格言接入规范；P2 的占位清零与字段补全、首批新专业库；P3 全部；P4 全部；P5 的自动更新增强；P6、P7 全部。格言库仍 333 条、5 主题，无「激励」主题（用户未提供例子）。
+
+### 12.3 当前数据快照（2026-12-25 只读实测，v5.11.0）
+
+数据源：`public/disciplines.json`、`public/universities-*.json`、`public/frontier-feed.json`、`src/data/quotes.ts`；缺口数字用 `scripts/audit-data-gaps.mjs` 同一口径对当前仓库只读重跑（输出到临时目录，**未刷新**仓库内 `docs/data-gap-checklist-20261221.*`，后者仍是 v5.10.0 旧快照）。
+
+| 维度 | v5.11.0 现状 |
+|---|---|
+| 一级学科 / 有院校库 / 无院校库 | 56 / **9** / **47** |
+| 院校记录 | **315** 条（9 库各 35） |
+| 记录含「待核实/占位」等文字（notes/colorSource/strengths） | **290** |
+| 优势方向为空 | **190** |
+| 官方链接为空 | **1** |
+| 校训为空 | **4**（均为 pku，跨库重复） |
+| 英文名为空 | **0** |
+| 学校 `brand` 对象缺失 | 21 |
+| `brand` 四色不全（对象在但四色有缺） | 182 |
+| 色值来源为空 | 143 |
+| 颜色未标定（colorCalibrated != true） | 259 |
+| 学科评估为空 | 85 |
+| 无软科名次 | 38 |
+| 无 QS 名次/区间 | 200 |
+| 静态前沿方向 | 54 条（仅 9 专业，各 6 条；47 专业为 0） |
+| 近期前沿动态 | 47 条（仅 9 专业） |
+| 格言库 | 333 条，5 主题（学习 87 / 方法 79 / 坚持 79 / 人生 55 / 时间 33），无激励主题 |
+| 随包院校图片 | 仍为 0（`public/university-photos.json` 只是 20 校 40 条的出处索引；未执行「内置授权素材」） |
+| 安装体积 | 安装器 250.2 MB；安装器 zip 250.0 MB；绿色版 zip 344.2 MB；解包目录约 **849.7 MB / 246 文件**（资源管理器口径；`resources/uni-image-cropper` 独立运行时仍在） |
+| 测试基线 | tsc 0 错误；vitest 124 文件 2649 通过 / 1 skipped |
+
+> 口径差异注意：本表「`brand` 对象缺失 21 / 四色不全 182」沿用审计脚本定义（`!u.brand` 与四色非空判断）；另按 `brand.primary` 是否有值统计为 113 有主色 / 202 主色为空。引用数字时请带上所用定义。旧的 v5.10.0 报告中「缺主品牌色 44 / 445 条」不可直接与新数字对比。
+
+### 12.4 按阶段完成度（对照 §五 / §十一）
+
+| 阶段 | 状态 | 说明 |
+|---|---|---|
+| P0 口径确认 | 完成 | 原始口径见 §七；2026-12-23 新口径（35 所、软科优先）见 §十一 |
+| P1 数据与性能地基 | **部分完成** | 已完成：BCSR2026 换榜、排序与 35 上限规则、院校层次标签、测试夹具/基线指纹。未完成：字段三态 schema、校验/覆盖看板刷新、性能与体积基准报告、自动更新链路盘点、格言接入规范 |
+| P2 首批数据试点 | **部分完成** | 已完成：9 库回缩至 35、身份字段（英文名/英文简称/英文校训）清理、官方链接与学校层次。未完成：290 条待核实/占位文字、190 条优势方向空、品牌色/色值来源/学科评估等缺口；首批 3–5 个新专业库 = **0**（候选仍待用户确认；上限口径已由 40 改为 35） |
+| P3 前沿与格言 | 未开始 | 前沿内容量同基线（54 方向 / 47 动态，仅 9 专业）；无懒加载/陈旧提示改造；激励格言例子未提供、未加主题 |
+| P4 体积与运行时工程 | 未开始 | 体积与解包构成基本未动（解包约 849.7 MB，与 v5.10.0 的约 841 MB 相近）；无性能基准数据；裁切工具仍独立 Electron 33.4.11 运行时 |
+| P5 体验与版本收口 | 部分 | 界面交互小步修复、动效、hero 改版、挂件与开关修复已发布；自动更新（差分/断点/重试/数据包边界）未开始 |
+| P6 56 专业分批扩展 | 未开始 | 仍 9 / 56 有库 |
+| P7 V6 稳定版 | 未开始 | 尚无 6.0.0 release |
+
+### 12.5 下一步建议顺序（供接手对话按用户指令推进，不要自行开工）
+
+1. **先确认用户接下来做哪条线**；如用户没有偏好，推荐先做 P1 收尾（成本低、可防止后续返工）：
+   - 定字段三态规范（`verified` / `officially_absent` / `unchecked`）与最低达标线（参照 §三.1、§三.8）；先把 `audit-data-gaps.mjs` 报告口径与字段定义对齐（当前只按正则扫 notes/colorSource/strengths，没有逐字段状态）。
+   - 用 v5.11.0 数据刷新 `docs/data-gap-checklist-*.md/.json` 并核对 9 库验收不变量（含 `tests/data/ranking-*.test.ts`、`tests/qa/*`）。
+   - 采性能与体积基准报告（参考机 = 用户当前这台；冷/热启动、主窗可交互、挂件出现、空闲 CPU/GPU、工作集、长任务、动画帧率）；盘点自动更新链路（见 §三.4）；写格言接入规范。
+2. **P2 数据清理**：逐字段来源核验补齐（290 占位、190 优势方向、182 四色不全、143 色值来源、85 学科评估等）。每批写盘前留证据、抽检、更新 baseline hashes 与夹具。
+3. **需要用户拍板/提供的**（未收到前不要擅自开始）：
+   - 首批新专业候选是否仍为 0809 电子科学与技术、0805 材料科学与工程、0835 软件工程、1405 智能科学与技术、0803 光学工程（原候选，未确认）；
+   - 激励格言例子（用户之前说会发，实际尚未提供）；
+   - 授权校徽/院校素材清单与再分发授权证明。
+4. **P3 → P4 → P6 → P7 按原顺序**；自动更新的结构性增强归 P5，先过性能基准。任何体积优化不得违反「流畅度 > 数据准确性 > 体积」，离线核心能力不可回归。
+5. **下次发布**：V6 正式版本从 `6.0.0` 起（tag `v6.0.0`）；发布前核对 `package.json` / `package-lock.json` / 版本资源 / `app.asar` / tag / Release / README 一致；按 `docs/release-checklist-windows.md` 做人验，不在说明里宣称未完成的人工验收项。
+
+### 12.6 交接注意（环境、命令、坑）
+
+- 仓库路径：`<study-planner checkout>`（当前会话工作目录 `<local harness>` 不是仓库）。
+- 用户数据覆盖层：`%APPDATA%\study-planner\data\` 中 9 库 JSON 与 `discipline-rankings.json` 已在 2026-12-23 同步（与 repo 同大小/时间）；继续改公共数据后需同步覆盖层与 `dist/`，否则运行中的应用可能读旧数据。`public/school-tiers.json` 在 repo（覆盖层无此文件）。
+- 未提交探针（14 个，都在仓库根或 `scripts/`，未跟踪，可忽略/清理）：`.probe-widget-clip.cjs`、`.tmp-widget-probe/`、`_cap35_preview.mjs`、`_cap35_write.mjs`、`_reconcile_fixture_cap35.mjs`、`_shrink_cap.mjs`、`_write_motto_en.mjs`、`_write_motto_evidence.mjs`、`_write_supplement.mjs`、`scripts/_apply_plan_b.mjs`、`scripts/_probe_shape.mjs`、`scripts/_probe_state.mjs`、`scripts/_reconcile_evidence_v6.mjs`、`scripts/_update_fixture_v6.mjs`。
+- 历史文档会误导，引用前先看日期/状态：`docs/ranking-tiebreak-rule-draft-20261222.md`（已加「被取代」标注）、`docs/ranking-foundation-audit-20261222.md`（已加历史标注）、`docs/cap-shrink-preview-20261222.{md,json}`（40 上限时期）、`docs/cap35-preview.json`（35 上限候选预览）、`docs/data-gap-checklist-20261221.*`（v5.10.0 旧快照）、`docs/phase2-首批-增量需求.md` / `docs/phase2-首批-增量设计.md`（徽章顺序旧口径作废）。
+- 常用验证：`npx tsc --noEmit`；`npx vitest run`（基线 124 文件 / 2649 通过 / 1 skipped）；`npm run build`（Vite + electron 构建）。打包发布用 `scripts/d-drive-build.mjs` 等，详见 `docs/release-checklist-windows.md` 与提交记录。
+- 本机实测 Electron 注意：当前会话工作区路径下直接启动 Electron 曾遇到 Lock file 错误/静默退出；之前是从 `%LOCALAPPDATA%\sp-electron-dist\electron.exe` 副本启动，并通过 `--remote-debugging-port=9222` 做 CDP 探针；shell 需先移除环境变量 `ELECTRON_RUN_AS_NODE`。该启动经验来自历史会话，非本文件验收结论。
+- 发布草稿/日志文件在 harness 目录（如 `<local harness>\.release-notes-511.md`、`.dist_511.log`），不在仓库，换会话可能不可用。
+
+### 12.7 变更日志（本文件）
+
+- 2026-12-22：初稿，方案与口径存档（§一–§九）。
+- 2026-12-23：P1 换榜 + P2 补建档与 40 上限首次回缩（§十）；用户拍板 35 上限 + 软科优先三级顺位 + 徽章顺序（§十一）。
+- 2026-12-23~24：身份字段 / 英文校训 / 学校层次 / hero 改版 / 弹性动效 / 挂件与开关修复等落地。
+- 2026-12-25：发布 v5.11.0 过渡版（commit `784fdc9`，GitHub Release + 三资产）；新增本节现状更新。
+
+## 十三、最新交接（2026-12-27）
+
+> 本节是当前唯一最新的现状与接手说明，**取代 §十二**；§十二 保留为 2026-12-25 v5.11.0 刚发布时的历史快照。§一–§九 是方案原文（历史）；§十、§十一 是排名口径实施记录。与本节冲突时以本节为准。
+
+### 13.1 当前代码、发布与工作树
+
+| 项目 | 现状（2026-12-26） |
+|---|---|
+| 代码基线 | `HEAD = origin/main = 784fdc9`，仍是 `release: v5.11.0 V6 ranking foundation, cap 35 and polish`；`package.json` 未改版本，仍是 `5.11.0`。最近发布仍是 GitHub Release `v5.11.0` |
+| 工作树 | **有未提交改动**：包含已完成的 V6 P1 字段三态、P2 的九库 strengths，以及此前会话遗留的未提交文档/探针。**不要 `reset / checkout / clean`，不要 `git add -A`**（会把根目录及 `scripts/_*.mjs` 的旧探针一并暂存） |
+| 本轮提交状态 | P1 三态与 P2 九库均**未 commit、未 push、未发新 tag/Release**（用户未要求） |
+| 最新验证 | 2026-12-27 全量 Vitest 131 文件，2684 通过，1 跳过。类型检查、构建及审计通过。 |
+
+当前工作树中属于本轮的主要文件：
+
+- 新增未跟踪文件：`src/lib/universityFieldStatus.ts`、`schema/university-field-status.schema.json`、`docs/university-field-status-spec.md`、`docs/data-gap-checklist-20261225.{md,json}`、`tests/data/university-field-status.test.ts`、`tests/data/university-strengths-0808.test.ts`。
+- 已修改的已跟踪文件：`src/types.ts`、`scripts/audit-data-gaps.mjs`、9 个 `public/universities-*.json`、`tests/data/university-identity.test.ts`、`tests/fixtures/phase2-first-batch.fixture.json`、`docs/evidence/phase2-baseline-hashes.json`；另有此前会话留下的 ranking 历史文档、`docs/v6-iteration-plan.md` 等未提交改动。
+- 证据文件在 **`docs/evidence/`**：`university-english-motto-20261223.md`、`university-identity-audit-20261223.md`、`university-strengths-0808-20261225.md`、`university-strengths-0808-20261225.json`。该目录整体被 `.gitignore` 忽略（已跟踪的旧 JSON 例外）；上述新增证据只在本地，测试会读取；若将来提交时需随仓库交付，要用 `git add -f`（不要误删）。
+- 本轮九库的 dist 构建文件已与 public 逐字节比对。用户数据覆盖层未改动。九库证据均在 docs/evidence 下，交付时请一并包含同名 JSON 和 Markdown。
+
+### 13.2 V6 P1：院校字段三态规范与审计（已完成，2026-12-25，未提交）
+
+- **规范与实现**：完整口径见 `docs/university-field-status-spec.md`；唯一可执行实现是 `src/lib/universityFieldStatus.ts`（`TRACKED_FIELDS`、值状态校验、声明评估、汇总），声明结构见 `schema/university-field-status.schema.json`。共 **13 个受控字段**（必备 3：name/location/links；重要 5：enName/motto/strengths/disciplineLevel/ruanke；增强 5：mottoEn/qsRank/brand/colorSource/intro），三态：`verified` / `officially_absent` / `unchecked`。未声明即 `unchecked`；`verified`/`officially_absent` 必须有 http(s) `sourceUrl` 与 `checkedAt`（YYYY-MM-DD，不得晚于审计 `asOf`）；`verified` 要求值完整，`officially_absent` 要求值缺失；任何完整性问题会把该字段降级为 `unchecked` 并计入 `integrityIssueCount`。
+- **存储**：`University` 末尾新增可选 `fieldStatus`，记录顶层键契约从 18 键变 **19 键**（末尾为 `fieldStatus`）；`fieldStatus` 只放有声明（非缺省）的字段。0808、0816、0839、1401 全库的键为 `['mottoEn','strengths']`，其余记录为 `['mottoEn']`，**顺序敏感**（测试用 `toEqual` 比较）。
+- **已写入数据（P1）**：9 库共 315 条记录的 `mottoEn` 声明，来自已有官方英文校训证据（101 所唯一院校，81 所有官方英文校训、20 所官方未刊载）：折算到记录为 **274 verified / 41 officially_absent / 0 unchecked**，`checkedAt: 2026-12-23`，`sourceUrl` 与 `note` 逐校记录；只写声明，未改 `mottoEn` 值。9 库 `libRevision` 与 `version` 的 `rN` 均 +1、`updatedAt = 2026-12-25`、`revision` 追加 `【2026-12-25 字段三态】` 说明。
+- **审计**：`scripts/audit-data-gaps.mjs` 已接入三态汇总并输出最新快照 `docs/data-gap-checklist-20261225.{md,json}`；三态与原始缺口并行报告，不互相替代。`integrityIssueCount = 0` 时 exit 0；有问题 exit 1。
+- **G1–G3 未达标**。仅 mottoEn 全库和 strengths 140 条有声明。
+- **未做**：UI 接入三态展示/未核实空态、用户编辑字段时自动失效声明、其余字段的逐校核查/声明写入、userData 覆盖层/构建产物同步（详见规范 §6、§7）。P1 宽口径下的性能与体积基准、自动更新链路盘点、格言接入规范也仍未做。
+
+### 13.3 V6 P2 首批：0808 电气工程 strengths（已完成，2026-12-25，未提交）
+
+- 0808 全库 **35 条记录**补齐官方优势方向，共 **104 个标签**（34 校各 3 个；重庆大学官方仅 2 个明确方向，保留 2 个不凑数）。
+- 每条 `fieldStatus.strengths` 为 `verified`，含 `sourceUrl`、`checkedAt: 2026-12-25`、`note: '学院/学校官方页面所列研究方向，原文摘录见证据文档'`；逐校官方来源、原文摘录、「原文列举 / 官网重点科研平台或团队名称概括」的取词说明见 `docs/evidence/university-strengths-0808-20261225.md` 与同名 `.json`。证据口径：优先学院/学校官网原文列举的研究方向，不引用第三方聚合站，不编造；这不代表官方评估排名。
+- `public/universities-0808.json`：`libRevision` 5→**6**、`version`→`2026.10-0808 r6`、`updatedAt = 2026-12-25`、`revision` 追加 `【2026-12-25 优势方向核验】`；`fieldNotes.strengths` 与 `fieldNotes.contentGap` 重写；**27 条**纯占位 `notes` 归为 `null`；保留 **8 条**真实缺口（ncepu/neepu/hebut/hrbust/shiep/ctgu/sut/ysu 缺 location 与官方 brand 色值，其中 hrbust 另缺 links）并在 notes 写明待人工补录；其中 7 条保留原 `[2026-12-21 官网核验]` 戳记，hrbust 原本无戳记，不补造。
+- 当前 `0808` 被占位正则命中仍有 **11 条**（8 条真实身份/色值缺口 + xjtu/cqu/nuaa 的 `colorSource` 未核实说明），不是全部清零。其他 8 库未在本批写入任何 strengths 声明。
+
+### 13.3.1 0839 网络空间安全全库（2026-12-26）
+
+核验 9 校共 27 个标签，补齐南京信息工程大学、齐鲁工业大学两处空值。库版本 r5 → r6。逐校来源与取词说明见[证据表](evidence/university-strengths-0839-20261226.md)及同名 JSON。续批核验 26 校，版本 r6 → r7。35 校共 102 个标签，其中福建师范大学、重庆大学、同济大学各 2 个，其余各 3 个。
+
+### 13.3.2 0816 测绘科学与技术（2026-12-26）
+
+全库 r7 → r8，补齐 14 校空值，修订 18 校，保留 3 校原标签，35 校共 102 项。逐校证据见[核验表](evidence/university-strengths-0816-20261226.md)与同名 JSON。
+
+东华理工大学使用 ecut，华东理工大学保留 ecust。山东建筑大学沿用 sdau，校方来源为 sdjzu.edu.cn。两校英文校训已复核。
+
+### 13.3.3 1401 集成电路科学与工程（2026-12-26）
+
+版本 r4 → r5，补齐 34 校并替换东南大学 3 个占位标签。35 校共 102 项，哈尔滨工业大学、武汉大学、福州大学各 2 项，其他各 3 项。逐校取词依据见[证据表](evidence/university-strengths-1401-20261226.md)及同名 JSON。
+
+东南大学 intro 仍待复核，旧说明引用的 docs/evidence/manual-overrides.json 在本工作树中不存在，重跑旧合成脚本前需核对数据保留行为。南方科技大学和福州大学仍缺 location，原核验记录保留。下一库建议 0811。
+
+### 13.4 九库审计（2026-12-27）
+
+九库 315 条 strengths 均已核验，空值 0。2026-12-27 补齐 105 条空值，重新核对 70 条旧值，合计 175 校次、513 个标签。部分依据仅覆盖团队、导师或培养方案，每条证据的 note 标明来源范围。
+
+| 学科 | 优势方向批次版本 | 校次 | 标签 | 来源 |
+|---|---|---:|---:|---|
+| 0811 控制科学与工程 | r5 | 35 | 102 | [逐校证据](evidence/university-strengths-0811-20261227.md) |
+| 0802 机械工程 | r5 | 35 | 105 | [逐校证据](evidence/university-strengths-0802-20261227.md) |
+| 0814 土木工程 | r6 | 35 | 103 | [逐校证据](evidence/university-strengths-0814-20261227.md) |
+| 0810 信息与通信工程 | r6 | 35 | 99 | [逐校证据](evidence/university-strengths-0810-20261227.md) |
+| 0812 计算机科学与技术 | r6 | 35 | 104 | [逐校证据](evidence/university-strengths-0812-20261227.md) |
+
+优势方向批次另四库为 0808 r6、0816 r8、0839 r7、1401 r5，各 35 条已核验。
+
+[校名与所在地证据](evidence/university-location-20261227.md)覆盖九库 315 条记录。教育部名单匹配 102 所学校，补齐 21 条空缺所在地。现有 102 个不同 ID。
+
+当前九库版本为 0802 r10、0808 r11、0810 r10、0811 r10、0812 r11、0814 r11、0816 r13、0839 r11、1401 r10。
+
+13 个字段共 4095 个槽位，verified 1838，officially_absent 46，unchecked 2211，已交代率 46.01%，完整性问题 0。必备层 945 / 945 已核验。九库 315 条 links 已核验，覆盖 102 所学校、550 个链接条目及 175 个不同地址。首次直接请求 138 个地址返回 HTTP 200。37 个入口复核完成。23 个原址在本机返回 HTTP 200，14 个改为实测 HTTP 200 的官方入口。详见[复核表](evidence/university-links-recheck-20261227.md)。其余入口按官网公开页面或院校公布的网址核对归属，逐项访问结果见[链接证据](evidence/university-links-20261227.json)。
+
+### 13.5 优势方向五库维护记录
+
+每条证据保留校方 URL、核验日、原文摘录和取词说明。变更时同步种子版本、fieldStatus、双格式证据、审计和测试。仅 0810、0811、0812 在本批 QA 指纹基线内。新增 tests/data/university-strengths-remaining.test.ts 覆盖五库。
+
+### 13.6 验证命令与已知坑
+
+```powershell
+cd "<study-planner checkout>"
+node scripts/audit-data-gaps.mjs
+npx vitest run tests/data/university-location.test.ts tests/data/university-field-status.test.ts tests/data/university-identity.test.ts tests/data/university-strengths-0808.test.ts tests/data/university-strengths-0839.test.ts tests/data/university-strengths-0816.test.ts tests/data/university-strengths-1401.test.ts tests/data/university-strengths-remaining.test.ts tests/qa/qa-v4-phase2-disciplines.test.ts
+npx vitest run
+npm run typecheck
+npm run build
+```
+
+- **没有 `npm run audit:data-gaps` 脚本**（会报 Missing script）；审计只能用上面的 `node scripts/audit-data-gaps.mjs`。
+- 审计脚本固定输出 `docs/data-gap-checklist-20261225.*`；不要手动改名为 20261226，除非同批改脚本与测试并说明。`asOf` 为运行日 UTC（本机时间 2026-12-26 可用当天 `checkedAt`；若 `integrity` 报 `evidence_date_in_future`，先核对 `checkedAt` 与运行日期，不要跳过校验）。
+- 写 `fieldStatus` 时维持 `fieldStatus` 顶层键在院校对象最后、`fieldStatus` 内部 `mottoEn` 在 `strengths` 前；QA 的 19 键契约与身份测试均为顺序敏感。不要给未核实字段批量写 `unchecked` 以“凑声明”（显式 unchecked 只占位、不提升覆盖）。
+- fieldStatus 规则以 `docs/university-field-status-spec.md` 和 `src/lib/universityFieldStatus.ts` 为准：声明错误会被降级并计入完整性问题使审计 exit 1；`verified` 不允许值缺失/不完整，`officially_absent` 不允许值存在。0808 所在地已补齐，仍保留品牌色和链接缺口，别把 `notes: null` 误判为漏数据。
+- 只改数据/证据/测试/文档，**不要改 UI、应用版本或发版**，除非用户另说；当前工作树有旧未跟踪探针（`.probe-widget-clip.cjs`、`.tmp-widget-probe/`、`_*.mjs`、`scripts/_*.mjs` 等）与旧未提交文档，勿清理/勿 `git add -A`。
+- 证据目录被忽略这一点很容易漏：若在另一副本/提交后测试找不到 `docs/evidence/university-english-motto-20261223.md` 或九库优势方向证据，先确认这些本地文件还在，再考虑 `git add -f`；不要通过放宽测试来“解决”。
+- 用户数据覆盖层（`%APPDATA%\study-planner\data`）未同步，构建目录 dist 已核对本轮九库新数据；运行应用看效果需另行同步。本轮没有做这件事，交接时不要声称已同步。
+
+### 13.7 校名与所在地核验后的待办
+
+- 必备层核验已完成，其他字段缺口见审计清单。
+
+- **P2 其他字段缺口**：brand 四色 / colorSource / disciplineLevel / 软科与 QS / 校训等（原始缺口总计见 13.4；三态声明目前覆盖 name、location、mottoEn 和 strengths）。逐字段补齐必须走同一证据、三态、版本、测试、基线流程，不要只填值不声明，也不要只声明不核实。
+- **P1 宽口径剩余**：本机 Windows 性能与体积基准已记录，剩余后台动画及长期驻留专项、自动更新链路盘点、格言接入规范；P1 字段三态已完成的是规范/实现/9 库 mottoEn 种子与审计，不是 P1 全部子项。
+- **P2 新专业试点 = 0**：47 个一级学科仍无库；原候选 0809/0805/0835/1405/0803 未获用户确认，不要擅自建库。用户若要扩展，先确认候选与上限（每库 35 所）口径。
+- **UI 与编辑接入**：设置页/院校卡三态展示、未核实空态、用户修改字段后声明失效/重核，尚未做。
+- **P3–P7**：前沿方向/动态（54/47 条仍仅 9 专业）、性能/体积/动画工程、自动更新增强、56 专业扩展、V6 稳定版验收均未开始或延续未完成；不要因为本轮数据改动而改版本号/发 Release。正式版本仍从 `6.0.0` 起（§四），且需用户明确要求才发布。
+
+### 13.8 本文件变更日志补充
+
+- 2026-12-25（工作树，未提交）：V6 P1 院校字段三态规范与审计落地（9 库 315 条 `mottoEn` 声明、三态模块/schema/审计/测试）；V6 P2 首批 0808 电气工程 strengths 清理（35 校 / 104 标签、证据文档、库版本 r6、QA 基线/测试刷新）；全量验证通过。
+- 2026-12-26：按现状改写本文件交接入口，新增 §十三（当前工作树状态、剩余 5 库 strengths 清单与接手步骤）；§十二 标注为 2026-12-25 历史快照。文档改动不代表代码已提交/发布。
+- 2026-12-26：0839 续核 26 校，全库优势方向核验完成。更新证据表、测试、审计和 QA 基线。未提交、未发布。
+- 2026-12-26：0816 优势方向核验完成，更新基线、证据和测试。两校身份来源问题见 §13.3.2。
+- 2026-12-26：1401 优势方向核验完成，更新基线、证据和测试。
+- 2026-12-27 完成剩余五库优势方向，更新证据、测试、基线及审计。
+- 2026-12-27 九库校名、所在地核验完成，更新证据、审计、测试及七库 QA 指纹。
+- 2026-12-27 九库 315 条中文校训已逐条复核。305 条有正式校训，4 条北京大学记录有校方无正式校训的说明，6 条大连理工大学记录保留待核实状态。两校分别展示有出处的校风、学风或校风。[逐校证据](evidence/university-chinese-motto-20261227.md)
+- 2026-12-28 P4 首轮完成两套 Windows x64 打包对照，NSIS 缩小 7.77%，解包体积缩小 15.23%，修复打包版离线中文 OCR。详见[本机验收与后续场景](v6-p4-windows-baseline.md)。
+- 2026-12-28 P4 第二轮完成资源过滤、按需加载、挂件刷新降耗、绿色版入口和在线检查验收。真实安装与覆盖升级仍需隔离环境。见[复测记录](v6-p4-round2.md)。
+
+- 2026-12-28 P4 余项验收完成。12 组新配置启动均值与中位数均改善超过 20%。Windows 应用级隔离环境通过全新安装、5.10.0 覆盖至 5.11.0、桌面和开始菜单快捷方式及卸载验收。见[首次启动与安装记录](v6-p4-startup.md)。

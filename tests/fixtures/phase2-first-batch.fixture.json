@@ -28,8 +28,8 @@
     "★ 本 fixture 随 V6 40 人上限回缩一同刷新期望值，测试代码不改硬编码专业码；BCSR2025 展示口径与 BCSR2026 证据池口径并存，见 qa-v4-phase2-disciplines.test.ts  intro 对拍断言。"
   ],
   "libraryFieldKeyBaseline": {
-    "note": "院校条目的 18 键契约（含顺序）。2026-12-23 起在 motto 后新增 mottoEn（官方英文校训，无则 null）；任何新增/删除/改名/换序都会让字段契约断言变红。",
-    "count": 18,
+    "note": "院校条目的 19 键契约（含顺序）。2026-12-23 起在 motto 后新增 mottoEn（官方英文校训，无则 null）；2026-12-25 V6 P1 起末尾新增 fieldStatus（字段三态声明）；2026-12-27 V6 P2 已为九库全部记录写入优势方向声明（键序 mottoEn→strengths）。任何新增/删除/改名/换序都会让字段契约断言变红。",
+    "count": 19,
     "keys": [
       "id",
       "name",
@@ -48,7 +48,8 @@
       "strengths",
       "links",
       "notes",
-      "ruanke"
+      "ruanke",
+      "fieldStatus"
     ]
   },
   "newDisciplines": [
@@ -302,8 +303,7 @@
       "cqu": "重庆",
       "sdu": "山东·济南",
       "xjtu": "西安",
-      "dlut": "大连",
-      "ecust": "江西·抚州"
+      "dlut": "大连"
     },
     "grandfatheredLegacyValues": {
       "西安交通大学": "西安",

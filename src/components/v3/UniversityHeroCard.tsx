@@ -165,6 +165,7 @@ const UniversityHeroCard: React.FC<UniversityHeroCardProps> = ({
   }
 
   const uni = today.university
+  const mottoOrCulture = uni.motto || uni.schoolCulture
   // 背景优先级：自定义背景图（不受 bgEnabled 影响） > 今日院校校园图（需开关开启） > 纯色渐变
   const customSrc = customBgPath ? themeImageUrl(customBgPath) : null
   const showUniImage = bgEnabled && today.image != null
@@ -245,10 +246,10 @@ const UniversityHeroCard: React.FC<UniversityHeroCardProps> = ({
                 */}
                 <Box className="cn">{uni.name}</Box>
                 {uni.enName && <Box className="en">{uni.enName}</Box>}
-                {uni.motto && (
+                {mottoOrCulture && (
                   <Box className="motto">
                     <Box className="bar" />
-                    <Box className="txt">{uni.motto}</Box>
+                    <Box className="txt">{mottoOrCulture}</Box>
                   </Box>
                 )}
               </Box>
