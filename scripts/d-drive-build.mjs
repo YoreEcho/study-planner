@@ -9,7 +9,7 @@
  *   实测结论（同一台机器、同一时刻）：
  *     | 程序                | 版本   | D 盘原位 | C 盘副本 |
  *     |---------------------|--------|----------|----------|
- *     | esbuild             | 0.24.2 | ✅ 正常  | ✅       |
+ *     | esbuild（顶层旧版） | 0.24.2 | ✅ 正常  | ✅       |
  *     | esbuild（vite 内嵌）| 0.21.5 | ❌ 崩    | ✅       |
  *     | app-builder.exe     | 3.5.10 | ❌ 崩    | ✅ 3.5.10|
  *     | 7za.exe             | 21.07  | ✅ 能启动 | ✅       |
@@ -25,8 +25,10 @@
  *   这样将来 Go runtime 升级、esbuild 换版本，都不需要改本脚本。
  *
  * ★ 另外三个已知坑 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
- *   ① esbuild 版本必须与 host 匹配：vite 5.4.21 内嵌 esbuild 0.21.5
- *      （用它加载 vite.config.ts），顶层 esbuild 0.24.2（打 dist-electron）。
+ *   ① esbuild 版本必须与 host 匹配：vite 内嵌的 esbuild（实测 5.4.21 内嵌 0.21.5，
+ *      用它加载 vite.config.ts）与顶层 esbuild（打 dist-electron，版本随依赖升级）
+ *      可能不是同一版本。两者的版本号和安装位置都在运行时从实际
+ *      `package.json` / `createRequire` 解析，不再硬编码具体版本号。
  *      `ESBUILD_BINARY_PATH` 是**进程级** env，一个进程只能指一个版本
  *      → 必须在两个不同子进程里各自设置，不能共用一份 env。
  *      用错会报 `Host version "0.21.5" does not match binary version "0.24.2"`。
@@ -40,7 +42,8 @@
  *
  * ★ 为什么做成脚本而不是「记在备忘录里手动设环境变量」━━━━━━━━━━━━
  *   上一轮实测：手工设环境变量时用错了 esbuild 版本（顶层 0.24.2 vs
- *   vite 内嵌 0.21.5），排查花了好几轮。这类「必须同时对 4 个环境变量
+ *   vite 内嵌 0.21.5，当时硬编码版本号还在依赖升级后导致找不到二进制），
+ *   排查花了好几轮。这类「必须同时对 4 个环境变量
  *   取正确值、且版本不能错配」的操作，靠人记必然出错 —— 应当由脚本固化。
  *
  * ★ 用法 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -57,6 +60,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { spawnSync } from 'node:child_process'
+import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -209,17 +213,59 @@ function probeToolVersion(binPath) {
 }
 
 /**
+ * 从指定目录（项目根目录、vite 所在目录等）按 Node 模块解析规则
+ * 动态定位实际安装的 esbuild JS 包，返回其版本与所在目录。
+ *
+ * 这样无论 esbuild 被升级、还是嵌套在 `node_modules/vite/node_modules/` 下
+ * 或 hoist 到顶层 `node_modules/`，都能拿到与调用方匹配的版本。
+ */
+function locateInstalledEsbuild(fromDir) {
+  const req = createRequire(path.join(fromDir, '__d_drive_resolve__.cjs'))
+  const pkgJsonPath = req.resolve('esbuild/package.json')
+  const pkgDir = path.dirname(pkgJsonPath)
+  const version = JSON.parse(fs.readFileSync(pkgJsonPath, 'utf8')).version
+  return { version, pkgDir, req }
+}
+
+/**
+ * 收集某个 esbuild JS 包可能对应的**原生** esbuild 可执行文件路径。
+ *
+ * 注意：Windows 下 `node_modules/esbuild/bin/esbuild` 是 JS 包装脚本（不是原生 exe），
+ * 原生二进制位于 `@esbuild/<platform>-<arch>/` 包内（pnpm/npm hoist/嵌套时位置不同）。
+ */
+function candidateEsbuildBinaries(located) {
+  const platArch = `${process.platform}-${process.arch}`
+  const binName = process.platform === 'win32' ? 'esbuild.exe' : 'esbuild'
+  const out = []
+  const push = p => { if (p && !out.includes(p)) out.push(p) }
+
+  // 1) 优先按该 esbuild 包自身的依赖解析 @esbuild/<plat>-<arch>
+  try {
+    const nativePkgJson = located.req.resolve(`@esbuild/${platArch}/package.json`)
+    push(path.join(path.dirname(nativePkgJson), binName))
+  } catch {
+    /* 未导出 package.json 或不在默认解析路径时，走下面的目录兜底 */
+  }
+
+  // 2) 从 esbuild 包所在目录逐级向上找 node_modules/@esbuild/<plat>-<arch>
+  for (let dir = located.pkgDir; ; dir = path.dirname(dir)) {
+    push(path.join(dir, '@esbuild', platArch, binName))
+    push(path.join(dir, 'node_modules', '@esbuild', platArch, binName))
+    if (path.dirname(dir) === dir || dir.length < ROOT.length) break
+  }
+  push(path.join(ROOT, 'node_modules', '@esbuild', platArch, binName))
+  push(path.join(ROOT, 'node_modules', 'vite', 'node_modules', '@esbuild', platArch, binName))
+  return out
+}
+
+/**
  * 为指定 host 版本准备一个可用的 esbuild 二进制。
  *
  * @param hostVersion 调用方（esbuild JS 包）的版本
+ * @param candidates  候选原生二进制路径（按优先级排列）
  * @returns 该版本对应的、经过可用性验证的 exe 路径
  */
-function resolveEsbuild(hostVersion) {
-  // 优先从该版本的 @esbuild/win32-x64 包里取二进制
-  const candidates = [
-    path.join(ROOT, 'node_modules', '@esbuild', 'win32-x64', 'esbuild.exe'),
-    path.join(ROOT, 'node_modules', 'vite', 'node_modules', '@esbuild', 'win32-x64', 'esbuild.exe')
-  ]
+function resolveEsbuild(hostVersion, candidates) {
   for (const c of candidates) {
     if (!fs.existsSync(c)) continue
     const pkgPath = path.join(path.dirname(c), 'package.json')
@@ -248,6 +294,13 @@ function resolveEsbuild(hostVersion) {
     )
   }
   throw new Error(`找不到 esbuild ${hostVersion} 的 win32-x64 二进制`)
+}
+
+/** 解析并验证指定目录所需的 esbuild，返回版本、JS 包目录与可用原生二进制路径 */
+function resolveEsbuildFor(fromDir) {
+  const located = locateInstalledEsbuild(fromDir)
+  const bin = resolveEsbuild(located.version, candidateEsbuildBinaries(located))
+  return { ...located, bin }
 }
 
 /**
@@ -301,38 +354,41 @@ function run(cmd, args, env, label) {
 /**
  * 构造构建链所需的环境变量。
  *
- * ★ 关键：vite 与顶层 esbuild 是**两套不同版本**的 esbuild ——
- *   vite 5.4.21 内嵌 esbuild 0.21.5（用它加载 vite.config.ts），
- *   顶层 esbuild 0.24.2（用它打 dist-electron）。
+ * ★ 关键：vite 与顶层 esbuild 可能是**两套不同版本**的 esbuild ——
+ *   vite 侧使用 vite 自身依赖的 esbuild（用它加载 vite.config.ts），
+ *   顶层 esbuild 用它打 dist-electron。两者的版本号与安装目录均动态解析，
+ *   版本一致时会自然指向同一个二进制，版本不同则各自用各自的。
  *   ESBUILD_BINARY_PATH 是**进程级** env，一个进程只能指一个版本。
  *   → 所以必须在**两个不同的子进程**里各自设置，不能共用一份 env。
  */
 function buildEnv() {
   const base = { ...process.env }
+  const rootReq = createRequire(path.join(ROOT, 'package.json'))
+  const viteDir = path.dirname(rootReq.resolve('vite/package.json'))
 
-  // vite 侧：0.21.5
-  const viteBin = resolveEsbuild('0.21.5')
-  const viteEnv = { ...base, ESBUILD_BINARY_PATH: viteBin }
+  // vite 侧：动态解析 vite 实际依赖的 esbuild 版本
+  const viteEsbuild = resolveEsbuildFor(viteDir)
+  const viteEnv = { ...base, ESBUILD_BINARY_PATH: viteEsbuild.bin }
 
-  // 顶层 esbuild 侧：0.24.2
-  const esbuildBin = resolveEsbuild('0.24.2')
-  const esbuildEnv = { ...base, ESBUILD_BINARY_PATH: esbuildBin }
+  // 顶层 esbuild 侧：动态读取根目录安装的 esbuild 版本
+  const topEsbuild = resolveEsbuildFor(ROOT)
+  const esbuildEnv = { ...base, ESBUILD_BINARY_PATH: topEsbuild.bin }
 
-  return { viteEnv, esbuildEnv }
+  return { viteEnv, esbuildEnv, viteEsbuild, topEsbuild, viteDir }
 }
 
 /** 跑构建链：sync:tessdata → esbuild(dist-electron) → check-build-geometry → vite build */
 function doBuild() {
-  const { viteEnv, esbuildEnv } = buildEnv()
+  const { viteEnv, esbuildEnv, topEsbuild, viteDir } = buildEnv()
 
   // 1) tessdata 语言包（幂等）
   run(NODE, [path.join('scripts', 'sync-tessdata.mjs')], viteEnv, 'sync:tessdata')
 
-  // 2) 打 dist-electron（用顶层 esbuild 0.24.2）
+  // 2) 打 dist-electron（用顶层 esbuild，版本动态读取）
   run(
     NODE,
     [
-      path.join('node_modules', 'esbuild', 'bin', 'esbuild'),
+      path.join(topEsbuild.pkgDir, 'bin', 'esbuild'),
       'electron/main.ts',
       'electron/preload.ts',
       '--bundle',
@@ -351,10 +407,10 @@ function doBuild() {
   // 3) 几何常量一致性校验（读 dist-electron 与源码比对）
   run(NODE, [path.join('scripts', 'check-build-geometry.mjs')], viteEnv, 'check-build-geometry')
 
-  // 4) 前端构建（用 vite 内嵌 esbuild 0.21.5；--emptyOutDir false 是既有约定）
+  // 4) 前端构建（用 vite 对应的 esbuild；--emptyOutDir false 是既有约定）
   run(
     NODE,
-    [path.join('node_modules', 'vite', 'bin', 'vite.js'), 'build', '--emptyOutDir', 'false'],
+    [path.join(viteDir, 'bin', 'vite.js'), 'build', '--emptyOutDir', 'false'],
     viteEnv,
     'vite build'
   )
@@ -662,9 +718,9 @@ function doDist() {
 const mode = process.argv[2] ?? 'build'
 
 if (mode === 'env') {
-  const { viteEnv, esbuildEnv } = buildEnv()
-  console.log('[d-drive] vite 进程用 esbuild：', viteEnv.ESBUILD_BINARY_PATH)
-  console.log('[d-drive] esbuild 进程用 esbuild：', esbuildEnv.ESBUILD_BINARY_PATH)
+  const { viteEnv, esbuildEnv, viteEsbuild, topEsbuild } = buildEnv()
+  console.log(`[d-drive] vite 进程用 esbuild（${viteEsbuild.version}）：`, viteEnv.ESBUILD_BINARY_PATH)
+  console.log(`[d-drive] esbuild 进程用 esbuild（${topEsbuild.version}）：`, esbuildEnv.ESBUILD_BINARY_PATH)
   console.log('[d-drive] app-builder 副本：', resolveAppBuilder())
   console.log('[d-drive] 7za 目录：', resolve7zaDir())
 } else if (mode === 'build') {
