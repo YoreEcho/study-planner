@@ -222,6 +222,8 @@ export function selectArxivUpdates(
 export interface RollingMergeOptions {
   edition: string
   retentionDays: number
+  /** 仅包含确实发起请求且所有来源均失败的专业。 */
+  failedCodes?: ReadonlySet<string>
 }
 
 export interface RollingMergeResult {
@@ -243,8 +245,15 @@ export function mergeRollingUpdates(
 
   for (const item of previousItems) {
     const age = calendarDaysBetween(item.publishedAt, options.edition)
-    if (age !== null && age >= 0 && age <= options.retentionDays) merged.set(item.id, item)
-    else droppedIds.push(item.id)
+    if (age !== null && age >= 0 && age <= options.retentionDays) {
+      merged.set(item.id, item)
+      continue
+    }
+    // 正常过期的跨专业条目仅保留断供专业的归属。原发布日期不变，让客户端提示陈旧。
+    const retained = item.disciplineCodes.filter(code => options.failedCodes?.has(code))
+    if (age !== null && age > options.retentionDays && retained.length > 0) {
+      merged.set(item.id, { ...item, disciplineCodes: retained, crossDiscipline: retained.length > 1 })
+    } else droppedIds.push(item.id)
   }
 
   const addedIds: string[] = []
@@ -252,7 +261,12 @@ export function mergeRollingUpdates(
   for (const item of incomingItems) {
     if (!previousById.has(item.id) && !seenIncoming.has(item.id)) addedIds.push(item.id)
     seenIncoming.add(item.id)
-    merged.set(item.id, item)
+    const retained = merged.get(item.id)?.disciplineCodes.filter(
+      code => options.failedCodes?.has(code) && !item.disciplineCodes.includes(code)
+    )
+    merged.set(item.id, retained?.length
+      ? { ...item, disciplineCodes: [...item.disciplineCodes, ...retained], crossDiscipline: true }
+      : item)
   }
 
   const items = [...merged.values()].sort((a, b) =>

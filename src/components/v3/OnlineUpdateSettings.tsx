@@ -6,6 +6,7 @@
  * 应用更新仅提供检查/下载/安装入口；真正的安装始终需要二次确认。
  */
 import React, { useEffect, useState } from 'react'
+import { uniOpenLink } from '../../ipc'
 import Alert from '@mui/material/Alert'
 import Button from '@mui/material/Button'
 import Switch from '@mui/material/Switch'
@@ -179,6 +180,8 @@ const OnlineUpdateSettings: React.FC<OnlineUpdateSettingsProps> = ({ onSnackbar,
       if (au.status === 'available') {
         onSnackbar(`发现新版本 v${au.latestVersion ?? ''}`, 'success')
         setUpdateDialogOpen(true)
+      } else if (au.status === 'downloaded') {
+        setUpdateDialogOpen(true)
       } else if (au.status === 'up-to-date') {
         onSnackbar('当前已是最新版本', 'success')
       } else if (au.status === 'error') {
@@ -345,6 +348,15 @@ const OnlineUpdateSettings: React.FC<OnlineUpdateSettingsProps> = ({ onSnackbar,
                 ) : null}
               </div>
             </div>
+            {appUpdate.retryAt ? (
+              <div className="online-warning" role="status">
+                GitHub 接口限流。{appUpdate.status === 'error' ? '公开附件也无法验证。' : '已使用公开发布附件。'}
+                可于 {new Date(appUpdate.retryAt).toLocaleString()} 后重试。
+              </div>
+            ) : null}
+            {(appUpdate.error || appUpdate.retryAt) && appUpdate.releaseUrl ? (
+              <Button size="small" onClick={() => void uniOpenLink(appUpdate.releaseUrl!)}>打开官方发布页</Button>
+            ) : null}
             {appUpdate.error ? (
               <div className="online-warning" role="status">更新失败：{appUpdate.error}</div>
             ) : null}

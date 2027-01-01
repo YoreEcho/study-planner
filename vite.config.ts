@@ -2,9 +2,14 @@ import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 
 const rootDir = path.dirname(fileURLToPath(import.meta.url))
+
+// 与 gen-frontier-feed.mjs 同步选择最新发布批次。懒加载单个文件，避免引入所有历史数据。
+const frontierDir = path.join(rootDir, 'src/data/frontier-updates')
+const latestFrontier = readdirSync(frontierDir).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().at(-1)
+if (!latestFrontier) throw new Error('缺少离线前沿批次')
 
 /**
  * ★ V4.13（U1 修）：把 package.json 的 version 编译期注入为 `__APP_VERSION__`。
@@ -48,6 +53,7 @@ export default defineConfig({
   },
   resolve: {
     alias: [
+      { find: 'virtual:frontier-latest', replacement: path.join(frontierDir, latestFrontier) },
       // 测试环境将 electron 指向替身，纯核心模块（ruleEngine/courseTableParser/scheduler）可被 vitest 加载
       { find: /^electron$/, replacement: path.resolve(rootDir, 'tests/electron-stub.ts') }
     ]

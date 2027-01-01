@@ -1,0 +1,1536 @@
+{
+  "1405": {
+    "清华大学": {
+      "strengths": [
+        "智能基础理论",
+        "智能系统与工程",
+        "人工智能安全与治理"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://www.au.tsinghua.edu.cn/kxyj/xkfx.htm",
+        "checkedAt": "2026-12-29",
+        "note": "自动化系学科方向页中智能科学与技术小节，节选。"
+      }
+    },
+    "北京大学": {
+      "strengths": [
+        "机器学习理论",
+        "强化学习"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://sist.pku.edu.cn/info/1034/9565.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《智能学院2027年招生指南-北京大学智能学院》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "北京理工大学": {
+      "strengths": [
+        "计算视觉与认知",
+        "图像/视频学习与推理"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://cs.bit.edu.cn/jgsz/jsjxy1/txjsygzznyjs/index.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《图像计算与感知智能研究所-北京理工大学计算机学院》校方列出的研究机构或团队方向，仅代表相关团队。"
+      }
+    },
+    "北京邮电大学": {
+      "strengths": [
+        "深度视觉计算",
+        "视觉导航避障"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://scs.bupt.edu.cn/__local/F/E4/D4/EA5861C3710F4E92D7CA972B72A_D3DFD226_5C64DB.pdf#page=2",
+        "checkedAt": "2026-12-29",
+        "note": "《北京邮电大学计算机学院 05 组》机器人科研方向，仅代表该团队。"
+      }
+    },
+    "中国科学技术大学": {
+      "strengths": [
+        "智能体与机器博弈",
+        "新型智能计算系统"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://yz1.ustc.edu.cn/sszs_2025/index_4.shtml",
+        "checkedAt": "2026-12-29",
+        "note": "《中国科学技术大学研究生招生在线—招生简章》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "湖南大学": {
+      "strengths": [
+        "多模态视觉大模型与融合感知",
+        "智能体大模型与机器人"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://robotics.hnu.edu.cn/info/1010/1357.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《湖南大学人工智能与机器人学院历史简介-湖南大学人工智能与机器人学院》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "西安电子科技大学": {
+      "strengths": [
+        "智能感知与信息处理",
+        "混合智能与脑机接口"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://sai.xidian.edu.cn/yjspy/zsxk.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《招生学科-西安电子科技大学-人工智能学院》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "四川大学": {
+      "strengths": [
+        "多模态大模型",
+        "可信人工智能"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://ai.scu.edu.cn/info/1290/1298.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《胡鹏-四川大学人工智能学院》校方公开的教师研究或招生方向，仅代表相关教师。"
+      }
+    },
+    "同济大学": {
+      "strengths": [
+        "自主与感知",
+        "协同与群智"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://yz.tongji.edu.cn/350-2024nianboshizhaoshengshishibanfa.pdf#page=1",
+        "checkedAt": "2026-12-29",
+        "note": "《同济大学智能科学与技术交叉学科 2024 年博士招生简介》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "哈尔滨工业大学": {
+      "strengths": [
+        "机器学习与认知计算",
+        "机器学习理论"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://computing.hit.edu.cn/_t690/2025/0326/c11474a365230/page.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《智能科学与技术一级交叉学科简介》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "华中科技大学": {
+      "strengths": [
+        "机器学习与多模态大模型",
+        "具身智能与智能机器人"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://aia.hust.edu.cn/yxgk/jydw/x/txsbyznkxx.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《图像识别与智能科学系》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "中南大学": {
+      "strengths": [
+        "智能机器人",
+        "智慧矿山"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://mpb.csu.edu.cn/__local/1/E0/63/0EB980192E6E28BC9DB6EF577A1_AC2FA252_4444B.pdf#page=2",
+        "checkedAt": "2026-12-29",
+        "note": "《智能科学与技术学位点介绍》学校学位点资料列举的研究成果领域。外部读取校方原文，本机连接异常。"
+      }
+    },
+    "东南大学": {
+      "strengths": [
+        "计算机视觉",
+        "机器学习"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://automation.seu.edu.cn/jlz/list.psp",
+        "checkedAt": "2026-12-29",
+        "note": "《东南大学自动化学院教师研究介绍》校方公开的教师研究或招生方向，仅代表相关教师。"
+      }
+    },
+    "深圳大学": {
+      "strengths": [
+        "图像与视频编辑",
+        "多模态内容理解与生成"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://ic.szu.edu.cn/info/1075/1315.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《深圳大学袁一帆教师主页》仅代表该教师的研究方向。"
+      }
+    },
+    "重庆邮电大学": {
+      "strengths": [
+        "车载图像识别技术",
+        "多目标识别与定位"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://ac.cqupt.edu.cn/__local/D/68/6C/C891D8B516BA05498349633FDAF_C2BF6F78_298C7E.pdf#page=9",
+        "checkedAt": "2026-12-29",
+        "note": "《重庆邮电大学汽车电子与嵌入式系统研究所》仅代表该所的车载图像识别研究及其任务。"
+      }
+    },
+    "复旦大学": {
+      "strengths": [
+        "场景语义分析",
+        "机器人视觉"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://ai.fudan.edu.cn/_t4218/7b/d6/c24781a490454/page.psp",
+        "checkedAt": "2026-12-29",
+        "note": "《计算机科学与技术一级学科 1：人工智能》校方公开的教师研究或招生方向，仅代表相关教师。"
+      }
+    },
+    "武汉大学": {
+      "strengths": [
+        "视觉大模型",
+        "多模态大模型"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://jszy.whu.edu.cn/zhangjing123456/zh_CN/index.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《武汉大学 张敬--中文主页--首页》校方公开的教师研究或招生方向，仅代表相关教师。"
+      }
+    },
+    "华南理工大学": {
+      "strengths": [
+        "大数据与知识工程",
+        "机器学习与智能算法"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://www2.scut.edu.cn/klbdir/kytd/list.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《科研团队》校方列出的研究机构或团队方向，仅代表相关团队。"
+      }
+    },
+    "天津大学": {
+      "strengths": [
+        "机器学习",
+        "自然语言处理"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://cic.tju.edu.cn/kxyj/kytd.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《科研团队-天津大学智能与计算学部》校方列出的研究机构或团队方向，仅代表相关团队。"
+      }
+    },
+    "大连理工大学": {
+      "strengths": [
+        "双目视觉与3D感知",
+        "小样本及迁移学习理论"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://gs.dlut.edu.cn/info/2491/49972.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《软件 | 智能三维感知实验室-大连理工大学研究生院（新）》校方列出的研究机构或团队方向，仅代表相关团队。"
+      }
+    },
+    "安徽大学": {
+      "strengths": [
+        "智能感知",
+        "机器学习"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://www.ahu.edu.cn/_t992/2026/0416/c15129a389607/page.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《聚焦学科高质量发展：首届全国高校具身智能专业建设论坛成功举办》校方会议报道中介绍的本校学科特色。外部读取校方原文，本机连接异常。"
+      }
+    },
+    "齐鲁工业大学": {
+      "strengths": [
+        "智能控制与自主无人系统",
+        "计算机视觉及应用"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://slx.qlu.edu.cn/bssds/list.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《智能科学与技术》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "上海交通大学": {
+      "strengths": [
+        "机器学习理论",
+        "大模型及智能体"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://www.cs.sjtu.edu.cn/yjjg/822.html",
+        "checkedAt": "2026-12-29",
+        "note": "《机器智能研究所-上海交通大学计算机学院（网络空间安全学院、密码学院）》校方列出的研究机构或团队方向，仅代表相关团队。"
+      }
+    },
+    "东北大学": {
+      "strengths": [
+        "计算机视觉",
+        "模式识别",
+        "机器学习",
+        "深度学习"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://faculty.neu.edu.cn/chendongyue/en/more/64432/jsjjgd/index.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《东北大学陈东岳教师主页》教师简介中列举的研究方向，按原文拆分。"
+      }
+    },
+    "南京理工大学": {
+      "strengths": [
+        "智能算法优化",
+        "高维信息感知"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://zsb.njust.edu.cn/NanLiGongZSB/detail?id=1346",
+        "checkedAt": "2026-12-29",
+        "note": "《智能科学与技术专业介绍》学校专业介绍中列出的智能科学与技术核心方向。"
+      }
+    }
+  },
+  "0809": {
+    "电子科技大学": {
+      "strengths": [
+        "电磁场与微波技术",
+        "电路与系统",
+        "微电子与固体电子学"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://news.uestc.edu.cn/info/1261/43021.htm",
+        "checkedAt": "2026-12-29",
+        "note": "学校新闻网列明电子科学与技术学科覆盖方向，节选。"
+      }
+    },
+    "西安电子科技大学": {
+      "strengths": [
+        "移动通信天线技术",
+        "相控阵天线技术"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://web.xidian.edu.cn/xmzhang/",
+        "checkedAt": "2026-12-29",
+        "note": "《西电，西安电子科技大学，导师信息，教师，个人主页》校方公开的教师研究或招生方向，仅代表相关教师。"
+      }
+    },
+    "东南大学": {
+      "strengths": [
+        "新型人工电磁材料与计算电磁学",
+        "毫米波亚毫米波理论与技术"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://radio.seu.edu.cn/20250/listm.psp",
+        "checkedAt": "2026-12-29",
+        "note": "《电磁场与微波技术学科》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "清华大学": {
+      "strengths": [
+        "物理电子学与光电子学",
+        "电路与系统"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://www.ee.tsinghua.edu.cn/zsjx/gk.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《概况-清华大学电子工程系》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "复旦大学": {
+      "strengths": [
+        "电磁波散射与辐射传输",
+        "新型天线与电磁兼容"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://hr.fudan.edu.cn/b6/1c/c4825a767516/page.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《电子科学与技术博士后流动站（Electronic Science and Technology）》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "北京大学": {
+      "strengths": [
+        "碳基纳米电子器件及集成",
+        "二维晶体管"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://ele.pku.edu.cn/yjzxhsys/wldzxyjs.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《物理电子学研究所-北京大学电子学院》物理电子学研究所列举的代表性研究成果。"
+      }
+    },
+    "北京航空航天大学": {
+      "strengths": [
+        "隐身测试与微波感知",
+        "超快光电子"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://ee.buaa.edu.cn/xygk/xyjj.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《学院简介-北京航空航天大学电子信息工程学院》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "北京邮电大学": {
+      "strengths": [
+        "智慧微波毫米波电路",
+        "天线与阵列"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://see.bupt.edu.cn/__local/D/7E/68/92E9F09AA26822E84C93C508853_336B54B0_1102AC.pdf?e=.pdf#page=1",
+        "checkedAt": "2026-12-29",
+        "note": "《北京邮电大学电子工程学院导师团队介绍》无线通信与智慧微波团队教师研究方向。"
+      }
+    },
+    "上海交通大学": {
+      "strengths": [
+        "射频/高速集成电路",
+        "新型天线与系统"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://icisee.sjtu.edu.cn/xyjj.html",
+        "checkedAt": "2026-12-29",
+        "note": "《学院简介-上海交通大学集成电路学院（信息与电子工程学院）》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "南京大学": {
+      "strengths": [
+        "半导体光电子材料与器件",
+        "半导体电子器件"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://ese.nju.edu.cn/e6/e9/c22522a845545/page.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《学术学位硕士研究生培养方案（2026版，无线电物理、电子科学与技术）》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "浙江大学": {
+      "strengths": [
+        "计算电磁学",
+        "高频电路建模和分析"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://zjui.intl.zju.edu.cn/node/879",
+        "checkedAt": "2026-12-29",
+        "note": "《浙江大学 ZJUI 金建铭教授介绍》仅代表该教师的研究方向。"
+      }
+    },
+    "西安交通大学": {
+      "strengths": [
+        "多功能微波毫米波天线与器件",
+        "人工电磁媒质器件"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://www.xjtu.edu.cn/jsnr.jsp?urltype=tree.TreeTempUrl&wbtreeid=1632&wbwbxjtuteacherid=3193",
+        "checkedAt": "2026-12-29",
+        "note": "《西安交通大学李建星教师介绍》仅代表该教师的研究领域。"
+      }
+    },
+    "吉林大学": {
+      "strengths": [
+        "微电子学与固体电子学",
+        "电磁场与微波技术"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://ee.jlu.edu.cn/info/1013/2471.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《机构设置-电子科学与工程学院》按学校公布的招生方向或二级学科节选。"
+      }
+    },
+    "北京理工大学": {
+      "strengths": [
+        "射频技术与软件",
+        "毫米波/太赫兹技术与应用"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://ice.bit.edu.cn/xygk/xyjj/index.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《北京理工大学集成电路与电子学院》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "华中科技大学": {
+      "strengths": [
+        "纳米磁学与吸波材料",
+        "传感器及智能微系统技术"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://ic.hust.edu.cn/info/1256/2198.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《电子科学与技术系》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "南京邮电大学": {
+      "strengths": [
+        "新型二维材料",
+        "微纳电子结构"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://eoe.njupt.edu.cn/2021/0514/c9541a193404/page.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《南京邮电大学电子科学与技术学术型硕士培养方案》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "厦门大学": {
+      "strengths": [
+        "天线小型化及超增益技术"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://ema.xmu.edu.cn/info/1010/1021.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《天线与微波技术-厦门大学电磁声学研究院》校方列出的研究机构或团队方向，仅代表相关团队。"
+      }
+    },
+    "杭州电子科技大学": {
+      "strengths": [
+        "有源/无源频率选择结构",
+        "隐身天线"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://faculty.hdu.edu.cn/dzxxxy/ywl/main.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《电子信息学院（集成电路科学与工程学院）》校方公开的教师研究或招生方向，仅代表相关教师。"
+      }
+    },
+    "南京理工大学": {
+      "strengths": [
+        "电磁理论与高效电磁仿真",
+        "射频电路与电子系统"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://sie.njust.edu.cn/_upload/article/files/d2/b8/5317fa494d3fb2d44b9fa53cb19c/bf4dc36b-f3c7-4219-a9b0-81f60f320e95.pdf#page=67",
+        "checkedAt": "2026-12-29",
+        "note": "《电磁场与微波技术/电路与系统》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "中山大学": {
+      "strengths": [
+        "化合物半导体材料与器件",
+        "集成光电子器件与芯片"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://seit.sysu.edu.cn/research/direction",
+        "checkedAt": "2026-12-29",
+        "note": "《学科方向 | 电子与信息工程学院》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "西北工业大学": {
+      "strengths": [
+        "电磁场与微波技术",
+        "物理电子学"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://en.nwpu.edu.cn/EnglishNew/pyfa/Master2017.pdf#page=67",
+        "checkedAt": "2026-12-29",
+        "note": "《电子科学与技术（电子信息学院）研究方向》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "武汉大学": {
+      "strengths": [
+        "新型天线理论与设计",
+        "电磁超表面设计与应用"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://jszy.whu.edu.cn/zhangyunhua/zh_CN/index.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《武汉大学张云华中文主页》仅代表该教师的研究方向。"
+      }
+    },
+    "中国科学技术大学": {
+      "strengths": [
+        "电磁场理论与应用",
+        "微波毫米波技术与系统"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://yz1.ustc.edu.cn/sszs_2026/index_16.shtml",
+        "checkedAt": "2026-12-29",
+        "note": "《中国科学技术大学研究生招生在线—招生简章》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "天津大学": {
+      "strengths": [
+        "电磁波传输仿真技术",
+        "微波光子学"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://sme.tju.edu.cn/info/1084/1813.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《电磁场与微波技术-微电子学院官网》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "湖南大学": {
+      "strengths": [
+        "功率器件",
+        "半导体传感器件及系统"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://sic.hnu.edu.cn/overview/intro.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《学院简介-湖南大学半导体学院(集成电路学院)》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "南方科技大学": {
+      "strengths": [
+        "物理电子学与光电子学",
+        "电磁场与微波技术"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://eee.sustech.edu.cn/about/index/cid/45.html?lang=zh-cn",
+        "checkedAt": "2026-12-29",
+        "note": "《简介 - 南方科技大学电子与电气工程系》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "华南理工大学": {
+      "strengths": [
+        "多频共口径天线阵列",
+        "可重构天线"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://www2.scut.edu.cn/ee/dzkxyjs/list.psp",
+        "checkedAt": "2026-12-29",
+        "note": "《电子科学与技术》校方公开的教师研究或招生方向，仅代表相关教师。"
+      }
+    },
+    "福州大学": {
+      "strengths": [
+        "物理电子学",
+        "电路与系统"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://wx.fzu.edu.cn/__local/C/79/A8/39A74F8FAC5B1A3D9ED709D1FC8_607DFDF8_5C3D1.pdf#page=4",
+        "checkedAt": "2026-12-29",
+        "note": "《电子科学与技术2023 年学位授权点质量建设年度报告》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "山东大学": {
+      "strengths": [
+        "纳米晶体管可靠性",
+        "新型电子器件制备与集成"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://www.ise.sdu.edu.cn/szdw/jzg1/wdzynmjsyjs.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《微电子与纳米技术研究所-山东大学-信息科学与工程学院》校方列出的研究机构或团队方向，仅代表相关团队。"
+      }
+    }
+  },
+  "0805": {
+    "西北工业大学": {
+      "strengths": [
+        "凝固技术",
+        "超高温结构复合材料"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://cailiao.nwpu.edu.cn/xyjj/xygk.htm",
+        "checkedAt": "2026-12-29",
+        "note": "从材料学院概况所列凝固技术全国重点实验室、超高温结构复合材料国家级实验室名称提取。"
+      }
+    },
+    "北京科技大学": {
+      "strengths": [
+        "高温合金",
+        "特种层状复合材料"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://adma.ustb.edu.cn/kytd/xjzbjgjsyjs/d943c5ca04354d6b94a1502522d5e97e.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《研究所简介-先进制备加工技术研究所-新材料技术研究院2024》校方列出的研究机构或团队方向，仅代表相关团队。"
+      }
+    },
+    "上海交通大学": {
+      "strengths": [
+        "电子材料与技术",
+        "智能化焊接与精密制造"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://smse.sjtu.edu.cn/about/organization",
+        "checkedAt": "2026-12-29",
+        "note": "《机构设置 - 上海交通大学材料科学与工程学院》从学院公布的研究机构名称提取。"
+      }
+    },
+    "武汉理工大学": {
+      "strengths": [
+        "信息功能材料",
+        "储能材料与器件"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://www.whut.edu.cn/rencaizhaopin/bsh/202504/t20250415_1380894.shtml",
+        "checkedAt": "2026-12-29",
+        "note": "《武汉理工大学材料学院 2025 年度博士后招聘公告（一）》仅代表公告中列明的研究方向。"
+      }
+    },
+    "清华大学": {
+      "strengths": [
+        "材料微结构及表征",
+        "计算材料科学及工程仿真"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://www.mse.tsinghua.edu.cn/info/1006/1004.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《学院简介-清华大学材料学院》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "哈尔滨工业大学": {
+      "strengths": [
+        "智能热加工技术与装备",
+        "先进功能材料与器件"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://mse.hit.edu.cn/",
+        "checkedAt": "2026-12-29",
+        "note": "《哈尔滨工业大学-材料科学与工程学院》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "浙江大学": {
+      "strengths": [
+        "生物医用材料",
+        "材料模拟与计算"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://zdzsc.zju.edu.cn/2023/0623/c87372a2775202/page.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《材料科学与工程》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "西安交通大学": {
+      "strengths": [
+        "先进金属结构材料",
+        "高性能功能材料"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://mse.xjtu.edu.cn/xygk1/xyjj.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《学院简介-西安交通大学材料科学与工程学院》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "四川大学": {
+      "strengths": [
+        "稀土钒钛功能新材料",
+        "功能晶体材料与铁电压电材料"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://mse.scu.edu.cn/info/1011/7422.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《四川大学材料科学与工程学院2026年接收推荐免试攻读研究生预报名通知-材料科学与工程学院》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "北京航空航天大学": {
+      "strengths": [
+        "高温结构材料与涂层技术",
+        "增材制造材料技术"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://is.buaa.edu.cn/Doctoral-Program-Major-List-of-2026-Beihang.pdf#page=3",
+        "checkedAt": "2026-12-29",
+        "note": "《北京航空航天大学 2026 博士招生专业目录》材料科学与工程方向。"
+      }
+    },
+    "华中科技大学": {
+      "strengths": [
+        "先进能源关键材料与系统集成",
+        "低维纳米材料与器件"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://mat.hust.edu.cn/info/1175/1384.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《〖奋进中的华中大〗材料学院：携手奋进 共建一流》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "华南理工大学": {
+      "strengths": [
+        "有机发光和光伏材料",
+        "高性能弹性体材料"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://www2.scut.edu.cn/materials/2024/1128/c24330a569266/page.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《材聚天下英才，料定辉煌未来 华南理工大学材料科学与工程学院诚邀全球优秀学者加盟》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "天津大学": {
+      "strengths": [
+        "先进结构材料与智能制造",
+        "能源新材料与器件"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://tju.edu.cn/info/1044/1245.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《材料科学与工程学院-天津大学》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "中南大学": {
+      "strengths": [
+        "难熔金属材料",
+        "硬质合金"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://pmri.csu.edu.cn/szdw/bshgz/hzds.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《中南大学粉末冶金研究院合作导师》按材料科学与工程导师表中多位导师方向节选。外部读取校方原文，本机连接异常。"
+      }
+    },
+    "北京理工大学": {
+      "strengths": [
+        "含能材料",
+        "功能高分子与阻燃材料"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://grd.bit.edu.cn/docs/2023-08/4b8dd5897a8b405a88f633070828f125.pdf#page=90",
+        "checkedAt": "2026-12-29",
+        "note": "《北京理工大学 2023 版学术型研究生培养方案》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "复旦大学": {
+      "strengths": [
+        "功能聚合物材料及应用",
+        "先进光电与储能材料"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://hr.fudan.edu.cn/b6/1b/c4825a767515/page.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《材料科学与工程博士后流动站（Materials Science and Engineering）》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "中国科学技术大学": {
+      "strengths": [
+        "新型人工晶体材料",
+        "材料先进表征"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://gradschool.ustc.edu.cn/static/upload/article/ueditor/9043a259f80c4aab8781c4945a508490.pdf#page=1",
+        "checkedAt": "2026-12-29",
+        "note": "《材料科学与工程学科培养方案》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "山东大学": {
+      "strengths": [
+        "塑性成形与模具技术",
+        "液态金属及铸造技术"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://www.cmse.sdu.edu.cn/xygk1/jgsz.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《机构设置-山东大学材料科学与工程学院》从学院公布的研究机构名称提取。"
+      }
+    },
+    "北京大学": {
+      "strengths": [
+        "新能源材料",
+        "光电子材料"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://www.isd.pku.edu.cn/cn/detail.php?id=866",
+        "checkedAt": "2026-12-29",
+        "note": "《北京大学材料科学与工程学院2027年来华留学研究生招生说明》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "南京大学": {
+      "strengths": [
+        "超构功能材料与器件",
+        "储能材料与系统"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://eng.nju.edu.cn/f5/89/c4993a849289/pagem.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《南京大学材料科学与工程硕士培养方案》按学位点重点建设领域节选。"
+      }
+    },
+    "南京理工大学": {
+      "strengths": [
+        "材料复合与加工技术",
+        "材料性能与使用效能评价技术"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://teacher.njust.edu.cn/clgc/cg/list.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《材料科学与工程学院/格莱特研究院》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "东南大学": {
+      "strengths": [
+        "高性能水泥基复合材料",
+        "纤维增强复合材料"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://zsb.seu.edu.cn/_upload/article/files/46/67/75253a98410d907190da3335bc85/d985d277-44c0-412c-8a27-8c66bc74cbfb.pdf#page=44",
+        "checkedAt": "2026-12-29",
+        "note": "《院系介绍 >> 材料科学与工程学院》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "东北大学": {
+      "strengths": [
+        "电磁连铸理论与制备技术",
+        "材料电磁过程仿真与控制"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://kyy.neu.edu.cn/2025/0514/c7035a285711/page.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《材料电磁过程研究教育部重点实验室》校方列出的研究机构或团队方向，仅代表相关团队。"
+      }
+    },
+    "北京工业大学": {
+      "strengths": [
+        "锂离子电池高比能正极材料",
+        "全固态锂电池电解质"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://clxy.bjut.edu.cn/xkjs/xkfx.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《学科方向-北京工业大学材料科学与工程学院》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "燕山大学": {
+      "strengths": [
+        "高性能钢铁及合金材料",
+        "焊接及增材制造"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://www.ysu.edu.cn/info/5524/43958.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《材料学院2026-燕山大学》学院招聘表中金属材料系的研究方向。"
+      }
+    }
+  },
+  "0835": {
+    "华东师范大学": {
+      "strengths": [
+        "可信智能嵌入式软件",
+        "软硬件协同设计"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://www.ecnu.edu.cn/info/1094/59090.htm",
+        "checkedAt": "2026-12-29",
+        "note": "学校官网列明软件工程学院科研方向。"
+      }
+    },
+    "北京航空航天大学": {
+      "strengths": [
+        "群体智能与群体软件工程",
+        "智能软件工程"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://is.buaa.edu.cn/gybh/jxkyjg/bj/rjxy.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《软件学院-北京航空航天大学国际学院》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "清华大学": {
+      "strengths": [
+        "软件系统建模语言设计",
+        "软件验证、仿真和测试技术"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://www.thss.tsinghua.edu.cn/info/1032/1105.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《软件系统与工程研究所-清华大学软件学院》校方列出的研究机构或团队方向，仅代表相关团队。"
+      }
+    },
+    "山东大学": {
+      "strengths": [
+        "人机交互与虚拟现实",
+        "软件与数据工程"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://suz.sdu.edu.cn/info/1087/5469.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《山东大学同等学力人员申请硕士学位专业简介》软件工程学科群。"
+      }
+    },
+    "电子科技大学": {
+      "strengths": [
+        "软件理论",
+        "云计算与大数据"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://yjsjy.uestc.edu.cn/gmis/jcsjgl/dsfc/dsgrjj/11493?yxsh=09",
+        "checkedAt": "2026-12-29",
+        "note": "《导师个人信息 - 电子科大研招网》校方公开的教师研究或招生方向，仅代表相关教师。"
+      }
+    },
+    "大连理工大学": {
+      "strengths": [
+        "先进工业软件与软件工程"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://ss.dlut.edu.cn/yqzl/xygk.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《学院概况-大连理工大学软件学院》从学院公布的研究机构名称提取。"
+      }
+    },
+    "哈尔滨工业大学": {
+      "strengths": [
+        "软件服务工程",
+        "智能软件工程"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://software.hit.edu.cn/2020/0628/c12743a246532/page.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《软件工程学科概况》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "北京大学": {
+      "strengths": [
+        "软件科学与技术",
+        "服务科学与工程"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://se.pku.edu.cn/rcpy/xljy/index.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《软件工程国家工程研究中心 - 学历教育》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "浙江大学": {
+      "strengths": [
+        "三元融合系统软件技术与系统",
+        "面向云计算的软件开发方法与系统"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://www.zju.edu.cn/2016/0527/c33433a1519528/pagem.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《建成国内领先的软件工程学科》校方 2016 年介绍的学科方向，保留历史口径。"
+      }
+    },
+    "贵州大学": {
+      "strengths": [
+        "计算机软件与理论",
+        "数据库技术及应用"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://www.gzu.edu.cn/435/list.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《软件工程》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "重庆大学": {
+      "strengths": [
+        "服务计算与软件服务工程",
+        "智能化软件工程"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://yz.cqu.edu.cn/sszyml/2026/24.html",
+        "checkedAt": "2026-12-29",
+        "note": "《重庆大学大数据与软件学院 2026 年硕士招生专业目录》按 083500 软件工程招生方向节选。"
+      }
+    },
+    "南京大学": {
+      "strengths": [
+        "软件体系结构",
+        "软件测试与质量保证"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://www.nju.edu.cn/__local/E/1D/8A/299FD5EB4EC837D6EDB8F9E6F8C_166C8359_2130B.pdf#page=1",
+        "checkedAt": "2026-12-29",
+        "note": "《南京大学智能软件与工程学院》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "西北工业大学": {
+      "strengths": [
+        "领域软件工程与技术",
+        "智能制造与工业软件"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://ruanjian.nwpu.edu.cn/info/1004/13316.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《软件学院2025年暑期校园开放日暨研究生招生宣传日活动方案-软件学院》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "天津大学": {
+      "strengths": [
+        "编程语言与编译技术",
+        "开源生态治理"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://tju.edu.cn/info/1044/10147.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《智能与计算学部-软件学院-天津大学》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "南京航空航天大学": {
+      "strengths": [
+        "智能软件可靠性",
+        "实证软件工程与程序分析"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://faculty.nuaa.edu.cn/xiaoguanping/zh_CN/index.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《南京航空航天大学主页平台管理系统 肖冠平--中文主页--首页》校方公开的教师研究或招生方向，仅代表相关教师。"
+      }
+    },
+    "四川大学": {
+      "strengths": [
+        "软件自动化测试框架和平台",
+        "自动化单元测试工具"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://faculty.scu.edu.cn/yangqiuhui/zh_CN/index.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《四川大学杨秋辉教师主页》按个人简介中的应用研发项目节选。"
+      }
+    },
+    "东北大学": {
+      "strengths": [
+        "可靠性分析",
+        "质量管理与预测"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://sc.neu.edu.cn/7779/listm.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《学位授权点》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "江南大学": {
+      "strengths": [
+        "智能软件工程",
+        "程序分析"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://ai.jiangnan.edu.cn/info/1009/2110.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《何欣程-江南大学人工智能与计算机学院（软件学院）》校方公开的教师研究或招生方向，仅代表相关教师。"
+      }
+    },
+    "西安电子科技大学": {
+      "strengths": [
+        "代码分析与治理",
+        "软件智能化运维"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://cs.xidian.edu.cn/info/1241/23194.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《软件工程直博研究生培养方案-西安电子科技大学计算机科学与技术学院》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "中山大学": {
+      "strengths": [
+        "工业软件",
+        "软件可靠性"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://sse.sysu.edu.cn/node/977",
+        "checkedAt": "2026-12-29",
+        "note": "《中山大学软件工程学院2026年博士研究生招生简章 | 中山大学软件工程学院》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "武汉大学": {
+      "strengths": [
+        "智能化软件工程",
+        "智能软件系统测试"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://jszy.whu.edu.cn/xiexiaoyuan/zh_CN/index.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《武汉大学 谢晓园--中文主页--首页》校方公开的教师研究或招生方向，仅代表相关教师。"
+      }
+    },
+    "北京邮电大学": {
+      "strengths": [
+        "网络虚拟化",
+        "分布式资源管理"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://math.bupt.edu.cn/__local/B/49/78/B16C9D587C239E8B3B762F2222F_69C0206C_3E0EE7.pdf#page=42",
+        "checkedAt": "2026-12-29",
+        "note": "《北京邮电大学学术学位硕士研究生培养方案》软件工程学科简介所列技术方向。"
+      }
+    },
+    "北京工业大学": {
+      "strengths": [
+        "软件工程标准化",
+        "软件质量与测评"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://cs.bjut.edu.cn/info/1510/4470.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《刘潇健-北京工业大学计算机学院（国家示范性软件学院）》校方公开的教师研究或招生方向，仅代表相关教师。"
+      }
+    },
+    "同济大学": {
+      "strengths": [
+        "软件估算模型",
+        "软件测试与质量控制"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://cs.tongji.edu.cn/info/1065/3469.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《杜庆峰-同济大学计算机科学与技术学院》校方公开的教师研究或招生方向，仅代表相关教师。"
+      }
+    },
+    "北京交通大学": {
+      "strengths": [
+        "软件服务工程",
+        "软件工程理论与技术"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://aa.bjtu.edu.cn/discipline/tutor_show/?college=10",
+        "checkedAt": "2026-12-29",
+        "note": "《北京交通大学研究生院软件学院导师名录》按 083500 软件工程招生方向节选。"
+      }
+    },
+    "山东建筑大学": {
+      "strengths": [
+        "行业大数据平台建设与数据分析"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://www.sdjzu.edu.cn/jsjkx/info/1024/3045.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《研究生导师简介----刘新锋-计算机科学与技术学院》校方公开的教师研究或招生方向，仅代表相关教师。"
+      }
+    }
+  },
+  "0803": {
+    "华中科技大学": {
+      "strengths": [
+        "激光加工",
+        "光电子技术",
+        "光电测试"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://oei.hust.edu.cn/xygk/xyjj.htm",
+        "checkedAt": "2026-12-29",
+        "note": "从光学与电子信息学院简介所列激光加工国家工程研究中心、光电子技术省部共建协同创新中心、湖北省光电测试服务中心名称提取。"
+      }
+    },
+    "浙江大学": {
+      "strengths": [
+        "光电材料与器件",
+        "光电成像与显示"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://atc.zju.edu.cn/about/detail-27.html",
+        "checkedAt": "2026-12-29",
+        "note": "《光电科学与工程学院》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "南开大学": {
+      "strengths": [
+        "微纳光学与分子光电器件",
+        "超快光子学与光谱成像技术"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://ceo.nankai.edu.cn/xkjs1/bsxwsqd/gxgc_gjzdyjxk_.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《光学工程（国家重点一级学科）-南开大学电子信息与光学工程学院》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "北京理工大学": {
+      "strengths": [
+        "激光光场调控",
+        "激光雷达"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://grd.bit.edu.cn/docs/2023-08/d6fa22ebb3ed4912864be95a48e89945.pdf#page=80",
+        "checkedAt": "2026-12-29",
+        "note": "《北京理工大学 2023 版学术型研究生培养方案　　学科专业：光学工程　　学科代码：080300》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "清华大学": {
+      "strengths": [
+        "微纳光学工程",
+        "光纤与非线性光子学"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://yzbm.tsinghua.edu.cn/publish/s03/s0303/detail/ef8ac792-a330-451d-9983-d4d33f524aab?yxsdm=013",
+        "checkedAt": "2026-12-29",
+        "note": "《招生目录》按学校公布的招生方向或二级学科节选。"
+      }
+    },
+    "深圳大学": {
+      "strengths": [
+        "超快激光技术",
+        "光场调控"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://imo.szu.edu.cn/info/1037/1235.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《深圳大学微纳光电子研究院 2025 年暑期学校介绍》按研究院公布的研究领域节选。"
+      }
+    },
+    "北京航空航天大学": {
+      "strengths": [
+        "光纤陀螺",
+        "惯性导航"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://is.buaa.edu.cn/gybh/jxkyjg/bj/yqkxygdgcxy.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《北航仪器科学与光电工程学院介绍》光学工程专业特色方向。"
+      }
+    },
+    "天津大学": {
+      "strengths": [
+        "高功率激光光源技术",
+        "光纤传感与光电检测"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://www.tju.edu.cn/info/1058/77422.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《光电信息技术教育部重点实验室-天津大学》校方列出的研究机构或团队方向，仅代表相关团队。"
+      }
+    },
+    "电子科技大学": {
+      "strengths": [
+        "焦平面探测与成像技术",
+        "有机电子材料与器件"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://yz.uestc.edu.cn/info/1041/4964.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《光电探测与传感集成技术团队》仅代表光学工程支撑团队的研究方向。"
+      }
+    },
+    "哈尔滨工业大学": {
+      "strengths": [
+        "光学计算成像技术",
+        "空间全链路光学成像系统与应用"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://sa.hit.edu.cn/2023/0613/c21456a382338/page.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《光学工程学科》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "南京理工大学": {
+      "strengths": [
+        "先进系统光学设计",
+        "光学精密测试"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://teacher.njust.edu.cn/dzgd/yq/list.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《电子工程与光电技术学院》校方公开的教师研究或招生方向，仅代表相关教师。"
+      }
+    },
+    "暨南大学": {
+      "strengths": [
+        "新型光纤通信技术",
+        "新型超低噪声光放大技术"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://ipt.jnu.edu.cn/ofsc/36305/list.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《研究方向》校方列出的研究机构或团队方向，仅代表相关团队。"
+      }
+    },
+    "南京大学": {
+      "strengths": [
+        "量子信息与激光技术"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://eng.nju.edu.cn/f5/88/c4993a849288/page.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《光学工程（0803）学术学位硕士研究生培养方案（2024年版）》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "中国科学技术大学": {
+      "strengths": [
+        "生物光子学及应用"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://gradschool.ustc.edu.cn/static/upload/article/ueditor/1758617774849-683201.pdf#page=1",
+        "checkedAt": "2026-12-29",
+        "note": "《光学工程学科硕士研究生培养方案（2025版）》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "中山大学": {
+      "strengths": [
+        "信息光电子器件与芯片技术",
+        "先进光纤信息技术"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://seit.sysu.edu.cn/research/direction/gxgc",
+        "checkedAt": "2026-12-29",
+        "note": "《光学工程 | 电子与信息工程学院》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "复旦大学": {
+      "strengths": [
+        "硅光子学",
+        "纳米光子学"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://hr.fudan.edu.cn/b6/2d/c4825a767533/page.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《光学工程博士后流动站（Optics Engineering）》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "北京工业大学": {
+      "strengths": [
+        "微纳光学与应用",
+        "信息与生物光子学"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://spoe.bjut.edu.cn/xkjs/xkgk.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《学科概况-物理与光电工程学院》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "南京工业大学": {
+      "strengths": [
+        "发光材料与器件",
+        "微纳光学"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://coe.njtech.edu.cn/info/1035/1410.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《博士 光学工程-南京工业大学海外教育学院》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "西北工业大学": {
+      "strengths": [
+        "光信息技术与系统",
+        "光纤传感技术"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://en.nwpu.edu.cn/EnglishNew/pyfa/Master2017.pdf#page=95",
+        "checkedAt": "2026-12-29",
+        "note": "《西北工业大学 2017 硕士培养方案》光学工程 080300 研究方向，属历史培养方案。"
+      }
+    },
+    "重庆大学": {
+      "strengths": [
+        "光纤传感与光纤光子学",
+        "光电成像系统及技术"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://coe.cqu.edu.cn/__local/F/A6/33/201B1BFCE8141F15411FDAAF5AE_FCCED531_80F34.pdf#page=2",
+        "checkedAt": "2026-12-29",
+        "note": "《重庆大学学术学位研究生培养方案》节选校方公开的相关学科或院系方向。"
+      }
+    },
+    "哈尔滨工程大学": {
+      "strengths": [
+        "光纤传感与光学测量",
+        "特种光纤器件"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://ss.hrbeu.edu.cn/xkfx/gxgc/gxcgygxcl.htm",
+        "checkedAt": "2026-12-29",
+        "note": "《光纤传感与光学测量-哈尔滨工程大学物理与光电学院》校方列出的研究机构或团队方向，仅代表相关团队。"
+      }
+    },
+    "北京交通大学": {
+      "strengths": [
+        "光电子材料与器件",
+        "光电检测与传感"
+      ],
+      "fieldStatus": {
+        "state": "verified",
+        "sourceUrl": "https://aa.bjtu.edu.cn/discipline/description/?college=15&discode=080300&ismaster=2",
+        "checkedAt": "2026-12-29",
+        "note": "《北京交通大学研究生院》节选校方公开的相关学科或院系方向。"
+      }
+    }
+  }
+}

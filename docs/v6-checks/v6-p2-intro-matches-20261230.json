@@ -1,0 +1,2472 @@
+{
+  "sources": {
+    "080201": {
+      "sha256": "2bff246e13d6aff26a8cbb08ab5e9c54f652bed5e672f6356241e8b8550df8fa",
+      "url": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080201"
+    },
+    "AS0201": {
+      "sha256": "14b731229b9e4e4c773916dcb4ae50d2e53314ced99e96175b07e7d1c95a3e87",
+      "url": "https://www.shanghairanking.cn/api/pub/v1/gras/rank?year=2026&subj_code=AS0201"
+    },
+    "081001": {
+      "sha256": "7f045202354031b317bd3c8b90ecd82be7540faa951351e47233cb0da14609f7",
+      "url": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=081001"
+    },
+    "AS0211": {
+      "sha256": "1f862ee440cc493878f285b9b82555b392775b12705d257d577e4f29ab8de92e",
+      "url": "https://www.shanghairanking.cn/api/pub/v1/gras/rank?year=2026&subj_code=AS0211"
+    },
+    "080801": {
+      "sha256": "1cc360817ac94d1e416d6d306ecfd0977ab9b7d114bb9d4b610b30025d868769",
+      "url": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080801"
+    },
+    "AS0205": {
+      "sha256": "f52e0e62e8034196d2bb7981ff01b077b283b5f099a7854a05a2e6aab3ca71f6",
+      "url": "https://www.shanghairanking.cn/api/pub/v1/gras/rank?year=2026&subj_code=AS0205"
+    },
+    "080601": {
+      "sha256": "9c3c2667e0bebcf1a783f37976b1c18f15a1dc8f694ee41388d418f94f9732e5",
+      "url": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080601"
+    },
+    "081201": {
+      "url": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?majorCode=081201&year=2026",
+      "sha256": "91e491fbeb467e320dbaa6556e66f747036c58aa0cecc6cf4b5a2d4602b2de17"
+    }
+  },
+  "records": [
+    {
+      "code": "0802",
+      "id": "tsinghua",
+      "sha256": "e6d3735a1b6658dcca74d6d77df215a6470edf692db825fb5740a137c7a98265",
+      "bcmr": {
+        "code": "080201",
+        "rank": "1"
+      },
+      "gras": {
+        "code": "AS0201",
+        "name": "清华大学",
+        "world": "1",
+        "order": 1
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=41",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0802"
+    },
+    {
+      "code": "0802",
+      "id": "bit",
+      "sha256": "e76026d7a3897a4dddf519777d55c9ee315ef55bcf4caf40468d91abc8a38cb5",
+      "bcmr": {
+        "code": "080201",
+        "rank": "5"
+      },
+      "gras": {
+        "code": "AS0201",
+        "name": "北京理工大学",
+        "world": "20",
+        "order": 11
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=41",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0802"
+    },
+    {
+      "code": "0802",
+      "id": "xjtu",
+      "sha256": "f4f9f0cb27f80e7f016313b0a9a5df34bc68dea277d6983506ceb83251ecd05e",
+      "bcmr": {
+        "code": "080201",
+        "rank": "4"
+      },
+      "gras": {
+        "code": "AS0201",
+        "name": "西安交通大学",
+        "world": "4",
+        "order": 3
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=41",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0802"
+    },
+    {
+      "code": "0802",
+      "id": "hit",
+      "sha256": "a7c1a13c27d0fd20b985b37835eb01a707d4ce429aaec729c23bb46b04b24dde",
+      "bcmr": null,
+      "gras": {
+        "code": "AS0201",
+        "name": "哈尔滨工业大学",
+        "world": "3",
+        "order": 2
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=41",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0802"
+    },
+    {
+      "code": "0802",
+      "id": "sjtu",
+      "sha256": "2e709d3a2d3e1eba619341260fd502638d2acb033aa960412c7107f394079563",
+      "bcmr": {
+        "code": "080201",
+        "rank": "2"
+      },
+      "gras": {
+        "code": "AS0201",
+        "name": "上海交通大学",
+        "world": "9",
+        "order": 5
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=41",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0802"
+    },
+    {
+      "code": "0802",
+      "id": "hust",
+      "sha256": "6186fed23d80d5cca4364c9d1b69647e785245348541d65b4c6ec9e59719b906",
+      "bcmr": null,
+      "gras": {
+        "code": "AS0201",
+        "name": "华中科技大学",
+        "world": "16",
+        "order": 8
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=41",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0802"
+    },
+    {
+      "code": "0802",
+      "id": "nuaa",
+      "sha256": "db8b78e1f355bd4e534443c45822c5a1138d0d21dbd46e17fccff21337d519f1",
+      "bcmr": {
+        "code": "080201",
+        "rank": "8"
+      },
+      "gras": {
+        "code": "AS0201",
+        "name": "南京航空航天大学",
+        "world": "31",
+        "order": 14
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=41",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0802"
+    },
+    {
+      "code": "0802",
+      "id": "zju",
+      "sha256": "9ce1d4da92c0918dbef122227a2ac26866b0173808888b739e72a6d01dcc728f",
+      "bcmr": {
+        "code": "080201",
+        "rank": "3"
+      },
+      "gras": {
+        "code": "AS0201",
+        "name": "浙江大学",
+        "world": "15",
+        "order": 7
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=41",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0802"
+    },
+    {
+      "code": "0802",
+      "id": "dlut",
+      "sha256": "8b366f4b6091a60fa0dc667297b43b32ae7c334e86d6beb6574e9a50ee67959d",
+      "bcmr": null,
+      "gras": {
+        "code": "AS0201",
+        "name": "大连理工大学",
+        "world": "17",
+        "order": 9
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=41",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0802"
+    },
+    {
+      "code": "0802",
+      "id": "cqu",
+      "sha256": "03c339c6abd96565aace7ff68d935d10a1feae5cdabf0913ab735488ac5974e1",
+      "bcmr": null,
+      "gras": {
+        "code": "AS0201",
+        "name": "重庆大学",
+        "world": "51-75",
+        "order": 20
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=41",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0802"
+    },
+    {
+      "code": "0802",
+      "id": "nwpu",
+      "sha256": "48a1e54243cee5daa34580c7dfee6810777de1a19a2441cdde79ce6e07a9c100",
+      "bcmr": null,
+      "gras": {
+        "code": "AS0201",
+        "name": "西北工业大学",
+        "world": "12",
+        "order": 6
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=41",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0802"
+    },
+    {
+      "code": "0802",
+      "id": "beihang",
+      "sha256": "00c993f0796a5704ecb7c04c67ae74d2971ebb01b6acb5fd88dab12dece28d8f",
+      "bcmr": {
+        "code": "080201",
+        "rank": "8"
+      },
+      "gras": {
+        "code": "AS0201",
+        "name": "北京航空航天大学",
+        "world": "8",
+        "order": 4
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=41",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0802"
+    },
+    {
+      "code": "0802",
+      "id": "hnu",
+      "sha256": "c1180d11dbe1d61bc55c68e02abb6c7829235d00b938fef23a7fa3e0e66fd160",
+      "bcmr": null,
+      "gras": {
+        "code": "AS0201",
+        "name": "湖南大学",
+        "world": "48",
+        "order": 18
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=41",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0802"
+    },
+    {
+      "code": "0802",
+      "id": "tju",
+      "sha256": "b2cc9874c783a461d5dcee4f6f44ae77d6d909a1b3c539efa75c11c4f8a92d90",
+      "bcmr": null,
+      "gras": {
+        "code": "AS0201",
+        "name": "天津大学",
+        "world": "19",
+        "order": 10
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=41",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0802"
+    },
+    {
+      "code": "0802",
+      "id": "seu",
+      "sha256": "6cad0df4f87e003842f4b7dcaca616abc0abdff0c22d54d9b103bcf59e9d036b",
+      "bcmr": {
+        "code": "080201",
+        "rank": "6"
+      },
+      "gras": {
+        "code": "AS0201",
+        "name": "东南大学",
+        "world": "76-100",
+        "order": 23
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=41",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0802"
+    },
+    {
+      "code": "0802",
+      "id": "jlu",
+      "sha256": "78bd22bf8e76dd5fc0f2432ba5b3af244d9716e309dcddff4a612a55ef8452dd",
+      "bcmr": {
+        "code": "080201",
+        "rank": "10"
+      },
+      "gras": {
+        "code": "AS0201",
+        "name": "吉林大学",
+        "world": "101-150",
+        "order": 30
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=41",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0802"
+    },
+    {
+      "code": "0802",
+      "id": "swjtu",
+      "sha256": "c59ca7ebb6657707056127bc5273e8bfd4b72724c8abd6fa80ef45921b80d796",
+      "bcmr": null,
+      "gras": {
+        "code": "AS0201",
+        "name": "西南交通大学",
+        "world": "36",
+        "order": 15
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=41",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0802"
+    },
+    {
+      "code": "0802",
+      "id": "tongji",
+      "sha256": "d52db868f7996f29fbd1bbc3f4464c147a7653ef97752440b6a82f76814b4421",
+      "bcmr": null,
+      "gras": {
+        "code": "AS0201",
+        "name": "同济大学",
+        "world": "30",
+        "order": 13
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=41",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0802"
+    },
+    {
+      "code": "0802",
+      "id": "ysu",
+      "sha256": "05338e34a13b81eedd5e5e6225a5fde33532719e99d1c77166968fb30780fcc5",
+      "bcmr": null,
+      "gras": {
+        "code": "AS0201",
+        "name": "燕山大学",
+        "world": "301-400",
+        "order": 71
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=41",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0802"
+    },
+    {
+      "code": "0802",
+      "id": "csu",
+      "sha256": "99603a599082814ba62306ac9fe675ba92bca6778f6fd6743ad66ac3190031f3",
+      "bcmr": null,
+      "gras": {
+        "code": "AS0201",
+        "name": "中南大学",
+        "world": "51-75",
+        "order": 20
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=41",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0802"
+    },
+    {
+      "code": "0802",
+      "id": "hfut",
+      "sha256": "474c6643ff6e54c6a39328711d9d7151f54108ddd501ec96d545cf75f33750f1",
+      "bcmr": {
+        "code": "080201",
+        "rank": "22"
+      },
+      "gras": {
+        "code": "AS0201",
+        "name": "合肥工业大学",
+        "world": "301-400",
+        "order": 71
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=41",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0802"
+    },
+    {
+      "code": "0802",
+      "id": "njust",
+      "sha256": "f397db808bcbb8e989a5e9884f41ed428bd1e2688c3f97b3a82e9413a65968df",
+      "bcmr": {
+        "code": "080201",
+        "rank": "11"
+      },
+      "gras": {
+        "code": "AS0201",
+        "name": "南京理工大学",
+        "world": "101-150",
+        "order": 30
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=41",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0802"
+    },
+    {
+      "code": "0802",
+      "id": "whut",
+      "sha256": "3a730c29c2961466c11073d282e6717efdc67108dc92f72c2d22eeb75c9b7b79",
+      "bcmr": {
+        "code": "080201",
+        "rank": "16"
+      },
+      "gras": {
+        "code": "AS0201",
+        "name": "武汉理工大学",
+        "world": "151-200",
+        "order": 37
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=41",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0802"
+    },
+    {
+      "code": "0802",
+      "id": "scut",
+      "sha256": "ddfbb5937a89116020540be05ca602063d2d2a353c34be559e3f72d79f74203f",
+      "bcmr": {
+        "code": "080201",
+        "rank": "7"
+      },
+      "gras": {
+        "code": "AS0201",
+        "name": "华南理工大学",
+        "world": "76-100",
+        "order": 23
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=41",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0802"
+    },
+    {
+      "code": "0802",
+      "id": "zstu",
+      "sha256": "967290989f8773e89a43914210a98da90ed931332e770a835a66bbad6d4e67eb",
+      "bcmr": null,
+      "gras": {
+        "code": "AS0201",
+        "name": "浙江理工大学",
+        "world": "301-400",
+        "order": 71
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=41",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0802"
+    },
+    {
+      "code": "0802",
+      "id": "ujs",
+      "sha256": "1f330d6c3af46db6dfaf15ded02d592feb8a3dd98ad4d9a595bb4ef034bec89d",
+      "bcmr": null,
+      "gras": {
+        "code": "AS0201",
+        "name": "江苏大学",
+        "world": "101-150",
+        "order": 30
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=41",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0802"
+    },
+    {
+      "code": "0802",
+      "id": "neu",
+      "sha256": "e5520964a5dc704f3b064c83a22e88d3269d3db5dc78260f1d5c19c632e4c3ec",
+      "bcmr": {
+        "code": "080201",
+        "rank": "12"
+      },
+      "gras": {
+        "code": "AS0201",
+        "name": "东北大学（沈阳）",
+        "world": "76-100",
+        "order": 23
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=41",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0802"
+    },
+    {
+      "code": "0802",
+      "id": "gdut",
+      "sha256": "7fa6381379ce7e889142d53511f45679966781dfe6f8f6e6621e855a718494e0",
+      "bcmr": null,
+      "gras": {
+        "code": "AS0201",
+        "name": "广东工业大学",
+        "world": "101-150",
+        "order": 30
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=41",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0802"
+    },
+    {
+      "code": "0802",
+      "id": "zjut",
+      "sha256": "34405cb12d7a09e9d367226dbb7a9bbe79b557d26a30d838d6f0d1ed800685b8",
+      "bcmr": {
+        "code": "080201",
+        "rank": "14"
+      },
+      "gras": {
+        "code": "AS0201",
+        "name": "浙江工业大学",
+        "world": "301-400",
+        "order": 71
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=41",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0802"
+    },
+    {
+      "code": "0802",
+      "id": "sdu",
+      "sha256": "0d536a51aef1fca8a65f28c942244ffa6813ece34e193305c949b3f4d5dd226d",
+      "bcmr": null,
+      "gras": {
+        "code": "AS0201",
+        "name": "山东大学",
+        "world": "51-75",
+        "order": 20
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=41",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0802"
+    },
+    {
+      "code": "0802",
+      "id": "ustb",
+      "sha256": "9e3b6f82929b2fe710a34d0b9476131a8faa36b61e114c4e0c8c6d637d4b9277",
+      "bcmr": {
+        "code": "080201",
+        "rank": "15"
+      },
+      "gras": {
+        "code": "AS0201",
+        "name": "北京科技大学",
+        "world": "101-150",
+        "order": 30
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=41",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0802"
+    },
+    {
+      "code": "0802",
+      "id": "shu",
+      "sha256": "0bf27f2f4446703d07993cb69ab6315f7cfa19187bbd9e07d047216ca2a3e399",
+      "bcmr": {
+        "code": "080201",
+        "rank": "30"
+      },
+      "gras": {
+        "code": "AS0201",
+        "name": "上海大学",
+        "world": "46",
+        "order": 16
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=41",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0802"
+    },
+    {
+      "code": "0802",
+      "id": "bjtu",
+      "sha256": "ef92e9e9bd9f9b0b6d19387caef2508ea873b445cb231ee9a488e11faeb989b4",
+      "bcmr": {
+        "code": "080201",
+        "rank": "13"
+      },
+      "gras": {
+        "code": "AS0201",
+        "name": "北京交通大学",
+        "world": "101-150",
+        "order": 30
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=41",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0802"
+    },
+    {
+      "code": "0802",
+      "id": "bjut",
+      "sha256": "04d6a32a9f176d40c13dae26d44cbb3176f7dd50d904ade8df37bce913c6919c",
+      "bcmr": {
+        "code": "080201",
+        "rank": "18"
+      },
+      "gras": {
+        "code": "AS0201",
+        "name": "北京工业大学",
+        "world": "76-100",
+        "order": 23
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=41",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0802"
+    },
+    {
+      "code": "0802",
+      "id": "heu",
+      "sha256": "3c28ab68fecd5b8438a5bc714e3f523bc79a16d75ae16a4d4c2eb873bba71d93",
+      "bcmr": null,
+      "gras": {
+        "code": "AS0201",
+        "name": "哈尔滨工程大学",
+        "world": "76-100",
+        "order": 23
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=41",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0802"
+    },
+    {
+      "code": "0814",
+      "id": "tongji",
+      "sha256": "fe643859ad106592d47e3ff15e060eb01475c93fe51a01989cdf204e1be122a2",
+      "bcmr": {
+        "code": "081001",
+        "rank": "1"
+      },
+      "gras": {
+        "code": "AS0211",
+        "name": "同济大学",
+        "world": "1",
+        "order": 1
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=57",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0814"
+    },
+    {
+      "code": "0814",
+      "id": "seu",
+      "sha256": "8fba056ec2cda68388fec31619fe5440c4f2c55e68cf27ea7cd326c15ee8ddf7",
+      "bcmr": {
+        "code": "081001",
+        "rank": "3"
+      },
+      "gras": {
+        "code": "AS0211",
+        "name": "东南大学",
+        "world": "2",
+        "order": 2
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=57",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0814"
+    },
+    {
+      "code": "0814",
+      "id": "hit",
+      "sha256": "1f62c865215aaaa8c5553605f73f5b1c797d09d31f6b697f00853b68d6c61630",
+      "bcmr": {
+        "code": "081001",
+        "rank": "6"
+      },
+      "gras": {
+        "code": "AS0211",
+        "name": "哈尔滨工业大学",
+        "world": "6",
+        "order": 5
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=57",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0814"
+    },
+    {
+      "code": "0814",
+      "id": "zju",
+      "sha256": "beb3475edd6ad0637a798fc4532ec3e917c407c25f9287250836ce282fee681f",
+      "bcmr": {
+        "code": "081001",
+        "rank": "5"
+      },
+      "gras": {
+        "code": "AS0211",
+        "name": "浙江大学",
+        "world": "8",
+        "order": 7
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=57",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0814"
+    },
+    {
+      "code": "0814",
+      "id": "cqu",
+      "sha256": "fa79bcc3170eb8594e4bf108f455efe4a35531bd315eeef70c177a5170e4a814",
+      "bcmr": {
+        "code": "081001",
+        "rank": "2"
+      },
+      "gras": {
+        "code": "AS0211",
+        "name": "重庆大学",
+        "world": "5",
+        "order": 4
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=57",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0814"
+    },
+    {
+      "code": "0814",
+      "id": "szu",
+      "sha256": "b030554471ec06a67a736bd49be6c5fde384adb7461756b58a9e9a02c583185f",
+      "bcmr": {
+        "code": "081001",
+        "rank": "19"
+      },
+      "gras": {
+        "code": "AS0211",
+        "name": "深圳大学",
+        "world": "24",
+        "order": 19
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=57",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0814"
+    },
+    {
+      "code": "0814",
+      "id": "tsinghua",
+      "sha256": "723e5f3d6122783b42ff1f30d8367dca6e271fb4bae009a00e6a796590f0cd0c",
+      "bcmr": {
+        "code": "081001",
+        "rank": "4"
+      },
+      "gras": {
+        "code": "AS0211",
+        "name": "清华大学",
+        "world": "4",
+        "order": 3
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=57",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0814"
+    },
+    {
+      "code": "0814",
+      "id": "hnu",
+      "sha256": "181b744dc061c067198c51bb43acd4c3842c44dd487fe043bc2423eedd8610fc",
+      "bcmr": {
+        "code": "081001",
+        "rank": "7"
+      },
+      "gras": {
+        "code": "AS0211",
+        "name": "湖南大学",
+        "world": "7",
+        "order": 6
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=57",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0814"
+    },
+    {
+      "code": "0814",
+      "id": "swjtu",
+      "sha256": "88b05fa8c403fbd98b1d843e7a3cf4a30c271089d7453e56cc8ec1009562a8c5",
+      "bcmr": {
+        "code": "081001",
+        "rank": "9"
+      },
+      "gras": {
+        "code": "AS0211",
+        "name": "西南交通大学",
+        "world": "20",
+        "order": 16
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=57",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0814"
+    },
+    {
+      "code": "0814",
+      "id": "sdu",
+      "sha256": "53f49817ce11e67d73fdd7726775ff91a03a28a0c026dd90f36538b316a5b1fc",
+      "bcmr": null,
+      "gras": {
+        "code": "AS0211",
+        "name": "山东大学",
+        "world": "45",
+        "order": 24
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=57",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0814"
+    },
+    {
+      "code": "0814",
+      "id": "bjut",
+      "sha256": "8478c1b76f075617aab94dd5ad5d36a20e66083d20bc9b3bcfa6b22d1987929d",
+      "bcmr": {
+        "code": "081001",
+        "rank": "14"
+      },
+      "gras": {
+        "code": "AS0211",
+        "name": "北京工业大学",
+        "world": "9",
+        "order": 8
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=57",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0814"
+    },
+    {
+      "code": "0814",
+      "id": "hhu",
+      "sha256": "30c8f6a193c4f7b98bbd881fe658d200dddf413a5f42af67df080be88ff0c0cf",
+      "bcmr": {
+        "code": "081001",
+        "rank": "10"
+      },
+      "gras": {
+        "code": "AS0211",
+        "name": "河海大学",
+        "world": "19",
+        "order": 15
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=57",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0814"
+    },
+    {
+      "code": "0814",
+      "id": "dlut",
+      "sha256": "3fb3ba61459b754849bdba397548054839e942d0d23b0d5e726daaa4eeddd635",
+      "bcmr": {
+        "code": "081001",
+        "rank": "8"
+      },
+      "gras": {
+        "code": "AS0211",
+        "name": "大连理工大学",
+        "world": "14",
+        "order": 11
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=57",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0814"
+    },
+    {
+      "code": "0814",
+      "id": "chd",
+      "sha256": "84099f0940fc89fb3bf6efc80381c664b2f07102792e0e8db71c2d4de2f79d7b",
+      "bcmr": {
+        "code": "081001",
+        "rank": "24"
+      },
+      "gras": {
+        "code": "AS0211",
+        "name": "长安大学",
+        "world": "27",
+        "order": 20
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=57",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0814"
+    },
+    {
+      "code": "0814",
+      "id": "csu",
+      "sha256": "2b927feb9790dab24de5a36b8d5ebfe97ea48a7d27f93710f5cd831906368d0b",
+      "bcmr": {
+        "code": "081001",
+        "rank": "12"
+      },
+      "gras": {
+        "code": "AS0211",
+        "name": "中南大学",
+        "world": "10",
+        "order": 9
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=57",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0814"
+    },
+    {
+      "code": "0814",
+      "id": "hust",
+      "sha256": "2b3deb13e94358bad04e24f60e1ff5d61746e898b22eda91d8e1a56f68c92e77",
+      "bcmr": {
+        "code": "081001",
+        "rank": "15"
+      },
+      "gras": {
+        "code": "AS0211",
+        "name": "华中科技大学",
+        "world": "22",
+        "order": 17
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=57",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0814"
+    },
+    {
+      "code": "0814",
+      "id": "qtech",
+      "sha256": "fb19fe9a0d5a31a47281ba75503d059cc6deff287a09dfab27c3d12ab93d4d17",
+      "bcmr": {
+        "code": "081001",
+        "rank": "25"
+      },
+      "gras": {
+        "code": "AS0211",
+        "name": "青岛理工大学",
+        "world": "51-75",
+        "order": 26
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=57",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0814"
+    },
+    {
+      "code": "0814",
+      "id": "ecjtu",
+      "sha256": "ffb1d144a909f91538428d3eef88c72657b8f65680bd68c9d8c0626f1b52d729",
+      "bcmr": {
+        "code": "081001",
+        "rank": "43"
+      },
+      "gras": {
+        "code": "AS0211",
+        "name": "华东交通大学",
+        "world": "201-300",
+        "order": 68
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=57",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0814"
+    },
+    {
+      "code": "0814",
+      "id": "xauat",
+      "sha256": "115badd8978f981ebf7d86134b7a26dcc4818b03c2f00eea75a10ef3259c9dc9",
+      "bcmr": {
+        "code": "081001",
+        "rank": "21"
+      },
+      "gras": {
+        "code": "AS0211",
+        "name": "西安建筑科技大学",
+        "world": "15",
+        "order": 12
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=57",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0814"
+    },
+    {
+      "code": "0814",
+      "id": "gzhu",
+      "sha256": "0958464e25ddc5858a341c0476fb5f65388ef1a7e6bc2ba8ef986b925721211f",
+      "bcmr": {
+        "code": "081001",
+        "rank": "25"
+      },
+      "gras": {
+        "code": "AS0211",
+        "name": "广州大学",
+        "world": "23",
+        "order": 18
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=57",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0814"
+    },
+    {
+      "code": "0814",
+      "id": "whu",
+      "sha256": "ca8291546fbc27f45eae758f50c88238dd6937af20d6a27f1de498283208a68a",
+      "bcmr": {
+        "code": "081001",
+        "rank": "13"
+      },
+      "gras": {
+        "code": "AS0211",
+        "name": "武汉大学",
+        "world": "34",
+        "order": 21
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=57",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0814"
+    },
+    {
+      "code": "0814",
+      "id": "tju",
+      "sha256": "fbd523ebfd61f34a1a6d639193ec2d30102b4d787888762119d90c1c82b75e48",
+      "bcmr": {
+        "code": "081001",
+        "rank": "17"
+      },
+      "gras": {
+        "code": "AS0211",
+        "name": "天津大学",
+        "world": "13",
+        "order": 10
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=57",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0814"
+    },
+    {
+      "code": "0814",
+      "id": "cqjtu",
+      "sha256": "48d44cd8b7d76de406ef7895dba7aca2d253826894ca90eb1f330cf92e5a6ea8",
+      "bcmr": {
+        "code": "081001",
+        "rank": "19"
+      },
+      "gras": {
+        "code": "AS0211",
+        "name": "重庆交通大学",
+        "world": "76-100",
+        "order": 33
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=57",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0814"
+    },
+    {
+      "code": "0814",
+      "id": "gxu",
+      "sha256": "06052ad61a89f1bbd168ad0540c513cb0ce09ed584eace9239c4f9e6cbb61e11",
+      "bcmr": {
+        "code": "081001",
+        "rank": "18"
+      },
+      "gras": {
+        "code": "AS0211",
+        "name": "广西大学",
+        "world": "49",
+        "order": 25
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=57",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0814"
+    },
+    {
+      "code": "0814",
+      "id": "cumt",
+      "sha256": "8fbf3cb73d35df0b8217ca94e572b1ec3fa65686e73776820c2d5c05d240e2e8",
+      "bcmr": {
+        "code": "081001",
+        "rank": "27"
+      },
+      "gras": {
+        "code": "AS0211",
+        "name": "中国矿业大学",
+        "world": "76-100",
+        "order": 33
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=57",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0814"
+    },
+    {
+      "code": "0814",
+      "id": "scut",
+      "sha256": "fa7a5be28264eacf643be64b82b035cb01e614bfaac10034bedeb855fa214e36",
+      "bcmr": {
+        "code": "081001",
+        "rank": "21"
+      },
+      "gras": {
+        "code": "AS0211",
+        "name": "华南理工大学",
+        "world": "16",
+        "order": 13
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=57",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0814"
+    },
+    {
+      "code": "0814",
+      "id": "bjtu",
+      "sha256": "979912adccbe3c5b476950611958556818117b62e28bc8434c94fb986b5a6299",
+      "bcmr": {
+        "code": "081001",
+        "rank": "16"
+      },
+      "gras": {
+        "code": "AS0211",
+        "name": "北京交通大学",
+        "world": "35",
+        "order": 22
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=57",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0814"
+    },
+    {
+      "code": "0814",
+      "id": "ustb",
+      "sha256": "783f363202d43ba090b73455a643fc1dc866b86a360bdd1b24d9776ecf6c65e9",
+      "bcmr": {
+        "code": "081001",
+        "rank": "33"
+      },
+      "gras": {
+        "code": "AS0211",
+        "name": "北京科技大学",
+        "world": "76-100",
+        "order": 33
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=57",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0814"
+    },
+    {
+      "code": "0814",
+      "id": "sysu",
+      "sha256": "26baf02746f5baa230a0d2ec13a3b760e0759c8af8dd9055187ea74985a31a41",
+      "bcmr": null,
+      "gras": {
+        "code": "AS0211",
+        "name": "中山大学",
+        "world": "51-75",
+        "order": 26
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=57",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0814"
+    },
+    {
+      "code": "0814",
+      "id": "bucea",
+      "sha256": "829909e4f0da2c50fa42e5d53be04b2fd6f0d98b9c29262bb629b4430da7fc60",
+      "bcmr": {
+        "code": "081001",
+        "rank": "28"
+      },
+      "gras": {
+        "code": "AS0211",
+        "name": "北京建筑大学",
+        "world": "151-200",
+        "order": 53
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=57",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0814"
+    },
+    {
+      "code": "0814",
+      "id": "fzu",
+      "sha256": "066cf642045016b8a382c3ff5a86c1d9978914f9bbc14289774cf04df2af37fd",
+      "bcmr": {
+        "code": "081001",
+        "rank": "31"
+      },
+      "gras": {
+        "code": "AS0211",
+        "name": "福州大学",
+        "world": "51-75",
+        "order": 26
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=57",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0814"
+    },
+    {
+      "code": "0814",
+      "id": "sttdu",
+      "sha256": "7839ece2dbda3a526edfd68669e640362abf58a8759f673e3d681ced7e848f67",
+      "bcmr": {
+        "code": "081001",
+        "rank": "32"
+      },
+      "gras": {
+        "code": "AS0211",
+        "name": "石家庄铁道大学",
+        "world": "201-300",
+        "order": 68
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=57",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0814"
+    },
+    {
+      "code": "0814",
+      "id": "scu",
+      "sha256": "300fda353756a8eec51956ff242163ed5faa6f610d9f237de248bc3f639b1040",
+      "bcmr": {
+        "code": "081001",
+        "rank": "23"
+      },
+      "gras": {
+        "code": "AS0211",
+        "name": "四川大学",
+        "world": "51-75",
+        "order": 26
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=57",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0814"
+    },
+    {
+      "code": "0814",
+      "id": "sjtu",
+      "sha256": "0b1edc399eea9c91ca632bee9451d7f9630e960a7fcf8bef3dc6b65fc20da811",
+      "bcmr": {
+        "code": "081001",
+        "rank": "11"
+      },
+      "gras": {
+        "code": "AS0211",
+        "name": "上海交通大学",
+        "world": "18",
+        "order": 14
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=57",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0814"
+    },
+    {
+      "code": "0814",
+      "id": "whut",
+      "sha256": "8ba00769530352a27ae9c318ba55345559624651c0e8381f8570f8571c58bbc9",
+      "bcmr": {
+        "code": "081001",
+        "rank": "28"
+      },
+      "gras": {
+        "code": "AS0211",
+        "name": "武汉理工大学",
+        "world": "42",
+        "order": 23
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=57",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0814"
+    },
+    {
+      "code": "0811",
+      "id": "neu",
+      "sha256": "289b58c65e36da02f5582c4ed57f3bbae7d590b1d2abe5845d0adf6fd71d9f51",
+      "bcmr": {
+        "code": "080801",
+        "rank": "9"
+      },
+      "gras": {
+        "code": "AS0205",
+        "name": "东北大学（沈阳）",
+        "world": "6",
+        "order": 2
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811"
+    },
+    {
+      "code": "0811",
+      "id": "tsinghua",
+      "sha256": "c4e1e0e312b14c9d77737ad70fa5e6893b35b04bef890082ff3ecab917785d69",
+      "bcmr": {
+        "code": "080801",
+        "rank": "1"
+      },
+      "gras": {
+        "code": "AS0205",
+        "name": "清华大学",
+        "world": "16",
+        "order": 8
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811"
+    },
+    {
+      "code": "0811",
+      "id": "beihang",
+      "sha256": "713351b5cb9b446022186cc52d96689cf705d66ef62b28fcdf08cd9325686f23",
+      "bcmr": {
+        "code": "080801",
+        "rank": "5"
+      },
+      "gras": {
+        "code": "AS0205",
+        "name": "北京航空航天大学",
+        "world": "9",
+        "order": 4
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811"
+    },
+    {
+      "code": "0811",
+      "id": "hit",
+      "sha256": "e51925abef5a2422a1ca1a3001034185d780752a5d91429ee3073b9ab95ef451",
+      "bcmr": {
+        "code": "080801",
+        "rank": "7"
+      },
+      "gras": {
+        "code": "AS0205",
+        "name": "哈尔滨工业大学",
+        "world": "13",
+        "order": 5
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811"
+    },
+    {
+      "code": "0811",
+      "id": "sjtu",
+      "sha256": "70f52dec6c822a32b372aa4419bd740a8fedd0949507d6734c34a138c88ac29e",
+      "bcmr": {
+        "code": "080801",
+        "rank": "4"
+      },
+      "gras": {
+        "code": "AS0205",
+        "name": "上海交通大学",
+        "world": "7",
+        "order": 3
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811"
+    },
+    {
+      "code": "0811",
+      "id": "sdu",
+      "sha256": "d0bfd357d9fcf88d68c5720b3d5860642334d78f0cfda520b93cc66a71860187",
+      "bcmr": {
+        "code": "080801",
+        "rank": "12"
+      },
+      "gras": {
+        "code": "AS0205",
+        "name": "山东大学",
+        "world": "32",
+        "order": 16
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811"
+    },
+    {
+      "code": "0811",
+      "id": "zju",
+      "sha256": "edd5a71385e2347fbabda493436af8f7fd31425059fafe49cb55fb8a7be99305",
+      "bcmr": {
+        "code": "080801",
+        "rank": "3"
+      },
+      "gras": {
+        "code": "AS0205",
+        "name": "浙江大学",
+        "world": "14",
+        "order": 6
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811"
+    },
+    {
+      "code": "0811",
+      "id": "bit",
+      "sha256": "aa198a4bd21eb162a8c87c66f18ce7af7a89fab6e57ae552cd036f77d6dfd236",
+      "bcmr": {
+        "code": "080801",
+        "rank": "2"
+      },
+      "gras": {
+        "code": "AS0205",
+        "name": "北京理工大学",
+        "world": "15",
+        "order": 7
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811"
+    },
+    {
+      "code": "0811",
+      "id": "xjtu",
+      "sha256": "e20bbe352c10ea5724761721dacd773ebf78409c5fb739e965d30ec82dd9a5ec",
+      "bcmr": {
+        "code": "080801",
+        "rank": "8"
+      },
+      "gras": {
+        "code": "AS0205",
+        "name": "西安交通大学",
+        "world": "51-75",
+        "order": 24
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811"
+    },
+    {
+      "code": "0811",
+      "id": "heu",
+      "sha256": "31d8e57aeda2b641385a269960d78c0213c1417590441c3a0c189119b7291244",
+      "bcmr": {
+        "code": "080801",
+        "rank": "6"
+      },
+      "gras": {
+        "code": "AS0205",
+        "name": "哈尔滨工程大学",
+        "world": "151-200",
+        "order": 65
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811"
+    },
+    {
+      "code": "0811",
+      "id": "nwpu",
+      "sha256": "af2f7a73a7eeb5eaabed6abfac4cd491bd24fe132304e27ce42f2b7e9f94307e",
+      "bcmr": {
+        "code": "080801",
+        "rank": "13"
+      },
+      "gras": {
+        "code": "AS0205",
+        "name": "西北工业大学",
+        "world": "49",
+        "order": 23
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811"
+    },
+    {
+      "code": "0811",
+      "id": "dlut",
+      "sha256": "69af5d8e58f631bedb535da9cf32ee9312756c43c59de7734f1e9c1092ea7b27",
+      "bcmr": {
+        "code": "080801",
+        "rank": "16"
+      },
+      "gras": {
+        "code": "AS0205",
+        "name": "大连理工大学",
+        "world": "44",
+        "order": 21
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811"
+    },
+    {
+      "code": "0811",
+      "id": "csu",
+      "sha256": "d1a4304806aac29079bc8492da96c40fb9499aebbe9e038ab4720c64d7c25892",
+      "bcmr": {
+        "code": "080801",
+        "rank": "15"
+      },
+      "gras": {
+        "code": "AS0205",
+        "name": "中南大学",
+        "world": "20",
+        "order": 9
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811"
+    },
+    {
+      "code": "0811",
+      "id": "hust",
+      "sha256": "6cd226b18ce4f626c0cff9c7ea09f140c2413c780e71609c28e270f6b9d79f67",
+      "bcmr": {
+        "code": "080801",
+        "rank": "10"
+      },
+      "gras": {
+        "code": "AS0205",
+        "name": "华中科技大学",
+        "world": "27",
+        "order": 12
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811"
+    },
+    {
+      "code": "0811",
+      "id": "hnu",
+      "sha256": "68765401fbadf7b4fb65ab3e7994a2965996f92e5f9471f9476beb46a7ec7652",
+      "bcmr": {
+        "code": "080801",
+        "rank": "25"
+      },
+      "gras": {
+        "code": "AS0205",
+        "name": "湖南大学",
+        "world": "51-75",
+        "order": 24
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811"
+    },
+    {
+      "code": "0811",
+      "id": "seu",
+      "sha256": "27cbf9b536fa02332dc555f168e1d2301fc2350ba864ec02ae92bc97e243b563",
+      "bcmr": {
+        "code": "080801",
+        "rank": "11"
+      },
+      "gras": {
+        "code": "AS0205",
+        "name": "东南大学",
+        "world": "4",
+        "order": 1
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811"
+    },
+    {
+      "code": "0811",
+      "id": "tongji",
+      "sha256": "5667bcd3e4dbe565768f15d29fe0f2c854141e244cecb64aa28cf8af6c59a976",
+      "bcmr": {
+        "code": "080801",
+        "rank": "18"
+      },
+      "gras": {
+        "code": "AS0205",
+        "name": "同济大学",
+        "world": "23",
+        "order": 10
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811"
+    },
+    {
+      "code": "0811",
+      "id": "nuaa",
+      "sha256": "4f45b567099e5de69d96f66a186ceb8423c3642e7f972e79b130a7d1de97a5a3",
+      "bcmr": {
+        "code": "080801",
+        "rank": "17"
+      },
+      "gras": {
+        "code": "AS0205",
+        "name": "南京航空航天大学",
+        "world": "41",
+        "order": 18
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811"
+    },
+    {
+      "code": "0811",
+      "id": "gdut",
+      "sha256": "42619105d3e5e102e516527f2fbbe86360569dccea3913ae28ef8a1ab0836dd3",
+      "bcmr": {
+        "code": "080801",
+        "rank": "30"
+      },
+      "gras": {
+        "code": "AS0205",
+        "name": "广东工业大学",
+        "world": "51-75",
+        "order": 24
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811"
+    },
+    {
+      "code": "0811",
+      "id": "njust",
+      "sha256": "2fb4ac1b687c412dcb4d9b7c11f2d587a52144b550bb3919469db9fec51f20a9",
+      "bcmr": {
+        "code": "080801",
+        "rank": "21"
+      },
+      "gras": {
+        "code": "AS0205",
+        "name": "南京理工大学",
+        "world": "29",
+        "order": 13
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811"
+    },
+    {
+      "code": "0811",
+      "id": "nankai",
+      "sha256": "75fa9b5786dc43f292037942d59c20cc1fa9da1722e0cde28b852fe41b788daf",
+      "bcmr": {
+        "code": "080801",
+        "rank": "14"
+      },
+      "gras": {
+        "code": "AS0205",
+        "name": "南开大学",
+        "world": "101-150",
+        "order": 40
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811"
+    },
+    {
+      "code": "0811",
+      "id": "ecust",
+      "sha256": "943d810f0ff97d3eca72fe9583bb1039159ddf6cee7c7e81b4dfaef03754b434",
+      "bcmr": {
+        "code": "080801",
+        "rank": "24"
+      },
+      "gras": {
+        "code": "AS0205",
+        "name": "华东理工大学",
+        "world": "46",
+        "order": 22
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811"
+    },
+    {
+      "code": "0811",
+      "id": "sdust",
+      "sha256": "48afbcf772aae82ac244b6ca6b17a7157623745279efa97f88e0920fec831244",
+      "bcmr": {
+        "code": "080801",
+        "rank": "45"
+      },
+      "gras": {
+        "code": "AS0205",
+        "name": "山东科技大学",
+        "world": "51-75",
+        "order": 24
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811"
+    },
+    {
+      "code": "0811",
+      "id": "bjut",
+      "sha256": "9444dfdace987bcf12331849382956a074dd4615592d55fa6bfcd1d4f4671a36",
+      "bcmr": {
+        "code": "080801",
+        "rank": "31"
+      },
+      "gras": {
+        "code": "AS0205",
+        "name": "北京工业大学",
+        "world": "101-150",
+        "order": 40
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811"
+    },
+    {
+      "code": "0811",
+      "id": "ustb",
+      "sha256": "b972d5f46b534682cd4f8e19140e0458ac189734bc1454d1f9371fbbd283a4ae",
+      "bcmr": {
+        "code": "080801",
+        "rank": "18"
+      },
+      "gras": {
+        "code": "AS0205",
+        "name": "北京科技大学",
+        "world": "51-75",
+        "order": 24
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811"
+    },
+    {
+      "code": "0811",
+      "id": "scut",
+      "sha256": "31d61c27865b46bc0af4b6eaddb3270708383c6a7471171fce0e6c92ef8c8e54",
+      "bcmr": {
+        "code": "080801",
+        "rank": "27"
+      },
+      "gras": {
+        "code": "AS0205",
+        "name": "华南理工大学",
+        "world": "26",
+        "order": 11
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811"
+    },
+    {
+      "code": "0811",
+      "id": "hdu",
+      "sha256": "5b49432bbc62726fc7d29858433b11f83faa1857946cffbaec8b2444491c52c9",
+      "bcmr": {
+        "code": "080801",
+        "rank": "29"
+      },
+      "gras": {
+        "code": "AS0205",
+        "name": "杭州电子科技大学",
+        "world": "101-150",
+        "order": 40
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811"
+    },
+    {
+      "code": "0811",
+      "id": "cqu",
+      "sha256": "bbddff65e16cfb088e46d0a64e0cedddfce8f8650353535923df044a92581786",
+      "bcmr": {
+        "code": "080801",
+        "rank": "22"
+      },
+      "gras": {
+        "code": "AS0205",
+        "name": "重庆大学",
+        "world": "42",
+        "order": 19
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811"
+    },
+    {
+      "code": "0811",
+      "id": "njupt",
+      "sha256": "56f1a94647616b44fea5a50bd49419fcdabcb2999784c36cac29c2c1211a6628",
+      "bcmr": {
+        "code": "080801",
+        "rank": "37"
+      },
+      "gras": {
+        "code": "AS0205",
+        "name": "南京邮电大学",
+        "world": "30",
+        "order": 14
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811"
+    },
+    {
+      "code": "0811",
+      "id": "tju",
+      "sha256": "4efdf9cdc50cfb40b498341b9ddcf77518009ef5df9d76cf0e9af9284b2fd9a9",
+      "bcmr": {
+        "code": "080801",
+        "rank": "28"
+      },
+      "gras": {
+        "code": "AS0205",
+        "name": "天津大学",
+        "world": "76-100",
+        "order": 33
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811"
+    },
+    {
+      "code": "0811",
+      "id": "jiangnan",
+      "sha256": "0cf734bed5c03cd3fc6e234e8b3e12b2ac0105f115bc797e1c8d63422ce57e84",
+      "bcmr": {
+        "code": "080801",
+        "rank": "26"
+      },
+      "gras": {
+        "code": "AS0205",
+        "name": "江南大学",
+        "world": "101-150",
+        "order": 40
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811"
+    },
+    {
+      "code": "0811",
+      "id": "ustc",
+      "sha256": "498763c10c152d9a7347ac17e9959c6ef9f8f283651bde4fcd8541443c167720",
+      "bcmr": {
+        "code": "080801",
+        "rank": "20"
+      },
+      "gras": {
+        "code": "AS0205",
+        "name": "中国科学技术大学",
+        "world": "51-75",
+        "order": 24
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811"
+    },
+    {
+      "code": "0811",
+      "id": "shu",
+      "sha256": "be2d9a6952f14159dd59bbc7e0c33321df2e13699b32942c5c0b651c6e5ad82f",
+      "bcmr": {
+        "code": "080801",
+        "rank": "33"
+      },
+      "gras": {
+        "code": "AS0205",
+        "name": "上海大学",
+        "world": "76-100",
+        "order": 33
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811"
+    },
+    {
+      "code": "0811",
+      "id": "cug",
+      "sha256": "29122d97c43fb71b9eded5b3839650b3800011b7b2cda7789978a3b1d6868dcf",
+      "bcmr": {
+        "code": "080801",
+        "rank": "43"
+      },
+      "gras": {
+        "code": "AS0205",
+        "name": "中国地质大学（武汉）",
+        "world": "51-75",
+        "order": 24
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811"
+    },
+    {
+      "code": "0811",
+      "id": "uestc",
+      "sha256": "756304efda542126386ad783ce87cf4f74bffeb3006aa2ae48211aebcc59f69e",
+      "bcmr": {
+        "code": "080801",
+        "rank": "22"
+      },
+      "gras": {
+        "code": "AS0205",
+        "name": "电子科技大学",
+        "world": "51-75",
+        "order": 24
+      },
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811"
+    },
+    {
+      "code": "0808",
+      "id": "xjtu",
+      "sha256": "e6c7aea8016858a04cf82afe8b1d8ed3e6a5db326b0e446a769d94dc774c69cf",
+      "bcmr": {
+        "code": "080601",
+        "rank": "1"
+      },
+      "gras": null,
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808"
+    },
+    {
+      "code": "0808",
+      "id": "hust",
+      "sha256": "7fdfaba15820b7a34466e7ccf4a540f8bc72e132f826ea5309ddbad19e8155bb",
+      "bcmr": {
+        "code": "080601",
+        "rank": "3"
+      },
+      "gras": null,
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808"
+    },
+    {
+      "code": "0808",
+      "id": "tsinghua",
+      "sha256": "cafdb41e65502a65d4e36d4dc990167e86f78b99a08054faffff0919bef07333",
+      "bcmr": {
+        "code": "080601",
+        "rank": "2"
+      },
+      "gras": null,
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808"
+    },
+    {
+      "code": "0808",
+      "id": "ncepu",
+      "sha256": "10dc41934fb26e19aea8c9ccf9c9ce5689e30f96c8ff0f5517f923ee886d7ca5",
+      "bcmr": {
+        "code": "080601",
+        "rank": "6"
+      },
+      "gras": null,
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808"
+    },
+    {
+      "code": "0808",
+      "id": "hit",
+      "sha256": "776cf2ba4e2b0768fae26d97c3c6d3035f2c50a0fc48855abcfe7a641bf36d08",
+      "bcmr": {
+        "code": "080601",
+        "rank": "4"
+      },
+      "gras": null,
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808"
+    },
+    {
+      "code": "0808",
+      "id": "hnu",
+      "sha256": "7d68435fedb025a080b67499140d580f06a0fc8db3ec048c66dfe78cc3f20fd7",
+      "bcmr": {
+        "code": "080601",
+        "rank": "12"
+      },
+      "gras": null,
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808"
+    },
+    {
+      "code": "0808",
+      "id": "cqu",
+      "sha256": "f1519402bb372a68a34616e408d0c8caa42647572f8b72ac3293e368668d07a6",
+      "bcmr": {
+        "code": "080601",
+        "rank": "7"
+      },
+      "gras": null,
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808"
+    },
+    {
+      "code": "0808",
+      "id": "zju",
+      "sha256": "c3cfcb3626e4928ea56c0c7e344e800643fb6ef6bc8f6dc0cab357246016706c",
+      "bcmr": {
+        "code": "080601",
+        "rank": "5"
+      },
+      "gras": null,
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808"
+    },
+    {
+      "code": "0808",
+      "id": "tju",
+      "sha256": "3457a3d7c2e8004af547ae9cb01c11073a12eaf879eebe67e87b052607490bc4",
+      "bcmr": {
+        "code": "080601",
+        "rank": "8"
+      },
+      "gras": null,
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808"
+    },
+    {
+      "code": "0808",
+      "id": "swjtu",
+      "sha256": "bebc3533c8e5c3e298a3ff2bf675be915feb73eef20a9fad86c000250701ff97",
+      "bcmr": {
+        "code": "080601",
+        "rank": "9"
+      },
+      "gras": null,
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808"
+    },
+    {
+      "code": "0808",
+      "id": "seu",
+      "sha256": "450685da08d2638185a64e637ce657c0b367417f9b126c9ff4582b28ef007010",
+      "bcmr": {
+        "code": "080601",
+        "rank": "10"
+      },
+      "gras": null,
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808"
+    },
+    {
+      "code": "0808",
+      "id": "sjtu",
+      "sha256": "808fe32d037ff87796ada65f9b711fac1903725e4a29c2f34ed49192331ae1f7",
+      "bcmr": {
+        "code": "080601",
+        "rank": "11"
+      },
+      "gras": null,
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808"
+    },
+    {
+      "code": "0808",
+      "id": "nuaa",
+      "sha256": "dcd07d06781d1b3206e0d295d998f8f96c31928628d9794c969a6a5aadf73722",
+      "bcmr": {
+        "code": "080601",
+        "rank": "18"
+      },
+      "gras": null,
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808"
+    },
+    {
+      "code": "0808",
+      "id": "sdu",
+      "sha256": "49edccc5a23ec7643ac70e61937ea4865511c00162915ebd3cd1df4f9c93ca91",
+      "bcmr": {
+        "code": "080601",
+        "rank": "14"
+      },
+      "gras": null,
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808"
+    },
+    {
+      "code": "0808",
+      "id": "whu",
+      "sha256": "1ff100c17dfd80431a5ff13180652b5794563d3c1b66484954237ca686318e81",
+      "bcmr": {
+        "code": "080601",
+        "rank": "13"
+      },
+      "gras": null,
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808"
+    },
+    {
+      "code": "0808",
+      "id": "neepu",
+      "sha256": "e9333a6910088b52cab15aec14e1471dbfb9398159b1762a1c38bab0082651a9",
+      "bcmr": {
+        "code": "080601",
+        "rank": "23"
+      },
+      "gras": null,
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808"
+    },
+    {
+      "code": "0808",
+      "id": "hebut",
+      "sha256": "318d1b4babcbc39729bac15eef759b02508db9d7824c0692ab4bad5647314bd5",
+      "bcmr": {
+        "code": "080601",
+        "rank": "20"
+      },
+      "gras": null,
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808"
+    },
+    {
+      "code": "0808",
+      "id": "nwpu",
+      "sha256": "cdc1f7dc65cb4f583cd4c5f556cf88b27c5d69ef33c123dcc0a5fe5b9ac08565",
+      "bcmr": {
+        "code": "080601",
+        "rank": "16"
+      },
+      "gras": null,
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808"
+    },
+    {
+      "code": "0808",
+      "id": "scut",
+      "sha256": "96cc84099525a89f536579c1adc5913d5900230ecaec9ec6433d91ee406f5217",
+      "bcmr": {
+        "code": "080601",
+        "rank": "15"
+      },
+      "gras": null,
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808"
+    },
+    {
+      "code": "0808",
+      "id": "hrbust",
+      "sha256": "78035a1dce62ad2278583e45cffd8930ac94e50dc1d507b6e078afa44e6b308b",
+      "bcmr": {
+        "code": "080601",
+        "rank": "29"
+      },
+      "gras": null,
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808"
+    },
+    {
+      "code": "0808",
+      "id": "hfut",
+      "sha256": "5288044d2987ce4bc7c0dac34f3d134e9413e736fafeb9b3cb644e2710442e16",
+      "bcmr": {
+        "code": "080601",
+        "rank": "27"
+      },
+      "gras": null,
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808"
+    },
+    {
+      "code": "0808",
+      "id": "scu",
+      "sha256": "9b1ca0ad2d6a42478b09a715c45fdb9dabba271b90fc66b2b0edf39cddbf46ef",
+      "bcmr": {
+        "code": "080601",
+        "rank": "17"
+      },
+      "gras": null,
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808"
+    },
+    {
+      "code": "0808",
+      "id": "shiep",
+      "sha256": "5834307c45717540e4fc5ae3d872c91b798b8b95a0f5b4c50976f09bc442a8a5",
+      "bcmr": {
+        "code": "080601",
+        "rank": "22"
+      },
+      "gras": null,
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808"
+    },
+    {
+      "code": "0808",
+      "id": "bjtu",
+      "sha256": "9244839b3b37abae57c43f2ec1145296ce9ead2af977b522e368bae846cdfa47",
+      "bcmr": {
+        "code": "080601",
+        "rank": "19"
+      },
+      "gras": null,
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808"
+    },
+    {
+      "code": "0808",
+      "id": "neu",
+      "sha256": "e892097aa96e275c96b1fc97b9a8acecf61f8ea906fcec3fce873a081a805392",
+      "bcmr": {
+        "code": "080601",
+        "rank": "33"
+      },
+      "gras": null,
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808"
+    },
+    {
+      "code": "0808",
+      "id": "cumt",
+      "sha256": "695e9ade65e164d1b2b0d38dca83a0cf4f2367ab31345dcf42246b33af8a8a69",
+      "bcmr": {
+        "code": "080601",
+        "rank": "32"
+      },
+      "gras": null,
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808"
+    },
+    {
+      "code": "0808",
+      "id": "hhu",
+      "sha256": "33ce328170e3d76336cf12ec99441bb96e823d390a1bd5c3cbc5533c70b058b6",
+      "bcmr": {
+        "code": "080601",
+        "rank": "35"
+      },
+      "gras": null,
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808"
+    },
+    {
+      "code": "0808",
+      "id": "csust",
+      "sha256": "6d3f497ec181f9935e82f3d364b11502c3ba1e2ba761e84725893452294698e0",
+      "bcmr": {
+        "code": "080601",
+        "rank": "24"
+      },
+      "gras": null,
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808"
+    },
+    {
+      "code": "0808",
+      "id": "ctgu",
+      "sha256": "359e722d7a3b458b82885693c81ea7ad5649fa6f0256f005059729f00d92e22a",
+      "bcmr": {
+        "code": "080601",
+        "rank": "26"
+      },
+      "gras": null,
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808"
+    },
+    {
+      "code": "0808",
+      "id": "tyut",
+      "sha256": "465465fa8148125956a0ede78a86af1d920afa3bccd873c33817d3f8d697fa88",
+      "bcmr": {
+        "code": "080601",
+        "rank": "40"
+      },
+      "gras": null,
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808"
+    },
+    {
+      "code": "0808",
+      "id": "dlut",
+      "sha256": "f33ce483329ea4d311863ee290432fb2e2a7e231c3a87ee4c102c351996ce22a",
+      "bcmr": {
+        "code": "080601",
+        "rank": "21"
+      },
+      "gras": null,
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808"
+    },
+    {
+      "code": "0808",
+      "id": "tongji",
+      "sha256": "b8fbd31539765c02848121c692ca47bcbb0cd090b9af45697f52e936b7e0b162",
+      "bcmr": {
+        "code": "080601",
+        "rank": "28"
+      },
+      "gras": null,
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808"
+    },
+    {
+      "code": "0808",
+      "id": "sut",
+      "sha256": "fd228f5f8349b4d5d6fb62967ca646823fce6fdbd7e75bbd3214da92d6ee847e",
+      "bcmr": {
+        "code": "080601",
+        "rank": "41"
+      },
+      "gras": null,
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808"
+    },
+    {
+      "code": "0808",
+      "id": "ahu",
+      "sha256": "22625f760a5f9efcc0ffa442c18aee25b1da427ebbdc6027334449013b0468e1",
+      "bcmr": {
+        "code": "080601",
+        "rank": "50"
+      },
+      "gras": null,
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808"
+    },
+    {
+      "code": "0808",
+      "id": "ysu",
+      "sha256": "4a04b1b0fd59021f4a982fd37cfac5f7ad0a8f97783909f72da2f09e4c6799be",
+      "bcmr": {
+        "code": "080601",
+        "rank": "47"
+      },
+      "gras": null,
+      "assessment": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+      "location": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808"
+    },
+    {
+      "code": "0816",
+      "id": "ecut",
+      "sha256": "dc6d4fdce625488fd87d2167c74498984e037ef1204847ed9bfcbbfab0c74cb3",
+      "bcmr": {
+        "code": "081201",
+        "rank": "29",
+        "grade": "B+"
+      },
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0816"
+    },
+    {
+      "code": "0816",
+      "id": "sdau",
+      "sha256": "b977cd3910aad33a4e8547bc33a439a1dfdbaf797faa330b05dcf17cb3f415d4",
+      "bcmr": {
+        "code": "081201",
+        "rank": "37",
+        "grade": "B+"
+      },
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0816"
+    },
+    {
+      "code": "0816",
+      "id": "glut",
+      "sha256": "af1168137418253525f73b638e57bc1cd2223aa780f5214a43f8757b549f3100",
+      "bcmr": {
+        "code": "081201",
+        "rank": "40",
+        "grade": "B+"
+      },
+      "bcsr": null
+    },
+    {
+      "code": "0816",
+      "id": "cdut",
+      "sha256": "d9c3ee7533939c2591852161be78f0bc5c86729213ad8c30fd5045c7997c9834",
+      "bcmr": {
+        "code": "081201",
+        "rank": "22",
+        "grade": "B+"
+      },
+      "bcsr": "https://www.shanghairanking.cn/rankings/bcsr/2025/0816"
+    },
+    {
+      "code": "0816",
+      "id": "njupt",
+      "sha256": "70267e789a56e3a72b2cd071c7c8267681499f190ae8b938e65074890c094af9",
+      "bcmr": {
+        "code": "081201",
+        "rank": "27",
+        "grade": "B+"
+      },
+      "bcsr": null
+    },
+    {
+      "code": "0816",
+      "id": "cqu",
+      "sha256": "5eb73314f477fe64bc98a3fe0c2c4dbf0e48c39d4a9ece7a4f6da53898d9906f",
+      "bcmr": {
+        "code": "081201",
+        "rank": "26",
+        "grade": "B+"
+      },
+      "bcsr": null
+    },
+    {
+      "code": "0816",
+      "id": "ahu",
+      "sha256": "5f8179c732d85ab5b84d677f9ca663b018c7e23d105794d3c82eb4a1163bba50",
+      "bcmr": {
+        "code": "081201",
+        "rank": "23",
+        "grade": "B+"
+      },
+      "bcsr": null
+    },
+    {
+      "code": "0816",
+      "id": "gzu",
+      "sha256": "c7ef3b0d60d8c3e7c25427bb1d7331a85e3fe5ec5213457ddc459500dcf7170d",
+      "bcmr": {
+        "code": "081201",
+        "rank": "25",
+        "grade": "B+"
+      },
+      "bcsr": null
+    },
+    {
+      "code": "0816",
+      "id": "hfut",
+      "sha256": "637be6810e9cb758a4004c102fc80971c58974df1781cd5b69480b6afb7c2c3c",
+      "bcmr": {
+        "code": "081201",
+        "rank": "24",
+        "grade": "B+"
+      },
+      "bcsr": null
+    },
+    {
+      "code": "0816",
+      "id": "njfu",
+      "sha256": "9a7b532b738c9485ff3d79f4c19771f283be790108d84f5513985051d1665ea8",
+      "bcmr": {
+        "code": "081201",
+        "rank": "32",
+        "grade": "B+"
+      },
+      "bcsr": null
+    },
+    {
+      "code": "0816",
+      "id": "kmust",
+      "sha256": "eb3b6e1fcfa2124db60a987b47e7e67d8bc6e924365e61055273e948fd65cea1",
+      "bcmr": {
+        "code": "081201",
+        "rank": "31",
+        "grade": "B+"
+      },
+      "bcsr": null
+    },
+    {
+      "code": "0816",
+      "id": "lntu",
+      "sha256": "d2be5a8e74e004a8e884581ab6403487f685159cfd6d17eaa746c599d593663d",
+      "bcmr": {
+        "code": "081201",
+        "rank": "33",
+        "grade": "B+"
+      },
+      "bcsr": null
+    },
+    {
+      "code": "0816",
+      "id": "nanjing-tech",
+      "sha256": "a04000f0c2fcfcacac6117d970f5441ef3ea8086b3f452d77bb006e710699cd1",
+      "bcmr": {
+        "code": "081201",
+        "rank": "20",
+        "grade": "B+"
+      },
+      "bcsr": null
+    }
+  ]
+}

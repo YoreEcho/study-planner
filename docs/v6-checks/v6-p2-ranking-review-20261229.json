@@ -1,0 +1,1019 @@
+{
+  "electricalRanking": {
+    "libraryCode": "0808",
+    "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+    "records": [
+      {
+        "id": "xjtu",
+        "rank": 1,
+        "year": 2025,
+        "percentile": "前3%"
+      },
+      {
+        "id": "hust",
+        "rank": 2,
+        "year": 2025,
+        "percentile": "前3%"
+      },
+      {
+        "id": "tsinghua",
+        "rank": 3,
+        "year": 2025,
+        "percentile": "前3%"
+      },
+      {
+        "id": "ncepu",
+        "rank": 4,
+        "year": 2025,
+        "percentile": "前7%"
+      },
+      {
+        "id": "hit",
+        "rank": 6,
+        "year": 2025,
+        "percentile": "前7%"
+      },
+      {
+        "id": "hnu",
+        "rank": 5,
+        "year": 2025,
+        "percentile": "前7%"
+      },
+      {
+        "id": "cqu",
+        "rank": 7,
+        "year": 2025,
+        "percentile": "前7%"
+      },
+      {
+        "id": "zju",
+        "rank": 8,
+        "year": 2025,
+        "percentile": "前7%"
+      },
+      {
+        "id": "tju",
+        "rank": 9,
+        "year": 2025,
+        "percentile": "前12%"
+      },
+      {
+        "id": "swjtu",
+        "rank": 11,
+        "year": 2025,
+        "percentile": "前12%"
+      },
+      {
+        "id": "seu",
+        "rank": 10,
+        "year": 2025,
+        "percentile": "前12%"
+      },
+      {
+        "id": "sjtu",
+        "rank": 12,
+        "year": 2025,
+        "percentile": "前12%"
+      },
+      {
+        "id": "nuaa",
+        "rank": 13,
+        "year": 2025,
+        "percentile": "前12%"
+      },
+      {
+        "id": "sdu",
+        "rank": 16,
+        "year": 2025,
+        "percentile": "前20%"
+      },
+      {
+        "id": "whu",
+        "rank": 18,
+        "year": 2025,
+        "percentile": "前20%"
+      },
+      {
+        "id": "neepu",
+        "rank": 20,
+        "year": 2025,
+        "percentile": "前20%"
+      },
+      {
+        "id": "hebut",
+        "rank": 17,
+        "year": 2025,
+        "percentile": "前20%"
+      },
+      {
+        "id": "nwpu",
+        "rank": 14,
+        "year": 2025,
+        "percentile": "前12%"
+      },
+      {
+        "id": "scut",
+        "rank": 22,
+        "year": 2025,
+        "percentile": "前20%"
+      },
+      {
+        "id": "hrbust",
+        "rank": 21,
+        "year": 2025,
+        "percentile": "前20%"
+      },
+      {
+        "id": "hfut",
+        "rank": 19,
+        "year": 2025,
+        "percentile": "前20%"
+      },
+      {
+        "id": "scu",
+        "rank": 23,
+        "year": 2025,
+        "percentile": "前20%"
+      },
+      {
+        "id": "shiep",
+        "rank": 29,
+        "year": 2025,
+        "percentile": "前30%"
+      },
+      {
+        "id": "bjtu",
+        "rank": 24,
+        "year": 2025,
+        "percentile": "前20%"
+      },
+      {
+        "id": "neu",
+        "rank": 25,
+        "year": 2025,
+        "percentile": "前30%"
+      },
+      {
+        "id": "cumt",
+        "rank": 34,
+        "year": 2025,
+        "percentile": "前30%"
+      },
+      {
+        "id": "hhu",
+        "rank": 28,
+        "year": 2025,
+        "percentile": "前30%"
+      },
+      {
+        "id": "csust",
+        "rank": 27,
+        "year": 2025,
+        "percentile": "前30%"
+      },
+      {
+        "id": "ctgu",
+        "rank": 33,
+        "year": 2025,
+        "percentile": "前30%"
+      },
+      {
+        "id": "tyut",
+        "rank": 39,
+        "year": 2025,
+        "percentile": "前40%"
+      },
+      {
+        "id": "dlut",
+        "rank": 35,
+        "year": 2025,
+        "percentile": "前30%"
+      },
+      {
+        "id": "tongji",
+        "rank": 38,
+        "year": 2025,
+        "percentile": "前40%"
+      },
+      {
+        "id": "sut",
+        "rank": 30,
+        "year": 2025,
+        "percentile": "前30%"
+      },
+      {
+        "id": "ahu",
+        "rank": 43,
+        "year": 2025,
+        "percentile": "前40%"
+      },
+      {
+        "id": "ysu",
+        "rank": 36,
+        "year": 2025,
+        "percentile": "前30%"
+      }
+    ]
+  },
+  "publicRankingExcerpts": [
+    {
+      "libraryCode": "0802",
+      "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0802",
+      "records": [
+        {
+          "id": "tsinghua",
+          "rank": 1,
+          "year": 2025,
+          "percentile": "前3%"
+        },
+        {
+          "id": "bit",
+          "rank": 2,
+          "year": 2025,
+          "percentile": "前3%"
+        },
+        {
+          "id": "xjtu",
+          "rank": 5,
+          "year": 2025,
+          "percentile": "前3%"
+        },
+        {
+          "id": "hit",
+          "rank": 3,
+          "year": 2025,
+          "percentile": "前3%"
+        },
+        {
+          "id": "sjtu",
+          "rank": 6,
+          "year": 2025,
+          "percentile": "前3%"
+        },
+        {
+          "id": "hust",
+          "rank": 4,
+          "year": 2025,
+          "percentile": "前3%"
+        },
+        {
+          "id": "nuaa",
+          "rank": 9,
+          "year": 2025,
+          "percentile": "前7%"
+        },
+        {
+          "id": "zju",
+          "rank": 8,
+          "year": 2025,
+          "percentile": "前7%"
+        },
+        {
+          "id": "dlut",
+          "rank": 7,
+          "year": 2025,
+          "percentile": "前7%"
+        },
+        {
+          "id": "cqu",
+          "rank": 10,
+          "year": 2025,
+          "percentile": "前7%"
+        },
+        {
+          "id": "nwpu",
+          "rank": 11,
+          "year": 2025,
+          "percentile": "前7%"
+        },
+        {
+          "id": "beihang",
+          "rank": 12,
+          "year": 2025,
+          "percentile": "前7%"
+        },
+        {
+          "id": "hnu",
+          "rank": 14,
+          "year": 2025,
+          "percentile": "前7%"
+        },
+        {
+          "id": "tju",
+          "rank": 12,
+          "year": 2025,
+          "percentile": "前7%"
+        },
+        {
+          "id": "seu",
+          "rank": 23,
+          "year": 2025,
+          "percentile": "前12%"
+        },
+        {
+          "id": "jlu",
+          "rank": 17,
+          "year": 2025,
+          "percentile": "前12%"
+        },
+        {
+          "id": "swjtu",
+          "rank": 15,
+          "year": 2025,
+          "percentile": "前7%"
+        },
+        {
+          "id": "tongji",
+          "rank": 18,
+          "year": 2025,
+          "percentile": "前12%"
+        },
+        {
+          "id": "ysu",
+          "rank": 16,
+          "year": 2025,
+          "percentile": "前7%"
+        },
+        {
+          "id": "csu",
+          "rank": 20,
+          "year": 2025,
+          "percentile": "前12%"
+        },
+        {
+          "id": "hfut",
+          "rank": 24,
+          "year": 2025,
+          "percentile": "前12%"
+        },
+        {
+          "id": "njust",
+          "rank": 26,
+          "year": 2025,
+          "percentile": "前12%"
+        },
+        {
+          "id": "whut",
+          "rank": 30,
+          "year": 2025,
+          "percentile": "前20%"
+        },
+        {
+          "id": "scut",
+          "rank": 22,
+          "year": 2025,
+          "percentile": "前12%"
+        },
+        {
+          "id": "zstu",
+          "rank": 28,
+          "year": 2025,
+          "percentile": "前20%"
+        },
+        {
+          "id": "ujs",
+          "rank": 25,
+          "year": 2025,
+          "percentile": "前12%"
+        },
+        {
+          "id": "neu",
+          "rank": 27,
+          "year": 2025,
+          "percentile": "前12%"
+        },
+        {
+          "id": "gdut",
+          "rank": 19,
+          "year": 2025,
+          "percentile": "前12%"
+        },
+        {
+          "id": "sdu",
+          "rank": 29,
+          "year": 2025,
+          "percentile": "前20%"
+        }
+      ]
+    },
+    {
+      "libraryCode": "0811",
+      "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+      "records": [
+        {
+          "id": "neu",
+          "rank": 3,
+          "year": 2025,
+          "percentile": "前3%"
+        },
+        {
+          "id": "tsinghua",
+          "rank": 1,
+          "year": 2025,
+          "percentile": "前3%"
+        },
+        {
+          "id": "beihang",
+          "rank": 2,
+          "year": 2025,
+          "percentile": "前3%"
+        },
+        {
+          "id": "hit",
+          "rank": 4,
+          "year": 2025,
+          "percentile": "前3%"
+        },
+        {
+          "id": "sjtu",
+          "rank": 7,
+          "year": 2025,
+          "percentile": "前7%"
+        },
+        {
+          "id": "sdu",
+          "rank": 7,
+          "year": 2025,
+          "percentile": "前7%"
+        },
+        {
+          "id": "zju",
+          "rank": 6,
+          "year": 2025,
+          "percentile": "前3%"
+        },
+        {
+          "id": "bit",
+          "rank": 5,
+          "year": 2025,
+          "percentile": "前3%"
+        },
+        {
+          "id": "xjtu",
+          "rank": 10,
+          "year": 2025,
+          "percentile": "前7%"
+        },
+        {
+          "id": "heu",
+          "rank": 11,
+          "year": 2025,
+          "percentile": "前7%"
+        },
+        {
+          "id": "nwpu",
+          "rank": 15,
+          "year": 2025,
+          "percentile": "前12%"
+        },
+        {
+          "id": "dlut",
+          "rank": 13,
+          "year": 2025,
+          "percentile": "前7%"
+        },
+        {
+          "id": "csu",
+          "rank": 9,
+          "year": 2025,
+          "percentile": "前7%"
+        },
+        {
+          "id": "hust",
+          "rank": 12,
+          "year": 2025,
+          "percentile": "前7%"
+        },
+        {
+          "id": "hnu",
+          "rank": 14,
+          "year": 2025,
+          "percentile": "前7%"
+        },
+        {
+          "id": "seu",
+          "rank": 18,
+          "year": 2025,
+          "percentile": "前12%"
+        },
+        {
+          "id": "tongji",
+          "rank": 17,
+          "year": 2025,
+          "percentile": "前12%"
+        },
+        {
+          "id": "nuaa",
+          "rank": 18,
+          "year": 2025,
+          "percentile": "前12%"
+        },
+        {
+          "id": "gdut",
+          "rank": 20,
+          "year": 2025,
+          "percentile": "前12%"
+        },
+        {
+          "id": "njust",
+          "rank": 16,
+          "year": 2025,
+          "percentile": "前12%"
+        },
+        {
+          "id": "nankai",
+          "rank": 21,
+          "year": 2025,
+          "percentile": "前12%"
+        },
+        {
+          "id": "ecust",
+          "rank": 23,
+          "year": 2025,
+          "percentile": "前12%"
+        },
+        {
+          "id": "sdust",
+          "rank": 22,
+          "year": 2025,
+          "percentile": "前12%"
+        },
+        {
+          "id": "bjut",
+          "rank": 25,
+          "year": 2025,
+          "percentile": "前20%"
+        },
+        {
+          "id": "ustb",
+          "rank": 24,
+          "year": 2025,
+          "percentile": "前12%"
+        },
+        {
+          "id": "scut",
+          "rank": 29,
+          "year": 2025,
+          "percentile": "前20%"
+        },
+        {
+          "id": "hdu",
+          "rank": 30,
+          "year": 2025,
+          "percentile": "前20%"
+        },
+        {
+          "id": "njupt",
+          "rank": 28,
+          "year": 2025,
+          "percentile": "前20%"
+        },
+        {
+          "id": "tju",
+          "rank": 27,
+          "year": 2025,
+          "percentile": "前20%"
+        }
+      ]
+    },
+    {
+      "libraryCode": "0814",
+      "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0814",
+      "records": [
+        {
+          "id": "tongji",
+          "rank": 1,
+          "year": 2025,
+          "percentile": "前3%"
+        },
+        {
+          "id": "seu",
+          "rank": 2,
+          "year": 2025,
+          "percentile": "前3%"
+        },
+        {
+          "id": "hit",
+          "rank": 8,
+          "year": 2025,
+          "percentile": "前7%"
+        },
+        {
+          "id": "zju",
+          "rank": 5,
+          "year": 2025,
+          "percentile": "前3%"
+        },
+        {
+          "id": "cqu",
+          "rank": 3,
+          "year": 2025,
+          "percentile": "前3%"
+        },
+        {
+          "id": "szu",
+          "rank": 9,
+          "year": 2025,
+          "percentile": "前7%"
+        },
+        {
+          "id": "tsinghua",
+          "rank": 4,
+          "year": 2025,
+          "percentile": "前3%"
+        },
+        {
+          "id": "hnu",
+          "rank": 7,
+          "year": 2025,
+          "percentile": "前7%"
+        },
+        {
+          "id": "swjtu",
+          "rank": 6,
+          "year": 2025,
+          "percentile": "前7%"
+        },
+        {
+          "id": "sdu",
+          "rank": 10,
+          "year": 2025,
+          "percentile": "前7%"
+        },
+        {
+          "id": "bjut",
+          "rank": 11,
+          "year": 2025,
+          "percentile": "前7%"
+        },
+        {
+          "id": "hhu",
+          "rank": 14,
+          "year": 2025,
+          "percentile": "前12%"
+        },
+        {
+          "id": "dlut",
+          "rank": 13,
+          "year": 2025,
+          "percentile": "前12%"
+        },
+        {
+          "id": "chd",
+          "rank": 15,
+          "year": 2025,
+          "percentile": "前12%"
+        },
+        {
+          "id": "csu",
+          "rank": 12,
+          "year": 2025,
+          "percentile": "前12%"
+        },
+        {
+          "id": "hust",
+          "rank": 18,
+          "year": 2025,
+          "percentile": "前12%"
+        },
+        {
+          "id": "qtech",
+          "rank": 20,
+          "year": 2025,
+          "percentile": "前12%"
+        },
+        {
+          "id": "ecjtu",
+          "rank": 22,
+          "year": 2025,
+          "percentile": "前20%"
+        },
+        {
+          "id": "xauat",
+          "rank": 24,
+          "year": 2025,
+          "percentile": "前20%"
+        },
+        {
+          "id": "gzhu",
+          "rank": 19,
+          "year": 2025,
+          "percentile": "前12%"
+        },
+        {
+          "id": "whu",
+          "rank": 17,
+          "year": 2025,
+          "percentile": "前12%"
+        },
+        {
+          "id": "tju",
+          "rank": 23,
+          "year": 2025,
+          "percentile": "前20%"
+        },
+        {
+          "id": "cqjtu",
+          "rank": 16,
+          "year": 2025,
+          "percentile": "前12%"
+        },
+        {
+          "id": "gxu",
+          "rank": 20,
+          "year": 2025,
+          "percentile": "前12%"
+        },
+        {
+          "id": "cumt",
+          "rank": 24,
+          "year": 2025,
+          "percentile": "前20%"
+        },
+        {
+          "id": "scut",
+          "rank": 27,
+          "year": 2025,
+          "percentile": "前20%"
+        },
+        {
+          "id": "bjtu",
+          "rank": 28,
+          "year": 2025,
+          "percentile": "前20%"
+        },
+        {
+          "id": "ustb",
+          "rank": 29,
+          "year": 2025,
+          "percentile": "前20%"
+        },
+        {
+          "id": "bucea",
+          "rank": 30,
+          "year": 2025,
+          "percentile": "前20%"
+        },
+        {
+          "id": "scu",
+          "rank": 26,
+          "year": 2025,
+          "percentile": "前20%"
+        }
+      ]
+    }
+  ],
+  "publisherPdf": {
+    "batches": [
+      {
+        "libraryCode": "0839",
+        "sourceUrl": "https://jxcg.bit.edu.cn/docs/2026-07/d50ce874a6d546d189569df5cec4e1a8.pdf#page=2",
+        "records": [
+          {
+            "id": "gzhu",
+            "rank": 3,
+            "year": 2025,
+            "percentile": "前7%"
+          },
+          {
+            "id": "bit",
+            "rank": 2,
+            "year": 2025,
+            "percentile": "前3%"
+          },
+          {
+            "id": "bupt",
+            "rank": 12,
+            "year": 2025,
+            "percentile": "前20%"
+          },
+          {
+            "id": "xidian",
+            "rank": 1,
+            "year": 2025,
+            "percentile": "前3%"
+          },
+          {
+            "id": "tsinghua",
+            "rank": 4,
+            "year": 2025,
+            "percentile": "前7%"
+          },
+          {
+            "id": "sdu",
+            "rank": 5,
+            "year": 2025,
+            "percentile": "前7%"
+          },
+          {
+            "id": "jnu",
+            "rank": 7,
+            "year": 2025,
+            "percentile": "前12%"
+          },
+          {
+            "id": "beihang",
+            "rank": 11,
+            "year": 2025,
+            "percentile": "前20%"
+          },
+          {
+            "id": "xjtu",
+            "rank": 10,
+            "year": 2025,
+            "percentile": "前12%"
+          },
+          {
+            "id": "whu",
+            "rank": 13,
+            "year": 2025,
+            "percentile": "前20%"
+          },
+          {
+            "id": "zju",
+            "rank": 9,
+            "year": 2025,
+            "percentile": "前12%"
+          },
+          {
+            "id": "uestc",
+            "rank": 6,
+            "year": 2025,
+            "percentile": "前7%"
+          },
+          {
+            "id": "fudan",
+            "rank": 14,
+            "year": 2025,
+            "percentile": "前20%"
+          },
+          {
+            "id": "sjtu",
+            "rank": 8,
+            "year": 2025,
+            "percentile": "前12%"
+          },
+          {
+            "id": "nankai",
+            "rank": 19,
+            "year": 2025,
+            "percentile": "前30%"
+          },
+          {
+            "id": "scu",
+            "rank": 15,
+            "year": 2025,
+            "percentile": "前20%"
+          }
+        ]
+      },
+      {
+        "libraryCode": "0839",
+        "sourceUrl": "https://jxcg.bit.edu.cn/docs/2026-07/d50ce874a6d546d189569df5cec4e1a8.pdf#page=3",
+        "records": [
+          {
+            "id": "sysu",
+            "rank": 25,
+            "year": 2025,
+            "percentile": "前30%"
+          },
+          {
+            "id": "njust",
+            "rank": 24,
+            "year": 2025,
+            "percentile": "前30%"
+          },
+          {
+            "id": "fjnu",
+            "rank": 26,
+            "year": 2025,
+            "percentile": "前30%"
+          },
+          {
+            "id": "hainu",
+            "rank": 27,
+            "year": 2025,
+            "percentile": "前30%"
+          },
+          {
+            "id": "bjut",
+            "rank": 36,
+            "year": 2025,
+            "percentile": "前40%"
+          },
+          {
+            "id": "cqupt",
+            "rank": 30,
+            "year": 2025,
+            "percentile": "前40%"
+          },
+          {
+            "id": "njupt",
+            "rank": 35,
+            "year": 2025,
+            "percentile": "前40%"
+          }
+        ]
+      }
+    ],
+    "reconciliation": {
+      "correctedOrCompleted": [
+        {
+          "id": "ustc",
+          "name": "中国科学技术大学",
+          "sourceUrl": "https://jxcg.bit.edu.cn/docs/2026-07/d50ce874a6d546d189569df5cec4e1a8.pdf#page=2",
+          "page": 2,
+          "rank": 17,
+          "percentile": "前20%",
+          "year": 2025
+        },
+        {
+          "id": "hust",
+          "name": "华中科技大学",
+          "sourceUrl": "https://jxcg.bit.edu.cn/docs/2026-07/d50ce874a6d546d189569df5cec4e1a8.pdf#page=3",
+          "page": 3,
+          "rank": 21,
+          "percentile": "前30%",
+          "year": 2025
+        },
+        {
+          "id": "hit",
+          "name": "哈尔滨工业大学",
+          "sourceUrl": "https://jxcg.bit.edu.cn/docs/2026-07/d50ce874a6d546d189569df5cec4e1a8.pdf#page=3",
+          "page": 3,
+          "rank": 23,
+          "percentile": "前30%",
+          "year": 2025
+        },
+        {
+          "id": "seu",
+          "name": "东南大学",
+          "sourceUrl": "https://jxcg.bit.edu.cn/docs/2026-07/d50ce874a6d546d189569df5cec4e1a8.pdf#page=2",
+          "page": 2,
+          "rank": 16,
+          "percentile": "前20%",
+          "year": 2025
+        },
+        {
+          "id": "hdu",
+          "name": "杭州电子科技大学",
+          "sourceUrl": "https://jxcg.bit.edu.cn/docs/2026-07/d50ce874a6d546d189569df5cec4e1a8.pdf#page=3",
+          "page": 3,
+          "rank": 31,
+          "percentile": "前40%",
+          "year": 2025
+        },
+        {
+          "id": "bjtu",
+          "name": "北京交通大学",
+          "sourceUrl": "https://jxcg.bit.edu.cn/docs/2026-07/d50ce874a6d546d189569df5cec4e1a8.pdf#page=2",
+          "page": 2,
+          "rank": 20,
+          "percentile": "前30%",
+          "year": 2025
+        },
+        {
+          "id": "hnu",
+          "name": "湖南大学",
+          "sourceUrl": "https://jxcg.bit.edu.cn/docs/2026-07/d50ce874a6d546d189569df5cec4e1a8.pdf#page=3",
+          "page": 3,
+          "rank": 34,
+          "percentile": "前40%",
+          "year": 2025
+        }
+      ],
+      "officiallyAbsent": [
+        {
+          "id": "nuist",
+          "name": "南京信息工程大学",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0839",
+          "status": "officially_absent"
+        },
+        {
+          "id": "qlu",
+          "name": "齐鲁工业大学",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0839",
+          "status": "officially_absent"
+        },
+        {
+          "id": "cqu",
+          "name": "重庆大学",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0839",
+          "status": "officially_absent"
+        },
+        {
+          "id": "scut",
+          "name": "华南理工大学",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0839",
+          "status": "officially_absent"
+        },
+        {
+          "id": "tongji",
+          "name": "同济大学",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0839",
+          "status": "officially_absent"
+        }
+      ]
+    }
+  }
+}

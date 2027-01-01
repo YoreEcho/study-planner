@@ -1,0 +1,491 @@
+{
+  "schools": [
+    {
+      "id": "beihang",
+      "enName": "Beihang University",
+      "sourceUrl": "https://ev.buaa.edu.cn/"
+    },
+    {
+      "id": "bit",
+      "enName": "Beijing Institute of Technology",
+      "sourceUrl": "https://english.bit.edu.cn/"
+    },
+    {
+      "id": "bjtu",
+      "enName": "Beijing Jiaotong University",
+      "sourceUrl": "https://en.bjtu.edu.cn/"
+    },
+    {
+      "id": "bjut",
+      "enName": "Beijing University of Technology",
+      "sourceUrl": "https://english.bjut.edu.cn/"
+    },
+    {
+      "id": "bucea",
+      "enName": "Beijing University of Civil Engineering and Architecture",
+      "sourceUrl": "https://english.bucea.edu.cn/About/Overview"
+    },
+    {
+      "id": "chd",
+      "enName": "Chang'an University",
+      "sourceUrl": "http://en.chd.edu.cn/"
+    },
+    {
+      "id": "cqjtu",
+      "enName": "Chongqing Jiaotong University",
+      "sourceUrl": "https://www.cqjtu.edu.cn/en/About/Overview.htm"
+    },
+    {
+      "id": "cqupt",
+      "enName": "Chongqing University of Posts and Telecommunications",
+      "sourceUrl": "https://software-en.cqupt.edu.cn/"
+    },
+    {
+      "id": "csust",
+      "enName": "Changsha University of Science and Technology",
+      "sourceUrl": "https://www.csust.edu.cn/gjxy/ywbwz/About_US/CSUST.htm"
+    },
+    {
+      "id": "ctgu",
+      "enName": "China Three Gorges University",
+      "sourceUrl": "https://eng.ctgu.edu.cn/"
+    },
+    {
+      "id": "cuc",
+      "enName": "Communication University of China",
+      "sourceUrl": "https://en.cuc.edu.cn/"
+    },
+    {
+      "id": "cug",
+      "enName": "China University of Geosciences (Wuhan)",
+      "sourceUrl": "https://eniec.cug.edu.cn/gjjyen/info/1008/1047.htm"
+    },
+    {
+      "id": "cugb",
+      "enName": "China University of Geosciences (Beijing)",
+      "sourceUrl": "https://en.cugb.edu.cn/"
+    },
+    {
+      "id": "cuhksz",
+      "enName": "The Chinese University of Hong Kong, Shenzhen",
+      "sourceUrl": "https://www.cuhk.edu.cn/en"
+    },
+    {
+      "id": "cumt",
+      "enName": "China University of Mining and Technology",
+      "sourceUrl": "https://sac.cumt.edu.cn/english/ABOUT/About_CUMT.htm"
+    },
+    {
+      "id": "cumtb",
+      "enName": "China University of Mining and Technology, Beijing",
+      "sourceUrl": "https://english.cumtb.edu.cn/ABOUT_CUMTB1.htm"
+    },
+    {
+      "id": "ecjtu",
+      "enName": "East China Jiaotong University",
+      "sourceUrl": "https://eng.ecjtu.edu.cn/"
+    },
+    {
+      "id": "ecust",
+      "enName": "East China University of Science and Technology",
+      "sourceUrl": "https://www.ecust.edu.cn/en/"
+    },
+    {
+      "id": "ecut",
+      "enName": "East China University of Technology",
+      "sourceUrl": "https://eng.ecut.edu.cn/6191/listm.htm"
+    },
+    {
+      "id": "fjnu",
+      "enName": "Fujian Normal University",
+      "sourceUrl": "https://www.fjnu.edu.cn/english/main.htm"
+    },
+    {
+      "id": "fudan",
+      "enName": "Fudan University",
+      "sourceUrl": "https://www.fudan.edu.cn/en/"
+    },
+    {
+      "id": "gdut",
+      "enName": "Guangdong University of Technology",
+      "sourceUrl": "https://english.gdut.edu.cn/"
+    },
+    {
+      "id": "glut",
+      "enName": "Guilin University of Technology",
+      "sourceUrl": "https://lyxy.glut.edu.cn/MTAywb/Introduction.htm"
+    },
+    {
+      "id": "guet",
+      "enName": "Guilin University of Electronic Technology",
+      "sourceUrl": "https://www.guet.edu.cn/internationaleng/4873/list.htm"
+    },
+    {
+      "id": "gxu",
+      "enName": "Guangxi University",
+      "sourceUrl": "https://www.gxu.edu.cn/en/About_GX.htm"
+    },
+    {
+      "id": "gzhu",
+      "enName": "Guangzhou University",
+      "sourceUrl": "https://english.gzhu.edu.cn/"
+    },
+    {
+      "id": "gzu",
+      "enName": "Guizhou University",
+      "sourceUrl": "https://www.gzu.edu.cn/en/"
+    },
+    {
+      "id": "hainu",
+      "enName": "Hainan University",
+      "sourceUrl": "https://en.hainanu.edu.cn/"
+    },
+    {
+      "id": "hdu",
+      "enName": "Hangzhou Dianzi University",
+      "sourceUrl": "https://en.hdu.edu.cn/"
+    },
+    {
+      "id": "hebut",
+      "enName": "Hebei University of Technology",
+      "sourceUrl": "https://eweb.hebut.edu.cn/abouthebut/overview"
+    },
+    {
+      "id": "heu",
+      "enName": "Harbin Engineering University",
+      "sourceUrl": "https://english.hrbeu.edu.cn/"
+    },
+    {
+      "id": "hfut",
+      "enName": "Hefei University of Technology",
+      "sourceUrl": "https://en.hfut.edu.cn/"
+    },
+    {
+      "id": "hhu",
+      "enName": "Hohai University",
+      "sourceUrl": "https://en.hhu.edu.cn/"
+    },
+    {
+      "id": "hit",
+      "enName": "Harbin Institute of Technology",
+      "sourceUrl": "https://en.hit.edu.cn/"
+    },
+    {
+      "id": "hnu",
+      "enName": "Hunan University",
+      "sourceUrl": "https://www-en.hnu.edu.cn/"
+    },
+    {
+      "id": "hnust",
+      "enName": "Hunan University of Science and Technology",
+      "sourceUrl": "https://english.hnust.edu.cn/"
+    },
+    {
+      "id": "hpu",
+      "enName": "Henan Polytechnic University",
+      "sourceUrl": "https://en.hpu.edu.cn/"
+    },
+    {
+      "id": "hrbust",
+      "enName": "Harbin University of Science and Technology",
+      "sourceUrl": "https://en.hrbust.edu.cn/"
+    },
+    {
+      "id": "hust",
+      "enName": "Huazhong University of Science and Technology",
+      "sourceUrl": "https://english.hust.edu.cn/"
+    },
+    {
+      "id": "jiangnan",
+      "enName": "Jiangnan University",
+      "sourceUrl": "https://english.jiangnan.edu.cn/"
+    },
+    {
+      "id": "jlu",
+      "enName": "Jilin University",
+      "sourceUrl": "https://en.jlu.edu.cn/"
+    },
+    {
+      "id": "jnu",
+      "enName": "Jinan University",
+      "sourceUrl": "https://english.jnu.edu.cn/"
+    },
+    {
+      "id": "kmust",
+      "enName": "Kunming University of Science and Technology",
+      "sourceUrl": "https://english.kmust.edu.cn/index/Brief_Introduction.htm"
+    },
+    {
+      "id": "lntu",
+      "enName": "Liaoning Technical University",
+      "sourceUrl": "https://en.lntu.edu.cn/"
+    },
+    {
+      "id": "lzjtu",
+      "enName": "Lanzhou Jiaotong University",
+      "sourceUrl": "https://en.lzjtu.edu.cn/"
+    },
+    {
+      "id": "nanjing-tech",
+      "enName": "Nanjing Tech University",
+      "sourceUrl": "https://en.njtech.edu.cn/"
+    },
+    {
+      "id": "nankai",
+      "enName": "Nankai University",
+      "sourceUrl": "https://en.nankai.edu.cn/"
+    },
+    {
+      "id": "ncepu",
+      "enName": "North China Electric Power University",
+      "sourceUrl": "https://english.ncepu.edu.cn/"
+    },
+    {
+      "id": "neepu",
+      "enName": "Northeast Electric Power University",
+      "sourceUrl": "http://en.neepu.edu.cn/"
+    },
+    {
+      "id": "neu",
+      "enName": "Northeastern University",
+      "sourceUrl": "https://english.neu.edu.cn/"
+    },
+    {
+      "id": "njfu",
+      "enName": "Nanjing Forestry University",
+      "sourceUrl": "https://eng.njfu.edu.cn/"
+    },
+    {
+      "id": "nju",
+      "enName": "Nanjing University",
+      "sourceUrl": "https://www.nju.edu.cn/en/"
+    },
+    {
+      "id": "njupt",
+      "enName": "Nanjing University of Posts and Telecommunications",
+      "sourceUrl": "https://www.njupt.edu.cn/en/"
+    },
+    {
+      "id": "nuaa",
+      "enName": "Nanjing University of Aeronautics and Astronautics",
+      "sourceUrl": "https://en.nuaa.edu.cn/"
+    },
+    {
+      "id": "nuist",
+      "enName": "Nanjing University of Information Science & Technology",
+      "sourceUrl": "https://en.nuist.edu.cn/"
+    },
+    {
+      "id": "nwpu",
+      "enName": "Northwestern Polytechnical University",
+      "sourceUrl": "https://en.nwpu.edu.cn/"
+    },
+    {
+      "id": "qlu",
+      "enName": "Qilu University of Technology (Shandong Academy of Sciences)",
+      "sourceUrl": "https://english.qlu.edu.cn/5361/list.htm"
+    },
+    {
+      "id": "qtech",
+      "enName": "Qingdao University of Technology",
+      "sourceUrl": "http://english.qut.edu.cn/"
+    },
+    {
+      "id": "scu",
+      "enName": "Sichuan University",
+      "sourceUrl": "https://international.scu.edu.cn/About_Us/What_We_Do/International_Cooperation.htm"
+    },
+    {
+      "id": "scut",
+      "enName": "South China University of Technology",
+      "sourceUrl": "https://www.scut.edu.cn/en/"
+    },
+    {
+      "id": "sdau",
+      "enName": "Shandong Jianzhu University",
+      "sourceUrl": "https://www.sdjzu.edu.cn/english/"
+    },
+    {
+      "id": "sdu",
+      "enName": "Shandong University",
+      "sourceUrl": "https://www.en.sdu.edu.cn/"
+    },
+    {
+      "id": "sdust",
+      "enName": "Shandong University of Science and Technology",
+      "sourceUrl": "https://en.sdust.edu.cn/"
+    },
+    {
+      "id": "seu",
+      "enName": "Southeast University",
+      "sourceUrl": "https://www.seu.edu.cn/english/"
+    },
+    {
+      "id": "shiep",
+      "enName": "Shanghai University of Electric Power",
+      "sourceUrl": "https://shiep.edu.cn/"
+    },
+    {
+      "id": "shu",
+      "enName": "Shanghai University",
+      "sourceUrl": "https://www.shu.edu.cn/"
+    },
+    {
+      "id": "sjtu",
+      "enName": "Shanghai Jiao Tong University",
+      "sourceUrl": "https://en.sjtu.edu.cn/"
+    },
+    {
+      "id": "sustech",
+      "enName": "Southern University of Science and Technology",
+      "sourceUrl": "https://www.sustech.edu.cn/en/about-en"
+    },
+    {
+      "id": "sut",
+      "enName": "Shenyang University of Technology",
+      "sourceUrl": "https://english.sut.edu.cn/"
+    },
+    {
+      "id": "swjtu",
+      "enName": "Southwest Jiaotong University",
+      "sourceUrl": "https://en.swjtu.edu.cn/"
+    },
+    {
+      "id": "sysu",
+      "enName": "Sun Yat-sen University",
+      "sourceUrl": "https://www.sysu.edu.cn/sysuen/"
+    },
+    {
+      "id": "tju",
+      "enName": "Tianjin University",
+      "sourceUrl": "https://en.tju.edu.cn/"
+    },
+    {
+      "id": "tongji",
+      "enName": "Tongji University",
+      "sourceUrl": "https://study.tongji.edu.cn/en/ABOUT_US/University_Overview.htm"
+    },
+    {
+      "id": "ustb",
+      "enName": "University of Science and Technology Beijing",
+      "sourceUrl": "https://en.ustb.edu.cn/"
+    },
+    {
+      "id": "ustc",
+      "enName": "University of Science and Technology of China",
+      "sourceUrl": "https://en.ustc.edu.cn/"
+    },
+    {
+      "id": "whu",
+      "enName": "Wuhan University",
+      "sourceUrl": "https://en.whu.edu.cn/"
+    },
+    {
+      "id": "whut",
+      "enName": "Wuhan University of Technology",
+      "sourceUrl": "http://english.whut.edu.cn/"
+    },
+    {
+      "id": "xauat",
+      "enName": "Xi'an University of Architecture and Technology",
+      "sourceUrl": "https://www.xauat.edu.cn/gwyw/About/General_Information.htm"
+    },
+    {
+      "id": "xjtu",
+      "enName": "Xi'an Jiaotong University",
+      "sourceUrl": "https://en.xjtu.edu.cn/"
+    },
+    {
+      "id": "xmu",
+      "enName": "Xiamen University",
+      "sourceUrl": "https://en.xmu.edu.cn/"
+    },
+    {
+      "id": "ysu",
+      "enName": "Yanshan University",
+      "sourceUrl": "https://english.ysu.edu.cn/"
+    },
+    {
+      "id": "zju",
+      "enName": "Zhejiang University",
+      "sourceUrl": "https://www.zju.edu.cn/english/"
+    },
+    {
+      "id": "zjut",
+      "enName": "Zhejiang University of Technology",
+      "sourceUrl": "http://www.english.zjut.edu.cn/6412/list.htm"
+    },
+    {
+      "id": "zstu",
+      "enName": "Zhejiang Sci-Tech University",
+      "sourceUrl": "https://admission.zstu.edu.cn/en/CollegeInfo/70"
+    }
+  ],
+  "officialContentRechecks": [
+    {
+      "id": "ahu",
+      "enName": "Anhui University",
+      "sourceUrl": "https://www.ahu.edu.cn/_t992/2023/1117/c15046a322681/page.htm"
+    },
+    {
+      "id": "bupt",
+      "enName": "Beijing University of Posts and Telecommunications",
+      "sourceUrl": "https://xxgk.bupt.edu.cn/__local/4/9D/6D/1EB441EB8B730D5E91D1635D888_A9DEF37C_2D5B4.pdf#page=1"
+    },
+    {
+      "id": "cqu",
+      "enName": "Chongqing University",
+      "sourceUrl": "https://zhaosheng.cqu.edu.cn/pub/desktopend/contentpage/1190"
+    },
+    {
+      "id": "csu",
+      "enName": "Central South University",
+      "sourceUrl": "https://en.csu.edu.cn/"
+    },
+    {
+      "id": "ecnu",
+      "enName": "East China Normal University",
+      "sourceUrl": "https://english.ecnu.edu.cn/content.jsp?urltype=news.NewsContentUrl&wbnewsid=4072&wbtreeid=1599"
+    },
+    {
+      "id": "fzu",
+      "enName": "Fuzhou University",
+      "sourceUrl": "https://www.fzu.edu.cn/xxgk/xxzc.htm"
+    },
+    {
+      "id": "szu",
+      "enName": "Shenzhen University",
+      "sourceUrl": "https://ceie.szu.edu.cn/en/info/1148/1395.htm"
+    },
+    {
+      "id": "tyut",
+      "enName": "Taiyuan University of Technology",
+      "sourceUrl": "https://english.tyut.edu.cn/About.htm"
+    },
+    {
+      "id": "ujs",
+      "enName": "Jiangsu University",
+      "sourceUrl": "https://eng.ujs.edu.cn/About_JSU/Overview.htm"
+    },
+    {
+      "id": "sttdu",
+      "enName": "Shijiazhuang Tiedao University",
+      "sourceUrl": "https://english.stdu.edu.cn/images/Education_Program-2024_Sep._intake.pdf#page=1"
+    },
+    {
+      "id": "cdut",
+      "enName": "Chengdu University of Technology",
+      "sourceUrl": "https://sklgp.cdut.edu.cn/__local/8/65/5D/21EDC9E217EB682B8DEBE0E979D_9670DBE9_C1495.pdf?e=.pdf#page=3"
+    },
+    {
+      "id": "njust",
+      "enName": "Nanjing University of Science and Technology",
+      "sourceUrl": "https://sie.njust.edu.cn/_upload/article/files/fc/6e/d13397d246e2a289f386b6c26c05/e6acb7a9-b74f-4bd8-a468-aa9ff465da2c.pdf#page=2"
+    },
+    {
+      "id": "nnu",
+      "enName": "Nanjing Normal University",
+      "sourceUrl": "https://grad.njnu.edu.cn/__local/4/B0/FE/88A96F7BCF599B95EE0F6D15E0C_180478BE_640E2C.pdf#page=1"
+    }
+  ]
+}

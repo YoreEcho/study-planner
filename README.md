@@ -1,23 +1,29 @@
 <div align="center">
 
-# 学习计划助手 · study-planner
+<img src="public/icon.png" width="112" alt="循光序" />
+
+# 循光序
 
 **课表、日程、准点提醒、倒计日、专注计时与桌面挂件，收进一个本地优先的 Windows 桌面应用。**
 
 [![CI](https://github.com/YoreEcho/study-planner/actions/workflows/ci.yml/badge.svg)](https://github.com/YoreEcho/study-planner/actions/workflows/ci.yml)
 [![UI Screenshots](https://github.com/YoreEcho/study-planner/actions/workflows/ui-screenshots.yml/badge.svg)](https://github.com/YoreEcho/study-planner/actions/workflows/ui-screenshots.yml)
-![Version](https://img.shields.io/badge/version-5.13.1-c8161e)
+![Version](https://img.shields.io/badge/version-6.0.0-c8161e)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D4)
 ![License](https://img.shields.io/badge/license-MIT-3c8c40)
 ![Local-first](https://img.shields.io/badge/data-local--first-555555)
 
-![学习计划助手主界面：今日日程、倒计日、专注时长与前沿方向](docs/screenshots/hero-home.png)
+![循光序主界面：今日日程、倒计日、专注时长与前沿方向](docs/screenshots/hero-home.png)
 
 </div>
 
-学习计划助手是一款面向大学生的**本地优先**桌面学习工具。它把「这周上什么课、今天要做什么、下一步几点提醒我」放在同一屏解决；界面主题还会随今日院校的标准色换肤：主窗口看全局，透明挂件放在桌边随手用。所有办事数据（课表、计划、倒计日、专注记录、设置）都保存在本机 `userData` 的 JSON 里——没有账号、没有云端同步、没有后端服务。
+**[下载安装版](https://github.com/YoreEcho/study-planner/releases/download/v6.0.0/study-planner-6.0.0-installer-bundle.zip) · [下载绿色版](https://github.com/YoreEcho/study-planner/releases/download/v6.0.0/study-planner-6.0.0-portable-win-x64.zip) · [发布说明与校验值](https://github.com/YoreEcho/study-planner/releases/tag/v6.0.0)**
 
-当前版本 **5.13.1** · 运行平台 **Windows x64** · 技术栈 **Electron + React + TypeScript + Vite**。
+循光序（原名学习计划助手）把课程、计划和提醒放在同一张周课表里。你可以导入课表截图，核对识别结果，再把今天的安排、专注时长和倒计日放到桌面挂件上。核心功能离线可用，无需注册账号。
+
+**Windows x64 · 6.0.0**　更新前请退出托盘中的旧版，并备份 %APPDATA%\study-planner。两版共用这个数据目录，主程序保留旧文件名“学习计划助手.exe”。绿色版需完整解压后运行“运行.bat”。
+
+> **安装提醒**　本版未签名。早期测试包卸载后重装时曾发生 NSIS 崩溃，修订包已引入上游修复，尚未完成重装复验和真实远程更新验收。请核对发布页的 SHA-256，保留 Windows 安全检查。
 
 ## 目录
 
@@ -84,7 +90,7 @@
 
 ### 🎓 院校库与专业档位
 
-- 内置 **56 个理工科一级学科**（理学 14、工学 38、交叉学科 4），覆盖 2022 年教育部学科目录；专业选择器可按**代码或名称模糊搜索**，选项与界面以 `(代码)名称` 显示。其中 **9 个专业已建院校库**（信息与通信工程、计算机科学与技术、网络空间安全、测绘科学与技术、电气工程、控制科学与工程、集成电路科学与工程、机械工程、土木工程，每个覆盖 41–51 所院校）；其余专业先展示真实空态，待院校/排名数据录入后启用，不占位造假。
+- 可按代码或名称搜索 **56 个学科**。其中 **14 个学科已有院校库**，共 442 条院校记录。同一院校可能出现在多个学科中，部分字段仍待核实。
 - 院校画像包含学科评估档位、软科排名、QS 排名、优势研究方向与院校标签等信息；可按档位筛选、搜索校名。
 - **今日院校**每日轮换，可收藏并锁定 1 日 / 3 日 / 一周 / 一月 / 永久；也可随时切换到轮换池内的其他院校。
 - 切换专业只改变院校库、前沿方向与配色，不会改动你的课表、计划与学期设置。
@@ -121,7 +127,7 @@
 
 ## 快速开始
 
-需要 **Node.js 22** 与 **npm**。首次 `npm ci` 会执行 `postinstall`，在本机离线生成提示音、图标与测试夹具。
+需要 **Node.js 22** 与 **npm**。首次 `npm ci` 会执行 `postinstall`，在本机离线生成提示音与测试夹具。
 
 ```bash
 git clone https://github.com/YoreEcho/study-planner.git
@@ -187,7 +193,7 @@ study-planner/
 
 ## 已知限制
 
-- 打包产物仅覆盖 **Windows x64 NSIS**；应用内更新面向该安装包，不含 macOS/Linux 客户端，也不做静默自动安装。下载完成后的安装步骤会启动安装程序，需要用户明确确认。
+- 支持 Windows x64 安装版和绿色版。应用内更新下载后需再次确认，才会启动安装程序。
 - **真实安装包的人工冒烟仍按验收清单检查**：详见 [`docs/release-checklist-windows.md`](docs/release-checklist-windows.md)；在按清单全部核对前，不宣称安装包实测通过。
 - 软科榜单同步依赖第三方站点页面结构，站点改版可能导致解析失败；读取与写入两侧都有结构校验，失败时保留原文件并给出可读错误。
 - OCR 对图片质量敏感：手写体、低分辨率照片识别率有限，复杂版式可能降级，建议配合裁切与网格工具使用。
@@ -220,4 +226,4 @@ study-planner/
 - 主项目与 `uni-image-cropper/` 均采用 [MIT License](LICENSE)。
 - 内置的院校、专业、节假日、榜单与前沿动态数据来源于公开渠道，仅供个人学习与研究用途，版权归原权利人所有；如需商业使用或再分发，请先自行核实授权（逐项记录见 [`docs/data-provenance.md`](docs/data-provenance.md)）。如有异议，请通过仓库 Issue 联系维护者处理。
 - 感谢开源社区：Electron、React、MUI、Vite、esbuild、mammoth、PDF.js、SheetJS、Tesseract.js、Playwright、Vitest 等。
-- 如果学习计划助手对你有帮助，欢迎给仓库点 Star、提交 Issue 或贡献代码。也可以在应用的「设置 → 关于 → 支持作者」中用微信扫码打赏，或直接查看[微信收款码](src/assets/donate-qr.jpg)。打赏完全自愿，金额随意，不影响任何功能。
+- 如果循光序对你有帮助，欢迎给仓库点 Star、提交 Issue 或贡献代码。也可以在应用的「设置 → 关于 → 支持作者」中用微信扫码打赏，或直接查看[微信收款码](src/assets/donate-qr.jpg)。打赏完全自愿，金额随意，不影响任何功能。

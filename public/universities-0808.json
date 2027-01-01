@@ -1,8 +1,8 @@
 {
-  "version": "2026.10-0808 r11",
-  "updatedAt": "2026-12-27",
-  "libRevision": "11",
-  "revision": "2026.10 rev.1 — 2026-10-31：新增 0808 电气工程（本科专业「电气工程及其自动化」）院校库，共 51 所。名单与档位由 fetch-new-disciplines.mjs 抓取三榜原始证据、derive-new-disciplines.mjs 按 N=46 名次线定档、build-new-library-skeletons.mjs 生成骨架后，由 assemble-new-libraries.mjs 合成。原始证据见 docs/evidence/raw-0808-*.json 与 docs/evidence/phase1-0808-n46.json。disciplineLevel 一律取自教育部第四轮学科评估官方名单，未做任何推断。档位（tier）由 public/discipline-rankings.json 运行时推导，本文件不写 tier。 【2026-12-22 rev.2】2026 换榜补建档：新增池有库无 3 所（江苏大学 ujs / 郑州轻工业大学 zzuli / 湖北工业大学 hbut），全库 51→54，轮播池 47→50。新增条目 disciplineLevel 按第四轮官方名单核对，未收录者记 null；软科名次沿用 bcsr.list 2025，未入 2025 榜者置 notRanked，2026 池名次仅写入 intro/notes。档位仍由 public/discipline-rankings.json 运行时推导，本文件不写 tier。 【2026-12-23 身份字段补齐】补齐英文名 7 条（ncepu、neepu、hebut、hrbust、ctgu、sut、ysu）；补齐校训 7 条（cqu、neepu、hrbust、hfut、csust、tyut、ahu）；同批全库核校与口径见 docs/evidence/university-identity-audit-20261223.md。 【2026-12-23 官方英文校训补齐】全库 35 条新增 mottoEn 字段（位于 motto 之后）：按学校官方英文站/官方章程逐校核校，101 所唯一院校中 81 所填官方英文校训原文、20 所无官方英文校训或英译者留 null，逐校来源与理由见 docs/evidence/university-english-motto-20261223.md；libRevision +1、version rN 同步 +1，供老用户库走种子升级通道。\n【2026-12-25 字段三态】按 docs/evidence/university-english-motto-20261223.md 为全部记录的 mottoEn 写入 fieldStatus 三态声明（verified=非空官方式值 / officially_absent=核查未见刊载，均附 sourceUrl 与 checkedAt）；未改动 mottoEn 值；libRevision 4 → 5。\n【2026-12-25 优势方向核验】按 docs/evidence/university-strengths-0808-20261225.md 为全库 35 校补齐 strengths 学科优势方向标签（均据学院/学校官方页面，保留原文术语或标示平台名称概括）；35 条写入 fieldStatus.strengths 三态声明（verified，附来源 URL、核查日期与说明），未改动既有 mottoEn 声明；清理已过时的 strengths 空值占位，涉及历史核验戳记的 8 条备注仅保留仍未完成的缺口；同步更新 fieldNotes.strengths 与 fieldNotes.contentGap；不新增院校，不改排名/档位/品牌/QS。libRevision 5 → 6。\n【2026-12-27 校名与所在地核验】35 校逐条匹配教育部名单，校区补充资料见证据表。libRevision 6 → 7。\n【2026-12-27 官网链接核验】35 校逐项核对。libRevision 7 → 8。\n【2026-12-27 官网入口复核】更新可访问的校方或研招网入口，libRevision 8 → 9。\n【2026-12-27 官网入口复核】更新可访问的校方或研招网入口，libRevision 9 → 10。\n【2026-12-27 中文校训核验】逐校核验中文校训，补充有来源的校风或学风展示。libRevision 10 → 11。",
+  "version": "2026.10-0808 r22",
+  "updatedAt": "2026-12-30",
+  "libRevision": "22",
+  "revision": "2026.10 rev.1 — 2026-10-31：新增 0808 电气工程（本科专业「电气工程及其自动化」）院校库，共 51 所。名单与档位由 fetch-new-disciplines.mjs 抓取三榜原始证据、derive-new-disciplines.mjs 按 N=46 名次线定档、build-new-library-skeletons.mjs 生成骨架后，由 assemble-new-libraries.mjs 合成。原始证据见 docs/evidence/raw-0808-*.json 与 docs/evidence/phase1-0808-n46.json。disciplineLevel 一律取自教育部第四轮学科评估官方名单，未做任何推断。档位（tier）由 public/discipline-rankings.json 运行时推导，本文件不写 tier。 【2026-12-22 rev.2】2026 换榜补建档：新增池有库无 3 所（江苏大学 ujs / 郑州轻工业大学 zzuli / 湖北工业大学 hbut），全库 51→54，轮播池 47→50。新增条目 disciplineLevel 按第四轮官方名单核对，未收录者记 null；软科名次沿用 bcsr.list 2025，未入 2025 榜者置 notRanked，2026 池名次仅写入 intro/notes。档位仍由 public/discipline-rankings.json 运行时推导，本文件不写 tier。 【2026-12-23 身份字段补齐】补齐英文名 7 条（ncepu、neepu、hebut、hrbust、ctgu、sut、ysu）；补齐校训 7 条（cqu、neepu、hrbust、hfut、csust、tyut、ahu）；同批全库核校与口径见 docs/evidence/university-identity-audit-20261223.md。 【2026-12-23 官方英文校训补齐】全库 35 条新增 mottoEn 字段（位于 motto 之后）：按学校官方英文站/官方章程逐校核校，101 所唯一院校中 81 所填官方英文校训原文、20 所无官方英文校训或英译者留 null，逐校来源与理由见 docs/evidence/university-english-motto-20261223.md；libRevision +1、version rN 同步 +1，供老用户库走种子升级通道。\n【2026-12-25 字段三态】按 docs/evidence/university-english-motto-20261223.md 为全部记录的 mottoEn 写入 fieldStatus 三态声明（verified=非空官方式值 / officially_absent=核查未见刊载，均附 sourceUrl 与 checkedAt）；未改动 mottoEn 值；libRevision 4 → 5。\n【2026-12-25 优势方向核验】按 docs/evidence/university-strengths-0808-20261225.md 为全库 35 校补齐 strengths 学科优势方向标签（均据学院/学校官方页面，保留原文术语或标示平台名称概括）；35 条写入 fieldStatus.strengths 三态声明（verified，附来源 URL、核查日期与说明），未改动既有 mottoEn 声明；清理已过时的 strengths 空值占位，涉及历史核验戳记的 8 条备注仅保留仍未完成的缺口；同步更新 fieldNotes.strengths 与 fieldNotes.contentGap；不新增院校，不改排名/档位/品牌/QS。libRevision 5 → 6。\n【2026-12-27 校名与所在地核验】35 校逐条匹配教育部名单，校区补充资料见证据表。libRevision 6 → 7。\n【2026-12-27 官网链接核验】35 校逐项核对。libRevision 7 → 8。\n【2026-12-27 官网入口复核】更新可访问的校方或研招网入口，libRevision 8 → 9。\n【2026-12-27 官网入口复核】更新可访问的校方或研招网入口，libRevision 9 → 10。\n【2026-12-27 中文校训核验】逐校核验中文校训，补充有来源的校风或学风展示。libRevision 10 → 11。\n【2026-12-29 英文校名】按校方英文官网核验 2 条现有校名并补录来源。\n【2026-12-29 英文校名官网页复核】核对 30 条现有校名并补录直连来源。\n【2026-12-29 英文校名原文复核】通过校方官方正文补核 3 条。\n【2026-12-29 P2 字段证据】登记校色待核实，逐条核对电气工程 2025 软科原榜。\n【2026-12-29 第四轮原表复查】登记档位、公开范围或不适用理由。\n【2026-12-30 增强字段】复核主色来源，保留原配色。\n【2026-12-30 简介核对】核实学校所在地、第四轮评估和软科名次，保留原文。\n【2026-12-30 品牌色来源】核实 13 条学校视觉识别色来源说明。\n【2026-12-30 品牌色来源复核】核实 13 条学校视觉识别色来源说明。\n【2026-12-30 校级标识来源】核实 1 条学校视觉识别色来源说明。\n【2026-12-30 校级标识来源】核实 1 条学校视觉识别色来源说明。",
   "source": {
     "discipline": {
       "name": "教育部第四轮学科评估 · 0808 电气工程",
@@ -27,7 +27,7 @@
     }
   },
   "fieldNotes": {
-    "disciplineLevel": "第四轮 0808 电气工程 官方档位，逐条取自教育部学位中心公布名单原文；未出现在官方名单中的院校一律置 null，不做推断。",
+    "disciplineLevel": "第四轮原表按学科和学校代码核对。未单列的学校保留空值。",
     "inRotation": "true = 参与主界面「每日轮播池」；false = 仅存在于院校库（军队院校与第四轮学科评估 C/C- 档院校一律 false，沿用既有四库口径）。",
     "qsRank": "QS 世界大学排名，降级为补充标签：仅当 qsRank 为数字且 <= 300 时才显示「QS #N」标签，否则不显示。",
     "motto": "正式中文校训及其核验状态见 docs/evidence/university-chinese-motto-20261227.md。schoolCulture 为另行标明的校风或学风。",
@@ -147,7 +147,7 @@
         "tint": "#F8E3E4",
         "deep": "#7A0D12"
       },
-      "colorSource": "西安交通大学视觉形象识别系统 vi.xjtu.edu.cn「色彩规范」：校徽红色标准值 RGB(200,22,30)、蓝色标准值 RGB(0,78,151)、灰色标准值 RGB(220,220,221)。色值经百度百科「西安交通大学校徽」词条转录，未直接读取 VI 站色卡文件，且 tint/deep 为按主色推衍，故 colorCalibrated 记 false，建议人工按 VI 原件复核。",
+      "colorSource": "学校视觉识别系统《色彩规范》列出红、蓝、灰三种校徽标准色，依据场景选用。",
       "colorCalibrated": false,
       "intro": "西安交通大学位于西安，在教育部第四轮学科评估中，电气工程学科获评 A+ 档。BCMR2026 全国第 1、BCSR2025 全国第 1。",
       "strengths": [
@@ -207,6 +207,40 @@
           "sourceUrl": "https://xxgk.xjtu.edu.cn/info/1079/7057.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.xjtu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0808，原榜完整接口逐行核对名次和百分位。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0808，原表第 49 页，10698 西安交通大学，A+ 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080601。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://vi.xjtu.edu.cn/jcbf/scgf.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -227,7 +261,7 @@
         "tint": null,
         "deep": null
       },
-      "colorSource": null,
+      "colorSource": "学校新闻网介绍视觉标识规范升级，明确学校标准色为华科红和华科蓝。",
       "colorCalibrated": false,
       "intro": "华中科技大学位于湖北·武汉，在教育部第四轮学科评估中，电气工程学科获评 A 档。BCMR2026 全国第 3、BCSR2025 全国第 2。",
       "strengths": [
@@ -287,6 +321,40 @@
           "sourceUrl": "https://hust.edu.cn/xxgk/xxzc.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://english.hust.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0808，原榜完整接口逐行核对名次和百分位。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0808，原表第 49 页，10487 华中科技大学，A 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080601。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://news.hust.edu.cn/info/1002/54091.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -307,7 +375,7 @@
         "tint": "#EDE1EE",
         "deep": "#3B0543"
       },
-      "colorSource": "学校视觉识别系统（清华紫），由需求方预先确认",
+      "colorSource": "《清华大学章程》规定校色为紫色和白色。应用当前紫色的具体数值待按视觉规范核对。",
       "colorCalibrated": true,
       "intro": "清华大学位于北京，在教育部第四轮学科评估中，电气工程学科获评 A+ 档。BCMR2026 全国第 2、BCSR2025 全国第 3。",
       "strengths": [
@@ -367,6 +435,40 @@
           "sourceUrl": "https://xsg.tsinghua.edu.cn/info/1005/1175.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.tsinghua.edu.cn/en/",
+          "checkedAt": "2026-12-29",
+          "note": "校方英文官网核对正式英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0808，原榜完整接口逐行核对名次和百分位。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0808，原表第 49 页，10003 清华大学，A+ 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080601。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.tsinghua.edu.cn/info/1181/51525.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -382,7 +484,7 @@
       "qsRank": null,
       "qsRankBand": null,
       "brand": null,
-      "colorSource": null,
+      "colorSource": "章程第九十二条规定校标以蓝色和红色为基调色。",
       "colorCalibrated": false,
       "intro": "华北电力大学在教育部第四轮学科评估中，电气工程学科获评 A 档。BCMR2026 全国第 6、BCSR2025 全国第 4。",
       "strengths": [
@@ -438,6 +540,40 @@
           "sourceUrl": "https://www.ncepu.edu.cn/xxgk/xxzc/index.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://english.ncepu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0808，原榜完整接口逐行核对名次和百分位。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0808，原表第 49 页，10079 华北电力大学，A 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080601。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://osa.ncepu.edu.cn/bmgk/gzzd/68db3b1dcb48419db5038bce88d7284f.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -458,7 +594,7 @@
         "tint": "#E0EAEE",
         "deep": "#003044"
       },
-      "colorSource": "哈尔滨工业大学 VIS 视觉识别系统 A-4-01 色彩规范：哈工大蓝 CMYK C90 M73 Y14 K0 / HEX 005375 / PANTONE 2392C / RAL 5009。红色（庆典红）仅在特殊情况下使用，正常使用以哈工大蓝为主，故不作辅助色。",
+      "colorSource": "哈尔滨工业大学视觉识别手册 A-4-01 列出哈工大蓝 RGB 0/83/117、网页色值 #005375，校本部日常用色与应用主色一致。",
       "colorCalibrated": true,
       "intro": "哈尔滨工业大学位于黑龙江·哈尔滨（另有威海、深圳校区），在教育部第四轮学科评估中，电气工程学科获评 A- 档。BCMR2026 全国第 4、BCSR2025 全国第 6。",
       "strengths": [
@@ -518,6 +654,40 @@
           "sourceUrl": "https://xxgk.hit.edu.cn/_upload/article/files/26/b0/aaf6d58f4c5d8d2dee465d117e04/860ec0df-dd3e-4694-adad-cf91a1ea5109.pdf#page=25",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.hit.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0808，原榜完整接口逐行核对名次和百分位。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0808，原表第 49 页，10213 哈尔滨工业大学，A- 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080601。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://zri.hit.edu.cn/_upload/article/files/98/51/0533957a4593ace7556731065e61/375a362f-fbc3-4fc2-ba9e-2a62ab40d890.pdf",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -598,6 +768,34 @@
           "sourceUrl": "https://www.hnu.edu.cn/info/1096/1261.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www-en.hnu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0808，原榜完整接口逐行核对名次和百分位。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0808，原表第 49 页，10532 湖南大学，B+ 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080601。详见 v6-p2-intro-matches-20261230.json。"
         }
       }
     },
@@ -618,7 +816,7 @@
         "tint": null,
         "deep": null
       },
-      "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
+      "colorSource": "重庆大学视觉形象识别管理办法第七条规定主色重大蓝（CMYK 100/70/0/5），辅色为黄和绿。",
       "colorCalibrated": false,
       "intro": "重庆大学位于重庆，在教育部第四轮学科评估中，电气工程学科获评 A- 档。BCMR2026 全国第 7、BCSR2025 全国第 7。",
       "strengths": [
@@ -677,6 +875,40 @@
           "sourceUrl": "https://news.cqu.edu.cn/info/1007/871771.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://zhaosheng.cqu.edu.cn/pub/desktopend/contentpage/1190",
+          "checkedAt": "2026-12-29",
+          "note": "外部读取校方官方正文，核对英文校名；本机直连状态未独立测定。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0808，原榜完整接口逐行核对名次和百分位。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0808，原表第 49 页，10611 重庆大学，A- 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080601。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.cqu.edu.cn/zhongqingdaxueshijuexingxiangshibiexitongguanlibanfa.pdf#page=2",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -697,7 +929,7 @@
         "tint": "#E0E8F1",
         "deep": "#00254F"
       },
-      "colorSource": "浙江大学视觉形象识别系统：标准色「求是蓝」RGB(0,63,136)=#003F88；主辅助色「创新红」RGB(176,31,36)=#B01F24（2015 年 9 月校务会审议通过）",
+      "colorSource": "浙江大学英文官网列出求是蓝 #003F88 和创新红 #B01F24。应用主色采用求是蓝。仅核对主色来源，其余界面配色未经校方确认。",
       "colorCalibrated": true,
       "intro": "浙江大学位于浙江·杭州，在教育部第四轮学科评估中，电气工程学科获评 A- 档。BCMR2026 全国第 5、BCSR2025 全国第 8。",
       "strengths": [
@@ -757,6 +989,40 @@
           "sourceUrl": "https://www.zju.edu.cn/xx1/listm.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.zju.edu.cn/english/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0808，原榜完整接口逐行核对名次和百分位。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0808，原表第 49 页，10335 浙江大学，A- 档。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.zju.edu.cn/english/mission_vision/list.htm",
+          "checkedAt": "2026-12-30",
+          "note": "只核实来源说明和主色映射，四色整体仍待核。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080601。详见 v6-p2-intro-matches-20261230.json。"
         }
       }
     },
@@ -777,7 +1043,7 @@
         "tint": "#E4E7ED",
         "deep": "#10223E"
       },
-      "colorSource": "天津大学视觉识别系统（北洋蓝），官方未公布标准色值，此处为近似取值。",
+      "colorSource": "天津大学“天大标识”页面列出校色北洋蓝，并规定校旗使用该色。应用蓝色为现有近似值。",
       "colorCalibrated": false,
       "intro": "天津大学位于天津，在教育部第四轮学科评估中，电气工程学科获评 B+ 档。BCMR2026 全国第 8、BCSR2025 全国第 9。",
       "strengths": [
@@ -837,6 +1103,40 @@
           "sourceUrl": "https://www.tju.edu.cn/info/1110/1567.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.tju.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0808，原榜完整接口逐行核对名次和百分位。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0808，原表第 49 页，10056 天津大学，B+ 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080601。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.tju.edu.cn/tdgk/tdbs.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -857,7 +1157,7 @@
         "tint": null,
         "deep": null
       },
-      "colorSource": null,
+      "colorSource": "《西南交通大学章程》第八十四条规定标准色为交大蓝（CMYK 93/40/5/5）和交大黄（0/40/100/0）。",
       "colorCalibrated": false,
       "intro": "西南交通大学位于四川·成都，在教育部第四轮学科评估中，电气工程学科获评 B+ 档。BCMR2026 全国第 9、BCSR2025 全国第 11。",
       "strengths": [
@@ -917,6 +1217,40 @@
           "sourceUrl": "https://zlfz.swjtu.edu.cn/info/1056/1886.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.swjtu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0808，原榜完整接口逐行核对名次和百分位。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0808，原表第 49 页，10613 西南交通大学，B+ 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080601。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/srcsite/A02/zfs_gdxxzc/201504/t20150408_189401.html",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -937,7 +1271,7 @@
         "tint": "#EAEFE6",
         "deep": "#2D481A"
       },
-      "colorSource": "学校视觉识别系统（东南绿），由需求方预先确认",
+      "colorSource": "东南大学视觉识别系统 A5-1 列出绿 #4C7D2C、黄 #FDD000 和黑 #231815。应用现用绿色属于近似值。",
       "colorCalibrated": true,
       "intro": "东南大学位于江苏·南京，在教育部第四轮学科评估中，电气工程学科获评 B+ 档。BCMR2026 全国第 10、BCSR2025 全国第 10。",
       "strengths": [
@@ -997,6 +1331,40 @@
           "sourceUrl": "https://www.seu.edu.cn/p47320c47319/list.psp",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.seu.edu.cn/english/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0808，原榜完整接口逐行核对名次和百分位。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0808，原表第 49 页，10286 东南大学，B+ 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080601。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.seu.edu.cn/_upload/article/files/54/dc/75a765d84ecca0d15308200f26eb/c0724914-d5a9-4690-a505-d592c1c29fe0.pdf#page=1",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -1017,7 +1385,7 @@
         "tint": "#F8E3E4",
         "deep": "#740D11"
       },
-      "colorSource": "学校视觉识别系统（交大红），由需求方预先确认",
+      "colorSource": "上海交通大学视觉识别系统管理办法第七条列出红色（CMYK 20/100/100/0）。应用红色是现有显示取值。",
       "colorCalibrated": true,
       "intro": "上海交通大学位于上海，在教育部第四轮学科评估中，电气工程学科获评 B+ 档。BCMR2026 全国第 11、BCSR2025 全国第 12。",
       "strengths": [
@@ -1077,6 +1445,40 @@
           "sourceUrl": "https://gk.sjtu.edu.cn/Assets/userfiles/sys_eb538c1c-65ff-4e82-8e6a-a1ef01127fed/files/20201110/20201110211001934.pdf#page=5",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.sjtu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0808，原榜完整接口逐行核对名次和百分位。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0808，原表第 49 页，10248 上海交通大学，B+ 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080601。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://vi.sjtu.edu.cn/index.php/articles/bulletin/16",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -1097,7 +1499,7 @@
         "tint": null,
         "deep": null
       },
-      "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
+      "colorSource": "学校官网介绍学校视觉形象识别系统统一采用“南航蓝”。",
       "colorCalibrated": false,
       "intro": "南京航空航天大学位于江苏·南京，在教育部第四轮学科评估中，电气工程学科获评 B+ 档。BCMR2026 全国第 18、BCSR2025 全国第 13。",
       "strengths": [
@@ -1153,6 +1555,40 @@
           "sourceUrl": "https://nuaa.edu.cn/2021/0308/c14599a237515/page.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.nuaa.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0808，原榜完整接口逐行核对名次和百分位。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0808，原表第 49 页，10287 南京航空航天大学，B+ 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080601。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://nuaa.edu.cn/2020/0623/c852a205879/page.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -1173,7 +1609,7 @@
         "tint": null,
         "deep": null
       },
-      "colorSource": null,
+      "colorSource": "山东大学新闻网校标说明列出山大红的印刷标准值 CMYK 26/100/100/28，适用范围为校标。",
       "colorCalibrated": false,
       "intro": "山东大学位于山东·济南，在教育部第四轮学科评估中，电气工程学科获评 B+ 档。BCMR2026 全国第 14、BCSR2025 全国第 16。",
       "strengths": [
@@ -1233,6 +1669,40 @@
           "sourceUrl": "https://www.sdu.edu.cn/sdgk/sdzc.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.en.sdu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0808，原榜完整接口逐行核对名次和百分位。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0808，原表第 49 页，10422 山东大学，B+ 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080601。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://view.sdu.edu.cn/info/1018/170846.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -1253,7 +1723,7 @@
         "tint": null,
         "deep": null
       },
-      "colorSource": null,
+      "colorSource": "武汉大学标识页列出珞珈蓝 RGB 0/37/84 和珞珈绿 RGB 17/87/64，另列辅助色。",
       "colorCalibrated": false,
       "intro": "武汉大学位于湖北·武汉，在教育部第四轮学科评估中，电气工程学科获评 B 档。BCMR2026 全国第 13、BCSR2025 全国第 18。",
       "strengths": [
@@ -1313,6 +1783,40 @@
           "sourceUrl": "https://www.whu.edu.cn/xxgk/wdzc.htm?urltype=tree.TreeTempUrl&wbtreeid=1129",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.whu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0808，原榜完整接口逐行核对名次和百分位。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0808，原表第 49 页，10486 武汉大学，B 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080601。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.whu.edu.cn/xxgk/wdbs.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -1328,7 +1832,7 @@
       "qsRank": null,
       "qsRankBand": null,
       "brand": null,
-      "colorSource": null,
+      "colorSource": "官网《校标》明确选用绿色为标准色。",
       "colorCalibrated": false,
       "intro": "东北电力大学在教育部第四轮学科评估中，电气工程学科获评 B 档。BCMR2026 全国第 23、BCSR2025 全国第 20。",
       "strengths": [
@@ -1384,6 +1888,40 @@
           "sourceUrl": "https://dwygb.neepu.edu.cn/info/1014/3425.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "http://en.neepu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0808，原榜完整接口逐行核对名次和百分位。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0808，原表第 49 页，10188 东北电力大学，B 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080601。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.neepu.edu.cn/info/1019/27774.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -1399,7 +1937,7 @@
       "qsRank": null,
       "qsRankBand": null,
       "brand": null,
-      "colorSource": null,
+      "colorSource": "视觉形象识别手册 A1.5-1 将标准色定义为工大蓝（WEB #092C87）。",
       "colorCalibrated": false,
       "intro": "河北工业大学在教育部第四轮学科评估中，电气工程学科获评 B 档。BCMR2026 全国第 20、BCSR2025 全国第 17。",
       "strengths": [
@@ -1455,6 +1993,40 @@
           "sourceUrl": "https://hebut.edu.cn/gdgk/dxzc/index.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://eweb.hebut.edu.cn/abouthebut/overview",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0808，原榜完整接口逐行核对名次和百分位。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0808，原表第 49 页，10080 河北工业大学，B 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080601。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.hebut.edu.cn/docs/2022-05/d45b55ad5cb64d6f8a501d9453d9247d.pdf#page=15",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -1475,7 +2047,7 @@
         "tint": "#E0EBF5",
         "deep": "#00305E"
       },
-      "colorSource": "取自西北工业大学官网首页校名标识图 www.nwpu.edu.cn/images/logo2.png 逐像素实测主色 #0053A3（占比 85.3%），近似值；官方仅公布校徽标准色 CMYK（C100 M70，称「工大蓝」），未公布 HEX。",
+      "colorSource": "《西北工业大学章程》列出校旗采用学校标准色，原文列 C100 M70。应用 HEX 来源为既有标识取色，属于近似值。",
       "colorCalibrated": false,
       "intro": "西北工业大学位于陕西·西安，在教育部第四轮学科评估中，电气工程学科获评 B 档。BCMR2026 全国第 16、BCSR2025 全国第 14。",
       "strengths": [
@@ -1539,6 +2111,40 @@
           "sourceUrl": "https://xxgk.nwpu.edu.cn/info/1051/1951.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.nwpu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0808，原榜完整接口逐行核对名次和百分位。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0808，原表第 49 页，10699 西北工业大学，B 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080601。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://xxgk.nwpu.edu.cn/info/1051/1951.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -1619,6 +2225,34 @@
           "sourceUrl": "https://www.scut.edu.cn/new/9018/list.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.scut.edu.cn/en/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0808，原榜完整接口逐行核对名次和百分位。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0808，原表第 49 页，10561 华南理工大学，B 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080601。详见 v6-p2-intro-matches-20261230.json。"
         }
       }
     },
@@ -1634,7 +2268,7 @@
       "qsRank": null,
       "qsRankBand": null,
       "brand": null,
-      "colorSource": null,
+      "colorSource": "学校官网《哈尔滨理工大学校徽》说明校徽主色为科技蓝。",
       "colorCalibrated": false,
       "intro": "哈尔滨理工大学在教育部第四轮学科评估中，电气工程学科获评 B 档。BCMR2026 全国第 29、BCSR2025 全国第 21。",
       "strengths": [
@@ -1690,6 +2324,40 @@
           "sourceUrl": "https://www.hrbust.edu.cn/info/1404/21970.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.hrbust.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0808，原榜完整接口逐行核对名次和百分位。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0808，原表第 49 页，10214 哈尔滨理工大学，B 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080601。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.hrbust.edu.cn/info/1378/12122.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -1710,7 +2378,7 @@
         "tint": null,
         "deep": null
       },
-      "colorSource": "seed",
+      "colorSource": "教育部核准的《合肥工业大学章程》标注标准色 CMYK 30/100/95/5。",
       "colorCalibrated": false,
       "intro": "合肥工业大学位于安徽·合肥，在教育部第四轮学科评估中，电气工程学科获评 B 档。BCMR2026 全国第 27、BCSR2025 全国第 19。",
       "strengths": [
@@ -1766,6 +2434,40 @@
           "sourceUrl": "https://news.hfut.edu.cn/info/1011/13883.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.hfut.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0808，原榜完整接口逐行核对名次和百分位。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0808，原表第 49 页，10359 合肥工业大学，B 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080601。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/srcsite/A02/zfs_gdxxzc/201503/t20150317_189399.html",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -1786,7 +2488,7 @@
         "tint": null,
         "deep": null
       },
-      "colorSource": null,
+      "colorSource": "四川大学“川大标识”页列出锦绣红和优雅灰为学校标准色，校旗用色另有规范。",
       "colorCalibrated": false,
       "intro": "四川大学位于四川·成都，在教育部第四轮学科评估中，电气工程学科获评 B- 档。BCMR2026 全国第 17、BCSR2025 全国第 23。",
       "strengths": [
@@ -1846,6 +2548,40 @@
           "sourceUrl": "https://www.scu.edu.cn/old/xxgknew/cdbs/xx.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://international.scu.edu.cn/About_Us/What_We_Do/International_Cooperation.htm",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0808，原榜完整接口逐行核对名次和百分位。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0808，原表第 49 页，10610 四川大学，B- 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080601。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.scu.edu.cn/xxgk/cdbs.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -1861,7 +2597,7 @@
       "qsRank": null,
       "qsRankBand": null,
       "brand": null,
-      "colorSource": null,
+      "colorSource": "上海电力大学视觉形象识别系统第四部分列出标准色 #CC0000 和 #00706B。",
       "colorCalibrated": false,
       "intro": "上海电力大学在教育部第四轮学科评估中，电气工程学科获评 B- 档。BCMR2026 全国第 22、BCSR2025 全国第 29。",
       "strengths": [
@@ -1917,6 +2653,40 @@
           "sourceUrl": "https://www.shiep.edu.cn/about_suep/list.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://shiep.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0808，原榜完整接口逐行核对名次和百分位。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0808，原表第 49 页，10256 上海电力大学，B- 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080601。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.shiep.edu.cn/vi/list.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -1937,7 +2707,7 @@
         "tint": "#E0E7F2",
         "deep": "#001F54"
       },
-      "colorSource": "北京交通大学官网标准色 C100 M85 Y0 K5 / R0 G54 B144 = #003690（bjtu.edu.cn/xxgk/xxbz/index.htm），由需求方预先确认",
+      "colorSource": "北京交通大学学校标志页列出交大蓝 RGB(0,54,144)，对应应用主色 #003690。仅核对主色来源，其余界面配色未经校方确认。",
       "colorCalibrated": true,
       "intro": "北京交通大学位于北京，在教育部第四轮学科评估中，电气工程学科获评 B 档。BCMR2026 全国第 19、BCSR2025 全国第 24。",
       "strengths": [
@@ -1997,6 +2767,40 @@
           "sourceUrl": "https://news.bjtu.edu.cn/info/1003/19346.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.bjtu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0808，原榜完整接口逐行核对名次和百分位。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0808，原表第 49 页，10004 北京交通大学，B 档。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.bjtu.edu.cn/xxgk/xxbz/index.htm",
+          "checkedAt": "2026-12-30",
+          "note": "只核实来源说明和主色映射，四色整体仍待核。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080601。详见 v6-p2-intro-matches-20261230.json。"
         }
       }
     },
@@ -2017,7 +2821,7 @@
         "tint": null,
         "deep": null
       },
-      "colorSource": null,
+      "colorSource": "章程第八十六条规定校识色为蓝色（C100 M70）。",
       "colorCalibrated": false,
       "intro": "东北大学位于辽宁·沈阳，在教育部第四轮学科评估中，电气工程学科获评 C+ 档。BCMR2026 全国第 33、BCSR2025 全国第 25。",
       "strengths": [
@@ -2077,6 +2881,40 @@
           "sourceUrl": "https://neu.edu.cn/xygk/xxzc/dbdxzc.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://english.neu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0808，原榜完整接口逐行核对名次和百分位。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0808，原表第 49 页，10145 东北大学，C+ 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080601。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.neu.edu.cn/xygk/xxzc/dbdxzc.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -2097,7 +2935,7 @@
         "tint": null,
         "deep": null
       },
-      "colorSource": null,
+      "colorSource": "信息公开网校徽发布说明记载圆形校徽整体为蓝色。",
       "colorCalibrated": false,
       "intro": "中国矿业大学位于江苏·徐州，在教育部第四轮学科评估中，电气工程学科获评 B 档。BCMR2026 全国第 32、BCSR2025 全国第 34。",
       "strengths": [
@@ -2157,6 +2995,40 @@
           "sourceUrl": "https://cumt.edu.cn/xxgk/kdzc1/xywhybs.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://sac.cumt.edu.cn/english/ABOUT/About_CUMT.htm",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0808，原榜完整接口逐行核对名次和百分位。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0808，原表第 49 页，10290 中国矿业大学，B 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080601。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://xxgk.cumt.edu.cn/c0/23/c1959a180259/page.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -2177,7 +3049,7 @@
         "tint": null,
         "deep": null
       },
-      "colorSource": null,
+      "colorSource": "校方《校徽》说明梅花形校徽采用白底蓝字。",
       "colorCalibrated": false,
       "intro": "河海大学位于江苏·南京，在教育部第四轮学科评估中，电气工程学科获评 B- 档。BCMR2026 全国第 35、BCSR2025 全国第 28。",
       "strengths": [
@@ -2237,6 +3109,40 @@
           "sourceUrl": "https://www.hhu.edu.cn/16347/list.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.hhu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0808，原榜完整接口逐行核对名次和百分位。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0808，原表第 49 页，10294 河海大学，B- 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080601。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://alumni.hhu.edu.cn/xywh/",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -2257,7 +3163,7 @@
         "tint": null,
         "deep": null
       },
-      "colorSource": "seed",
+      "colorSource": "章程第九十一条说明圆形学校徽志外环为蓝色。",
       "colorCalibrated": false,
       "intro": "长沙理工大学位于湖南·长沙，在教育部第四轮学科评估中，电气工程学科获评 B- 档。BCMR2026 全国第 24、BCSR2025 全国第 27。",
       "strengths": [
@@ -2313,6 +3219,40 @@
           "sourceUrl": "https://www.csust.edu.cn/info/1480/19626.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.csust.edu.cn/gjxy/ywbwz/About_US/CSUST.htm",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0808，原榜完整接口逐行核对名次和百分位。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0808，原表第 49 页，10536 长沙理工大学，B- 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080601。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.csust.edu.cn/xxgk/xxzc.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -2384,6 +3324,34 @@
           "sourceUrl": "https://xjc.ctgu.edu.cn/info/1177/1562.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://eng.ctgu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0808，原榜完整接口逐行核对名次和百分位。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0808，原表第 49 页，11075 三峡大学，B- 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080601。详见 v6-p2-intro-matches-20261230.json。"
         }
       }
     },
@@ -2460,6 +3428,34 @@
           "sourceUrl": "https://www.tyut.edu.cn/xxgk1/xxzc.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://english.tyut.edu.cn/About.htm",
+          "checkedAt": "2026-12-29",
+          "note": "外部读取校方官方正文，核对英文校名；本机直连状态未独立测定。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0808，原榜完整接口逐行核对名次和百分位。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0808，原表第 49 页，10112 太原理工大学，B- 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080601。详见 v6-p2-intro-matches-20261230.json。"
         }
       }
     },
@@ -2480,7 +3476,7 @@
         "tint": null,
         "deep": null
       },
-      "colorSource": null,
+      "colorSource": "大连理工大学视觉形象识别系统管理办法以大工蓝为标准主色，并规定按四色印刷色值应用。",
       "colorCalibrated": false,
       "intro": "大连理工大学位于大连，在教育部第四轮学科评估中，电气工程学科获评 B- 档。BCMR2026 全国第 21、BCSR2025 全国第 35。",
       "strengths": [
@@ -2536,6 +3532,40 @@
           "sourceUrl": "https://www.dlut.edu.cn/xxgk/dxwh/xf.htm",
           "checkedAt": "2026-12-27",
           "note": "校级文化页将此语定为校风。原校训字段为大工精神。院系报道口径不同，正式校训待校级材料确认。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.dlut.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "校方英文官网核对正式英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0808，原榜完整接口逐行核对名次和百分位。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0808，原表第 49 页，10141 大连理工大学，B- 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080601。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://office.dlut.edu.cn/info/1050/2650.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       },
       "schoolCulture": "校风：团结、进取、求实、创新"
@@ -2557,7 +3587,7 @@
         "tint": null,
         "deep": null
       },
-      "colorSource": null,
+      "colorSource": "同济大学新闻网校徽、校名标识参考注明同济蓝标准色为 CMYK 100/60/0/0。",
       "colorCalibrated": false,
       "intro": "同济大学位于上海，在教育部第四轮学科评估中，电气工程学科获评 C+ 档。BCMR2026 全国第 28、BCSR2025 全国第 38。",
       "strengths": [
@@ -2617,6 +3647,40 @@
           "sourceUrl": "https://www.tongji.edu.cn/xxgk/xxzc.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://study.tongji.edu.cn/en/ABOUT_US/University_Overview.htm",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0808，原榜完整接口逐行核对名次和百分位。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0808，原表第 49 页，10247 同济大学，C+ 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080601。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://news.tongji.edu.cn/info/1121/1549861.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -2632,7 +3696,7 @@
       "qsRank": null,
       "qsRankBand": null,
       "brand": null,
-      "colorSource": null,
+      "colorSource": "学校官网校徽释义列出正蓝色、纯白色两种基准颜色。",
       "colorCalibrated": false,
       "intro": "沈阳工业大学在教育部第四轮学科评估中，电气工程学科获评 B+ 档。BCMR2026 全国第 41、BCSR2025 全国第 30。",
       "strengths": [
@@ -2688,6 +3752,40 @@
           "sourceUrl": "https://www.sut.edu.cn/info/1008/1503.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://english.sut.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0808，原榜完整接口逐行核对名次和百分位。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0808，原表第 49 页，10142 沈阳工业大学，B+ 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080601。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.sut.edu.cn/info/1008/1502.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -2764,6 +3862,34 @@
           "sourceUrl": "https://job.ahu.edu.cn/_upload/article/files/45/d0/f0fec2f044b694f5404e68735691/30ef0c6f-d001-474e-9160-ff30fea1614a.pdf#page=10",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.ahu.edu.cn/_t992/2023/1117/c15046a322681/page.htm",
+          "checkedAt": "2026-12-29",
+          "note": "外部读取校方官方正文，核对英文校名；本机直连状态未独立测定。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0808，原榜完整接口逐行核对名次和百分位。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0808，原表第 49 页未单列该校档位，不推断参评情况。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080601。详见 v6-p2-intro-matches-20261230.json。"
         }
       }
     },
@@ -2779,7 +3905,7 @@
       "qsRank": null,
       "qsRankBand": null,
       "brand": null,
-      "colorSource": null,
+      "colorSource": "校档案馆《燕山大学校徽是怎样形成的？》说明校徽以蓝色为主色。",
       "colorCalibrated": false,
       "intro": "燕山大学在教育部第四轮学科评估中，电气工程学科获评 C+ 档。BCMR2026 全国第 47、BCSR2025 全国第 36。",
       "strengths": [
@@ -2835,6 +3961,40 @@
           "sourceUrl": "https://www.ysu.edu.cn/xxgk/xxzc1.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://english.ysu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0808，原榜完整接口逐行核对名次和百分位。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=49",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0808，原表第 49 页，10216 燕山大学，C+ 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0808",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080601。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://archives.ysu.edu.cn/info/1071/2148.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     }

@@ -41,18 +41,18 @@ export default function DonateDialog({ open, onClose, fromInstall = false }: Don
       slotProps={{ paper: { sx: { borderRadius: 2 } } }}
     >
       <DialogTitle sx={{ pb: 1 }}>
-        {fromInstall ? '感谢安装 学习计划助手 🎉' : '支持作者'}
+        {fromInstall ? '感谢安装 循光序 🎉' : '支持作者'}
       </DialogTitle>
       <DialogContent sx={{ pb: 0 }}>
         <Box sx={{ fontSize: 13.5, color: 'text.secondary', mb: 1.5 }}>
           {fromInstall
-            ? '如果学习计划助手对你有帮助，欢迎用微信扫码请作者喝一杯。以后也可以从「设置 → 关于 → 支持作者」打开收款码。'
+            ? '如果循光序对你有帮助，欢迎用微信扫码请作者喝一杯。以后也可以从「设置 → 关于 → 支持作者」打开收款码。'
             : '如果这个应用帮到了你，欢迎用微信扫码请作者喝一杯。也欢迎给 GitHub 仓库点 Star 或提交反馈。'}
         </Box>
         <Box
           component="img"
           src={qrUrl}
-          alt="学习计划助手作者的微信收款码"
+          alt="循光序作者的微信收款码"
           sx={{
             display: 'block',
             width: '100%',

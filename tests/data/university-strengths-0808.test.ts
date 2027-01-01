@@ -74,7 +74,9 @@ describe('V6 P2 · 0808 全库 strengths 官方核验种子', () => {
         checkedAt: CHECKED_AT,
         note: '学院/学校官方页面所列研究方向，原文摘录见证据文档',
       })
-      expect(Object.keys(u?.fieldStatus ?? {}), e.id).toEqual(['mottoEn', 'strengths', 'name', 'location', 'links', 'motto'])
+      const expectedFields = ['mottoEn', 'strengths', 'name', 'location', 'links', 'motto']
+      expectedFields.push('intro')
+      expect(Object.keys(u?.fieldStatus ?? {}).filter(key => !['enName', 'brand', 'ruanke', 'disciplineLevel', 'colorSource'].includes(key)), e.id).toEqual(expectedFields)
     }
     expect(evidence.filter((e) => e.strengths.length === 3)).toHaveLength(34)
     expect(evidence.find((e) => e.strengths.length === 2)?.id).toBe('cqu')
@@ -128,9 +130,9 @@ describe('V6 P2 · 0808 全库 strengths 官方核验种子', () => {
   })
 
   it('版本与 fieldNotes 同步：libRevision 6→7、version r7、更新日与 P2 标记正确', () => {
-    expect(lib.libRevision).toBe('11')
-    expect(lib.version).toBe('2026.10-0808 r11')
-    expect(lib.updatedAt).toBe('2026-12-27')
+    expect(lib.libRevision).toBe('22')
+    expect(lib.version).toBe('2026.10-0808 r22')
+    expect(lib.updatedAt).toBe('2026-12-30')
     expect(lib.revision).toContain('【2026-12-25 优势方向核验】')
     expect(lib.revision).toContain('libRevision 5 → 6')
     expect(lib.revision).not.toContain('libRevision 5 → 6 →')

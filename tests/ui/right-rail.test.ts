@@ -43,6 +43,7 @@ import {
   WHEEL_SWITCH_COOLDOWN_MS,
   bodyScrollAllows,
   nextRailIndex,
+  edgeStep,
   shouldSwitch,
   wheelAccumStep
 } from '../../src/lib/rightRail'
@@ -128,15 +129,15 @@ describe('源码静态断言：App.tsx railMode 与三卡 display', () => {
     expect(appSrc).toMatch(/mq\.removeEventListener\('change', onChange\)/)
   })
 
-  it('右栏容器类名随 railMode 切换（.rail 仅模式标记）', () => {
+  it('右栏容器类名随 railMode 切换', () => {
     expect(appSrc).toContain("className={railMode ? 'col-right rail' : 'col-right'}")
     expect(appSrc).toContain('ref={rightColRef}')
   })
 
-  it('★ I2 三卡 display 条件各在（活跃卡才显示）；V5.10 rail 态倒计日铺满、非 rail 态自适应', () => {
-    expect(appSrc).toContain("display: railMode && activeCard !== 'focus' ? 'none' : 'flex'")
-    expect(appSrc).toContain("display: railMode && activeCard !== 'countdown' ? 'none' : 'flex'")
-    expect(appSrc).toContain("display: railMode && activeCard !== 'field' ? 'none' : 'flex'")
+  it('★ I2 三卡共用一格，非活跃卡不可交互（活跃卡才显示）；V5.10 rail 态倒计日铺满、非 rail 态自适应', () => {
+    expect(appSrc).toContain('inert: railMode && RIGHT_CARDS[index] !== activeCard')
+    expect(v3Css).toContain('.col-right.rail > .card[inert] { visibility: hidden; }')
+    expect(v3Css).toContain('grid-template-rows: minmax(0, 1fr) 44px 44px')
     // V5.10：专注卡 2.3 1 0；rail 模式倒计日 `1 1 0` 铺满右栏剩余高度（内部网格均分，
     // 超出仍由 .card-bd 滚动），窄屏非 rail 保留 `0 1 auto` 自适应；前沿卡仍为 1 1 0。
     expect(appSrc.match(/flex: '2\.3 1 0'/g) ?? []).toHaveLength(1)
@@ -154,15 +155,15 @@ describe('源码静态断言：App.tsx railMode 与三卡 display', () => {
     expect(appSrc).toMatch(/\{railMode && <RightRail/)
   })
 
-  it('★ I3 滚轮 effect：passive:false + 三份 ref 镜像 + 40px 累积 + 350ms 冷却 + 循环切换', () => {
+  it('★ I3 滚轮 effect：passive:false + 三份 ref 镜像 + 80px 累积 + 500ms 冷却 + 循环切换', () => {
     expect(appSrc).toContain("{ passive: false }")
     expect(appSrc).toContain('activeCardRef.current = activeCard')
     expect(appSrc).toContain('railModeRef.current = railMode')
     expect(appSrc).toContain('wheelAccumRef')
     expect(appSrc).toContain('lastSwitchRef')
     // 阈值常量已随纯函数化搬去 rightRail.ts（不在处理器里写魔法数字，纪律原样）
-    expect(railLibSrc).toMatch(/WHEEL_SWITCH_ACCUM = 40/)
-    expect(railLibSrc).toMatch(/WHEEL_SWITCH_COOLDOWN_MS = 350/)
+    expect(railLibSrc).toMatch(/WHEEL_SWITCH_ACCUM = 80/)
+    expect(railLibSrc).toMatch(/WHEEL_SWITCH_COOLDOWN_MS = 500/)
     // 边界放行判据：App.tsx 调纯函数、参数逐个对；容差算术本身在函数层（第八节真跑）
     expect(appSrc).toContain('bodyScrollAllows(body.scrollTop, body.clientHeight, body.scrollHeight, dir)')
     expect(railLibSrc).toMatch(/scrollHeight <= clientHeight \+ 0\.5/)
@@ -328,10 +329,10 @@ describe('源码静态断言：focusStats 入参默认值', () => {
 //        现在四个判据全部运行时覆盖，边界值逐个钉死。
 // ============================================================
 describe('rightRail：RIGHT_CARDS 与阈值常量', () => {
-  it('顺序 focus→countdown→field（与三卡 DOM 顺序同源）；阈值 40px / 350ms', () => {
+  it('顺序 focus→countdown→field（与三卡 DOM 顺序同源）；阈值 80px / 500ms', () => {
     expect(RIGHT_CARDS).toEqual(['focus', 'countdown', 'field'])
-    expect(WHEEL_SWITCH_ACCUM).toBe(40)
-    expect(WHEEL_SWITCH_COOLDOWN_MS).toBe(350)
+    expect(WHEEL_SWITCH_ACCUM).toBe(80)
+    expect(WHEEL_SWITCH_COOLDOWN_MS).toBe(500)
   })
 })
 
@@ -415,18 +416,18 @@ describe('rightRail：wheelAccumStep 同向累积 / 换向重置', () => {
 })
 
 describe('rightRail：shouldSwitch 累积阈值与冷却', () => {
-  it('累积恰好 40 触发、39 不触发（>= 非严格）', () => {
-    expect(shouldSwitch(40, 1000, 0)).toBe(true)
-    expect(shouldSwitch(39, 1000, 0)).toBe(false)
+  it('累积恰好 80 触发、79 不触发（>= 非严格）', () => {
+    expect(shouldSwitch(80, 1000, 0)).toBe(true)
+    expect(shouldSwitch(79, 1000, 0)).toBe(false)
   })
 
-  it('冷却边界：恰好 350ms 不触发、351ms 触发（> 严格）', () => {
-    expect(shouldSwitch(40, 350, 0)).toBe(false)
-    expect(shouldSwitch(40, 351, 0)).toBe(true)
+  it('冷却边界：恰好 500ms 不触发、501ms 触发（> 严格）', () => {
+    expect(shouldSwitch(80, 500, 0)).toBe(false)
+    expect(shouldSwitch(80, 501, 0)).toBe(true)
   })
 
   it('累积够但冷却内不触发；冷却过了但累积不够也不触发（两个条件 AND）', () => {
-    expect(shouldSwitch(100, 200, 0)).toBe(false)
+    expect(shouldSwitch(200, 200, 0)).toBe(false)
     expect(shouldSwitch(10, 100000, 0)).toBe(false)
   })
 })
@@ -504,5 +505,34 @@ describe('探针视口矩阵：VIEWPORTS mode 与断点规则逐档一致', () =
     // 矩阵必须同时覆盖两类档（纯 rail 或纯降级的矩阵没有回归价值）
     expect(parsed.filter((v) => v.mode === 'rail').length, '矩阵至少 1 档 rail').toBeGreaterThan(0)
     expect(parsed.filter((v) => v.mode === 'degrade').length, '矩阵至少 1 档 degrade').toBeGreaterThan(0)
+  })
+})
+
+describe('右栏边界手势', () => {
+  const first = edgeStep(null, 1, 500, 1000, 0)
+  it('单次大滚动及持续惯性只反馈一次', () => {
+    expect(first.action).toBe('bounce')
+    let st = first.state
+    for (let t = 1010; t <= 2210; t += 40) {
+      const result = edgeStep(st, 1, 150, t, 0)
+      expect(result.action).toBe('wait')
+      st = result.state
+    }
+  })
+  it('停顿后同向累积达到阈值才切换', () => {
+    const a = edgeStep(null, 1, 40, 1000, 0)
+    expect(edgeStep(a.state, 1, 100, 1099, 0).action).toBe('wait')
+    expect(edgeStep(a.state, 1, 40, 1100, 0).action).toBe('switch')
+    const b = edgeStep(a.state, 1, 39, 1100, 0)
+    expect(b.action).toBe('wait')
+    expect(edgeStep(b.state, 1, 1, 1110, 0).action).toBe('switch')
+    expect(edgeStep(first.state, 1, 100, 1250, 0).action).toBe('switch')
+  })
+  it('反向、超时、冷却期间的惯性不借用上次手势', () => {
+    expect(edgeStep(first.state, -1, 500, 1250, 0).action).toBe('bounce')
+    expect(edgeStep(first.state, 1, 500, 3500, 0).action).toBe('bounce')
+    const tail = edgeStep(null, 1, 500, 1490, 1000)
+    expect(tail.action).toBe('wait')
+    expect(edgeStep(tail.state, 1, 500, 1510, 1000).action).toBe('wait')
   })
 })

@@ -2743,6 +2743,28 @@ select.sel:disabled, input.inp:disabled { color: var(--muted); background: var(-
 .tt-zoom-dialog .tt-zoom-legend i.all { background: var(--brand); }
 .tt-zoom-dialog .tt-zoom-note { color: var(--tt-loc); }
 
+/* 三张主卡共用一个稳定的格子，底部两行永远保留原来的点击区域。 */
+.col-right.rail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) 44px 44px;
+}
+.col-right.rail > .card {
+  grid-area: 1 / 1;
+  min-width: 0;
+  overflow: clip;
+}
+.col-right.rail > .card[inert] { visibility: hidden; }
+.col-right.rail > .card[data-rail-exit][inert] {
+  visibility: visible;
+  z-index: 1;
+  pointer-events: none;
+  border-color: transparent;
+  background: transparent !important;
+  box-shadow: none;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
 .rail-strip {
   flex: 0 0 44px;
   height: 44px;
@@ -2760,6 +2782,17 @@ select.sel:disabled, input.inp:disabled { color: var(--muted); background: var(-
   cursor: pointer;
 }
 .rail-strip:hover { background: var(--hover-wash); }
+.rail-strip { transition: background-color var(--dur-fast) var(--ease); }
+.rail-strip .rs-chev { transition: transform var(--dur-fast) var(--ease); }
+.rail-strip:is(:hover, :focus-visible) .rs-chev { transform: translateX(2px); }
+.rail-strip:active .rs-chev { transform: translateX(3px) scale(.88); }
+.rail-strip > :is(.rs-title, .rs-value, .rs-dot) {
+  animation: rail-label-in 180ms var(--ease) backwards;
+}
+@keyframes rail-label-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 .rail-strip:focus-visible {
   outline: 2px solid var(--brand);
   outline-offset: -2px;
@@ -3148,6 +3181,7 @@ select.sel:disabled, input.inp:disabled { color: var(--muted); background: var(-
  * ★ 位置必须在「不进滚动区」的地方：方向视图 6 条会溢出 260px，
  *   放在列表底部会被滚出可视区，等于没有提示（实机截图确认）。
  *   现放在 .fr-head 行尾，两个视图都常驻可见。 */
+.fr-latest { margin-left: auto; font-size: var(--fs-sm); color: var(--muted); white-space: nowrap; }
 .fr-stale {
   display: flex; align-items: center; gap: 5px;
   margin-left: auto;

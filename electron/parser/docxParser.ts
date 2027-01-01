@@ -1,3 +1,4 @@
+import { addSpan } from './rowSpans'
 /**
  * docx 解析器：mammoth → 纯文本行 + 表格二维数组（正则解析 <table>）
  * 纯核心模块，禁止 import electron
@@ -12,6 +13,7 @@ export function extractTablesFromHtml(html: string): string[][][] {
   while ((tableMatch = tableRe.exec(html)) !== null) {
     const tableHtml = tableMatch[1]
     const rows: string[][] = []
+    const occupied = new Map<number, number>()
     const rowRe = /<tr[^>]*>([\s\S]*?)<\/tr>/gi
     let rowMatch: RegExpExecArray | null
     while ((rowMatch = rowRe.exec(tableHtml)) !== null) {
@@ -21,7 +23,16 @@ export function extractTablesFromHtml(html: string): string[][][] {
       let cellMatch: RegExpExecArray | null
       while ((cellMatch = cellRe.exec(rowHtml)) !== null) {
         const cellText = decodeHtml(cellMatch[1])
-        cells.push(cellText.trim())
+        const tag = cellMatch[0].split('>',1)[0]!
+        const span = Number(/rowspan=["'](\d+)["']/i.exec(tag)?.[1] ?? 1)
+        const width = Number(/colspan=["'](\d+)["']/i.exec(tag)?.[1] ?? 1)
+        if (width > 256 || span > 256 || width < 1 || span < 1 || cells.length > 1024) throw Error('表格合并范围异常')
+        while ((occupied.get(cells.length) ?? 0) > rows.length) cells.push('')
+        if (width === 1) addSpan(cells,cells.length,span)
+        for (let k=0; k<width; k++) {
+          if (span > 1) occupied.set(cells.length,rows.length+span)
+          cells.push(k === 0 ? cellText.trim() : '')
+        }
       }
       if (cells.length > 0) rows.push(cells)
     }

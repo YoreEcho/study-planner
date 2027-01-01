@@ -191,6 +191,7 @@ export function normalizeDiscipline(raw: unknown): Discipline | null {
     isDefault: d.isDefault === true,
     note: typeof d.note === 'string' ? d.note : undefined
   }
+  if (d.pilot === true) normalized.pilot = true
   if (d.ruankeSource === 'bcsr' || d.ruankeSource === 'bcmr') normalized.ruankeSource = d.ruankeSource
   if (d.bPlusExempt === true) normalized.bPlusExempt = true
   if (typeof d.bPlusExemptReason === 'string') normalized.bPlusExemptReason = d.bPlusExemptReason

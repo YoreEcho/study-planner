@@ -12,6 +12,7 @@ import path from 'node:path'
 import zlib from 'node:zlib'
 import type { OcrProgressEvent } from '../../src/types'
 import { OCR_RECOGNIZE_TIMEOUT_MS, baseName, checkImportFileSize } from './limits'
+import { Worker } from 'node:worker_threads'
 
 /** OCR 运行时配置（由 ipc 层从 main.ts 注入，保持本模块 electron-free） */
 export interface OcrRuntimeOptions {
@@ -91,6 +92,8 @@ let cancelled = false
  * 用户看到的就变成「已取消」—— 而他并没有取消，是识别卡住了。
  */
 let timedOut = false
+let rejectActive: ((reason: Error) => void) | undefined
+let activeGrid: Worker | undefined
 /** 当前活跃回调（logger 在 worker 创建时闭包绑定，per-call 回调经由此转发） */
 let activeOnProgress: ((stage: OcrProgressEvent['stage'], progress: number, message?: string) => void) | null = null
 
@@ -146,6 +149,10 @@ async function ensureWorker(opts: OcrRuntimeOptions): Promise<TesseractWorkerLik
           activeOnProgress?.(mapStage(m.status), typeof m.progress === 'number' ? m.progress : 0, m.status)
         }
       })
+      if (cancelled) {
+        await w.terminate().catch(() => {})
+        throw new Error('已取消')
+      }
       worker = w
       return w
     })()
@@ -164,6 +171,9 @@ async function ensureWorker(opts: OcrRuntimeOptions): Promise<TesseractWorkerLik
  */
 export async function cancelOcr(): Promise<void> {
   cancelled = true
+  // Tesseract terminates its thread without settling outstanding recognize calls.
+  rejectActive?.(new Error('已取消'))
+  if (activeGrid) void activeGrid.terminate()
   const w = worker
   worker = null
   workerPromise = null
@@ -178,9 +188,43 @@ export async function cancelOcr(): Promise<void> {
 
 /** OCR 一张图片的结果：文本行 +（若可得）带坐标的词元 */
 export interface OcrImageResult {
+  table?: string[][]
+  spans?: [number,number,number][]
+  gridReview?: string
   textLines: string[]
   /** ★ 带bbox 的词元；tesseract 无 words 字段时为 undefined（调用方须降级） */
   words?: TesseractWord[]
+}
+
+type GridResult = Pick<OcrImageResult, 'table' | 'gridReview'>
+
+async function runGridWorker(
+  input: Buffer, words: TesseractWord[], workerPath: string | undefined,
+  engine: TesseractWorkerLike
+): Promise<GridResult> {
+  const folder = workerPath ? path.dirname(workerPath) : __dirname
+  const thread = new Worker(path.join(folder, 'grid-worker.cjs'), {
+    workerData: { bytes: input, words }
+  })
+  activeGrid = thread
+  try {
+    return await new Promise<GridResult>((resolve, reject) => {
+      thread.once('exit', () => resolve({}))
+      thread.once('error', reject)
+      thread.on('message', (msg: { result?: GridResult; retry?: Uint8Array }) => {
+        if (msg.result) return resolve(msg.result)
+        if (!msg.retry || cancelled || engine !== worker) return resolve({})
+        const image = Buffer.from(msg.retry.buffer, msg.retry.byteOffset, msg.retry.byteLength)
+        // Per-call mode 11 handles sparse text and is restored by Tesseract.
+        engine.recognize(image, { tessedit_pageseg_mode: '11' }, { blocks: true })
+          .then(({ data }) => thread.postMessage(flattenBlockWords(data)))
+          .catch(reject)
+      })
+    })
+  } finally {
+    if (activeGrid === thread) activeGrid = undefined
+    void thread.terminate()
+  }
 }
 
 /**
@@ -196,6 +240,7 @@ export interface OcrImageResult {
  */
 async function withOcrTimeout<T>(work: Promise<T>): Promise<T> {
   work.catch(() => {})
+  const interrupted = new Promise<never>((_, reject) => { rejectActive = reject })
   let timer: ReturnType<typeof setTimeout> | undefined
   const timeout = new Promise<never>((_resolve, reject) => {
     timer = setTimeout(() => {
@@ -205,8 +250,9 @@ async function withOcrTimeout<T>(work: Promise<T>): Promise<T> {
     }, OCR_RECOGNIZE_TIMEOUT_MS)
   })
   try {
-    return await Promise.race([work, timeout])
+    return await Promise.race([work, timeout, interrupted])
   } finally {
+    rejectActive = undefined
     if (timer) clearTimeout(timer)
   }
 }
@@ -235,6 +281,7 @@ export async function ocrImage (filePath: string, opts: OcrRuntimeOptions): Prom
     const w = await ensureWorker(opts)
     if (cancelled) throw new Error('已取消')
     let data: TesseractData
+    let grid: Pick<OcrImageResult, 'table' | 'gridReview'> = {}
     try {
       // 读取为 Buffer 再识别：tesseract 的 loadImage 对 Buffer 直接走内存分支，
       // 不会因 is-url 把本地路径 / file:// URL 误判为 URL 再交给 node-fetch
@@ -244,7 +291,21 @@ export async function ocrImage (filePath: string, opts: OcrRuntimeOptions): Prom
       //   这里用「已读入的 Buffer 长度」而不是再 stat 一次 —— 两者必然一致，少一次 IO。
       checkImportFileSize(imgBuf.length, baseName(filePath))
       // v6+：除 text 外的输出格式默认全关，必须显式请求 blocks 才能拿回词元坐标
-      data = (await withOcrTimeout(w.recognize(imgBuf, {}, { blocks: true }))).data
+      // Both attempts share the same worker, cancellation flag and timeout.
+      data = await withOcrTimeout((async () => {
+        const first = (await w.recognize(imgBuf, {}, { blocks: true })).data
+        const stopped = () => cancelled || worker !== w
+        if (ext === 'png' && !stopped()) {
+          try {
+            grid = await runGridWorker(imgBuf, flattenBlockWords(first), opts.workerPath, w)
+          } catch (error) {
+            if (cancelled) throw error
+            // A failed optional pass must not discard the original text.
+            console.warn('[OCR] 表格重建失败，保留首次识别文本')
+          }
+        }
+        return first
+      })())
     } catch (err) {
       // 顺序不能反：超时也会把 cancelled 置 true，必须让超时文案优先
       if (timedOut) {
@@ -261,7 +322,7 @@ export async function ocrImage (filePath: string, opts: OcrRuntimeOptions): Prom
     // ★ 只保留有坐标的词元：置信度过低的（表格线、边框被当成字）留在这里只会
     //   污染列聚类。阈值 30 与 tesseract 默认可用下限一致。
     const words = flattenBlockWords(data)
-    return { textLines: splitTextLines(data.text), words }
+    return { textLines: splitTextLines(data.text), words, ...grid }
   } finally {
     activeOnProgress = null
     busy = false

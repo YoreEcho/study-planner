@@ -55,6 +55,7 @@ const STEPS = ['选择文件', '预览', '确认导入']
 // 课表导入向导（独立组件，由 App 挂载）
 // =====================================================================
 export interface ScheduleImportWizardProps {
+  onImage?: (path: string) => void
   open: boolean
   existingPlans: PlanEntry[]
   settings: Settings
@@ -65,6 +66,7 @@ export interface ScheduleImportWizardProps {
 
 export const ScheduleImportWizard: React.FC<ScheduleImportWizardProps> = ({
   open,
+  onImage,
   onClose,
   onImported,
   onSnackbar
@@ -88,6 +90,16 @@ export const ScheduleImportWizard: React.FC<ScheduleImportWizardProps> = ({
   const [dropHint, setDropHint] = useState('')
 
   /** 课表导入只接受表格/文档；图片走OCR 通道但本组件未订阅进度，会变成数十秒黑箱等待 */
+  const handOffImage = (path: string, name = path): boolean => {
+    if (!onImage || !/\.(png|jpe?g)$/i.test(name)) return false
+    if (!path) {
+      setDropHint('请将截图保存为 PNG 或 JPG 后再选择文件。')
+      return true
+    }
+    reset()
+    onImage(path)
+    return true
+  }
   const SCHEDULE_EXT = /\.(xlsx|xls|xlsm|csv|docx|pdf)$/i
 
   /** 草稿逐条行内编辑：局部更新某条目的字段 */
@@ -138,9 +150,11 @@ export const ScheduleImportWizard: React.FC<ScheduleImportWizardProps> = ({
   const handleSelectFile = async (): Promise<void> => {
     try {
       const result = await appSelectFile([
-        { name: '课表文件（xlsx / xls / csv / docx / pdf）', extensions: ['xlsx', 'xls', 'xlsm', 'csv', 'docx', 'pdf'] }
+        { name: '课表文件（xlsx / xls / csv / docx / pdf）', extensions: ['xlsx', 'xls', 'xlsm', 'csv', 'docx', 'pdf'] },
+        ...(onImage ? [{ name: '课表截图（转入日程识别）', extensions: ['png', 'jpg', 'jpeg'] }] : [])
       ])
       if (result.canceled || !result.filePath) return
+      if (handOffImage(result.filePath)) return
       setFilePath(result.filePath)
     } catch (err) {
       onSnackbar(ipcErrorMessage(err), 'error')
@@ -219,6 +233,7 @@ export const ScheduleImportWizard: React.FC<ScheduleImportWizardProps> = ({
         // 粘贴入口：与拖拽同一条校验，避免粘进来的是图片却在黑箱里等数十秒
         const file = e.clipboardData?.files?.[0]
         if (!file) return
+        if (handOffImage(window.api?.getPathForFile?.(file) ?? '', file.name)) return
         if (!SCHEDULE_EXT.test(file.name)) {
           setDropHint('课表截图请用「导入日程」（带识别进度与取消）；此处只接受表格 / 文档 / PDF。')
           return
@@ -259,6 +274,7 @@ export const ScheduleImportWizard: React.FC<ScheduleImportWizardProps> = ({
               // ★ 课表截图（图片）走OCR 会进入数十秒黑箱等待 —— 本组件**没有订阅
               //   ocr:progress**（见文件头 import 列表），用户既看不到进度也取消不了。
               //   与其让用户踩进去，不如就地拦下并指向正确入口。
+              if (handOffImage(window.api?.getPathForFile?.(file) ?? '', file.name)) return
               if (!SCHEDULE_EXT.test(file.name)) {
                 setDropHint('课表截图请用「导入日程」（带识别进度与取消）；此处只接受表格 / 文档 / PDF。')
                 return
@@ -313,7 +329,7 @@ export const ScheduleImportWizard: React.FC<ScheduleImportWizardProps> = ({
         )}
         {step === 0 && !filePath && (
           <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 1 }}>
-            也可以直接 Ctrl+V 粘贴表格文件；课表截图请用「导入日程」。
+            可粘贴表格文件。选择 PNG 或 JPG 截图会转到「导入日程」，核对后再导入。
           </Typography>
         )}
 

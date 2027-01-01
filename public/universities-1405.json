@@ -1,0 +1,2859 @@
+{
+  "version": "2026.12-1405 r15",
+  "updatedAt": "2026-12-30",
+  "libRevision": "15",
+  "revision": "首批试点，名单及排除依据见 docs/v6-pilot-candidates.json。r2 按校方公开资料补齐优势方向，证据范围见 docs/v6-pilot-strengths.json。 r3 逐页核对本专业试点优势方向，变更见 docs/v6-pilot-page-review.json。\n【2026-12-29 英文校名】按校方英文官网核验 4 条现有校名并补录来源。\n【2026-12-29 英文校名官网页复核】核对 16 条现有校名并补录直连来源。\n【2026-12-29 英文校名原文复核】通过校方官方正文补核 4 条。\n【2026-12-29 英文校名补核】校方文档核验 1 条。\n【2026-12-29 P2 字段证据】登记校色待核实。\n【2026-12-29】按教育部新版目录及解读登记第四轮学科评估不适用。\n【2026-12-29 第四轮原表复查】登记档位、公开范围或不适用理由。\n【2026-12-30 增强字段】按校方学科资料补充专业简介。复核主色来源，保留原配色。\n【2026-12-30 品牌色来源】核实 11 条学校视觉识别色来源说明。\n【2026-12-30 品牌色来源复核】核实 6 条学校视觉识别色来源说明。\n【2026-12-30 校方标识附件】核实 1 条学校视觉识别色来源说明。\n【2026-12-30 校级标识来源】核实 1 条学校视觉识别色来源说明。",
+  "source": {
+    "discipline": "",
+    "qs": "",
+    "ruanke": "https://www.shanghairanking.cn/rankings/bcsr/2026/1405"
+  },
+  "rotation": {
+    "poolSize": 25,
+    "libraryOnly": 0,
+    "excluded": [],
+    "fallbackBrand": "#2e5aac"
+  },
+  "displayRules": {
+    "primaryRanking": "ruanke",
+    "qsBadgeThreshold": 300,
+    "ruankeSource": "bcsr",
+    "ruankeColumnLabel": "软科 2026"
+  },
+  "discipline": {
+    "code": "1405",
+    "name": "智能科学与技术",
+    "majorName": "智能科学与技术"
+  },
+  "scope": {
+    "statement": "试点库，收录软科 2026 中国最好学科排名首页中已匹配既有身份资料的非军队院校。未核实的专业信息留空。"
+  },
+  "fieldDirections": [
+    {
+      "id": "1405-1",
+      "index": 1,
+      "name": "计算机视觉",
+      "desc": "从图像与视频中提取物体、空间和运动信息。",
+      "sourceLabel": "斯坦福人工智能实验室",
+      "url": "https://ai.stanford.edu/research-groups/"
+    },
+    {
+      "id": "1405-2",
+      "index": 2,
+      "name": "自然语言与语音处理",
+      "desc": "研究文本与语音的表示、理解和生成。",
+      "sourceLabel": "斯坦福人工智能实验室",
+      "url": "https://ai.stanford.edu/research-groups/"
+    },
+    {
+      "id": "1405-3",
+      "index": 3,
+      "name": "强化学习与机器人",
+      "desc": "让机器人通过环境反馈调整动作策略。",
+      "sourceLabel": "斯坦福人工智能实验室",
+      "url": "https://ai.stanford.edu/research-groups/"
+    }
+  ],
+  "universities": [
+    {
+      "id": "tsinghua",
+      "name": "清华大学",
+      "enName": "Tsinghua University",
+      "location": "北京",
+      "motto": "自强不息，厚德载物",
+      "mottoEn": "Self-discipline and Social Commitment",
+      "brand": {
+        "primary": "#660874",
+        "secondary": "#D93379",
+        "tint": "#EDE1EE",
+        "deep": "#3B0543"
+      },
+      "colorSource": "《清华大学章程》规定校色为紫色和白色。应用当前紫色的具体数值待按视觉规范核对。",
+      "colorCalibrated": true,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.tsinghua.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": null,
+      "ruanke": {
+        "rank": 1,
+        "percentile": "前3%",
+        "year": 2026
+      },
+      "intro": "清华大学自动化系列出的智能科学与技术方向包括智能基础理论、智能系统与工程、人工智能安全与治理。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "智能基础理论",
+        "智能系统与工程",
+        "人工智能安全与治理"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第3号，学校标识码 4111010003，清华大学，所在地北京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第3号，学校标识码 4111010003，清华大学，所在地北京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.tsinghua.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://xsg.tsinghua.edu.cn/info/1005/1175.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://www.tsinghua.edu.cn/en/About/General_Information.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/1405",
+          "note": "软科 2026 中国最好学科排名 1405"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://www.au.tsinghua.edu.cn/kxyj/xkfx.htm",
+          "checkedAt": "2026-12-29",
+          "note": "自动化系学科方向页中智能科学与技术小节，节选。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://fx.xwapp.moe.gov.cn/article/202209/6321a49bf858056a22552403.html",
+          "checkedAt": "2026-12-29",
+          "note": "1405 智能科学与技术为 2022 年目录新增一级学科，2017 年第四轮学科评估不适用。",
+          "notApplicable": true
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.tsinghua.edu.cn/en/",
+          "checkedAt": "2026-12-29",
+          "note": "校方英文官网核对正式英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.au.tsinghua.edu.cn/kxyj/xkfx.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。自动化系学科方向页中智能科学与技术小节，节选。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.tsinghua.edu.cn/info/1181/51525.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "pku",
+      "name": "北京大学",
+      "enName": "Peking University",
+      "location": "北京",
+      "motto": null,
+      "mottoEn": null,
+      "schoolCulture": "校风：爱国、进步、民主、科学；学风：勤奋、严谨、求实、创新",
+      "brand": {
+        "primary": "#94070A",
+        "secondary": "#3B0405",
+        "tint": "#F2E1E2",
+        "deep": "#560406"
+      },
+      "colorSource": "北京大学视觉识别手册同时列有网页用 #94070A 与 RGB 139/0/18。应用主色对应网页用值，两种媒介值分别记录。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.pku.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": null,
+      "ruanke": {
+        "rank": 2,
+        "percentile": "前3%",
+        "year": 2026
+      },
+      "intro": "北京大学的智能科学与技术招生资料提到机器学习理论、强化学习。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "机器学习理论",
+        "强化学习"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1号，学校标识码 4111010001，北京大学，所在地北京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1号，学校标识码 4111010001，北京大学，所在地北京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.pku.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0810 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "officially_absent",
+          "sourceUrl": "https://www.xsg.pku.edu.cn/details/1563.html",
+          "checkedAt": "2026-12-27",
+          "note": "北大校史馆区分校风、学风和校训，明确北京大学实无校训。"
+        },
+        "mottoEn": {
+          "state": "officially_absent",
+          "sourceUrl": "https://www.xsg.pku.edu.cn/details/1563.html",
+          "checkedAt": "2026-12-23",
+          "note": "北京大学校史馆《北大校训》明确北大无正式校训，英文站亦无"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/1405",
+          "note": "软科 2026 中国最好学科排名 1405"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://sist.pku.edu.cn/info/1034/9565.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《智能学院2027年招生指南-北京大学智能学院》节选校方公开的相关学科或院系方向。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://fx.xwapp.moe.gov.cn/article/202209/6321a49bf858056a22552403.html",
+          "checkedAt": "2026-12-29",
+          "note": "1405 智能科学与技术为 2022 年目录新增一级学科，2017 年第四轮学科评估不适用。",
+          "notApplicable": true
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://english.pku.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "校方英文官网核对正式英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://sist.pku.edu.cn/info/1034/9565.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。节选校方公开的相关学科或院系方向。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://vim.pku.edu.cn/cjwt",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "bit",
+      "name": "北京理工大学",
+      "enName": "Beijing Institute of Technology",
+      "location": "北京",
+      "motto": "德以明理，学以精工",
+      "mottoEn": "Take virtue as the principle, learn to be good at industry",
+      "brand": {
+        "primary": "#00713C",
+        "secondary": "#023C20",
+        "tint": "#E0EEE8",
+        "deep": "#004223"
+      },
+      "colorSource": "《北京理工大学章程》规定校徽以绿色为主，辅助色为墨绿色和褐色。应用所用 HEX 为近似配色。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.bit.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": null,
+      "ruanke": {
+        "rank": 3,
+        "percentile": "前7%",
+        "year": 2026
+      },
+      "intro": "北京理工大学在智能科学与技术领域，部分团队研究计算视觉与认知、图像/视频学习与推理。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "计算视觉与认知",
+        "图像/视频学习与推理"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第7号，学校标识码 4111010007，北京理工大学，所在地北京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第7号，学校标识码 4111010007，北京理工大学，所在地北京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.bit.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.bit.edu.cn/xww/lgxb21/a107117.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://english.bit.edu.cn/2024-05/29/c_969216.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文 Overview 页写明 Its motto（德以明理，学以精工；旧版译法 virtue to approach truth, knowledge to be profound）"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/1405",
+          "note": "软科 2026 中国最好学科排名 1405"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://cs.bit.edu.cn/jgsz/jsjxy1/txjsygzznyjs/index.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《图像计算与感知智能研究所-北京理工大学计算机学院》校方列出的研究机构或团队方向，仅代表相关团队。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://fx.xwapp.moe.gov.cn/article/202209/6321a49bf858056a22552403.html",
+          "checkedAt": "2026-12-29",
+          "note": "1405 智能科学与技术为 2022 年目录新增一级学科，2017 年第四轮学科评估不适用。",
+          "notApplicable": true
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://english.bit.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://cs.bit.edu.cn/jgsz/jsjxy1/txjsygzznyjs/index.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。校方列出的研究机构或团队方向，仅代表相关团队。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://bit.edu.cn/xww/ztbd/qswznxqztwz/dxzc",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "bupt",
+      "name": "北京邮电大学",
+      "enName": "Beijing University of Posts and Telecommunications",
+      "location": "北京",
+      "motto": "厚德 博学 敬业 乐群",
+      "mottoEn": "Virtue, Erudition, Dedication, Cooperation",
+      "brand": {
+        "primary": "#003399",
+        "secondary": "#C82910",
+        "tint": "#E0E7F3",
+        "deep": "#001E59"
+      },
+      "colorSource": "北京邮电大学校徽规范列明标准色北邮蓝 #003399、辅助色中国红 #C82910。",
+      "colorCalibrated": true,
+      "links": [
+        {
+          "label": "学校章程（校长办公室）",
+          "url": "https://xwb.bupt.edu.cn/info/1069/2714.htm"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": null,
+      "ruanke": {
+        "rank": 4,
+        "percentile": "前7%",
+        "year": 2026
+      },
+      "intro": "北京邮电大学在智能科学与技术领域，部分团队研究深度视觉计算、视觉导航避障。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "深度视觉计算",
+        "视觉导航避障"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第13号，学校标识码 4111010013，北京邮电大学，所在地北京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第13号，学校标识码 4111010013，北京邮电大学，所在地北京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://xwb.bupt.edu.cn/info/1069/2714.htm",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0810 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://xwb.bupt.edu.cn/info/1069/2714.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://english.bupt.edu.cn/About_BUPT/About_BUPT.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文 About BUPT：inspired by the university motto “Virtue, Erudition, Dedication, Cooperation”"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/1405",
+          "note": "软科 2026 中国最好学科排名 1405"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://scs.bupt.edu.cn/__local/F/E4/D4/EA5861C3710F4E92D7CA972B72A_D3DFD226_5C64DB.pdf#page=2",
+          "checkedAt": "2026-12-29",
+          "note": "《北京邮电大学计算机学院 05 组》机器人科研方向，仅代表该团队。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://fx.xwapp.moe.gov.cn/article/202209/6321a49bf858056a22552403.html",
+          "checkedAt": "2026-12-29",
+          "note": "1405 智能科学与技术为 2022 年目录新增一级学科，2017 年第四轮学科评估不适用。",
+          "notApplicable": true
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://xxgk.bupt.edu.cn/__local/4/9D/6D/1EB441EB8B730D5E91D1635D888_A9DEF37C_2D5B4.pdf#page=1",
+          "checkedAt": "2026-12-29",
+          "note": "外部读取校方官方正文，核对英文校名；本机直连状态未独立测定。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://scs.bupt.edu.cn/__local/F/E4/D4/EA5861C3710F4E92D7CA972B72A_D3DFD226_5C64DB.pdf#page=2",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。机器人科研方向，仅代表该团队。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://vi.bupt.edu.cn/",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "ustc",
+      "name": "中国科学技术大学",
+      "enName": "University of Science and Technology of China",
+      "location": "安徽·合肥",
+      "motto": "红专并进，理实交融",
+      "mottoEn": "Being patriotic and professional while integrating theory with practice",
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "2023 年修订章程第七十八条规定校徽以深蓝色为主色调。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.ustc.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": null,
+      "ruanke": {
+        "rank": 5,
+        "percentile": "前7%",
+        "year": 2026
+      },
+      "intro": "中国科学技术大学的智能科学与技术招生资料提到智能体与机器博弈、新型智能计算系统。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "智能体与机器博弈",
+        "新型智能计算系统"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1040号，学校标识码 4134010358，中国科学技术大学，所在地合肥市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1040号，学校标识码 4134010358，中国科学技术大学，所在地合肥市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.ustc.edu.cn/index/lxwm.htm",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0810 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://djyszw.ustc.edu.cn/info/1070/6833.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.ustc.edu.cn/info/1007/4241.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站引述校训「红专并进，理实交融」"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/1405",
+          "note": "软科 2026 中国最好学科排名 1405"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://yz1.ustc.edu.cn/sszs_2025/index_4.shtml",
+          "checkedAt": "2026-12-29",
+          "note": "《中国科学技术大学研究生招生在线—招生简章》节选校方公开的相关学科或院系方向。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://fx.xwapp.moe.gov.cn/article/202209/6321a49bf858056a22552403.html",
+          "checkedAt": "2026-12-29",
+          "note": "1405 智能科学与技术为 2022 年目录新增一级学科，2017 年第四轮学科评估不适用。",
+          "notApplicable": true
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.ustc.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://yz1.ustc.edu.cn/sszs_2025/index_4.shtml",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。节选校方公开的相关学科或院系方向。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://fc.ustc.edu.cn/2024/1014/c14597a656795/pagem.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "hnu",
+      "name": "湖南大学",
+      "enName": "Hunan University",
+      "location": "湖南·长沙",
+      "motto": "实事求是，敢为人先",
+      "mottoEn": "Seeking truth from facts, and daring to be pioneers",
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.hnu.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": null,
+      "ruanke": {
+        "rank": 6,
+        "percentile": "前7%",
+        "year": 2026
+      },
+      "intro": "湖南大学的智能科学与技术学科资料提到多模态视觉大模型与融合感知、智能体大模型与机器人。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "多模态视觉大模型与融合感知",
+        "智能体大模型与机器人"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1864号，学校标识码 4143010532，湖南大学，所在地长沙市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1864号，学校标识码 4143010532，湖南大学，所在地长沙市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.hnu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.hnu.edu.cn/info/1096/1261.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://www-en.hnu.edu.cn/info/1011/1999.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文 Introduction to Hunan University 引述校训「实事求是，敢为人先」"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/1405",
+          "note": "软科 2026 中国最好学科排名 1405"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://robotics.hnu.edu.cn/info/1010/1357.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《湖南大学人工智能与机器人学院历史简介-湖南大学人工智能与机器人学院》节选校方公开的相关学科或院系方向。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://fx.xwapp.moe.gov.cn/article/202209/6321a49bf858056a22552403.html",
+          "checkedAt": "2026-12-29",
+          "note": "1405 智能科学与技术为 2022 年目录新增一级学科，2017 年第四轮学科评估不适用。",
+          "notApplicable": true
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www-en.hnu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://robotics.hnu.edu.cn/info/1010/1357.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。节选校方公开的相关学科或院系方向。"
+        }
+      }
+    },
+    {
+      "id": "xidian",
+      "name": "西安电子科技大学",
+      "enName": "Xidian University",
+      "location": "陕西·西安",
+      "motto": "厚德、求真、砺学、笃行",
+      "mottoEn": "Value virtue, seek truth, embrace diligence and take action",
+      "brand": {
+        "primary": "#AF2125",
+        "secondary": "#004182",
+        "tint": "#F5E4E5",
+        "deep": "#661315"
+      },
+      "colorSource": "《西安电子科技大学章程》第 109 条列出西电红 RGB(175,33,37) 和西电蓝 RGB(0,65,130)。应用主色采用西电红 #AF2125。仅核对主色来源，其余界面配色未经校方确认。",
+      "colorCalibrated": true,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.xidian.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": null,
+      "ruanke": {
+        "rank": 7,
+        "percentile": "前12%",
+        "year": 2026
+      },
+      "intro": "西安电子科技大学的智能科学与技术招生资料提到智能感知与信息处理、混合智能与脑机接口。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "智能感知与信息处理",
+        "混合智能与脑机接口"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2705号，学校标识码 4161010701，西安电子科技大学，所在地西安市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2705号，学校标识码 4161010701，西安电子科技大学，所在地西安市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.xidian.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0810 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.xidian.edu.cn/xxgk/xxjj1.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.xidian.edu.cn/About.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/1405",
+          "note": "软科 2026 中国最好学科排名 1405"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://sai.xidian.edu.cn/yjspy/zsxk.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《招生学科-西安电子科技大学-人工智能学院》节选校方公开的相关学科或院系方向。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://fx.xwapp.moe.gov.cn/article/202209/6321a49bf858056a22552403.html",
+          "checkedAt": "2026-12-29",
+          "note": "1405 智能科学与技术为 2022 年目录新增一级学科，2017 年第四轮学科评估不适用。",
+          "notApplicable": true
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.xidian.edu.cn/About/XDU_Overview.htm",
+          "checkedAt": "2026-12-29",
+          "note": "校方英文官网核对正式英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://sai.xidian.edu.cn/yjspy/zsxk.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。节选校方公开的相关学科或院系方向。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/srcsite/A02/zfs_gdxxzc/201504/t20150408_189397.html",
+          "checkedAt": "2026-12-30",
+          "note": "只核实来源说明和主色映射，四色整体仍待核。"
+        }
+      }
+    },
+    {
+      "id": "scu",
+      "name": "四川大学",
+      "enName": "Sichuan University",
+      "location": "四川·成都",
+      "motto": "海纳百川，有容乃大",
+      "mottoEn": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "四川大学“川大标识”页列出锦绣红和优雅灰为学校标准色，校旗用色另有规范。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.scu.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": null,
+      "ruanke": {
+        "rank": 8,
+        "percentile": "前12%",
+        "year": 2026
+      },
+      "intro": "四川大学在智能科学与技术领域，相关教师的研究方向包括多模态大模型、可信人工智能。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "多模态大模型",
+        "可信人工智能"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2376号，学校标识码 4151010610，四川大学，所在地成都市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2376号，学校标识码 4151010610，四川大学，所在地成都市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.scu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0808 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.scu.edu.cn/old/xxgknew/cdbs/xx.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "officially_absent",
+          "sourceUrl": "http://en.scu.edu.cn/About_SCU.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文 About SCU 页未见英文文字校训"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/1405",
+          "note": "软科 2026 中国最好学科排名 1405"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://ai.scu.edu.cn/info/1290/1298.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《胡鹏-四川大学人工智能学院》校方公开的教师研究或招生方向，仅代表相关教师。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://fx.xwapp.moe.gov.cn/article/202209/6321a49bf858056a22552403.html",
+          "checkedAt": "2026-12-29",
+          "note": "1405 智能科学与技术为 2022 年目录新增一级学科，2017 年第四轮学科评估不适用。",
+          "notApplicable": true
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://international.scu.edu.cn/About_Us/What_We_Do/International_Cooperation.htm",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://ai.scu.edu.cn/info/1290/1298.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。校方公开的教师研究或招生方向，仅代表相关教师。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.scu.edu.cn/xxgk/cdbs.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "tongji",
+      "name": "同济大学",
+      "enName": "Tongji University",
+      "location": "上海",
+      "motto": "同舟共济",
+      "mottoEn": "Row together for the same goal",
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "同济大学新闻网校徽、校名标识参考注明同济蓝标准色为 CMYK 100/60/0/0。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.tongji.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": null,
+      "ruanke": {
+        "rank": 9,
+        "percentile": "前12%",
+        "year": 2026
+      },
+      "intro": "同济大学的智能科学与技术招生资料提到自主与感知、协同与群智。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "自主与感知",
+        "协同与群智"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第685号，学校标识码 4131010247，同济大学，所在地上海市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第685号，学校标识码 4131010247，同济大学，所在地上海市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.tongji.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.tongji.edu.cn/xxgk/xxzc.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://law.tongji.edu.cn/EN/About_TJL/History_of_TJL.htm",
+          "checkedAt": "2026-12-23",
+          "note": "校方英文学院页引述同济大学校训「同舟共济」"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/1405",
+          "note": "软科 2026 中国最好学科排名 1405"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://yz.tongji.edu.cn/350-2024nianboshizhaoshengshishibanfa.pdf#page=1",
+          "checkedAt": "2026-12-29",
+          "note": "《同济大学智能科学与技术交叉学科 2024 年博士招生简介》节选校方公开的相关学科或院系方向。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://fx.xwapp.moe.gov.cn/article/202209/6321a49bf858056a22552403.html",
+          "checkedAt": "2026-12-29",
+          "note": "1405 智能科学与技术为 2022 年目录新增一级学科，2017 年第四轮学科评估不适用。",
+          "notApplicable": true
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://study.tongji.edu.cn/en/ABOUT_US/University_Overview.htm",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://yz.tongji.edu.cn/350-2024nianboshizhaoshengshishibanfa.pdf#page=1",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。节选校方公开的相关学科或院系方向。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://news.tongji.edu.cn/info/1121/1549861.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "hit",
+      "name": "哈尔滨工业大学",
+      "enName": "Harbin Institute of Technology",
+      "location": "黑龙江·哈尔滨（另有威海、深圳校区）",
+      "motto": "规格严格，功夫到家",
+      "mottoEn": "Being strict in qualifications for graduates; making every endeavor in educating students.",
+      "brand": {
+        "primary": "#005375",
+        "secondary": "#022B3C",
+        "tint": "#E0EAEE",
+        "deep": "#003044"
+      },
+      "colorSource": "哈尔滨工业大学视觉识别手册 A-4-01 列出哈工大蓝 RGB 0/83/117、网页色值 #005375，校本部日常用色与应用主色一致。",
+      "colorCalibrated": true,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.hit.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": null,
+      "ruanke": {
+        "rank": 10,
+        "percentile": "前12%",
+        "year": 2026
+      },
+      "intro": "哈尔滨工业大学的智能科学与技术学科资料提到机器学习与认知计算、机器学习理论。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "机器学习与认知计算",
+        "机器学习理论"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第604号，学校标识码 4123010213，哈尔滨工业大学，所在地哈尔滨市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第604号，学校标识码 4123010213，哈尔滨工业大学，所在地哈尔滨市。 校区信息另见 https://computing.hit.edu.cn/11440/list.htm"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.hit.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://xxgk.hit.edu.cn/_upload/article/files/26/b0/aaf6d58f4c5d8d2dee465d117e04/860ec0df-dd3e-4694-adad-cf91a1ea5109.pdf#page=25",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.hit.edu.cn/11938/list.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/1405",
+          "note": "软科 2026 中国最好学科排名 1405"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://computing.hit.edu.cn/_t690/2025/0326/c11474a365230/page.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《智能科学与技术一级交叉学科简介》节选校方公开的相关学科或院系方向。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://fx.xwapp.moe.gov.cn/article/202209/6321a49bf858056a22552403.html",
+          "checkedAt": "2026-12-29",
+          "note": "1405 智能科学与技术为 2022 年目录新增一级学科，2017 年第四轮学科评估不适用。",
+          "notApplicable": true
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.hit.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://computing.hit.edu.cn/_t690/2025/0326/c11474a365230/page.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。节选校方公开的相关学科或院系方向。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://zri.hit.edu.cn/_upload/article/files/98/51/0533957a4593ace7556731065e61/375a362f-fbc3-4fc2-ba9e-2a62ab40d890.pdf",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "hust",
+      "name": "华中科技大学",
+      "enName": "Huazhong University of Science and Technology",
+      "location": "湖北·武汉",
+      "motto": "明德厚学，求是创新",
+      "mottoEn": "Virtue, Erudition, Truth, and Innovation",
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "学校新闻网介绍视觉标识规范升级，明确学校标准色为华科红和华科蓝。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.hust.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": null,
+      "ruanke": {
+        "rank": 11,
+        "percentile": "前20%",
+        "year": 2026
+      },
+      "intro": "华中科技大学的智能科学与技术学科资料提到机器学习与多模态大模型、具身智能与智能机器人。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "机器学习与多模态大模型",
+        "具身智能与智能机器人"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1729号，学校标识码 4142010487，华中科技大学，所在地武汉市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1729号，学校标识码 4142010487，华中科技大学，所在地武汉市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.hust.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://hust.edu.cn/xxgk/xxzc.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://english.hust.edu.cn/info/1105/4544.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站写明 university motto（明德厚学，求是创新）"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/1405",
+          "note": "软科 2026 中国最好学科排名 1405"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://aia.hust.edu.cn/yxgk/jydw/x/txsbyznkxx.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《图像识别与智能科学系》节选校方公开的相关学科或院系方向。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://fx.xwapp.moe.gov.cn/article/202209/6321a49bf858056a22552403.html",
+          "checkedAt": "2026-12-29",
+          "note": "1405 智能科学与技术为 2022 年目录新增一级学科，2017 年第四轮学科评估不适用。",
+          "notApplicable": true
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://english.hust.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://aia.hust.edu.cn/yxgk/jydw/x/txsbyznkxx.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。节选校方公开的相关学科或院系方向。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://news.hust.edu.cn/info/1002/54091.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "csu",
+      "name": "中南大学",
+      "enName": "Central South University",
+      "location": "湖南·长沙",
+      "motto": "知行合一，经世致用",
+      "mottoEn": "Seeking Truth, Pursuing Innovation, Integrating Knowledge and Action",
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "学校官网《标准色》介绍中南大学标准蓝色。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校英文官网",
+          "url": "https://en.csu.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": null,
+      "ruanke": {
+        "rank": 12,
+        "percentile": "前20%",
+        "year": 2026
+      },
+      "intro": "中南大学在智能科学与技术领域，公开的研究成果涉及智能机器人、智慧矿山。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "智能机器人",
+        "智慧矿山"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1865号，学校标识码 4143010533，中南大学，所在地长沙市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1865号，学校标识码 4143010533，中南大学，所在地长沙市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://en.csu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.csu.edu.cn/info/1236/9967.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://xysm.csu.edu.cn/info/1226/8969.htm",
+          "checkedAt": "2026-12-23",
+          "note": "校方英文学院页引述中南大学校训「知行合一，经世致用」"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/1405",
+          "note": "软科 2026 中国最好学科排名 1405"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://mpb.csu.edu.cn/__local/1/E0/63/0EB980192E6E28BC9DB6EF577A1_AC2FA252_4444B.pdf#page=2",
+          "checkedAt": "2026-12-29",
+          "note": "《智能科学与技术学位点介绍》学校学位点资料列举的研究成果领域。外部读取校方原文，本机连接异常。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://fx.xwapp.moe.gov.cn/article/202209/6321a49bf858056a22552403.html",
+          "checkedAt": "2026-12-29",
+          "note": "1405 智能科学与技术为 2022 年目录新增一级学科，2017 年第四轮学科评估不适用。",
+          "notApplicable": true
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.csu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "外部读取校方官方正文，核对英文校名；本机直连状态未独立测定。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://mpb.csu.edu.cn/__local/1/E0/63/0EB980192E6E28BC9DB6EF577A1_AC2FA252_4444B.pdf#page=2",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。学校学位点资料列举的研究成果领域。外部读取校方原文，本机连接异常。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.csu.edu.cn/info/1420/8073.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "seu",
+      "name": "东南大学",
+      "enName": "Southeast University",
+      "location": "江苏·南京",
+      "motto": "止于至善",
+      "mottoEn": "Strive for Perfection",
+      "brand": {
+        "primary": "#4D7C2C",
+        "secondary": "#8A6D1F",
+        "tint": "#EAEFE6",
+        "deep": "#2D481A"
+      },
+      "colorSource": "东南大学视觉识别系统 A5-1 列出绿 #4C7D2C、黄 #FDD000 和黑 #231815。应用现用绿色属于近似值。",
+      "colorCalibrated": true,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.seu.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": null,
+      "ruanke": {
+        "rank": 13,
+        "percentile": "前20%",
+        "year": 2026
+      },
+      "intro": "东南大学在智能科学与技术领域，相关教师的研究方向包括计算机视觉、机器学习。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "计算机视觉",
+        "机器学习"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第755号，学校标识码 4132010286，东南大学，所在地南京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第755号，学校标识码 4132010286，东南大学，所在地南京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.seu.edu.cn/2/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.seu.edu.cn/p47320c47319/list.psp",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://cis.seu.edu.cn/hwenglish/2024/0629/c54341a495890/page.htm",
+          "checkedAt": "2026-12-23",
+          "note": "校方院系双语页对校训「止于至善」给出的 English meaning: Strive for Perfection"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/1405",
+          "note": "软科 2026 中国最好学科排名 1405"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://automation.seu.edu.cn/jlz/list.psp",
+          "checkedAt": "2026-12-29",
+          "note": "《东南大学自动化学院教师研究介绍》校方公开的教师研究或招生方向，仅代表相关教师。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://fx.xwapp.moe.gov.cn/article/202209/6321a49bf858056a22552403.html",
+          "checkedAt": "2026-12-29",
+          "note": "1405 智能科学与技术为 2022 年目录新增一级学科，2017 年第四轮学科评估不适用。",
+          "notApplicable": true
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.seu.edu.cn/english/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://automation.seu.edu.cn/jlz/list.psp",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。校方公开的教师研究或招生方向，仅代表相关教师。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.seu.edu.cn/_upload/article/files/54/dc/75a765d84ecca0d15308200f26eb/c0724914-d5a9-4690-a505-d592c1c29fe0.pdf#page=1",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "szu",
+      "name": "深圳大学",
+      "enName": "Shenzhen University",
+      "location": "广东·深圳",
+      "motto": "自立、自律、自强",
+      "mottoEn": "Self-reliance, self-discipline, self-improvement",
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.szu.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": null,
+      "ruanke": {
+        "rank": 14,
+        "percentile": "前20%",
+        "year": 2026
+      },
+      "intro": "深圳大学在智能科学与技术领域，相关教师的研究方向包括图像与视频编辑、多模态内容理解与生成。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "图像与视频编辑",
+        "多模态内容理解与生成"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2031号，学校标识码 4144010590，深圳大学，所在地深圳市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2031号，学校标识码 4144010590，深圳大学，所在地深圳市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.szu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0810 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.szu.edu.cn/info/1161/13328.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.szu.edu.cn/About/About2.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/1405",
+          "note": "软科 2026 中国最好学科排名 1405"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://ic.szu.edu.cn/info/1075/1315.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《深圳大学袁一帆教师主页》仅代表该教师的研究方向。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://fx.xwapp.moe.gov.cn/article/202209/6321a49bf858056a22552403.html",
+          "checkedAt": "2026-12-29",
+          "note": "1405 智能科学与技术为 2022 年目录新增一级学科，2017 年第四轮学科评估不适用。",
+          "notApplicable": true
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://ceie.szu.edu.cn/en/info/1148/1395.htm",
+          "checkedAt": "2026-12-29",
+          "note": "外部读取校方官方正文，核对英文校名；本机直连状态未独立测定。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://ic.szu.edu.cn/info/1075/1315.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。仅代表该教师的研究方向。"
+        }
+      }
+    },
+    {
+      "id": "cqupt",
+      "name": "重庆邮电大学",
+      "enName": "Chongqing University of Posts and Telecommunications",
+      "location": "重庆",
+      "motto": "修德 博学 求实 创新",
+      "mottoEn": "Morality, Erudition, Truth, and Innovation",
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.cqupt.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": null,
+      "ruanke": {
+        "rank": 15,
+        "percentile": "前20%",
+        "year": 2026
+      },
+      "intro": "重庆邮电大学在智能科学与技术领域，部分团队研究车载图像识别技术、多目标识别与定位。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "车载图像识别技术",
+        "多目标识别与定位"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2300号，学校标识码 4150010617，重庆邮电大学，所在地重庆市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2300号，学校标识码 4150010617，重庆邮电大学，所在地重庆市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.cqupt.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0810 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://office.cqupt.edu.cn/__local/4/BA/49/E36C64C06158FB27AE89938C9FF_45A5DB65_63FBC.pdf#page=3",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "http://english.cqupt.edu.cn/info/1071/3370.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站引述校训「修德、博学、求实、创新」"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/1405",
+          "note": "软科 2026 中国最好学科排名 1405"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://ac.cqupt.edu.cn/__local/D/68/6C/C891D8B516BA05498349633FDAF_C2BF6F78_298C7E.pdf#page=9",
+          "checkedAt": "2026-12-29",
+          "note": "《重庆邮电大学汽车电子与嵌入式系统研究所》仅代表该所的车载图像识别研究及其任务。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://fx.xwapp.moe.gov.cn/article/202209/6321a49bf858056a22552403.html",
+          "checkedAt": "2026-12-29",
+          "note": "1405 智能科学与技术为 2022 年目录新增一级学科，2017 年第四轮学科评估不适用。",
+          "notApplicable": true
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://software-en.cqupt.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://ac.cqupt.edu.cn/__local/D/68/6C/C891D8B516BA05498349633FDAF_C2BF6F78_298C7E.pdf#page=9",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。仅代表该所的车载图像识别研究及其任务。"
+        }
+      }
+    },
+    {
+      "id": "fudan",
+      "name": "复旦大学",
+      "enName": "Fudan University",
+      "location": "上海",
+      "motto": "博学而笃志，切问而近思",
+      "mottoEn": "Rich in knowledge and tenacious of purposes, inquiring with earnestness and reflecting with self-practice",
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "复旦章程列明标识系统主要色彩为复旦蓝（RGB 14/65/156）和复旦红（RGB 204/26/26）。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.fudan.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": null,
+      "ruanke": {
+        "rank": 16,
+        "percentile": "前20%",
+        "year": 2026
+      },
+      "intro": "复旦大学在智能科学与技术领域，相关教师的研究方向包括场景语义分析、机器人视觉。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "场景语义分析",
+        "机器人视觉"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第684号，学校标识码 4131010246，复旦大学，所在地上海市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第684号，学校标识码 4131010246，复旦大学，所在地上海市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.fudan.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0812 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.fudan.edu.cn/2019/0505/c831a96311/page.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://www.fudan.edu.cn/en/2019/0403/c374a95563/page.psp",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文 Fudan Vision 写明拉丁文校训 scientia et studium, quaestio et cogitatio 及其英文释义"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/1405",
+          "note": "软科 2026 中国最好学科排名 1405"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://ai.fudan.edu.cn/_t4218/7b/d6/c24781a490454/page.psp",
+          "checkedAt": "2026-12-29",
+          "note": "《计算机科学与技术一级学科 1：人工智能》校方公开的教师研究或招生方向，仅代表相关教师。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://fx.xwapp.moe.gov.cn/article/202209/6321a49bf858056a22552403.html",
+          "checkedAt": "2026-12-29",
+          "note": "1405 智能科学与技术为 2022 年目录新增一级学科，2017 年第四轮学科评估不适用。",
+          "notApplicable": true
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.fudan.edu.cn/en/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://ai.fudan.edu.cn/_t4218/7b/d6/c24781a490454/page.psp",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。校方公开的教师研究或招生方向，仅代表相关教师。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://fudan.edu.cn/452/list.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "whu",
+      "name": "武汉大学",
+      "enName": "Wuhan University",
+      "location": "湖北·武汉",
+      "motto": "自强 弘毅 求是 拓新",
+      "mottoEn": "Self-improvement, Perseverance, Truth-seeking, and Innovation",
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "武汉大学标识页列出珞珈蓝 RGB 0/37/84 和珞珈绿 RGB 17/87/64，另列辅助色。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.whu.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": null,
+      "ruanke": {
+        "rank": 17,
+        "percentile": "前20%",
+        "year": 2026
+      },
+      "intro": "武汉大学在智能科学与技术领域，相关教师的研究方向包括视觉大模型、多模态大模型。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "视觉大模型",
+        "多模态大模型"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1728号，学校标识码 4142010486，武汉大学，所在地武汉市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1728号，学校标识码 4142010486，武汉大学，所在地武汉市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.whu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0808 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.whu.edu.cn/xxgk/wdzc.htm?urltype=tree.TreeTempUrl&wbtreeid=1129",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.whu.edu.cn/About/WHU_History.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/1405",
+          "note": "软科 2026 中国最好学科排名 1405"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://jszy.whu.edu.cn/zhangjing123456/zh_CN/index.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《武汉大学 张敬--中文主页--首页》校方公开的教师研究或招生方向，仅代表相关教师。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://fx.xwapp.moe.gov.cn/article/202209/6321a49bf858056a22552403.html",
+          "checkedAt": "2026-12-29",
+          "note": "1405 智能科学与技术为 2022 年目录新增一级学科，2017 年第四轮学科评估不适用。",
+          "notApplicable": true
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.whu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://jszy.whu.edu.cn/zhangjing123456/zh_CN/index.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。校方公开的教师研究或招生方向，仅代表相关教师。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.whu.edu.cn/xxgk/wdbs.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "scut",
+      "name": "华南理工大学",
+      "enName": "South China University of Technology",
+      "location": "广东·广州",
+      "motto": "博学慎思，明辨笃行",
+      "mottoEn": "Study Extensively, Reflect Carefully, Discriminate Clearly, Practice Earnestly",
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.scut.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": null,
+      "ruanke": {
+        "rank": 18,
+        "percentile": "前30%",
+        "year": 2026
+      },
+      "intro": "华南理工大学在智能科学与技术领域，部分团队研究大数据与知识工程、机器学习与智能算法。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "大数据与知识工程",
+        "机器学习与智能算法"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2013号，学校标识码 4144010561，华南理工大学，所在地广州市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2013号，学校标识码 4144010561，华南理工大学，所在地广州市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.scut.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.scut.edu.cn/new/9018/list.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://www2.scut.edu.cn/jtxy_en/6477/list.htm",
+          "checkedAt": "2026-12-23",
+          "note": "校方英文学院页写明 Committed to SCUT motto（博学慎思，明辨笃行）"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/1405",
+          "note": "软科 2026 中国最好学科排名 1405"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://www2.scut.edu.cn/klbdir/kytd/list.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《科研团队》校方列出的研究机构或团队方向，仅代表相关团队。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://fx.xwapp.moe.gov.cn/article/202209/6321a49bf858056a22552403.html",
+          "checkedAt": "2026-12-29",
+          "note": "1405 智能科学与技术为 2022 年目录新增一级学科，2017 年第四轮学科评估不适用。",
+          "notApplicable": true
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.scut.edu.cn/en/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www2.scut.edu.cn/klbdir/kytd/list.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。校方列出的研究机构或团队方向，仅代表相关团队。"
+        }
+      }
+    },
+    {
+      "id": "tju",
+      "name": "天津大学",
+      "enName": "Tianjin University",
+      "location": "天津",
+      "motto": "实事求是",
+      "mottoEn": "Seeking Truth from Facts",
+      "brand": {
+        "primary": "#1B3A6B",
+        "secondary": "#0D1B30",
+        "tint": "#E4E7ED",
+        "deep": "#10223E"
+      },
+      "colorSource": "天津大学“天大标识”页面列出校色北洋蓝，并规定校旗使用该色。应用蓝色为现有近似值。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.tju.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": null,
+      "ruanke": {
+        "rank": 19,
+        "percentile": "前30%",
+        "year": 2026
+      },
+      "intro": "天津大学在智能科学与技术领域，部分团队研究机器学习、自然语言处理。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "机器学习",
+        "自然语言处理"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第94号，学校标识码 4112010056，天津大学，所在地天津市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第94号，学校标识码 4112010056，天津大学，所在地天津市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.tju.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.tju.edu.cn/info/1110/1567.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.tju.edu.cn/About_TJU1/Visit.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/1405",
+          "note": "软科 2026 中国最好学科排名 1405"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://cic.tju.edu.cn/kxyj/kytd.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《科研团队-天津大学智能与计算学部》校方列出的研究机构或团队方向，仅代表相关团队。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://fx.xwapp.moe.gov.cn/article/202209/6321a49bf858056a22552403.html",
+          "checkedAt": "2026-12-29",
+          "note": "1405 智能科学与技术为 2022 年目录新增一级学科，2017 年第四轮学科评估不适用。",
+          "notApplicable": true
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.tju.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://cic.tju.edu.cn/kxyj/kytd.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。校方列出的研究机构或团队方向，仅代表相关团队。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.tju.edu.cn/tdgk/tdbs.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "dlut",
+      "name": "大连理工大学",
+      "enName": "Dalian University of Technology",
+      "location": "大连",
+      "motto": null,
+      "mottoEn": "Be Diligent, Rigorous, Practical-Minded, and Creative",
+      "schoolCulture": "校风：团结、进取、求实、创新",
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "大连理工大学视觉形象识别系统管理办法以大工蓝为标准主色，并规定按四色印刷色值应用。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.dlut.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": null,
+      "ruanke": {
+        "rank": 20,
+        "percentile": "前30%",
+        "year": 2026
+      },
+      "intro": "大连理工大学在智能科学与技术领域，部分团队研究双目视觉与3D感知、小样本及迁移学习理论。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "双目视觉与3D感知",
+        "小样本及迁移学习理论"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第421号，学校标识码 4121010141，大连理工大学，所在地大连市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第421号，学校标识码 4121010141，大连理工大学，所在地大连市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.dlut.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "unchecked",
+          "sourceUrl": "https://www.dlut.edu.cn/xxgk/dxwh/xf.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校级文化页将此语定为校风。原校训字段为大工精神。院系报道口径不同，正式校训待校级材料确认。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "http://scse.dlut.edu.cn/en/Introduction/About_us.htm",
+          "checkedAt": "2026-12-23",
+          "note": "校方英文学院页写明 university academic motto（勤奋、严谨、求实、创新）"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/1405",
+          "note": "软科 2026 中国最好学科排名 1405"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://gs.dlut.edu.cn/info/2491/49972.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《软件 | 智能三维感知实验室-大连理工大学研究生院（新）》校方列出的研究机构或团队方向，仅代表相关团队。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://fx.xwapp.moe.gov.cn/article/202209/6321a49bf858056a22552403.html",
+          "checkedAt": "2026-12-29",
+          "note": "1405 智能科学与技术为 2022 年目录新增一级学科，2017 年第四轮学科评估不适用。",
+          "notApplicable": true
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.dlut.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "校方英文官网核对正式英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://gs.dlut.edu.cn/info/2491/49972.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。校方列出的研究机构或团队方向，仅代表相关团队。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://office.dlut.edu.cn/info/1050/2650.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "ahu",
+      "name": "安徽大学",
+      "enName": "Anhui University",
+      "location": "安徽·合肥",
+      "motto": "至诚至坚，博学笃行",
+      "mottoEn": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "seed",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "研招网院校信息",
+          "url": "https://yz.chsi.com.cn/sch/schoolInfo--schId-368224.dhtml"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": null,
+      "ruanke": {
+        "rank": 21,
+        "percentile": "前30%",
+        "year": 2026
+      },
+      "intro": "安徽大学的智能科学与技术学科资料提到智能感知、机器学习。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "智能感知",
+        "机器学习"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1039号，学校标识码 4134010357，安徽大学，所在地合肥市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1039号，学校标识码 4134010357，安徽大学，所在地合肥市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://yz.chsi.com.cn/sch/schoolInfo--schId-368224.dhtml",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0808 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://job.ahu.edu.cn/_upload/article/files/45/d0/f0fec2f044b694f5404e68735691/30ef0c6f-d001-474e-9160-ff30fea1614a.pdf#page=10",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "officially_absent",
+          "sourceUrl": "https://en.ahu.edu.cn/",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站及招生简章未见英文文字校训"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/1405",
+          "note": "软科 2026 中国最好学科排名 1405"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://www.ahu.edu.cn/_t992/2026/0416/c15129a389607/page.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《聚焦学科高质量发展：首届全国高校具身智能专业建设论坛成功举办》校方会议报道中介绍的本校学科特色。外部读取校方原文，本机连接异常。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://fx.xwapp.moe.gov.cn/article/202209/6321a49bf858056a22552403.html",
+          "checkedAt": "2026-12-29",
+          "note": "1405 智能科学与技术为 2022 年目录新增一级学科，2017 年第四轮学科评估不适用。",
+          "notApplicable": true
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.ahu.edu.cn/_t992/2023/1117/c15046a322681/page.htm",
+          "checkedAt": "2026-12-29",
+          "note": "外部读取校方官方正文，核对英文校名；本机直连状态未独立测定。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.ahu.edu.cn/_t992/2026/0416/c15129a389607/page.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。校方会议报道中介绍的本校学科特色。外部读取校方原文，本机连接异常。"
+        }
+      }
+    },
+    {
+      "id": "qlu",
+      "name": "齐鲁工业大学",
+      "enName": "Qilu University of Technology (Shandong Academy of Sciences)",
+      "location": "山东·济南",
+      "motto": "明德励志，崇实尚能",
+      "mottoEn": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "学校标识系统介绍蓝色校徽，正式款徽章采用工大蓝和科技银。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.qlu.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": null,
+      "ruanke": {
+        "rank": 22,
+        "percentile": "前30%",
+        "year": 2026
+      },
+      "intro": "齐鲁工业大学的智能科学与技术学科资料提到智能控制与自主无人系统、计算机视觉及应用。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "智能控制与自主无人系统",
+        "计算机视觉及应用"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1383号，学校标识码 4137010431，齐鲁工业大学，所在地济南市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1383号，学校标识码 4137010431，齐鲁工业大学，所在地济南市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.qlu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0812 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.qlu.edu.cn/2021/1110/c2a246903/page.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "officially_absent",
+          "sourceUrl": "https://english.qlu.edu.cn/5361/list.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文 University Introduction 未见英文文字校训"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/1405",
+          "note": "软科 2026 中国最好学科排名 1405"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://slx.qlu.edu.cn/bssds/list.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《智能科学与技术》节选校方公开的相关学科或院系方向。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://fx.xwapp.moe.gov.cn/article/202209/6321a49bf858056a22552403.html",
+          "checkedAt": "2026-12-29",
+          "note": "1405 智能科学与技术为 2022 年目录新增一级学科，2017 年第四轮学科评估不适用。",
+          "notApplicable": true
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://english.qlu.edu.cn/5361/list.htm",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://slx.qlu.edu.cn/bssds/list.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。节选校方公开的相关学科或院系方向。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.qlu.edu.cn/_t2039/bsxt/list.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "sjtu",
+      "name": "上海交通大学",
+      "enName": "Shanghai Jiao Tong University",
+      "location": "上海",
+      "motto": "饮水思源，爱国荣校",
+      "mottoEn": "Gratitude to Origins, Patriotism to Prosper Alma Mater",
+      "brand": {
+        "primary": "#C8161E",
+        "secondary": "#003B71",
+        "tint": "#F8E3E4",
+        "deep": "#740D11"
+      },
+      "colorSource": "上海交通大学视觉识别系统管理办法第七条列出红色（CMYK 20/100/100/0）。应用红色是现有显示取值。",
+      "colorCalibrated": true,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.sjtu.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": null,
+      "ruanke": {
+        "rank": 23,
+        "percentile": "前30%",
+        "year": 2026
+      },
+      "intro": "上海交通大学在智能科学与技术领域，部分团队研究机器学习理论、大模型及智能体。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "机器学习理论",
+        "大模型及智能体"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第686号，学校标识码 4131010248，上海交通大学，所在地上海市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第686号，学校标识码 4131010248，上海交通大学，所在地上海市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.sjtu.edu.cn/resource/upload/202507/20250722_102005_957.pdf#page=2",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://gk.sjtu.edu.cn/Assets/userfiles/sys_eb538c1c-65ff-4e82-8e6a-a1ef01127fed/files/20201110/20201110211001934.pdf#page=5",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.sjtu.edu.cn/about-us",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/1405",
+          "note": "软科 2026 中国最好学科排名 1405"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://www.cs.sjtu.edu.cn/yjjg/822.html",
+          "checkedAt": "2026-12-29",
+          "note": "《机器智能研究所-上海交通大学计算机学院（网络空间安全学院、密码学院）》校方列出的研究机构或团队方向，仅代表相关团队。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://fx.xwapp.moe.gov.cn/article/202209/6321a49bf858056a22552403.html",
+          "checkedAt": "2026-12-29",
+          "note": "1405 智能科学与技术为 2022 年目录新增一级学科，2017 年第四轮学科评估不适用。",
+          "notApplicable": true
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.sjtu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.cs.sjtu.edu.cn/yjjg/822.html",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。校方列出的研究机构或团队方向，仅代表相关团队。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://vi.sjtu.edu.cn/index.php/articles/bulletin/16",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "neu",
+      "name": "东北大学",
+      "enName": "Northeastern University",
+      "location": "辽宁·沈阳",
+      "motto": "自强不息，知行合一",
+      "mottoEn": "Striving constantly for improvement; Behaving in conformity with truth",
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "章程第八十六条规定校识色为蓝色（C100 M70）。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.neu.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": null,
+      "ruanke": {
+        "rank": 24,
+        "percentile": "前30%",
+        "year": 2026
+      },
+      "intro": "东北大学在智能科学与技术领域，相关教师的研究方向包括计算机视觉、模式识别、机器学习、深度学习。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "计算机视觉",
+        "模式识别",
+        "机器学习",
+        "深度学习"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第425号，学校标识码 4121010145，东北大学，所在地沈阳市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第425号，学校标识码 4121010145，东北大学，所在地沈阳市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.neu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://neu.edu.cn/xygk/xxzc/dbdxzc.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://english.neu.edu.cn/About_NEU/University_Logo___University_Motto___University_.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方页写明现行校训为两句合并：Striving constantly for improvement + Behaving in conformity with truth"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/1405",
+          "note": "软科 2026 中国最好学科排名 1405"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://faculty.neu.edu.cn/chendongyue/en/more/64432/jsjjgd/index.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《东北大学陈东岳教师主页》教师简介中列举的研究方向，按原文拆分。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://fx.xwapp.moe.gov.cn/article/202209/6321a49bf858056a22552403.html",
+          "checkedAt": "2026-12-29",
+          "note": "1405 智能科学与技术为 2022 年目录新增一级学科，2017 年第四轮学科评估不适用。",
+          "notApplicable": true
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://english.neu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://faculty.neu.edu.cn/chendongyue/en/more/64432/jsjjgd/index.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。教师简介中列举的研究方向，按原文拆分。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.neu.edu.cn/xygk/xxzc/dbdxzc.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "njust",
+      "name": "南京理工大学",
+      "enName": "Nanjing University of Science and Technology",
+      "location": "江苏·南京",
+      "motto": "进德修业，志道鼎新",
+      "mottoEn": "Unity, Dedication, Truth and Innovation",
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "南京理工大学视觉识别手册 A2-1 列出标准紫 #990099（RGB 153/0/153）。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "本科招生信息网",
+          "url": "https://zsb.njust.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": null,
+      "ruanke": {
+        "rank": 27,
+        "percentile": "前40%",
+        "year": 2026
+      },
+      "intro": "南京理工大学的智能科学与技术学科资料提到智能算法优化、高维信息感知。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "智能算法优化",
+        "高维信息感知"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第757号，学校标识码 4132010288，南京理工大学，所在地南京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第757号，学校标识码 4132010288，南京理工大学，所在地南京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://zsb.njust.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://zsb.njust.edu.cn/NanLiGongZSB/detail?id=1278",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://english.njust.edu.cn/_t21/main.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官网原文作 Innovationn（多一个 n），已校正拼写笔误"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/1405",
+          "note": "软科 2026 中国最好学科排名 1405"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://zsb.njust.edu.cn/NanLiGongZSB/detail?id=1346",
+          "checkedAt": "2026-12-29",
+          "note": "《智能科学与技术专业介绍》学校专业介绍中列出的智能科学与技术核心方向。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://fx.xwapp.moe.gov.cn/article/202209/6321a49bf858056a22552403.html",
+          "checkedAt": "2026-12-29",
+          "note": "1405 智能科学与技术为 2022 年目录新增一级学科，2017 年第四轮学科评估不适用。",
+          "notApplicable": true
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://sie.njust.edu.cn/_upload/article/files/fc/6e/d13397d246e2a289f386b6c26c05/e6acb7a9-b74f-4bd8-a468-aa9ff465da2c.pdf#page=2",
+          "checkedAt": "2026-12-29",
+          "note": "外部核读校方发布的 PDF 原文；本机直连状态未独立测定。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://zsb.njust.edu.cn/NanLiGongZSB/detail?id=1346",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。学校专业介绍中列出的智能科学与技术核心方向。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://zs.njust.edu.cn/_upload/article/files/3b/d8/07e54d3a46048e73bc3f7ffbe7f7/86336d12-b0c5-4301-9bed-e7bff1c77d1d.pdf#page=9",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    }
+  ]
+}

@@ -92,7 +92,7 @@
                改由 .pv-ic 图标占位；只有 ready 才显示真实裁切结果。 -->
           <div class="plate-row">
             <div class="emblem-plate" id="plateBig" data-pv="empty">
-              <img id="plateBigImg" alt="校徽大图预览" />
+              <canvas id="plateBigImg" width="256" height="256" role="img" aria-label="校徽大图预览"></canvas>
               <svg class="pv-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <rect x="3.2" y="4.6" width="17.6" height="14.8" rx="2.6" />
                 <path d="M3.2 15.4l4.4-4 3.3 2.9 3-2.5 6.9 5.3" />
@@ -101,7 +101,7 @@
             </div>
             <div class="plate-col">
               <div class="emblem-plate emblem-plate-sm" id="plateSmall" data-pv="empty">
-                <img id="plateSmallImg" alt="校徽小图预览" />
+                <canvas id="plateSmallImg" width="256" height="256" role="img" aria-label="校徽小图预览"></canvas>
                 <svg class="pv-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                   <rect x="3.2" y="4.6" width="17.6" height="14.8" rx="2.6" />
                   <path d="M3.2 15.4l4.4-4 3.3 2.9 3-2.5 6.9 5.3" />
@@ -146,7 +146,7 @@
 
           <div class="hero-preview-scaler">
             <div class="hero-preview" id="heroPreview" data-pv="empty">
-              <img class="hero-preview-img" id="heroImg" alt="背景实际效果预览" />
+              <canvas class="hero-preview-img" id="heroImg" width="1180" height="268" role="img" aria-label="背景实际效果预览"></canvas>
               <div class="hero-preview-mask"></div>
               <div class="hero-half-line"><span>50% 高度</span></div>
               <div class="hero-mask-labels">

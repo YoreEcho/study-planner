@@ -1,31 +1,31 @@
 {
-  "generatedAt": "2026-12-28T04:43:03.424Z",
-  "catalogVersion": "2026.12-r1",
-  "snapshotDate": "2026-12-25",
+  "generatedAt": "2027-01-01T03:48:00.807Z",
+  "catalogVersion": "2026.12-r2",
+  "snapshotDate": "2026-12-30",
   "scope": "2022 研究生教育学科专业目录中的 07 理学、08 工学，以及交叉学科中已启用的 1401/1404/1405/1406；共 56 个一级学科。不包含专业学位类别、目录外 annually-approved programs, or 1402/1403/1407.",
   "totals": {
     "disciplines": 56,
-    "withLibrary": 9,
-    "withoutLibrary": 47,
-    "universitiesInExistingLibraries": 315,
-    "universityCount": 315,
-    "fieldDirectionCount": 54,
-    "unverifiedRecords": 152,
+    "withLibrary": 14,
+    "withoutLibrary": 42,
+    "universitiesInExistingLibraries": 442,
+    "universityCount": 442,
+    "fieldDirectionCount": 69,
+    "unverifiedRecords": 125,
     "emptyStrengths": 0,
     "emptyLinks": 0,
-    "missingMotto": 10,
+    "missingMotto": 16,
     "missingEnName": 0,
-    "missingBrand": 21,
-    "incompleteBrand": 182,
-    "colorSourceEmpty": 143,
-    "colorUncalibrated": 259,
-    "missingDisciplineLevel": 85,
-    "missingQsRank": 200,
-    "missingRuankeRank": 38
+    "missingBrand": 25,
+    "incompleteBrand": 241,
+    "colorSourceEmpty": 43,
+    "colorUncalibrated": 358,
+    "missingDisciplineLevel": 122,
+    "missingQsRank": 327,
+    "missingRuankeRank": 18
   },
   "fieldStatus": {
     "schemaVersion": 1,
-    "asOf": "2026-12-28",
+    "asOf": "2027-01-01",
     "trackedFields": [
       {
         "key": "name",
@@ -83,7 +83,7 @@
       },
       {
         "key": "qsRank",
-        "label": "QS 学科排名（名次或区间）",
+        "label": "QS 世界大学综合排名（名次或区间）",
         "tier": "enhanced",
         "valueRule": "qsRank 为有限数字，或 qsRankBand 为非空字符串"
       },
@@ -107,31 +107,31 @@
       }
     ],
     "totals": {
-      "universityCount": 315,
-      "totalSlots": 4095,
+      "universityCount": 442,
+      "totalSlots": 5746,
       "byState": {
-        "verified": 1838,
-        "officially_absent": 46,
-        "unchecked": 2211
+        "verified": 4589,
+        "officially_absent": 200,
+        "unchecked": 957
       },
       "byTier": {
         "required": {
-          "total": 945,
-          "verified": 945,
+          "total": 1326,
+          "verified": 1326,
           "officially_absent": 0,
           "unchecked": 0
         },
         "important": {
-          "total": 1575,
-          "verified": 620,
-          "officially_absent": 4,
-          "unchecked": 951
+          "total": 2210,
+          "verified": 2054,
+          "officially_absent": 148,
+          "unchecked": 8
         },
         "enhanced": {
-          "total": 1575,
-          "verified": 273,
-          "officially_absent": 42,
-          "unchecked": 1260
+          "total": 2210,
+          "verified": 1209,
+          "officially_absent": 52,
+          "unchecked": 949
         }
       },
       "byField": [
@@ -139,11 +139,11 @@
           "field": "name",
           "label": "学校名称",
           "tier": "required",
-          "total": 315,
-          "verified": 315,
+          "total": 442,
+          "verified": 442,
           "officially_absent": 0,
           "unchecked": 0,
-          "valueComplete": 315,
+          "valueComplete": 442,
           "valuePartial": 0,
           "valueMissing": 0
         },
@@ -151,11 +151,11 @@
           "field": "location",
           "label": "所在省市",
           "tier": "required",
-          "total": 315,
-          "verified": 315,
+          "total": 442,
+          "verified": 442,
           "officially_absent": 0,
           "unchecked": 0,
-          "valueComplete": 315,
+          "valueComplete": 442,
           "valuePartial": 0,
           "valueMissing": 0
         },
@@ -163,11 +163,11 @@
           "field": "links",
           "label": "官网 / 官方确认链接",
           "tier": "required",
-          "total": 315,
-          "verified": 315,
+          "total": 442,
+          "verified": 442,
           "officially_absent": 0,
           "unchecked": 0,
-          "valueComplete": 315,
+          "valueComplete": 442,
           "valuePartial": 0,
           "valueMissing": 0
         },
@@ -175,11 +175,11 @@
           "field": "enName",
           "label": "官方英文名",
           "tier": "important",
-          "total": 315,
-          "verified": 0,
+          "total": 442,
+          "verified": 442,
           "officially_absent": 0,
-          "unchecked": 315,
-          "valueComplete": 315,
+          "unchecked": 0,
+          "valueComplete": 442,
           "valuePartial": 0,
           "valueMissing": 0
         },
@@ -187,23 +187,23 @@
           "field": "motto",
           "label": "官方现行校训",
           "tier": "important",
-          "total": 315,
-          "verified": 305,
-          "officially_absent": 4,
-          "unchecked": 6,
-          "valueComplete": 305,
+          "total": 442,
+          "verified": 426,
+          "officially_absent": 8,
+          "unchecked": 8,
+          "valueComplete": 426,
           "valuePartial": 0,
-          "valueMissing": 10
+          "valueMissing": 16
         },
         {
           "field": "strengths",
           "label": "学科优势方向",
           "tier": "important",
-          "total": 315,
-          "verified": 315,
+          "total": 442,
+          "verified": 442,
           "officially_absent": 0,
           "unchecked": 0,
-          "valueComplete": 315,
+          "valueComplete": 442,
           "valuePartial": 0,
           "valueMissing": 0
         },
@@ -211,83 +211,83 @@
           "field": "disciplineLevel",
           "label": "学科评估 / 建设层级",
           "tier": "important",
-          "total": 315,
-          "verified": 0,
-          "officially_absent": 0,
-          "unchecked": 315,
-          "valueComplete": 230,
+          "total": 442,
+          "verified": 320,
+          "officially_absent": 122,
+          "unchecked": 0,
+          "valueComplete": 320,
           "valuePartial": 0,
-          "valueMissing": 85
+          "valueMissing": 122
         },
         {
           "field": "ruanke",
           "label": "软科最好学科排名",
           "tier": "important",
-          "total": 315,
-          "verified": 0,
-          "officially_absent": 0,
-          "unchecked": 315,
-          "valueComplete": 277,
+          "total": 442,
+          "verified": 424,
+          "officially_absent": 18,
+          "unchecked": 0,
+          "valueComplete": 424,
           "valuePartial": 0,
-          "valueMissing": 38
+          "valueMissing": 18
         },
         {
           "field": "mottoEn",
           "label": "官方英文校训",
           "tier": "enhanced",
-          "total": 315,
-          "verified": 273,
-          "officially_absent": 42,
+          "total": 442,
+          "verified": 390,
+          "officially_absent": 52,
           "unchecked": 0,
-          "valueComplete": 273,
+          "valueComplete": 390,
           "valuePartial": 0,
-          "valueMissing": 42
+          "valueMissing": 52
         },
         {
           "field": "qsRank",
-          "label": "QS 学科排名（名次或区间）",
+          "label": "QS 世界大学综合排名（名次或区间）",
           "tier": "enhanced",
-          "total": 315,
+          "total": 442,
           "verified": 0,
           "officially_absent": 0,
-          "unchecked": 315,
+          "unchecked": 442,
           "valueComplete": 115,
           "valuePartial": 0,
-          "valueMissing": 200
+          "valueMissing": 327
         },
         {
           "field": "brand",
           "label": "品牌四色（含色值来源）",
           "tier": "enhanced",
-          "total": 315,
+          "total": 442,
           "verified": 0,
           "officially_absent": 0,
-          "unchecked": 315,
-          "valueComplete": 112,
+          "unchecked": 442,
+          "valueComplete": 176,
           "valuePartial": 1,
-          "valueMissing": 202
+          "valueMissing": 265
         },
         {
           "field": "colorSource",
           "label": "品牌色来源说明",
           "tier": "enhanced",
-          "total": 315,
-          "verified": 0,
+          "total": 442,
+          "verified": 377,
           "officially_absent": 0,
-          "unchecked": 315,
-          "valueComplete": 172,
+          "unchecked": 65,
+          "valueComplete": 399,
           "valuePartial": 0,
-          "valueMissing": 143
+          "valueMissing": 43
         },
         {
           "field": "intro",
           "label": "学校简介",
           "tier": "enhanced",
-          "total": 315,
-          "verified": 0,
+          "total": 442,
+          "verified": 442,
           "officially_absent": 0,
-          "unchecked": 315,
-          "valueComplete": 315,
+          "unchecked": 0,
+          "valueComplete": 442,
           "valuePartial": 0,
           "valueMissing": 0
         }
@@ -331,25 +331,25 @@
           "scope": true,
           "discipline": true
         },
-        "unverifiedRecords": 30,
+        "unverifiedRecords": 29,
         "emptyStrengths": 0,
         "emptyLinks": 0,
         "missingMotto": 2,
         "missingEnName": 0,
         "missingBrand": 0,
         "incompleteBrand": 16,
-        "colorSourceEmpty": 7,
+        "colorSourceEmpty": 2,
         "colorUncalibrated": 25,
         "missingDisciplineLevel": 1,
         "missingQsRank": 16,
-        "missingRuankeRank": 6,
+        "missingRuankeRank": 1,
         "fieldStatus": {
           "universityCount": 35,
           "totalSlots": 455,
           "byState": {
-            "verified": 207,
-            "officially_absent": 2,
-            "unchecked": 246
+            "verified": 376,
+            "officially_absent": 4,
+            "unchecked": 75
           },
           "byTier": {
             "required": {
@@ -360,15 +360,15 @@
             },
             "important": {
               "total": 175,
-              "verified": 68,
-              "officially_absent": 1,
-              "unchecked": 106
+              "verified": 171,
+              "officially_absent": 3,
+              "unchecked": 1
             },
             "enhanced": {
               "total": 175,
-              "verified": 34,
+              "verified": 100,
               "officially_absent": 1,
-              "unchecked": 140
+              "unchecked": 74
             }
           },
           "byField": [
@@ -413,9 +413,9 @@
               "label": "官方英文名",
               "tier": "important",
               "total": 35,
-              "verified": 0,
+              "verified": 35,
               "officially_absent": 0,
-              "unchecked": 35,
+              "unchecked": 0,
               "valueComplete": 35,
               "valuePartial": 0,
               "valueMissing": 0
@@ -449,9 +449,9 @@
               "label": "学科评估 / 建设层级",
               "tier": "important",
               "total": 35,
-              "verified": 0,
-              "officially_absent": 0,
-              "unchecked": 35,
+              "verified": 34,
+              "officially_absent": 1,
+              "unchecked": 0,
               "valueComplete": 34,
               "valuePartial": 0,
               "valueMissing": 1
@@ -461,12 +461,12 @@
               "label": "软科最好学科排名",
               "tier": "important",
               "total": 35,
-              "verified": 0,
-              "officially_absent": 0,
-              "unchecked": 35,
-              "valueComplete": 29,
+              "verified": 34,
+              "officially_absent": 1,
+              "unchecked": 0,
+              "valueComplete": 34,
               "valuePartial": 0,
-              "valueMissing": 6
+              "valueMissing": 1
             },
             {
               "field": "mottoEn",
@@ -482,7 +482,7 @@
             },
             {
               "field": "qsRank",
-              "label": "QS 学科排名（名次或区间）",
+              "label": "QS 世界大学综合排名（名次或区间）",
               "tier": "enhanced",
               "total": 35,
               "verified": 0,
@@ -509,21 +509,21 @@
               "label": "品牌色来源说明",
               "tier": "enhanced",
               "total": 35,
-              "verified": 0,
+              "verified": 31,
               "officially_absent": 0,
-              "unchecked": 35,
-              "valueComplete": 28,
+              "unchecked": 4,
+              "valueComplete": 33,
               "valuePartial": 0,
-              "valueMissing": 7
+              "valueMissing": 2
             },
             {
               "field": "intro",
               "label": "学校简介",
               "tier": "enhanced",
               "total": 35,
-              "verified": 0,
+              "verified": 35,
               "officially_absent": 0,
-              "unchecked": 35,
+              "unchecked": 0,
               "valueComplete": 35,
               "valuePartial": 0,
               "valueMissing": 0
@@ -536,12 +536,12 @@
         "fieldStatusIssues": []
       },
       "gaps": [
-        "30 校含待核实/占位文字",
+        "29 校含待核实/占位文字",
         "2 校校训为空",
         "16 校品牌色四色不全",
-        "7 校缺色值来源",
+        "2 校缺色值来源",
         "1 校学科评估为空",
-        "6 校无软科名次",
+        "1 校无软科名次",
         "16 校无 QS 名次"
       ]
     },
@@ -583,18 +583,18 @@
         "missingEnName": 0,
         "missingBrand": 0,
         "incompleteBrand": 20,
-        "colorSourceEmpty": 16,
+        "colorSourceEmpty": 4,
         "colorUncalibrated": 27,
-        "missingDisciplineLevel": 2,
+        "missingDisciplineLevel": 1,
         "missingQsRank": 18,
-        "missingRuankeRank": 9,
+        "missingRuankeRank": 0,
         "fieldStatus": {
           "universityCount": 35,
           "totalSlots": 455,
           "byState": {
-            "verified": 204,
-            "officially_absent": 5,
-            "unchecked": 246
+            "verified": 372,
+            "officially_absent": 6,
+            "unchecked": 77
           },
           "byTier": {
             "required": {
@@ -605,15 +605,15 @@
             },
             "important": {
               "total": 175,
-              "verified": 68,
-              "officially_absent": 1,
-              "unchecked": 106
+              "verified": 172,
+              "officially_absent": 2,
+              "unchecked": 1
             },
             "enhanced": {
               "total": 175,
-              "verified": 31,
+              "verified": 95,
               "officially_absent": 4,
-              "unchecked": 140
+              "unchecked": 76
             }
           },
           "byField": [
@@ -658,9 +658,9 @@
               "label": "官方英文名",
               "tier": "important",
               "total": 35,
-              "verified": 0,
+              "verified": 35,
               "officially_absent": 0,
-              "unchecked": 35,
+              "unchecked": 0,
               "valueComplete": 35,
               "valuePartial": 0,
               "valueMissing": 0
@@ -694,24 +694,24 @@
               "label": "学科评估 / 建设层级",
               "tier": "important",
               "total": 35,
-              "verified": 0,
-              "officially_absent": 0,
-              "unchecked": 35,
-              "valueComplete": 33,
+              "verified": 34,
+              "officially_absent": 1,
+              "unchecked": 0,
+              "valueComplete": 34,
               "valuePartial": 0,
-              "valueMissing": 2
+              "valueMissing": 1
             },
             {
               "field": "ruanke",
               "label": "软科最好学科排名",
               "tier": "important",
               "total": 35,
-              "verified": 0,
+              "verified": 35,
               "officially_absent": 0,
-              "unchecked": 35,
-              "valueComplete": 26,
+              "unchecked": 0,
+              "valueComplete": 35,
               "valuePartial": 0,
-              "valueMissing": 9
+              "valueMissing": 0
             },
             {
               "field": "mottoEn",
@@ -727,7 +727,7 @@
             },
             {
               "field": "qsRank",
-              "label": "QS 学科排名（名次或区间）",
+              "label": "QS 世界大学综合排名（名次或区间）",
               "tier": "enhanced",
               "total": 35,
               "verified": 0,
@@ -754,21 +754,21 @@
               "label": "品牌色来源说明",
               "tier": "enhanced",
               "total": 35,
-              "verified": 0,
+              "verified": 29,
               "officially_absent": 0,
-              "unchecked": 35,
-              "valueComplete": 19,
+              "unchecked": 6,
+              "valueComplete": 31,
               "valuePartial": 0,
-              "valueMissing": 16
+              "valueMissing": 4
             },
             {
               "field": "intro",
               "label": "学校简介",
               "tier": "enhanced",
               "total": 35,
-              "verified": 0,
+              "verified": 35,
               "officially_absent": 0,
-              "unchecked": 35,
+              "unchecked": 0,
               "valueComplete": 35,
               "valuePartial": 0,
               "valueMissing": 0
@@ -784,9 +784,8 @@
         "29 校含待核实/占位文字",
         "2 校校训为空",
         "20 校品牌色四色不全",
-        "16 校缺色值来源",
-        "2 校学科评估为空",
-        "9 校无软科名次",
+        "4 校缺色值来源",
+        "1 校学科评估为空",
         "18 校无 QS 名次"
       ]
     },
@@ -821,25 +820,25 @@
           "scope": true,
           "discipline": true
         },
-        "unverifiedRecords": 21,
+        "unverifiedRecords": 17,
         "emptyStrengths": 0,
         "emptyLinks": 0,
         "missingMotto": 0,
         "missingEnName": 0,
         "missingBrand": 0,
         "incompleteBrand": 21,
-        "colorSourceEmpty": 16,
+        "colorSourceEmpty": 4,
         "colorUncalibrated": 27,
         "missingDisciplineLevel": 35,
         "missingQsRank": 20,
-        "missingRuankeRank": 9,
+        "missingRuankeRank": 5,
         "fieldStatus": {
           "universityCount": 35,
           "totalSlots": 455,
           "byState": {
-            "verified": 207,
-            "officially_absent": 3,
-            "unchecked": 245
+            "verified": 336,
+            "officially_absent": 43,
+            "unchecked": 76
           },
           "byTier": {
             "required": {
@@ -850,15 +849,15 @@
             },
             "important": {
               "total": 175,
-              "verified": 70,
-              "officially_absent": 0,
-              "unchecked": 105
+              "verified": 135,
+              "officially_absent": 40,
+              "unchecked": 0
             },
             "enhanced": {
               "total": 175,
-              "verified": 32,
+              "verified": 96,
               "officially_absent": 3,
-              "unchecked": 140
+              "unchecked": 76
             }
           },
           "byField": [
@@ -903,9 +902,9 @@
               "label": "官方英文名",
               "tier": "important",
               "total": 35,
-              "verified": 0,
+              "verified": 35,
               "officially_absent": 0,
-              "unchecked": 35,
+              "unchecked": 0,
               "valueComplete": 35,
               "valuePartial": 0,
               "valueMissing": 0
@@ -940,8 +939,8 @@
               "tier": "important",
               "total": 35,
               "verified": 0,
-              "officially_absent": 0,
-              "unchecked": 35,
+              "officially_absent": 35,
+              "unchecked": 0,
               "valueComplete": 0,
               "valuePartial": 0,
               "valueMissing": 35
@@ -951,12 +950,12 @@
               "label": "软科最好学科排名",
               "tier": "important",
               "total": 35,
-              "verified": 0,
-              "officially_absent": 0,
-              "unchecked": 35,
-              "valueComplete": 26,
+              "verified": 30,
+              "officially_absent": 5,
+              "unchecked": 0,
+              "valueComplete": 30,
               "valuePartial": 0,
-              "valueMissing": 9
+              "valueMissing": 5
             },
             {
               "field": "mottoEn",
@@ -972,7 +971,7 @@
             },
             {
               "field": "qsRank",
-              "label": "QS 学科排名（名次或区间）",
+              "label": "QS 世界大学综合排名（名次或区间）",
               "tier": "enhanced",
               "total": 35,
               "verified": 0,
@@ -999,21 +998,21 @@
               "label": "品牌色来源说明",
               "tier": "enhanced",
               "total": 35,
-              "verified": 0,
+              "verified": 29,
               "officially_absent": 0,
-              "unchecked": 35,
-              "valueComplete": 19,
+              "unchecked": 6,
+              "valueComplete": 31,
               "valuePartial": 0,
-              "valueMissing": 16
+              "valueMissing": 4
             },
             {
               "field": "intro",
               "label": "学校简介",
               "tier": "enhanced",
               "total": 35,
-              "verified": 0,
+              "verified": 35,
               "officially_absent": 0,
-              "unchecked": 35,
+              "unchecked": 0,
               "valueComplete": 35,
               "valuePartial": 0,
               "valueMissing": 0
@@ -1026,11 +1025,11 @@
         "fieldStatusIssues": []
       },
       "gaps": [
-        "21 校含待核实/占位文字",
+        "17 校含待核实/占位文字",
         "21 校品牌色四色不全",
-        "16 校缺色值来源",
+        "4 校缺色值来源",
         "35 校学科评估为空",
-        "9 校无软科名次",
+        "5 校无软科名次",
         "20 校无 QS 名次"
       ]
     },
@@ -1072,18 +1071,18 @@
         "missingEnName": 0,
         "missingBrand": 0,
         "incompleteBrand": 33,
-        "colorSourceEmpty": 19,
+        "colorSourceEmpty": 4,
         "colorUncalibrated": 35,
-        "missingDisciplineLevel": 10,
+        "missingDisciplineLevel": 19,
         "missingQsRank": 31,
-        "missingRuankeRank": 13,
+        "missingRuankeRank": 11,
         "fieldStatus": {
           "universityCount": 35,
           "totalSlots": 455,
           "byState": {
-            "verified": 196,
-            "officially_absent": 14,
-            "unchecked": 245
+            "verified": 333,
+            "officially_absent": 44,
+            "unchecked": 78
           },
           "byTier": {
             "required": {
@@ -1094,15 +1093,15 @@
             },
             "important": {
               "total": 175,
-              "verified": 69,
-              "officially_absent": 1,
-              "unchecked": 105
+              "verified": 144,
+              "officially_absent": 31,
+              "unchecked": 0
             },
             "enhanced": {
               "total": 175,
-              "verified": 22,
+              "verified": 84,
               "officially_absent": 13,
-              "unchecked": 140
+              "unchecked": 78
             }
           },
           "byField": [
@@ -1147,9 +1146,9 @@
               "label": "官方英文名",
               "tier": "important",
               "total": 35,
-              "verified": 0,
+              "verified": 35,
               "officially_absent": 0,
-              "unchecked": 35,
+              "unchecked": 0,
               "valueComplete": 35,
               "valuePartial": 0,
               "valueMissing": 0
@@ -1183,24 +1182,24 @@
               "label": "学科评估 / 建设层级",
               "tier": "important",
               "total": 35,
-              "verified": 0,
-              "officially_absent": 0,
-              "unchecked": 35,
-              "valueComplete": 25,
+              "verified": 16,
+              "officially_absent": 19,
+              "unchecked": 0,
+              "valueComplete": 16,
               "valuePartial": 0,
-              "valueMissing": 10
+              "valueMissing": 19
             },
             {
               "field": "ruanke",
               "label": "软科最好学科排名",
               "tier": "important",
               "total": 35,
-              "verified": 0,
-              "officially_absent": 0,
-              "unchecked": 35,
-              "valueComplete": 22,
+              "verified": 24,
+              "officially_absent": 11,
+              "unchecked": 0,
+              "valueComplete": 24,
               "valuePartial": 0,
-              "valueMissing": 13
+              "valueMissing": 11
             },
             {
               "field": "mottoEn",
@@ -1216,7 +1215,7 @@
             },
             {
               "field": "qsRank",
-              "label": "QS 学科排名（名次或区间）",
+              "label": "QS 世界大学综合排名（名次或区间）",
               "tier": "enhanced",
               "total": 35,
               "verified": 0,
@@ -1243,21 +1242,21 @@
               "label": "品牌色来源说明",
               "tier": "enhanced",
               "total": 35,
-              "verified": 0,
+              "verified": 27,
               "officially_absent": 0,
-              "unchecked": 35,
-              "valueComplete": 16,
+              "unchecked": 8,
+              "valueComplete": 31,
               "valuePartial": 0,
-              "valueMissing": 19
+              "valueMissing": 4
             },
             {
               "field": "intro",
               "label": "学校简介",
               "tier": "enhanced",
               "total": 35,
-              "verified": 0,
+              "verified": 35,
               "officially_absent": 0,
-              "unchecked": 35,
+              "unchecked": 0,
               "valueComplete": 35,
               "valuePartial": 0,
               "valueMissing": 0
@@ -1273,9 +1272,9 @@
         "32 校含待核实/占位文字",
         "1 校校训为空",
         "33 校品牌色四色不全",
-        "19 校缺色值来源",
-        "10 校学科评估为空",
-        "13 校无软科名次",
+        "4 校缺色值来源",
+        "19 校学科评估为空",
+        "11 校无软科名次",
         "31 校无 QS 名次"
       ]
     },
@@ -1310,14 +1309,14 @@
           "scope": true,
           "discipline": true
         },
-        "unverifiedRecords": 3,
+        "unverifiedRecords": 0,
         "emptyStrengths": 0,
         "emptyLinks": 0,
         "missingMotto": 1,
         "missingEnName": 0,
         "missingBrand": 8,
         "incompleteBrand": 18,
-        "colorSourceEmpty": 20,
+        "colorSourceEmpty": 3,
         "colorUncalibrated": 29,
         "missingDisciplineLevel": 1,
         "missingQsRank": 25,
@@ -1326,9 +1325,9 @@
           "universityCount": 35,
           "totalSlots": 455,
           "byState": {
-            "verified": 202,
-            "officially_absent": 7,
-            "unchecked": 246
+            "verified": 371,
+            "officially_absent": 8,
+            "unchecked": 76
           },
           "byTier": {
             "required": {
@@ -1339,15 +1338,15 @@
             },
             "important": {
               "total": 175,
-              "verified": 69,
-              "officially_absent": 0,
-              "unchecked": 106
+              "verified": 173,
+              "officially_absent": 1,
+              "unchecked": 1
             },
             "enhanced": {
               "total": 175,
-              "verified": 28,
+              "verified": 93,
               "officially_absent": 7,
-              "unchecked": 140
+              "unchecked": 75
             }
           },
           "byField": [
@@ -1392,9 +1391,9 @@
               "label": "官方英文名",
               "tier": "important",
               "total": 35,
-              "verified": 0,
+              "verified": 35,
               "officially_absent": 0,
-              "unchecked": 35,
+              "unchecked": 0,
               "valueComplete": 35,
               "valuePartial": 0,
               "valueMissing": 0
@@ -1428,9 +1427,9 @@
               "label": "学科评估 / 建设层级",
               "tier": "important",
               "total": 35,
-              "verified": 0,
-              "officially_absent": 0,
-              "unchecked": 35,
+              "verified": 34,
+              "officially_absent": 1,
+              "unchecked": 0,
               "valueComplete": 34,
               "valuePartial": 0,
               "valueMissing": 1
@@ -1440,9 +1439,9 @@
               "label": "软科最好学科排名",
               "tier": "important",
               "total": 35,
-              "verified": 0,
+              "verified": 35,
               "officially_absent": 0,
-              "unchecked": 35,
+              "unchecked": 0,
               "valueComplete": 35,
               "valuePartial": 0,
               "valueMissing": 0
@@ -1461,7 +1460,7 @@
             },
             {
               "field": "qsRank",
-              "label": "QS 学科排名（名次或区间）",
+              "label": "QS 世界大学综合排名（名次或区间）",
               "tier": "enhanced",
               "total": 35,
               "verified": 0,
@@ -1488,21 +1487,21 @@
               "label": "品牌色来源说明",
               "tier": "enhanced",
               "total": 35,
-              "verified": 0,
+              "verified": 30,
               "officially_absent": 0,
-              "unchecked": 35,
-              "valueComplete": 15,
+              "unchecked": 5,
+              "valueComplete": 32,
               "valuePartial": 0,
-              "valueMissing": 20
+              "valueMissing": 3
             },
             {
               "field": "intro",
               "label": "学校简介",
               "tier": "enhanced",
               "total": 35,
-              "verified": 0,
+              "verified": 35,
               "officially_absent": 0,
-              "unchecked": 35,
+              "unchecked": 0,
               "valueComplete": 35,
               "valuePartial": 0,
               "valueMissing": 0
@@ -1515,11 +1514,10 @@
         "fieldStatusIssues": []
       },
       "gaps": [
-        "3 校含待核实/占位文字",
         "1 校校训为空",
         "8 校缺官方品牌色",
         "18 校品牌色四色不全",
-        "20 校缺色值来源",
+        "3 校缺色值来源",
         "1 校学科评估为空",
         "25 校无 QS 名次"
       ]
@@ -1555,14 +1553,14 @@
           "scope": true,
           "discipline": true
         },
-        "unverifiedRecords": 8,
+        "unverifiedRecords": 2,
         "emptyStrengths": 0,
         "emptyLinks": 0,
         "missingMotto": 1,
         "missingEnName": 0,
         "missingBrand": 2,
         "incompleteBrand": 18,
-        "colorSourceEmpty": 15,
+        "colorSourceEmpty": 3,
         "colorUncalibrated": 30,
         "missingDisciplineLevel": 0,
         "missingQsRank": 22,
@@ -1571,9 +1569,9 @@
           "universityCount": 35,
           "totalSlots": 455,
           "byState": {
-            "verified": 208,
+            "verified": 379,
             "officially_absent": 1,
-            "unchecked": 246
+            "unchecked": 75
           },
           "byTier": {
             "required": {
@@ -1584,15 +1582,15 @@
             },
             "important": {
               "total": 175,
-              "verified": 69,
+              "verified": 174,
               "officially_absent": 0,
-              "unchecked": 106
+              "unchecked": 1
             },
             "enhanced": {
               "total": 175,
-              "verified": 34,
+              "verified": 100,
               "officially_absent": 1,
-              "unchecked": 140
+              "unchecked": 74
             }
           },
           "byField": [
@@ -1637,9 +1635,9 @@
               "label": "官方英文名",
               "tier": "important",
               "total": 35,
-              "verified": 0,
+              "verified": 35,
               "officially_absent": 0,
-              "unchecked": 35,
+              "unchecked": 0,
               "valueComplete": 35,
               "valuePartial": 0,
               "valueMissing": 0
@@ -1673,9 +1671,9 @@
               "label": "学科评估 / 建设层级",
               "tier": "important",
               "total": 35,
-              "verified": 0,
+              "verified": 35,
               "officially_absent": 0,
-              "unchecked": 35,
+              "unchecked": 0,
               "valueComplete": 35,
               "valuePartial": 0,
               "valueMissing": 0
@@ -1685,9 +1683,9 @@
               "label": "软科最好学科排名",
               "tier": "important",
               "total": 35,
-              "verified": 0,
+              "verified": 35,
               "officially_absent": 0,
-              "unchecked": 35,
+              "unchecked": 0,
               "valueComplete": 35,
               "valuePartial": 0,
               "valueMissing": 0
@@ -1706,7 +1704,7 @@
             },
             {
               "field": "qsRank",
-              "label": "QS 学科排名（名次或区间）",
+              "label": "QS 世界大学综合排名（名次或区间）",
               "tier": "enhanced",
               "total": 35,
               "verified": 0,
@@ -1733,21 +1731,21 @@
               "label": "品牌色来源说明",
               "tier": "enhanced",
               "total": 35,
-              "verified": 0,
+              "verified": 31,
               "officially_absent": 0,
-              "unchecked": 35,
-              "valueComplete": 20,
+              "unchecked": 4,
+              "valueComplete": 32,
               "valuePartial": 0,
-              "valueMissing": 15
+              "valueMissing": 3
             },
             {
               "field": "intro",
               "label": "学校简介",
               "tier": "enhanced",
               "total": 35,
-              "verified": 0,
+              "verified": 35,
               "officially_absent": 0,
-              "unchecked": 35,
+              "unchecked": 0,
               "valueComplete": 35,
               "valuePartial": 0,
               "valueMissing": 0
@@ -1760,11 +1758,11 @@
         "fieldStatusIssues": []
       },
       "gaps": [
-        "8 校含待核实/占位文字",
+        "2 校含待核实/占位文字",
         "1 校校训为空",
         "2 校缺官方品牌色",
         "18 校品牌色四色不全",
-        "15 校缺色值来源",
+        "3 校缺色值来源",
         "22 校无 QS 名次"
       ]
     },
@@ -1799,14 +1797,14 @@
           "scope": true,
           "discipline": true
         },
-        "unverifiedRecords": 9,
+        "unverifiedRecords": 3,
         "emptyStrengths": 0,
         "emptyLinks": 0,
         "missingMotto": 1,
         "missingEnName": 0,
         "missingBrand": 2,
         "incompleteBrand": 18,
-        "colorSourceEmpty": 15,
+        "colorSourceEmpty": 4,
         "colorUncalibrated": 28,
         "missingDisciplineLevel": 35,
         "missingQsRank": 20,
@@ -1815,9 +1813,9 @@
           "universityCount": 35,
           "totalSlots": 455,
           "byState": {
-            "verified": 205,
-            "officially_absent": 5,
-            "unchecked": 245
+            "verified": 338,
+            "officially_absent": 41,
+            "unchecked": 76
           },
           "byTier": {
             "required": {
@@ -1828,15 +1826,15 @@
             },
             "important": {
               "total": 175,
-              "verified": 69,
-              "officially_absent": 1,
-              "unchecked": 105
+              "verified": 138,
+              "officially_absent": 37,
+              "unchecked": 0
             },
             "enhanced": {
               "total": 175,
-              "verified": 31,
+              "verified": 95,
               "officially_absent": 4,
-              "unchecked": 140
+              "unchecked": 76
             }
           },
           "byField": [
@@ -1881,9 +1879,9 @@
               "label": "官方英文名",
               "tier": "important",
               "total": 35,
-              "verified": 0,
+              "verified": 35,
               "officially_absent": 0,
-              "unchecked": 35,
+              "unchecked": 0,
               "valueComplete": 35,
               "valuePartial": 0,
               "valueMissing": 0
@@ -1918,8 +1916,8 @@
               "tier": "important",
               "total": 35,
               "verified": 0,
-              "officially_absent": 0,
-              "unchecked": 35,
+              "officially_absent": 35,
+              "unchecked": 0,
               "valueComplete": 0,
               "valuePartial": 0,
               "valueMissing": 35
@@ -1929,9 +1927,9 @@
               "label": "软科最好学科排名",
               "tier": "important",
               "total": 35,
-              "verified": 0,
-              "officially_absent": 0,
-              "unchecked": 35,
+              "verified": 34,
+              "officially_absent": 1,
+              "unchecked": 0,
               "valueComplete": 34,
               "valuePartial": 0,
               "valueMissing": 1
@@ -1950,7 +1948,7 @@
             },
             {
               "field": "qsRank",
-              "label": "QS 学科排名（名次或区间）",
+              "label": "QS 世界大学综合排名（名次或区间）",
               "tier": "enhanced",
               "total": 35,
               "verified": 0,
@@ -1977,21 +1975,21 @@
               "label": "品牌色来源说明",
               "tier": "enhanced",
               "total": 35,
-              "verified": 0,
+              "verified": 29,
               "officially_absent": 0,
-              "unchecked": 35,
-              "valueComplete": 20,
+              "unchecked": 6,
+              "valueComplete": 31,
               "valuePartial": 0,
-              "valueMissing": 15
+              "valueMissing": 4
             },
             {
               "field": "intro",
               "label": "学校简介",
               "tier": "enhanced",
               "total": 35,
-              "verified": 0,
+              "verified": 35,
               "officially_absent": 0,
-              "unchecked": 35,
+              "unchecked": 0,
               "valueComplete": 35,
               "valuePartial": 0,
               "valueMissing": 0
@@ -2004,11 +2002,11 @@
         "fieldStatusIssues": []
       },
       "gaps": [
-        "9 校含待核实/占位文字",
+        "3 校含待核实/占位文字",
         "1 校校训为空",
         "2 校缺官方品牌色",
         "18 校品牌色四色不全",
-        "15 校缺色值来源",
+        "4 校缺色值来源",
         "35 校学科评估为空",
         "1 校无软科名次",
         "20 校无 QS 名次"
@@ -2044,14 +2042,14 @@
           "scope": true,
           "discipline": true
         },
-        "unverifiedRecords": 11,
+        "unverifiedRecords": 4,
         "emptyStrengths": 0,
         "emptyLinks": 0,
         "missingMotto": 1,
         "missingEnName": 0,
         "missingBrand": 4,
         "incompleteBrand": 17,
-        "colorSourceEmpty": 14,
+        "colorSourceEmpty": 3,
         "colorUncalibrated": 29,
         "missingDisciplineLevel": 0,
         "missingQsRank": 23,
@@ -2060,9 +2058,9 @@
           "universityCount": 35,
           "totalSlots": 455,
           "byState": {
-            "verified": 206,
+            "verified": 377,
             "officially_absent": 3,
-            "unchecked": 246
+            "unchecked": 75
           },
           "byTier": {
             "required": {
@@ -2073,15 +2071,15 @@
             },
             "important": {
               "total": 175,
-              "verified": 69,
+              "verified": 174,
               "officially_absent": 0,
-              "unchecked": 106
+              "unchecked": 1
             },
             "enhanced": {
               "total": 175,
-              "verified": 32,
+              "verified": 98,
               "officially_absent": 3,
-              "unchecked": 140
+              "unchecked": 74
             }
           },
           "byField": [
@@ -2126,9 +2124,9 @@
               "label": "官方英文名",
               "tier": "important",
               "total": 35,
-              "verified": 0,
+              "verified": 35,
               "officially_absent": 0,
-              "unchecked": 35,
+              "unchecked": 0,
               "valueComplete": 35,
               "valuePartial": 0,
               "valueMissing": 0
@@ -2162,9 +2160,9 @@
               "label": "学科评估 / 建设层级",
               "tier": "important",
               "total": 35,
-              "verified": 0,
+              "verified": 35,
               "officially_absent": 0,
-              "unchecked": 35,
+              "unchecked": 0,
               "valueComplete": 35,
               "valuePartial": 0,
               "valueMissing": 0
@@ -2174,9 +2172,9 @@
               "label": "软科最好学科排名",
               "tier": "important",
               "total": 35,
-              "verified": 0,
+              "verified": 35,
               "officially_absent": 0,
-              "unchecked": 35,
+              "unchecked": 0,
               "valueComplete": 35,
               "valuePartial": 0,
               "valueMissing": 0
@@ -2195,7 +2193,7 @@
             },
             {
               "field": "qsRank",
-              "label": "QS 学科排名（名次或区间）",
+              "label": "QS 世界大学综合排名（名次或区间）",
               "tier": "enhanced",
               "total": 35,
               "verified": 0,
@@ -2222,21 +2220,21 @@
               "label": "品牌色来源说明",
               "tier": "enhanced",
               "total": 35,
-              "verified": 0,
+              "verified": 31,
               "officially_absent": 0,
-              "unchecked": 35,
-              "valueComplete": 21,
+              "unchecked": 4,
+              "valueComplete": 32,
               "valuePartial": 0,
-              "valueMissing": 14
+              "valueMissing": 3
             },
             {
               "field": "intro",
               "label": "学校简介",
               "tier": "enhanced",
               "total": 35,
-              "verified": 0,
+              "verified": 35,
               "officially_absent": 0,
-              "unchecked": 35,
+              "unchecked": 0,
               "valueComplete": 35,
               "valuePartial": 0,
               "valueMissing": 0
@@ -2249,11 +2247,11 @@
         "fieldStatusIssues": []
       },
       "gaps": [
-        "11 校含待核实/占位文字",
+        "4 校含待核实/占位文字",
         "1 校校训为空",
         "4 校缺官方品牌色",
         "17 校品牌色四色不全",
-        "14 校缺色值来源",
+        "3 校缺色值来源",
         "23 校无 QS 名次"
       ]
     },
@@ -2287,14 +2285,14 @@
           "scope": true,
           "discipline": true
         },
-        "unverifiedRecords": 9,
+        "unverifiedRecords": 6,
         "emptyStrengths": 0,
         "emptyLinks": 0,
         "missingMotto": 1,
         "missingEnName": 0,
         "missingBrand": 5,
         "incompleteBrand": 21,
-        "colorSourceEmpty": 21,
+        "colorSourceEmpty": 7,
         "colorUncalibrated": 29,
         "missingDisciplineLevel": 1,
         "missingQsRank": 25,
@@ -2303,9 +2301,9 @@
           "universityCount": 35,
           "totalSlots": 455,
           "byState": {
-            "verified": 203,
-            "officially_absent": 6,
-            "unchecked": 246
+            "verified": 368,
+            "officially_absent": 7,
+            "unchecked": 80
           },
           "byTier": {
             "required": {
@@ -2316,15 +2314,15 @@
             },
             "important": {
               "total": 175,
-              "verified": 69,
-              "officially_absent": 0,
-              "unchecked": 106
+              "verified": 173,
+              "officially_absent": 1,
+              "unchecked": 1
             },
             "enhanced": {
               "total": 175,
-              "verified": 29,
+              "verified": 90,
               "officially_absent": 6,
-              "unchecked": 140
+              "unchecked": 79
             }
           },
           "byField": [
@@ -2369,9 +2367,9 @@
               "label": "官方英文名",
               "tier": "important",
               "total": 35,
-              "verified": 0,
+              "verified": 35,
               "officially_absent": 0,
-              "unchecked": 35,
+              "unchecked": 0,
               "valueComplete": 35,
               "valuePartial": 0,
               "valueMissing": 0
@@ -2405,9 +2403,9 @@
               "label": "学科评估 / 建设层级",
               "tier": "important",
               "total": 35,
-              "verified": 0,
-              "officially_absent": 0,
-              "unchecked": 35,
+              "verified": 34,
+              "officially_absent": 1,
+              "unchecked": 0,
               "valueComplete": 34,
               "valuePartial": 0,
               "valueMissing": 1
@@ -2417,9 +2415,9 @@
               "label": "软科最好学科排名",
               "tier": "important",
               "total": 35,
-              "verified": 0,
+              "verified": 35,
               "officially_absent": 0,
-              "unchecked": 35,
+              "unchecked": 0,
               "valueComplete": 35,
               "valuePartial": 0,
               "valueMissing": 0
@@ -2438,7 +2436,7 @@
             },
             {
               "field": "qsRank",
-              "label": "QS 学科排名（名次或区间）",
+              "label": "QS 世界大学综合排名（名次或区间）",
               "tier": "enhanced",
               "total": 35,
               "verified": 0,
@@ -2465,21 +2463,21 @@
               "label": "品牌色来源说明",
               "tier": "enhanced",
               "total": 35,
-              "verified": 0,
+              "verified": 26,
               "officially_absent": 0,
-              "unchecked": 35,
-              "valueComplete": 14,
+              "unchecked": 9,
+              "valueComplete": 28,
               "valuePartial": 0,
-              "valueMissing": 21
+              "valueMissing": 7
             },
             {
               "field": "intro",
               "label": "学校简介",
               "tier": "enhanced",
               "total": 35,
-              "verified": 0,
+              "verified": 35,
               "officially_absent": 0,
-              "unchecked": 35,
+              "unchecked": 0,
               "valueComplete": 35,
               "valuePartial": 0,
               "valueMissing": 0
@@ -2492,11 +2490,11 @@
         "fieldStatusIssues": []
       },
       "gaps": [
-        "9 校含待核实/占位文字",
+        "6 校含待核实/占位文字",
         "1 校校训为空",
         "5 校缺官方品牌色",
         "21 校品牌色四色不全",
-        "21 校缺色值来源",
+        "7 校缺色值来源",
         "1 校学科评估为空",
         "25 校无 QS 名次"
       ]
@@ -2874,9 +2872,9 @@
       "name": "光学工程",
       "majorName": "光学工程",
       "majorCode": "",
-      "hasLibrary": false,
-      "universityCount": 0,
-      "staticDirectionCount": 0,
+      "hasLibrary": true,
+      "universityCount": 22,
+      "staticDirectionCount": 3,
       "updateCount": 3,
       "enabledSources": [
         "arxiv",
@@ -2887,11 +2885,234 @@
       ],
       "hasRankingEvidence": false,
       "hasMajorMapping": false,
-      "audit": null,
+      "audit": {
+        "universityCount": 22,
+        "fieldDirectionCount": 3,
+        "sourceMissingKeys": [
+          "qs"
+        ],
+        "topLevelNonEmpty": {
+          "version": true,
+          "updatedAt": true,
+          "source": true,
+          "fieldNotes": false,
+          "displayRules": true,
+          "scope": true,
+          "discipline": true
+        },
+        "unverifiedRecords": 1,
+        "emptyStrengths": 0,
+        "emptyLinks": 0,
+        "missingMotto": 0,
+        "missingEnName": 0,
+        "missingBrand": 0,
+        "incompleteBrand": 10,
+        "colorSourceEmpty": 1,
+        "colorUncalibrated": 18,
+        "missingDisciplineLevel": 1,
+        "missingQsRank": 22,
+        "missingRuankeRank": 0,
+        "fieldStatus": {
+          "universityCount": 22,
+          "totalSlots": 286,
+          "byState": {
+            "verified": 239,
+            "officially_absent": 1,
+            "unchecked": 46
+          },
+          "byTier": {
+            "required": {
+              "total": 66,
+              "verified": 66,
+              "officially_absent": 0,
+              "unchecked": 0
+            },
+            "important": {
+              "total": 110,
+              "verified": 109,
+              "officially_absent": 1,
+              "unchecked": 0
+            },
+            "enhanced": {
+              "total": 110,
+              "verified": 64,
+              "officially_absent": 0,
+              "unchecked": 46
+            }
+          },
+          "byField": [
+            {
+              "field": "name",
+              "label": "学校名称",
+              "tier": "required",
+              "total": 22,
+              "verified": 22,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 22,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "location",
+              "label": "所在省市",
+              "tier": "required",
+              "total": 22,
+              "verified": 22,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 22,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "links",
+              "label": "官网 / 官方确认链接",
+              "tier": "required",
+              "total": 22,
+              "verified": 22,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 22,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "enName",
+              "label": "官方英文名",
+              "tier": "important",
+              "total": 22,
+              "verified": 22,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 22,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "motto",
+              "label": "官方现行校训",
+              "tier": "important",
+              "total": 22,
+              "verified": 22,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 22,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "strengths",
+              "label": "学科优势方向",
+              "tier": "important",
+              "total": 22,
+              "verified": 22,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 22,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "disciplineLevel",
+              "label": "学科评估 / 建设层级",
+              "tier": "important",
+              "total": 22,
+              "verified": 21,
+              "officially_absent": 1,
+              "unchecked": 0,
+              "valueComplete": 21,
+              "valuePartial": 0,
+              "valueMissing": 1
+            },
+            {
+              "field": "ruanke",
+              "label": "软科最好学科排名",
+              "tier": "important",
+              "total": 22,
+              "verified": 22,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 22,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "mottoEn",
+              "label": "官方英文校训",
+              "tier": "enhanced",
+              "total": 22,
+              "verified": 22,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 22,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "qsRank",
+              "label": "QS 世界大学综合排名（名次或区间）",
+              "tier": "enhanced",
+              "total": 22,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 22,
+              "valueComplete": 0,
+              "valuePartial": 0,
+              "valueMissing": 22
+            },
+            {
+              "field": "brand",
+              "label": "品牌四色（含色值来源）",
+              "tier": "enhanced",
+              "total": 22,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 22,
+              "valueComplete": 12,
+              "valuePartial": 0,
+              "valueMissing": 10
+            },
+            {
+              "field": "colorSource",
+              "label": "品牌色来源说明",
+              "tier": "enhanced",
+              "total": 22,
+              "verified": 20,
+              "officially_absent": 0,
+              "unchecked": 2,
+              "valueComplete": 21,
+              "valuePartial": 0,
+              "valueMissing": 1
+            },
+            {
+              "field": "intro",
+              "label": "学校简介",
+              "tier": "enhanced",
+              "total": 22,
+              "verified": 22,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 22,
+              "valuePartial": 0,
+              "valueMissing": 0
+            }
+          ],
+          "recordsWithNoProvenance": 0,
+          "recordsFullyUnchecked": 0,
+          "integrityIssueCount": 0
+        },
+        "fieldStatusIssues": []
+      },
       "gaps": [
         "本科专业名/代码未映射",
         "无专业排名证据",
-        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+        "来源证据缺 qs",
+        "1 校含待核实/占位文字",
+        "10 校品牌色四色不全",
+        "1 校缺色值来源",
+        "1 校学科评估为空",
+        "22 校无 QS 名次"
       ]
     },
     {
@@ -2925,9 +3146,9 @@
       "name": "材料科学与工程",
       "majorName": "材料科学与工程",
       "majorCode": "",
-      "hasLibrary": false,
-      "universityCount": 0,
-      "staticDirectionCount": 0,
+      "hasLibrary": true,
+      "universityCount": 25,
+      "staticDirectionCount": 3,
       "updateCount": 6,
       "enabledSources": [
         "arxiv",
@@ -2939,11 +3160,235 @@
       ],
       "hasRankingEvidence": false,
       "hasMajorMapping": false,
-      "audit": null,
+      "audit": {
+        "universityCount": 25,
+        "fieldDirectionCount": 3,
+        "sourceMissingKeys": [
+          "qs"
+        ],
+        "topLevelNonEmpty": {
+          "version": true,
+          "updatedAt": true,
+          "source": true,
+          "fieldNotes": false,
+          "displayRules": true,
+          "scope": true,
+          "discipline": true
+        },
+        "unverifiedRecords": 0,
+        "emptyStrengths": 0,
+        "emptyLinks": 0,
+        "missingMotto": 1,
+        "missingEnName": 0,
+        "missingBrand": 1,
+        "incompleteBrand": 10,
+        "colorSourceEmpty": 1,
+        "colorUncalibrated": 20,
+        "missingDisciplineLevel": 1,
+        "missingQsRank": 25,
+        "missingRuankeRank": 0,
+        "fieldStatus": {
+          "universityCount": 25,
+          "totalSlots": 325,
+          "byState": {
+            "verified": 270,
+            "officially_absent": 4,
+            "unchecked": 51
+          },
+          "byTier": {
+            "required": {
+              "total": 75,
+              "verified": 75,
+              "officially_absent": 0,
+              "unchecked": 0
+            },
+            "important": {
+              "total": 125,
+              "verified": 123,
+              "officially_absent": 2,
+              "unchecked": 0
+            },
+            "enhanced": {
+              "total": 125,
+              "verified": 72,
+              "officially_absent": 2,
+              "unchecked": 51
+            }
+          },
+          "byField": [
+            {
+              "field": "name",
+              "label": "学校名称",
+              "tier": "required",
+              "total": 25,
+              "verified": 25,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 25,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "location",
+              "label": "所在省市",
+              "tier": "required",
+              "total": 25,
+              "verified": 25,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 25,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "links",
+              "label": "官网 / 官方确认链接",
+              "tier": "required",
+              "total": 25,
+              "verified": 25,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 25,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "enName",
+              "label": "官方英文名",
+              "tier": "important",
+              "total": 25,
+              "verified": 25,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 25,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "motto",
+              "label": "官方现行校训",
+              "tier": "important",
+              "total": 25,
+              "verified": 24,
+              "officially_absent": 1,
+              "unchecked": 0,
+              "valueComplete": 24,
+              "valuePartial": 0,
+              "valueMissing": 1
+            },
+            {
+              "field": "strengths",
+              "label": "学科优势方向",
+              "tier": "important",
+              "total": 25,
+              "verified": 25,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 25,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "disciplineLevel",
+              "label": "学科评估 / 建设层级",
+              "tier": "important",
+              "total": 25,
+              "verified": 24,
+              "officially_absent": 1,
+              "unchecked": 0,
+              "valueComplete": 24,
+              "valuePartial": 0,
+              "valueMissing": 1
+            },
+            {
+              "field": "ruanke",
+              "label": "软科最好学科排名",
+              "tier": "important",
+              "total": 25,
+              "verified": 25,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 25,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "mottoEn",
+              "label": "官方英文校训",
+              "tier": "enhanced",
+              "total": 25,
+              "verified": 23,
+              "officially_absent": 2,
+              "unchecked": 0,
+              "valueComplete": 23,
+              "valuePartial": 0,
+              "valueMissing": 2
+            },
+            {
+              "field": "qsRank",
+              "label": "QS 世界大学综合排名（名次或区间）",
+              "tier": "enhanced",
+              "total": 25,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 25,
+              "valueComplete": 0,
+              "valuePartial": 0,
+              "valueMissing": 25
+            },
+            {
+              "field": "brand",
+              "label": "品牌四色（含色值来源）",
+              "tier": "enhanced",
+              "total": 25,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 25,
+              "valueComplete": 14,
+              "valuePartial": 0,
+              "valueMissing": 11
+            },
+            {
+              "field": "colorSource",
+              "label": "品牌色来源说明",
+              "tier": "enhanced",
+              "total": 25,
+              "verified": 24,
+              "officially_absent": 0,
+              "unchecked": 1,
+              "valueComplete": 24,
+              "valuePartial": 0,
+              "valueMissing": 1
+            },
+            {
+              "field": "intro",
+              "label": "学校简介",
+              "tier": "enhanced",
+              "total": 25,
+              "verified": 25,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 25,
+              "valuePartial": 0,
+              "valueMissing": 0
+            }
+          ],
+          "recordsWithNoProvenance": 0,
+          "recordsFullyUnchecked": 0,
+          "integrityIssueCount": 0
+        },
+        "fieldStatusIssues": []
+      },
       "gaps": [
         "本科专业名/代码未映射",
         "无专业排名证据",
-        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+        "来源证据缺 qs",
+        "1 校校训为空",
+        "1 校缺官方品牌色",
+        "10 校品牌色四色不全",
+        "1 校缺色值来源",
+        "1 校学科评估为空",
+        "25 校无 QS 名次"
       ]
     },
     {
@@ -3001,9 +3446,9 @@
       "name": "电子科学与技术",
       "majorName": "电子科学与技术",
       "majorCode": "",
-      "hasLibrary": false,
-      "universityCount": 0,
-      "staticDirectionCount": 0,
+      "hasLibrary": true,
+      "universityCount": 29,
+      "staticDirectionCount": 3,
       "updateCount": 3,
       "enabledSources": [
         "arxiv",
@@ -3014,11 +3459,235 @@
       ],
       "hasRankingEvidence": false,
       "hasMajorMapping": false,
-      "audit": null,
+      "audit": {
+        "universityCount": 29,
+        "fieldDirectionCount": 3,
+        "sourceMissingKeys": [
+          "qs"
+        ],
+        "topLevelNonEmpty": {
+          "version": true,
+          "updatedAt": true,
+          "source": true,
+          "fieldNotes": false,
+          "displayRules": true,
+          "scope": true,
+          "discipline": true
+        },
+        "unverifiedRecords": 0,
+        "emptyStrengths": 0,
+        "emptyLinks": 0,
+        "missingMotto": 1,
+        "missingEnName": 0,
+        "missingBrand": 2,
+        "incompleteBrand": 11,
+        "colorSourceEmpty": 3,
+        "colorUncalibrated": 22,
+        "missingDisciplineLevel": 1,
+        "missingQsRank": 29,
+        "missingRuankeRank": 0,
+        "fieldStatus": {
+          "universityCount": 29,
+          "totalSlots": 377,
+          "byState": {
+            "verified": 312,
+            "officially_absent": 4,
+            "unchecked": 61
+          },
+          "byTier": {
+            "required": {
+              "total": 87,
+              "verified": 87,
+              "officially_absent": 0,
+              "unchecked": 0
+            },
+            "important": {
+              "total": 145,
+              "verified": 143,
+              "officially_absent": 2,
+              "unchecked": 0
+            },
+            "enhanced": {
+              "total": 145,
+              "verified": 82,
+              "officially_absent": 2,
+              "unchecked": 61
+            }
+          },
+          "byField": [
+            {
+              "field": "name",
+              "label": "学校名称",
+              "tier": "required",
+              "total": 29,
+              "verified": 29,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 29,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "location",
+              "label": "所在省市",
+              "tier": "required",
+              "total": 29,
+              "verified": 29,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 29,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "links",
+              "label": "官网 / 官方确认链接",
+              "tier": "required",
+              "total": 29,
+              "verified": 29,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 29,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "enName",
+              "label": "官方英文名",
+              "tier": "important",
+              "total": 29,
+              "verified": 29,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 29,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "motto",
+              "label": "官方现行校训",
+              "tier": "important",
+              "total": 29,
+              "verified": 28,
+              "officially_absent": 1,
+              "unchecked": 0,
+              "valueComplete": 28,
+              "valuePartial": 0,
+              "valueMissing": 1
+            },
+            {
+              "field": "strengths",
+              "label": "学科优势方向",
+              "tier": "important",
+              "total": 29,
+              "verified": 29,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 29,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "disciplineLevel",
+              "label": "学科评估 / 建设层级",
+              "tier": "important",
+              "total": 29,
+              "verified": 28,
+              "officially_absent": 1,
+              "unchecked": 0,
+              "valueComplete": 28,
+              "valuePartial": 0,
+              "valueMissing": 1
+            },
+            {
+              "field": "ruanke",
+              "label": "软科最好学科排名",
+              "tier": "important",
+              "total": 29,
+              "verified": 29,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 29,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "mottoEn",
+              "label": "官方英文校训",
+              "tier": "enhanced",
+              "total": 29,
+              "verified": 27,
+              "officially_absent": 2,
+              "unchecked": 0,
+              "valueComplete": 27,
+              "valuePartial": 0,
+              "valueMissing": 2
+            },
+            {
+              "field": "qsRank",
+              "label": "QS 世界大学综合排名（名次或区间）",
+              "tier": "enhanced",
+              "total": 29,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 29,
+              "valueComplete": 0,
+              "valuePartial": 0,
+              "valueMissing": 29
+            },
+            {
+              "field": "brand",
+              "label": "品牌四色（含色值来源）",
+              "tier": "enhanced",
+              "total": 29,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 29,
+              "valueComplete": 16,
+              "valuePartial": 0,
+              "valueMissing": 13
+            },
+            {
+              "field": "colorSource",
+              "label": "品牌色来源说明",
+              "tier": "enhanced",
+              "total": 29,
+              "verified": 26,
+              "officially_absent": 0,
+              "unchecked": 3,
+              "valueComplete": 26,
+              "valuePartial": 0,
+              "valueMissing": 3
+            },
+            {
+              "field": "intro",
+              "label": "学校简介",
+              "tier": "enhanced",
+              "total": 29,
+              "verified": 29,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 29,
+              "valuePartial": 0,
+              "valueMissing": 0
+            }
+          ],
+          "recordsWithNoProvenance": 0,
+          "recordsFullyUnchecked": 0,
+          "integrityIssueCount": 0
+        },
+        "fieldStatusIssues": []
+      },
       "gaps": [
         "本科专业名/代码未映射",
         "无专业排名证据",
-        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+        "来源证据缺 qs",
+        "1 校校训为空",
+        "2 校缺官方品牌色",
+        "11 校品牌色四色不全",
+        "3 校缺色值来源",
+        "1 校学科评估为空",
+        "29 校无 QS 名次"
       ]
     },
     {
@@ -3496,9 +4165,9 @@
       "name": "软件工程",
       "majorName": "软件工程",
       "majorCode": "",
-      "hasLibrary": false,
-      "universityCount": 0,
-      "staticDirectionCount": 0,
+      "hasLibrary": true,
+      "universityCount": 26,
+      "staticDirectionCount": 3,
       "updateCount": 5,
       "enabledSources": [
         "arxiv",
@@ -3509,11 +4178,235 @@
       ],
       "hasRankingEvidence": false,
       "hasMajorMapping": false,
-      "audit": null,
+      "audit": {
+        "universityCount": 26,
+        "fieldDirectionCount": 3,
+        "sourceMissingKeys": [
+          "qs"
+        ],
+        "topLevelNonEmpty": {
+          "version": true,
+          "updatedAt": true,
+          "source": true,
+          "fieldNotes": false,
+          "displayRules": true,
+          "scope": true,
+          "discipline": true
+        },
+        "unverifiedRecords": 0,
+        "emptyStrengths": 0,
+        "emptyLinks": 0,
+        "missingMotto": 2,
+        "missingEnName": 0,
+        "missingBrand": 1,
+        "incompleteBrand": 12,
+        "colorSourceEmpty": 2,
+        "colorUncalibrated": 20,
+        "missingDisciplineLevel": 1,
+        "missingQsRank": 26,
+        "missingRuankeRank": 0,
+        "fieldStatus": {
+          "universityCount": 26,
+          "totalSlots": 338,
+          "byState": {
+            "verified": 279,
+            "officially_absent": 4,
+            "unchecked": 55
+          },
+          "byTier": {
+            "required": {
+              "total": 78,
+              "verified": 78,
+              "officially_absent": 0,
+              "unchecked": 0
+            },
+            "important": {
+              "total": 130,
+              "verified": 127,
+              "officially_absent": 2,
+              "unchecked": 1
+            },
+            "enhanced": {
+              "total": 130,
+              "verified": 74,
+              "officially_absent": 2,
+              "unchecked": 54
+            }
+          },
+          "byField": [
+            {
+              "field": "name",
+              "label": "学校名称",
+              "tier": "required",
+              "total": 26,
+              "verified": 26,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 26,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "location",
+              "label": "所在省市",
+              "tier": "required",
+              "total": 26,
+              "verified": 26,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 26,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "links",
+              "label": "官网 / 官方确认链接",
+              "tier": "required",
+              "total": 26,
+              "verified": 26,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 26,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "enName",
+              "label": "官方英文名",
+              "tier": "important",
+              "total": 26,
+              "verified": 26,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 26,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "motto",
+              "label": "官方现行校训",
+              "tier": "important",
+              "total": 26,
+              "verified": 24,
+              "officially_absent": 1,
+              "unchecked": 1,
+              "valueComplete": 24,
+              "valuePartial": 0,
+              "valueMissing": 2
+            },
+            {
+              "field": "strengths",
+              "label": "学科优势方向",
+              "tier": "important",
+              "total": 26,
+              "verified": 26,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 26,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "disciplineLevel",
+              "label": "学科评估 / 建设层级",
+              "tier": "important",
+              "total": 26,
+              "verified": 25,
+              "officially_absent": 1,
+              "unchecked": 0,
+              "valueComplete": 25,
+              "valuePartial": 0,
+              "valueMissing": 1
+            },
+            {
+              "field": "ruanke",
+              "label": "软科最好学科排名",
+              "tier": "important",
+              "total": 26,
+              "verified": 26,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 26,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "mottoEn",
+              "label": "官方英文校训",
+              "tier": "enhanced",
+              "total": 26,
+              "verified": 24,
+              "officially_absent": 2,
+              "unchecked": 0,
+              "valueComplete": 24,
+              "valuePartial": 0,
+              "valueMissing": 2
+            },
+            {
+              "field": "qsRank",
+              "label": "QS 世界大学综合排名（名次或区间）",
+              "tier": "enhanced",
+              "total": 26,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 26,
+              "valueComplete": 0,
+              "valuePartial": 0,
+              "valueMissing": 26
+            },
+            {
+              "field": "brand",
+              "label": "品牌四色（含色值来源）",
+              "tier": "enhanced",
+              "total": 26,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 26,
+              "valueComplete": 13,
+              "valuePartial": 0,
+              "valueMissing": 13
+            },
+            {
+              "field": "colorSource",
+              "label": "品牌色来源说明",
+              "tier": "enhanced",
+              "total": 26,
+              "verified": 24,
+              "officially_absent": 0,
+              "unchecked": 2,
+              "valueComplete": 24,
+              "valuePartial": 0,
+              "valueMissing": 2
+            },
+            {
+              "field": "intro",
+              "label": "学校简介",
+              "tier": "enhanced",
+              "total": 26,
+              "verified": 26,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 26,
+              "valuePartial": 0,
+              "valueMissing": 0
+            }
+          ],
+          "recordsWithNoProvenance": 0,
+          "recordsFullyUnchecked": 0,
+          "integrityIssueCount": 0
+        },
+        "fieldStatusIssues": []
+      },
       "gaps": [
         "本科专业名/代码未映射",
         "无专业排名证据",
-        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+        "来源证据缺 qs",
+        "2 校校训为空",
+        "1 校缺官方品牌色",
+        "12 校品牌色四色不全",
+        "2 校缺色值来源",
+        "1 校学科评估为空",
+        "26 校无 QS 名次"
       ]
     },
     {
@@ -3621,9 +4514,9 @@
       "name": "智能科学与技术",
       "majorName": "智能科学与技术",
       "majorCode": "",
-      "hasLibrary": false,
-      "universityCount": 0,
-      "staticDirectionCount": 0,
+      "hasLibrary": true,
+      "universityCount": 25,
+      "staticDirectionCount": 3,
       "updateCount": 3,
       "enabledSources": [
         "arxiv",
@@ -3635,11 +4528,236 @@
       ],
       "hasRankingEvidence": false,
       "hasMajorMapping": false,
-      "audit": null,
+      "audit": {
+        "universityCount": 25,
+        "fieldDirectionCount": 3,
+        "sourceMissingKeys": [
+          "discipline",
+          "qs"
+        ],
+        "topLevelNonEmpty": {
+          "version": true,
+          "updatedAt": true,
+          "source": true,
+          "fieldNotes": false,
+          "displayRules": true,
+          "scope": true,
+          "discipline": true
+        },
+        "unverifiedRecords": 2,
+        "emptyStrengths": 0,
+        "emptyLinks": 0,
+        "missingMotto": 2,
+        "missingEnName": 0,
+        "missingBrand": 0,
+        "incompleteBrand": 16,
+        "colorSourceEmpty": 2,
+        "colorUncalibrated": 19,
+        "missingDisciplineLevel": 25,
+        "missingQsRank": 25,
+        "missingRuankeRank": 0,
+        "fieldStatus": {
+          "universityCount": 25,
+          "totalSlots": 325,
+          "byState": {
+            "verified": 239,
+            "officially_absent": 30,
+            "unchecked": 56
+          },
+          "byTier": {
+            "required": {
+              "total": 75,
+              "verified": 75,
+              "officially_absent": 0,
+              "unchecked": 0
+            },
+            "important": {
+              "total": 125,
+              "verified": 98,
+              "officially_absent": 26,
+              "unchecked": 1
+            },
+            "enhanced": {
+              "total": 125,
+              "verified": 66,
+              "officially_absent": 4,
+              "unchecked": 55
+            }
+          },
+          "byField": [
+            {
+              "field": "name",
+              "label": "学校名称",
+              "tier": "required",
+              "total": 25,
+              "verified": 25,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 25,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "location",
+              "label": "所在省市",
+              "tier": "required",
+              "total": 25,
+              "verified": 25,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 25,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "links",
+              "label": "官网 / 官方确认链接",
+              "tier": "required",
+              "total": 25,
+              "verified": 25,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 25,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "enName",
+              "label": "官方英文名",
+              "tier": "important",
+              "total": 25,
+              "verified": 25,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 25,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "motto",
+              "label": "官方现行校训",
+              "tier": "important",
+              "total": 25,
+              "verified": 23,
+              "officially_absent": 1,
+              "unchecked": 1,
+              "valueComplete": 23,
+              "valuePartial": 0,
+              "valueMissing": 2
+            },
+            {
+              "field": "strengths",
+              "label": "学科优势方向",
+              "tier": "important",
+              "total": 25,
+              "verified": 25,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 25,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "disciplineLevel",
+              "label": "学科评估 / 建设层级",
+              "tier": "important",
+              "total": 25,
+              "verified": 0,
+              "officially_absent": 25,
+              "unchecked": 0,
+              "valueComplete": 0,
+              "valuePartial": 0,
+              "valueMissing": 25
+            },
+            {
+              "field": "ruanke",
+              "label": "软科最好学科排名",
+              "tier": "important",
+              "total": 25,
+              "verified": 25,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 25,
+              "valuePartial": 0,
+              "valueMissing": 0
+            },
+            {
+              "field": "mottoEn",
+              "label": "官方英文校训",
+              "tier": "enhanced",
+              "total": 25,
+              "verified": 21,
+              "officially_absent": 4,
+              "unchecked": 0,
+              "valueComplete": 21,
+              "valuePartial": 0,
+              "valueMissing": 4
+            },
+            {
+              "field": "qsRank",
+              "label": "QS 世界大学综合排名（名次或区间）",
+              "tier": "enhanced",
+              "total": 25,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 25,
+              "valueComplete": 0,
+              "valuePartial": 0,
+              "valueMissing": 25
+            },
+            {
+              "field": "brand",
+              "label": "品牌四色（含色值来源）",
+              "tier": "enhanced",
+              "total": 25,
+              "verified": 0,
+              "officially_absent": 0,
+              "unchecked": 25,
+              "valueComplete": 9,
+              "valuePartial": 0,
+              "valueMissing": 16
+            },
+            {
+              "field": "colorSource",
+              "label": "品牌色来源说明",
+              "tier": "enhanced",
+              "total": 25,
+              "verified": 20,
+              "officially_absent": 0,
+              "unchecked": 5,
+              "valueComplete": 23,
+              "valuePartial": 0,
+              "valueMissing": 2
+            },
+            {
+              "field": "intro",
+              "label": "学校简介",
+              "tier": "enhanced",
+              "total": 25,
+              "verified": 25,
+              "officially_absent": 0,
+              "unchecked": 0,
+              "valueComplete": 25,
+              "valuePartial": 0,
+              "valueMissing": 0
+            }
+          ],
+          "recordsWithNoProvenance": 0,
+          "recordsFullyUnchecked": 0,
+          "integrityIssueCount": 0
+        },
+        "fieldStatusIssues": []
+      },
       "gaps": [
         "本科专业名/代码未映射",
         "无专业排名证据",
-        "院校库文件不存在：院校条目、全部院校字段、专业方向、来源证据均缺失"
+        "来源证据缺 discipline/qs",
+        "2 校含待核实/占位文字",
+        "2 校校训为空",
+        "16 校品牌色四色不全",
+        "2 校缺色值来源",
+        "25 校学科评估为空",
+        "25 校无 QS 名次"
       ]
     },
     {

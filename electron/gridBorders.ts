@@ -178,9 +178,16 @@ export function detectBorders (img: GrayImage): BorderGrid | null {
     const ys: number[] = []
     let inH = false
     for (let y = 0; y < height; y++) {
-      let c = 0
-      for (let x = xa; x < xb; x++) if (at(x, y) < LINE_CFG.darkGray) c++
-      if (c >= need) { if (!inH) { ys.push(y); inH = true } } else inH = false
+      // Dense glyphs can cover half the row without forming a ruling.
+      let c = 0, run = 0, longest = 0
+      for (let x = xa; x < xb; x++) {
+        if (at(x, y) < LINE_CFG.darkGray) {
+          c++
+          run++
+          if (run > longest) longest = run
+        } else run = 0
+      }
+      if (c >= need && longest >= need / 2) { if (!inH) { ys.push(y); inH = true } } else inH = false
     }
     hLinesPerCol.push(mergeNear(ys, LINE_CFG.mergeGap))
   }

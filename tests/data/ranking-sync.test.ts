@@ -1,3 +1,4 @@
+import {createHash as rankHash} from 'node:crypto'
 /**
  * 软科三榜同步 · 黄金测试 + 规则护栏
  *
@@ -58,6 +59,81 @@ const ALL_MODES: GrasOrderMode[] = ['world', 'mainland']
 
 const PUBLIC_DIR = path.resolve(REPO_ROOT, 'public')
 
+
+const tiers = JSON.parse(fs.readFileSync(path.join(PUBLIC_DIR, 'school-tiers.json'), 'utf8'))
+
+describe('V6 学科榜排序', () => {
+  it('全国榜优先，同名次忽略全球榜，按评估、层次及旧池顺序决胜', () => {
+    const d = {
+      code: '9999',
+      selection: { phase1Cutoff: 50, poolOrder: ['浙江大学', '清华大学'] },
+      bcsr: { list: ['海南大学', '清华大学', '浙江大学', '深圳大学'].map(school => ({ school, rank: 40 })) },
+      gras: { chinaMainlandOrder: ['海南大学', '杭州电子科技大学', '安徽大学'].map(school => ({ school, order: 1 })) },
+      fourthRoundLevels: { 深圳大学: 'A' },
+      bcmr: { list: [{ school: '北京大学', rank: 1 }] }
+    }
+    expect(computePhase1(d, null, tiers).map(s => s.school)).toEqual([
+      '深圳大学', '浙江大学', '清华大学', '海南大学', '安徽大学', '杭州电子科技大学', '北京大学'
+    ])
+  })
+
+  it('军队及 C/C- 在截取前排除，保留 C+ 和普通院校', () => {
+    const d = {
+      code: '9999',
+      selection: { phase1Cutoff: 20, phase1Cap: 2 },
+      bcsr: { list: ['国防科技大学', '信息工程大学', '陆军工程大学', '甲大学', '乙大学', '丙大学', '西安电子科技大学'].map((school, rank) => ({ school, rank: rank + 1 })) },
+      fourthRoundLevels: { 甲大学: 'C-', 乙大学: 'C', 丙大学: 'C+' }
+    }
+    expect(computePhase1(d, null, tiers).map(s => s.school)).toEqual(['丙大学', '西安电子科技大学'])
+  })
+
+  it('仅有全国榜的试点独立登记，不进入三榜同步或五态档位', () => {
+    const raw = JSON.parse(fs.readFileSync(path.join(PUBLIC_DIR, 'discipline-rankings.json'), 'utf8'))
+    const pilot = raw.policy.pilot
+    const evidence = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'docs/v6-checks/pilot.json'), 'utf8'))
+    expect(Object.keys(pilot.byDiscipline).sort()).toEqual(Object.keys(evidence.disciplines).sort())
+    for (const code of Object.keys(pilot.byDiscipline)) {
+      const d = evidence.disciplines[code]
+      expect(pilot.byDiscipline[code]).toEqual({ name: d.name, sourceUrl: d.sourceUrl, count: d.schools.length })
+      const lib = JSON.parse(fs.readFileSync(path.join(PUBLIC_DIR, 'universities-' + code + '.json'), 'utf8'))
+      expect(lib.universities).toHaveLength(d.schools.length)
+      for (const row of d.schools) {
+        const u = lib.universities.find((u: { name: string }) => u.name === row.school)
+        expect(rankHash('sha256').update(JSON.stringify([row.school,u?.ruanke?.rank])).digest('hex'),code+' '+row.school).toBe(row.hash)
+        expect(u?.tier).toBeUndefined()
+      }
+      expect(raw.policy.selectionPlan.byDiscipline[code]).toBeUndefined()
+      expect(RAW.disciplines.some(d => d.code === code)).toBe(false)
+      expect(RANKING_ENDPOINTS.some(e => e.code === code)).toBe(false)
+    }
+  })
+
+  it('九库保留旧池成员，逐库独立按同榜名次、评估、院校层次、旧池复算并核对轮播', () => {
+    const raw = JSON.parse(fs.readFileSync(path.join(PUBLIC_DIR, 'discipline-rankings.json'), 'utf8'))
+    for (const d of raw.disciplines) {
+      expect(d.selection.poolOrder).toBeDefined()
+      const names: string[] = d.selection.poolOrder
+      const schools: Phase1School[] = d.selection.phase1.schools
+      const key = (s: Phase1School) => [
+        s.bcsr != null ? 0 : s.gras != null ? 1 : 2,
+        s.bcsr ?? s.gras ?? 0,
+        ['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', undefined].indexOf(d.fourthRoundLevels[s.school]),
+        ['985', '211', 'dual', 'other'].indexOf(tiers.schools[s.school].tier),
+        names.indexOf(s.school)
+      ]
+      const ordered = [...schools].sort((a, b) => {
+        const right = key(b)
+        return key(a).map((v, i) => v - right[i]).find(n => n !== 0) ?? 0
+      }).map(s => s.school)
+      expect(ordered.slice().sort()).toEqual([...names].sort())
+      expect(schools.map(s => s.school)).toEqual(ordered)
+      expect(d.selection.rotation.schools).toEqual(ordered)
+      expect(d.selection.rotation.count).toBe(names.length)
+    }
+    expect(raw.policy.selectionPlan.total).toBe(evidenceTotalSchools())
+  })
+})
+
 /** 证据库原始结构（只声明测试读到的字段） */
 interface RawRankings {
   program101?: Program101Input
@@ -105,7 +181,7 @@ describe('黄金测试：用证据库已存的原始榜单离线复算，必须�
   })
 
   it.each(cases)('$code：复算结果与 selection.phase1.schools 深度相等且顺序一致', ({ d }) => {
-    const actual = computePhase1(d as SyncDisciplineInput, RAW.program101)
+    const actual = computePhase1(d as SyncDisciplineInput, RAW.program101, tiers)
     const expected = d.selection?.phase1?.schools ?? []
     // toEqual 对数组做逐条递归比较，且**顺序敏感** —— 顺序变了就会红
     expect(actual).toEqual(expected)
@@ -114,7 +190,7 @@ describe('黄金测试：用证据库已存的原始榜单离线复算，必须�
   })
 
   it.each(cases)('$code：每条记录的字段名与顺序严格为 school/by/gras/bcmr/bcsr/tier', ({ d }) => {
-    const actual = computePhase1(d as SyncDisciplineInput, RAW.program101)
+    const actual = computePhase1(d as SyncDisciplineInput, RAW.program101, tiers)
     for (const s of actual) {
       expect(Object.keys(s)).toEqual(['school', 'by', 'gras', 'bcmr', 'bcsr', 'tier'])
     }
@@ -125,7 +201,7 @@ describe('黄金测试：用证据库已存的原始榜单离线复算，必须�
   })
 
   it.each(cases)('$code：档位分布统计与 selection.phase1.counts 一致', ({ d }) => {
-    const actual = computePhase1(d as SyncDisciplineInput, RAW.program101)
+    const actual = computePhase1(d as SyncDisciplineInput, RAW.program101, tiers)
     const counts = summarizePhase1(actual)
     // 证据库的 counts 结构是 {total, core, standard, basic, program101, extended}
     for (const k of ['total', 'core', 'standard', 'basic', 'program101', 'extended'] as const) {
@@ -134,32 +210,32 @@ describe('黄金测试：用证据库已存的原始榜单离线复算，必须�
   })
 
   it.each(cases)('$code：幂等 —— 同一输入算两次结果完全一致（深度相等）', ({ d }) => {
-    const a = computePhase1(d as SyncDisciplineInput, RAW.program101)
-    const b = computePhase1(d as SyncDisciplineInput, RAW.program101)
+    const a = computePhase1(d as SyncDisciplineInput, RAW.program101, tiers)
+    const b = computePhase1(d as SyncDisciplineInput, RAW.program101, tiers)
     expect(a).toEqual(b)
     // 且返回的是新数组，不污染输入
     expect(a).not.toBe(b)
   })
 
   it.each(cases)('$code：by 数组恒为 [bcmr,bcsr,gras] 的规范顺序子集', ({ d }) => {
-    const actual = computePhase1(d as SyncDisciplineInput, RAW.program101)
+    const actual = computePhase1(d as SyncDisciplineInput, RAW.program101, tiers)
     for (const s of actual) {
       expect(s.by).toEqual(['bcmr', 'bcsr', 'gras'].filter((k) => s[k as 'bcmr' | 'bcsr' | 'gras'] !== null))
     }
   })
 
-  it('0812 是唯一有 program101 档的专业；V6 40 人上限回缩后 2 所零榜单 101 成员已剔除', () => {
+  it('V6 现有三榜库中没有仅靠 101 计划补入的成员', () => {
     // ★ V6 口径：国防科技大学 / 中国科学院大学 在 V6_CAP_EXCLUSIONS['0812'] 中剔除，
     //   程序 101 高校仍在 program101.schools（33 所国家名单）里保留，但不进入 phase1 名单。
     for (const code of ['0812', '0810', '0839', '0816']) {
       const d = RAW.disciplines.find((x) => x.code === code)!
-      expect(computePhase1(d as SyncDisciplineInput, RAW.program101).filter((s) => s.tier === 'program101')).toEqual([])
+      expect(computePhase1(d as SyncDisciplineInput, RAW.program101, tiers).filter((s) => s.tier === 'program101')).toEqual([])
     }
   })
 
   it('全部专业的 phase1 名单合计与总规模一致（规模派生，不写死具体所数）', () => {
     const total = RAW.disciplines.reduce(
-      (sum, d) => sum + computePhase1(d as SyncDisciplineInput, RAW.program101).length,
+      (sum, d) => sum + computePhase1(d as SyncDisciplineInput, RAW.program101, tiers).length,
       0
     )
     expect(total).toBe(evidenceTotalSchools())
@@ -201,7 +277,7 @@ describe('规则 4 · BCMR 评级 → 档位映射（全档位）', () => {
   it('★ 101 计划成员即使有 BCMR 评级，也必须按 BCMR 映射而非 program101', () => {
     // 这是本期实测纠正的一条规格：101 计划优先级**低于** BCMR 评级映射。
     // ★ 合成输入用「某零榜 101 大学」而非真实校名，避免被 V6_CAP_EXCLUSIONS['0812'] 命中
-    //   （该表只作用于 V6 40 人上限回缩，不改变 computePhase1 的通用档位映射规则）。
+    //   （该表只作用于 V6 35 所上限回缩，不改变 computePhase1 的通用档位映射规则）。
     const d = disc({
       code: '0812',
       selection: { phase1Cutoff: 10 },
@@ -233,7 +309,7 @@ describe('规则 4 · BCMR 评级 → 档位映射（全档位）', () => {
     ])
   })
 
-  it('BCMR 有并列名次时，排序仍稳定（用列表下标而非 rank 值定序）', () => {
+  it('无学科榜、评估、院校层次及旧池时，保留候选输入顺序', () => {
     // 实测 0816 有两个 rank=16、0839 有两个 rank=5 —— 单靠 rank 无法定序
     const d = disc({
       code: '0816',
@@ -247,7 +323,7 @@ describe('规则 4 · BCMR 评级 → 档位映射（全档位）', () => {
     })
     const out = computePhase1(d, null)
     expect(out.map((s) => s.school)).toEqual(['甲大学', '乙大学'])
-    // 打乱输入顺序后按「rank 值」排无法定序；本实现始终以下标定序，故两次结果各自稳定
+    // 无旧池时，完全并列者保留各自输入顺序
     const shuffled = disc({
       code: '0816',
       selection: { phase1Cutoff: 20 },
@@ -258,7 +334,7 @@ describe('规则 4 · BCMR 评级 → 档位映射（全档位）', () => {
         ]
       }
     })
-    expect(computePhase1(shuffled, null).map((s) => s.bcmr)).toEqual([16, 16])
+    expect(computePhase1(shuffled, null).map((s) => s.school)).toEqual(['乙大学', '甲大学'])
     // 幂等：同一输入算两次完全一致
     expect(computePhase1(d, null)).toEqual(computePhase1(d, null))
   })
@@ -867,7 +943,7 @@ describe('第二轮·GRAS 中国内地序派生（真实实测黄金对拍）', 
   it('实测前 30 条里region===中国 的恰好 15 条，境外/港澳台被正确排除', () => {
     const cn = GRAS_AS0206_TOP30.filter((r) => r[2] === '中国')
     expect(cn).toHaveLength(15)
-    // ★ V6 口径：证据库 0810 的 chinaMainlandOrder 已随 40 人上限回缩重构，
+    // ★ V6 口径：证据库 0810 的 chinaMainlandOrder 已随 35 所上限回缩重构，
     //   长度与 phase1 名单里命中 GRAS 的院校数一致（27），不再等于旧 top30 快照的 15。
     const d0810 = RAW.disciplines.find((d) => d.code === '0810')!
     expect(d0810.gras!.chinaMainlandOrder!).toHaveLength(d0810.selection!.phase1!.schools!.filter((s) => s.gras !== null).length)
@@ -896,7 +972,7 @@ describe('第二轮·GRAS 中国内地序派生（真实实测黄金对拍）', 
 
   it('★ 固定「order 恰等于 world」只是旧 top30 快照的巧合，而非规则', () => {
     // 旧 top30 快照上 order === world 是巧合（见 EXPECTED_WORLD）；
-    // V6 40 人上限回缩后证据库 0810 的 chinaMainlandOrder 由 2026 phase1 的 mainland 累计序号重构：
+    // V6 35 所上限回缩后证据库 0810 的 chinaMainlandOrder 由 2026 phase1 的 mainland 累计序号重构：
     // order 为并列累计（非严格连续 1..27，如 18×2 / 25×5），world 保留旧快照的世界名次
     //（1,2,3,4,6,7,10,13,20,25…）—— 两列出处不同，order ≠ world。
     const stored = RAW.disciplines.find((d) => d.code === '0810')!.gras!.chinaMainlandOrder!
@@ -1023,7 +1099,7 @@ describe('第三轮·GRAS 内地序口径回退修复（默认必须是 mainland
   it('★ 用默认口径逐条复现 0812 旧 44 条并列累计形态（17×7 / 24×8 / 32×13）', () => {
     // 这条是最强的口径护栏：0812 旧版 44 条的 order 是**并列累计**形态
     //（17×7 / 24×8 / 32×13，成因是 world 区间并列 "51-75" / "76-100" / "101-150"）。
-    // ★ V6 40 人上限回缩后证据库 0812 的 chinaMainlandOrder 已重构为连续 1..34，
+    // ★ V6 35 所上限回缩后证据库 0812 的 chinaMainlandOrder 已重构为连续 1..34，
     //   故此处用旧版 44 条 world 序列构造合成输入，保持对「并列累计」算法的护栏不降级。
     // 若实现退化为「严格下标序号 1..44」，这条必然红。
     const worlds = [
@@ -1154,7 +1230,7 @@ describe('第二轮·schoolCount ≠ rankings.length（0810 BCSR：196 vs 99）'
   it('证据库里 0810 的 bcsr.schoolCount=196 而 list.length 按 cutoff/40 上限截断，两者本来就不是一回事', () => {
     const d0810 = RAW.disciplines.find((d) => d.code === '0810')!
     expect(d0810.bcsr!.schoolCount).toBe(196)
-    // ★ V6 口径：list 已随 40 人上限回缩重构（32 条），不再等于旧 35 条
+    // ★ V6 口径：list 已随 35 所上限回缩重构（32 条），不再等于旧 35 条
     expect(d0810.bcsr!.list!.length).toBe(d0810.selection!.phase1!.schools!.filter((s) => s.bcsr !== null).length)
     expect(d0810.bcsr!.list!.length).not.toBe(d0810.bcsr!.schoolCount)
   })

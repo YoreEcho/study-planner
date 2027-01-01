@@ -10,6 +10,7 @@ import type { OnlinePrefs, OnlineState } from '../lib/frontierFeed'
 import {
   ipcErrorMessage,
   onOnlineUpdated,
+  onlineCancelAppUpdate,
   onlineCheckAppUpdate,
   onlineCheckFrontier,
   onlineDownloadAppUpdate,
@@ -25,6 +26,7 @@ export interface OnlineUpdatesContextValue {
   checkFrontier: () => Promise<OnlineState>
   checkAppUpdate: () => Promise<OnlineState>
   downloadAppUpdate: () => Promise<OnlineState>
+  cancelAppUpdate: () => Promise<OnlineState>
   installAppUpdate: () => Promise<OnlineState>
 }
 
@@ -86,6 +88,7 @@ export const OnlineUpdatesProvider: React.FC<{ children: React.ReactNode }> = ({
       checkFrontier: () => run(() => onlineCheckFrontier()),
       checkAppUpdate: () => run(() => onlineCheckAppUpdate()),
       downloadAppUpdate: () => run(() => onlineDownloadAppUpdate()),
+      cancelAppUpdate: () => run(() => onlineCancelAppUpdate()),
       installAppUpdate: () => run(() => onlineInstallAppUpdate())
     }),
     [state, bridgeError, run]

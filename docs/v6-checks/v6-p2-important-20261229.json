@@ -1,0 +1,3345 @@
+{
+  "date": "2026-12-29",
+  "url": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf",
+  "pdfSha256": "64d3c8f834919e2cd0b870f77888fe47dc69d5afa61322fea794b2c4afdc91e3",
+  "scope": "工学第 40–82 页，0837 后转入 0901，无 0839 单列。未列名单不能推出未参评。",
+  "identity10491": "https://yz.cug.edu.cn/page/detail/PVKZRL/697/66281",
+  "api": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704",
+  "apiSha256": "19aee3bb72725ab6d714d12bbd8816da47ab05d71bd69348e07d5baed6d4a57f",
+  "rankScope": "软科 2026 本科专业榜 080704 微电子科学与工程，共 67 所，仅核对已有专业榜字段。",
+  "records": [
+    {
+      "code": "0802",
+      "id": "tsinghua",
+      "name": "清华大学",
+      "level": "A+",
+      "schoolCode": "10003",
+      "page": 41
+    },
+    {
+      "code": "0802",
+      "id": "bit",
+      "name": "北京理工大学",
+      "level": "A",
+      "schoolCode": "10007",
+      "page": 41
+    },
+    {
+      "code": "0802",
+      "id": "xjtu",
+      "name": "西安交通大学",
+      "level": "A",
+      "schoolCode": "10698",
+      "page": 41
+    },
+    {
+      "code": "0802",
+      "id": "hit",
+      "name": "哈尔滨工业大学",
+      "level": "A+",
+      "schoolCode": "10213",
+      "page": 41
+    },
+    {
+      "code": "0802",
+      "id": "sjtu",
+      "name": "上海交通大学",
+      "level": "A+",
+      "schoolCode": "10248",
+      "page": 41
+    },
+    {
+      "code": "0802",
+      "id": "hust",
+      "name": "华中科技大学",
+      "level": "A+",
+      "schoolCode": "10487",
+      "page": 41
+    },
+    {
+      "code": "0802",
+      "id": "nuaa",
+      "name": "南京航空航天大学",
+      "level": "A-",
+      "schoolCode": "10287",
+      "page": 41
+    },
+    {
+      "code": "0802",
+      "id": "zju",
+      "name": "浙江大学",
+      "level": "A",
+      "schoolCode": "10335",
+      "page": 41
+    },
+    {
+      "code": "0802",
+      "id": "dlut",
+      "name": "大连理工大学",
+      "level": "A",
+      "schoolCode": "10141",
+      "page": 41
+    },
+    {
+      "code": "0802",
+      "id": "cqu",
+      "name": "重庆大学",
+      "level": "A-",
+      "schoolCode": "10611",
+      "page": 41
+    },
+    {
+      "code": "0802",
+      "id": "nwpu",
+      "name": "西北工业大学",
+      "level": "B+",
+      "schoolCode": "10699",
+      "page": 41
+    },
+    {
+      "code": "0802",
+      "id": "beihang",
+      "name": "北京航空航天大学",
+      "level": "A-",
+      "schoolCode": "10006",
+      "page": 41
+    },
+    {
+      "code": "0802",
+      "id": "hnu",
+      "name": "湖南大学",
+      "level": "A-",
+      "schoolCode": "10532",
+      "page": 41
+    },
+    {
+      "code": "0802",
+      "id": "tju",
+      "name": "天津大学",
+      "level": "A",
+      "schoolCode": "10056",
+      "page": 41
+    },
+    {
+      "code": "0802",
+      "id": "seu",
+      "name": "东南大学",
+      "level": "B+",
+      "schoolCode": "10286",
+      "page": 41
+    },
+    {
+      "code": "0802",
+      "id": "jlu",
+      "name": "吉林大学",
+      "level": "A-",
+      "schoolCode": "10183",
+      "page": 41
+    },
+    {
+      "code": "0802",
+      "id": "swjtu",
+      "name": "西南交通大学",
+      "level": "B+",
+      "schoolCode": "10613",
+      "page": 41
+    },
+    {
+      "code": "0802",
+      "id": "tongji",
+      "name": "同济大学",
+      "level": "A-",
+      "schoolCode": "10247",
+      "page": 41
+    },
+    {
+      "code": "0802",
+      "id": "ysu",
+      "name": "燕山大学",
+      "level": "A-",
+      "schoolCode": "10216",
+      "page": 41
+    },
+    {
+      "code": "0802",
+      "id": "csu",
+      "name": "中南大学",
+      "level": "A-",
+      "schoolCode": "10533",
+      "page": 41
+    },
+    {
+      "code": "0802",
+      "id": "hfut",
+      "name": "合肥工业大学",
+      "level": "B+",
+      "schoolCode": "10359",
+      "page": 41
+    },
+    {
+      "code": "0802",
+      "id": "njust",
+      "name": "南京理工大学",
+      "level": "B+",
+      "schoolCode": "10288",
+      "page": 41
+    },
+    {
+      "code": "0802",
+      "id": "whut",
+      "name": "武汉理工大学",
+      "level": "B+",
+      "schoolCode": "10497",
+      "page": 41
+    },
+    {
+      "code": "0802",
+      "id": "scut",
+      "name": "华南理工大学",
+      "level": "A-",
+      "schoolCode": "10561",
+      "page": 41
+    },
+    {
+      "code": "0802",
+      "id": "zstu",
+      "name": "浙江理工大学",
+      "level": "B",
+      "schoolCode": "10338",
+      "page": 41
+    },
+    {
+      "code": "0802",
+      "id": "ujs",
+      "name": "江苏大学",
+      "level": "B+",
+      "schoolCode": "10299",
+      "page": 41
+    },
+    {
+      "code": "0802",
+      "id": "neu",
+      "name": "东北大学",
+      "level": "B+",
+      "schoolCode": "10145",
+      "page": 41
+    },
+    {
+      "code": "0802",
+      "id": "gdut",
+      "name": "广东工业大学",
+      "level": "B+",
+      "schoolCode": "11845",
+      "page": 41
+    },
+    {
+      "code": "0802",
+      "id": "zjut",
+      "name": "浙江工业大学",
+      "level": "B+",
+      "schoolCode": "10337",
+      "page": 41
+    },
+    {
+      "code": "0802",
+      "id": "sdu",
+      "name": "山东大学",
+      "level": "B+",
+      "schoolCode": "10422",
+      "page": 41
+    },
+    {
+      "code": "0802",
+      "id": "ustb",
+      "name": "北京科技大学",
+      "level": "B+",
+      "schoolCode": "10008",
+      "page": 41
+    },
+    {
+      "code": "0802",
+      "id": "shu",
+      "name": "上海大学",
+      "level": "B+",
+      "schoolCode": "10280",
+      "page": 41
+    },
+    {
+      "code": "0802",
+      "id": "bjtu",
+      "name": "北京交通大学",
+      "level": "B+",
+      "schoolCode": "10004",
+      "page": 41
+    },
+    {
+      "code": "0802",
+      "id": "bjut",
+      "name": "北京工业大学",
+      "level": "B+",
+      "schoolCode": "10005",
+      "page": 41
+    },
+    {
+      "code": "0802",
+      "id": "heu",
+      "name": "哈尔滨工程大学",
+      "level": "B",
+      "schoolCode": "10217",
+      "page": 41
+    },
+    {
+      "code": "0803",
+      "id": "hust",
+      "name": "华中科技大学",
+      "level": "A+",
+      "schoolCode": "10487",
+      "page": 43
+    },
+    {
+      "code": "0803",
+      "id": "zju",
+      "name": "浙江大学",
+      "level": "A+",
+      "schoolCode": "10335",
+      "page": 43
+    },
+    {
+      "code": "0803",
+      "id": "nankai",
+      "name": "南开大学",
+      "level": "B+",
+      "schoolCode": "10055",
+      "page": 43
+    },
+    {
+      "code": "0803",
+      "id": "bit",
+      "name": "北京理工大学",
+      "level": "A-",
+      "schoolCode": "10007",
+      "page": 43
+    },
+    {
+      "code": "0803",
+      "id": "tsinghua",
+      "name": "清华大学",
+      "level": "B+",
+      "schoolCode": "10003",
+      "page": 43
+    },
+    {
+      "code": "0803",
+      "id": "szu",
+      "name": "深圳大学",
+      "level": "B+",
+      "schoolCode": "10590",
+      "page": 43
+    },
+    {
+      "code": "0803",
+      "id": "beihang",
+      "name": "北京航空航天大学",
+      "level": "B+",
+      "schoolCode": "10006",
+      "page": 43
+    },
+    {
+      "code": "0803",
+      "id": "tju",
+      "name": "天津大学",
+      "level": "A",
+      "schoolCode": "10056",
+      "page": 43
+    },
+    {
+      "code": "0803",
+      "id": "uestc",
+      "name": "电子科技大学",
+      "level": "A-",
+      "schoolCode": "10614",
+      "page": 43
+    },
+    {
+      "code": "0803",
+      "id": "hit",
+      "name": "哈尔滨工业大学",
+      "level": "A-",
+      "schoolCode": "10213",
+      "page": 43
+    },
+    {
+      "code": "0803",
+      "id": "njust",
+      "name": "南京理工大学",
+      "level": "B+",
+      "schoolCode": "10288",
+      "page": 43
+    },
+    {
+      "code": "0803",
+      "id": "jnu",
+      "name": "暨南大学",
+      "level": "C+",
+      "schoolCode": "10559",
+      "page": 43
+    },
+    {
+      "code": "0803",
+      "id": "nju",
+      "name": "南京大学",
+      "level": "B",
+      "schoolCode": "10284",
+      "page": 43
+    },
+    {
+      "code": "0803",
+      "id": "ustc",
+      "name": "中国科学技术大学",
+      "level": "B-",
+      "schoolCode": "10358",
+      "page": 43
+    },
+    {
+      "code": "0803",
+      "id": "sysu",
+      "name": "中山大学",
+      "level": "B-",
+      "schoolCode": "10558",
+      "page": 43
+    },
+    {
+      "code": "0803",
+      "id": "fudan",
+      "name": "复旦大学",
+      "level": "B",
+      "schoolCode": "10246",
+      "page": 43
+    },
+    {
+      "code": "0803",
+      "id": "bjut",
+      "name": "北京工业大学",
+      "level": "B+",
+      "schoolCode": "10005",
+      "page": 43
+    },
+    {
+      "code": "0803",
+      "id": "nanjing-tech",
+      "name": "南京工业大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "43"
+    },
+    {
+      "code": "0803",
+      "id": "nwpu",
+      "name": "西北工业大学",
+      "level": "B-",
+      "schoolCode": "10699",
+      "page": 43
+    },
+    {
+      "code": "0803",
+      "id": "cqu",
+      "name": "重庆大学",
+      "level": "C+",
+      "schoolCode": "10611",
+      "page": 43
+    },
+    {
+      "code": "0803",
+      "id": "heu",
+      "name": "哈尔滨工程大学",
+      "level": "B",
+      "schoolCode": "10217",
+      "page": 43
+    },
+    {
+      "code": "0803",
+      "id": "bjtu",
+      "name": "北京交通大学",
+      "level": "B",
+      "schoolCode": "10004",
+      "page": 43
+    },
+    {
+      "code": "0805",
+      "id": "nwpu",
+      "name": "西北工业大学",
+      "level": "A",
+      "schoolCode": "10699",
+      "page": 45
+    },
+    {
+      "code": "0805",
+      "id": "ustb",
+      "name": "北京科技大学",
+      "level": "A",
+      "schoolCode": "10008",
+      "page": 45
+    },
+    {
+      "code": "0805",
+      "id": "sjtu",
+      "name": "上海交通大学",
+      "level": "A",
+      "schoolCode": "10248",
+      "page": 45
+    },
+    {
+      "code": "0805",
+      "id": "whut",
+      "name": "武汉理工大学",
+      "level": "A+",
+      "schoolCode": "10497",
+      "page": 45
+    },
+    {
+      "code": "0805",
+      "id": "tsinghua",
+      "name": "清华大学",
+      "level": "A+",
+      "schoolCode": "10003",
+      "page": 45
+    },
+    {
+      "code": "0805",
+      "id": "hit",
+      "name": "哈尔滨工业大学",
+      "level": "A",
+      "schoolCode": "10213",
+      "page": 45
+    },
+    {
+      "code": "0805",
+      "id": "zju",
+      "name": "浙江大学",
+      "level": "A",
+      "schoolCode": "10335",
+      "page": 45
+    },
+    {
+      "code": "0805",
+      "id": "xjtu",
+      "name": "西安交通大学",
+      "level": "A-",
+      "schoolCode": "10698",
+      "page": 45
+    },
+    {
+      "code": "0805",
+      "id": "scu",
+      "name": "四川大学",
+      "level": "A-",
+      "schoolCode": "10610",
+      "page": 45
+    },
+    {
+      "code": "0805",
+      "id": "beihang",
+      "name": "北京航空航天大学",
+      "level": "A+",
+      "schoolCode": "10006",
+      "page": 45
+    },
+    {
+      "code": "0805",
+      "id": "hust",
+      "name": "华中科技大学",
+      "level": "B+",
+      "schoolCode": "10487",
+      "page": 45
+    },
+    {
+      "code": "0805",
+      "id": "scut",
+      "name": "华南理工大学",
+      "level": "A-",
+      "schoolCode": "10561",
+      "page": 45
+    },
+    {
+      "code": "0805",
+      "id": "tju",
+      "name": "天津大学",
+      "level": "A-",
+      "schoolCode": "10056",
+      "page": 45
+    },
+    {
+      "code": "0805",
+      "id": "csu",
+      "name": "中南大学",
+      "level": "A-",
+      "schoolCode": "10533",
+      "page": 45
+    },
+    {
+      "code": "0805",
+      "id": "bit",
+      "name": "北京理工大学",
+      "level": "A-",
+      "schoolCode": "10007",
+      "page": 45
+    },
+    {
+      "code": "0805",
+      "id": "fudan",
+      "name": "复旦大学",
+      "level": "B+",
+      "schoolCode": "10246",
+      "page": 45
+    },
+    {
+      "code": "0805",
+      "id": "ustc",
+      "name": "中国科学技术大学",
+      "level": "A-",
+      "schoolCode": "10358",
+      "page": 45
+    },
+    {
+      "code": "0805",
+      "id": "sdu",
+      "name": "山东大学",
+      "level": "B+",
+      "schoolCode": "10422",
+      "page": 45
+    },
+    {
+      "code": "0805",
+      "id": "pku",
+      "name": "北京大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "45–46"
+    },
+    {
+      "code": "0805",
+      "id": "nju",
+      "name": "南京大学",
+      "level": "B+",
+      "schoolCode": "10284",
+      "page": 45
+    },
+    {
+      "code": "0805",
+      "id": "njust",
+      "name": "南京理工大学",
+      "level": "B",
+      "schoolCode": "10288",
+      "page": 45
+    },
+    {
+      "code": "0805",
+      "id": "seu",
+      "name": "东南大学",
+      "level": "B",
+      "schoolCode": "10286",
+      "page": 45
+    },
+    {
+      "code": "0805",
+      "id": "neu",
+      "name": "东北大学",
+      "level": "A-",
+      "schoolCode": "10145",
+      "page": 45
+    },
+    {
+      "code": "0805",
+      "id": "bjut",
+      "name": "北京工业大学",
+      "level": "B+",
+      "schoolCode": "10005",
+      "page": 45
+    },
+    {
+      "code": "0805",
+      "id": "ysu",
+      "name": "燕山大学",
+      "level": "B+",
+      "schoolCode": "10216",
+      "page": 45
+    },
+    {
+      "code": "0808",
+      "id": "xjtu",
+      "name": "西安交通大学",
+      "level": "A+",
+      "schoolCode": "10698",
+      "page": 49
+    },
+    {
+      "code": "0808",
+      "id": "hust",
+      "name": "华中科技大学",
+      "level": "A",
+      "schoolCode": "10487",
+      "page": 49
+    },
+    {
+      "code": "0808",
+      "id": "tsinghua",
+      "name": "清华大学",
+      "level": "A+",
+      "schoolCode": "10003",
+      "page": 49
+    },
+    {
+      "code": "0808",
+      "id": "ncepu",
+      "name": "华北电力大学",
+      "level": "A",
+      "schoolCode": "10079",
+      "page": 49
+    },
+    {
+      "code": "0808",
+      "id": "hit",
+      "name": "哈尔滨工业大学",
+      "level": "A-",
+      "schoolCode": "10213",
+      "page": 49
+    },
+    {
+      "code": "0808",
+      "id": "hnu",
+      "name": "湖南大学",
+      "level": "B+",
+      "schoolCode": "10532",
+      "page": 49
+    },
+    {
+      "code": "0808",
+      "id": "cqu",
+      "name": "重庆大学",
+      "level": "A-",
+      "schoolCode": "10611",
+      "page": 49
+    },
+    {
+      "code": "0808",
+      "id": "zju",
+      "name": "浙江大学",
+      "level": "A-",
+      "schoolCode": "10335",
+      "page": 49
+    },
+    {
+      "code": "0808",
+      "id": "tju",
+      "name": "天津大学",
+      "level": "B+",
+      "schoolCode": "10056",
+      "page": 49
+    },
+    {
+      "code": "0808",
+      "id": "swjtu",
+      "name": "西南交通大学",
+      "level": "B+",
+      "schoolCode": "10613",
+      "page": 49
+    },
+    {
+      "code": "0808",
+      "id": "seu",
+      "name": "东南大学",
+      "level": "B+",
+      "schoolCode": "10286",
+      "page": 49
+    },
+    {
+      "code": "0808",
+      "id": "sjtu",
+      "name": "上海交通大学",
+      "level": "B+",
+      "schoolCode": "10248",
+      "page": 49
+    },
+    {
+      "code": "0808",
+      "id": "nuaa",
+      "name": "南京航空航天大学",
+      "level": "B+",
+      "schoolCode": "10287",
+      "page": 49
+    },
+    {
+      "code": "0808",
+      "id": "sdu",
+      "name": "山东大学",
+      "level": "B+",
+      "schoolCode": "10422",
+      "page": 49
+    },
+    {
+      "code": "0808",
+      "id": "whu",
+      "name": "武汉大学",
+      "level": "B",
+      "schoolCode": "10486",
+      "page": 49
+    },
+    {
+      "code": "0808",
+      "id": "neepu",
+      "name": "东北电力大学",
+      "level": "B",
+      "schoolCode": "10188",
+      "page": 49
+    },
+    {
+      "code": "0808",
+      "id": "hebut",
+      "name": "河北工业大学",
+      "level": "B",
+      "schoolCode": "10080",
+      "page": 49
+    },
+    {
+      "code": "0808",
+      "id": "nwpu",
+      "name": "西北工业大学",
+      "level": "B",
+      "schoolCode": "10699",
+      "page": 49
+    },
+    {
+      "code": "0808",
+      "id": "scut",
+      "name": "华南理工大学",
+      "level": "B",
+      "schoolCode": "10561",
+      "page": 49
+    },
+    {
+      "code": "0808",
+      "id": "hrbust",
+      "name": "哈尔滨理工大学",
+      "level": "B",
+      "schoolCode": "10214",
+      "page": 49
+    },
+    {
+      "code": "0808",
+      "id": "hfut",
+      "name": "合肥工业大学",
+      "level": "B",
+      "schoolCode": "10359",
+      "page": 49
+    },
+    {
+      "code": "0808",
+      "id": "scu",
+      "name": "四川大学",
+      "level": "B-",
+      "schoolCode": "10610",
+      "page": 49
+    },
+    {
+      "code": "0808",
+      "id": "shiep",
+      "name": "上海电力大学",
+      "level": "B-",
+      "schoolCode": "10256",
+      "page": 49
+    },
+    {
+      "code": "0808",
+      "id": "bjtu",
+      "name": "北京交通大学",
+      "level": "B",
+      "schoolCode": "10004",
+      "page": 49
+    },
+    {
+      "code": "0808",
+      "id": "neu",
+      "name": "东北大学",
+      "level": "C+",
+      "schoolCode": "10145",
+      "page": 49
+    },
+    {
+      "code": "0808",
+      "id": "cumt",
+      "name": "中国矿业大学",
+      "level": "B",
+      "schoolCode": "10290",
+      "page": 49
+    },
+    {
+      "code": "0808",
+      "id": "hhu",
+      "name": "河海大学",
+      "level": "B-",
+      "schoolCode": "10294",
+      "page": 49
+    },
+    {
+      "code": "0808",
+      "id": "csust",
+      "name": "长沙理工大学",
+      "level": "B-",
+      "schoolCode": "10536",
+      "page": 49
+    },
+    {
+      "code": "0808",
+      "id": "ctgu",
+      "name": "三峡大学",
+      "level": "B-",
+      "schoolCode": "11075",
+      "page": 49
+    },
+    {
+      "code": "0808",
+      "id": "tyut",
+      "name": "太原理工大学",
+      "level": "B-",
+      "schoolCode": "10112",
+      "page": 49
+    },
+    {
+      "code": "0808",
+      "id": "dlut",
+      "name": "大连理工大学",
+      "level": "B-",
+      "schoolCode": "10141",
+      "page": 49
+    },
+    {
+      "code": "0808",
+      "id": "tongji",
+      "name": "同济大学",
+      "level": "C+",
+      "schoolCode": "10247",
+      "page": 49
+    },
+    {
+      "code": "0808",
+      "id": "sut",
+      "name": "沈阳工业大学",
+      "level": "B+",
+      "schoolCode": "10142",
+      "page": 49
+    },
+    {
+      "code": "0808",
+      "id": "ahu",
+      "name": "安徽大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "49"
+    },
+    {
+      "code": "0808",
+      "id": "ysu",
+      "name": "燕山大学",
+      "level": "C+",
+      "schoolCode": "10216",
+      "page": 49
+    },
+    {
+      "code": "0809",
+      "id": "uestc",
+      "name": "电子科技大学",
+      "level": "A+",
+      "schoolCode": "10614",
+      "page": 50
+    },
+    {
+      "code": "0809",
+      "id": "xidian",
+      "name": "西安电子科技大学",
+      "level": "A+",
+      "schoolCode": "10701",
+      "page": 50
+    },
+    {
+      "code": "0809",
+      "id": "seu",
+      "name": "东南大学",
+      "level": "A",
+      "schoolCode": "10286",
+      "page": 50
+    },
+    {
+      "code": "0809",
+      "id": "tsinghua",
+      "name": "清华大学",
+      "level": "A",
+      "schoolCode": "10003",
+      "page": 50
+    },
+    {
+      "code": "0809",
+      "id": "fudan",
+      "name": "复旦大学",
+      "level": "A-",
+      "schoolCode": "10246",
+      "page": 50
+    },
+    {
+      "code": "0809",
+      "id": "pku",
+      "name": "北京大学",
+      "level": "A",
+      "schoolCode": "10001",
+      "page": 50
+    },
+    {
+      "code": "0809",
+      "id": "beihang",
+      "name": "北京航空航天大学",
+      "level": "B+",
+      "schoolCode": "10006",
+      "page": 50
+    },
+    {
+      "code": "0809",
+      "id": "bupt",
+      "name": "北京邮电大学",
+      "level": "A-",
+      "schoolCode": "10013",
+      "page": 50
+    },
+    {
+      "code": "0809",
+      "id": "sjtu",
+      "name": "上海交通大学",
+      "level": "A-",
+      "schoolCode": "10248",
+      "page": 50
+    },
+    {
+      "code": "0809",
+      "id": "nju",
+      "name": "南京大学",
+      "level": "A-",
+      "schoolCode": "10284",
+      "page": 50
+    },
+    {
+      "code": "0809",
+      "id": "zju",
+      "name": "浙江大学",
+      "level": "A-",
+      "schoolCode": "10335",
+      "page": 50
+    },
+    {
+      "code": "0809",
+      "id": "xjtu",
+      "name": "西安交通大学",
+      "level": "A-",
+      "schoolCode": "10698",
+      "page": 50
+    },
+    {
+      "code": "0809",
+      "id": "jlu",
+      "name": "吉林大学",
+      "level": "B+",
+      "schoolCode": "10183",
+      "page": 50
+    },
+    {
+      "code": "0809",
+      "id": "bit",
+      "name": "北京理工大学",
+      "level": "B+",
+      "schoolCode": "10007",
+      "page": 50
+    },
+    {
+      "code": "0809",
+      "id": "hust",
+      "name": "华中科技大学",
+      "level": "B+",
+      "schoolCode": "10487",
+      "page": 50
+    },
+    {
+      "code": "0809",
+      "id": "njupt",
+      "name": "南京邮电大学",
+      "level": "B+",
+      "schoolCode": "10293",
+      "page": 50
+    },
+    {
+      "code": "0809",
+      "id": "xmu",
+      "name": "厦门大学",
+      "level": "B",
+      "schoolCode": "10384",
+      "page": 50
+    },
+    {
+      "code": "0809",
+      "id": "hdu",
+      "name": "杭州电子科技大学",
+      "level": "B+",
+      "schoolCode": "10336",
+      "page": 50
+    },
+    {
+      "code": "0809",
+      "id": "njust",
+      "name": "南京理工大学",
+      "level": "B",
+      "schoolCode": "10288",
+      "page": 50
+    },
+    {
+      "code": "0809",
+      "id": "sysu",
+      "name": "中山大学",
+      "level": "B",
+      "schoolCode": "10558",
+      "page": 50
+    },
+    {
+      "code": "0809",
+      "id": "nwpu",
+      "name": "西北工业大学",
+      "level": "B+",
+      "schoolCode": "10699",
+      "page": 50
+    },
+    {
+      "code": "0809",
+      "id": "whu",
+      "name": "武汉大学",
+      "level": "B",
+      "schoolCode": "10486",
+      "page": 50
+    },
+    {
+      "code": "0809",
+      "id": "ustc",
+      "name": "中国科学技术大学",
+      "level": "B",
+      "schoolCode": "10358",
+      "page": 50
+    },
+    {
+      "code": "0809",
+      "id": "tju",
+      "name": "天津大学",
+      "level": "B+",
+      "schoolCode": "10056",
+      "page": 50
+    },
+    {
+      "code": "0809",
+      "id": "hnu",
+      "name": "湖南大学",
+      "level": "B-",
+      "schoolCode": "10532",
+      "page": 50
+    },
+    {
+      "code": "0809",
+      "id": "sustech",
+      "name": "南方科技大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "50"
+    },
+    {
+      "code": "0809",
+      "id": "scut",
+      "name": "华南理工大学",
+      "level": "B",
+      "schoolCode": "10561",
+      "page": 50
+    },
+    {
+      "code": "0809",
+      "id": "fzu",
+      "name": "福州大学",
+      "level": "B-",
+      "schoolCode": "10386",
+      "page": 50
+    },
+    {
+      "code": "0809",
+      "id": "sdu",
+      "name": "山东大学",
+      "level": "B-",
+      "schoolCode": "10422",
+      "page": 50
+    },
+    {
+      "code": "0810",
+      "id": "xidian",
+      "name": "西安电子科技大学",
+      "level": "A",
+      "schoolCode": "10701",
+      "page": 51
+    },
+    {
+      "code": "0810",
+      "id": "uestc",
+      "name": "电子科技大学",
+      "level": "A+",
+      "schoolCode": "10614",
+      "page": 51
+    },
+    {
+      "code": "0810",
+      "id": "bupt",
+      "name": "北京邮电大学",
+      "level": "A+",
+      "schoolCode": "10013",
+      "page": 51
+    },
+    {
+      "code": "0810",
+      "id": "seu",
+      "name": "东南大学",
+      "level": "A-",
+      "schoolCode": "10286",
+      "page": 51
+    },
+    {
+      "code": "0810",
+      "id": "bit",
+      "name": "北京理工大学",
+      "level": "A-",
+      "schoolCode": "10007",
+      "page": 51
+    },
+    {
+      "code": "0810",
+      "id": "tsinghua",
+      "name": "清华大学",
+      "level": "A",
+      "schoolCode": "10003",
+      "page": 51
+    },
+    {
+      "code": "0810",
+      "id": "beihang",
+      "name": "北京航空航天大学",
+      "level": "A-",
+      "schoolCode": "10006",
+      "page": 51
+    },
+    {
+      "code": "0810",
+      "id": "bjtu",
+      "name": "北京交通大学",
+      "level": "A-",
+      "schoolCode": "10004",
+      "page": 51
+    },
+    {
+      "code": "0810",
+      "id": "sjtu",
+      "name": "上海交通大学",
+      "level": "A",
+      "schoolCode": "10248",
+      "page": 51
+    },
+    {
+      "code": "0810",
+      "id": "hit",
+      "name": "哈尔滨工业大学",
+      "level": "A-",
+      "schoolCode": "10213",
+      "page": 51
+    },
+    {
+      "code": "0810",
+      "id": "ustc",
+      "name": "中国科学技术大学",
+      "level": "B+",
+      "schoolCode": "10358",
+      "page": 51
+    },
+    {
+      "code": "0810",
+      "id": "njupt",
+      "name": "南京邮电大学",
+      "level": "B+",
+      "schoolCode": "10293",
+      "page": 51
+    },
+    {
+      "code": "0810",
+      "id": "heu",
+      "name": "哈尔滨工程大学",
+      "level": "B+",
+      "schoolCode": "10217",
+      "page": 51
+    },
+    {
+      "code": "0810",
+      "id": "nuaa",
+      "name": "南京航空航天大学",
+      "level": "B",
+      "schoolCode": "10287",
+      "page": 51
+    },
+    {
+      "code": "0810",
+      "id": "nwpu",
+      "name": "西北工业大学",
+      "level": "B",
+      "schoolCode": "10699",
+      "page": 51
+    },
+    {
+      "code": "0810",
+      "id": "szu",
+      "name": "深圳大学",
+      "level": "B",
+      "schoolCode": "10590",
+      "page": 51
+    },
+    {
+      "code": "0810",
+      "id": "pku",
+      "name": "北京大学",
+      "level": "B+",
+      "schoolCode": "10001",
+      "page": 51
+    },
+    {
+      "code": "0810",
+      "id": "hust",
+      "name": "华中科技大学",
+      "level": "B+",
+      "schoolCode": "10487",
+      "page": 51
+    },
+    {
+      "code": "0810",
+      "id": "zju",
+      "name": "浙江大学",
+      "level": "B+",
+      "schoolCode": "10335",
+      "page": 51
+    },
+    {
+      "code": "0810",
+      "id": "scut",
+      "name": "华南理工大学",
+      "level": "B+",
+      "schoolCode": "10561",
+      "page": 51
+    },
+    {
+      "code": "0810",
+      "id": "xjtu",
+      "name": "西安交通大学",
+      "level": "B+",
+      "schoolCode": "10698",
+      "page": 51
+    },
+    {
+      "code": "0810",
+      "id": "cqupt",
+      "name": "重庆邮电大学",
+      "level": "B+",
+      "schoolCode": "10617",
+      "page": 51
+    },
+    {
+      "code": "0810",
+      "id": "swjtu",
+      "name": "西南交通大学",
+      "level": "B+",
+      "schoolCode": "10613",
+      "page": 51
+    },
+    {
+      "code": "0810",
+      "id": "sysu",
+      "name": "中山大学",
+      "level": "B-",
+      "schoolCode": "10558",
+      "page": 51
+    },
+    {
+      "code": "0810",
+      "id": "shu",
+      "name": "上海大学",
+      "level": "B",
+      "schoolCode": "10280",
+      "page": 51
+    },
+    {
+      "code": "0810",
+      "id": "cuc",
+      "name": "中国传媒大学",
+      "level": "B",
+      "schoolCode": "10033",
+      "page": 51
+    },
+    {
+      "code": "0810",
+      "id": "whut",
+      "name": "武汉理工大学",
+      "level": "B",
+      "schoolCode": "10497",
+      "page": 51
+    },
+    {
+      "code": "0810",
+      "id": "whu",
+      "name": "武汉大学",
+      "level": "B",
+      "schoolCode": "10486",
+      "page": 51
+    },
+    {
+      "code": "0810",
+      "id": "dlut",
+      "name": "大连理工大学",
+      "level": "B+",
+      "schoolCode": "10141",
+      "page": 51
+    },
+    {
+      "code": "0810",
+      "id": "njust",
+      "name": "南京理工大学",
+      "level": "B",
+      "schoolCode": "10288",
+      "page": 51
+    },
+    {
+      "code": "0810",
+      "id": "guet",
+      "name": "桂林电子科技大学",
+      "level": "B-",
+      "schoolCode": "10595",
+      "page": 51
+    },
+    {
+      "code": "0810",
+      "id": "cqu",
+      "name": "重庆大学",
+      "level": "B-",
+      "schoolCode": "10611",
+      "page": 51
+    },
+    {
+      "code": "0810",
+      "id": "cuhksz",
+      "name": "香港中文大学（深圳）",
+      "level": null,
+      "schoolCode": null,
+      "page": "51"
+    },
+    {
+      "code": "0810",
+      "id": "tju",
+      "name": "天津大学",
+      "level": "B+",
+      "schoolCode": "10056",
+      "page": 51
+    },
+    {
+      "code": "0810",
+      "id": "nju",
+      "name": "南京大学",
+      "level": "B",
+      "schoolCode": "10284",
+      "page": 51
+    },
+    {
+      "code": "0811",
+      "id": "neu",
+      "name": "东北大学",
+      "level": "A",
+      "schoolCode": "10145",
+      "page": 52
+    },
+    {
+      "code": "0811",
+      "id": "tsinghua",
+      "name": "清华大学",
+      "level": "A+",
+      "schoolCode": "10003",
+      "page": 52
+    },
+    {
+      "code": "0811",
+      "id": "beihang",
+      "name": "北京航空航天大学",
+      "level": "A",
+      "schoolCode": "10006",
+      "page": 52
+    },
+    {
+      "code": "0811",
+      "id": "hit",
+      "name": "哈尔滨工业大学",
+      "level": "A+",
+      "schoolCode": "10213",
+      "page": 52
+    },
+    {
+      "code": "0811",
+      "id": "sjtu",
+      "name": "上海交通大学",
+      "level": "A",
+      "schoolCode": "10248",
+      "page": 52
+    },
+    {
+      "code": "0811",
+      "id": "sdu",
+      "name": "山东大学",
+      "level": "A-",
+      "schoolCode": "10422",
+      "page": 52
+    },
+    {
+      "code": "0811",
+      "id": "zju",
+      "name": "浙江大学",
+      "level": "A+",
+      "schoolCode": "10335",
+      "page": 52
+    },
+    {
+      "code": "0811",
+      "id": "bit",
+      "name": "北京理工大学",
+      "level": "A",
+      "schoolCode": "10007",
+      "page": 52
+    },
+    {
+      "code": "0811",
+      "id": "xjtu",
+      "name": "西安交通大学",
+      "level": "A-",
+      "schoolCode": "10698",
+      "page": 52
+    },
+    {
+      "code": "0811",
+      "id": "heu",
+      "name": "哈尔滨工程大学",
+      "level": "A-",
+      "schoolCode": "10217",
+      "page": 52
+    },
+    {
+      "code": "0811",
+      "id": "nwpu",
+      "name": "西北工业大学",
+      "level": "B+",
+      "schoolCode": "10699",
+      "page": 52
+    },
+    {
+      "code": "0811",
+      "id": "dlut",
+      "name": "大连理工大学",
+      "level": "B+",
+      "schoolCode": "10141",
+      "page": 52
+    },
+    {
+      "code": "0811",
+      "id": "csu",
+      "name": "中南大学",
+      "level": "A-",
+      "schoolCode": "10533",
+      "page": 52
+    },
+    {
+      "code": "0811",
+      "id": "hust",
+      "name": "华中科技大学",
+      "level": "A-",
+      "schoolCode": "10487",
+      "page": 52
+    },
+    {
+      "code": "0811",
+      "id": "hnu",
+      "name": "湖南大学",
+      "level": "B",
+      "schoolCode": "10532",
+      "page": 52
+    },
+    {
+      "code": "0811",
+      "id": "seu",
+      "name": "东南大学",
+      "level": "A-",
+      "schoolCode": "10286",
+      "page": 52
+    },
+    {
+      "code": "0811",
+      "id": "tongji",
+      "name": "同济大学",
+      "level": "B+",
+      "schoolCode": "10247",
+      "page": 52
+    },
+    {
+      "code": "0811",
+      "id": "nuaa",
+      "name": "南京航空航天大学",
+      "level": "B+",
+      "schoolCode": "10287",
+      "page": 52
+    },
+    {
+      "code": "0811",
+      "id": "gdut",
+      "name": "广东工业大学",
+      "level": "A-",
+      "schoolCode": "11845",
+      "page": 52
+    },
+    {
+      "code": "0811",
+      "id": "njust",
+      "name": "南京理工大学",
+      "level": "B+",
+      "schoolCode": "10288",
+      "page": 52
+    },
+    {
+      "code": "0811",
+      "id": "nankai",
+      "name": "南开大学",
+      "level": "B",
+      "schoolCode": "10055",
+      "page": 52
+    },
+    {
+      "code": "0811",
+      "id": "ecust",
+      "name": "华东理工大学",
+      "level": "B+",
+      "schoolCode": "10251",
+      "page": 52
+    },
+    {
+      "code": "0811",
+      "id": "sdust",
+      "name": "山东科技大学",
+      "level": "B",
+      "schoolCode": "10424",
+      "page": 52
+    },
+    {
+      "code": "0811",
+      "id": "bjut",
+      "name": "北京工业大学",
+      "level": "B+",
+      "schoolCode": "10005",
+      "page": 52
+    },
+    {
+      "code": "0811",
+      "id": "ustb",
+      "name": "北京科技大学",
+      "level": "B+",
+      "schoolCode": "10008",
+      "page": 52
+    },
+    {
+      "code": "0811",
+      "id": "scut",
+      "name": "华南理工大学",
+      "level": "B+",
+      "schoolCode": "10561",
+      "page": 52
+    },
+    {
+      "code": "0811",
+      "id": "hdu",
+      "name": "杭州电子科技大学",
+      "level": "B+",
+      "schoolCode": "10336",
+      "page": 52
+    },
+    {
+      "code": "0811",
+      "id": "cqu",
+      "name": "重庆大学",
+      "level": "B",
+      "schoolCode": "10611",
+      "page": 52
+    },
+    {
+      "code": "0811",
+      "id": "njupt",
+      "name": "南京邮电大学",
+      "level": "C+",
+      "schoolCode": "10293",
+      "page": 52
+    },
+    {
+      "code": "0811",
+      "id": "tju",
+      "name": "天津大学",
+      "level": "B+",
+      "schoolCode": "10056",
+      "page": 52
+    },
+    {
+      "code": "0811",
+      "id": "jiangnan",
+      "name": "江南大学",
+      "level": "B+",
+      "schoolCode": "10295",
+      "page": 52
+    },
+    {
+      "code": "0811",
+      "id": "ustc",
+      "name": "中国科学技术大学",
+      "level": "B+",
+      "schoolCode": "10358",
+      "page": 52
+    },
+    {
+      "code": "0811",
+      "id": "shu",
+      "name": "上海大学",
+      "level": "B",
+      "schoolCode": "10280",
+      "page": 52
+    },
+    {
+      "code": "0811",
+      "id": "cug",
+      "name": "中国地质大学（武汉）",
+      "level": "C+",
+      "schoolCode": "10491",
+      "page": 52
+    },
+    {
+      "code": "0811",
+      "id": "uestc",
+      "name": "电子科技大学",
+      "level": "B",
+      "schoolCode": "10614",
+      "page": 52
+    },
+    {
+      "code": "0812",
+      "id": "tsinghua",
+      "name": "清华大学",
+      "level": "A+",
+      "schoolCode": "10003",
+      "page": 54
+    },
+    {
+      "code": "0812",
+      "id": "zju",
+      "name": "浙江大学",
+      "level": "A+",
+      "schoolCode": "10335",
+      "page": 54
+    },
+    {
+      "code": "0812",
+      "id": "sjtu",
+      "name": "上海交通大学",
+      "level": "A",
+      "schoolCode": "10248",
+      "page": 54
+    },
+    {
+      "code": "0812",
+      "id": "pku",
+      "name": "北京大学",
+      "level": "A+",
+      "schoolCode": "10001",
+      "page": 54
+    },
+    {
+      "code": "0812",
+      "id": "beihang",
+      "name": "北京航空航天大学",
+      "level": "A",
+      "schoolCode": "10006",
+      "page": 54
+    },
+    {
+      "code": "0812",
+      "id": "nwpu",
+      "name": "西北工业大学",
+      "level": "A-",
+      "schoolCode": "10699",
+      "page": 54
+    },
+    {
+      "code": "0812",
+      "id": "hust",
+      "name": "华中科技大学",
+      "level": "A",
+      "schoolCode": "10487",
+      "page": 54
+    },
+    {
+      "code": "0812",
+      "id": "hit",
+      "name": "哈尔滨工业大学",
+      "level": "A",
+      "schoolCode": "10213",
+      "page": 54
+    },
+    {
+      "code": "0812",
+      "id": "bupt",
+      "name": "北京邮电大学",
+      "level": "A",
+      "schoolCode": "10013",
+      "page": 54
+    },
+    {
+      "code": "0812",
+      "id": "nju",
+      "name": "南京大学",
+      "level": "A",
+      "schoolCode": "10284",
+      "page": 54
+    },
+    {
+      "code": "0812",
+      "id": "uestc",
+      "name": "电子科技大学",
+      "level": "A",
+      "schoolCode": "10614",
+      "page": 54
+    },
+    {
+      "code": "0812",
+      "id": "xidian",
+      "name": "西安电子科技大学",
+      "level": "A-",
+      "schoolCode": "10701",
+      "page": 54
+    },
+    {
+      "code": "0812",
+      "id": "fudan",
+      "name": "复旦大学",
+      "level": "B+",
+      "schoolCode": "10246",
+      "page": 54
+    },
+    {
+      "code": "0812",
+      "id": "sysu",
+      "name": "中山大学",
+      "level": "B+",
+      "schoolCode": "10558",
+      "page": 54
+    },
+    {
+      "code": "0812",
+      "id": "bit",
+      "name": "北京理工大学",
+      "level": "A-",
+      "schoolCode": "10007",
+      "page": 54
+    },
+    {
+      "code": "0812",
+      "id": "ustc",
+      "name": "中国科学技术大学",
+      "level": "A-",
+      "schoolCode": "10358",
+      "page": 54
+    },
+    {
+      "code": "0812",
+      "id": "hnu",
+      "name": "湖南大学",
+      "level": "B+",
+      "schoolCode": "10532",
+      "page": 54
+    },
+    {
+      "code": "0812",
+      "id": "szu",
+      "name": "深圳大学",
+      "level": "B",
+      "schoolCode": "10590",
+      "page": 54
+    },
+    {
+      "code": "0812",
+      "id": "seu",
+      "name": "东南大学",
+      "level": "B+",
+      "schoolCode": "10286",
+      "page": 54
+    },
+    {
+      "code": "0812",
+      "id": "tongji",
+      "name": "同济大学",
+      "level": "A-",
+      "schoolCode": "10247",
+      "page": 54
+    },
+    {
+      "code": "0812",
+      "id": "qlu",
+      "name": "齐鲁工业大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "54–55"
+    },
+    {
+      "code": "0812",
+      "id": "neu",
+      "name": "东北大学",
+      "level": "A-",
+      "schoolCode": "10145",
+      "page": 54
+    },
+    {
+      "code": "0812",
+      "id": "csu",
+      "name": "中南大学",
+      "level": "A-",
+      "schoolCode": "10533",
+      "page": 54
+    },
+    {
+      "code": "0812",
+      "id": "whu",
+      "name": "武汉大学",
+      "level": "A-",
+      "schoolCode": "10486",
+      "page": 54
+    },
+    {
+      "code": "0812",
+      "id": "hdu",
+      "name": "杭州电子科技大学",
+      "level": "B+",
+      "schoolCode": "10336",
+      "page": 54
+    },
+    {
+      "code": "0812",
+      "id": "ahu",
+      "name": "安徽大学",
+      "level": "B",
+      "schoolCode": "10357",
+      "page": 54
+    },
+    {
+      "code": "0812",
+      "id": "xjtu",
+      "name": "西安交通大学",
+      "level": "A-",
+      "schoolCode": "10698",
+      "page": 54
+    },
+    {
+      "code": "0812",
+      "id": "hfut",
+      "name": "合肥工业大学",
+      "level": "B+",
+      "schoolCode": "10359",
+      "page": 54
+    },
+    {
+      "code": "0812",
+      "id": "jlu",
+      "name": "吉林大学",
+      "level": "A-",
+      "schoolCode": "10183",
+      "page": 54
+    },
+    {
+      "code": "0812",
+      "id": "njust",
+      "name": "南京理工大学",
+      "level": "B+",
+      "schoolCode": "10288",
+      "page": 54
+    },
+    {
+      "code": "0812",
+      "id": "cqupt",
+      "name": "重庆邮电大学",
+      "level": "B+",
+      "schoolCode": "10617",
+      "page": 54
+    },
+    {
+      "code": "0812",
+      "id": "scut",
+      "name": "华南理工大学",
+      "level": "B+",
+      "schoolCode": "10561",
+      "page": 54
+    },
+    {
+      "code": "0812",
+      "id": "bjtu",
+      "name": "北京交通大学",
+      "level": "A-",
+      "schoolCode": "10004",
+      "page": 54
+    },
+    {
+      "code": "0812",
+      "id": "sdu",
+      "name": "山东大学",
+      "level": "B+",
+      "schoolCode": "10422",
+      "page": 54
+    },
+    {
+      "code": "0812",
+      "id": "dlut",
+      "name": "大连理工大学",
+      "level": "B+",
+      "schoolCode": "10141",
+      "page": 54
+    },
+    {
+      "code": "0814",
+      "id": "tongji",
+      "name": "同济大学",
+      "level": "A+",
+      "schoolCode": "10247",
+      "page": 57
+    },
+    {
+      "code": "0814",
+      "id": "seu",
+      "name": "东南大学",
+      "level": "A+",
+      "schoolCode": "10286",
+      "page": 57
+    },
+    {
+      "code": "0814",
+      "id": "hit",
+      "name": "哈尔滨工业大学",
+      "level": "A",
+      "schoolCode": "10213",
+      "page": 57
+    },
+    {
+      "code": "0814",
+      "id": "zju",
+      "name": "浙江大学",
+      "level": "A",
+      "schoolCode": "10335",
+      "page": 57
+    },
+    {
+      "code": "0814",
+      "id": "cqu",
+      "name": "重庆大学",
+      "level": "B+",
+      "schoolCode": "10611",
+      "page": 57
+    },
+    {
+      "code": "0814",
+      "id": "szu",
+      "name": "深圳大学",
+      "level": "C+",
+      "schoolCode": "10590",
+      "page": 57
+    },
+    {
+      "code": "0814",
+      "id": "tsinghua",
+      "name": "清华大学",
+      "level": "A",
+      "schoolCode": "10003",
+      "page": 57
+    },
+    {
+      "code": "0814",
+      "id": "hnu",
+      "name": "湖南大学",
+      "level": "A-",
+      "schoolCode": "10532",
+      "page": 57
+    },
+    {
+      "code": "0814",
+      "id": "swjtu",
+      "name": "西南交通大学",
+      "level": "A-",
+      "schoolCode": "10613",
+      "page": 57
+    },
+    {
+      "code": "0814",
+      "id": "sdu",
+      "name": "山东大学",
+      "level": "B+",
+      "schoolCode": "10422",
+      "page": 57
+    },
+    {
+      "code": "0814",
+      "id": "bjut",
+      "name": "北京工业大学",
+      "level": "A",
+      "schoolCode": "10005",
+      "page": 57
+    },
+    {
+      "code": "0814",
+      "id": "hhu",
+      "name": "河海大学",
+      "level": "A-",
+      "schoolCode": "10294",
+      "page": 57
+    },
+    {
+      "code": "0814",
+      "id": "dlut",
+      "name": "大连理工大学",
+      "level": "A-",
+      "schoolCode": "10141",
+      "page": 57
+    },
+    {
+      "code": "0814",
+      "id": "chd",
+      "name": "长安大学",
+      "level": "B",
+      "schoolCode": "10710",
+      "page": 57
+    },
+    {
+      "code": "0814",
+      "id": "csu",
+      "name": "中南大学",
+      "level": "A-",
+      "schoolCode": "10533",
+      "page": 57
+    },
+    {
+      "code": "0814",
+      "id": "hust",
+      "name": "华中科技大学",
+      "level": "B+",
+      "schoolCode": "10487",
+      "page": 57
+    },
+    {
+      "code": "0814",
+      "id": "qtech",
+      "name": "青岛理工大学",
+      "level": "B",
+      "schoolCode": "10429",
+      "page": 57
+    },
+    {
+      "code": "0814",
+      "id": "ecjtu",
+      "name": "华东交通大学",
+      "level": "C+",
+      "schoolCode": "10404",
+      "page": 57
+    },
+    {
+      "code": "0814",
+      "id": "xauat",
+      "name": "西安建筑科技大学",
+      "level": "B+",
+      "schoolCode": "10703",
+      "page": 57
+    },
+    {
+      "code": "0814",
+      "id": "gzhu",
+      "name": "广州大学",
+      "level": "B+",
+      "schoolCode": "11078",
+      "page": 57
+    },
+    {
+      "code": "0814",
+      "id": "whu",
+      "name": "武汉大学",
+      "level": "B+",
+      "schoolCode": "10486",
+      "page": 57
+    },
+    {
+      "code": "0814",
+      "id": "tju",
+      "name": "天津大学",
+      "level": "A-",
+      "schoolCode": "10056",
+      "page": 57
+    },
+    {
+      "code": "0814",
+      "id": "cqjtu",
+      "name": "重庆交通大学",
+      "level": "B",
+      "schoolCode": "10618",
+      "page": 57
+    },
+    {
+      "code": "0814",
+      "id": "gxu",
+      "name": "广西大学",
+      "level": "B-",
+      "schoolCode": "10593",
+      "page": 57
+    },
+    {
+      "code": "0814",
+      "id": "cumt",
+      "name": "中国矿业大学",
+      "level": "B+",
+      "schoolCode": "10290",
+      "page": 57
+    },
+    {
+      "code": "0814",
+      "id": "scut",
+      "name": "华南理工大学",
+      "level": "B+",
+      "schoolCode": "10561",
+      "page": 57
+    },
+    {
+      "code": "0814",
+      "id": "bjtu",
+      "name": "北京交通大学",
+      "level": "B+",
+      "schoolCode": "10004",
+      "page": 57
+    },
+    {
+      "code": "0814",
+      "id": "ustb",
+      "name": "北京科技大学",
+      "level": "B",
+      "schoolCode": "10008",
+      "page": 57
+    },
+    {
+      "code": "0814",
+      "id": "sysu",
+      "name": "中山大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "57"
+    },
+    {
+      "code": "0814",
+      "id": "bucea",
+      "name": "北京建筑大学",
+      "level": "B",
+      "schoolCode": "10016",
+      "page": 57
+    },
+    {
+      "code": "0814",
+      "id": "fzu",
+      "name": "福州大学",
+      "level": "B",
+      "schoolCode": "10386",
+      "page": 57
+    },
+    {
+      "code": "0814",
+      "id": "sttdu",
+      "name": "石家庄铁道大学",
+      "level": "B+",
+      "schoolCode": "10107",
+      "page": 57
+    },
+    {
+      "code": "0814",
+      "id": "scu",
+      "name": "四川大学",
+      "level": "B",
+      "schoolCode": "10610",
+      "page": 57
+    },
+    {
+      "code": "0814",
+      "id": "sjtu",
+      "name": "上海交通大学",
+      "level": "B+",
+      "schoolCode": "10248",
+      "page": 57
+    },
+    {
+      "code": "0814",
+      "id": "whut",
+      "name": "武汉理工大学",
+      "level": "B",
+      "schoolCode": "10497",
+      "page": 57
+    },
+    {
+      "code": "0816",
+      "id": "whu",
+      "name": "武汉大学",
+      "level": "A+",
+      "schoolCode": "10486",
+      "page": 59
+    },
+    {
+      "code": "0816",
+      "id": "cumt",
+      "name": "中国矿业大学",
+      "level": "A-",
+      "schoolCode": "10290",
+      "page": 59
+    },
+    {
+      "code": "0816",
+      "id": "csu",
+      "name": "中南大学",
+      "level": "B+",
+      "schoolCode": "10533",
+      "page": 59
+    },
+    {
+      "code": "0816",
+      "id": "tongji",
+      "name": "同济大学",
+      "level": "B+",
+      "schoolCode": "10247",
+      "page": 59
+    },
+    {
+      "code": "0816",
+      "id": "swjtu",
+      "name": "西南交通大学",
+      "level": "B",
+      "schoolCode": "10613",
+      "page": 59
+    },
+    {
+      "code": "0816",
+      "id": "sdust",
+      "name": "山东科技大学",
+      "level": "B",
+      "schoolCode": "10424",
+      "page": 59
+    },
+    {
+      "code": "0816",
+      "id": "cug",
+      "name": "中国地质大学（武汉）",
+      "level": "B",
+      "schoolCode": "10491",
+      "page": 59
+    },
+    {
+      "code": "0816",
+      "id": "hpu",
+      "name": "河南理工大学",
+      "level": "B-",
+      "schoolCode": "10460",
+      "page": 59
+    },
+    {
+      "code": "0816",
+      "id": "lzjtu",
+      "name": "兰州交通大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "59"
+    },
+    {
+      "code": "0816",
+      "id": "chd",
+      "name": "长安大学",
+      "level": "B",
+      "schoolCode": "10710",
+      "page": 59
+    },
+    {
+      "code": "0816",
+      "id": "cumtb",
+      "name": "中国矿业大学（北京）",
+      "level": null,
+      "schoolCode": null,
+      "page": "59"
+    },
+    {
+      "code": "0816",
+      "id": "nuist",
+      "name": "南京信息工程大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "59"
+    },
+    {
+      "code": "0816",
+      "id": "pku",
+      "name": "北京大学",
+      "level": "B+",
+      "schoolCode": "10001",
+      "page": 59
+    },
+    {
+      "code": "0816",
+      "id": "sysu",
+      "name": "中山大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "59"
+    },
+    {
+      "code": "0816",
+      "id": "szu",
+      "name": "深圳大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "59"
+    },
+    {
+      "code": "0816",
+      "id": "cugb",
+      "name": "中国地质大学（北京）",
+      "level": null,
+      "schoolCode": null,
+      "page": "59"
+    },
+    {
+      "code": "0816",
+      "id": "bucea",
+      "name": "北京建筑大学",
+      "level": "C+",
+      "schoolCode": "10016",
+      "page": 59
+    },
+    {
+      "code": "0816",
+      "id": "hhu",
+      "name": "河海大学",
+      "level": "B-",
+      "schoolCode": "10294",
+      "page": 59
+    },
+    {
+      "code": "0816",
+      "id": "ecut",
+      "name": "东华理工大学",
+      "level": "C",
+      "schoolCode": "10405",
+      "page": 59
+    },
+    {
+      "code": "0816",
+      "id": "hnust",
+      "name": "湖南科技大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "59"
+    },
+    {
+      "code": "0816",
+      "id": "sdau",
+      "name": "山东建筑大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "59"
+    },
+    {
+      "code": "0816",
+      "id": "glut",
+      "name": "桂林理工大学",
+      "level": "C-",
+      "schoolCode": "10596",
+      "page": 59
+    },
+    {
+      "code": "0816",
+      "id": "uestc",
+      "name": "电子科技大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "59"
+    },
+    {
+      "code": "0816",
+      "id": "nnu",
+      "name": "南京师范大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "59"
+    },
+    {
+      "code": "0816",
+      "id": "jlu",
+      "name": "吉林大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "59"
+    },
+    {
+      "code": "0816",
+      "id": "cdut",
+      "name": "成都理工大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "59"
+    },
+    {
+      "code": "0816",
+      "id": "njupt",
+      "name": "南京邮电大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "59"
+    },
+    {
+      "code": "0816",
+      "id": "cqu",
+      "name": "重庆大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "59"
+    },
+    {
+      "code": "0816",
+      "id": "ahu",
+      "name": "安徽大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "59"
+    },
+    {
+      "code": "0816",
+      "id": "gzu",
+      "name": "贵州大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "59"
+    },
+    {
+      "code": "0816",
+      "id": "hfut",
+      "name": "合肥工业大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "59"
+    },
+    {
+      "code": "0816",
+      "id": "njfu",
+      "name": "南京林业大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "59"
+    },
+    {
+      "code": "0816",
+      "id": "kmust",
+      "name": "昆明理工大学",
+      "level": "C-",
+      "schoolCode": "10674",
+      "page": 59
+    },
+    {
+      "code": "0816",
+      "id": "lntu",
+      "name": "辽宁工程技术大学",
+      "level": "B-",
+      "schoolCode": "10147",
+      "page": 59
+    },
+    {
+      "code": "0816",
+      "id": "nanjing-tech",
+      "name": "南京工业大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "59"
+    },
+    {
+      "code": "0835",
+      "id": "ecnu",
+      "name": "华东师范大学",
+      "level": "A",
+      "schoolCode": "10269",
+      "page": 80
+    },
+    {
+      "code": "0835",
+      "id": "beihang",
+      "name": "北京航空航天大学",
+      "level": "A+",
+      "schoolCode": "10006",
+      "page": 80
+    },
+    {
+      "code": "0835",
+      "id": "tsinghua",
+      "name": "清华大学",
+      "level": "A",
+      "schoolCode": "10003",
+      "page": 80
+    },
+    {
+      "code": "0835",
+      "id": "sdu",
+      "name": "山东大学",
+      "level": "B+",
+      "schoolCode": "10422",
+      "page": 80
+    },
+    {
+      "code": "0835",
+      "id": "uestc",
+      "name": "电子科技大学",
+      "level": "B+",
+      "schoolCode": "10614",
+      "page": 80
+    },
+    {
+      "code": "0835",
+      "id": "dlut",
+      "name": "大连理工大学",
+      "level": "B+",
+      "schoolCode": "10141",
+      "page": 80
+    },
+    {
+      "code": "0835",
+      "id": "hit",
+      "name": "哈尔滨工业大学",
+      "level": "A-",
+      "schoolCode": "10213",
+      "page": 80
+    },
+    {
+      "code": "0835",
+      "id": "pku",
+      "name": "北京大学",
+      "level": "A",
+      "schoolCode": "10001",
+      "page": 80
+    },
+    {
+      "code": "0835",
+      "id": "zju",
+      "name": "浙江大学",
+      "level": "A+",
+      "schoolCode": "10335",
+      "page": 80
+    },
+    {
+      "code": "0835",
+      "id": "gzu",
+      "name": "贵州大学",
+      "level": "B-",
+      "schoolCode": "10657",
+      "page": 80
+    },
+    {
+      "code": "0835",
+      "id": "cqu",
+      "name": "重庆大学",
+      "level": "B+",
+      "schoolCode": "10611",
+      "page": 80
+    },
+    {
+      "code": "0835",
+      "id": "nju",
+      "name": "南京大学",
+      "level": "A",
+      "schoolCode": "10284",
+      "page": 80
+    },
+    {
+      "code": "0835",
+      "id": "nwpu",
+      "name": "西北工业大学",
+      "level": "B+",
+      "schoolCode": "10699",
+      "page": 80
+    },
+    {
+      "code": "0835",
+      "id": "tju",
+      "name": "天津大学",
+      "level": "A-",
+      "schoolCode": "10056",
+      "page": 80
+    },
+    {
+      "code": "0835",
+      "id": "nuaa",
+      "name": "南京航空航天大学",
+      "level": "B+",
+      "schoolCode": "10287",
+      "page": 80
+    },
+    {
+      "code": "0835",
+      "id": "scu",
+      "name": "四川大学",
+      "level": "A-",
+      "schoolCode": "10610",
+      "page": 80
+    },
+    {
+      "code": "0835",
+      "id": "neu",
+      "name": "东北大学",
+      "level": "A-",
+      "schoolCode": "10145",
+      "page": 80
+    },
+    {
+      "code": "0835",
+      "id": "jiangnan",
+      "name": "江南大学",
+      "level": "B",
+      "schoolCode": "10295",
+      "page": 80
+    },
+    {
+      "code": "0835",
+      "id": "xidian",
+      "name": "西安电子科技大学",
+      "level": "B+",
+      "schoolCode": "10701",
+      "page": 80
+    },
+    {
+      "code": "0835",
+      "id": "sysu",
+      "name": "中山大学",
+      "level": "B",
+      "schoolCode": "10558",
+      "page": 80
+    },
+    {
+      "code": "0835",
+      "id": "whu",
+      "name": "武汉大学",
+      "level": "A",
+      "schoolCode": "10486",
+      "page": 80
+    },
+    {
+      "code": "0835",
+      "id": "bupt",
+      "name": "北京邮电大学",
+      "level": "B+",
+      "schoolCode": "10013",
+      "page": 80
+    },
+    {
+      "code": "0835",
+      "id": "bjut",
+      "name": "北京工业大学",
+      "level": "B+",
+      "schoolCode": "10005",
+      "page": 80
+    },
+    {
+      "code": "0835",
+      "id": "tongji",
+      "name": "同济大学",
+      "level": "A-",
+      "schoolCode": "10247",
+      "page": 80
+    },
+    {
+      "code": "0835",
+      "id": "bjtu",
+      "name": "北京交通大学",
+      "level": "B+",
+      "schoolCode": "10004",
+      "page": 80
+    },
+    {
+      "code": "0835",
+      "id": "sdau",
+      "name": "山东建筑大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "80–81"
+    },
+    {
+      "code": "0839",
+      "id": "gzhu",
+      "name": "广州大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "40–82"
+    },
+    {
+      "code": "0839",
+      "id": "bit",
+      "name": "北京理工大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "40–82"
+    },
+    {
+      "code": "0839",
+      "id": "bupt",
+      "name": "北京邮电大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "40–82"
+    },
+    {
+      "code": "0839",
+      "id": "xidian",
+      "name": "西安电子科技大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "40–82"
+    },
+    {
+      "code": "0839",
+      "id": "tsinghua",
+      "name": "清华大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "40–82"
+    },
+    {
+      "code": "0839",
+      "id": "sdu",
+      "name": "山东大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "40–82"
+    },
+    {
+      "code": "0839",
+      "id": "jnu",
+      "name": "暨南大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "40–82"
+    },
+    {
+      "code": "0839",
+      "id": "beihang",
+      "name": "北京航空航天大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "40–82"
+    },
+    {
+      "code": "0839",
+      "id": "xjtu",
+      "name": "西安交通大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "40–82"
+    },
+    {
+      "code": "0839",
+      "id": "whu",
+      "name": "武汉大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "40–82"
+    },
+    {
+      "code": "0839",
+      "id": "zju",
+      "name": "浙江大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "40–82"
+    },
+    {
+      "code": "0839",
+      "id": "uestc",
+      "name": "电子科技大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "40–82"
+    },
+    {
+      "code": "0839",
+      "id": "fudan",
+      "name": "复旦大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "40–82"
+    },
+    {
+      "code": "0839",
+      "id": "ustc",
+      "name": "中国科学技术大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "40–82"
+    },
+    {
+      "code": "0839",
+      "id": "sjtu",
+      "name": "上海交通大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "40–82"
+    },
+    {
+      "code": "0839",
+      "id": "hust",
+      "name": "华中科技大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "40–82"
+    },
+    {
+      "code": "0839",
+      "id": "hit",
+      "name": "哈尔滨工业大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "40–82"
+    },
+    {
+      "code": "0839",
+      "id": "seu",
+      "name": "东南大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "40–82"
+    },
+    {
+      "code": "0839",
+      "id": "nankai",
+      "name": "南开大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "40–82"
+    },
+    {
+      "code": "0839",
+      "id": "sysu",
+      "name": "中山大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "40–82"
+    },
+    {
+      "code": "0839",
+      "id": "scu",
+      "name": "四川大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "40–82"
+    },
+    {
+      "code": "0839",
+      "id": "njust",
+      "name": "南京理工大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "40–82"
+    },
+    {
+      "code": "0839",
+      "id": "nuist",
+      "name": "南京信息工程大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "40–82"
+    },
+    {
+      "code": "0839",
+      "id": "fjnu",
+      "name": "福建师范大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "40–82"
+    },
+    {
+      "code": "0839",
+      "id": "hainu",
+      "name": "海南大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "40–82"
+    },
+    {
+      "code": "0839",
+      "id": "hdu",
+      "name": "杭州电子科技大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "40–82"
+    },
+    {
+      "code": "0839",
+      "id": "bjtu",
+      "name": "北京交通大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "40–82"
+    },
+    {
+      "code": "0839",
+      "id": "bjut",
+      "name": "北京工业大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "40–82"
+    },
+    {
+      "code": "0839",
+      "id": "cqupt",
+      "name": "重庆邮电大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "40–82"
+    },
+    {
+      "code": "0839",
+      "id": "njupt",
+      "name": "南京邮电大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "40–82"
+    },
+    {
+      "code": "0839",
+      "id": "qlu",
+      "name": "齐鲁工业大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "40–82"
+    },
+    {
+      "code": "0839",
+      "id": "cqu",
+      "name": "重庆大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "40–82"
+    },
+    {
+      "code": "0839",
+      "id": "hnu",
+      "name": "湖南大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "40–82"
+    },
+    {
+      "code": "0839",
+      "id": "scut",
+      "name": "华南理工大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "40–82"
+    },
+    {
+      "code": "0839",
+      "id": "tongji",
+      "name": "同济大学",
+      "level": null,
+      "schoolCode": null,
+      "page": "40–82"
+    }
+  ],
+  "ranks": [
+    {
+      "id": "tsinghua",
+      "name": "清华大学",
+      "rank": 1
+    },
+    {
+      "id": "sjtu",
+      "name": "上海交通大学",
+      "rank": 2
+    },
+    {
+      "id": "xjtu",
+      "name": "西安交通大学",
+      "rank": 3
+    },
+    {
+      "id": "fudan",
+      "name": "复旦大学",
+      "rank": 4
+    },
+    {
+      "id": "pku",
+      "name": "北京大学",
+      "rank": 5
+    },
+    {
+      "id": "uestc",
+      "name": "电子科技大学",
+      "rank": 6
+    },
+    {
+      "id": "beihang",
+      "name": "北京航空航天大学",
+      "rank": 8
+    },
+    {
+      "id": "zju",
+      "name": "浙江大学",
+      "rank": 9
+    },
+    {
+      "id": "nju",
+      "name": "南京大学",
+      "rank": 10
+    },
+    {
+      "id": "hust",
+      "name": "华中科技大学",
+      "rank": 11
+    },
+    {
+      "id": "nwpu",
+      "name": "西北工业大学",
+      "rank": 12
+    },
+    {
+      "id": "sysu",
+      "name": "中山大学",
+      "rank": 13
+    },
+    {
+      "id": "hit",
+      "name": "哈尔滨工业大学",
+      "rank": 14
+    },
+    {
+      "id": "whu",
+      "name": "武汉大学",
+      "rank": 15
+    },
+    {
+      "id": "bit",
+      "name": "北京理工大学",
+      "rank": 16
+    },
+    {
+      "id": "jlu",
+      "name": "吉林大学",
+      "rank": 17
+    },
+    {
+      "id": "nankai",
+      "name": "南开大学",
+      "rank": 18
+    },
+    {
+      "id": "xmu",
+      "name": "厦门大学",
+      "rank": 19
+    },
+    {
+      "id": "scut",
+      "name": "华南理工大学",
+      "rank": 22
+    },
+    {
+      "id": "ecnu",
+      "name": "华东师范大学",
+      "rank": 23
+    },
+    {
+      "id": "sdu",
+      "name": "山东大学",
+      "rank": 25
+    },
+    {
+      "id": "scu",
+      "name": "四川大学",
+      "rank": 29
+    },
+    {
+      "id": "csu",
+      "name": "中南大学",
+      "rank": 31
+    },
+    {
+      "id": "hnu",
+      "name": "湖南大学",
+      "rank": 33
+    },
+    {
+      "id": "seu",
+      "name": "东南大学",
+      "rank": null
+    },
+    {
+      "id": "xidian",
+      "name": "西安电子科技大学",
+      "rank": 7
+    },
+    {
+      "id": "njust",
+      "name": "南京理工大学",
+      "rank": 24
+    },
+    {
+      "id": "nuaa",
+      "name": "南京航空航天大学",
+      "rank": 26
+    },
+    {
+      "id": "fzu",
+      "name": "福州大学",
+      "rank": 27
+    },
+    {
+      "id": "shu",
+      "name": "上海大学",
+      "rank": 28
+    },
+    {
+      "id": "swjtu",
+      "name": "西南交通大学",
+      "rank": 32
+    },
+    {
+      "id": "ahu",
+      "name": "安徽大学",
+      "rank": 34
+    },
+    {
+      "id": "sustech",
+      "name": "南方科技大学",
+      "rank": 20
+    },
+    {
+      "id": "njupt",
+      "name": "南京邮电大学",
+      "rank": 21
+    },
+    {
+      "id": "szu",
+      "name": "深圳大学",
+      "rank": 30
+    }
+  ],
+  "changes": [
+    {
+      "code": "0812",
+      "id": "szu",
+      "name": "深圳大学",
+      "previous": null,
+      "level": "B"
+    },
+    {
+      "code": "0816",
+      "id": "ecut",
+      "name": "东华理工大学",
+      "previous": "B+",
+      "level": "C"
+    },
+    {
+      "code": "0816",
+      "id": "sdau",
+      "name": "山东建筑大学",
+      "previous": "B+",
+      "level": null
+    },
+    {
+      "code": "0816",
+      "id": "glut",
+      "name": "桂林理工大学",
+      "previous": "B+",
+      "level": "C-"
+    },
+    {
+      "code": "0816",
+      "id": "cdut",
+      "name": "成都理工大学",
+      "previous": "B+",
+      "level": null
+    },
+    {
+      "code": "0816",
+      "id": "njupt",
+      "name": "南京邮电大学",
+      "previous": "B+",
+      "level": null
+    },
+    {
+      "code": "0816",
+      "id": "cqu",
+      "name": "重庆大学",
+      "previous": "B+",
+      "level": null
+    },
+    {
+      "code": "0816",
+      "id": "ahu",
+      "name": "安徽大学",
+      "previous": "B+",
+      "level": null
+    },
+    {
+      "code": "0816",
+      "id": "gzu",
+      "name": "贵州大学",
+      "previous": "B+",
+      "level": null
+    },
+    {
+      "code": "0816",
+      "id": "hfut",
+      "name": "合肥工业大学",
+      "previous": "B+",
+      "level": null
+    },
+    {
+      "code": "0816",
+      "id": "njfu",
+      "name": "南京林业大学",
+      "previous": "B+",
+      "level": null
+    },
+    {
+      "code": "0816",
+      "id": "kmust",
+      "name": "昆明理工大学",
+      "previous": "B+",
+      "level": "C-"
+    },
+    {
+      "code": "0816",
+      "id": "lntu",
+      "name": "辽宁工程技术大学",
+      "previous": "B+",
+      "level": "B-"
+    },
+    {
+      "code": "0816",
+      "id": "nanjing-tech",
+      "name": "南京工业大学",
+      "previous": "B+",
+      "level": null
+    }
+  ]
+}

@@ -379,7 +379,7 @@ body { display: flex; flex-direction: column; }
   outline-offset: -1px;
 }
 /* 默认 contain 保证完整可见 */
-.emblem-plate img {
+.emblem-plate canvas {
   display: block;
   width: 100%; height: 100%;
   max-width: 100%; max-height: 100%;
@@ -394,14 +394,10 @@ body { display: flex; flex-direction: column; }
   box-shadow: none;
 }
 
-/* ---------- 预览三态：empty / ready / error ----------
-   缺陷：无图时 <img> 没有 src，Chromium 会画出破图图标与裸露的 alt 文本，
-   这在两处圆形预览里尤其刺眼。现在只有 ready 才渲染真实图片，
-   empty 与 error 一律用设计过的占位图形，且不显示任何 alt 文本。
-   状态由 renderer.js 的 setPreviewState() 写入容器 data-pv。 */
-.emblem-plate > * { grid-area: 1 / 1; }        /* img 与占位图标叠放，不占两行 */
-.emblem-plate[data-pv="empty"] img,
-.emblem-plate[data-pv="error"] img { display: none; }
+/* 预览只在绘制成功后显示，空态或绘制失败显示占位。 */
+.emblem-plate > * { grid-area: 1 / 1; }        /* 预览画布与占位图标叠放，不占两行 */
+.emblem-plate[data-pv="empty"] canvas,
+.emblem-plate[data-pv="error"] canvas { display: none; }
 .emblem-plate[data-pv="ready"] .pv-ic { display: none; }
 
 .pv-ic {

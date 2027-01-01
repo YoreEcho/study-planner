@@ -391,6 +391,7 @@ function doBuild() {
       path.join(topEsbuild.pkgDir, 'bin', 'esbuild'),
       'electron/main.ts',
       'electron/preload.ts',
+      '--define:__SHARED_TEST__=false',
       '--bundle',
       '--platform=node',
       '--format=cjs',

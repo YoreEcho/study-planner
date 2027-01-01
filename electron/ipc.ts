@@ -6,6 +6,7 @@
  */
 import fs from 'node:fs'
 import path from 'node:path'
+declare const __SHARED_TEST__: boolean
 import { app, dialog, ipcMain, nativeTheme, shell } from 'electron'
 import type { BrowserWindow, IpcMainInvokeEvent, OpenDialogOptions } from 'electron'
 import type {
@@ -554,11 +555,8 @@ export function registerIpcHandlers(deps: IpcDeps): void {
     if (content.kind === 'image' && content.textLines.length === 0) {
       throw new Error('未能从图片中识别出文字（可能为空白图片或清晰度不足），请更换更清晰的截图')
     }
-    // ★ V4.3.4：图片网格重建成功 → 走课表结构化解析，而不是把网格行拼接成文本行。
-    //   第二处根因：本通道（导入向导「提取时间安排」实际调用的是 extractDoc）此前把
-    //   tables 逐行 join(' ') 后丢给规则引擎 —— 课表的星期在列头、拼接行内没有星期，
-    //   三种模式全灭 → 0 条。修复必须与 import:parseCourseTable 同等对待 image 的 tables。
-    if (content.kind === 'image' && content.tables.length > 0) {
+    // Preserve weekday columns and avoid parsing the same spreadsheet twice.
+    if (content.tables.length > 0) {
       const settings = store.readSettings()
       let bestEntries: CourseEntry[] = []
       // ★ 同时留住该表的 warnings：网格结构化解析并非无条件可靠，
@@ -566,6 +564,8 @@ export function registerIpcHandlers(deps: IpcDeps): void {
       let bestWarnings: string[] = []
       for (const table of content.tables) {
         const r = parseCourseTable(table, settings.periodTimes, sourceFile)
+        if (r.layout === 'list' && content.kind === 'xlsx' &&
+            !table.slice(0,6).some(row => row.some(c => /时间|时段|节次|节号/.test(c)))) continue
         if (r.layout !== 'unknown' && r.entries.length > bestEntries.length) {
           bestEntries = r.entries
           bestWarnings = r.warnings
@@ -578,7 +578,8 @@ export function registerIpcHandlers(deps: IpcDeps): void {
         //   折算规则：每条 warning 扣 0.05，下限 0.5（低于 0.6 阈值即不被默认勾选）。
         //   注意 warnings 是**整表级**的，这里按每行平均摊派，避免个别脏行把全表压太低。
         const perRowPenalty = bestEntries.length > 0 ? bestWarnings.length / bestEntries.length : 0
-        const confidence = Math.max(0.5, Math.round((0.9 - perRowPenalty * 0.05) * 100) / 100)
+        if (content.gridReview) bestWarnings.push(content.gridReview)
+        const confidence = isImage || content.gridReview || content.kind === 'pdf' ? 0.5 : Math.max(0.5, Math.round((0.9 - perRowPenalty * 0.05) * 100) / 100)
         // warnings 要透出到导入向导的「未识别/提示」区，否则解析质量问题对用户不可见
         const unrecognized = bestWarnings.map((reason) => ({ sourceLine: '[网格解析提示]', reason }))
         const items: ExtractedSchedule[] = bestEntries.map((e) => ({
@@ -605,14 +606,20 @@ export function registerIpcHandlers(deps: IpcDeps): void {
     }
     // docx：段落行 + 表格行（拼接）都参与规则引擎
     const lines: string[] = [...content.textLines]
-    for (const table of content.tables) {
+    for (const table of content.kind === 'xlsx' ? [] : content.tables) {
       for (const row of table) {
         const line = row.join(' ').replace(/\s+/g, ' ').trim()
         if (line) lines.push(line)
       }
     }
     const settings = store.readSettings()
-    return extract(lines, settings.periodTimes, sourceFile)
+    const result = extract(lines, settings.periodTimes, sourceFile)
+    if (isImage) for (const item of result.items) item.confidence = Math.min(item.confidence,0.5)
+    if (isImage && !result.items.length) {
+      result.unrecognized.unshift({sourceLine:'[截图]',reason:'未能确认课程与星期、时间的对应关系，请使用清晰的完整周课表或 Excel。'})
+    }
+    if (content.kind === 'pdf') for (const item of result.items) item.confidence = Math.min(item.confidence,0.7)
+    return result
   })
 
   handle('import:parseCourseTable', async (raw: unknown) => {
@@ -625,7 +632,7 @@ export function registerIpcHandlers(deps: IpcDeps): void {
     if (isImage) sendOcrProgress({ taskId, stage: 'done', progress: 1, message: 'OCR 完成' })
     const settings = store.readSettings()
 
-    if (content.kind === 'pdf') {
+    if (content.kind === 'pdf' && !content.tables.length) {
       if (content.textLines.length === 0) {
         throw new Error('该 PDF 无文本层（可能为扫描件），请对页面截图后使用图片导入')
       }
@@ -721,6 +728,8 @@ export function registerIpcHandlers(deps: IpcDeps): void {
       return { entries, warnings, sourceFile }
     }
 
+    if (content.kind === 'pdf') warnings.push('已根据 PDF 文字位置重建课表，请核对星期与时间。')
+    if (content.gridReview) warnings.push(content.gridReview)
     return { entries: bestEntries, warnings, sourceFile }
   })
 
@@ -776,6 +785,10 @@ export function registerIpcHandlers(deps: IpcDeps): void {
   handle('cropper:pickPath', async (): Promise<CropperPathInfo> => {
     const dir = await pickCropperDir(getMainWindow())
     if (!dir) return resolveCropperDir({ prefPath: readUiPrefs().cropperPath })
+    if (typeof __SHARED_TEST__ !== 'undefined' && __SHARED_TEST__) {
+      const launcher = require(path.join(app.getAppPath(), 'shared-launch.cjs'))
+      await launcher.validateStandalone(dir)
+    }
     if (!looksLikeCropperDir(dir)) {
       throw new Error(`该目录下没有 ${CROPPER_ENTRY} 或裁切工具的 exe，请选择 ${CROPPER_DIR_NAME} 文件夹`)
     }
@@ -788,13 +801,19 @@ export function registerIpcHandlers(deps: IpcDeps): void {
    * 启动裁切工具。dir 非空时优先使用（并长期记住）。
    * 重复点击不会开第二个窗口：由 cropper 侧单实例锁把已有窗口带到前台。
    */
-  handle('cropper:launch', (raw: unknown): CropperLaunchResult => {
+  handle('cropper:launch', (raw: unknown): CropperLaunchResult | Promise<CropperLaunchResult> => {
     const payload = raw && typeof raw === 'object' ? (raw as { dir?: unknown }) : {}
     const dir = typeof payload.dir === 'string' && payload.dir.trim() !== '' ? payload.dir.trim() : null
-    return launchCropper(dir, {
-      prefPath: readUiPrefs().cropperPath,
-      remember: (p) => writeUiPrefs({ ...readUiPrefs(), cropperPath: p })
-    })
+    if (typeof __SHARED_TEST__ !== "undefined" && __SHARED_TEST__) {
+      const launcher = require(path.join(app.getAppPath(), 'shared-launch.cjs'))
+      return launcher.launch(dir, readUiPrefs().cropperPath, (p: string) =>
+        writeUiPrefs({ ...readUiPrefs(), cropperPath: p }))
+    } else {
+      return launchCropper(dir, {
+        prefPath: readUiPrefs().cropperPath,
+        remember: (p) => writeUiPrefs({ ...readUiPrefs(), cropperPath: p })
+      })
+    }
   })
 
   // ===== V3 第二批：开机自启（2 个；系统级状态，不入 settings.json）=====
@@ -1455,7 +1474,7 @@ export function registerIpcHandlers(deps: IpcDeps): void {
     return store.clearHolidayOverride(date)
   })
 
-  // ===== V3 · win:*（4 个；自绘标题栏窗口控制）=====
+  // ===== V3 · win:*（5 个；标题栏和窗口可见性）=====
   // 取窗口引用：沿用 deps.getMainWindow()（main.ts 以模块级变量持有 mainWindow 并通过注册参数注入）。
   // 选择理由：ipc.ts 无模块级窗口引用，getMainWindow() 已是既有依赖注入通道，语义最清晰且无循环依赖。
 
@@ -1483,6 +1502,10 @@ export function registerIpcHandlers(deps: IpcDeps): void {
   })
 
   /** 查询当前最大化状态（自绘标题栏初始同步用） */
+  handle('win:isVisible', (): boolean => {
+    const win = getMainWindow()
+    return !!win && !win.isDestroyed() && win.isVisible() && !win.isMinimized()
+  })
   handle('win:isMaximized', (): boolean => getMainWindow()?.isMaximized() ?? false)
 
   // ===== V5.1 · online:*（6 个；前端只调用，不直接出网）=====
@@ -1495,6 +1518,7 @@ export function registerIpcHandlers(deps: IpcDeps): void {
   handle('online:checkFrontier', (): Promise<ReturnType<OnlineUpdates['getState']>> => online().checkFrontier())
   handle('online:checkAppUpdate', (): Promise<ReturnType<OnlineUpdates['getState']>> => online().checkAppUpdate())
   handle('online:downloadAppUpdate', (): Promise<ReturnType<OnlineUpdates['getState']>> => online().downloadAppUpdate())
+  handle('online:cancelAppUpdate', (): Promise<ReturnType<OnlineUpdates['getState']>> => online().cancelAppUpdate())
   handle('online:installAppUpdate', (): Promise<ReturnType<OnlineUpdates['getState']>> => online().installAppUpdate())
 
   // ===== V3 · ui:*（2 个；独立 ui-prefs.json，硬约束 C1 绝不进 settings.json）=====
@@ -1557,5 +1581,5 @@ export function sendReminderShow(win: BrowserWindow | null, payload: ReminderPay
 
 /** 应用名（通知标题兜底） */
 export function getAppName(): string {
-  return app.getName() || '学习计划助手'
+  return '循光序'
 }

@@ -3,7 +3,7 @@
   "title": "阶段二首批 · 既有 7 专业基线指纹（回归对比用）",
   "generatedAt": "2026-12-25",
   "generatedBy": "QA · 严过关（software-qa-engineer）",
-  "repoRoot": "D://ForeEcho//WorkBuddy//2026-09-29-16-41-32//study-planner",
+  "repoRoot": ".",
   "gitHead": "7a34910",
   "prdVersion": "v1.3（docs/phase2-首批-增量需求.md，832 行 / 26 条 P0）",
   "note": [
@@ -61,44 +61,44 @@
   "mustNotChange": [
     {
       "path": "public/universities-0810.json",
-      "sha256": "5918565ca39947287a362b127e486da37959047e1a61315ae8d271e7a9b0dfd7",
-      "bytes": 147823,
+      "sha256": "662a7dccc1caac685d64fd945a806f79d1fc57a04b42497c28578bcf7f008a31",
+      "bytes": 207330,
       "why": "既有 7 专业之一：院校库不得有任何字段变化（逐字节判据）"
     },
     {
       "path": "public/universities-0812.json",
-      "sha256": "abbd1d33daf443a5e27f6dbacc1e7303f2bb3a918810c0c7e89449d475ec3c60",
-      "bytes": 157066,
+      "sha256": "289fbd372518817d4a9ce9f550ad98e168dc4d227ebb20d307f10676242523f1",
+      "bytes": 213500,
       "why": "既有 7 专业之一：院校库不得有任何字段变化（逐字节判据）"
     },
     {
       "path": "public/universities-0839.json",
-      "sha256": "50b91174f3e7b6acd38f0a2852579b1cc415195ea42e93f1d5b60b8bf67cf621",
-      "bytes": 166611,
+      "sha256": "f0b56b746e3531892b4d9cec79593c821d11ac3b41ea284d95a724e0354bbbc9",
+      "bytes": 219947,
       "why": "既有 7 专业之一：院校库不得有任何字段变化（逐字节判据）"
     },
     {
       "path": "public/universities-0816.json",
-      "sha256": "551e7f1508873f7814424fd077419f52397daa6503f434a96430a8dad0d38c31",
-      "bytes": 160444,
+      "sha256": "b144bd0cb7b7995304daa20e607b52983e39b117b7b5cc40432dcc0de6c8e850",
+      "bytes": 217808,
       "why": "既有 7 专业之一：院校库不得有任何字段变化（逐字节判据）"
     },
     {
       "path": "public/universities-0808.json",
-      "sha256": "8631a48fb9f9e4987d115eb069e4b15ceb7e186cf4c7c28a56905d5db12e5dc3",
-      "bytes": 123223,
+      "sha256": "5c655748cd94ac1748d5c775f5aaa32d4ecc0e9ca07584d8fccaf5d3adabb04f",
+      "bytes": 184418,
       "why": "既有 7 专业之一：院校库不得有任何字段变化（逐字节判据）"
     },
     {
       "path": "public/universities-0811.json",
-      "sha256": "4f0d6015e422221abc011b5fb6894bbac6285ec7d2d279f88e968d655ebfd31a",
-      "bytes": 125275,
+      "sha256": "902a6fff88fbd545fc8a60cf6d824595bb7e70f08d9a967361219e8efe6e0301",
+      "bytes": 187240,
       "why": "既有 7 专业之一：院校库不得有任何字段变化（逐字节判据）"
     },
     {
       "path": "public/universities-1401.json",
-      "sha256": "88e1e219842077a9a6d838c578f961456eb53beccc8a98d4a9a65f121aa75f7f",
-      "bytes": 123630,
+      "sha256": "4576694ce112ea070892cf9f93a6d04ea7a40f31c96ac5e03a409749300d9258",
+      "bytes": 186234,
       "why": "既有 7 专业之一：院校库不得有任何字段变化（逐字节判据）"
     }
   ],

@@ -1,0 +1,542 @@
+{
+  "disciplines": {
+    "1405": {
+      "name": "智能科学与技术",
+      "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/1405",
+      "schools": [
+        {
+          "school": "清华大学",
+          "hash": "d02e931dffad1c351b5aad02b7c5820e9bffe106bb0ffa976d1745135c1c9b19"
+        },
+        {
+          "school": "北京大学",
+          "hash": "07190cdd07c504f617c930b4f52a95621e1d02ad5e1c742c5875cb843d054621"
+        },
+        {
+          "school": "北京理工大学",
+          "hash": "918abc6b5c281b437a6b07196771d958c0110e7a63f8b27851b280ec4173f8ad"
+        },
+        {
+          "school": "北京邮电大学",
+          "hash": "7bab6c3c541b8970c4051b2f6e73d4c9d6f5236a1f7e512354bfac96d8c409fa"
+        },
+        {
+          "school": "中国科学技术大学",
+          "hash": "b6663bdf7c33b8cea4bfb396aef0cad08a377c2d7629a25bfea3b49640b7f639"
+        },
+        {
+          "school": "湖南大学",
+          "hash": "5a9464d320eabde6739337fb7af528e098a93a4c70a0303facec53ce5457908d"
+        },
+        {
+          "school": "西安电子科技大学",
+          "hash": "5e03d59f8b2be970f295cded9c915dc0a0e88abaf1613272ede0a45673e90ef4"
+        },
+        {
+          "school": "四川大学",
+          "hash": "df63864294011be547dd456de9ef0bd811a4a9355dc2a0a982f423ca8c7cd917"
+        },
+        {
+          "school": "同济大学",
+          "hash": "be6d8863580d32594ed6576a21d39d4035c02a2210477510fac74f5493139334"
+        },
+        {
+          "school": "哈尔滨工业大学",
+          "hash": "737208a4d76fb06d2bf7142507e36da8c239d8cde1e6802b53aaf55492f9cdae"
+        },
+        {
+          "school": "华中科技大学",
+          "hash": "5cdcbe373641b2dcaa44185cc1fa65396931bdd6ec9df75de1216085a6f33e41"
+        },
+        {
+          "school": "中南大学",
+          "hash": "ee13f33860dc5975b584a9ee38af3d4ceb9dae9ddd992f7bb4b4dfe5e84ad02f"
+        },
+        {
+          "school": "东南大学",
+          "hash": "8ed00fd1ca2cb9d853200cb25bd2d244e662750d2cc92014280d38182a29e68f"
+        },
+        {
+          "school": "深圳大学",
+          "hash": "5059bfbcedade2c0c396939436196a8b0bfe401d8b7a0e8b27c12448e301519b"
+        },
+        {
+          "school": "重庆邮电大学",
+          "hash": "704292f0dc764bcfc63da58fe4a719e701aa7702f9aea38f74fa2e762b82c041"
+        },
+        {
+          "school": "复旦大学",
+          "hash": "c1b913fd93699da4f191dace005b13ff8b7f64056dad858fe38f92e75687d908"
+        },
+        {
+          "school": "武汉大学",
+          "hash": "7ffecc6517c45988a922dfa9d526fcf0191eecf8b9e839c3daa70a58bf89056b"
+        },
+        {
+          "school": "华南理工大学",
+          "hash": "4d0298cb3f2d2a32bb1c4b40aa2d6da2398879c0b78f50529cf2cb58dadec256"
+        },
+        {
+          "school": "天津大学",
+          "hash": "7d8684b2a8155b6f46702ed8524f952b5bf507aa6c89f1b9050eaf72d42d1f09"
+        },
+        {
+          "school": "大连理工大学",
+          "hash": "43016ebd55b22d9ada12aef9e39cd55b18ea0a579489b298d3a2b8eb6cd52ef3"
+        },
+        {
+          "school": "安徽大学",
+          "hash": "1ae7216c719358008b0b4e3c46a7f0eb7e86dffc5c457769ea4cc497b214dc66"
+        },
+        {
+          "school": "齐鲁工业大学",
+          "hash": "97c8dc86bdb57d42fe8506067b51bab9745321d9be9fc4e4252b5b16585ad293"
+        },
+        {
+          "school": "上海交通大学",
+          "hash": "4f1fc3b54955ed8778237e21f344d05965e7574e2714fe35fe8d739aa51a62ed"
+        },
+        {
+          "school": "东北大学",
+          "hash": "866e719015b2e7f038f411305c20e74a541255e5372c3daba1d2cb3f991cf0d2"
+        },
+        {
+          "school": "南京理工大学",
+          "hash": "aedde0ccee7d2f85c20fe2ed57f85ca7438a9a1e3ca42cfdfa616815d75725c9"
+        }
+      ]
+    },
+    "0809": {
+      "name": "电子科学与技术",
+      "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0809",
+      "schools": [
+        {
+          "school": "电子科技大学",
+          "hash": "d33c027da8a409ab59d0a2fa2767af146beb2edfc1671f61893303fca0c704ef"
+        },
+        {
+          "school": "西安电子科技大学",
+          "hash": "99f27e61bfb2f1262cfb78c5cbacc700c2d9768a3d6cb95a47c99919e5d9474a"
+        },
+        {
+          "school": "东南大学",
+          "hash": "6d4d73bfa83b2b441aba24cd1fbb84851ffbd61f3ea6636e7fd078a8cafdad24"
+        },
+        {
+          "school": "清华大学",
+          "hash": "9d89b89000f878d6c4f262c2972282932c904dc845132d6db7207dfceeb772d3"
+        },
+        {
+          "school": "复旦大学",
+          "hash": "4ac2c8139d6ce21b784dbbd677db8275654bea7fb05b027c6b16fd0e19708e1f"
+        },
+        {
+          "school": "北京大学",
+          "hash": "18dbbfb43622faca48be74c31a4f1ae133f76b722603481ca4769b489f37add5"
+        },
+        {
+          "school": "北京航空航天大学",
+          "hash": "7b2a0c542816d8e99327821929d8a654de076dea8b2201ccde21851634fda4d1"
+        },
+        {
+          "school": "北京邮电大学",
+          "hash": "1396007d30f3ce84b1aaaae82e78468a0c97fdb07d5d32e241115eb19e2bd3a6"
+        },
+        {
+          "school": "上海交通大学",
+          "hash": "45c98316b1b980e0e97df85649bfe42bdc82237e7181d31cfaffb8e392a6bdef"
+        },
+        {
+          "school": "南京大学",
+          "hash": "21bddd9ed2ffbd46166d90dc7734d79b69615609a94939fe7e080c65c4128b75"
+        },
+        {
+          "school": "浙江大学",
+          "hash": "365c6670d388e97ca5c1993c603739a6b2becf52480d976feb69aea70ded2974"
+        },
+        {
+          "school": "西安交通大学",
+          "hash": "214ac63fbccae62983aebc8cbd143adae621bb8134b0af1a502abdaca0265059"
+        },
+        {
+          "school": "吉林大学",
+          "hash": "514ebf7cb9229afa80c879f4377a87db41c4dee795adeba165c729337c58fbe6"
+        },
+        {
+          "school": "北京理工大学",
+          "hash": "5636b8bc87cca7c6f206ea50b16028f29e9ad099de32f46295b07ea7aeffe51e"
+        },
+        {
+          "school": "华中科技大学",
+          "hash": "f78606f825eaffa4149284a8a680bf6907df273deb5f3f5d5e3f9399c34207d1"
+        },
+        {
+          "school": "南京邮电大学",
+          "hash": "ef9f7ac7381369b90702f22e0948b84b89503940ed8a4dc91fba92c98ca9b459"
+        },
+        {
+          "school": "厦门大学",
+          "hash": "c6a9e6db067e051b4db0374841a9ef547abbb19c028ce913fb1e69d0412225d5"
+        },
+        {
+          "school": "杭州电子科技大学",
+          "hash": "e3257395c1acfcb8b78ce87c7011f35328b8b984a39f03a4243600b50527c7c7"
+        },
+        {
+          "school": "南京理工大学",
+          "hash": "e1c8da801090316596f0b6a8c33aaa1993a706423541a691a6ce01545eac3436"
+        },
+        {
+          "school": "中山大学",
+          "hash": "b1d5e1ddf9e5c7c73d6ae9146c953f1c1db7e950fade460b9dedd1bcc1ba0c26"
+        },
+        {
+          "school": "西北工业大学",
+          "hash": "14369fb2370e8b408594e7e0af5c049ec80c92d24c65a0c2cc6390933d9efb7f"
+        },
+        {
+          "school": "武汉大学",
+          "hash": "632c41057d1737845ecbc7bfe1197e38adb1ae1af1966c93287abdf932c5bb68"
+        },
+        {
+          "school": "中国科学技术大学",
+          "hash": "3450664cc33ece06cbeb179fb1ff659a1cbf0439f7a3504fd9f6da68368bdbb1"
+        },
+        {
+          "school": "天津大学",
+          "hash": "f7ce8de327cda44d55b98774743773fb165a14aaccebb54fc9112a4688860e38"
+        },
+        {
+          "school": "湖南大学",
+          "hash": "5773dd78887214b22c04c68a14a541e3f9bf7f6715871c4b6da4ae6a0ee3c8d1"
+        },
+        {
+          "school": "南方科技大学",
+          "hash": "a50e29673fa1939d2c7b7d75ce5de1833c597912ec03db20483e852ea7959976"
+        },
+        {
+          "school": "华南理工大学",
+          "hash": "b60806ee3298edacfb11ce1eafdf2a51f7563576d2464d12669a0fd948ef83f3"
+        },
+        {
+          "school": "福州大学",
+          "hash": "0a3d67ecfcc78762a4abe2b63de369d2f788e7b0b8edde21d5df3eff13703943"
+        },
+        {
+          "school": "山东大学",
+          "hash": "6e60221d54516b62a875bb651391f66171525384d10abfeb11777b4c923422cc"
+        }
+      ]
+    },
+    "0805": {
+      "name": "材料科学与工程",
+      "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0805",
+      "schools": [
+        {
+          "school": "西北工业大学",
+          "hash": "aaca94c0750463ca9a6ce6e70fa185f117132ebb2bb239d60ab0351d7870ad16"
+        },
+        {
+          "school": "北京科技大学",
+          "hash": "5c633d9d1ec95a9fe3bbd6cbc496b5c1248180e3837f710c80dd7c2fdd3a73ed"
+        },
+        {
+          "school": "上海交通大学",
+          "hash": "42fcd9d344c339bcb2a73d03e9bdb212826eded58e21318b443b174247e58b4a"
+        },
+        {
+          "school": "武汉理工大学",
+          "hash": "f3854ece6e1bced917803edad5776a3a17d3040fe619b24bb438b7027d47e1eb"
+        },
+        {
+          "school": "清华大学",
+          "hash": "53d6d92e1423e3de46bd497a7284b70d74350977e0fd44cc35c40bd930508484"
+        },
+        {
+          "school": "哈尔滨工业大学",
+          "hash": "b0e973fd5ae646fe410247112678862c2dfabd8a4108ba9392cd489e1b8d4fd0"
+        },
+        {
+          "school": "浙江大学",
+          "hash": "cd9c08ad50a1e276f809ac8a3c36c6b6284c3b41c43d1f005bea085a9b4df520"
+        },
+        {
+          "school": "西安交通大学",
+          "hash": "cab5ae595eb694b90dcb178964048dbfa0330ba74a92b161da84e5e5599b007f"
+        },
+        {
+          "school": "四川大学",
+          "hash": "a90e701e5cdc4fc85894881c93ff7d9041ac50e74af456a6fc46118af339cec8"
+        },
+        {
+          "school": "北京航空航天大学",
+          "hash": "1a24bf2a4b33aca381ffdd98a3aac00acf9a8a81687dd703f750d125d440a7e0"
+        },
+        {
+          "school": "华中科技大学",
+          "hash": "5cdcbe373641b2dcaa44185cc1fa65396931bdd6ec9df75de1216085a6f33e41"
+        },
+        {
+          "school": "华南理工大学",
+          "hash": "fac60c578371ef667444a9d699a3b06827d9a1c85418015942e2aa02042284e6"
+        },
+        {
+          "school": "天津大学",
+          "hash": "fe5f8066a3ce3f67254b2345c5ffeae95f913d73f4ca37f10ed44985d83e38a2"
+        },
+        {
+          "school": "中南大学",
+          "hash": "c7e529abf45e5c7d17c92e4d336e65617f33d6cf08634d0bc6d7c75411760ade"
+        },
+        {
+          "school": "北京理工大学",
+          "hash": "98a6a60e8793f8f3fc0c4920a236e3b8866d0053cab934b667afaf55c0735f8f"
+        },
+        {
+          "school": "复旦大学",
+          "hash": "c1b913fd93699da4f191dace005b13ff8b7f64056dad858fe38f92e75687d908"
+        },
+        {
+          "school": "中国科学技术大学",
+          "hash": "400108436806d8157353a4fbd8e8ce2e240e8a09f0ab050074b0930653b11b20"
+        },
+        {
+          "school": "山东大学",
+          "hash": "ad486d3ec6e133d68cfb07c9581832b0a5be33a000419a30385c2d69612e22fa"
+        },
+        {
+          "school": "北京大学",
+          "hash": "d1cd9599d491d65408db93226d9ec45bcf4f458763f0dbc86c0f68b3a9b3fa12"
+        },
+        {
+          "school": "南京大学",
+          "hash": "d518c5f708387eb8e99636ba9b253b9ac81bb78c1ccd854a80f10929e08dadf7"
+        },
+        {
+          "school": "南京理工大学",
+          "hash": "4b305159ccd70169d42f096cb5a296f65591a8ea7ba19df317c8a586b3a53f3f"
+        },
+        {
+          "school": "东南大学",
+          "hash": "9ce78474d2dc3af366971b688f3f5cc7ea2165e9b725460efa9be6ed96365ef3"
+        },
+        {
+          "school": "东北大学",
+          "hash": "fa802aadd3235f02f60e52c2a6c7ec5d822fcc94d032ead71567da04850e4c5a"
+        },
+        {
+          "school": "北京工业大学",
+          "hash": "9cbb0bf8abaf749cd12050d1e3bb80855788870670050026df9ba7cd32fdb121"
+        },
+        {
+          "school": "燕山大学",
+          "hash": "4adb762257b93a0ffbd81c591e23da8a943864ff4a412b1dc8d9ccf26be53c3e"
+        }
+      ]
+    },
+    "0835": {
+      "name": "软件工程",
+      "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0835",
+      "schools": [
+        {
+          "school": "华东师范大学",
+          "hash": "9570a4d56198f60070929548e2abf59197cd5d1a0bcd68c73a3f7eacaa197073"
+        },
+        {
+          "school": "北京航空航天大学",
+          "hash": "e6cbeddd45faad1e3674bedd98f9feb8d18a168e7f3ecdd620e618fda5ad7010"
+        },
+        {
+          "school": "清华大学",
+          "hash": "d8f8704f3fe6c00ecb0874459537dd97d90bb8f146bc52604d84800af46759c0"
+        },
+        {
+          "school": "山东大学",
+          "hash": "c04a65620d52619b8147e977cf54f269bbfc8c26e7bd80037595854c258f2f7c"
+        },
+        {
+          "school": "电子科技大学",
+          "hash": "6a6b6f2f16bbcc5ca1adb454e8c33245f97b47dc8cb98463a627bb1e0b17d690"
+        },
+        {
+          "school": "大连理工大学",
+          "hash": "bee627486dc74b18fc6449f2da010c41033ab042ac4e7c80e9d47f6364c76654"
+        },
+        {
+          "school": "哈尔滨工业大学",
+          "hash": "ebde362a07e564e2d467b27dd41b20124169f9727c1e822ffc912dde4be571e2"
+        },
+        {
+          "school": "北京大学",
+          "hash": "0345493890a48159b948acbad3e6871e339796c219fcdec3c47eca0815296dd9"
+        },
+        {
+          "school": "浙江大学",
+          "hash": "fc79a4e13d9a567519664d27bb30a14784c657f447b8dc0f23b17f73736e2481"
+        },
+        {
+          "school": "贵州大学",
+          "hash": "3357af590c0c375df10dcdc3a336c5953fa7892ef622afd0edfb74ffb54708c1"
+        },
+        {
+          "school": "重庆大学",
+          "hash": "de5840b028efec8942395e3d5954e0487bbbf1541f728bafbbc4e487bac4721c"
+        },
+        {
+          "school": "南京大学",
+          "hash": "a75be7c47263c0a67192aa58e73e06ba56f884c9e607363cfc17460f3b7cfa56"
+        },
+        {
+          "school": "西北工业大学",
+          "hash": "c7095d0ada898e175c4095aae0d0e75050668e42a7df711721d6c034beda517b"
+        },
+        {
+          "school": "天津大学",
+          "hash": "c98d78d3b7200757088f260909f930f52bddde7b2aa2521206c7b17df91a60c9"
+        },
+        {
+          "school": "南京航空航天大学",
+          "hash": "de7ab0cb2f5124d63ce62f006f046eb0001e35089184052adb0fac46178e662a"
+        },
+        {
+          "school": "四川大学",
+          "hash": "1db2c1b50aaf90b9cf8d3b4c5be1494b2f721aa23bc7c2412f2a4623314b5333"
+        },
+        {
+          "school": "东北大学",
+          "hash": "113b1589148246009c1b602218df092f26c2709da3820470077f743b5729986e"
+        },
+        {
+          "school": "江南大学",
+          "hash": "acc941c379831302af9a297a0131565a66670380fa0758b1f6230aeaa7fe8641"
+        },
+        {
+          "school": "西安电子科技大学",
+          "hash": "5f589ea1289ac5069de2286d1924527f58bf303c4ea183b8932038c96cd97d39"
+        },
+        {
+          "school": "中山大学",
+          "hash": "d48f6b727d273e907f3086187fce6c548af3a049a44edc313e9314d24919c901"
+        },
+        {
+          "school": "武汉大学",
+          "hash": "25c028637fa02f51ff06e8dadfa90fa1e68af2f4fc645b1fc486729bce2ce75e"
+        },
+        {
+          "school": "北京邮电大学",
+          "hash": "47ade51b80a7d736d9cbcf550b9f388d0c280ec084b9507c18a6a74081f5e7b4"
+        },
+        {
+          "school": "北京工业大学",
+          "hash": "8bea4b99da4f47a2f9e7c997cdfce6656ac59e2d755200bd0c44f934adba987b"
+        },
+        {
+          "school": "同济大学",
+          "hash": "900fb48ad363d3e7235320eba2ea2f845d8f04fb86a595cf2c38177fa783f824"
+        },
+        {
+          "school": "北京交通大学",
+          "hash": "51ef1bfab8d507fc759a1d0d71d5999d3c79c4c013947e5c1f2e5d97c592d15c"
+        },
+        {
+          "school": "山东建筑大学",
+          "hash": "5d12e88942e1590d197b1fc9608b8c2076daf7af3e5768e7b04d9d0d14295eab"
+        }
+      ]
+    },
+    "0803": {
+      "name": "光学工程",
+      "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0803",
+      "schools": [
+        {
+          "school": "华中科技大学",
+          "hash": "edac19032d7a9f52670989bc8c5fbf6a06908189fb56570500d1b5db44c16a09"
+        },
+        {
+          "school": "浙江大学",
+          "hash": "fbf660213b57ed544e4aaf5a19b8866f6fe36d024007a177987d3080f430b7c9"
+        },
+        {
+          "school": "南开大学",
+          "hash": "98e21468544590d758988a53db7f569687a628e5aa941d49dc6ae47f0f87959a"
+        },
+        {
+          "school": "北京理工大学",
+          "hash": "53c1c822b7774da4c50ae1fa6a38036ddc551d992a46f1207537da78d08958bf"
+        },
+        {
+          "school": "清华大学",
+          "hash": "53d6d92e1423e3de46bd497a7284b70d74350977e0fd44cc35c40bd930508484"
+        },
+        {
+          "school": "深圳大学",
+          "hash": "b75222e04f95d5bd46e7a4d68a9c61ebd42410cba5800669e5f449af577fb6bf"
+        },
+        {
+          "school": "北京航空航天大学",
+          "hash": "e300301de89436f90dafb5ce315128d96944bf386e661654e908d651c5ff4f2c"
+        },
+        {
+          "school": "天津大学",
+          "hash": "14a9f613f7c702f7db7a3ff59c53e3c965954fb64ae0f4ab1725de52fd7b420b"
+        },
+        {
+          "school": "电子科技大学",
+          "hash": "67c7ed039a3b697c1d08d41e9cf8b4a8b3fb2bcd981fb6edb52fd5ddc207eb2f"
+        },
+        {
+          "school": "哈尔滨工业大学",
+          "hash": "57cd9453b07f63019b72568b22064c94d7628ab82719ece68a42d766f0d871ee"
+        },
+        {
+          "school": "南京理工大学",
+          "hash": "637b7ebaf6401c46a994a9dd61344242e055992f56fbbbc5d3227da75199dcf4"
+        },
+        {
+          "school": "暨南大学",
+          "hash": "2172fda897d95ca95853aeb43e9e3b9d1d0317d857e2f9ba0158b57419bd4467"
+        },
+        {
+          "school": "南京大学",
+          "hash": "240aa5a936cba8dd26f2512edb1380760b22f38a81642d1d5eb72752946e2111"
+        },
+        {
+          "school": "中国科学技术大学",
+          "hash": "400108436806d8157353a4fbd8e8ce2e240e8a09f0ab050074b0930653b11b20"
+        },
+        {
+          "school": "中山大学",
+          "hash": "b1d5e1ddf9e5c7c73d6ae9146c953f1c1db7e950fade460b9dedd1bcc1ba0c26"
+        },
+        {
+          "school": "复旦大学",
+          "hash": "ffeaa002198e6551c1d70978f807b246d27efdf7bd69a16bce633ac3f63db99c"
+        },
+        {
+          "school": "北京工业大学",
+          "hash": "c86862b5db064ae44267b84441ba70a80ccae2407e49faa66cb9c9f4e2df8caf"
+        },
+        {
+          "school": "南京工业大学",
+          "hash": "4d777a4658a38a94f80ba5f8bf650eb559985151a42456d90d2be46cbeb3776c"
+        },
+        {
+          "school": "西北工业大学",
+          "hash": "0bcccb754db43a141cf1032606387f3602b69304e2bb880c755360f84e0f7ac1"
+        },
+        {
+          "school": "重庆大学",
+          "hash": "77c1b6a80d5158694bff721c09883003f6f459411f79e03254180276cb378101"
+        },
+        {
+          "school": "哈尔滨工程大学",
+          "hash": "413c169b275503b160c78e811f7ff74318b13ab3664c155394730821e32a6129"
+        },
+        {
+          "school": "北京交通大学",
+          "hash": "b623b9eeb20756a5061d64235e0998994311eac07369bee8d425615088c97cc0"
+        }
+      ]
+    }
+  }
+}

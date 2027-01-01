@@ -7,7 +7,7 @@
  * 不存正文/HTML，只存标题、摘要与可回源的外链。
  */
 import type { FieldDirection, FrontierUpdate, FrontierUpdateDataset } from '../types'
-import { validateFrontierDataset, formatFrontierIssues } from './frontierUpdates'
+import { belongsToDiscipline, validateFrontierDataset, formatFrontierIssues } from './frontierUpdates'
 
 export const FRONTIER_FEED_SCHEMA_VERSION = 1
 export const FRONTIER_INTERVAL_OPTIONS = [6, 12, 24, 72] as const
@@ -55,6 +55,8 @@ export interface FrontierOnlineState {
 export type AppUpdateStatus = 'idle' | 'checking' | 'up-to-date' | 'available' | 'downloading' | 'downloaded' | 'error'
 
 export interface AppUpdateState {
+  canRecover?: boolean
+  retryAt?: number
   status: AppUpdateStatus
   currentVersion: string
   latestVersion: string | null
@@ -209,7 +211,7 @@ export function validateFrontierFeed(input: unknown, allowedCodes: readonly stri
 /** 按当前在线数据包取本专业方向；没有该专业时返回 null，让调用方回退本地快照。 */
 export function directionsFromFeed(feed: FrontierFeed | null, code: string): FieldDirection[] | null {
   const list = feed?.directions?.[code]
-  return Array.isArray(list) ? list : null
+  return Array.isArray(list) && list.length > 0 ? list : null
 }
 
 export interface FrontierUpdateBundle {
@@ -221,7 +223,12 @@ export function localFrontierBundle(data: FrontierUpdateDataset): FrontierUpdate
   return { updates: data.items, edition: data.edition }
 }
 
-export function feedFrontierBundle(feed: FrontierFeed | null, fallback: FrontierUpdateBundle): FrontierUpdateBundle {
-  if (!feed) return fallback
+/** 部分专业缺报时只回退该专业，不能让其他专业的新批次清掉已有数据。 */
+export function feedFrontierBundle(
+  feed: FrontierFeed | null,
+  fallback: FrontierUpdateBundle,
+  code?: string
+): FrontierUpdateBundle {
+  if (!feed || (code && !feed.updates.items.some(item => belongsToDiscipline(item, code)))) return fallback
   return { updates: feed.updates.items, edition: feed.updates.edition }
 }

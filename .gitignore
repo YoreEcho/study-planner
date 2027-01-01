@@ -57,3 +57,7 @@ docs/survey-bcmr-2026.json
 .workbuddy/
 docs/evidence/
 docs/*.png
+
+# Local Windows update recovery review builds
+/recovery-build-*/
+/release-recovery/

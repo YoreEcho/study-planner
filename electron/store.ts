@@ -6,6 +6,7 @@
  * - V2：settings.theme 主题字段（读取逐字段兜底）；favorites.json 格言收藏（原子写）
  */
 import fs from 'node:fs'
+import { createHash } from 'node:crypto'
 import path from 'node:path'
 import { app } from 'electron'
 import type {
@@ -39,11 +40,17 @@ import type {
 import { isValidDateStr } from '../src/lib/dateUtils'
 import { normalizePhotoIndex } from '../src/lib/photoIndex'
 import { FALLBACK_BRAND } from '../src/lib/brand'
+import { applyBrandOverride } from '../src/lib/brandOverride'
 import { composeHolidaySnapshot, normalizeHolidayFile } from '../src/lib/holiday'
 import { readUiPrefs } from './uiPrefs'
 import { termWeekBounds } from '../src/lib/termWeek'
 import { buildIdCandidate, ensureUniqueId, isValidUniversityId } from '../src/lib/universityId'
 import { shouldUpgradeLibrary } from '../src/lib/universityRevision'
+import {
+  invalidateFieldDeclarations,
+  reconcileFieldStatusOnWrite,
+  trackedFieldValuesEqual,
+} from '../src/lib/universityFieldMutations'
 import {
   DEFAULT_DISCIPLINE_CODE,
   findDiscipline,
@@ -309,6 +316,32 @@ function normalizeUniversityArrayFields(u: University): University {
 }
 
 /** 院校库归一化：剔除结构非法的条目，保证 universities 一定是数组 */
+// A newer bundled revision can replace built-in fields, including edits made
+// outside the UI. Keep the exact local bytes first, without replacing a backup.
+function preserveLibraryBeforeUpgrade(file: string, expected: UniversityLibrary): boolean {
+  try {
+    const stat = fs.lstatSync(file)
+    if (!stat.isFile() || stat.nlink !== 1) return false
+    const original = fs.readFileSync(file)
+    const parsed = JSON.parse(original.toString('utf8'))
+    if (!Array.isArray(parsed.universities) || parsed.universities.length !== expected.universities.length ||
+        JSON.stringify(normalizeLibrary(parsed)) !== JSON.stringify(expected)) return false
+    const backup = file + '.before-seed-' + createHash('sha256').update(original).digest('hex') + '.bak'
+    if (!fs.existsSync(backup)) {
+      const fd = fs.openSync(backup, 'wx', 0o600)
+      try {
+        fs.writeFileSync(fd, original)
+        fs.fsyncSync(fd)
+      } finally { fs.closeSync(fd) }
+    }
+    const saved = fs.lstatSync(backup)
+    return saved.isFile() && saved.nlink === 1 && saved.size === original.length &&
+      fs.readFileSync(backup).equals(original) && fs.readFileSync(file).equals(original)
+  } catch {
+    return false
+  }
+}
+
 function normalizeLibrary(raw: unknown): UniversityLibrary {
   const obj = (raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {}) as Partial<UniversityLibrary>
   const list = Array.isArray(obj.universities) ? obj.universities : []
@@ -816,7 +849,18 @@ export class StoreService {
     if (new Set(previous.map(u => u.id)).size !== previous.length) return null
     if (!this.isLibraryOverwritableBySeed(previous, seedIds)) return null
 
-    const merged = mergeUserAddedUniversities(seed.universities, previous)
+    // Never discard a custom record to make room for a new built-in ID.
+    if (previous.some(u => u.userAdded === true && seedIds.has(u.id))) return null
+    const prior = new Map(previous.map(u => [u.id, u]))
+    const refreshed = seed.universities.map(u => {
+      const choice = prior.get(u.id)?.inRotation
+      return typeof choice === 'boolean' ? { ...u, inRotation: choice && !isBelowRotationGate(u) } : u
+    })
+    const merged = mergeUserAddedUniversities(refreshed, previous)
+    if (!preserveLibraryBeforeUpgrade(this.disciplineWritePath('universities', code), userLib)) {
+      console.warn('[uni] 院校库原件无法安全备份，已保留原库并暂停本次升级')
+      return null
+    }
     // 兜底色沿用用户库里既有的值（用户可能通过 uni:importFile 导入过自定义兜底色）
     const rotation = computeRotation(merged, userLib.rotation?.fallbackBrand)
     const next: UniversityLibrary = {
@@ -880,6 +924,33 @@ export class StoreService {
   ): void {
     const c = code ?? this.readCurrentDisciplineCode()
     const meta = this.readLibraryMeta(c)
+    const previousById = new Map(
+      (Array.isArray(meta.universities) ? meta.universities : [])
+        .filter((item) => item && typeof item.id === 'string')
+        .map((item) => [item.id, item] as const)
+    )
+    const source = Array.isArray(list) ? list : []
+    const brandOverrides = this.readBrandOverrides(c)
+    const safeList = source.map((item) => {
+      const previous = previousById.get(item.id)
+      if (!previous) return reconcileFieldStatusOnWrite(undefined, item)
+      // 设置页拿到的列表已套用品牌覆盖层，而内部写回（轮换/增删）拿的是库内原值。
+      // 两种来源中只要有一种与入参品牌一致，就视为用户未改品牌，避免整库回存时误失效。
+      const comparablePrevious = trackedFieldValuesEqual(previous, item, 'brand')
+        ? previous
+        : applyBrandOverride(previous, brandOverrides)
+      return reconcileFieldStatusOnWrite(comparablePrevious, item)
+    })
+    this.persistUniversityList(safeList, c, meta, rotationOverride)
+  }
+
+  /** 仅系统维护动作可绕过对账（例如人工配色覆盖后主动将品牌声明降级）。 */
+  private persistUniversityList(
+    list: University[],
+    c: string,
+    meta: UniversityLibrary,
+    rotationOverride?: NonNullable<UniversityLibrary['rotation']>
+  ): void {
     const next: UniversityLibrary = {
       ...meta,
       ...(rotationOverride ? { rotation: rotationOverride } : {}),
@@ -1105,6 +1176,7 @@ export class StoreService {
       secondary: override.secondary === undefined ? prev.secondary : override.secondary
     }
     const normalized = normalizeBrandOverrides(next)
+    this.invalidateBrandDeclarationIfChanged(c, id, current, normalized)
     writeJsonAtomic(this.disciplineWritePath('university-brand-overrides', c), normalized)
     return normalized
   }
@@ -1118,8 +1190,39 @@ export class StoreService {
     if (!(id in current)) return current
     const next: UniversityBrandOverrides = { ...current }
     delete next[id]
+    this.invalidateBrandDeclarationIfChanged(c, id, current, next)
     writeJsonAtomic(this.disciplineWritePath('university-brand-overrides', c), next)
     return next
+  }
+
+  /**
+   * 手填配色改变实际展示的品牌色时，原 brand 核验声明必须失效。
+   * 先落盘失效声明，再写覆盖层：即使第二步失败，也只会多重置一次核验状态，
+   * 不会留下「值已变、声明仍显示已核实」的窗口。
+   */
+  private invalidateBrandDeclarationIfChanged(
+    c: string,
+    id: string,
+    beforeOverrides: UniversityBrandOverrides,
+    afterOverrides: UniversityBrandOverrides
+  ): void {
+    const meta = this.readLibraryMeta(c)
+    const list = Array.isArray(meta.universities) ? meta.universities : []
+    const index = list.findIndex((item) => item && item.id === id)
+    if (index < 0) return
+    const before = applyBrandOverride(list[index], beforeOverrides).brand
+    const after = applyBrandOverride(list[index], afterOverrides).brand
+    const sameBrand =
+      (before?.primary ?? null) === (after?.primary ?? null) &&
+      (before?.secondary ?? null) === (after?.secondary ?? null) &&
+      (before?.tint ?? null) === (after?.tint ?? null) &&
+      (before?.deep ?? null) === (after?.deep ?? null)
+    if (sameBrand) return
+    const invalidated = list.map((item, i) =>
+      i === index ? invalidateFieldDeclarations(item, ['brand']) : item
+    )
+    // 绕过普通写入对账：对账保留旧状态，而这里必须将系统产生的 unchecked 落盘。
+    this.persistUniversityList(invalidated, c, meta)
   }
 
   // ===== V4：多专业（种子 disciplines.json + 当前选择 discipline.json + 证据库）=====

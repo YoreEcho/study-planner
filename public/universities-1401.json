@@ -1,8 +1,8 @@
 {
-  "version": "2026.10-1401 r10",
-  "updatedAt": "2026-12-27",
-  "libRevision": "10",
-  "revision": "2026.10 rev.1 — 2026-10-31：新增 1401 集成电路科学与工程（本科专业「集成电路科学与工程」）院校库，共 41 所。名单与档位由 fetch-new-disciplines.mjs 抓取三榜原始证据、derive-new-disciplines.mjs 按 N=80 名次线定档、build-new-library-skeletons.mjs 生成骨架后，由 assemble-new-libraries.mjs 合成。原始证据见 docs/evidence/raw-1401-*.json 与 docs/evidence/phase1-1401-n80.json。disciplineLevel 一律取自教育部第四轮学科评估官方名单，未做任何推断。档位（tier）由 public/discipline-rankings.json 运行时推导，本文件不写 tier。 【2026-12-23 身份字段补齐】补齐英文名 2 条（sustech、fzu）；补齐校训 1 条（ahu）；统一跨库口径 1 条（szu）；同批全库核校与口径见 docs/evidence/university-identity-audit-20261223.md。 【2026-12-23 官方英文校训补齐】全库 35 条新增 mottoEn 字段（位于 motto 之后）：按学校官方英文站/官方章程逐校核校，101 所唯一院校中 81 所填官方英文校训原文、20 所无官方英文校训或英译者留 null，逐校来源与理由见 docs/evidence/university-english-motto-20261223.md；libRevision +1、version rN 同步 +1，供老用户库走种子升级通道。\n【2026-12-25 字段三态】按 docs/evidence/university-english-motto-20261223.md 为全部记录的 mottoEn 写入 fieldStatus 三态声明（verified=非空官方式值 / officially_absent=核查未见刊载，均附 sourceUrl 与 checkedAt）；未改动 mottoEn 值；libRevision 3 → 4。\n【2026-12-26 优势方向核验】补齐 34 校，替换东南大学占位标签，35 校共 102 项，libRevision 4 → 5。\n【2026-12-27 校名与所在地核验】35 校逐条匹配教育部名单，校区补充资料见证据表。libRevision 5 → 6。\n【2026-12-27 官网链接核验】35 校逐项核对。libRevision 6 → 7。\n【2026-12-27 官网入口复核】更新可访问的校方或研招网入口，libRevision 7 → 8。\n【2026-12-27 官网入口复核】更新可访问的校方或研招网入口，libRevision 8 → 9。\n【2026-12-27 中文校训核验】逐校核验中文校训，补充有来源的校风或学风展示。libRevision 9 → 10。",
+  "version": "2026.10-1401 r22",
+  "updatedAt": "2026-12-30",
+  "libRevision": "22",
+  "revision": "2026.10 rev.1 — 2026-10-31：新增 1401 集成电路科学与工程（本科专业「集成电路科学与工程」）院校库，共 41 所。名单与档位由 fetch-new-disciplines.mjs 抓取三榜原始证据、derive-new-disciplines.mjs 按 N=80 名次线定档、build-new-library-skeletons.mjs 生成骨架后，由 assemble-new-libraries.mjs 合成。原始证据见 docs/evidence/raw-1401-*.json 与 docs/evidence/phase1-1401-n80.json。disciplineLevel 一律取自教育部第四轮学科评估官方名单，未做任何推断。档位（tier）由 public/discipline-rankings.json 运行时推导，本文件不写 tier。 【2026-12-23 身份字段补齐】补齐英文名 2 条（sustech、fzu）；补齐校训 1 条（ahu）；统一跨库口径 1 条（szu）；同批全库核校与口径见 docs/evidence/university-identity-audit-20261223.md。 【2026-12-23 官方英文校训补齐】全库 35 条新增 mottoEn 字段（位于 motto 之后）：按学校官方英文站/官方章程逐校核校，101 所唯一院校中 81 所填官方英文校训原文、20 所无官方英文校训或英译者留 null，逐校来源与理由见 docs/evidence/university-english-motto-20261223.md；libRevision +1、version rN 同步 +1，供老用户库走种子升级通道。\n【2026-12-25 字段三态】按 docs/evidence/university-english-motto-20261223.md 为全部记录的 mottoEn 写入 fieldStatus 三态声明（verified=非空官方式值 / officially_absent=核查未见刊载，均附 sourceUrl 与 checkedAt）；未改动 mottoEn 值；libRevision 3 → 4。\n【2026-12-26 优势方向核验】补齐 34 校，替换东南大学占位标签，35 校共 102 项，libRevision 4 → 5。\n【2026-12-27 校名与所在地核验】35 校逐条匹配教育部名单，校区补充资料见证据表。libRevision 5 → 6。\n【2026-12-27 官网链接核验】35 校逐项核对。libRevision 6 → 7。\n【2026-12-27 官网入口复核】更新可访问的校方或研招网入口，libRevision 7 → 8。\n【2026-12-27 官网入口复核】更新可访问的校方或研招网入口，libRevision 8 → 9。\n【2026-12-27 中文校训核验】逐校核验中文校训，补充有来源的校风或学风展示。libRevision 9 → 10。\n【2026-12-29 学科榜排序】同榜同名次及双无榜按评估、院校层次、旧池顺序排列，保留原成员和院校字段。\n【2026-12-29 英文校名】按校方英文官网核验 4 条现有校名并补录来源。\n【2026-12-29 英文校名官网页复核】核对 25 条现有校名并补录直连来源。\n【2026-12-29 英文校名原文复核】通过校方官方正文补核 5 条。\n【2026-12-29 英文校名补核】校方文档核验 1 条。\n【2026-12-29 P2 字段证据】登记校色待核实，登记第四轮学科评估不适用。\n【2026-12-29 第四轮原表复查】登记档位、公开范围或不适用理由。另核对本科专业榜。\n【2026-12-30 增强字段】复核主色来源，保留原配色。\n【2026-12-30 专业简介复核】按各校公开资料、第四轮评估和对应榜单修订 35 条。\n【2026-12-30 品牌色来源】核实 16 条学校视觉识别色来源说明。\n【2026-12-30 品牌色来源复核】核实 10 条学校视觉识别色来源说明。\n【2026-12-30 校级标识来源】核实 1 条学校视觉识别色来源说明。",
   "source": {
     "discipline": {
       "name": "教育部第四轮学科评估 · 1401 集成电路科学与工程",
@@ -19,28 +19,29 @@
       "note": "精确名次写入 qsRank；区间名次只写入 qsRankBand，qsRank 为 null；未参与/未上榜两者均为 null。"
     },
     "ruanke": {
-      "name": "软科中国大学专业排名 2026 · 集成电路科学与工程（本专业无 BCSR 学科榜，名次取自本科专业榜）",
+      "name": "软科中国大学专业排名 2026 · 微电子科学与工程（080704）",
       "publisher": "上海软科教育信息咨询有限公司",
       "url": "https://www.shanghairanking.cn/rankings/bcmr/2026",
       "publishedAt": "2026-06-15",
-      "note": "★ BCSR 2025 未发布交叉学科门类（14xx）榜单，本专业无软科学科排名数据。徽章上的名次取自 **BCMR2026 本科专业榜**（全国名次，2026），与其它专业的 BCSR 学科榜（2025）**口径不同**，请勿横向比较名次数值。BCMR 接口不提供百分位段字段，故本专业徽章无「· 前 X%」段。"
+      "note": "本科专业榜，不代表 1401 研究生学科排名。未列公开榜不显示名次。"
     }
   },
   "fieldNotes": {
-    "disciplineLevel": "第四轮 1401 集成电路科学与工程 官方档位，逐条取自教育部学位中心公布名单原文；未出现在官方名单中的院校一律置 null，不做推断。",
+    "disciplineLevel": "第四轮评估时尚未设置本学科。",
     "inRotation": "true = 参与主界面「每日轮播池」；false = 仅存在于院校库（军队院校与第四轮学科评估 C/C- 档院校一律 false，沿用既有四库口径）。",
     "qsRank": "QS 世界大学排名，降级为补充标签：仅当 qsRank 为数字且 <= 300 时才显示「QS #N」标签，否则不显示。",
     "motto": "正式中文校训及其核验状态见 docs/evidence/university-chinese-motto-20261227.md。schoolCulture 为另行标明的校风或学风。",
     "brand": "colorCalibrated 为 false 时 brand 四色依赖 identity；无 identity 者为 null，UI 应回退到中性兜底蓝 #2e5aac。",
     "brandFallback": "#2e5aac",
-    "ruanke": "软科排名（集成电路科学与工程）。rank = 全国名次；percentile = 层次百分位段；notRanked = true 表示该校未进入该榜。",
+    "ruanke": "本科专业榜，不代表 1401 研究生学科排名。未列公开榜不显示名次。",
     "ruankeDisplay": "展示规则：名次 + 百分位段同时显示，例如「软科第 3 · 前 3%」。",
     "tier": "档位由 public/discipline-rankings.json 在运行时按 rankingPolicy.tier 推导，本文件不写 tier 字段，避免与证据库产生第二处真值来源。core = BCMR2026 评级 A+（2 所）；standard = A（12 所，含跨口径并入的东南大学）；basic = 有评级但靠名次线入选（27 所）。",
     "contentGap": "35 校 strengths 均已核验。东南大学 intro 仍为占位文案。北京大学缺中文校训，20 校缺品牌主色。",
     "mottoEn": "官方英文校训原文，仅采信学校官方英文站/官方章程刊载的校级英文校训；无官方英文校训或无官方英译者为 null（不自行翻译、不采信第三方百科译法）。逐校核查来源 URL 与理由见 docs/evidence/university-english-motto-20261223.md；101 所唯一院校中 81 所有官方英文校训、20 所留空。",
     "strengths": "取自校方学科、学院、科研平台或师资研究资料，不代表官方评估排名。证据见 docs/evidence/university-strengths-1401-20261226.md",
     "location": "按教育部 2026 年全国普通高等学校名单核对，区级及异地校区信息另据学校公开资料。证据见 docs/evidence/university-location-20261227.md",
-    "links": "逐项核验记录见 docs/evidence/university-links-20261227.json"
+    "links": "逐项核验记录见 docs/evidence/university-links-20261227.json",
+    "intro": "专业简介逐项证据见 docs/evidence/v6-p2-intro-close-20261230.json；部分旧条目的数值复核见 v6-p2-intro-matches-20261230.json。"
   },
   "rotation": {
     "poolSize": 35,
@@ -146,9 +147,9 @@
         "tint": "#EDE1EE",
         "deep": "#3B0543"
       },
-      "colorSource": "学校视觉识别系统（清华紫），由需求方预先确认",
+      "colorSource": "《清华大学章程》规定校色为紫色和白色。应用当前紫色的具体数值待按视觉规范核对。",
       "colorCalibrated": true,
-      "intro": "清华大学位于北京，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 1。",
+      "intro": "清华大学与集成电路科学与工程有关的校方资料列出集成纳电子科学、集成电路设计与设计自动化、集成电路制造工程。软科 2026 年微电子科学与工程本科专业榜全国第 1 名。",
       "strengths": [
         "集成纳电子科学",
         "集成电路设计与设计自动化",
@@ -206,6 +207,41 @@
           "sourceUrl": "https://xsg.tsinghua.edu.cn/info/1005/1175.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.tsinghua.edu.cn/en/",
+          "checkedAt": "2026-12-29",
+          "note": "校方英文官网核对正式英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://www.moe.gov.cn/srcsite/A22/yjss_xwgl/xwgl_xwsy/202101/t20210113_509633.html",
+          "checkedAt": "2026-12-29",
+          "note": "1401 一级学科于 2020-12-30 获批设立，晚于第四轮评估，本库第四轮档位不适用。",
+          "notApplicable": true
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2026 本科专业榜 080704 微电子科学与工程，全国第 1 名。不代表 1401 研究生学科排名。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.ime.tsinghua.edu.cn/info/1059/1167.htm",
+          "checkedAt": "2026-12-30",
+          "note": "专业简介依据校方公开资料摘要。取证范围：学院学科方向页设置的三个二级学科。评估和名次引用见简介复核证据。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.tsinghua.edu.cn/info/1181/51525.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -226,9 +262,9 @@
         "tint": "#F8E3E4",
         "deep": "#740D11"
       },
-      "colorSource": "学校视觉识别系统（交大红），由需求方预先确认",
+      "colorSource": "上海交通大学视觉识别系统管理办法第七条列出红色（CMYK 20/100/100/0）。应用红色是现有显示取值。",
       "colorCalibrated": true,
-      "intro": "上海交通大学位于上海，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 2。",
+      "intro": "上海交通大学相关科研机构或团队的公开资料列出射频/高速集成电路、异质异构集成与先进封装、高性能信号处理与模拟芯片。软科 2026 年微电子科学与工程本科专业榜全国第 2 名。",
       "strengths": [
         "射频/高速集成电路",
         "异质异构集成与先进封装",
@@ -286,6 +322,41 @@
           "sourceUrl": "https://gk.sjtu.edu.cn/Assets/userfiles/sys_eb538c1c-65ff-4e82-8e6a-a1ef01127fed/files/20201110/20201110211001934.pdf#page=5",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.sjtu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://www.moe.gov.cn/srcsite/A22/yjss_xwgl/xwgl_xwsy/202101/t20210113_509633.html",
+          "checkedAt": "2026-12-29",
+          "note": "1401 一级学科于 2020-12-30 获批设立，晚于第四轮评估，本库第四轮档位不适用。",
+          "notApplicable": true
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2026 本科专业榜 080704 微电子科学与工程，全国第 2 名。不代表 1401 研究生学科排名。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://icisee.sjtu.edu.cn/xyjj.html",
+          "checkedAt": "2026-12-30",
+          "note": "专业简介依据校方公开资料摘要。取证范围：学院简介列举的研究团队优势领域。评估和名次引用见简介复核证据。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://vi.sjtu.edu.cn/index.php/articles/bulletin/16",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -306,9 +377,9 @@
         "tint": "#F8E3E4",
         "deep": "#7A0D12"
       },
-      "colorSource": "西安交通大学视觉形象识别系统 vi.xjtu.edu.cn「色彩规范」：校徽红色标准值 RGB(200,22,30)、蓝色标准值 RGB(0,78,151)、灰色标准值 RGB(220,220,221)。色值经百度百科「西安交通大学校徽」词条转录，未直接读取 VI 站色卡文件，且 tint/deep 为按主色推衍，故 colorCalibrated 记 false，建议人工按 VI 原件复核。",
+      "colorSource": "学校视觉识别系统《色彩规范》列出红、蓝、灰三种校徽标准色，依据场景选用。",
       "colorCalibrated": false,
-      "intro": "西安交通大学位于西安，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 3。",
+      "intro": "西安交通大学与集成电路科学与工程有关的校方资料列出数模混合信号集成电路设计、半导体新器件及集成技术、集成电路可测性设计。软科 2026 年微电子科学与工程本科专业榜全国第 3 名。",
       "strengths": [
         "数模混合信号集成电路设计",
         "半导体新器件及集成技术",
@@ -366,6 +437,41 @@
           "sourceUrl": "https://xxgk.xjtu.edu.cn/info/1079/7057.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.xjtu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://www.moe.gov.cn/srcsite/A22/yjss_xwgl/xwgl_xwsy/202101/t20210113_509633.html",
+          "checkedAt": "2026-12-29",
+          "note": "1401 一级学科于 2020-12-30 获批设立，晚于第四轮评估，本库第四轮档位不适用。",
+          "notApplicable": true
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2026 本科专业榜 080704 微电子科学与工程，全国第 3 名。不代表 1401 研究生学科排名。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://ele.xjtu.edu.cn/xygk1.htm",
+          "checkedAt": "2026-12-30",
+          "note": "专业简介依据校方公开资料摘要。取证范围：微电子学院概况所列研究内容。评估和名次引用见简介复核证据。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://vi.xjtu.edu.cn/jcbf/scgf.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -386,9 +492,9 @@
         "tint": null,
         "deep": null
       },
-      "colorSource": null,
+      "colorSource": "复旦章程列明标识系统主要色彩为复旦蓝（RGB 14/65/156）和复旦红（RGB 204/26/26）。",
       "colorCalibrated": false,
-      "intro": "复旦大学位于上海，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 4。",
+      "intro": "复旦大学与集成电路科学与工程有关的校方资料列出集成纳电子科学、集成电路材料与制造工艺、集成电路设计与设计自动化。软科 2026 年微电子科学与工程本科专业榜全国第 4 名。",
       "strengths": [
         "集成纳电子科学",
         "集成电路材料与制造工艺",
@@ -446,6 +552,41 @@
           "sourceUrl": "https://www.fudan.edu.cn/2019/0505/c831a96311/page.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.fudan.edu.cn/en/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://www.moe.gov.cn/srcsite/A22/yjss_xwgl/xwgl_xwsy/202101/t20210113_509633.html",
+          "checkedAt": "2026-12-29",
+          "note": "1401 一级学科于 2020-12-30 获批设立，晚于第四轮评估，本库第四轮档位不适用。",
+          "notApplicable": true
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2026 本科专业榜 080704 微电子科学与工程，全国第 4 名。不代表 1401 研究生学科排名。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://jwc.fudan.edu.cn/_upload/article/files/d4/56/707002a8413b8a3cc690244c1118/7ce2563d-ca6d-43a1-8bc6-9c7910041950.pdf#page=4",
+          "checkedAt": "2026-12-30",
+          "note": "专业简介依据校方公开资料摘要。取证范围：创新学院简介列出的前三个建设方向。评估和名次引用见简介复核证据。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://fudan.edu.cn/452/list.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -466,9 +607,9 @@
         "tint": "#F2E1E2",
         "deep": "#560406"
       },
-      "colorSource": "北京大学校徽主色调「北大红」，官方未公布标准色值，此处为通行的近似取值。",
+      "colorSource": "北京大学视觉识别手册同时列有网页用 #94070A 与 RGB 139/0/18。应用主色对应网页用值，两种媒介值分别记录。",
       "colorCalibrated": false,
-      "intro": "北京大学位于北京，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 5。",
+      "intro": "北京大学与集成电路科学与工程有关的校方资料列出集成微纳电子、集成电路设计、设计自动化与计算系统。软科 2026 年微电子科学与工程本科专业榜全国第 5 名。",
       "strengths": [
         "集成微纳电子",
         "集成电路设计",
@@ -526,6 +667,41 @@
           "sourceUrl": "https://www.xsg.pku.edu.cn/details/1563.html",
           "checkedAt": "2026-12-27",
           "note": "北大校史馆区分校风、学风和校训，明确北京大学实无校训。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://english.pku.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "校方英文官网核对正式英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://www.moe.gov.cn/srcsite/A22/yjss_xwgl/xwgl_xwsy/202101/t20210113_509633.html",
+          "checkedAt": "2026-12-29",
+          "note": "1401 一级学科于 2020-12-30 获批设立，晚于第四轮评估，本库第四轮档位不适用。",
+          "notApplicable": true
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2026 本科专业榜 080704 微电子科学与工程，全国第 5 名。不代表 1401 研究生学科排名。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://ic.pku.edu.cn/xygk/xyjj/",
+          "checkedAt": "2026-12-30",
+          "note": "专业简介依据校方公开资料摘要。取证范围：学院简介所列教学科研方向。评估和名次引用见简介复核证据。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://vim.pku.edu.cn/cjwt",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       },
       "schoolCulture": "校风：爱国、进步、民主、科学；学风：勤奋、严谨、求实、创新"
@@ -547,9 +723,9 @@
         "tint": "#E0ECFD",
         "deep": "#003889"
       },
-      "colorSource": "电子科技大学视觉形象识别系统（vi.uestc.edu.cn，需校园网访问）。成电蓝 PANTONE 2945C / CMYK C100 M70 Y0 K0，对应 rgb(0,96,237) = #0060ED。官方 VI 站校外 403，CMYK/PANTONE 取自公开转载，RGB 为 ICC 换算推算值。",
+      "colorSource": "学校章程第 21 页说明校徽中两个椭圆采用深蓝和橘红色。",
       "colorCalibrated": false,
-      "intro": "电子科技大学位于四川·成都，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 6。",
+      "intro": "电子科技大学与集成电路科学与工程相关的校方师资资料列出数字集成电路设计、射频集成电路设计、存算一体芯片设计。软科 2026 年微电子科学与工程本科专业榜全国第 6 名。",
       "strengths": [
         "数字集成电路设计",
         "射频集成电路设计",
@@ -607,86 +783,41 @@
           "sourceUrl": "https://newsdata.uestc.edu.cn/upload/attach/085e37947f2d5c017c5f758f8a960178.pdf#page=2",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
-        }
-      }
-    },
-    {
-      "id": "xidian",
-      "name": "西安电子科技大学",
-      "enName": "Xidian University",
-      "motto": "厚德、求真、砺学、笃行",
-      "mottoEn": "Value virtue, seek truth, embrace diligence and take action",
-      "location": "陕西·西安",
-      "inRotation": true,
-      "disciplineLevel": null,
-      "qsRank": null,
-      "qsRankBand": "851-900",
-      "brand": {
-        "primary": "#AF2125",
-        "secondary": "#004182",
-        "tint": "#F5E4E5",
-        "deep": "#661315"
-      },
-      "colorSource": "《西安电子科技大学章程》第一百零九条：学校标准色有西电红、西电蓝两种。西电红（CMYK C0 M100 Y100 K20，RGB R175 G33 B37，Pantone S88-1CVS）= #AF2125；西电蓝（CMYK C100 M70 Y0 K10，RGB R0 G65 B130，Pantone S197-1CVS）= #004182。章程两种并列无主次，此处以校徽主体色（红）为主色。",
-      "colorCalibrated": true,
-      "intro": "西安电子科技大学位于陕西·西安，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 7。",
-      "strengths": [
-        "模拟集成电路",
-        "硅基微系统",
-        "智能感知芯片"
-      ],
-      "links": [
-        {
-          "label": "学校官网",
-          "url": "https://www.xidian.edu.cn/"
         },
-        {
-          "label": "硕士研究生招生",
-          "url": "https://gr.xidian.edu.cn/yjsy/yjszs.htm"
-        }
-      ],
-      "notes": null,
-      "ruanke": {
-        "rank": 7,
-        "percentile": null,
-        "year": 2026
-      },
-      "fieldStatus": {
-        "mottoEn": {
+        "enName": {
           "state": "verified",
-          "sourceUrl": "https://en.xidian.edu.cn/About.htm",
-          "checkedAt": "2026-12-23",
-          "note": "官方英文站/章程刊载"
+          "sourceUrl": "https://en.uestc.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "校方英文官网核对正式英文校名。"
         },
-        "strengths": {
-          "state": "verified",
-          "sourceUrl": "https://jcdlyjy.xidian.edu.cn/yjygk/yjyjj.htm",
-          "checkedAt": "2026-12-26",
-          "note": "学院明确列出的两项优势方向及一项研究领域"
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
         },
-        "name": {
-          "state": "verified",
-          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
-          "checkedAt": "2026-12-27",
-          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2705号，学校标识码 4161010701，西安电子科技大学，所在地西安市。"
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://www.moe.gov.cn/srcsite/A22/yjss_xwgl/xwgl_xwsy/202101/t20210113_509633.html",
+          "checkedAt": "2026-12-29",
+          "note": "1401 一级学科于 2020-12-30 获批设立，晚于第四轮评估，本库第四轮档位不适用。",
+          "notApplicable": true
         },
-        "location": {
+        "ruanke": {
           "state": "verified",
-          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
-          "checkedAt": "2026-12-27",
-          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2705号，学校标识码 4161010701，西安电子科技大学，所在地西安市。"
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2026 本科专业榜 080704 微电子科学与工程，全国第 6 名。不代表 1401 研究生学科排名。"
         },
-        "links": {
+        "intro": {
           "state": "verified",
-          "sourceUrl": "https://www.xidian.edu.cn/",
-          "checkedAt": "2026-12-27",
-          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+          "sourceUrl": "https://yjsjy.uestc.edu.cn/gmis/jcsjgl/dsfc/dsgrjj/10754?yxsh=31",
+          "checkedAt": "2026-12-30",
+          "note": "专业简介依据校方公开资料摘要。取证范围：研招网集成电路科学与工程学院刘洋教授研究方向。评估和名次引用见简介复核证据。"
         },
-        "motto": {
+        "colorSource": {
           "state": "verified",
-          "sourceUrl": "https://www.xidian.edu.cn/xxgk/xxjj1.htm",
-          "checkedAt": "2026-12-27",
-          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+          "sourceUrl": "https://xxgkw.uestc.edu.cn/__local/A/23/FC/778741892D9413DA3A53590C170_C43C4EF6_A63B5.pdf#page=21",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -707,9 +838,9 @@
         "tint": "#E0ECF5",
         "deep": "#003861"
       },
-      "colorSource": "《北京航空航天大学章程》第七十八条：校徽基础色调为「北航蓝」CMYK C100 M60 Y0 K0。官方未公布 RGB，HEX #0060A8 为 ICC 换算推算值。",
+      "colorSource": "《北京航空航天大学章程》载校徽基础色调为北航蓝（CMYK 100/60/0/0）。应用 HEX 为近似值。",
       "colorCalibrated": false,
-      "intro": "北京航空航天大学位于北京，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 8。",
+      "intro": "北京航空航天大学与集成电路科学与工程有关的校方资料列出先进存储芯片、航空航天芯片、太赫兹与射频芯片。软科 2026 年微电子科学与工程本科专业榜全国第 8 名。",
       "strengths": [
         "先进存储芯片",
         "航空航天芯片",
@@ -767,6 +898,41 @@
           "sourceUrl": "https://buaa.edu.cn/info/1005/1003.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://ev.buaa.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://www.moe.gov.cn/srcsite/A22/yjss_xwgl/xwgl_xwsy/202101/t20210113_509633.html",
+          "checkedAt": "2026-12-29",
+          "note": "1401 一级学科于 2020-12-30 获批设立，晚于第四轮评估，本库第四轮档位不适用。",
+          "notApplicable": true
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2026 本科专业榜 080704 微电子科学与工程，全国第 8 名。不代表 1401 研究生学科排名。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://ic.buaa.edu.cn/xyjj/xyjs.htm",
+          "checkedAt": "2026-12-30",
+          "note": "专业简介依据校方公开资料摘要。取证范围：学院介绍所列特色研究方向。评估和名次引用见简介复核证据。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://news.buaa.edu.cn/info/1010/56580.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -787,9 +953,9 @@
         "tint": "#E0E8F1",
         "deep": "#00254F"
       },
-      "colorSource": "浙江大学视觉形象识别系统：标准色「求是蓝」RGB(0,63,136)=#003F88；主辅助色「创新红」RGB(176,31,36)=#B01F24（2015 年 9 月校务会审议通过）",
+      "colorSource": "浙江大学英文官网列出求是蓝 #003F88 和创新红 #B01F24。应用主色采用求是蓝。仅核对主色来源，其余界面配色未经校方确认。",
       "colorCalibrated": true,
-      "intro": "浙江大学位于浙江·杭州，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 9。",
+      "intro": "浙江大学与集成电路科学与工程有关的校方资料列出集成电路制造工程、集成电路设计与设计自动化、集成纳电子科学。软科 2026 年微电子科学与工程本科专业榜全国第 9 名。",
       "strengths": [
         "集成电路制造工程",
         "集成电路设计与设计自动化",
@@ -847,6 +1013,41 @@
           "sourceUrl": "https://www.zju.edu.cn/xx1/listm.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.zju.edu.cn/english/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://www.moe.gov.cn/srcsite/A22/yjss_xwgl/xwgl_xwsy/202101/t20210113_509633.html",
+          "checkedAt": "2026-12-29",
+          "note": "1401 一级学科于 2020-12-30 获批设立，晚于第四轮评估，本库第四轮档位不适用。",
+          "notApplicable": true
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2026 本科专业榜 080704 微电子科学与工程，全国第 9 名。不代表 1401 研究生学科排名。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.zju.edu.cn/english/mission_vision/list.htm",
+          "checkedAt": "2026-12-30",
+          "note": "只核实来源说明和主色映射，四色整体仍待核。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://ic.zju.edu.cn/2026/1116/c54532a3227931/page.htm",
+          "checkedAt": "2026-12-30",
+          "note": "专业简介依据校方公开资料摘要。取证范围：学院列出的三大研究方向。评估和名次引用见简介复核证据。"
         }
       }
     },
@@ -867,9 +1068,9 @@
         "tint": "#EDE4F5",
         "deep": "#2E005C"
       },
-      "colorSource": "南京大学党委宣传部《关于公布南京大学视觉形象规范化标准的通知》（xcb.nju.edu.cn）：标准色紫色 CMYK C50 M100 Y0 K40，辅助色含蓝色 C80 M50 Y0 K0。官方仅公布 CMYK，primary/secondary 为标准 CMYK→RGB 换算值，非官方 HEX；tint/deep 为按主色推衍，待人工复核。",
+      "colorSource": "南京大学党委宣传部视觉形象规范列出标准紫（CMYK 50/100/0/40）和辅助蓝（80/50/0/0）。应用 RGB 是近似取值。",
       "colorCalibrated": false,
-      "intro": "南京大学位于江苏·南京，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 10。",
+      "intro": "南京大学与集成电路科学与工程有关的校方资料列出器件与制造工艺、集成光电子、封装与系统集成。软科 2026 年微电子科学与工程本科专业榜全国第 10 名。",
       "strengths": [
         "器件与制造工艺",
         "集成光电子",
@@ -927,6 +1128,41 @@
           "sourceUrl": "https://dawww.nju.edu.cn/info/3061/69001.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.nju.edu.cn/en/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://www.moe.gov.cn/srcsite/A22/yjss_xwgl/xwgl_xwsy/202101/t20210113_509633.html",
+          "checkedAt": "2026-12-29",
+          "note": "1401 一级学科于 2020-12-30 获批设立，晚于第四轮评估，本库第四轮档位不适用。",
+          "notApplicable": true
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2026 本科专业榜 080704 微电子科学与工程，全国第 10 名。不代表 1401 研究生学科排名。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://hr.nju.edu.cn/d6/da/c6340a644826/page.htm",
+          "checkedAt": "2026-12-30",
+          "note": "专业简介依据校方公开资料摘要。取证范围：学校人力资源处学科介绍列出的第二、三、六项。评估和名次引用见简介复核证据。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://xcb.nju.edu.cn/__local/D/50/1E/041DD489FEF3C68ECC170F8AE4C_13B5824E_255A0.pdf",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -947,9 +1183,9 @@
         "tint": null,
         "deep": null
       },
-      "colorSource": null,
+      "colorSource": "学校新闻网介绍视觉标识规范升级，明确学校标准色为华科红和华科蓝。",
       "colorCalibrated": false,
-      "intro": "华中科技大学位于湖北·武汉，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 11。",
+      "intro": "华中科技大学相关培养或招生资料列出先进存储器、智能传感与微系统、集成电路设计及EDA。软科 2026 年微电子科学与工程本科专业榜全国第 11 名。",
       "strengths": [
         "先进存储器",
         "智能传感与微系统",
@@ -1007,6 +1243,41 @@
           "sourceUrl": "https://hust.edu.cn/xxgk/xxzc.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://english.hust.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://www.moe.gov.cn/srcsite/A22/yjss_xwgl/xwgl_xwsy/202101/t20210113_509633.html",
+          "checkedAt": "2026-12-29",
+          "note": "1401 一级学科于 2020-12-30 获批设立，晚于第四轮评估，本库第四轮档位不适用。",
+          "notApplicable": true
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2026 本科专业榜 080704 微电子科学与工程，全国第 11 名。不代表 1401 研究生学科排名。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://ic.hust.edu.cn/info/1242/5152.htm",
+          "checkedAt": "2026-12-30",
+          "note": "专业简介依据校方公开资料摘要。取证范围：学院夏令营通知列出的重点建设方向。评估和名次引用见简介复核证据。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://news.hust.edu.cn/info/1002/54091.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -1027,9 +1298,9 @@
         "tint": "#E0EBF5",
         "deep": "#00305E"
       },
-      "colorSource": "取自西北工业大学官网首页校名标识图 www.nwpu.edu.cn/images/logo2.png 逐像素实测主色 #0053A3（占比 85.3%），近似值；官方仅公布校徽标准色 CMYK（C100 M70，称「工大蓝」），未公布 HEX。",
+      "colorSource": "《西北工业大学章程》列出校旗采用学校标准色，原文列 C100 M70。应用 HEX 来源为既有标识取色，属于近似值。",
       "colorCalibrated": false,
-      "intro": "西北工业大学位于陕西·西安，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 12。",
+      "intro": "西北工业大学与集成电路科学与工程有关的校方资料列出集成电路设计与设计自动化、智能微传感器与集成电路、微纳电子材料与器件。软科 2026 年微电子科学与工程本科专业榜全国第 12 名。",
       "strengths": [
         "集成电路设计与设计自动化",
         "智能微传感器与集成电路",
@@ -1091,6 +1362,41 @@
           "sourceUrl": "https://xxgk.nwpu.edu.cn/info/1051/1951.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.nwpu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://www.moe.gov.cn/srcsite/A22/yjss_xwgl/xwgl_xwsy/202101/t20210113_509633.html",
+          "checkedAt": "2026-12-29",
+          "note": "1401 一级学科于 2020-12-30 获批设立，晚于第四轮评估，本库第四轮档位不适用。",
+          "notApplicable": true
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2026 本科专业榜 080704 微电子科学与工程，全国第 12 名。不代表 1401 研究生学科排名。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://weidianzi.nwpu.edu.cn/rcpy2/yjspy/xkgk.htm",
+          "checkedAt": "2026-12-30",
+          "note": "专业简介依据校方公开资料摘要。取证范围：一级学科概况列出的前三项。评估和名次引用见简介复核证据。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://xxgk.nwpu.edu.cn/info/1051/1951.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -1113,7 +1419,7 @@
       },
       "colorSource": null,
       "colorCalibrated": false,
-      "intro": "中山大学位于广东·广州（另有珠海、深圳校区），未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 13。",
+      "intro": "中山大学与集成电路科学与工程有关的校方资料列出微纳电子材料与器件、混合集成芯片与系统、集成电路制造工艺与封装。软科 2026 年微电子科学与工程本科专业榜全国第 13 名。",
       "strengths": [
         "微纳电子材料与器件",
         "混合集成芯片与系统",
@@ -1171,6 +1477,35 @@
           "sourceUrl": "https://www.sysu.edu.cn/news/info/2171/558851.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.sysu.edu.cn/sysuen/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://www.moe.gov.cn/srcsite/A22/yjss_xwgl/xwgl_xwsy/202101/t20210113_509633.html",
+          "checkedAt": "2026-12-29",
+          "note": "1401 一级学科于 2020-12-30 获批设立，晚于第四轮评估，本库第四轮档位不适用。",
+          "notApplicable": true
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2026 本科专业榜 080704 微电子科学与工程，全国第 13 名。不代表 1401 研究生学科排名。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://seit.sysu.edu.cn/research/direction/jcdl",
+          "checkedAt": "2026-12-30",
+          "note": "专业简介依据校方公开资料摘要。取证范围：学科介绍中五个方向的前三项。评估和名次引用见简介复核证据。"
         }
       }
     },
@@ -1191,9 +1526,9 @@
         "tint": "#E0EAEE",
         "deep": "#003044"
       },
-      "colorSource": "哈尔滨工业大学 VIS 视觉识别系统 A-4-01 色彩规范：哈工大蓝 CMYK C90 M73 Y14 K0 / HEX 005375 / PANTONE 2392C / RAL 5009。红色（庆典红）仅在特殊情况下使用，正常使用以哈工大蓝为主，故不作辅助色。",
+      "colorSource": "哈尔滨工业大学视觉识别手册 A-4-01 列出哈工大蓝 RGB 0/83/117、网页色值 #005375，校本部日常用色与应用主色一致。",
       "colorCalibrated": true,
-      "intro": "哈尔滨工业大学位于黑龙江·哈尔滨（另有威海、深圳校区），未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 14。",
+      "intro": "哈尔滨工业大学与集成电路科学与工程有关的校方资料列出空间极端环境集成电路、光电融合集成电路。软科 2026 年微电子科学与工程本科专业榜全国第 14 名。",
       "strengths": [
         "空间极端环境集成电路",
         "光电融合集成电路"
@@ -1250,6 +1585,41 @@
           "sourceUrl": "https://xxgk.hit.edu.cn/_upload/article/files/26/b0/aaf6d58f4c5d8d2dee465d117e04/860ec0df-dd3e-4694-adad-cf91a1ea5109.pdf#page=25",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.hit.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://www.moe.gov.cn/srcsite/A22/yjss_xwgl/xwgl_xwsy/202101/t20210113_509633.html",
+          "checkedAt": "2026-12-29",
+          "note": "1401 一级学科于 2020-12-30 获批设立，晚于第四轮评估，本库第四轮档位不适用。",
+          "notApplicable": true
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2026 本科专业榜 080704 微电子科学与工程，全国第 14 名。不代表 1401 研究生学科排名。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://sa.hit.edu.cn/2025/1203/c21456a383370/page.htm",
+          "checkedAt": "2026-12-30",
+          "note": "专业简介依据校方公开资料摘要。取证范围：学科页明列两项核心研究方向。评估和名次引用见简介复核证据。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://zri.hit.edu.cn/_upload/article/files/98/51/0533957a4593ace7556731065e61/375a362f-fbc3-4fc2-ba9e-2a62ab40d890.pdf",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -1270,9 +1640,9 @@
         "tint": null,
         "deep": null
       },
-      "colorSource": null,
+      "colorSource": "武汉大学标识页列出珞珈蓝 RGB 0/37/84 和珞珈绿 RGB 17/87/64，另列辅助色。",
       "colorCalibrated": false,
-      "intro": "武汉大学位于湖北·武汉，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 15。",
+      "intro": "武汉大学与集成电路科学与工程相关的校方师资资料列出芯片设计、基于AI的芯片设计自动化。软科 2026 年微电子科学与工程本科专业榜全国第 15 名。",
       "strengths": [
         "芯片设计",
         "基于AI的芯片设计自动化"
@@ -1329,6 +1699,41 @@
           "sourceUrl": "https://www.whu.edu.cn/xxgk/wdzc.htm?urltype=tree.TreeTempUrl&wbtreeid=1129",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.whu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://www.moe.gov.cn/srcsite/A22/yjss_xwgl/xwgl_xwsy/202101/t20210113_509633.html",
+          "checkedAt": "2026-12-29",
+          "note": "1401 一级学科于 2020-12-30 获批设立，晚于第四轮评估，本库第四轮档位不适用。",
+          "notApplicable": true
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2026 本科专业榜 080704 微电子科学与工程，全国第 15 名。不代表 1401 研究生学科排名。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://jszy.whu.edu.cn/liuwei2/zh_CN/index/212437/list/index.htm",
+          "checkedAt": "2026-12-30",
+          "note": "专业简介依据校方公开资料摘要。取证范围：集成电路学院刘威教授的两个方向，第二项省去时间修饰语和英文缩写。评估和名次引用见简介复核证据。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.whu.edu.cn/xxgk/wdbs.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -1349,9 +1754,9 @@
         "tint": "#E0EEE8",
         "deep": "#004223"
       },
-      "colorSource": "《北京理工大学章程》第四十六条：校徽主色调为绿色，辅助色为墨绿色和褐色。官方仅公布色名、未公布色值，此处取值为按章程描述近似方案，非官方色值。",
+      "colorSource": "《北京理工大学章程》规定校徽以绿色为主，辅助色为墨绿色和褐色。应用所用 HEX 为近似配色。",
       "colorCalibrated": false,
-      "intro": "北京理工大学位于北京，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 16。",
+      "intro": "北京理工大学与集成电路科学与工程有关的校方资料列出集成微纳电子科学、集成电路设计与先进封装、MEMS与集成微系统。软科 2026 年微电子科学与工程本科专业榜全国第 16 名。",
       "strengths": [
         "集成微纳电子科学",
         "集成电路设计与先进封装",
@@ -1409,6 +1814,41 @@
           "sourceUrl": "https://www.bit.edu.cn/xww/lgxb21/a107117.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://english.bit.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://www.moe.gov.cn/srcsite/A22/yjss_xwgl/xwgl_xwsy/202101/t20210113_509633.html",
+          "checkedAt": "2026-12-29",
+          "note": "1401 一级学科于 2020-12-30 获批设立，晚于第四轮评估，本库第四轮档位不适用。",
+          "notApplicable": true
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2026 本科专业榜 080704 微电子科学与工程，全国第 16 名。不代表 1401 研究生学科排名。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://ice.bit.edu.cn/xygk/xyjj/index.htm",
+          "checkedAt": "2026-12-30",
+          "note": "专业简介依据校方公开资料摘要。取证范围：学院概况中的集成电路相关方向。评估和名次引用见简介复核证据。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://bit.edu.cn/xww/ztbd/qswznxqztwz/dxzc",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -1429,9 +1869,9 @@
         "tint": null,
         "deep": null
       },
-      "colorSource": null,
+      "colorSource": "后勤处校名校徽使用普查通知明确校徽为蓝色（PANTONE 7455C）。",
       "colorCalibrated": false,
-      "intro": "吉林大学位于吉林·长春，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 17。",
+      "intro": "吉林大学与集成电路科学与工程有关的校方资料列出集成光电子芯片、集成传感芯片、射频/功率半导体芯片。软科 2026 年微电子科学与工程本科专业榜全国第 17 名。",
       "strengths": [
         "集成光电子芯片",
         "集成传感芯片",
@@ -1489,6 +1929,41 @@
           "sourceUrl": "https://www.jlu.edu.cn/info/1214/24615.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.jlu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://www.moe.gov.cn/srcsite/A22/yjss_xwgl/xwgl_xwsy/202101/t20210113_509633.html",
+          "checkedAt": "2026-12-29",
+          "note": "1401 一级学科于 2020-12-30 获批设立，晚于第四轮评估，本库第四轮档位不适用。",
+          "notApplicable": true
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2026 本科专业榜 080704 微电子科学与工程，全国第 17 名。不代表 1401 研究生学科排名。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://ee.jlu.edu.cn/info/1314/9574.htm",
+          "checkedAt": "2026-12-30",
+          "note": "专业简介依据校方公开资料摘要。取证范围：集成电路设计与集成系统专业列举的前沿方向。评估和名次引用见简介复核证据。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://hqc.jlu.edu.cn/info/1067/1787.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -1509,9 +1984,9 @@
         "tint": null,
         "deep": null
       },
-      "colorSource": null,
+      "colorSource": "《南开大学章程》第八十一条规定南开紫为校色，又名青莲紫。",
       "colorCalibrated": false,
-      "intro": "南开大学位于天津，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 18。",
+      "intro": "南开大学与集成电路科学与工程相关的校方师资资料列出射频集成电路、射频SIP、模拟集成电路。软科 2026 年微电子科学与工程本科专业榜全国第 18 名。",
       "strengths": [
         "射频集成电路",
         "射频SIP",
@@ -1569,6 +2044,41 @@
           "sourceUrl": "https://aiguo.nankai.edu.cn/2019/0310/c11582a120510/page.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.nankai.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://www.moe.gov.cn/srcsite/A22/yjss_xwgl/xwgl_xwsy/202101/t20210113_509633.html",
+          "checkedAt": "2026-12-29",
+          "note": "1401 一级学科于 2020-12-30 获批设立，晚于第四轮评估，本库第四轮档位不适用。",
+          "notApplicable": true
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2026 本科专业榜 080704 微电子科学与工程，全国第 18 名。不代表 1401 研究生学科排名。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://ceo.nankai.edu.cn/szll/wndzxx/lhg.htm",
+          "checkedAt": "2026-12-30",
+          "note": "专业简介依据校方公开资料摘要。取证范围：电子信息与光学工程学院刘会刚教师主页研究方向。评估和名次引用见简介复核证据。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://nkuaa.nankai.edu.cn/info/1020/6254.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -1589,9 +2099,9 @@
         "tint": "#E3E9F2",
         "deep": "#00245A"
       },
-      "colorSource": "厦门大学视觉识别系统官方文件（office.xmu.edu.cn《厦门大学视觉识别系统》PDF）标准色：深蓝 C100 M80 Y10 K10；厦门大学 100 周年校庆视觉识别系统手册（ici.xmu.edu.cn/upload_file/sbxtsc.pdf，A3-1 标准色页）载明「厦大蓝」C100 M80 Y10 K10 = RGB(0,60,136) = #003C88，「嘉庚红」C12 M87 Y87 K0 = RGB(215,66,42) = #D7422A。tint / deep 为标准色推衍的浅色与深色，官方未公布对应色值。",
+      "colorSource": "厦门大学视觉识别系统第 01 页规定标准色为深蓝色（CMYK 100/80/10/10）。",
       "colorCalibrated": true,
-      "intro": "厦门大学位于福建·厦门，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 19。",
+      "intro": "厦门大学相关科研机构或团队的公开资料列出集成电路设计、半导体材料与工艺、集成电路测试与分析。软科 2026 年微电子科学与工程本科专业榜全国第 19 名。",
       "strengths": [
         "集成电路设计",
         "半导体材料与工艺",
@@ -1649,157 +2159,41 @@
           "sourceUrl": "https://www.xmu.edu.cn/sdgl/smdxzc.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
-        }
-      }
-    },
-    {
-      "id": "sustech",
-      "name": "南方科技大学",
-      "enName": "Southern University of Science and Technology",
-      "motto": "明德求是、日新自强",
-      "mottoEn": "Virtue, Truth, and Advance",
-      "location": "广东·深圳",
-      "inRotation": true,
-      "disciplineLevel": null,
-      "qsRank": null,
-      "qsRankBand": null,
-      "brand": null,
-      "colorSource": null,
-      "colorCalibrated": false,
-      "intro": "南方科技大学未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 20。",
-      "strengths": [
-        "集成电路设计方法学",
-        "集成电路芯片设计",
-        "集成电路制造与工艺"
-      ],
-      "links": [
-        {
-          "label": "学校官网",
-          "url": "https://www.sustech.edu.cn/"
-        }
-      ],
-      "notes": "brand 官方色值待人工核实补录。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「南方科技大学」。依此补学校官网 https://www.sustech.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.sustech.edu.cn/zh/about.html（原文：“践行“明德求是、日新自强”的校训精神”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
-      "ruanke": {
-        "rank": 20,
-        "percentile": null,
-        "year": 2026
-      },
-      "fieldStatus": {
-        "mottoEn": {
-          "state": "verified",
-          "sourceUrl": "https://www.sustech.edu.cn/en/about.html",
-          "checkedAt": "2026-12-23",
-          "note": "官方英文站/章程刊载"
         },
-        "strengths": {
+        "enName": {
           "state": "verified",
-          "sourceUrl": "https://newshub.sustech.edu.cn/html/202209/42645.html",
-          "checkedAt": "2026-12-26",
-          "note": "学校学位点获批公告列出的深港微电子学院研究方向"
+          "sourceUrl": "https://en.xmu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
         },
-        "name": {
-          "state": "verified",
-          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
-          "checkedAt": "2026-12-27",
-          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2071号，学校标识码 4144014325，南方科技大学，所在地深圳市。"
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
         },
-        "location": {
-          "state": "verified",
-          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
-          "checkedAt": "2026-12-27",
-          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2071号，学校标识码 4144014325，南方科技大学，所在地深圳市。"
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://www.moe.gov.cn/srcsite/A22/yjss_xwgl/xwgl_xwsy/202101/t20210113_509633.html",
+          "checkedAt": "2026-12-29",
+          "note": "1401 一级学科于 2020-12-30 获批设立，晚于第四轮评估，本库第四轮档位不适用。",
+          "notApplicable": true
         },
-        "links": {
+        "ruanke": {
           "state": "verified",
-          "sourceUrl": "https://www.sustech.edu.cn/",
-          "checkedAt": "2026-12-27",
-          "note": "按校名核对 1 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2026 本科专业榜 080704 微电子科学与工程，全国第 19 名。不代表 1401 研究生学科排名。"
         },
-        "motto": {
+        "intro": {
           "state": "verified",
-          "sourceUrl": "https://osa.sustech.edu.cn/aid/233.html",
-          "checkedAt": "2026-12-27",
-          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
-        }
-      }
-    },
-    {
-      "id": "njupt",
-      "name": "南京邮电大学",
-      "enName": "Nanjing University of Posts and Telecommunications",
-      "motto": "厚德 弘毅 求是 笃行",
-      "mottoEn": "Morality, persistence, practicality and sincerity",
-      "location": "江苏·南京",
-      "inRotation": true,
-      "disciplineLevel": null,
-      "qsRank": null,
-      "qsRankBand": null,
-      "brand": {
-        "primary": "#00713C",
-        "secondary": "#023C20",
-        "tint": "#E0EEE8",
-        "deep": "#004223"
-      },
-      "colorSource": "南京邮电大学视觉识别系统（南邮绿），官方未公布标准色值，此处为近似取值。",
-      "colorCalibrated": false,
-      "intro": "南京邮电大学位于江苏·南京，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 21。",
-      "strengths": [
-        "通信集成电路与先进封测",
-        "宽禁带半导体与功率集成",
-        "微纳电子器件与微纳系统"
-      ],
-      "links": [
-        {
-          "label": "学校官网",
-          "url": "https://www.njupt.edu.cn/"
+          "sourceUrl": "https://icdmlab.xmu.edu.cn/sysgk/sysjj.htm",
+          "checkedAt": "2026-12-30",
+          "note": "专业简介依据校方公开资料摘要。取证范围：集成电路设计与测试分析福建省高校重点实验室三个方向。评估和名次引用见简介复核证据。"
         },
-        {
-          "label": "研究生招生网",
-          "url": "https://yzb.njupt.edu.cn/"
-        }
-      ],
-      "notes": null,
-      "ruanke": {
-        "rank": 21,
-        "percentile": null,
-        "year": 2026
-      },
-      "fieldStatus": {
-        "mottoEn": {
+        "colorSource": {
           "state": "verified",
-          "sourceUrl": "http://njupt.edu.cn/en/wUniversitywsMottoandSpirit/list.htm",
-          "checkedAt": "2026-12-23",
-          "note": "官方英文 University's Motto and Spirit 页写明 motto（厚德、弘毅、求是、笃行）"
-        },
-        "strengths": {
-          "state": "verified",
-          "sourceUrl": "https://yzb.njupt.edu.cn/2026/1008/c7801a309303/page.htm",
-          "checkedAt": "2026-12-26",
-          "note": "研究生招生学院介绍公布的三个重点方向"
-        },
-        "name": {
-          "state": "verified",
-          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
-          "checkedAt": "2026-12-27",
-          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第762号，学校标识码 4132010293，南京邮电大学，所在地南京市。"
-        },
-        "location": {
-          "state": "verified",
-          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
-          "checkedAt": "2026-12-27",
-          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第762号，学校标识码 4132010293，南京邮电大学，所在地南京市。"
-        },
-        "links": {
-          "state": "verified",
-          "sourceUrl": "https://www.njupt.edu.cn/",
-          "checkedAt": "2026-12-27",
-          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
-        },
-        "motto": {
-          "state": "verified",
-          "sourceUrl": "https://www.njupt.edu.cn/_t44/2025/1017/c17221a290179/pagem.htm",
-          "checkedAt": "2026-12-27",
-          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+          "sourceUrl": "https://office.xmu.edu.cn/virtual_attach_file.vsb?afc=kM4NR8M8UPM7W7L74GanRNDMmC8L4vV4Mm9aLmARnlCPnN-0gihFp2hmCIa0Lkh7okysMSy4M7CaUmLZLRNaLlLYnR7iL4UPL47aMmV7oRfFM4Ginz9iUmrFozQVU4lbgjfNQmOeLIn1oRA1oRGxQRMTM188LRl8gI7DMR9xo2MmLmA1QIlsoRAtgjfNQmOepDQtqIMTgDTJQty0LzGaoSyPLRlZgtA8pU2cc&e=.pdf&nid=1058&oid=1501932317&tid=1009#page=3",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -1822,7 +2216,7 @@
       },
       "colorSource": null,
       "colorCalibrated": false,
-      "intro": "华南理工大学位于广东·广州，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 22。",
+      "intro": "华南理工大学与集成电路科学与工程有关的校方资料列出宽带通信芯片、计算和人工智能芯片、第三代半导体器件与芯片。软科 2026 年微电子科学与工程本科专业榜全国第 22 名。",
       "strengths": [
         "宽带通信芯片",
         "计算和人工智能芯片",
@@ -1880,6 +2274,35 @@
           "sourceUrl": "https://www.scut.edu.cn/new/9018/list.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.scut.edu.cn/en/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://www.moe.gov.cn/srcsite/A22/yjss_xwgl/xwgl_xwsy/202101/t20210113_509633.html",
+          "checkedAt": "2026-12-29",
+          "note": "1401 一级学科于 2020-12-30 获批设立，晚于第四轮评估，本库第四轮档位不适用。",
+          "notApplicable": true
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2026 本科专业榜 080704 微电子科学与工程，全国第 22 名。不代表 1401 研究生学科排名。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www2.scut.edu.cn/_upload/article/files/4f/a9/be4e5c3c420fac1b7dd1f816e63f/7bc5fd5d-58fb-4342-8d36-68ca72192616.pdf#page=50",
+          "checkedAt": "2026-12-30",
+          "note": "专业简介依据校方公开资料摘要。取证范围：微电子学院介绍中的应用基础研究领域。评估和名次引用见简介复核证据。"
         }
       }
     },
@@ -1902,7 +2325,7 @@
       },
       "colorSource": null,
       "colorCalibrated": false,
-      "intro": "华东师范大学位于上海，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 23。",
+      "intro": "华东师范大学与集成电路科学与工程有关的校方资料列出集成先进工艺与器件、集成电路设计与应用、集成电路智能EDA。软科 2026 年微电子科学与工程本科专业榜全国第 23 名。",
       "strengths": [
         "集成先进工艺与器件",
         "集成电路设计与应用",
@@ -1956,82 +2379,35 @@
           "sourceUrl": "https://www.ecnu.edu.cn/info/1094/72888.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
-        }
-      }
-    },
-    {
-      "id": "njust",
-      "name": "南京理工大学",
-      "enName": "Nanjing University of Science and Technology",
-      "motto": "进德修业，志道鼎新",
-      "mottoEn": "Unity, Dedication, Truth and Innovation",
-      "location": "江苏·南京",
-      "inRotation": true,
-      "disciplineLevel": null,
-      "qsRank": null,
-      "qsRankBand": null,
-      "brand": {
-        "primary": null,
-        "secondary": null,
-        "tint": null,
-        "deep": null
-      },
-      "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
-      "colorCalibrated": false,
-      "intro": "南京理工大学位于江苏·南京，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 24。",
-      "strengths": [
-        "量子计算与量子芯片",
-        "射频集成电路设计与设计自动化",
-        "微系统集成与封装技术"
-      ],
-      "links": [
-        {
-          "label": "本科招生信息网",
-          "url": "https://zsb.njust.edu.cn/"
-        }
-      ],
-      "notes": null,
-      "ruanke": {
-        "rank": 24,
-        "percentile": null,
-        "year": 2026
-      },
-      "fieldStatus": {
-        "mottoEn": {
-          "state": "verified",
-          "sourceUrl": "https://english.njust.edu.cn/_t21/main.htm",
-          "checkedAt": "2026-12-23",
-          "note": "官网原文作 Innovationn（多一个 n），已校正拼写笔误"
         },
-        "strengths": {
+        "enName": {
           "state": "verified",
-          "sourceUrl": "https://zsb.njust.edu.cn/NanLiGongZSB/detail?id=1143",
-          "checkedAt": "2026-12-26",
-          "note": "本科招生网学院介绍列出的前沿研究方向"
+          "sourceUrl": "https://english.ecnu.edu.cn/content.jsp?urltype=news.NewsContentUrl&wbnewsid=4072&wbtreeid=1599",
+          "checkedAt": "2026-12-29",
+          "note": "外部读取校方官方正文，核对英文校名；本机直连状态未独立测定。"
         },
-        "name": {
-          "state": "verified",
-          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
-          "checkedAt": "2026-12-27",
-          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第757号，学校标识码 4132010288，南京理工大学，所在地南京市。"
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
         },
-        "location": {
-          "state": "verified",
-          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
-          "checkedAt": "2026-12-27",
-          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第757号，学校标识码 4132010288，南京理工大学，所在地南京市。"
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://www.moe.gov.cn/srcsite/A22/yjss_xwgl/xwgl_xwsy/202101/t20210113_509633.html",
+          "checkedAt": "2026-12-29",
+          "note": "1401 一级学科于 2020-12-30 获批设立，晚于第四轮评估，本库第四轮档位不适用。",
+          "notApplicable": true
         },
-        "links": {
+        "ruanke": {
           "state": "verified",
-          "sourceUrl": "https://zsb.njust.edu.cn/",
-          "checkedAt": "2026-12-27",
-          "note": "已复核 1 个入口。逐项来源及访问结果见 docs/evidence/university-links-20261227.json。"
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2026 本科专业榜 080704 微电子科学与工程，全国第 23 名。不代表 1401 研究生学科排名。"
         },
-        "motto": {
+        "intro": {
           "state": "verified",
-          "sourceUrl": "https://zsb.njust.edu.cn/NanLiGongZSB/detail?id=1278",
-          "checkedAt": "2026-12-27",
-          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+          "sourceUrl": "https://ici.ecnu.edu.cn/kxyj/list.htm",
+          "checkedAt": "2026-12-30",
+          "note": "专业简介依据校方公开资料摘要。取证范围：学院科研方向页所列前三项。评估和名次引用见简介复核证据。"
         }
       }
     },
@@ -2052,9 +2428,9 @@
         "tint": null,
         "deep": null
       },
-      "colorSource": null,
+      "colorSource": "山东大学新闻网校标说明列出山大红的印刷标准值 CMYK 26/100/100/28，适用范围为校标。",
       "colorCalibrated": false,
-      "intro": "山东大学位于山东·济南，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 25。",
+      "intro": "山东大学与集成电路科学与工程有关的校方资料列出集成电路设计、新一代半导体材料与器件、智能集成微系统。软科 2026 年微电子科学与工程本科专业榜全国第 25 名。",
       "strengths": [
         "集成电路设计",
         "新一代半导体材料与器件",
@@ -2112,228 +2488,41 @@
           "sourceUrl": "https://www.sdu.edu.cn/sdgk/sdzc.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
-        }
-      }
-    },
-    {
-      "id": "nuaa",
-      "name": "南京航空航天大学",
-      "enName": "Nanjing University of Aeronautics and Astronautics",
-      "motto": "智周万物，道济天下",
-      "mottoEn": "Push the frontiers of knowledge on all fronts, make the world we live in a better place",
-      "location": "江苏·南京",
-      "inRotation": true,
-      "disciplineLevel": null,
-      "qsRank": null,
-      "qsRankBand": null,
-      "brand": {
-        "primary": null,
-        "secondary": null,
-        "tint": null,
-        "deep": null
-      },
-      "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
-      "colorCalibrated": false,
-      "intro": "南京航空航天大学位于江苏·南京，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 26。",
-      "strengths": [
-        "数字集成电路与系统",
-        "射频模拟集成电路设计",
-        "光子集成芯片"
-      ],
-      "links": [
-        {
-          "label": "学校官网",
-          "url": "https://www.nuaa.edu.cn/"
-        }
-      ],
-      "notes": null,
-      "ruanke": {
-        "rank": 26,
-        "percentile": null,
-        "year": 2026
-      },
-      "fieldStatus": {
-        "mottoEn": {
-          "state": "verified",
-          "sourceUrl": "https://arf2023.nuaa.edu.cn/18084/list.htm",
-          "checkedAt": "2026-12-23",
-          "note": "校方英文页写明 school motto（智周万物，道济天下）"
         },
-        "strengths": {
+        "enName": {
           "state": "verified",
-          "sourceUrl": "https://ic.nuaa.edu.cn/18975/list.htm",
-          "checkedAt": "2026-12-26",
-          "note": "学位授权点介绍中的稳定研究特色"
+          "sourceUrl": "https://www.en.sdu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
         },
-        "name": {
-          "state": "verified",
-          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
-          "checkedAt": "2026-12-27",
-          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第756号，学校标识码 4132010287，南京航空航天大学，所在地南京市。"
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
         },
-        "location": {
-          "state": "verified",
-          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
-          "checkedAt": "2026-12-27",
-          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第756号，学校标识码 4132010287，南京航空航天大学，所在地南京市。"
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://www.moe.gov.cn/srcsite/A22/yjss_xwgl/xwgl_xwsy/202101/t20210113_509633.html",
+          "checkedAt": "2026-12-29",
+          "note": "1401 一级学科于 2020-12-30 获批设立，晚于第四轮评估，本库第四轮档位不适用。",
+          "notApplicable": true
         },
-        "links": {
+        "ruanke": {
           "state": "verified",
-          "sourceUrl": "https://www.nuaa.edu.cn/",
-          "checkedAt": "2026-12-27",
-          "note": "按校名核对 1 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2026 本科专业榜 080704 微电子科学与工程，全国第 25 名。不代表 1401 研究生学科排名。"
         },
-        "motto": {
+        "intro": {
           "state": "verified",
-          "sourceUrl": "https://nuaa.edu.cn/2021/0308/c14599a237515/page.htm",
-          "checkedAt": "2026-12-27",
-          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
-        }
-      }
-    },
-    {
-      "id": "fzu",
-      "name": "福州大学",
-      "enName": "Fuzhou University",
-      "motto": "明德至诚，博学远志",
-      "mottoEn": "In the endless pursuit of virtue and learning",
-      "location": "福建·福州",
-      "inRotation": true,
-      "disciplineLevel": null,
-      "qsRank": null,
-      "qsRankBand": null,
-      "brand": null,
-      "colorSource": null,
-      "colorCalibrated": false,
-      "intro": "福州大学未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 27。",
-      "strengths": [
-        "智能传感器芯片设计",
-        "人工智能芯片设计"
-      ],
-      "links": [
-        {
-          "label": "学校简介",
-          "url": "https://zsb.fzu.edu.cn/xxgk/xxjj.htm"
-        }
-      ],
-      "notes": "brand 官方色值待人工核实补录。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「福州大学」。依此补学校官网 https://www.fzu.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.fzu.edu.cn/xxgk/xxzc.htm（原文：“第一百一十六条 学校校训是“明德至诚，博学远志””）。依此补 motto；仅补上述字段，未据此推断其他字段。",
-      "ruanke": {
-        "rank": 27,
-        "percentile": null,
-        "year": 2026
-      },
-      "fieldStatus": {
-        "mottoEn": {
-          "state": "verified",
-          "sourceUrl": "https://en.fzu.edu.cn/About_FZU.htm",
-          "checkedAt": "2026-12-23",
-          "note": "官方英文站/章程刊载"
+          "sourceUrl": "https://ic.sdu.edu.cn/jcdlxy/xygk/xyjj.htm",
+          "checkedAt": "2026-12-30",
+          "note": "专业简介依据校方公开资料摘要。取证范围：学院简介列举的学科方向。评估和名次引用见简介复核证据。"
         },
-        "strengths": {
+        "colorSource": {
           "state": "verified",
-          "sourceUrl": "https://wx.fzu.edu.cn/info/1045/3104.htm",
-          "checkedAt": "2026-12-26",
-          "note": "福建省集成电路设计中心主任魏榕山教授列出的两项研究方向"
-        },
-        "name": {
-          "state": "verified",
-          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
-          "checkedAt": "2026-12-27",
-          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1167号，学校标识码 4135010386，福州大学，所在地福州市。"
-        },
-        "location": {
-          "state": "verified",
-          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
-          "checkedAt": "2026-12-27",
-          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1167号，学校标识码 4135010386，福州大学，所在地福州市。"
-        },
-        "links": {
-          "state": "verified",
-          "sourceUrl": "https://zsb.fzu.edu.cn/xxgk/xxjj.htm",
-          "checkedAt": "2026-12-27",
-          "note": "已复核 1 个入口。逐项来源及访问结果见 docs/evidence/university-links-20261227.json。"
-        },
-        "motto": {
-          "state": "verified",
-          "sourceUrl": "https://www.fzu.edu.cn/info/1041/3746.htm",
-          "checkedAt": "2026-12-27",
-          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
-        }
-      }
-    },
-    {
-      "id": "shu",
-      "name": "上海大学",
-      "enName": "Shanghai University",
-      "motto": "自强不息，道济天下",
-      "mottoEn": "Striving for Excellence and Serving the World",
-      "location": "上海",
-      "inRotation": true,
-      "disciplineLevel": null,
-      "qsRank": null,
-      "qsRankBand": null,
-      "brand": {
-        "primary": null,
-        "secondary": null,
-        "tint": null,
-        "deep": null
-      },
-      "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
-      "colorCalibrated": false,
-      "intro": "上海大学位于上海，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 28。",
-      "strengths": [
-        "集成电路制造工程",
-        "集成电路设计与设计自动化",
-        "集成微纳电子与智能传感系统"
-      ],
-      "links": [
-        {
-          "label": "学校官网",
-          "url": "https://www.shu.edu.cn/"
-        }
-      ],
-      "notes": null,
-      "ruanke": {
-        "rank": 28,
-        "percentile": null,
-        "year": 2026
-      },
-      "fieldStatus": {
-        "mottoEn": {
-          "state": "verified",
-          "sourceUrl": "https://mgi.shu.edu.cn/info/1012/23858.htm",
-          "checkedAt": "2026-12-23",
-          "note": "校方英文学院页写明 Guided by its motto；另见 en.shu.edu.cn Vision & Mission 两条完整校训译文"
-        },
-        "strengths": {
-          "state": "verified",
-          "sourceUrl": "https://gmis.shu.edu.cn/ZSJZ/SS/2027/ShowMajor.php-ID%3D1130.htm",
-          "checkedAt": "2026-12-26",
-          "note": "研究生院公布的一级学科硕士点三个方向"
-        },
-        "name": {
-          "state": "verified",
-          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
-          "checkedAt": "2026-12-27",
-          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第706号，学校标识码 4131010280，上海大学，所在地上海市。"
-        },
-        "location": {
-          "state": "verified",
-          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
-          "checkedAt": "2026-12-27",
-          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第706号，学校标识码 4131010280，上海大学，所在地上海市。"
-        },
-        "links": {
-          "state": "verified",
-          "sourceUrl": "https://www.shu.edu.cn/index.htm",
-          "checkedAt": "2026-12-27",
-          "note": "按校名核对 1 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
-        },
-        "motto": {
-          "state": "verified",
-          "sourceUrl": "https://ece.shu.edu.cn/__local/C/D3/19/F458E13C57214210D2714CE0366_60F0DCAA_335A0.pdf#page=1",
-          "checkedAt": "2026-12-27",
-          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+          "sourceUrl": "https://view.sdu.edu.cn/info/1018/170846.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -2354,9 +2543,9 @@
         "tint": null,
         "deep": null
       },
-      "colorSource": null,
+      "colorSource": "四川大学“川大标识”页列出锦绣红和优雅灰为学校标准色，校旗用色另有规范。",
       "colorCalibrated": false,
-      "intro": "四川大学位于四川·成都，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 29。",
+      "intro": "四川大学相关科研机构或团队的公开资料列出宽禁带半导体器件、抗辐照加固技术、新型高可靠性功率半导体器件。软科 2026 年微电子科学与工程本科专业榜全国第 29 名。",
       "strengths": [
         "宽禁带半导体器件",
         "抗辐照加固技术",
@@ -2414,86 +2603,41 @@
           "sourceUrl": "https://www.scu.edu.cn/old/xxgknew/cdbs/xx.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
-        }
-      }
-    },
-    {
-      "id": "szu",
-      "name": "深圳大学",
-      "enName": "Shenzhen University",
-      "motto": "自立、自律、自强",
-      "mottoEn": "Self-reliance, self-discipline, self-improvement",
-      "location": "广东·深圳",
-      "inRotation": true,
-      "disciplineLevel": null,
-      "qsRank": null,
-      "qsRankBand": null,
-      "brand": {
-        "primary": null,
-        "secondary": null,
-        "tint": null,
-        "deep": null
-      },
-      "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
-      "colorCalibrated": false,
-      "intro": "深圳大学位于广东·深圳，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 30。",
-      "strengths": [
-        "高能效低功耗数字集成电路设计",
-        "可穿戴脑机交互芯片",
-        "高效益边缘计算人工智能芯片"
-      ],
-      "links": [
-        {
-          "label": "学校官网",
-          "url": "https://www.szu.edu.cn/"
         },
-        {
-          "label": "电子与信息工程学院",
-          "url": "https://ceie.szu.edu.cn/"
-        }
-      ],
-      "notes": null,
-      "ruanke": {
-        "rank": 30,
-        "percentile": null,
-        "year": 2026
-      },
-      "fieldStatus": {
-        "mottoEn": {
+        "enName": {
           "state": "verified",
-          "sourceUrl": "https://en.szu.edu.cn/About/About2.htm",
-          "checkedAt": "2026-12-23",
-          "note": "官方英文站/章程刊载"
+          "sourceUrl": "https://international.scu.edu.cn/About_Us/What_We_Do/International_Cooperation.htm",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
         },
-        "strengths": {
-          "state": "verified",
-          "sourceUrl": "https://lxs.szu.edu.cn/info/1222/3148.htm",
-          "checkedAt": "2026-12-26",
-          "note": "集成电路工程导师简介中同一导师的三个方向"
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
         },
-        "name": {
-          "state": "verified",
-          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
-          "checkedAt": "2026-12-27",
-          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2031号，学校标识码 4144010590，深圳大学，所在地深圳市。"
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://www.moe.gov.cn/srcsite/A22/yjss_xwgl/xwgl_xwsy/202101/t20210113_509633.html",
+          "checkedAt": "2026-12-29",
+          "note": "1401 一级学科于 2020-12-30 获批设立，晚于第四轮评估，本库第四轮档位不适用。",
+          "notApplicable": true
         },
-        "location": {
+        "ruanke": {
           "state": "verified",
-          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
-          "checkedAt": "2026-12-27",
-          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2031号，学校标识码 4144010590，深圳大学，所在地深圳市。"
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2026 本科专业榜 080704 微电子科学与工程，全国第 29 名。不代表 1401 研究生学科排名。"
         },
-        "links": {
+        "intro": {
           "state": "verified",
-          "sourceUrl": "https://www.szu.edu.cn/",
-          "checkedAt": "2026-12-27",
-          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+          "sourceUrl": "https://physics.scu.edu.cn/info/1060/4806.htm",
+          "checkedAt": "2026-12-30",
+          "note": "专业简介依据校方公开资料摘要。取证范围：微电子抗辐照与可靠性团队长期研究内容。评估和名次引用见简介复核证据。"
         },
-        "motto": {
+        "colorSource": {
           "state": "verified",
-          "sourceUrl": "https://www.szu.edu.cn/info/1161/13328.htm",
-          "checkedAt": "2026-12-27",
-          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+          "sourceUrl": "https://www.scu.edu.cn/xxgk/cdbs.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -2514,9 +2658,9 @@
         "tint": null,
         "deep": null
       },
-      "colorSource": null,
+      "colorSource": "学校官网《标准色》介绍中南大学标准蓝色。",
       "colorCalibrated": false,
-      "intro": "中南大学位于湖南·长沙，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 31。",
+      "intro": "中南大学与集成电路科学与工程相关的校方师资资料列出半导体物理、智能电子器件、芯片电路集成。软科 2026 年微电子科学与工程本科专业榜全国第 31 名。",
       "strengths": [
         "半导体物理",
         "智能电子器件",
@@ -2574,86 +2718,41 @@
           "sourceUrl": "https://www.csu.edu.cn/info/1236/9967.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
-        }
-      }
-    },
-    {
-      "id": "swjtu",
-      "name": "西南交通大学",
-      "enName": "Southwest Jiaotong University",
-      "motto": "精勤求学，敦笃励志，果毅力行，忠恕任事",
-      "mottoEn": "Diligence, Ambition, Tenacity and Loyalty",
-      "location": "四川·成都",
-      "inRotation": true,
-      "disciplineLevel": null,
-      "qsRank": null,
-      "qsRankBand": null,
-      "brand": {
-        "primary": null,
-        "secondary": null,
-        "tint": null,
-        "deep": null
-      },
-      "colorSource": null,
-      "colorCalibrated": false,
-      "intro": "西南交通大学位于四川·成都，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 32。",
-      "strengths": [
-        "集成电路设计与设计自动化",
-        "功率半导体与电能变换",
-        "电子封装与系统集成"
-      ],
-      "links": [
-        {
-          "label": "学校官网",
-          "url": "https://www.swjtu.edu.cn/"
         },
-        {
-          "label": "地球科学与环境工程学院",
-          "url": "https://gsee.swjtu.edu.cn/"
-        }
-      ],
-      "notes": null,
-      "ruanke": {
-        "rank": 32,
-        "percentile": null,
-        "year": 2026
-      },
-      "fieldStatus": {
-        "mottoEn": {
+        "enName": {
           "state": "verified",
-          "sourceUrl": "https://en.swjtu.edu.cn/list4.jsp?urltype=tree.TreeTempUrl&wbtreeid=1011",
-          "checkedAt": "2026-12-23",
-          "note": "官方英文站/章程刊载"
+          "sourceUrl": "https://en.csu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "外部读取校方官方正文，核对英文校名；本机直连状态未独立测定。"
         },
-        "strengths": {
-          "state": "verified",
-          "sourceUrl": "https://sic.swjtu.edu.cn/xygk/xyjj.htm",
-          "checkedAt": "2026-12-26",
-          "note": "集成电路科学与工程学院简介所列重点方向"
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
         },
-        "name": {
-          "state": "verified",
-          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
-          "checkedAt": "2026-12-27",
-          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2377号，学校标识码 4151010613，西南交通大学，所在地成都市。"
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://www.moe.gov.cn/srcsite/A22/yjss_xwgl/xwgl_xwsy/202101/t20210113_509633.html",
+          "checkedAt": "2026-12-29",
+          "note": "1401 一级学科于 2020-12-30 获批设立，晚于第四轮评估，本库第四轮档位不适用。",
+          "notApplicable": true
         },
-        "location": {
+        "ruanke": {
           "state": "verified",
-          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
-          "checkedAt": "2026-12-27",
-          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2377号，学校标识码 4151010613，西南交通大学，所在地成都市。"
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2026 本科专业榜 080704 微电子科学与工程，全国第 31 名。不代表 1401 研究生学科排名。"
         },
-        "links": {
+        "intro": {
           "state": "verified",
-          "sourceUrl": "https://www.swjtu.edu.cn/",
-          "checkedAt": "2026-12-27",
-          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+          "sourceUrl": "https://faculty.csu.edu.cn/jiangjie",
+          "checkedAt": "2026-12-30",
+          "note": "专业简介依据校方公开资料摘要。取证范围：教师主页中蒋杰课题组列出的研究生研究方向。评估和名次引用见简介复核证据。"
         },
-        "motto": {
+        "colorSource": {
           "state": "verified",
-          "sourceUrl": "https://zlfz.swjtu.edu.cn/info/1056/1886.htm",
-          "checkedAt": "2026-12-27",
-          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+          "sourceUrl": "https://www.csu.edu.cn/info/1420/8073.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -2676,7 +2775,7 @@
       },
       "colorSource": null,
       "colorCalibrated": false,
-      "intro": "湖南大学位于湖南·长沙，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 33。",
+      "intro": "湖南大学相关培养或招生资料列出新一代半导体器件和集成技术、第三代半导体与功率器件、集成电路与智能系统。软科 2026 年微电子科学与工程本科专业榜全国第 33 名。",
       "strengths": [
         "新一代半导体器件和集成技术",
         "第三代半导体与功率器件",
@@ -2734,6 +2833,819 @@
           "sourceUrl": "https://www.hnu.edu.cn/info/1096/1261.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www-en.hnu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://www.moe.gov.cn/srcsite/A22/yjss_xwgl/xwgl_xwsy/202101/t20210113_509633.html",
+          "checkedAt": "2026-12-29",
+          "note": "1401 一级学科于 2020-12-30 获批设立，晚于第四轮评估，本库第四轮档位不适用。",
+          "notApplicable": true
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2026 本科专业榜 080704 微电子科学与工程，全国第 33 名。不代表 1401 研究生学科排名。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://sic.hnu.edu.cn/info/1115/1943.htm",
+          "checkedAt": "2026-12-30",
+          "note": "专业简介依据校方公开资料摘要。取证范围：学院招聘公告中的科研与人才培养方向。评估和名次引用见简介复核证据。"
+        }
+      }
+    },
+    {
+      "id": "seu",
+      "name": "东南大学",
+      "enName": "Southeast University",
+      "motto": "止于至善",
+      "mottoEn": "Strive for Perfection",
+      "location": "江苏·南京",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": 335,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#4D7C2C",
+        "secondary": "#8A6D1F",
+        "tint": "#EAEFE6",
+        "deep": "#2D481A"
+      },
+      "colorSource": "东南大学视觉识别系统 A5-1 列出绿 #4C7D2C、黄 #FDD000 和黑 #231815。应用现用绿色属于近似值。",
+      "colorCalibrated": true,
+      "intro": "东南大学与集成电路科学与工程有关的校方资料列出集成电路EDA、高能效芯片设计、功率集成芯片与系统。",
+      "strengths": [
+        "集成电路EDA",
+        "高能效芯片设计",
+        "功率集成芯片与系统"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.seu.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yzb.seu.edu.cn/"
+        }
+      ],
+      "notes": "本校收录依据为已确认的跨口径补录。软科 2026 微电子科学与工程本科专业公开榜未列该校。",
+      "ruanke": {
+        "rank": null,
+        "year": 2026,
+        "percentile": null,
+        "notRanked": true
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://cis.seu.edu.cn/hwenglish/2024/0629/c54341a495890/page.htm",
+          "checkedAt": "2026-12-23",
+          "note": "校方院系双语页对校训「止于至善」给出的 English meaning: Strive for Perfection"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://ic.seu.edu.cn/kygk/list.htm",
+          "checkedAt": "2026-12-26",
+          "note": "学院科研概况列出的前三项，替换旧占位标签"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第755号，学校标识码 4132010286，东南大学，所在地南京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第755号，学校标识码 4132010286，东南大学，所在地南京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.seu.edu.cn/2/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.seu.edu.cn/p47320c47319/list.psp",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.seu.edu.cn/english/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://www.moe.gov.cn/srcsite/A22/yjss_xwgl/xwgl_xwsy/202101/t20210113_509633.html",
+          "checkedAt": "2026-12-29",
+          "note": "1401 一级学科于 2020-12-30 获批设立，晚于第四轮评估，本库第四轮档位不适用。",
+          "notApplicable": true
+        },
+        "ruanke": {
+          "state": "officially_absent",
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2026 本科专业榜 080704 微电子科学与工程，未列入公开榜。不代表 1401 研究生学科排名。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://ic.seu.edu.cn/kygk/list.htm",
+          "checkedAt": "2026-12-30",
+          "note": "专业简介依据校方公开资料摘要。取证范围：学院科研概况列出的前三项，替换旧占位标签。评估和名次引用见简介复核证据。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.seu.edu.cn/_upload/article/files/54/dc/75a765d84ecca0d15308200f26eb/c0724914-d5a9-4690-a505-d592c1c29fe0.pdf#page=1",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "xidian",
+      "name": "西安电子科技大学",
+      "enName": "Xidian University",
+      "motto": "厚德、求真、砺学、笃行",
+      "mottoEn": "Value virtue, seek truth, embrace diligence and take action",
+      "location": "陕西·西安",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": "851-900",
+      "brand": {
+        "primary": "#AF2125",
+        "secondary": "#004182",
+        "tint": "#F5E4E5",
+        "deep": "#661315"
+      },
+      "colorSource": "《西安电子科技大学章程》第 109 条列出西电红 RGB(175,33,37) 和西电蓝 RGB(0,65,130)。应用主色采用西电红 #AF2125。仅核对主色来源，其余界面配色未经校方确认。",
+      "colorCalibrated": true,
+      "intro": "西安电子科技大学与集成电路科学与工程有关的校方资料列出模拟集成电路、硅基微系统、智能感知芯片。软科 2026 年微电子科学与工程本科专业榜全国第 7 名。",
+      "strengths": [
+        "模拟集成电路",
+        "硅基微系统",
+        "智能感知芯片"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.xidian.edu.cn/"
+        },
+        {
+          "label": "硕士研究生招生",
+          "url": "https://gr.xidian.edu.cn/yjsy/yjszs.htm"
+        }
+      ],
+      "notes": null,
+      "ruanke": {
+        "rank": 7,
+        "percentile": null,
+        "year": 2026
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.xidian.edu.cn/About.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://jcdlyjy.xidian.edu.cn/yjygk/yjyjj.htm",
+          "checkedAt": "2026-12-26",
+          "note": "学院明确列出的两项优势方向及一项研究领域"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2705号，学校标识码 4161010701，西安电子科技大学，所在地西安市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2705号，学校标识码 4161010701，西安电子科技大学，所在地西安市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.xidian.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.xidian.edu.cn/xxgk/xxjj1.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.xidian.edu.cn/About/XDU_Overview.htm",
+          "checkedAt": "2026-12-29",
+          "note": "校方英文官网核对正式英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://www.moe.gov.cn/srcsite/A22/yjss_xwgl/xwgl_xwsy/202101/t20210113_509633.html",
+          "checkedAt": "2026-12-29",
+          "note": "1401 一级学科于 2020-12-30 获批设立，晚于第四轮评估，本库第四轮档位不适用。",
+          "notApplicable": true
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2026 本科专业榜 080704 微电子科学与工程，全国第 7 名。不代表 1401 研究生学科排名。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/srcsite/A02/zfs_gdxxzc/201504/t20150408_189397.html",
+          "checkedAt": "2026-12-30",
+          "note": "只核实来源说明和主色映射，四色整体仍待核。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://jcdlyjy.xidian.edu.cn/yjygk/yjyjj.htm",
+          "checkedAt": "2026-12-30",
+          "note": "专业简介依据校方公开资料摘要。取证范围：学院明确列出的两项优势方向及一项研究领域。评估和名次引用见简介复核证据。"
+        }
+      }
+    },
+    {
+      "id": "njust",
+      "name": "南京理工大学",
+      "enName": "Nanjing University of Science and Technology",
+      "motto": "进德修业，志道鼎新",
+      "mottoEn": "Unity, Dedication, Truth and Innovation",
+      "location": "江苏·南京",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "南京理工大学视觉识别手册 A2-1 列出标准紫 #990099（RGB 153/0/153）。",
+      "colorCalibrated": false,
+      "intro": "南京理工大学相关培养或招生资料列出量子计算与量子芯片、射频集成电路设计与设计自动化、微系统集成与封装技术。软科 2026 年微电子科学与工程本科专业榜全国第 24 名。",
+      "strengths": [
+        "量子计算与量子芯片",
+        "射频集成电路设计与设计自动化",
+        "微系统集成与封装技术"
+      ],
+      "links": [
+        {
+          "label": "本科招生信息网",
+          "url": "https://zsb.njust.edu.cn/"
+        }
+      ],
+      "notes": null,
+      "ruanke": {
+        "rank": 24,
+        "percentile": null,
+        "year": 2026
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://english.njust.edu.cn/_t21/main.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官网原文作 Innovationn（多一个 n），已校正拼写笔误"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://zsb.njust.edu.cn/NanLiGongZSB/detail?id=1143",
+          "checkedAt": "2026-12-26",
+          "note": "本科招生网学院介绍列出的前沿研究方向"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第757号，学校标识码 4132010288，南京理工大学，所在地南京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第757号，学校标识码 4132010288，南京理工大学，所在地南京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://zsb.njust.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "已复核 1 个入口。逐项来源及访问结果见 docs/evidence/university-links-20261227.json。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://zsb.njust.edu.cn/NanLiGongZSB/detail?id=1278",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://sie.njust.edu.cn/_upload/article/files/fc/6e/d13397d246e2a289f386b6c26c05/e6acb7a9-b74f-4bd8-a468-aa9ff465da2c.pdf#page=2",
+          "checkedAt": "2026-12-29",
+          "note": "外部核读校方发布的 PDF 原文；本机直连状态未独立测定。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://www.moe.gov.cn/srcsite/A22/yjss_xwgl/xwgl_xwsy/202101/t20210113_509633.html",
+          "checkedAt": "2026-12-29",
+          "note": "1401 一级学科于 2020-12-30 获批设立，晚于第四轮评估，本库第四轮档位不适用。",
+          "notApplicable": true
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2026 本科专业榜 080704 微电子科学与工程，全国第 24 名。不代表 1401 研究生学科排名。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://zsb.njust.edu.cn/NanLiGongZSB/detail?id=1143",
+          "checkedAt": "2026-12-30",
+          "note": "专业简介依据校方公开资料摘要。取证范围：本科招生网学院介绍列出的前沿研究方向。评估和名次引用见简介复核证据。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://zs.njust.edu.cn/_upload/article/files/3b/d8/07e54d3a46048e73bc3f7ffbe7f7/86336d12-b0c5-4301-9bed-e7bff1c77d1d.pdf#page=9",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "nuaa",
+      "name": "南京航空航天大学",
+      "enName": "Nanjing University of Aeronautics and Astronautics",
+      "motto": "智周万物，道济天下",
+      "mottoEn": "Push the frontiers of knowledge on all fronts, make the world we live in a better place",
+      "location": "江苏·南京",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "学校官网介绍学校视觉形象识别系统统一采用“南航蓝”。",
+      "colorCalibrated": false,
+      "intro": "南京航空航天大学与集成电路科学与工程有关的校方资料列出数字集成电路与系统、射频模拟集成电路设计、光子集成芯片。软科 2026 年微电子科学与工程本科专业榜全国第 26 名。",
+      "strengths": [
+        "数字集成电路与系统",
+        "射频模拟集成电路设计",
+        "光子集成芯片"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.nuaa.edu.cn/"
+        }
+      ],
+      "notes": null,
+      "ruanke": {
+        "rank": 26,
+        "percentile": null,
+        "year": 2026
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://arf2023.nuaa.edu.cn/18084/list.htm",
+          "checkedAt": "2026-12-23",
+          "note": "校方英文页写明 school motto（智周万物，道济天下）"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://ic.nuaa.edu.cn/18975/list.htm",
+          "checkedAt": "2026-12-26",
+          "note": "学位授权点介绍中的稳定研究特色"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第756号，学校标识码 4132010287，南京航空航天大学，所在地南京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第756号，学校标识码 4132010287，南京航空航天大学，所在地南京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.nuaa.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 1 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://nuaa.edu.cn/2021/0308/c14599a237515/page.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.nuaa.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://www.moe.gov.cn/srcsite/A22/yjss_xwgl/xwgl_xwsy/202101/t20210113_509633.html",
+          "checkedAt": "2026-12-29",
+          "note": "1401 一级学科于 2020-12-30 获批设立，晚于第四轮评估，本库第四轮档位不适用。",
+          "notApplicable": true
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2026 本科专业榜 080704 微电子科学与工程，全国第 26 名。不代表 1401 研究生学科排名。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://ic.nuaa.edu.cn/18975/list.htm",
+          "checkedAt": "2026-12-30",
+          "note": "专业简介依据校方公开资料摘要。取证范围：学位授权点介绍中的稳定研究特色。评估和名次引用见简介复核证据。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://nuaa.edu.cn/2020/0623/c852a205879/page.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "fzu",
+      "name": "福州大学",
+      "enName": "Fuzhou University",
+      "motto": "明德至诚，博学远志",
+      "mottoEn": "In the endless pursuit of virtue and learning",
+      "location": "福建·福州",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": null,
+      "colorSource": "官网《校标校训》说明校徽采用单色红色。",
+      "colorCalibrated": false,
+      "intro": "福州大学与集成电路科学与工程相关的校方师资资料列出智能传感器芯片设计、人工智能芯片设计。软科 2026 年微电子科学与工程本科专业榜全国第 27 名。",
+      "strengths": [
+        "智能传感器芯片设计",
+        "人工智能芯片设计"
+      ],
+      "links": [
+        {
+          "label": "学校简介",
+          "url": "https://zsb.fzu.edu.cn/xxgk/xxjj.htm"
+        }
+      ],
+      "notes": "brand 官方色值待人工核实补录。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「福州大学」。依此补学校官网 https://www.fzu.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.fzu.edu.cn/xxgk/xxzc.htm（原文：“第一百一十六条 学校校训是“明德至诚，博学远志””）。依此补 motto；仅补上述字段，未据此推断其他字段。",
+      "ruanke": {
+        "rank": 27,
+        "percentile": null,
+        "year": 2026
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.fzu.edu.cn/About_FZU.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://wx.fzu.edu.cn/info/1045/3104.htm",
+          "checkedAt": "2026-12-26",
+          "note": "福建省集成电路设计中心主任魏榕山教授列出的两项研究方向"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1167号，学校标识码 4135010386，福州大学，所在地福州市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1167号，学校标识码 4135010386，福州大学，所在地福州市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://zsb.fzu.edu.cn/xxgk/xxjj.htm",
+          "checkedAt": "2026-12-27",
+          "note": "已复核 1 个入口。逐项来源及访问结果见 docs/evidence/university-links-20261227.json。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.fzu.edu.cn/info/1041/3746.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.fzu.edu.cn/xxgk/xxzc.htm",
+          "checkedAt": "2026-12-29",
+          "note": "外部读取校方官方正文，核对英文校名；本机直连状态未独立测定。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://www.moe.gov.cn/srcsite/A22/yjss_xwgl/xwgl_xwsy/202101/t20210113_509633.html",
+          "checkedAt": "2026-12-29",
+          "note": "1401 一级学科于 2020-12-30 获批设立，晚于第四轮评估，本库第四轮档位不适用。",
+          "notApplicable": true
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2026 本科专业榜 080704 微电子科学与工程，全国第 27 名。不代表 1401 研究生学科排名。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://wx.fzu.edu.cn/info/1045/3104.htm",
+          "checkedAt": "2026-12-30",
+          "note": "专业简介依据校方公开资料摘要。取证范围：福建省集成电路设计中心主任魏榕山教授列出的两项研究方向。评估和名次引用见简介复核证据。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.fzu.edu.cn/info/1044/1004.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "shu",
+      "name": "上海大学",
+      "enName": "Shanghai University",
+      "motto": "自强不息，道济天下",
+      "mottoEn": "Striving for Excellence and Serving the World",
+      "location": "上海",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "上海大学 2015 年视觉形象识别系统管理暂行办法列出上大蓝（CMYK 100/70/20/20）。",
+      "colorCalibrated": false,
+      "intro": "上海大学与集成电路科学与工程有关的校方资料列出集成电路制造工程、集成电路设计与设计自动化、集成微纳电子与智能传感系统。软科 2026 年微电子科学与工程本科专业榜全国第 28 名。",
+      "strengths": [
+        "集成电路制造工程",
+        "集成电路设计与设计自动化",
+        "集成微纳电子与智能传感系统"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.shu.edu.cn/"
+        }
+      ],
+      "notes": null,
+      "ruanke": {
+        "rank": 28,
+        "percentile": null,
+        "year": 2026
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://mgi.shu.edu.cn/info/1012/23858.htm",
+          "checkedAt": "2026-12-23",
+          "note": "校方英文学院页写明 Guided by its motto；另见 en.shu.edu.cn Vision & Mission 两条完整校训译文"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://gmis.shu.edu.cn/ZSJZ/SS/2027/ShowMajor.php-ID%3D1130.htm",
+          "checkedAt": "2026-12-26",
+          "note": "研究生院公布的一级学科硕士点三个方向"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第706号，学校标识码 4131010280，上海大学，所在地上海市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第706号，学校标识码 4131010280，上海大学，所在地上海市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.shu.edu.cn/index.htm",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 1 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://ece.shu.edu.cn/__local/C/D3/19/F458E13C57214210D2714CE0366_60F0DCAA_335A0.pdf#page=1",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.shu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://www.moe.gov.cn/srcsite/A22/yjss_xwgl/xwgl_xwsy/202101/t20210113_509633.html",
+          "checkedAt": "2026-12-29",
+          "note": "1401 一级学科于 2020-12-30 获批设立，晚于第四轮评估，本库第四轮档位不适用。",
+          "notApplicable": true
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2026 本科专业榜 080704 微电子科学与工程，全国第 28 名。不代表 1401 研究生学科排名。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://gmis.shu.edu.cn/ZSJZ/SS/2027/ShowMajor.php-ID%3D1130.htm",
+          "checkedAt": "2026-12-30",
+          "note": "专业简介依据校方公开资料摘要。取证范围：研究生院公布的一级学科硕士点三个方向。评估和名次引用见简介复核证据。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://xxgk.shu.edu.cn/info/1538/6324.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "swjtu",
+      "name": "西南交通大学",
+      "enName": "Southwest Jiaotong University",
+      "motto": "精勤求学，敦笃励志，果毅力行，忠恕任事",
+      "mottoEn": "Diligence, Ambition, Tenacity and Loyalty",
+      "location": "四川·成都",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "《西南交通大学章程》第八十四条规定标准色为交大蓝（CMYK 93/40/5/5）和交大黄（0/40/100/0）。",
+      "colorCalibrated": false,
+      "intro": "西南交通大学与集成电路科学与工程有关的校方资料列出集成电路设计与设计自动化、功率半导体与电能变换、电子封装与系统集成。软科 2026 年微电子科学与工程本科专业榜全国第 32 名。",
+      "strengths": [
+        "集成电路设计与设计自动化",
+        "功率半导体与电能变换",
+        "电子封装与系统集成"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.swjtu.edu.cn/"
+        },
+        {
+          "label": "地球科学与环境工程学院",
+          "url": "https://gsee.swjtu.edu.cn/"
+        }
+      ],
+      "notes": null,
+      "ruanke": {
+        "rank": 32,
+        "percentile": null,
+        "year": 2026
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.swjtu.edu.cn/list4.jsp?urltype=tree.TreeTempUrl&wbtreeid=1011",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://sic.swjtu.edu.cn/xygk/xyjj.htm",
+          "checkedAt": "2026-12-26",
+          "note": "集成电路科学与工程学院简介所列重点方向"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2377号，学校标识码 4151010613，西南交通大学，所在地成都市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2377号，学校标识码 4151010613，西南交通大学，所在地成都市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.swjtu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://zlfz.swjtu.edu.cn/info/1056/1886.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.swjtu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://www.moe.gov.cn/srcsite/A22/yjss_xwgl/xwgl_xwsy/202101/t20210113_509633.html",
+          "checkedAt": "2026-12-29",
+          "note": "1401 一级学科于 2020-12-30 获批设立，晚于第四轮评估，本库第四轮档位不适用。",
+          "notApplicable": true
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2026 本科专业榜 080704 微电子科学与工程，全国第 32 名。不代表 1401 研究生学科排名。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://sic.swjtu.edu.cn/xygk/xyjj.htm",
+          "checkedAt": "2026-12-30",
+          "note": "专业简介依据校方公开资料摘要。取证范围：集成电路科学与工程学院简介所列重点方向。评估和名次引用见简介复核证据。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/srcsite/A02/zfs_gdxxzc/201504/t20150408_189401.html",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -2756,7 +3668,7 @@
       },
       "colorSource": "seed",
       "colorCalibrated": false,
-      "intro": "安徽大学位于安徽·合肥，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 34。",
+      "intro": "安徽大学校方报道提到存储电路设计、新型存储器件、RRAM存算一体。软科 2026 年微电子科学与工程本科专业榜全国第 34 名。",
       "strengths": [
         "存储电路设计",
         "新型存储器件",
@@ -2810,82 +3722,365 @@
           "sourceUrl": "https://job.ahu.edu.cn/_upload/article/files/45/d0/f0fec2f044b694f5404e68735691/30ef0c6f-d001-474e-9160-ff30fea1614a.pdf#page=10",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.ahu.edu.cn/_t992/2023/1117/c15046a322681/page.htm",
+          "checkedAt": "2026-12-29",
+          "note": "外部读取校方官方正文，核对英文校名；本机直连状态未独立测定。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://www.moe.gov.cn/srcsite/A22/yjss_xwgl/xwgl_xwsy/202101/t20210113_509633.html",
+          "checkedAt": "2026-12-29",
+          "note": "1401 一级学科于 2020-12-30 获批设立，晚于第四轮评估，本库第四轮档位不适用。",
+          "notApplicable": true
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2026 本科专业榜 080704 微电子科学与工程，全国第 34 名。不代表 1401 研究生学科排名。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.ahu.edu.cn/2026/1106/c15129a405347/page.htm",
+          "checkedAt": "2026-12-30",
+          "note": "专业简介依据校方公开资料摘要。取证范围：学校科研报道列出的两个研究领域和一项具体技术方向。评估和名次引用见简介复核证据。"
         }
       }
     },
     {
-      "id": "seu",
-      "name": "东南大学",
-      "enName": "Southeast University",
-      "motto": "止于至善",
-      "mottoEn": "Strive for Perfection",
-      "location": "江苏·南京",
+      "id": "sustech",
+      "name": "南方科技大学",
+      "enName": "Southern University of Science and Technology",
+      "motto": "明德求是、日新自强",
+      "mottoEn": "Virtue, Truth, and Advance",
+      "location": "广东·深圳",
       "inRotation": true,
       "disciplineLevel": null,
-      "qsRank": 335,
+      "qsRank": null,
       "qsRankBand": null,
-      "brand": {
-        "primary": "#4D7C2C",
-        "secondary": "#8A6D1F",
-        "tint": "#EAEFE6",
-        "deep": "#2D481A"
-      },
-      "colorSource": "学校视觉识别系统（东南绿），由需求方预先确认",
-      "colorCalibrated": true,
-      "intro": "东南大学位于江苏·南京，是教育部直属、以工科见长的高水平大学（校训「止于至善」）。在集成电路领域设有微电子相关的学院与科研平台，是国内集成电路人才培养的重要基地之一。本条为占位文案，其集成电路学科的具体平台、实验室与研究方向待人工按学校官网核实后补全。（注：东南大学系按需求方要求、通过数据管线的 INCLUSIONS 覆盖清单跨口径并入本库，并非来自软科 080704 原榜。）",
+      "brand": null,
+      "colorSource": "南方科技大学标识使用规范列出校徽标准色南科大橙（RGB 237/108/0）。",
+      "colorCalibrated": false,
+      "intro": "南方科技大学与集成电路科学与工程有关的校方资料列出集成电路设计方法学、集成电路芯片设计、集成电路制造与工艺。软科 2026 年微电子科学与工程本科专业榜全国第 20 名。",
       "strengths": [
-        "集成电路EDA",
-        "高能效芯片设计",
-        "功率集成芯片与系统"
+        "集成电路设计方法学",
+        "集成电路芯片设计",
+        "集成电路制造与工艺"
       ],
       "links": [
         {
           "label": "学校官网",
-          "url": "https://www.seu.edu.cn/"
-        },
-        {
-          "label": "研究生招生网",
-          "url": "https://yzb.seu.edu.cn/"
+          "url": "https://www.sustech.edu.cn/"
         }
       ],
-      "notes": "intro 仍为占位文案（2026-11-01 按需求方要求补录），待按东南大学官网另行复核。",
-      "ruanke": null,
+      "notes": "brand 官方色值待人工核实补录。 [2026-12-21 官网核验] 官网首页 HTTP 200，页面标题「南方科技大学」。依此补学校官网 https://www.sustech.edu.cn/；仅补上述字段，未据此推断其他字段。 [2026-12-21 官网核验] 校训摘自 https://www.sustech.edu.cn/zh/about.html（原文：“践行“明德求是、日新自强”的校训精神”）。依此补 motto；仅补上述字段，未据此推断其他字段。",
+      "ruanke": {
+        "rank": 20,
+        "percentile": null,
+        "year": 2026
+      },
       "fieldStatus": {
         "mottoEn": {
           "state": "verified",
-          "sourceUrl": "https://cis.seu.edu.cn/hwenglish/2024/0629/c54341a495890/page.htm",
+          "sourceUrl": "https://www.sustech.edu.cn/en/about.html",
           "checkedAt": "2026-12-23",
-          "note": "校方院系双语页对校训「止于至善」给出的 English meaning: Strive for Perfection"
+          "note": "官方英文站/章程刊载"
         },
         "strengths": {
           "state": "verified",
-          "sourceUrl": "https://ic.seu.edu.cn/kygk/list.htm",
+          "sourceUrl": "https://newshub.sustech.edu.cn/html/202209/42645.html",
           "checkedAt": "2026-12-26",
-          "note": "学院科研概况列出的前三项，替换旧占位标签"
+          "note": "学校学位点获批公告列出的深港微电子学院研究方向"
         },
         "name": {
           "state": "verified",
           "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
           "checkedAt": "2026-12-27",
-          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第755号，学校标识码 4132010286，东南大学，所在地南京市。"
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2071号，学校标识码 4144014325，南方科技大学，所在地深圳市。"
         },
         "location": {
           "state": "verified",
           "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
           "checkedAt": "2026-12-27",
-          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第755号，学校标识码 4132010286，东南大学，所在地南京市。"
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2071号，学校标识码 4144014325，南方科技大学，所在地深圳市。"
         },
         "links": {
           "state": "verified",
-          "sourceUrl": "https://www.seu.edu.cn/2/",
+          "sourceUrl": "https://www.sustech.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 1 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://osa.sustech.edu.cn/aid/233.html",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.sustech.edu.cn/en/about-en",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://www.moe.gov.cn/srcsite/A22/yjss_xwgl/xwgl_xwsy/202101/t20210113_509633.html",
+          "checkedAt": "2026-12-29",
+          "note": "1401 一级学科于 2020-12-30 获批设立，晚于第四轮评估，本库第四轮档位不适用。",
+          "notApplicable": true
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2026 本科专业榜 080704 微电子科学与工程，全国第 20 名。不代表 1401 研究生学科排名。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://newshub.sustech.edu.cn/html/202209/42645.html",
+          "checkedAt": "2026-12-30",
+          "note": "专业简介依据校方公开资料摘要。取证范围：学校学位点获批公告列出的深港微电子学院研究方向。评估和名次引用见简介复核证据。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://sustech.edu.cn/uploads/files/2022/11/11141704_45992.pdf#page=4",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "njupt",
+      "name": "南京邮电大学",
+      "enName": "Nanjing University of Posts and Telecommunications",
+      "motto": "厚德 弘毅 求是 笃行",
+      "mottoEn": "Morality, persistence, practicality and sincerity",
+      "location": "江苏·南京",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": "#00713C",
+        "secondary": "#023C20",
+        "tint": "#E0EEE8",
+        "deep": "#004223"
+      },
+      "colorSource": "章程第七十九条规定学校标识色为蓝色（C100 M90）。",
+      "colorCalibrated": false,
+      "intro": "南京邮电大学相关培养或招生资料列出通信集成电路与先进封测、宽禁带半导体与功率集成、微纳电子器件与微纳系统。软科 2026 年微电子科学与工程本科专业榜全国第 21 名。",
+      "strengths": [
+        "通信集成电路与先进封测",
+        "宽禁带半导体与功率集成",
+        "微纳电子器件与微纳系统"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.njupt.edu.cn/"
+        },
+        {
+          "label": "研究生招生网",
+          "url": "https://yzb.njupt.edu.cn/"
+        }
+      ],
+      "notes": null,
+      "ruanke": {
+        "rank": 21,
+        "percentile": null,
+        "year": 2026
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "http://njupt.edu.cn/en/wUniversitywsMottoandSpirit/list.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文 University's Motto and Spirit 页写明 motto（厚德、弘毅、求是、笃行）"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://yzb.njupt.edu.cn/2026/1008/c7801a309303/page.htm",
+          "checkedAt": "2026-12-26",
+          "note": "研究生招生学院介绍公布的三个重点方向"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第762号，学校标识码 4132010293，南京邮电大学，所在地南京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第762号，学校标识码 4132010293，南京邮电大学，所在地南京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.njupt.edu.cn/",
           "checkedAt": "2026-12-27",
           "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
         },
         "motto": {
           "state": "verified",
-          "sourceUrl": "https://www.seu.edu.cn/p47320c47319/list.psp",
+          "sourceUrl": "https://www.njupt.edu.cn/_t44/2025/1017/c17221a290179/pagem.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.njupt.edu.cn/en/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://www.moe.gov.cn/srcsite/A22/yjss_xwgl/xwgl_xwsy/202101/t20210113_509633.html",
+          "checkedAt": "2026-12-29",
+          "note": "1401 一级学科于 2020-12-30 获批设立，晚于第四轮评估，本库第四轮档位不适用。",
+          "notApplicable": true
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2026 本科专业榜 080704 微电子科学与工程，全国第 21 名。不代表 1401 研究生学科排名。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://yzb.njupt.edu.cn/2026/1008/c7801a309303/page.htm",
+          "checkedAt": "2026-12-30",
+          "note": "专业简介依据校方公开资料摘要。取证范围：研究生招生学院介绍公布的三个重点方向。评估和名次引用见简介复核证据。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.njupt.edu.cn/_t44/2025/1017/c17221a290179/pagem.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "szu",
+      "name": "深圳大学",
+      "enName": "Shenzhen University",
+      "motto": "自立、自律、自强",
+      "mottoEn": "Self-reliance, self-discipline, self-improvement",
+      "location": "广东·深圳",
+      "inRotation": true,
+      "disciplineLevel": null,
+      "qsRank": null,
+      "qsRankBand": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
+      "colorCalibrated": false,
+      "intro": "深圳大学与集成电路科学与工程相关的校方师资资料列出高能效低功耗数字集成电路设计、可穿戴脑机交互芯片、高效益边缘计算人工智能芯片。软科 2026 年微电子科学与工程本科专业榜全国第 30 名。",
+      "strengths": [
+        "高能效低功耗数字集成电路设计",
+        "可穿戴脑机交互芯片",
+        "高效益边缘计算人工智能芯片"
+      ],
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.szu.edu.cn/"
+        },
+        {
+          "label": "电子与信息工程学院",
+          "url": "https://ceie.szu.edu.cn/"
+        }
+      ],
+      "notes": null,
+      "ruanke": {
+        "rank": 30,
+        "percentile": null,
+        "year": 2026
+      },
+      "fieldStatus": {
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.szu.edu.cn/About/About2.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://lxs.szu.edu.cn/info/1222/3148.htm",
+          "checkedAt": "2026-12-26",
+          "note": "集成电路工程导师简介中同一导师的三个方向"
+        },
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2031号，学校标识码 4144010590，深圳大学，所在地深圳市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2031号，学校标识码 4144010590，深圳大学，所在地深圳市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.szu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "按校名核对 2 个官方入口，逐项来源及访问结果见 docs/evidence/university-links-20261227.json"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.szu.edu.cn/info/1161/13328.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://ceie.szu.edu.cn/en/info/1148/1395.htm",
+          "checkedAt": "2026-12-29",
+          "note": "外部读取校方官方正文，核对英文校名；本机直连状态未独立测定。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://www.moe.gov.cn/srcsite/A22/yjss_xwgl/xwgl_xwsy/202101/t20210113_509633.html",
+          "checkedAt": "2026-12-29",
+          "note": "1401 一级学科于 2020-12-30 获批设立，晚于第四轮评估，本库第四轮档位不适用。",
+          "notApplicable": true
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2026 本科专业榜 080704 微电子科学与工程，全国第 30 名。不代表 1401 研究生学科排名。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://lxs.szu.edu.cn/info/1222/3148.htm",
+          "checkedAt": "2026-12-30",
+          "note": "专业简介依据校方公开资料摘要。取证范围：集成电路工程导师简介中同一导师的三个方向。评估和名次引用见简介复核证据。"
         }
       }
     }

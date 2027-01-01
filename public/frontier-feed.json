@@ -52,6 +52,32 @@
         "url": "https://www.semi.org/"
       }
     ],
+    "1405": [
+      {
+        "id": "1405-1",
+        "index": 1,
+        "name": "计算机视觉",
+        "desc": "从图像与视频中提取物体、空间和运动信息。",
+        "sourceLabel": "斯坦福人工智能实验室",
+        "url": "https://ai.stanford.edu/research-groups/"
+      },
+      {
+        "id": "1405-2",
+        "index": 2,
+        "name": "自然语言与语音处理",
+        "desc": "研究文本与语音的表示、理解和生成。",
+        "sourceLabel": "斯坦福人工智能实验室",
+        "url": "https://ai.stanford.edu/research-groups/"
+      },
+      {
+        "id": "1405-3",
+        "index": 3,
+        "name": "强化学习与机器人",
+        "desc": "让机器人通过环境反馈调整动作策略。",
+        "sourceLabel": "斯坦福人工智能实验室",
+        "url": "https://ai.stanford.edu/research-groups/"
+      }
+    ],
     "0810": [
       {
         "id": "6g-terahertz",
@@ -450,6 +476,110 @@
         "desc": "研究混凝土与钢-混凝土组合结构的力学性能、损伤演化与极限承载机理。",
         "sourceLabel": "ASME（美国机械工程师学会）",
         "url": "https://www.asme.org/"
+      }
+    ],
+    "0803": [
+      {
+        "id": "0803-1",
+        "index": 1,
+        "name": "半导体量子光学",
+        "desc": "研究半导体中光子与电子的相互作用及其量子特性。",
+        "sourceLabel": "亚利桑那大学光学学院",
+        "url": "https://optics.arizona.edu/research/research-specialties/optical-physics"
+      },
+      {
+        "id": "0803-2",
+        "index": 2,
+        "name": "超快激光与高次谐波",
+        "desc": "用短脉冲激光研究电子运动，探索短波长光源。",
+        "sourceLabel": "亚利桑那大学光学学院",
+        "url": "https://optics.arizona.edu/research/research-specialties/optical-physics"
+      },
+      {
+        "id": "0803-3",
+        "index": 3,
+        "name": "激光冷却与俘获",
+        "desc": "通过调控光场降低原子运动速度，并将原子限制在特定区域。",
+        "sourceLabel": "亚利桑那大学光学学院",
+        "url": "https://optics.arizona.edu/research/research-specialties/optical-physics"
+      }
+    ],
+    "0805": [
+      {
+        "id": "0805-1",
+        "index": 1,
+        "name": "太阳能与储能材料",
+        "desc": "研究材料结构如何影响光电转换和能量存储。",
+        "sourceLabel": "斯坦福大学材料科学与工程系",
+        "url": "https://mse.stanford.edu/research-impact/research-overview"
+      },
+      {
+        "id": "0805-2",
+        "index": 2,
+        "name": "生物材料与界面",
+        "desc": "研究材料表面与细胞、组织之间的相互作用。",
+        "sourceLabel": "斯坦福大学材料科学与工程系",
+        "url": "https://mse.stanford.edu/research-impact/research-overview"
+      },
+      {
+        "id": "0805-3",
+        "index": 3,
+        "name": "材料合成与制造",
+        "desc": "通过改变合成路径与加工条件调控材料微观结构。",
+        "sourceLabel": "斯坦福大学材料科学与工程系",
+        "url": "https://mse.stanford.edu/research-impact/research-overview"
+      }
+    ],
+    "0809": [
+      {
+        "id": "0809-1",
+        "index": 1,
+        "name": "射频与毫米波电路",
+        "desc": "研究高频信号收发电路，在带宽、噪声与功耗之间寻找平衡。",
+        "sourceLabel": "斯坦福大学电气工程系",
+        "url": "https://ee.stanford.edu/research/integrated-circuits-and-power-electronics"
+      },
+      {
+        "id": "0809-2",
+        "index": 2,
+        "name": "功率变换",
+        "desc": "研究电能转换电路如何减少开关损耗并提高效率。",
+        "sourceLabel": "斯坦福大学电气工程系",
+        "url": "https://ee.stanford.edu/research/integrated-circuits-and-power-electronics"
+      },
+      {
+        "id": "0809-3",
+        "index": 3,
+        "name": "生物传感电路",
+        "desc": "将微弱的生物信号转化为可测量的电信号。",
+        "sourceLabel": "斯坦福大学电气工程系",
+        "url": "https://ee.stanford.edu/research/integrated-circuits-and-power-electronics"
+      }
+    ],
+    "0835": [
+      {
+        "id": "0835-1",
+        "index": 1,
+        "name": "软件架构评估",
+        "desc": "分析架构选择对性能、安全性和可维护性的影响。",
+        "sourceLabel": "卡内基梅隆大学软件工程研究所",
+        "url": "https://www.sei.cmu.edu/library/the-architecture-tradeoff-analysis-method/"
+      },
+      {
+        "id": "0835-2",
+        "index": 2,
+        "name": "安全持续交付",
+        "desc": "将安全检查纳入开发、构建和交付流程。",
+        "sourceLabel": "卡内基梅隆大学软件工程研究所",
+        "url": "https://www.sei.cmu.edu/news/new-model-provides-blueprint-for-devsecops/"
+      },
+      {
+        "id": "0835-3",
+        "index": 3,
+        "name": "大规模软件测试",
+        "desc": "研究如何为大型系统组织测试并分析测试结果。",
+        "sourceLabel": "卡内基梅隆大学软件工程研究所",
+        "url": "https://www.sei.cmu.edu/library/file_redirect/2018_017_001_529045.pdf/#page=10"
       }
     ]
   },

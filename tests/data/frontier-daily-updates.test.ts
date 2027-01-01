@@ -192,6 +192,30 @@ describe('按专业选稿与跨学科合并', () => {
 })
 
 describe('滚动批次合并', () => {
+  it('某专业来源全部失败时保留该专业旧数据，不把同条过期数据带回其他专业', () => {
+    const previous = [
+      update('legacy', '2026-10-01', { disciplineCodes: ['0812', '0810'], crossDiscipline: true }),
+      update('expired', '2026-10-01', { disciplineCodes: ['0810'] }),
+      update('invalid', '2026-12-21')
+    ]
+    const options = { edition: '2026-12-20', retentionDays: 30 }
+    const merged = mergeRollingUpdates(previous, [], { ...options, failedCodes: new Set(['0812']) })
+    expect(merged.items).toEqual([{ ...previous[0], disciplineCodes: ['0812'], crossDiscipline: false }])
+    expect(merged.droppedIds).toEqual(['expired', 'invalid'])
+    expect(previous[0].disciplineCodes).toEqual(['0812', '0810'])
+    expect(mergeRollingUpdates(merged.items, [], options).items).toEqual([])
+  })
+
+  it('其他专业再次收录同一论文时保留失败专业已有的归属，不重复记录', () => {
+    const previous = update('paper', '2026-12-15')
+    const incoming = update('paper', '2026-12-15', { title: '新标题', disciplineCodes: ['0810'] })
+    const r = mergeRollingUpdates([previous], [incoming], {
+      edition: '2026-12-20', retentionDays: 30, failedCodes: new Set(['0812'])
+    })
+    expect(r.items).toEqual([{ ...incoming, disciplineCodes: ['0810', '0812'], crossDiscipline: true }])
+    expect(r.addedIds).toEqual([])
+  })
+
   it('保留窗口内的旧条目与人工整理条目；丢弃过旧项；新条目按日期倒序', () => {
     const previous = [
       update('curated-stable', '2026-11-26', { disciplineCodes: ['0810', '0839'], crossDiscipline: true }),

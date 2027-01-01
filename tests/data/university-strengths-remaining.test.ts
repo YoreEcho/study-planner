@@ -24,7 +24,7 @@ it.each([
   expect(new Set(evidence.map(e => e.id)).size).toBe(35)
   expect(evidence.map(e => e.id)).toEqual(lib.universities.map(u => u.id))
   expect(evidence.reduce((n, e) => n + e.strengths.length, 0)).toBe(count)
-  expect(lib.updatedAt).toBe('2026-12-27')
+  expect(lib.updatedAt).toBe('2026-12-30')
   expect(lib.fieldNotes?.strengths).toContain(base + '.md')
   expect(lib.fieldNotes?.contentGap).toContain('35 校 strengths 均已核验')
   for (const [i, e] of evidence.entries()) {

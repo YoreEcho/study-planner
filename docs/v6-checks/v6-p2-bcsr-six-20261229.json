@@ -1,0 +1,1100 @@
+[
+  {
+    "code": "0802",
+    "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0802",
+    "count": 115,
+    "boardHash": "d77b8cd38924e665b6b63b69b6a4fae8db7bd73660f3250e0f4a96cb84635109",
+    "records": [
+      {
+        "name": "清华大学",
+        "id": "tsinghua",
+        "match": "163c1426749e78eddcb56e82ca879fdcc0cd2448a1bcdfbc62983aabc04860d3"
+      },
+      {
+        "name": "北京理工大学",
+        "id": "bit",
+        "match": "fb86e5a5f815dba6b1cec7e5818c3db5efc6c6a5ed8adcb8b9e8cd60c364b37d"
+      },
+      {
+        "name": "西安交通大学",
+        "id": "xjtu",
+        "match": "0675ff1597dd17ff50f27514e90b2e39fd83caa3a00b8d289149e9d6a04e4d27"
+      },
+      {
+        "name": "哈尔滨工业大学",
+        "id": "hit",
+        "match": "e96740d2c2bdab02426dcbdb4f4ce59756856b871cf9c7e29b01ebec873fdfc2"
+      },
+      {
+        "name": "上海交通大学",
+        "id": "sjtu",
+        "match": "281684a66247b21859d8d07f1db360ffb70d1b40bcb95171d27770e1369fa5f1"
+      },
+      {
+        "name": "华中科技大学",
+        "id": "hust",
+        "match": "3d6687f2e334ee71d00c54274de8ab44b57472fae15bc1bf7036e3d0e20d8302"
+      },
+      {
+        "name": "南京航空航天大学",
+        "id": "nuaa",
+        "match": "97b3c3d6b5c6cc81500d53fd964115a8078d4e615fab60564973aacbcf150274"
+      },
+      {
+        "name": "浙江大学",
+        "id": "zju",
+        "match": "d0a14767c0357cefc4dfe682c5be4b7caafe7c986b962f71f835fe7e4ab44a63"
+      },
+      {
+        "name": "大连理工大学",
+        "id": "dlut",
+        "match": "122ced8ee3e7b3a96852a120e2a4a102c05d31f62e46a65c0274337bc979a371"
+      },
+      {
+        "name": "重庆大学",
+        "id": "cqu",
+        "match": "2bd9f79a9fdde7f7c99f1390159e4631f82e341409f682fda1dc590a50b49d99"
+      },
+      {
+        "name": "西北工业大学",
+        "id": "nwpu",
+        "match": "e108ece217bfdd49032c17588ff037deba78a21193a31bc2752ea4d1705fe998"
+      },
+      {
+        "name": "北京航空航天大学",
+        "id": "beihang",
+        "match": "3bab5b288ae0207f0ebaf3ca3f684e447ef269790f2ba8d0fcfbdb3c421d3937"
+      },
+      {
+        "name": "湖南大学",
+        "id": "hnu",
+        "match": "b0470d3aab84962399acd085fbc8cb867a7247548b215037b408dff3dc72883f"
+      },
+      {
+        "name": "天津大学",
+        "id": "tju",
+        "match": "95ddca76c63a2c5f4eea6df1a5b53794b55365c90d0d341cf5c905bb91df2d4a"
+      },
+      {
+        "name": "东南大学",
+        "id": "seu",
+        "match": "eb356dfd071d0260a62269627eb148bf18cd5f82c76152b3e404dd1fc8bb3279"
+      },
+      {
+        "name": "吉林大学",
+        "id": "jlu",
+        "match": "c795520299a5d31c47f0283d841b12357ec10a8667237ee84d568cb8b3c2528f"
+      },
+      {
+        "name": "西南交通大学",
+        "id": "swjtu",
+        "match": "f220105191a25c3eba8d1731e529afc6655215568d78b81e81ce92d7502dc107"
+      },
+      {
+        "name": "同济大学",
+        "id": "tongji",
+        "match": "a2cceafc92cee4bb8f98ca73a404a6443181c0b4cd7691ccf80df2b122eaf7db"
+      },
+      {
+        "name": "燕山大学",
+        "id": "ysu",
+        "match": "b2b838f0d0ca92b4e3afde1a72a670a25243c8e97a69bebeeb67b89d8867a868"
+      },
+      {
+        "name": "中南大学",
+        "id": "csu",
+        "match": "b8a68ead8ac305605e7651cfb325ba9507af52b2b42abe40769962cc19600988"
+      },
+      {
+        "name": "合肥工业大学",
+        "id": "hfut",
+        "match": "e2cf9edc3f66ad0d11981c6b25e0fd5b6faf72c6c5c099875ffaa34402aeaaec"
+      },
+      {
+        "name": "南京理工大学",
+        "id": "njust",
+        "match": "03c5a5f1922b9ba3e42a59394c3bfe24450e3c5a09822edf58f95eda86498f29"
+      },
+      {
+        "name": "武汉理工大学",
+        "id": "whut",
+        "match": "99ce6e3a4a30304fea2e69068f29acbd7e5237872072ae699549697b4dff100b"
+      },
+      {
+        "name": "华南理工大学",
+        "id": "scut",
+        "match": "a7bd59fc3458089c2e8128fee037f8136e34c0197e4ff6deccb130896a6b8697"
+      },
+      {
+        "name": "浙江理工大学",
+        "id": "zstu",
+        "match": "3eaefa368fa6999a80766a45ad6e6a66c733d6637f03d96a4c9bb557f6310182"
+      },
+      {
+        "name": "江苏大学",
+        "id": "ujs",
+        "match": "67976a1d46a83c0d52240fb15015ac62a1e84eea7f9c3c94280ff6d8e0cdcece"
+      },
+      {
+        "name": "东北大学",
+        "id": "neu",
+        "match": "89fe55641070151c9eecbb6b8bb121ace4c9eeac4f034c4b4cef4d1574f1c0b0"
+      },
+      {
+        "name": "广东工业大学",
+        "id": "gdut",
+        "match": "d6317abdc79d0194d3d7be86f7bbad19b4197a51306ae54ebaee75aaaca4f770"
+      },
+      {
+        "name": "浙江工业大学",
+        "id": "zjut",
+        "match": "80311fdac11afead272a272cc7d675f2a24109b006539e1a25704e07a5c09624"
+      },
+      {
+        "name": "山东大学",
+        "id": "sdu",
+        "match": "f5d474675940dfeeb01f23d9a0454d234ec25b826925da4e74562ed769ad596f"
+      },
+      {
+        "name": "北京科技大学",
+        "id": "ustb",
+        "match": "63b4ffdecfbbd62a026ea3d27de378d94c7f38f9df996a46cfe2f250595ee343"
+      },
+      {
+        "name": "上海大学",
+        "id": "shu",
+        "match": "70942e654e620fbbeacac00af5b0322257588ae9d8374f4de7438f0ca4d402f3"
+      },
+      {
+        "name": "北京交通大学",
+        "id": "bjtu",
+        "match": "b24897afb823d615461b3a3116745c914dbe2619029d9a9da01680da677e23d0"
+      },
+      {
+        "name": "北京工业大学",
+        "id": "bjut",
+        "match": "d698dd85a64294d2bd3f9107125811ae0008e7a6ed2dfd61d2c2be20c31f2827"
+      },
+      {
+        "name": "哈尔滨工程大学",
+        "id": "heu",
+        "match": "abd9f9cba87710381bc1b60b625caab25c61661ce50940fe76578f53e14aaf28"
+      }
+    ]
+  },
+  {
+    "code": "0811",
+    "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+    "count": 100,
+    "boardHash": "4411b207fcecba10d6915308bdc4c2977dec70ac3f2aa397f6da1da36991c3f9",
+    "records": [
+      {
+        "name": "东北大学",
+        "id": "neu",
+        "match": "863a2514ff740f42ba55ff76cce9671ba33fcc87e50bd703b04ff3134d93b8a2"
+      },
+      {
+        "name": "清华大学",
+        "id": "tsinghua",
+        "match": "163c1426749e78eddcb56e82ca879fdcc0cd2448a1bcdfbc62983aabc04860d3"
+      },
+      {
+        "name": "北京航空航天大学",
+        "id": "beihang",
+        "match": "7868f4e9386545901dad33ca5a292c5610d7d724ba73204574cc5c6ef72d99cb"
+      },
+      {
+        "name": "哈尔滨工业大学",
+        "id": "hit",
+        "match": "2928bb26018200b322a434cacb66b412a2f57519b2e64c5785f2a0e1d97fd6a2"
+      },
+      {
+        "name": "上海交通大学",
+        "id": "sjtu",
+        "match": "829a5c364147a94507de79728c1ec47f6901084b22cdddd86a3a5e45a9b56faa"
+      },
+      {
+        "name": "山东大学",
+        "id": "sdu",
+        "match": "75fd3c2151dd16c52947803db29b0d10feed0b5816fa81cece13041a04209d6f"
+      },
+      {
+        "name": "浙江大学",
+        "id": "zju",
+        "match": "3f1fa236854ade4656012c403516da1f973e8e86c43cf702b18a138f17213418"
+      },
+      {
+        "name": "北京理工大学",
+        "id": "bit",
+        "match": "a726a4e0118c61f2df1c013b51c593b56cadffc7d0c35bff1eb83c29d0f4a68c"
+      },
+      {
+        "name": "西安交通大学",
+        "id": "xjtu",
+        "match": "5afebf194e5a1152dfa98df21d943fc976b78bebc7a5d2016d6e1364841cba51"
+      },
+      {
+        "name": "哈尔滨工程大学",
+        "id": "heu",
+        "match": "128ca34862f56fac865cbbd2d7c7d2ae8b28c68535fbbe53664f6068448c5b58"
+      },
+      {
+        "name": "西北工业大学",
+        "id": "nwpu",
+        "match": "c0ded6fa67bb992abb333e6b0ead4eb6fd0c48044e43f0fa4e9012bcc245a3b5"
+      },
+      {
+        "name": "大连理工大学",
+        "id": "dlut",
+        "match": "6c94bc6290ce70513967300b4e7e32929a05880d7d116cbb229d9a0772f04aab"
+      },
+      {
+        "name": "中南大学",
+        "id": "csu",
+        "match": "e1ab9b55a3633a40556c84aac7ab18986166faa8f266330b491f6598712f90c3"
+      },
+      {
+        "name": "华中科技大学",
+        "id": "hust",
+        "match": "6b36ba63767dff329bc69238fb3143906427f8a6d26f9ad392929fa081b2822f"
+      },
+      {
+        "name": "湖南大学",
+        "id": "hnu",
+        "match": "b0470d3aab84962399acd085fbc8cb867a7247548b215037b408dff3dc72883f"
+      },
+      {
+        "name": "东南大学",
+        "id": "seu",
+        "match": "604310b7f7b7252ce25124b261cd80b83654b4f0511d3446929a8e13ee91b7dc"
+      },
+      {
+        "name": "同济大学",
+        "id": "tongji",
+        "match": "50bf7d91febcdbb8d21aa5f6bce75a67dc2de133b7eff3ebee5f48fb8f92f7cb"
+      },
+      {
+        "name": "南京航空航天大学",
+        "id": "nuaa",
+        "match": "42c169f1cdeaa3923c54f8891b6c11e95b16218c30cf019c3629d2192cb0ed4e"
+      },
+      {
+        "name": "广东工业大学",
+        "id": "gdut",
+        "match": "57ad3386cecc658995b0fb46b550213a81db50b5b9f80ef9d5bfc35a2fe91643"
+      },
+      {
+        "name": "南京理工大学",
+        "id": "njust",
+        "match": "0556f6894823fb8f55db737cb0aff728055f0d44f34a7e5aa6add2e623c41614"
+      },
+      {
+        "name": "南开大学",
+        "id": "nankai",
+        "match": "ce8ecb06944054dbfb91c82384efed057027590104742368e7530c2ae338f0fa"
+      },
+      {
+        "name": "华东理工大学",
+        "id": "ecust",
+        "match": "652f282b8cc54f54193f07f770892996bf602b6400326cdf73abe4e1e4ce6f90"
+      },
+      {
+        "name": "山东科技大学",
+        "id": "sdust",
+        "match": "aa50674852486cf822541ad0374cd3a6b73949683d327af10d5c56f381b6b2c0"
+      },
+      {
+        "name": "北京工业大学",
+        "id": "bjut",
+        "match": "77cdab484f81fe5d2d1d48d46db81a090978cab3611968c12b9f7c7776b4748d"
+      },
+      {
+        "name": "北京科技大学",
+        "id": "ustb",
+        "match": "76e8636b21f242cc0ef8103752b6fc1eea48cb8afb765876323a584d298dd1ee"
+      },
+      {
+        "name": "华南理工大学",
+        "id": "scut",
+        "match": "34c73bf3f68ad822eb9ca564c02077caceddc463b234c788f533903f96aef6ab"
+      },
+      {
+        "name": "杭州电子科技大学",
+        "id": "hdu",
+        "match": "878f125ee8e7ba420db9c842def50b92995bd90eaa59cdb4f14ce19f112dd5ad"
+      },
+      {
+        "name": "重庆大学",
+        "id": "cqu",
+        "match": "c3412f1de3663d46556326fb3af7e7f0879ca320f1dcfa8e8a264695a142de49"
+      },
+      {
+        "name": "南京邮电大学",
+        "id": "njupt",
+        "match": "0c789ccd980335e471637cc8c0263743021d9c6fb24b58d58ab9f837160501ab"
+      },
+      {
+        "name": "天津大学",
+        "id": "tju",
+        "match": "f6d9602055f4fe2b5eeaa360c61c51e103631338992d9f9e2973601cd193b38f"
+      },
+      {
+        "name": "江南大学",
+        "id": "jiangnan",
+        "match": "a3d7ff5d5ca886fee39b7220431e0018c7c9aacbe478faad44e4c1fe7dee701d"
+      },
+      {
+        "name": "中国科学技术大学",
+        "id": "ustc",
+        "match": "e92e1ba6c8851b4da2905482d0f37e8001a714ac041c0e14aa46d7e23eefe224"
+      },
+      {
+        "name": "上海大学",
+        "id": "shu",
+        "match": "afd1a26148c16032dd3c5946e3728c0b6cb871062a122f3a2b7c4cbc617aae16"
+      },
+      {
+        "name": "中国地质大学（武汉）",
+        "id": "cug",
+        "match": "04c36bbab5702fa6cfa2f19a559ddddd11d4358a5b3e68280b4f57231fcbdab2"
+      },
+      {
+        "name": "电子科技大学",
+        "id": "uestc",
+        "match": "e586fdfe6d36dbbc9d99b920209ae15d20641ce118238d998a9e088257b8bb72"
+      }
+    ]
+  },
+  {
+    "code": "0814",
+    "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0814",
+    "count": 83,
+    "boardHash": "5f9fff8f556896737f51f1595a4cbfa33e83652587c60a1c0c767754903b259c",
+    "records": [
+      {
+        "name": "同济大学",
+        "id": "tongji",
+        "match": "03a0b2ca2249ebe071808c2b30d193cf7773ca4e5aee5a171d3d867ffb087113"
+      },
+      {
+        "name": "东南大学",
+        "id": "seu",
+        "match": "29b4f025b19d52455226a1aa31539192663629884139fe7fefeb4568d91ab7e0"
+      },
+      {
+        "name": "哈尔滨工业大学",
+        "id": "hit",
+        "match": "2349be85f269c33421003ec62895758f55ccf0ee30735753a5dcf8e222428fe1"
+      },
+      {
+        "name": "浙江大学",
+        "id": "zju",
+        "match": "ab3b872e7be871a20d9abe6209004d11963fc5aced1c38aa34f26e716f2f4990"
+      },
+      {
+        "name": "重庆大学",
+        "id": "cqu",
+        "match": "b0c0d0084280cb01103f84ebae19501b22fea8755a8181ceed10c31de323c42c"
+      },
+      {
+        "name": "深圳大学",
+        "id": "szu",
+        "match": "47ab40df4bdaeb6dc42062ea8c96fb0e4dfdd1a01f1511ec702605491b635f22"
+      },
+      {
+        "name": "清华大学",
+        "id": "tsinghua",
+        "match": "6442d70db7e0aad1bd0e74a98af0817582b5aa46cf47abbad205df7604f245a6"
+      },
+      {
+        "name": "湖南大学",
+        "id": "hnu",
+        "match": "99afaffdd70b21f4005824e5cb943c64c5363d1811ffba290e5c1dcb8b1478a9"
+      },
+      {
+        "name": "西南交通大学",
+        "id": "swjtu",
+        "match": "ceec456ba0c0d540bfef08076ee6f7a8b83f933effc3ba580201c261056d1b01"
+      },
+      {
+        "name": "山东大学",
+        "id": "sdu",
+        "match": "c96fe535b07eff317b810361587cc81834eb39ea494fce6df6866072e2b992d9"
+      },
+      {
+        "name": "北京工业大学",
+        "id": "bjut",
+        "match": "ecaaecd4cf7817b3d2e80b63c71899723bcc1c80ab0b87babe87a68b2abb16fb"
+      },
+      {
+        "name": "河海大学",
+        "id": "hhu",
+        "match": "4027fae005ea87ed62ed4f2b9206dd6c49826827c55f7857348d2297db56104d"
+      },
+      {
+        "name": "大连理工大学",
+        "id": "dlut",
+        "match": "abb1c7957ed977aa88ada7d011949d2d52b28800fccdc2f7f29d54cf305d425f"
+      },
+      {
+        "name": "长安大学",
+        "id": "chd",
+        "match": "999c989ec00afa701f2a084b830cfa2e9ffc4bb946eb1a61cc981cd739123142"
+      },
+      {
+        "name": "中南大学",
+        "id": "csu",
+        "match": "58f1b517727dc5571dd2b321e3f59b5af7e6f9b70c4cf683ed5784b511e1e6ba"
+      },
+      {
+        "name": "华中科技大学",
+        "id": "hust",
+        "match": "eef64e8a367a5abe5eabf8576a9cb5d1aa48b14a0343e47d923bc97933e7f8a7"
+      },
+      {
+        "name": "青岛理工大学",
+        "id": "qtech",
+        "match": "7fd474d7d4f40900c141cab2f079bd62b23542f16230eccfcf704655e1db4e95"
+      },
+      {
+        "name": "华东交通大学",
+        "id": "ecjtu",
+        "match": "404266e3067db1d539372062cfb2c8edc57bd4fb2ef447d0cfe8aede3d78aa19"
+      },
+      {
+        "name": "西安建筑科技大学",
+        "id": "xauat",
+        "match": "1a9f886cc2861e86d6398f7e5d8d89d9a1afb665232de90241f26fbc74087602"
+      },
+      {
+        "name": "广州大学",
+        "id": "gzhu",
+        "match": "0515f43ff2d5ea7f18f686fa474ecfe7d91580005e15c8ac8a463313f6ae1eb6"
+      },
+      {
+        "name": "武汉大学",
+        "id": "whu",
+        "match": "ba56aeb716aa9fd66342be773f529c1927969e39b37f12e16116d0f4c00b5e04"
+      },
+      {
+        "name": "天津大学",
+        "id": "tju",
+        "match": "42ea76758c73680ea010800baf276d595488e4ce43085bc8dbfdc58ed4fd4af4"
+      },
+      {
+        "name": "重庆交通大学",
+        "id": "cqjtu",
+        "match": "7d673ca728572001809577a5588a4eb84bdd8f71a30240a885fe41765125e38d"
+      },
+      {
+        "name": "广西大学",
+        "id": "gxu",
+        "match": "b01ffc358c9a898eababe506e193d233d351b6b1fad077f768b8afab6ec5c510"
+      },
+      {
+        "name": "中国矿业大学",
+        "id": "cumt",
+        "match": "23a8cc144a533ac25d1b1458e987e593fecc13e89ec00009362595f383f96536"
+      },
+      {
+        "name": "华南理工大学",
+        "id": "scut",
+        "match": "541fa1fe53973c30a1dbf1fe14074c320a82ee750329f1f43641a36fcb44ad2a"
+      },
+      {
+        "name": "北京交通大学",
+        "id": "bjtu",
+        "match": "ec131eee3d6291231a2702386d8dfd5750e96739c719993ead396f689f922992"
+      },
+      {
+        "name": "北京科技大学",
+        "id": "ustb",
+        "match": "f871d9d19e482528037ec07650272f338a14b0cf748eef00bc3bd76ccc7e7a26"
+      },
+      {
+        "name": "中山大学",
+        "id": "sysu",
+        "match": "16fde36e4e0021b89a3f0f13cff50932e90d54c141585a2c74e8c4b28269d169"
+      },
+      {
+        "name": "北京建筑大学",
+        "id": "bucea",
+        "match": "7e20971e341ba156ed521f56981fbd8d6e3e67142307d8e8776bbaa090bd86ba"
+      },
+      {
+        "name": "福州大学",
+        "id": "fzu",
+        "match": "c35e40841b8bf2fed46623d5a7af19260f5a3feb9f1dbc6469561893fc3a27c2"
+      },
+      {
+        "name": "石家庄铁道大学",
+        "id": "sttdu",
+        "match": "c3ea6e7adf0c24f020ef6318ad4a5fd5df64246d5e7dea4ac3531aebea8c6dce"
+      },
+      {
+        "name": "四川大学",
+        "id": "scu",
+        "match": "4b262ed674bb00718d45fff1a4d8d534fe0842de9511170b4b9cbd02991a8353"
+      },
+      {
+        "name": "上海交通大学",
+        "id": "sjtu",
+        "match": "132aa29863eb1ff4b9f6742ead6fd959084bf8cda9fafcabb274ef2238175176"
+      },
+      {
+        "name": "武汉理工大学",
+        "id": "whut",
+        "match": "58538c1825207cc10b968716616af998b02c424f9b2766253d24ed2a71025d3a"
+      }
+    ]
+  },
+  {
+    "code": "0810",
+    "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0810",
+    "count": 99,
+    "boardHash": "63e63bb95e119f7407f5537eaa38dc401fb941054643553cfe7db94d1c24395b",
+    "records": [
+      {
+        "name": "西安电子科技大学",
+        "id": "xidian",
+        "match": "0c313a7cefa31e7093096588267eff19d10c44695a231ba5f6ee957cde7934c7"
+      },
+      {
+        "name": "电子科技大学",
+        "id": "uestc",
+        "match": "9c91c856085cb0bebda5ec154818baa40883e6efa2ef407fb2e27480c53c871f"
+      },
+      {
+        "name": "北京邮电大学",
+        "id": "bupt",
+        "match": "6b3eec45f5c8bddf477183b757764883522341d6c17d14d4c8a819d2f066a46f"
+      },
+      {
+        "name": "东南大学",
+        "id": "seu",
+        "match": "707ff7c0a8b014a794ad1b37e525d2ea39eb4ce74dc903aa8430ef12876da5c2"
+      },
+      {
+        "name": "北京理工大学",
+        "id": "bit",
+        "match": "dedc1cc98a110862ea162e8bc9026576e7e682ab6d5cd33bfe021b7ac539f736"
+      },
+      {
+        "name": "清华大学",
+        "id": "tsinghua",
+        "match": "3e570e6c7f2f8a0b8dcffa90d977f502f5abdcd6fab27dfe97cb35371166d8f2"
+      },
+      {
+        "name": "北京航空航天大学",
+        "id": "beihang",
+        "match": "236e6619cdbd583b5dbfce254adb367adb20ad4ab87dd1882d7f502fcb72e0d6"
+      },
+      {
+        "name": "北京交通大学",
+        "id": "bjtu",
+        "match": "8eeb59de2d26f33ff058ede447efc32139c0de99d00c39cc0d76b8929d4f2c34"
+      },
+      {
+        "name": "上海交通大学",
+        "id": "sjtu",
+        "match": "829a5c364147a94507de79728c1ec47f6901084b22cdddd86a3a5e45a9b56faa"
+      },
+      {
+        "name": "哈尔滨工业大学",
+        "id": "hit",
+        "match": "1a671fd4d16014bc34b29249ab4928c10fd6fa0f26331dab1137e6da31a22a76"
+      },
+      {
+        "name": "中国科学技术大学",
+        "id": "ustc",
+        "match": "a9b5a72bc463d91896c8d70482146c55463497c36ad46f71195583a0b955f62e"
+      },
+      {
+        "name": "南京邮电大学",
+        "id": "njupt",
+        "match": "084861c309208e185e66e306cac9182d7acc86fa1b2d7bdc5307da82b2b6e8fa"
+      },
+      {
+        "name": "哈尔滨工程大学",
+        "id": "heu",
+        "match": "fdeb3acf881ea16229b55892b8c4b6edf89bd4a15737fa7b039b0a3fc5d60597"
+      },
+      {
+        "name": "南京航空航天大学",
+        "id": "nuaa",
+        "match": "7adc5c9d998c267b60cb4a633e9668b59ca180e9426a95e6eea87c40480a0b01"
+      },
+      {
+        "name": "西北工业大学",
+        "id": "nwpu",
+        "match": "4b7393d698284f88ac6fe651352904636bf1a75585b5354585f2498214d903b4"
+      },
+      {
+        "name": "深圳大学",
+        "id": "szu",
+        "match": "f5b9ff9dc68da4efe4366ecdb83fff3caf08e393cc07b27f12467bd1eb6d87a4"
+      },
+      {
+        "name": "北京大学",
+        "id": "pku",
+        "match": "af20fd98936ab4bab3cbe1dc969c1606b9cec5804a24e26e63caed16eba30715"
+      },
+      {
+        "name": "华中科技大学",
+        "id": "hust",
+        "match": "983568c7393e915c6ed68336fc1674fb8c2c01a4de7ed7520da738f75f763061"
+      },
+      {
+        "name": "浙江大学",
+        "id": "zju",
+        "match": "58894369428bb7ab7f124e193a9687059dfcc8384a6e35300444e0f657419aa7"
+      },
+      {
+        "name": "华南理工大学",
+        "id": "scut",
+        "match": "a6dd3d9f494c0624f4c4118aa0f40d9cff93b59041a63a6d6f7a82dd883c7d5a"
+      },
+      {
+        "name": "西安交通大学",
+        "id": "xjtu",
+        "match": "f66d890239f68bb6989e28d5522e7ac91f9abc3f36f554c855fba1ce8faf9243"
+      },
+      {
+        "name": "重庆邮电大学",
+        "id": "cqupt",
+        "match": "091988ee414bd72787f205bbdcff78e6c7ae0c0d41bee072f9d8723b6feda179"
+      },
+      {
+        "name": "西南交通大学",
+        "id": "swjtu",
+        "match": "264e721f96e8dca3292bd57ba55b1e798f851199d0b1ec06f9d8d7e61ff80174"
+      },
+      {
+        "name": "中山大学",
+        "id": "sysu",
+        "match": "ca173e1d9e9ac0e37cda1790dcf8142754d7cab629f2f28e8e70c1fc309b1d59"
+      },
+      {
+        "name": "上海大学",
+        "id": "shu",
+        "match": "42bb07599f8c634409ac6f5cfb11af58ec635283bcfa875916e05504859fa59e"
+      },
+      {
+        "name": "中国传媒大学",
+        "id": "cuc",
+        "match": "b8c2b7b3af95796d45ced7cff4db21400186e48abe9f5522093f1ef965cdb185"
+      },
+      {
+        "name": "武汉理工大学",
+        "id": "whut",
+        "match": "1796aafaa9c3ddf8e64b129a03449344746030cada8dca49f7eb698f9c6af0b9"
+      },
+      {
+        "name": "武汉大学",
+        "id": "whu",
+        "match": "ee6b779f1703409f35809a591c9ba61ada50e28dd26e95161ecbabd85fe8d663"
+      },
+      {
+        "name": "大连理工大学",
+        "id": "dlut",
+        "match": "c06b3f187ced16b713ae4fccdd6bc48be31035b81f64b98d1e60cf4e9fd42c7a"
+      },
+      {
+        "name": "南京理工大学",
+        "id": "njust",
+        "match": "c8493d4af9436fb31b2ff12e1afbc34d1d1ac5afdccb9c268a161cd67ca5edf5"
+      },
+      {
+        "name": "桂林电子科技大学",
+        "id": "guet",
+        "match": "c2fefbe05b7f679acf784c6786cbbde4fcb34c3359597bc5243ee4f69338f6d0"
+      },
+      {
+        "name": "重庆大学",
+        "id": "cqu",
+        "match": "9c94ce4c1cd13e7357081adcd4293fd03a92d31ea4ac9fcb0af0adec13880ef6"
+      },
+      {
+        "name": "香港中文大学（深圳）",
+        "id": "cuhksz",
+        "match": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+      },
+      {
+        "name": "天津大学",
+        "id": "tju",
+        "match": "ba3af87f5da03cb848460e5d0530d59487d96c9b990d2982e900f6e04c1dd818"
+      },
+      {
+        "name": "南京大学",
+        "id": "nju",
+        "match": "7305e9e529f34016ec8fe30dfb888a1b357b24ffd871e26e98da60f485bd8583"
+      }
+    ]
+  },
+  {
+    "code": "0812",
+    "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0812",
+    "count": 147,
+    "boardHash": "ddcaa5dec5e9866c41cffaf4442ed0fce1f2f4bca2e51cdf65c301ba54b2e479",
+    "records": [
+      {
+        "name": "清华大学",
+        "id": "tsinghua",
+        "match": "163c1426749e78eddcb56e82ca879fdcc0cd2448a1bcdfbc62983aabc04860d3"
+      },
+      {
+        "name": "浙江大学",
+        "id": "zju",
+        "match": "fe193cbffb22fdf724a1b0708b36a44296d9a3812b62ff92f19427aafc8452fb"
+      },
+      {
+        "name": "上海交通大学",
+        "id": "sjtu",
+        "match": "fb2e9fac088aaf3bd412a752e52fccee7cab94731e0786a95d36046ceaab9eba"
+      },
+      {
+        "name": "北京大学",
+        "id": "pku",
+        "match": "62deb0ffcc455a3804d1fcb45490d0cb4c5719e4249b459592583044a0ab183b"
+      },
+      {
+        "name": "北京航空航天大学",
+        "id": "beihang",
+        "match": "002f82701db730d5f7ba2067ecf239b36eebdf701b9d3dc67f61ba928b123870"
+      },
+      {
+        "name": "西北工业大学",
+        "id": "nwpu",
+        "match": "d3549818fa2048974c70f199c7401cc1906951e3d33347d0f1b1b44b5b875b80"
+      },
+      {
+        "name": "华中科技大学",
+        "id": "hust",
+        "match": "4bac756cf8bee4dc83cd4255a5b01d7f593b4161da4633b6fbf51bf36e79f583"
+      },
+      {
+        "name": "哈尔滨工业大学",
+        "id": "hit",
+        "match": "d4aeecb56f9d1e9ca17d69e0704818897e4261306e8e7d090fd017e19c693e78"
+      },
+      {
+        "name": "北京邮电大学",
+        "id": "bupt",
+        "match": "11d3cc694b7aac8852d78141c5db8586e31b69ddad9a8a8a1e043bb02ff487aa"
+      },
+      {
+        "name": "南京大学",
+        "id": "nju",
+        "match": "55cc29889c092fe6fc5bad6fe01c7539f48e27b7b0e0493099c48fdbe37c3a3e"
+      },
+      {
+        "name": "电子科技大学",
+        "id": "uestc",
+        "match": "a3954798403c47d13b67ebb9375c869b259cd5c467401f66aff2ea1dc4683040"
+      },
+      {
+        "name": "西安电子科技大学",
+        "id": "xidian",
+        "match": "bb5854e22613398089db08a4ec6e0007a4a3ffd92ee268b0ad17674a4f6be0d1"
+      },
+      {
+        "name": "复旦大学",
+        "id": "fudan",
+        "match": "313efea3dccb98302cb6a4b87dad13dddee3510f21b60173a2b5e34e22109994"
+      },
+      {
+        "name": "中山大学",
+        "id": "sysu",
+        "match": "9907490b14251dec7ef8402e5791ef3d5435c23835bef48658c277adaf0a0f78"
+      },
+      {
+        "name": "北京理工大学",
+        "id": "bit",
+        "match": "cf5df2b40b48db704748f7f48880ad335d57560a485a7aa32e13a1cf3124be4a"
+      },
+      {
+        "name": "中国科学技术大学",
+        "id": "ustc",
+        "match": "055bc612114709dab640215dd76b0ddfae6055d30556ee283405a2d8e2c299d7"
+      },
+      {
+        "name": "湖南大学",
+        "id": "hnu",
+        "match": "daeddd6e6077d6862ac87a5b5668ef4b9eebd49b0a046710cf235c58ee32b88e"
+      },
+      {
+        "name": "深圳大学",
+        "id": "szu",
+        "match": "f5f1c29e29e57267127a7963e4e203adba1eafe412b319887dc7febf053f14d4"
+      },
+      {
+        "name": "东南大学",
+        "id": "seu",
+        "match": "7edec5046e0d39a6ba02ef1cbefddc8d19de5795f0995ff241e87f6214d68845"
+      },
+      {
+        "name": "同济大学",
+        "id": "tongji",
+        "match": "6d5ecf862b82bcbc5b0ffe3257a38fca8bc462086b1f00290972276a61acefd0"
+      },
+      {
+        "name": "齐鲁工业大学",
+        "id": "qlu",
+        "match": "6eaf35effe5cc95d1df1cab9bb27f870de75160ae052e0428455d03b0ce0d40d"
+      },
+      {
+        "name": "东北大学",
+        "id": "neu",
+        "match": "89fe55641070151c9eecbb6b8bb121ace4c9eeac4f034c4b4cef4d1574f1c0b0"
+      },
+      {
+        "name": "中南大学",
+        "id": "csu",
+        "match": "60417df14b600460ecf7f5c99be3e71b10c9136429ae4dbceaf715d306594ec8"
+      },
+      {
+        "name": "武汉大学",
+        "id": "whu",
+        "match": "f0abfab00a596df20ae755627b6d95cc7acd5c870a8a559765bcbec0685071b5"
+      },
+      {
+        "name": "杭州电子科技大学",
+        "id": "hdu",
+        "match": "c81cb2a79726236285f2c98c331c774d80e2a2724c2c2796a1117358a2e7ecb2"
+      },
+      {
+        "name": "安徽大学",
+        "id": "ahu",
+        "match": "b66d419a059a7b6400616d53484fc30acb298262fadd27a0dae04e8a5690ef89"
+      },
+      {
+        "name": "西安交通大学",
+        "id": "xjtu",
+        "match": "30cb5999652fb63633427e1960cddfa283f6528c3dcb891d291319555def3f3b"
+      },
+      {
+        "name": "合肥工业大学",
+        "id": "hfut",
+        "match": "a6e4114bcf4a7300180db24132bebf137a92c7fe97b94caf4bbe3a16f0ceca1e"
+      },
+      {
+        "name": "吉林大学",
+        "id": "jlu",
+        "match": "2c787dc6d0c68bd478912443c8ee6dcf9c54e761fae37bf6dc6f659c3c98ddf0"
+      },
+      {
+        "name": "南京理工大学",
+        "id": "njust",
+        "match": "db77077b63371fde334fff1ced700845a6d934550c206317718310860a05665f"
+      },
+      {
+        "name": "重庆邮电大学",
+        "id": "cqupt",
+        "match": "c53bf48496ef782a65d73b3901c9e42a5fbd22cfd21c417833914f09feb08957"
+      },
+      {
+        "name": "华南理工大学",
+        "id": "scut",
+        "match": "d3c9f0981cb657957912a0a34f1b2fd8f5abf668f12e760aeb7081847cf22466"
+      },
+      {
+        "name": "北京交通大学",
+        "id": "bjtu",
+        "match": "0c2f800fee2abbdaf0c1e1984956435d2ac0e98cf504abcafd4812ffc845bd2b"
+      },
+      {
+        "name": "山东大学",
+        "id": "sdu",
+        "match": "df4549ae538509ebf04205e7d6194966291935776cd595105c7e1a0f05958d32"
+      },
+      {
+        "name": "大连理工大学",
+        "id": "dlut",
+        "match": "5fea261982408ed362ddd826a997814a8063ee95ff3520e3c01361fd40bc1f56"
+      }
+    ]
+  },
+  {
+    "code": "0816",
+    "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0816",
+    "count": 28,
+    "boardHash": "1ad5b4051dcd2f98a6ea2a8695adee9caa9ba7b10299d40cd3e31416af1f13bb",
+    "records": [
+      {
+        "name": "武汉大学",
+        "id": "whu",
+        "match": "85fbb042351ee00b145e8b7c6288a1d41de58ccb5585bd612de7dd8989049e0a"
+      },
+      {
+        "name": "中国矿业大学",
+        "id": "cumt",
+        "match": "a67901fb84541dc049c005c168f69c326f4f7aa93bc29e063a47142ec3688025"
+      },
+      {
+        "name": "中南大学",
+        "id": "csu",
+        "match": "74c360127cdee97c3f404822d543272d54dd1a2bb0a3af8eb342c9013976fd5c"
+      },
+      {
+        "name": "同济大学",
+        "id": "tongji",
+        "match": "4b4f39fc3d440a884135a63464eff98bc2a463182c5fd56d9fd7b3fb1948fa41"
+      },
+      {
+        "name": "西南交通大学",
+        "id": "swjtu",
+        "match": "c022b4caab59a4e22d4f1babd45b4dfc2799d186decf5f3b8c3af18a8fd1b609"
+      },
+      {
+        "name": "山东科技大学",
+        "id": "sdust",
+        "match": "38b0aef83ab84e164e6fcafb33e8ae155b922a1309f1bb1992db3faf43187561"
+      },
+      {
+        "name": "中国地质大学（武汉）",
+        "id": "cug",
+        "match": "1d0b10c1152332309ea9c941c4ed3e26ff9e0025cdb90bfdc83e0ee1c1a27508"
+      },
+      {
+        "name": "河南理工大学",
+        "id": "hpu",
+        "match": "f948b915985b7f15862231c59a5b74d048f59e4039852cee3e0d7754c773cf05"
+      },
+      {
+        "name": "兰州交通大学",
+        "id": "lzjtu",
+        "match": "a94f1ff8a89f896250655612252c731c235ca4f9cfb814a6065542305acfcae0"
+      },
+      {
+        "name": "长安大学",
+        "id": "chd",
+        "match": "69534c805eb843ced40185c2bb2764b704233959373e29781a3afab5030cea91"
+      },
+      {
+        "name": "中国矿业大学（北京）",
+        "id": "cumtb",
+        "match": "071d3063ebd959ae6a381ab362f4a550d21dfe88d529669c4840b5325cb89939"
+      },
+      {
+        "name": "南京信息工程大学",
+        "id": "nuist",
+        "match": "9aa070742681ec3277ddf24187c5d372b4478988fb2a1b1d11253522442e010f"
+      },
+      {
+        "name": "北京大学",
+        "id": "pku",
+        "match": "9bd979b77cb1203c9ad634cb3a4811e86a160f5f934ec7850234c54e087e2731"
+      },
+      {
+        "name": "中山大学",
+        "id": "sysu",
+        "match": "22194c65ffd1e0673282ce005da51a8e0d011c71fdcc8c77bbd3167ad91f4526"
+      },
+      {
+        "name": "深圳大学",
+        "id": "szu",
+        "match": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+      },
+      {
+        "name": "中国地质大学（北京）",
+        "id": "cugb",
+        "match": "1646b9d31379ddbd76dbd4671629e71ea08700a64727fc51fd7b6994c5e4713d"
+      },
+      {
+        "name": "北京建筑大学",
+        "id": "bucea",
+        "match": "9ace2e2c7b4fab72b56141156f8d968bc412bd8da358a096609c1a899f5d6e95"
+      },
+      {
+        "name": "河海大学",
+        "id": "hhu",
+        "match": "87304c670fc2f9e7826bccde9df5d60a067fc19aa8336a1a93d8201ce18f78db"
+      },
+      {
+        "name": "东华理工大学",
+        "id": "ecut",
+        "match": "8d20cc9da42e2bc5b44f1b8b99e04343532c50de50ccc1bc948a16858ac9a978"
+      },
+      {
+        "name": "湖南科技大学",
+        "id": "hnust",
+        "match": "35c0c62cbc2f03006fcebc7da81579c1710ff3cfd15ff5250c81e0508772d44c"
+      },
+      {
+        "name": "山东建筑大学",
+        "id": "sdau",
+        "match": "169bcdbad86f2c00745561ba870e1a64d31c5eae0c0e9f58bbaeb1c0555244bd"
+      },
+      {
+        "name": "桂林理工大学",
+        "id": "glut",
+        "match": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+      },
+      {
+        "name": "电子科技大学",
+        "id": "uestc",
+        "match": "6aa7be456cc79f4d82d0a45da8160854425d06ff31c0a85ed911b934d05fc061"
+      },
+      {
+        "name": "南京师范大学",
+        "id": "nnu",
+        "match": "96378b8ddf16a8e69ecadd613eb24a5401d1e4908fa5fe8328ffa06fdbf75870"
+      },
+      {
+        "name": "吉林大学",
+        "id": "jlu",
+        "match": "7d306278b5cdb6ccc0205a251ab65373d07de07d4e4c847255740502c40d1422"
+      },
+      {
+        "name": "成都理工大学",
+        "id": "cdut",
+        "match": "749393b951f7ef8e5248267845d3289e5fa537672a21fb2faa02eb5798e5e6b7"
+      },
+      {
+        "name": "南京邮电大学",
+        "id": "njupt",
+        "match": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+      },
+      {
+        "name": "重庆大学",
+        "id": "cqu",
+        "match": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+      },
+      {
+        "name": "安徽大学",
+        "id": "ahu",
+        "match": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+      },
+      {
+        "name": "贵州大学",
+        "id": "gzu",
+        "match": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+      },
+      {
+        "name": "合肥工业大学",
+        "id": "hfut",
+        "match": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+      },
+      {
+        "name": "南京林业大学",
+        "id": "njfu",
+        "match": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+      },
+      {
+        "name": "昆明理工大学",
+        "id": "kmust",
+        "match": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+      },
+      {
+        "name": "辽宁工程技术大学",
+        "id": "lntu",
+        "match": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+      },
+      {
+        "name": "南京工业大学",
+        "id": "nanjing-tech",
+        "match": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+      }
+    ]
+  }
+]

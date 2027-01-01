@@ -1,5 +1,7 @@
 appId: com.foreecho.studyplanner
-productName: 学习计划助手
+productName: 循光序
+# Keep the historical path for installed shortcuts, startup and rollback.
+executableName: 学习计划助手
 directories:
   output: release
   buildResources: build
@@ -12,6 +14,7 @@ files:
   - dist-electron/**
   - package.json
 asarUnpack:
+  - dist-electron/grid-worker.cjs
   - dist-electron/ocr-worker.cjs
   - node_modules/tesseract.js-core/**
 extraResources:
@@ -47,7 +50,7 @@ nsis:
   installerLanguages: [zh_CN]      # electron-builder 25 内部映射 zh_CN → NSIS SimpChinese
   createDesktopShortcut: true
   createStartMenuShortcut: true
-  shortcutName: 学习计划助手
+  shortcutName: 循光序
   deleteAppDataOnUninstall: false  # 卸载保留 userData JSON 数据
   runAfterFinish: true
   artifactName: study-planner-setup-${version}.${ext}

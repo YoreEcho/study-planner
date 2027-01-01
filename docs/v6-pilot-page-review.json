@@ -1,0 +1,1567 @@
+{
+  "1405": {
+    "北京大学": {
+      "url": "https://sist.pku.edu.cn/info/1034/9565.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "机器学习理论",
+        "强化学习"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "30e10c88be552765965f40f8b21c938f9e54d6c8df2ef53533a18d11565b8895"
+    },
+    "北京理工大学": {
+      "url": "https://cs.bit.edu.cn/jgsz/jsjxy1/txjsygzznyjs/index.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "计算视觉与认知",
+        "图像/视频学习与推理"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "c912e6561cdb34cec179151f03cfb4baaf181226f76d164dc2e3dbacc912587a"
+    },
+    "北京邮电大学": {
+      "url": "https://scs.bupt.edu.cn/__local/F/E4/D4/EA5861C3710F4E92D7CA972B72A_D3DFD226_5C64DB.pdf#page=2",
+      "method": "local",
+      "httpStatus": 200,
+      "page": 2,
+      "matched": [
+        "深度视觉计算",
+        "视觉导航避障"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "d8b32c4fccdd74ddb645f5e7f334ed0a321bcdb52a271d7f7a131eb24c56681f",
+      "previousUrl": "https://scs.bupt.edu.cn/__local/3/D1/21/06357B0A31CFAAC65C08E853DCC_C22CB34C_271954.pdf#page=2",
+      "reason": "原页正文未完整匹配"
+    },
+    "中国科学技术大学": {
+      "url": "https://yz1.ustc.edu.cn/sszs_2025/index_4.shtml",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "智能体与机器博弈",
+        "新型智能计算系统"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "8b85dd8543a971e48b633c9f17f81618c7447e003f044e6eff07b1163802e8db"
+    },
+    "湖南大学": {
+      "url": "https://robotics.hnu.edu.cn/info/1010/1357.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "多模态视觉大模型与融合感知",
+        "智能体大模型与机器人"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "bb0f81a546e76c3943cf9b87e9c2810833288787b900c6135a1580cf6dd0a25d"
+    },
+    "西安电子科技大学": {
+      "url": "https://sai.xidian.edu.cn/yjspy/zsxk.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "智能感知与信息处理",
+        "混合智能与脑机接口"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "323a0f45fcdd89b9fd87548939b12eb108a0920ca9bf9413e176f838bb7fda0e"
+    },
+    "四川大学": {
+      "url": "https://ai.scu.edu.cn/info/1290/1298.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "多模态大模型",
+        "可信人工智能"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "b215560de9a2527c46524b90899c96fe329879d2d0f874ccff8d4de591102094"
+    },
+    "同济大学": {
+      "url": "https://yz.tongji.edu.cn/350-2024nianboshizhaoshengshishibanfa.pdf#page=1",
+      "method": "local",
+      "httpStatus": 200,
+      "page": 1,
+      "matched": [
+        "自主与感知",
+        "协同与群智"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "b984a383df1764a1eec12653bc5185fc7f6fd67014e24dcd93500e137fb498db"
+    },
+    "哈尔滨工业大学": {
+      "url": "https://computing.hit.edu.cn/_t690/2025/0326/c11474a365230/page.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "机器学习与认知计算",
+        "机器学习理论"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "98744ec0c4938d3069a9260907fd2e4b2c7b15520332920840a7223a25a4f7f3"
+    },
+    "华中科技大学": {
+      "url": "https://aia.hust.edu.cn/yxgk/jydw/x/txsbyznkxx.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "机器学习与多模态大模型",
+        "具身智能与智能机器人"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "c357fe25b9fe2f0698d7fb9bd38d0a59ad866b39f4003e884d4bc2355cc175fb"
+    },
+    "中南大学": {
+      "url": "https://mpb.csu.edu.cn/__local/1/E0/63/0EB980192E6E28BC9DB6EF577A1_AC2FA252_4444B.pdf#page=2",
+      "method": "external",
+      "httpStatus": null,
+      "page": 2,
+      "matched": [
+        "智能机器人",
+        "智慧矿山"
+      ],
+      "checkedAt": "2026-12-29",
+      "localIssue": "本机 TLS 握手失败或连接超时。通过外部读取校方原文。",
+      "locator": "第 2 页，学位点科研成果领域"
+    },
+    "东南大学": {
+      "url": "https://automation.seu.edu.cn/jlz/list.psp",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "计算机视觉",
+        "机器学习"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "9edf895c5d1461caa324dc301064b050b4ae352cc146883091adacf138087985"
+    },
+    "深圳大学": {
+      "url": "https://ic.szu.edu.cn/info/1075/1315.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "图像与视频编辑",
+        "多模态内容理解与生成"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "a915d1607c44a2477c1b67391145a2f556d758e11e6ee768ef8b23f9b1887605",
+      "previousStrengths": [
+        "可信图像与视频编辑",
+        "多模态内容理解与生成"
+      ]
+    },
+    "重庆邮电大学": {
+      "url": "https://ac.cqupt.edu.cn/__local/D/68/6C/C891D8B516BA05498349633FDAF_C2BF6F78_298C7E.pdf#page=9",
+      "method": "local",
+      "httpStatus": 200,
+      "page": 9,
+      "matched": [
+        "车载图像识别技术",
+        "多目标识别与定位"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "3c45327b1e86a0b9490fdfb8bde65dcca0b364262623ea9c66d1766a4922f194",
+      "finalUrl": "https://ac.cqupt.edu.cn/__local/D/68/6C/C891D8B516BA05498349633FDAF_C2BF6F78_298C7E.pdf",
+      "previousUrl": "https://faculty.cqupt.edu.cn/zhaoyue/en/index/59548/list/index.htm",
+      "reason": "本机连接或证书异常",
+      "previousStrengths": [
+        "小目标识别",
+        "多光谱图像处理"
+      ]
+    },
+    "复旦大学": {
+      "url": "https://ai.fudan.edu.cn/_t4218/7b/d6/c24781a490454/page.psp",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "场景语义分析",
+        "机器人视觉"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "f6362ef898a8bc48a67090610db4b2b30d8d28c3fe4b4cc36515c960ee437545"
+    },
+    "武汉大学": {
+      "url": "https://jszy.whu.edu.cn/zhangjing123456/zh_CN/index.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "视觉大模型",
+        "多模态大模型"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "8c22648e90318f80842d162689ca49f9f743a4544c852da55c47f152dacd0509"
+    },
+    "华南理工大学": {
+      "url": "https://www2.scut.edu.cn/klbdir/kytd/list.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "大数据与知识工程",
+        "机器学习与智能算法"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "9a437bb59243b83222f8459f932a96c315cf986ce48c16595286a1a7c490c250"
+    },
+    "天津大学": {
+      "url": "https://cic.tju.edu.cn/kxyj/kytd.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "机器学习",
+        "自然语言处理"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "505556499ba8c5e2a530e7976c0041d71994e85a4b86d2cd20aeaa465be9edd2"
+    },
+    "大连理工大学": {
+      "url": "https://gs.dlut.edu.cn/info/2491/49972.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "双目视觉与3D感知",
+        "小样本及迁移学习理论"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "c289b15c0c770d660fef873aa116a07d595a75271c785036ea3368b84eb295d1"
+    },
+    "安徽大学": {
+      "url": "https://www.ahu.edu.cn/_t992/2026/0416/c15129a389607/page.htm",
+      "method": "external",
+      "httpStatus": null,
+      "page": null,
+      "matched": [
+        "智能感知",
+        "机器学习"
+      ],
+      "checkedAt": "2026-12-29",
+      "localIssue": "本机 TLS 握手失败或连接超时。通过外部读取校方原文。",
+      "locator": "孙长银致辞中介绍安徽大学智能科学与技术学科的段落"
+    },
+    "齐鲁工业大学": {
+      "url": "https://slx.qlu.edu.cn/bssds/list.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "智能控制与自主无人系统",
+        "计算机视觉及应用"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "2cdfe62f1e5e8f9941deaf06db2da4539cdc6e64caef5e36dc3468b0f4f00d7e"
+    },
+    "上海交通大学": {
+      "url": "https://www.cs.sjtu.edu.cn/yjjg/822.html",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "机器学习理论",
+        "大模型及智能体"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "0eeb268654316c271fe90b5323622369c8cf18894d16f5fa3acab4211b35889e"
+    },
+    "东北大学": {
+      "url": "https://faculty.neu.edu.cn/chendongyue/en/more/64432/jsjjgd/index.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "计算机视觉",
+        "模式识别",
+        "机器学习",
+        "深度学习"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "b5a29b510e38e9429ab26edaacb8ad18fd488621a364bfd097865e51db15b4af",
+      "previousUrl": "https://www.ise.neu.edu.cn/2019/0516/c5332a125018/pagem.htm",
+      "reason": "本机连接或证书异常",
+      "previousStrengths": [
+        "计算机视觉与模式识别",
+        "机器学习及深度学习"
+      ]
+    },
+    "南京理工大学": {
+      "url": "https://zsb.njust.edu.cn/NanLiGongZSB/detail?id=1346",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "智能算法优化",
+        "高维信息感知"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "c57303c79147dbbdf6acb2a2d4c9f4878362af745b8efeafcca52f44424fde69"
+    }
+  },
+  "0803": {
+    "浙江大学": {
+      "url": "https://atc.zju.edu.cn/about/detail-27.html",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "光电材料与器件",
+        "光电成像与显示"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "b6946574d479b853ff9485936d7f40787ac3c1b2eb6d7808b281ef61787bb67d"
+    },
+    "南开大学": {
+      "url": "https://ceo.nankai.edu.cn/xkjs1/bsxwsqd/gxgc_gjzdyjxk_.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "微纳光学与分子光电器件",
+        "超快光子学与光谱成像技术"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "f022ca0d309e495cf6bec8acc48fa6032d6b8ce33ba25e83d9c91701908b6468"
+    },
+    "北京理工大学": {
+      "url": "https://grd.bit.edu.cn/docs/2023-08/d6fa22ebb3ed4912864be95a48e89945.pdf#page=80",
+      "method": "local",
+      "httpStatus": 200,
+      "page": 80,
+      "matched": [
+        "激光光场调控",
+        "激光雷达"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "0469b1bcb4f8baf34bc1f2ba0ef9383185299843626be5dbcd001083f1ca9453"
+    },
+    "清华大学": {
+      "url": "https://yzbm.tsinghua.edu.cn/publish/s03/s0303/detail/ef8ac792-a330-451d-9983-d4d33f524aab?yxsdm=013",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "微纳光学工程",
+        "光纤与非线性光子学"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "49f0be17ffdd8f11d1ea2f699af2786aff57f9dc324c8399185d44d21e7f835b"
+    },
+    "深圳大学": {
+      "url": "https://imo.szu.edu.cn/info/1037/1235.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "超快激光技术",
+        "光场调控"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "d1a8af05f4ea2b6ec95cc57efebe4347154b678b556100015c24668b6e202030",
+      "previousUrl": "https://imo.szu.edu.cn/info/1034/2233.htm",
+      "reason": "本机连接或证书异常",
+      "previousStrengths": [
+        "激光光子学及信息技术",
+        "新型光场调控与应用"
+      ]
+    },
+    "北京航空航天大学": {
+      "url": "https://is.buaa.edu.cn/gybh/jxkyjg/bj/yqkxygdgcxy.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "光纤陀螺",
+        "惯性导航"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "d703e2997923b609249bcf567d8119e572805fb19d5c3fafb7520835cb915ac6",
+      "previousUrl": "https://yqgdxy.buaa.edu.cn/info/1076/4232.htm",
+      "reason": "HTTP 404",
+      "previousStrengths": [
+        "光纤陀螺与自主导航",
+        "空间光电技术及应用"
+      ]
+    },
+    "天津大学": {
+      "url": "https://www.tju.edu.cn/info/1058/77422.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "高功率激光光源技术",
+        "光纤传感与光电检测"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "649e14ac40b2470bbe857462b5f3ec4c7d7c6c34d677d111524f26eaf34f8e8a"
+    },
+    "电子科技大学": {
+      "url": "https://yz.uestc.edu.cn/info/1041/4964.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "焦平面探测与成像技术",
+        "有机电子材料与器件"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "2ac386a69a62e1f997add7d35a8410949de0c79144107abf5cb5d2c83253f060",
+      "previousUrl": "https://gr.uestc.edu.cn/attached/papers/204/202508/2025%E5%B9%B4%E5%85%A8%E6%97%A5%E5%88%B6%E5%AD%A6%E6%9C%AF%E5%AD%A6%E4%BD%8D%E7%A1%95%E5%A3%AB%E7%A0%94%E7%A9%B6%E7%94%9F%E5%9F%B9%E5%85%BB%E6%96%B9%E6%A1%88_271203386104.pdf#page=53",
+      "reason": "HTTP 400",
+      "previousStrengths": [
+        "光信息处理",
+        "光电探测与图像显示"
+      ]
+    },
+    "哈尔滨工业大学": {
+      "url": "https://sa.hit.edu.cn/2023/0613/c21456a382338/page.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "光学计算成像技术",
+        "空间全链路光学成像系统与应用"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "9668428c1a55338d493deb7ea7ae2c5d7dcf3e690f06c67d4b1c73bb81bd6d02"
+    },
+    "南京理工大学": {
+      "url": "https://teacher.njust.edu.cn/dzgd/yq/list.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "先进系统光学设计",
+        "光学精密测试"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "a2609823b3df5e7f6187bc5a2056b3d88a0ca90405106b3df63e33b7456a8b2b"
+    },
+    "暨南大学": {
+      "url": "https://ipt.jnu.edu.cn/ofsc/36305/list.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "新型光纤通信技术",
+        "新型超低噪声光放大技术"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "f08f8b095c96d5adeb1894469757723077592d65d7f541f8b5d549a4dbe5ce1a"
+    },
+    "南京大学": {
+      "url": "https://eng.nju.edu.cn/f5/88/c4993a849288/page.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "量子信息与激光技术"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "8a0151f2eb9be83c98416bf6d6c4a503e3faeb2def6ad7d979ec6004cb19ff91"
+    },
+    "中国科学技术大学": {
+      "url": "https://gradschool.ustc.edu.cn/static/upload/article/ueditor/1758617774849-683201.pdf#page=1",
+      "method": "local",
+      "httpStatus": 200,
+      "page": 1,
+      "matched": [
+        "生物光子学及应用"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "466137eab86caef006d8a861152b558f102d355037be6ad4d2ee72649f5c45db"
+    },
+    "中山大学": {
+      "url": "https://seit.sysu.edu.cn/research/direction/gxgc",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "信息光电子器件与芯片技术",
+        "先进光纤信息技术"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "21037658121443c40d92b7730c5a40b4b41f38c9b51a427dee072802b45b1311"
+    },
+    "复旦大学": {
+      "url": "https://hr.fudan.edu.cn/b6/2d/c4825a767533/page.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "硅光子学",
+        "纳米光子学"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "eeb83481a2ff5427b62d29106f1dc29466196a3b0bccbefdfe1b5b34944301c7"
+    },
+    "北京工业大学": {
+      "url": "https://spoe.bjut.edu.cn/xkjs/xkgk.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "微纳光学与应用",
+        "信息与生物光子学"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "e8327f08480cd73af8febf6ce17001d3c97a50790bdc2c929e31c86fe4fb3e1d"
+    },
+    "南京工业大学": {
+      "url": "https://coe.njtech.edu.cn/info/1035/1410.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "发光材料与器件",
+        "微纳光学"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "56a740c43a6a6dca4a55934b5ccfa23bc699d87a5213ae5931211a7c2555a326"
+    },
+    "西北工业大学": {
+      "url": "https://en.nwpu.edu.cn/EnglishNew/pyfa/Master2017.pdf#page=95",
+      "method": "local",
+      "httpStatus": 200,
+      "page": 95,
+      "matched": [
+        "光信息技术与系统",
+        "光纤传感技术"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "6a21d8edb3058a76eab0ecc071636a769c9754d106233aaf571012f957810ded",
+      "previousUrl": "https://studyat.nwpu.edu.cn/info/1021/1390.htm",
+      "reason": "HTTP 404",
+      "previousStrengths": [
+        "光信息获取与处理",
+        "光纤传感技术"
+      ]
+    },
+    "重庆大学": {
+      "url": "https://coe.cqu.edu.cn/__local/F/A6/33/201B1BFCE8141F15411FDAAF5AE_FCCED531_80F34.pdf#page=2",
+      "method": "local",
+      "httpStatus": 200,
+      "page": 2,
+      "matched": [
+        "光纤传感与光纤光子学",
+        "光电成像系统及技术"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "4194aa44112975f7c1128a947df9cd73d82f88e1943fede1ef909316bdffbb69"
+    },
+    "哈尔滨工程大学": {
+      "url": "https://ss.hrbeu.edu.cn/xkfx/gxgc/gxcgygxcl.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "光纤传感与光学测量",
+        "特种光纤器件"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "8ad37ca63a12e6a7697967ee4f1eb812baca2d747e07ebe400c3a191092ae37f"
+    },
+    "北京交通大学": {
+      "url": "https://aa.bjtu.edu.cn/discipline/description/?college=15&discode=080300&ismaster=2",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "光电子材料与器件",
+        "光电检测与传感"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "d15d0003698bbbcb5c14fbdfa7656e737253ce7b2b8993468f7fb1113d1f2500"
+    }
+  },
+  "0805": {
+    "北京科技大学": {
+      "url": "https://adma.ustb.edu.cn/kytd/xjzbjgjsyjs/d943c5ca04354d6b94a1502522d5e97e.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "高温合金",
+        "特种层状复合材料"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "56dc34c08bd009b78dce93e3f9c2107785cc263bd3dd79b68237efca3934533a"
+    },
+    "上海交通大学": {
+      "url": "https://smse.sjtu.edu.cn/about/organization",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "电子材料与技术",
+        "智能化焊接与精密制造"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "f4ff801f050e00572d079ecf403be5e5494ce880ab05cb18381849d2eea80e0d"
+    },
+    "武汉理工大学": {
+      "url": "https://www.whut.edu.cn/rencaizhaopin/bsh/202504/t20250415_1380894.shtml",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "信息功能材料",
+        "储能材料与器件"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "d396246803ab10f46d94f1eecb4df1ff45e2500af6217097728763a0b8bf4352",
+      "previousUrl": "https://www.whut.edu.cn/tzgg/201801/P020180104630027181034.pdf#page=17",
+      "reason": "HTTP 404",
+      "previousStrengths": [
+        "信息功能材料与器件",
+        "先进新能源材料"
+      ]
+    },
+    "清华大学": {
+      "url": "https://www.mse.tsinghua.edu.cn/info/1006/1004.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "材料微结构及表征",
+        "计算材料科学及工程仿真"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "a7d75c6d13cab6591572c62ec9c5823b99748b4c79ee28337b8800a613c7ea84"
+    },
+    "哈尔滨工业大学": {
+      "url": "https://mse.hit.edu.cn/",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "智能热加工技术与装备",
+        "先进功能材料与器件"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "ee1eebd68348a235f2d2067bc5aab5c52647431b2fa1184a432eb40f440d0e06"
+    },
+    "浙江大学": {
+      "url": "https://zdzsc.zju.edu.cn/2023/0623/c87372a2775202/page.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "生物医用材料",
+        "材料模拟与计算"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "1f37285056847d2934fb56b46c88cec69db14d9a9a1543f25734cca32585de23"
+    },
+    "西安交通大学": {
+      "url": "https://mse.xjtu.edu.cn/xygk1/xyjj.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "先进金属结构材料",
+        "高性能功能材料"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "da4474ecd738afbc570026040a37f7a1611bb98ca3950380dd6d86131bc7ad70"
+    },
+    "四川大学": {
+      "url": "https://mse.scu.edu.cn/info/1011/7422.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "稀土钒钛功能新材料",
+        "功能晶体材料与铁电压电材料"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "268f4295e4899df2e19f420e318c73be629e7d38752b64058b6ceb73e92da118"
+    },
+    "北京航空航天大学": {
+      "url": "https://is.buaa.edu.cn/Doctoral-Program-Major-List-of-2026-Beihang.pdf#page=3",
+      "method": "local",
+      "httpStatus": 200,
+      "page": 3,
+      "matched": [
+        "高温结构材料与涂层技术",
+        "增材制造材料技术"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "472d4259914ab088910d7b47301acdfa108e776a72873c21ce483d211bfb6e60",
+      "previousUrl": "https://www.mse.buaa.edu.cn/clgcxy2026/jxky/kygk.htm",
+      "reason": "本机连接或证书异常"
+    },
+    "华中科技大学": {
+      "url": "https://mat.hust.edu.cn/info/1175/1384.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "先进能源关键材料与系统集成",
+        "低维纳米材料与器件"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "6d8859e9f759e6dcc24d38b1580960b1b5d8d10d547af9f965151887c69f1bcb"
+    },
+    "华南理工大学": {
+      "url": "https://www2.scut.edu.cn/materials/2024/1128/c24330a569266/page.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "有机发光和光伏材料",
+        "高性能弹性体材料"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "de0c94c89f93796148183ca7f5623727d26fb24060188e457112a9c6036da844"
+    },
+    "天津大学": {
+      "url": "https://tju.edu.cn/info/1044/1245.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "先进结构材料与智能制造",
+        "能源新材料与器件"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "cfa856973c906f04644a0fb17c8e82acc6794f2840276851a5d15a627da1666a"
+    },
+    "中南大学": {
+      "url": "https://pmri.csu.edu.cn/szdw/bshgz/hzds.htm",
+      "method": "external",
+      "httpStatus": null,
+      "page": null,
+      "matched": [
+        "难熔金属材料",
+        "硬质合金"
+      ],
+      "checkedAt": "2026-12-29",
+      "localIssue": "本机 TLS 握手失败或连接超时。通过外部读取校方原文。",
+      "locator": "合作导师表，蔡青山、李昆的材料科学与工程方向",
+      "previousUrl": "https://bsh.csu.edu.cn/ldz/clkxygc.htm",
+      "reason": "本机连接或证书异常",
+      "previousStrengths": [
+        "难熔金属与硬质合金",
+        "粉末高温合金"
+      ]
+    },
+    "北京理工大学": {
+      "url": "https://grd.bit.edu.cn/docs/2023-08/4b8dd5897a8b405a88f633070828f125.pdf#page=90",
+      "method": "local",
+      "httpStatus": 200,
+      "page": 90,
+      "matched": [
+        "含能材料",
+        "功能高分子与阻燃材料"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "5bb71ded16dfa033188e0bf1bbeb14f6910848a55c026fdeac64e164436c7119"
+    },
+    "复旦大学": {
+      "url": "https://hr.fudan.edu.cn/b6/1b/c4825a767515/page.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "功能聚合物材料及应用",
+        "先进光电与储能材料"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "603bafc96d26c01d898d9f357a7b5e0ec2af50b40e75cdd85e9bae9b593f2fbe"
+    },
+    "中国科学技术大学": {
+      "url": "https://gradschool.ustc.edu.cn/static/upload/article/ueditor/9043a259f80c4aab8781c4945a508490.pdf#page=1",
+      "method": "local",
+      "httpStatus": 200,
+      "page": 1,
+      "matched": [
+        "新型人工晶体材料",
+        "材料先进表征"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "c07476ef9b3a562d10e84388192df26d945ed5617cbd4eed785fb24a4c29170e"
+    },
+    "山东大学": {
+      "url": "https://www.cmse.sdu.edu.cn/xygk1/jgsz.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "塑性成形与模具技术",
+        "液态金属及铸造技术"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "c40833b06b9dc91a8ce88818c17a76929d6429358b25fd5393e404c71e59c976"
+    },
+    "北京大学": {
+      "url": "https://www.isd.pku.edu.cn/cn/detail.php?id=866",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "新能源材料",
+        "光电子材料"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "3113c4afd28bbddaa9e0c8ca1a039bbf498c110b700048658970392553616dc8"
+    },
+    "南京大学": {
+      "url": "https://eng.nju.edu.cn/f5/89/c4993a849289/pagem.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "超构功能材料与器件",
+        "储能材料与系统"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "684c91156af92e3f89fbdea07c323eb20e180c76e2e39493a4d399e209fc7dfb",
+      "previousUrl": "https://hr.nju.edu.cn/9e/38/c6340a826936/pagem.htm",
+      "reason": "重定向至非 HTTPS",
+      "previousStrengths": [
+        "超构功能材料与器件",
+        "能源转换与存储"
+      ]
+    },
+    "南京理工大学": {
+      "url": "https://teacher.njust.edu.cn/clgc/cg/list.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "材料复合与加工技术",
+        "材料性能与使用效能评价技术"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "f65f9df9d8607ca84979bf58db259a192c473efb492ee06c6198ff8ca9ae84d1"
+    },
+    "东南大学": {
+      "url": "https://zsb.seu.edu.cn/_upload/article/files/46/67/75253a98410d907190da3335bc85/d985d277-44c0-412c-8a27-8c66bc74cbfb.pdf#page=44",
+      "method": "local",
+      "httpStatus": 200,
+      "page": 44,
+      "matched": [
+        "高性能水泥基复合材料",
+        "纤维增强复合材料"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "f8708ce2d0232d316a5406abecd8b552b1a4e1220c30bba539806548d2b557f7"
+    },
+    "东北大学": {
+      "url": "https://kyy.neu.edu.cn/2025/0514/c7035a285711/page.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "电磁连铸理论与制备技术",
+        "材料电磁过程仿真与控制"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "5ac84c3c5fd131d49c5508c8b5d2c410d2a213d2c1937a96105cb32892bb504e"
+    },
+    "北京工业大学": {
+      "url": "https://clxy.bjut.edu.cn/xkjs/xkfx.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "锂离子电池高比能正极材料",
+        "全固态锂电池电解质"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "7c30865227ff532bb08ddbc3499045df4ee7fd98b4bc1bc9ea8ccc2b80ae3547"
+    },
+    "燕山大学": {
+      "url": "https://www.ysu.edu.cn/info/5524/43958.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "高性能钢铁及合金材料",
+        "焊接及增材制造"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "3d0f952263a6063cc68a2f77bfeaa2db8dce728e1f907e5b957018cb2578e754"
+    }
+  },
+  "0809": {
+    "西安电子科技大学": {
+      "url": "https://web.xidian.edu.cn/xmzhang/",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "移动通信天线技术",
+        "相控阵天线技术"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "90ae53fffe5b0d8cc4ba5c15ecb0223595080d63da369733d169630abe466c92"
+    },
+    "东南大学": {
+      "url": "https://radio.seu.edu.cn/20250/listm.psp",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "新型人工电磁材料与计算电磁学",
+        "毫米波亚毫米波理论与技术"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "b63227be76abdaf433b96465480598e10d38734123f3e585507c5eacd4bfba5c"
+    },
+    "清华大学": {
+      "url": "https://www.ee.tsinghua.edu.cn/zsjx/gk.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "物理电子学与光电子学",
+        "电路与系统"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "a212167b10319dd0847f1358cb257f8a422ce5bbb3a8436009390178fabd9087"
+    },
+    "复旦大学": {
+      "url": "https://hr.fudan.edu.cn/b6/1c/c4825a767516/page.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "电磁波散射与辐射传输",
+        "新型天线与电磁兼容"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "c77b8fecbfa885d373fb7946ebc843f26008343d0a5fc6dc61a547e381c02ca9"
+    },
+    "北京大学": {
+      "url": "https://ele.pku.edu.cn/yjzxhsys/wldzxyjs.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "碳基纳米电子器件及集成",
+        "二维晶体管"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "caf2b207085e61ec785f06926064d27b50284908b9f895a5c302dd86b41c2e1a"
+    },
+    "北京航空航天大学": {
+      "url": "https://ee.buaa.edu.cn/xygk/xyjj.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "隐身测试与微波感知",
+        "超快光电子"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "7a318c57cdd9bf14f70ec9f5ec5f14e0020255533ae4659c15756f677437acb2"
+    },
+    "北京邮电大学": {
+      "url": "https://see.bupt.edu.cn/__local/D/7E/68/92E9F09AA26822E84C93C508853_336B54B0_1102AC.pdf?e=.pdf#page=1",
+      "method": "local",
+      "httpStatus": 200,
+      "page": 1,
+      "matched": [
+        "智慧微波毫米波电路",
+        "天线与阵列"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "624a0997fdca67665058ecbb4e4617d19ae4eb78c1fbc9ad3a194f623d873b12",
+      "previousUrl": "https://math.bupt.edu.cn/__local/2/88/D8/AA0A63094F0FC0917F8FAF4289D_D2CDBE7C_AFF79.pdf#page=13",
+      "reason": "HTTP 404",
+      "previousStrengths": [
+        "微波电路与器件",
+        "天线与阵列技术"
+      ]
+    },
+    "上海交通大学": {
+      "url": "https://icisee.sjtu.edu.cn/xyjj.html",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "射频/高速集成电路",
+        "新型天线与系统"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "62a5dddf51b1a54e36d0883ee70e6cf53a45420b96c13ae33da1725c1039350c"
+    },
+    "南京大学": {
+      "url": "https://ese.nju.edu.cn/e6/e9/c22522a845545/page.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "半导体光电子材料与器件",
+        "半导体电子器件"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "82a865f934c79077b5e48b2a69c6126b72184e2438c9ca582ee891e4e55060c5"
+    },
+    "浙江大学": {
+      "url": "https://zjui.intl.zju.edu.cn/node/879",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "计算电磁学",
+        "高频电路建模和分析"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "5cd7d8890f1eb134ca5c70325d2e973282ba802982de369147b112d4d6e2cb5b",
+      "previousUrl": "https://zjui.zju.edu.cn/college/leader",
+      "reason": "本机连接或证书异常"
+    },
+    "西安交通大学": {
+      "url": "https://www.xjtu.edu.cn/jsnr.jsp?urltype=tree.TreeTempUrl&wbtreeid=1632&wbwbxjtuteacherid=3193",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "多功能微波毫米波天线与器件",
+        "人工电磁媒质器件"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "5f44a934a951aec755d997e0a370d4ce73317d5af726ac6a79908b9bfb412c47",
+      "previousUrl": "https://gr.xjtu.edu.cn/jianxingli.china/zh_CN/zhym/988720/list/index.htm",
+      "reason": "原页正文未完整匹配"
+    },
+    "吉林大学": {
+      "url": "https://ee.jlu.edu.cn/info/1013/2471.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "微电子学与固体电子学",
+        "电磁场与微波技术"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "a8116f195fcb61ed9dd6691805c5613741febbe5b61afd86629411897b3e5490"
+    },
+    "北京理工大学": {
+      "url": "https://ice.bit.edu.cn/xygk/xyjj/index.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "射频技术与软件",
+        "毫米波/太赫兹技术与应用"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "88b38d1c551fb5ce83aad9ce674d3358b28f53f0a1b56365cd50347104f9a229"
+    },
+    "华中科技大学": {
+      "url": "https://ic.hust.edu.cn/info/1256/2198.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "纳米磁学与吸波材料",
+        "传感器及智能微系统技术"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "c2d622ae4fd3f60e7a85b8f0e1c5d686ba73fa6766466c48077b7e54e820ec30"
+    },
+    "南京邮电大学": {
+      "url": "https://eoe.njupt.edu.cn/2021/0514/c9541a193404/page.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "新型二维材料",
+        "微纳电子结构"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "aa23fa1e69d5b0510936ad520c7fcfca1b5bb3df7a266929800bbab0e9e95cc9"
+    },
+    "厦门大学": {
+      "url": "https://ema.xmu.edu.cn/info/1010/1021.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "天线小型化及超增益技术"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "015252734240815c06d9150e790bc8f984729e50198121a51e1836aeb86f7502"
+    },
+    "杭州电子科技大学": {
+      "url": "https://faculty.hdu.edu.cn/dzxxxy/ywl/main.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "有源/无源频率选择结构",
+        "隐身天线"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "b3c074f3f68bd0426cbb1e9877d762884389ef52c693b433ceea7694eb8a397b"
+    },
+    "南京理工大学": {
+      "url": "https://sie.njust.edu.cn/_upload/article/files/d2/b8/5317fa494d3fb2d44b9fa53cb19c/bf4dc36b-f3c7-4219-a9b0-81f60f320e95.pdf#page=67",
+      "method": "local",
+      "httpStatus": 200,
+      "page": 67,
+      "matched": [
+        "电磁理论与高效电磁仿真",
+        "射频电路与电子系统"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "cd41618f27c2e74cb68c899af401540ab8b4901343dd072fb187da453573df26"
+    },
+    "中山大学": {
+      "url": "https://seit.sysu.edu.cn/research/direction",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "化合物半导体材料与器件",
+        "集成光电子器件与芯片"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "3ad384253f796e432d8a72e730d554b6305ec4b0f8e42be1a4bec010e93a9dc3"
+    },
+    "西北工业大学": {
+      "url": "https://en.nwpu.edu.cn/EnglishNew/pyfa/Master2017.pdf#page=67",
+      "method": "local",
+      "httpStatus": 200,
+      "page": 67,
+      "matched": [
+        "电磁场与微波技术",
+        "物理电子学"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "6a21d8edb3058a76eab0ecc071636a769c9754d106233aaf571012f957810ded"
+    },
+    "武汉大学": {
+      "url": "https://jszy.whu.edu.cn/zhangyunhua/zh_CN/index.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "新型天线理论与设计",
+        "电磁超表面设计与应用"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "121df8f4f0b635b4f45f1acd17a10e0af21661a01ecd58839dd142223aff88b3",
+      "previousUrl": "https://jszy.whu.edu.cn/zhangyunhua/zh_CN/yjfx/422547/content/3469.htm",
+      "reason": "原页正文未完整匹配"
+    },
+    "中国科学技术大学": {
+      "url": "https://yz1.ustc.edu.cn/sszs_2026/index_16.shtml",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "电磁场理论与应用",
+        "微波毫米波技术与系统"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "c672c6ae5b3a3ccf5e35631c257d3f63d8dc0482c4f0b3c8b610cb0263d9d3cc"
+    },
+    "天津大学": {
+      "url": "https://sme.tju.edu.cn/info/1084/1813.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "电磁波传输仿真技术",
+        "微波光子学"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "3314b3aa4b83e0a3540b694b8ea71412da6ff5ecbb398b0de3fba09f9317567f"
+    },
+    "湖南大学": {
+      "url": "https://sic.hnu.edu.cn/overview/intro.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "功率器件",
+        "半导体传感器件及系统"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "74d17c08f3fc01f01518f50daacc5c08171e58ffb0199e06bf28ffd847a807fd"
+    },
+    "南方科技大学": {
+      "url": "https://eee.sustech.edu.cn/about/index/cid/45.html?lang=zh-cn",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "物理电子学与光电子学",
+        "电磁场与微波技术"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "7289b6799cec1a7c9b666eccbd5a1fd6700ece168e9eba5acdb3951d5ca1520b"
+    },
+    "华南理工大学": {
+      "url": "https://www2.scut.edu.cn/ee/dzkxyjs/list.psp",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "多频共口径天线阵列",
+        "可重构天线"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "75ccd17d16ff4d5647f7c27783e295da63d17b35603603883adacaf851501c2c"
+    },
+    "福州大学": {
+      "url": "https://wx.fzu.edu.cn/__local/C/79/A8/39A74F8FAC5B1A3D9ED709D1FC8_607DFDF8_5C3D1.pdf#page=4",
+      "method": "local",
+      "httpStatus": 200,
+      "page": 4,
+      "matched": [
+        "物理电子学",
+        "电路与系统"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "e4c00708bac8d1654b0deb04eb85b791ecbc53d45d84fd31f4ea8c20f757ef37"
+    },
+    "山东大学": {
+      "url": "https://www.ise.sdu.edu.cn/szdw/jzg1/wdzynmjsyjs.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "纳米晶体管可靠性",
+        "新型电子器件制备与集成"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "ed2ea3355df82aaf630ad96e92705df9d25d9cdf51d67100a26ce4135ead9714"
+    }
+  },
+  "0835": {
+    "北京航空航天大学": {
+      "url": "https://is.buaa.edu.cn/gybh/jxkyjg/bj/rjxy.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "群体智能与群体软件工程",
+        "智能软件工程"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "ddf6d597674aa05b675f62871b4409e851d980037944206267d4eae09382955c"
+    },
+    "清华大学": {
+      "url": "https://www.thss.tsinghua.edu.cn/info/1032/1105.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "软件系统建模语言设计",
+        "软件验证、仿真和测试技术"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "bffe6707a4790229b26557f214bcf56d4a6c8e3c2586aa605a5f2411e14484b8"
+    },
+    "山东大学": {
+      "url": "https://suz.sdu.edu.cn/info/1087/5469.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "人机交互与虚拟现实",
+        "软件与数据工程"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "1e79f0e67cb0e5e594f8ba0282a7d2b3b6401cd85e05bd6ae9e791e6e49745df",
+      "previousUrl": "https://www.suz.sdu.edu.cn/info/1087/5469.htm",
+      "reason": "本机连接或证书异常"
+    },
+    "电子科技大学": {
+      "url": "https://yjsjy.uestc.edu.cn/gmis/jcsjgl/dsfc/dsgrjj/11493?yxsh=09",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "软件理论",
+        "云计算与大数据"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "c3a43fbc7c42d8229157f205c52f6c2725a6c0e731463a703bfb9a2787e98deb"
+    },
+    "大连理工大学": {
+      "url": "https://ss.dlut.edu.cn/yqzl/xygk.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "先进工业软件与软件工程"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "74fe549dc55faaf9875908007d4cde20a8bd75548d8a8ab101bd0cc05fd34568"
+    },
+    "哈尔滨工业大学": {
+      "url": "https://software.hit.edu.cn/2020/0628/c12743a246532/page.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "软件服务工程",
+        "智能软件工程"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "cc724694564b9004c13672864b0a1eee175a931f7668c7c8c706169f64e804c9"
+    },
+    "北京大学": {
+      "url": "https://se.pku.edu.cn/rcpy/xljy/index.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "软件科学与技术",
+        "服务科学与工程"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "bbb2d3d62c65bbc2e3d83bf13272af27faf28264e0b8e248081eaf029d121eaf"
+    },
+    "浙江大学": {
+      "url": "https://www.zju.edu.cn/2016/0527/c33433a1519528/pagem.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "三元融合系统软件技术与系统",
+        "面向云计算的软件开发方法与系统"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "4000f50d9ba92d9c5316b997d3ef76aeb8d40ac97e0c46b9d45d49d2e821e409"
+    },
+    "贵州大学": {
+      "url": "https://www.gzu.edu.cn/435/list.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "计算机软件与理论",
+        "数据库技术及应用"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "f42f9f310b04a97f4aaf9b98c68950d811824b7560fe386a198c7f67ad58bffe"
+    },
+    "重庆大学": {
+      "url": "https://yz.cqu.edu.cn/sszyml/2026/24.html",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "服务计算与软件服务工程",
+        "智能化软件工程"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "9e15b9434d0c8af46e33b6585315c98a875cace8d0097ae6b0bbbe59c0a2227f",
+      "previousUrl": "https://www.cse.cqu.edu.cn/__local/8/07/F2/EA35CF8F7D85EC248BF0DC4869F_E2F55FEC_6BDE8.pdf?e=.pdf#page=2",
+      "reason": "本机连接或证书异常",
+      "previousStrengths": [
+        "可信计算",
+        "软件形式化理论"
+      ]
+    },
+    "南京大学": {
+      "url": "https://www.nju.edu.cn/__local/E/1D/8A/299FD5EB4EC837D6EDB8F9E6F8C_166C8359_2130B.pdf#page=1",
+      "method": "local",
+      "httpStatus": 200,
+      "page": 1,
+      "matched": [
+        "软件体系结构",
+        "软件测试与质量保证"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "e35b804c6a85b2ec5a2296530ce264ce20e159fc44587eb23cc78490d44cff12"
+    },
+    "西北工业大学": {
+      "url": "https://ruanjian.nwpu.edu.cn/info/1004/13316.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "领域软件工程与技术",
+        "智能制造与工业软件"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "e93f834bd543490018545052a01e6030880fd7ee6e87d442d48f8bbdf47767f4"
+    },
+    "天津大学": {
+      "url": "https://tju.edu.cn/info/1044/10147.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "编程语言与编译技术",
+        "开源生态治理"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "7b7441c05f7ff9972cc1f6c7393cd5a04f3798ad81d5ad491c3470f2c1e50bac"
+    },
+    "南京航空航天大学": {
+      "url": "https://faculty.nuaa.edu.cn/xiaoguanping/zh_CN/index.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "智能软件可靠性",
+        "实证软件工程与程序分析"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "69259d8b6697c8b7a2bc47c6359bee382043024210c9e430a15a426ba6ac0c5d"
+    },
+    "四川大学": {
+      "url": "https://faculty.scu.edu.cn/yangqiuhui/zh_CN/index.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "软件自动化测试框架和平台",
+        "自动化单元测试工具"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "7de6e1c067da69b6e2c7f2fa617164ff97f412f224af03129b1b8d16226d64cf",
+      "previousStrengths": [
+        "软件形式化验证工具",
+        "自动化单元测试工具"
+      ]
+    },
+    "东北大学": {
+      "url": "https://sc.neu.edu.cn/7779/listm.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "可靠性分析",
+        "质量管理与预测"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "c31401d9683aa797e18cc40e52708c25cdb23beaf9971aaf731e8c47a5bd493b"
+    },
+    "江南大学": {
+      "url": "https://ai.jiangnan.edu.cn/info/1009/2110.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "智能软件工程",
+        "程序分析"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "b7d2f2ed31c91c2164cebbf4ffd7d180b3b600e41c6c189079114cc3cf5eb357"
+    },
+    "西安电子科技大学": {
+      "url": "https://cs.xidian.edu.cn/info/1241/23194.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "代码分析与治理",
+        "软件智能化运维"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "8aa946e2fc18665a15219335ab9ffcf0e9e66d2d5b5f72bde9bad8ae9871b70d"
+    },
+    "中山大学": {
+      "url": "https://sse.sysu.edu.cn/node/977",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "工业软件",
+        "软件可靠性"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "57ef87b5541f0a8dda7ef313a7fe6dc26857a2c13abf3aaaa4ee3d42bba86309"
+    },
+    "武汉大学": {
+      "url": "https://jszy.whu.edu.cn/xiexiaoyuan/zh_CN/index.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "智能化软件工程",
+        "智能软件系统测试"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "bfe0b04f9e1aea3f068db4785fd0afe3045822b99ff65eccc467cfcb2aecee91"
+    },
+    "北京邮电大学": {
+      "url": "https://math.bupt.edu.cn/__local/B/49/78/B16C9D587C239E8B3B762F2222F_69C0206C_3E0EE7.pdf#page=42",
+      "method": "local",
+      "httpStatus": 200,
+      "page": 42,
+      "matched": [
+        "网络虚拟化",
+        "分布式资源管理"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "b9a2be00642427cda907a132e6bfb2db6bc5afffedc94788f87aa9a105c3c02a",
+      "previousUrl": "https://math.bupt.edu.cn/__local/2/88/D8/AA0A63094F0FC0917F8FAF4289D_D2CDBE7C_AFF79.pdf#page=39",
+      "reason": "HTTP 404"
+    },
+    "北京工业大学": {
+      "url": "https://cs.bjut.edu.cn/info/1510/4470.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "软件工程标准化",
+        "软件质量与测评"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "ab6b006ba3ce8d26b1f773f9d544316d06ca0a53a44a0f0758ca96aae1ae60d3"
+    },
+    "同济大学": {
+      "url": "https://cs.tongji.edu.cn/info/1065/3469.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "软件估算模型",
+        "软件测试与质量控制"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "87d1a461e0dccb2907f149b5f7fd30ba059be79879d176726a48f6c95c442339"
+    },
+    "北京交通大学": {
+      "url": "https://aa.bjtu.edu.cn/discipline/tutor_show/?college=10",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "软件服务工程",
+        "软件工程理论与技术"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "765e7e159f6437141312cc45c3e587b8325c8a66c12e7519e8734d4f3fe5af2b",
+      "previousUrl": "https://rjxy.bjtu.edu.cn/cms/item/349.html",
+      "reason": "本机连接或证书异常"
+    },
+    "山东建筑大学": {
+      "url": "https://www.sdjzu.edu.cn/jsjkx/info/1024/3045.htm",
+      "method": "local",
+      "httpStatus": 200,
+      "page": null,
+      "matched": [
+        "行业大数据平台建设与数据分析"
+      ],
+      "checkedAt": "2026-12-29",
+      "sha256": "79adf62cf69ee8453392f7211942a58fc34320039bce9b4c13e26ee282271d8b"
+    }
+  }
+}

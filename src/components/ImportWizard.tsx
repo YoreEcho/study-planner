@@ -44,6 +44,7 @@ const STEPS = ['选择文件', '预览', '确认导入']
 const CONF_THRESHOLD = 0.6
 
 interface ImportWizardProps {
+  initialImage?: string
   open: boolean
   existingPlans: PlanEntry[]
   onClose: () => void
@@ -96,9 +97,12 @@ function ConfidenceChip({ value }: { value: number }): React.JSX.Element {
   )
 }
 
-const ImportWizard: React.FC<ImportWizardProps> = ({ open, existingPlans, onClose, onImported, onSnackbar }) => {
+const ImportWizard: React.FC<ImportWizardProps> = ({ open, initialImage, existingPlans, onClose, onImported, onSnackbar }) => {
   const [step, setStep] = useState(0)
   const [filePath, setFilePath] = useState('')
+  React.useEffect(() => {
+    if (open && initialImage) setFilePath(initialImage)
+  }, [open, initialImage])
   const [parsing, setParsing] = useState(false)
   const [rows, setRows] = useState<PreviewRow[]>([])
   const [unrecognized, setUnrecognized] = useState<{ sourceLine: string; reason: string }[]>([])

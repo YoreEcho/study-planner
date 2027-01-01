@@ -1,0 +1,3598 @@
+{
+  "date": "2026-12-30",
+  "sourcePolicy": "复读既有逐校官方摘录，按证据范围改写；评估及排名使用已经复核的原榜。",
+  "counts": {
+    "1401": 35,
+    "0810": 35,
+    "0812": 35,
+    "0816": 22,
+    "0839": 35
+  },
+  "records": [
+    {
+      "code": "1401",
+      "id": "tsinghua",
+      "name": "清华大学",
+      "evidenceFile": "docs/evidence/university-strengths-1401-20261226.json",
+      "sourceUrl": "https://www.ime.tsinghua.edu.cn/info/1059/1167.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "学院学科方向页设置的三个二级学科",
+      "excerptSha256": "bd0a6f666eb781f2ecf8d93dac36de6c989c1db42f8208baef661104ffb6b424",
+      "sha256": "6c85640e1e1a2763c2957906c3df0f5b9a074f526c3d8fc58fe26b31b33356f8",
+      "facts": [
+        {
+          "kind": "undergraduateRanking",
+          "year": 2026,
+          "rank": 1,
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704"
+        }
+      ],
+      "previousIntro": "清华大学位于北京，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 1。"
+    },
+    {
+      "code": "1401",
+      "id": "sjtu",
+      "name": "上海交通大学",
+      "evidenceFile": "docs/evidence/university-strengths-1401-20261226.json",
+      "sourceUrl": "https://icisee.sjtu.edu.cn/xyjj.html",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "学院简介列举的研究团队优势领域",
+      "excerptSha256": "02320b013bc2da61d438b80cde000fb2c7329c5e5d4fc5131646459db9a85ff5",
+      "sha256": "358249269686747b74649f790813631650fa5a910b3f37b52535e95cddf96bc6",
+      "facts": [
+        {
+          "kind": "undergraduateRanking",
+          "year": 2026,
+          "rank": 2,
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704"
+        }
+      ],
+      "previousIntro": "上海交通大学位于上海，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 2。"
+    },
+    {
+      "code": "1401",
+      "id": "xjtu",
+      "name": "西安交通大学",
+      "evidenceFile": "docs/evidence/university-strengths-1401-20261226.json",
+      "sourceUrl": "https://ele.xjtu.edu.cn/xygk1.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "微电子学院概况所列研究内容",
+      "excerptSha256": "7efa951b6421bad56b0c71d0363b43b0a6d147bedeb7c75cf91f64934f764fda",
+      "sha256": "17e5d4d82306b34d9de3bc90eea2bac7bcb704091a6fc364aa31d50981eb94dc",
+      "facts": [
+        {
+          "kind": "undergraduateRanking",
+          "year": 2026,
+          "rank": 3,
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704"
+        }
+      ],
+      "previousIntro": "西安交通大学位于西安，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 3。"
+    },
+    {
+      "code": "1401",
+      "id": "fudan",
+      "name": "复旦大学",
+      "evidenceFile": "docs/evidence/university-strengths-1401-20261226.json",
+      "sourceUrl": "https://jwc.fudan.edu.cn/_upload/article/files/d4/56/707002a8413b8a3cc690244c1118/7ce2563d-ca6d-43a1-8bc6-9c7910041950.pdf#page=4",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "创新学院简介列出的前三个建设方向",
+      "excerptSha256": "31cdb639bb5e57bf02b11484b5bcd784dee42713bbe4a5932843d725eee03737",
+      "sha256": "b57caddad76b6d99d13407fc71192ddf73d896fa2ef7668c051d3064bf0373b8",
+      "facts": [
+        {
+          "kind": "undergraduateRanking",
+          "year": 2026,
+          "rank": 4,
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704"
+        }
+      ],
+      "previousIntro": "复旦大学位于上海，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 4。"
+    },
+    {
+      "code": "1401",
+      "id": "pku",
+      "name": "北京大学",
+      "evidenceFile": "docs/evidence/university-strengths-1401-20261226.json",
+      "sourceUrl": "https://ic.pku.edu.cn/xygk/xyjj/",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "学院简介所列教学科研方向",
+      "excerptSha256": "76e3792d3b872097033ee8c73006a516b44029d93400de07aaac49f4e5e54072",
+      "sha256": "1120f18ce31b91a62e8adca19edd687debd0363995f64b46acadca9b6055179f",
+      "facts": [
+        {
+          "kind": "undergraduateRanking",
+          "year": 2026,
+          "rank": 5,
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704"
+        }
+      ],
+      "previousIntro": "北京大学位于北京，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 5。"
+    },
+    {
+      "code": "1401",
+      "id": "uestc",
+      "name": "电子科技大学",
+      "evidenceFile": "docs/evidence/university-strengths-1401-20261226.json",
+      "sourceUrl": "https://yjsjy.uestc.edu.cn/gmis/jcsjgl/dsfc/dsgrjj/10754?yxsh=31",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "研招网集成电路科学与工程学院刘洋教授研究方向",
+      "excerptSha256": "ece58f65cd11a9673002feeb92e6a3c6bb48493c3292e015835d60401c784d2b",
+      "sha256": "84b039e2f1bb834afef03aa9d7d9181dd6fb2e92ecf3e83fe81c18928d0fa70f",
+      "facts": [
+        {
+          "kind": "undergraduateRanking",
+          "year": 2026,
+          "rank": 6,
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704"
+        }
+      ],
+      "previousIntro": "电子科技大学位于四川·成都，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 6。"
+    },
+    {
+      "code": "1401",
+      "id": "beihang",
+      "name": "北京航空航天大学",
+      "evidenceFile": "docs/evidence/university-strengths-1401-20261226.json",
+      "sourceUrl": "https://ic.buaa.edu.cn/xyjj/xyjs.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "学院介绍所列特色研究方向",
+      "excerptSha256": "274c1c6dc7335fbd8c0631f46ee0716097193ca0abccee08d87879e76f0047ce",
+      "sha256": "ae882fca3461d744cce7f313142978689b3d0b8517e61e9e454ac0e619b44da9",
+      "facts": [
+        {
+          "kind": "undergraduateRanking",
+          "year": 2026,
+          "rank": 8,
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704"
+        }
+      ],
+      "previousIntro": "北京航空航天大学位于北京，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 8。"
+    },
+    {
+      "code": "1401",
+      "id": "zju",
+      "name": "浙江大学",
+      "evidenceFile": "docs/evidence/university-strengths-1401-20261226.json",
+      "sourceUrl": "https://ic.zju.edu.cn/2026/1116/c54532a3227931/page.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "学院列出的三大研究方向",
+      "excerptSha256": "4f73b7c40d6032f7e303219474722473aabadc4d97ea99daadb93de09bfdb8eb",
+      "sha256": "0ef91beeb54baf719a4a807885f4003c76e81b7d1b03a1567b68d69e290378c4",
+      "facts": [
+        {
+          "kind": "undergraduateRanking",
+          "year": 2026,
+          "rank": 9,
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704"
+        }
+      ],
+      "previousIntro": "浙江大学位于浙江·杭州，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 9。"
+    },
+    {
+      "code": "1401",
+      "id": "nju",
+      "name": "南京大学",
+      "evidenceFile": "docs/evidence/university-strengths-1401-20261226.json",
+      "sourceUrl": "https://hr.nju.edu.cn/d6/da/c6340a644826/page.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "学校人力资源处学科介绍列出的第二、三、六项",
+      "excerptSha256": "7010f840aa5103e1931312eec4e14b6e56812a6d9e267487b4159a77948f3662",
+      "sha256": "6de96c9f530e8fee55e38a3f3b93e97daf2429a3fb83b7458721b87bec38781c",
+      "facts": [
+        {
+          "kind": "undergraduateRanking",
+          "year": 2026,
+          "rank": 10,
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704"
+        }
+      ],
+      "previousIntro": "南京大学位于江苏·南京，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 10。"
+    },
+    {
+      "code": "1401",
+      "id": "hust",
+      "name": "华中科技大学",
+      "evidenceFile": "docs/evidence/university-strengths-1401-20261226.json",
+      "sourceUrl": "https://ic.hust.edu.cn/info/1242/5152.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "学院夏令营通知列出的重点建设方向",
+      "excerptSha256": "1ff89bfccf77117b351aa6785b1512a217fba9cfd54ffceef6de2076a068fcf0",
+      "sha256": "1dc0dd2055634f8d83685a9979bf0c1161871a70ef99996429034e36663a9889",
+      "facts": [
+        {
+          "kind": "undergraduateRanking",
+          "year": 2026,
+          "rank": 11,
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704"
+        }
+      ],
+      "previousIntro": "华中科技大学位于湖北·武汉，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 11。"
+    },
+    {
+      "code": "1401",
+      "id": "nwpu",
+      "name": "西北工业大学",
+      "evidenceFile": "docs/evidence/university-strengths-1401-20261226.json",
+      "sourceUrl": "https://weidianzi.nwpu.edu.cn/rcpy2/yjspy/xkgk.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "一级学科概况列出的前三项",
+      "excerptSha256": "3c047020b1cc0a90c66789b5e1b29e9a9c0d05b3f81a03936ae54e50ad20ecc1",
+      "sha256": "818cf798b1105746d5623b0a8ffa4e6ebdb77f8b40470ddad258f6cd8689ca88",
+      "facts": [
+        {
+          "kind": "undergraduateRanking",
+          "year": 2026,
+          "rank": 12,
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704"
+        }
+      ],
+      "previousIntro": "西北工业大学位于陕西·西安，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 12。"
+    },
+    {
+      "code": "1401",
+      "id": "sysu",
+      "name": "中山大学",
+      "evidenceFile": "docs/evidence/university-strengths-1401-20261226.json",
+      "sourceUrl": "https://seit.sysu.edu.cn/research/direction/jcdl",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "学科介绍中五个方向的前三项",
+      "excerptSha256": "40f1dc84d8811900ff59f37fb2d89e281a6cb9d7ec5bfc7663bb9a2cd1c5190e",
+      "sha256": "145bd2ba8ac42bedcacd6d9f77826007f00fe0e4429be44f1be5f27490356e57",
+      "facts": [
+        {
+          "kind": "undergraduateRanking",
+          "year": 2026,
+          "rank": 13,
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704"
+        }
+      ],
+      "previousIntro": "中山大学位于广东·广州（另有珠海、深圳校区），未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 13。"
+    },
+    {
+      "code": "1401",
+      "id": "hit",
+      "name": "哈尔滨工业大学",
+      "evidenceFile": "docs/evidence/university-strengths-1401-20261226.json",
+      "sourceUrl": "https://sa.hit.edu.cn/2025/1203/c21456a383370/page.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "学科页明列两项核心研究方向",
+      "excerptSha256": "a94fea29d7c9ab47a85301a49887b88e16f4004823b60ca09836fc94a9bb41ec",
+      "sha256": "a68511dc802f9c9831b957dba68844fb36b120dbb39b53c72163847390a7f3ae",
+      "facts": [
+        {
+          "kind": "undergraduateRanking",
+          "year": 2026,
+          "rank": 14,
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704"
+        }
+      ],
+      "previousIntro": "哈尔滨工业大学位于黑龙江·哈尔滨（另有威海、深圳校区），未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 14。"
+    },
+    {
+      "code": "1401",
+      "id": "whu",
+      "name": "武汉大学",
+      "evidenceFile": "docs/evidence/university-strengths-1401-20261226.json",
+      "sourceUrl": "https://jszy.whu.edu.cn/liuwei2/zh_CN/index/212437/list/index.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "集成电路学院刘威教授的两个方向，第二项省去时间修饰语和英文缩写",
+      "excerptSha256": "8d30b6177c056d280f8b1391884ee7b07c4933f7a181f97e5a972dc368454f59",
+      "sha256": "96ee50cbee84adb1cf0fc34030fece983d9f3955e16405b54afba09c8fbeab7a",
+      "facts": [
+        {
+          "kind": "undergraduateRanking",
+          "year": 2026,
+          "rank": 15,
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704"
+        }
+      ],
+      "previousIntro": "武汉大学位于湖北·武汉，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 15。"
+    },
+    {
+      "code": "1401",
+      "id": "bit",
+      "name": "北京理工大学",
+      "evidenceFile": "docs/evidence/university-strengths-1401-20261226.json",
+      "sourceUrl": "https://ice.bit.edu.cn/xygk/xyjj/index.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "学院概况中的集成电路相关方向",
+      "excerptSha256": "934554854f5e4cbf13809cd1264ba9e0f74fa6c2e422c974ccc9836c54d708a3",
+      "sha256": "bc1e386c335829ea8343d511e8505ae30a5fbfb996677d6fde059c216994af5d",
+      "facts": [
+        {
+          "kind": "undergraduateRanking",
+          "year": 2026,
+          "rank": 16,
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704"
+        }
+      ],
+      "previousIntro": "北京理工大学位于北京，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 16。"
+    },
+    {
+      "code": "1401",
+      "id": "jlu",
+      "name": "吉林大学",
+      "evidenceFile": "docs/evidence/university-strengths-1401-20261226.json",
+      "sourceUrl": "https://ee.jlu.edu.cn/info/1314/9574.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "集成电路设计与集成系统专业列举的前沿方向",
+      "excerptSha256": "ec8b290710b486a26ea2af0a6c15a98df446eca7bf7c44baa75c38d6b6a19c70",
+      "sha256": "ec82d8fcb784f768cf8c89c7186cf168439cc8305a62eb413acfb10d9d7fbdc2",
+      "facts": [
+        {
+          "kind": "undergraduateRanking",
+          "year": 2026,
+          "rank": 17,
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704"
+        }
+      ],
+      "previousIntro": "吉林大学位于吉林·长春，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 17。"
+    },
+    {
+      "code": "1401",
+      "id": "nankai",
+      "name": "南开大学",
+      "evidenceFile": "docs/evidence/university-strengths-1401-20261226.json",
+      "sourceUrl": "https://ceo.nankai.edu.cn/szll/wndzxx/lhg.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "电子信息与光学工程学院刘会刚教师主页研究方向",
+      "excerptSha256": "5098c0d12470a7a0b235ac9450b5653063c4d8302381f514ceac8e34fcef32a2",
+      "sha256": "96eecaa0cc2b65a650a3abbff04e5777f17b1343d41bcfc5e19ee7c8d0da7c51",
+      "facts": [
+        {
+          "kind": "undergraduateRanking",
+          "year": 2026,
+          "rank": 18,
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704"
+        }
+      ],
+      "previousIntro": "南开大学位于天津，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 18。"
+    },
+    {
+      "code": "1401",
+      "id": "xmu",
+      "name": "厦门大学",
+      "evidenceFile": "docs/evidence/university-strengths-1401-20261226.json",
+      "sourceUrl": "https://icdmlab.xmu.edu.cn/sysgk/sysjj.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "集成电路设计与测试分析福建省高校重点实验室三个方向",
+      "excerptSha256": "0c1dfae32bd97b198242d90b874db0299321163672838c6aacb783b5024e1048",
+      "sha256": "2173009416aaeffa1344ece4a564e7526f35c4aecfe7b1169402f01fb24591c8",
+      "facts": [
+        {
+          "kind": "undergraduateRanking",
+          "year": 2026,
+          "rank": 19,
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704"
+        }
+      ],
+      "previousIntro": "厦门大学位于福建·厦门，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 19。"
+    },
+    {
+      "code": "1401",
+      "id": "scut",
+      "name": "华南理工大学",
+      "evidenceFile": "docs/evidence/university-strengths-1401-20261226.json",
+      "sourceUrl": "https://www2.scut.edu.cn/_upload/article/files/4f/a9/be4e5c3c420fac1b7dd1f816e63f/7bc5fd5d-58fb-4342-8d36-68ca72192616.pdf#page=50",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "微电子学院介绍中的应用基础研究领域",
+      "excerptSha256": "82c2ab4cc6eb5d22b5f34fd60904fee12fc3043769749c4b8bcc9d574c588472",
+      "sha256": "5c6d2d591ae123ce084bd69272cdf062cc1cfd2e0cfb323394826f8f100b051c",
+      "facts": [
+        {
+          "kind": "undergraduateRanking",
+          "year": 2026,
+          "rank": 22,
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704"
+        }
+      ],
+      "previousIntro": "华南理工大学位于广东·广州，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 22。"
+    },
+    {
+      "code": "1401",
+      "id": "ecnu",
+      "name": "华东师范大学",
+      "evidenceFile": "docs/evidence/university-strengths-1401-20261226.json",
+      "sourceUrl": "https://ici.ecnu.edu.cn/kxyj/list.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "学院科研方向页所列前三项",
+      "excerptSha256": "0e8be69dd276242d6782c056f18e7949417fe4672fd2b49074d90f6a7a87bed7",
+      "sha256": "88dbaa454b1cdabe6c3b38e11df3ce32dc60390cfc9369d88133dd152444ad7f",
+      "facts": [
+        {
+          "kind": "undergraduateRanking",
+          "year": 2026,
+          "rank": 23,
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704"
+        }
+      ],
+      "previousIntro": "华东师范大学位于上海，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 23。"
+    },
+    {
+      "code": "1401",
+      "id": "sdu",
+      "name": "山东大学",
+      "evidenceFile": "docs/evidence/university-strengths-1401-20261226.json",
+      "sourceUrl": "https://ic.sdu.edu.cn/jcdlxy/xygk/xyjj.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "学院简介列举的学科方向",
+      "excerptSha256": "aa3576d70f49a2fb520720e3405e12c4b57f208b8f2ba8441a1dd7ffb5b940a0",
+      "sha256": "7a6732799a94b86ef76fa5185202353f5739d0511bca1599d1780c4ef2f239ef",
+      "facts": [
+        {
+          "kind": "undergraduateRanking",
+          "year": 2026,
+          "rank": 25,
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704"
+        }
+      ],
+      "previousIntro": "山东大学位于山东·济南，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 25。"
+    },
+    {
+      "code": "1401",
+      "id": "scu",
+      "name": "四川大学",
+      "evidenceFile": "docs/evidence/university-strengths-1401-20261226.json",
+      "sourceUrl": "https://physics.scu.edu.cn/info/1060/4806.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "微电子抗辐照与可靠性团队长期研究内容",
+      "excerptSha256": "11320c2e8e6d35c13023ed7b63ff84772be25c348e402e8ef12429c57ee9eac1",
+      "sha256": "37b07443e69b5de930f2cccfe72c83cebbbed5511f57144adc91da304626c33c",
+      "facts": [
+        {
+          "kind": "undergraduateRanking",
+          "year": 2026,
+          "rank": 29,
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704"
+        }
+      ],
+      "previousIntro": "四川大学位于四川·成都，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 29。"
+    },
+    {
+      "code": "1401",
+      "id": "csu",
+      "name": "中南大学",
+      "evidenceFile": "docs/evidence/university-strengths-1401-20261226.json",
+      "sourceUrl": "https://faculty.csu.edu.cn/jiangjie",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "教师主页中蒋杰课题组列出的研究生研究方向",
+      "excerptSha256": "68cc9a61d9d207434f41da3515d7fa2e850ea05584f02baf0d772ce87d89fc06",
+      "sha256": "8cb5076d09e014f22d7b88fe15ba587fa575fb6b0853ccbea2ef55a724231c83",
+      "facts": [
+        {
+          "kind": "undergraduateRanking",
+          "year": 2026,
+          "rank": 31,
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704"
+        }
+      ],
+      "previousIntro": "中南大学位于湖南·长沙，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 31。"
+    },
+    {
+      "code": "1401",
+      "id": "hnu",
+      "name": "湖南大学",
+      "evidenceFile": "docs/evidence/university-strengths-1401-20261226.json",
+      "sourceUrl": "https://sic.hnu.edu.cn/info/1115/1943.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "学院招聘公告中的科研与人才培养方向",
+      "excerptSha256": "f5faf42c18553e33a12eae0b58cd52c8138f50d061103bb788b82e6a592723f9",
+      "sha256": "bf2254b970321f0ac1a4ea37a7c9ae6f0305e2592cb163c6af8c8b6e18f6aeb2",
+      "facts": [
+        {
+          "kind": "undergraduateRanking",
+          "year": 2026,
+          "rank": 33,
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704"
+        }
+      ],
+      "previousIntro": "湖南大学位于湖南·长沙，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 33。"
+    },
+    {
+      "code": "1401",
+      "id": "seu",
+      "name": "东南大学",
+      "evidenceFile": "docs/evidence/university-strengths-1401-20261226.json",
+      "sourceUrl": "https://ic.seu.edu.cn/kygk/list.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "学院科研概况列出的前三项，替换旧占位标签",
+      "excerptSha256": "dbb4f46b25d21d172de744bd5f8033dec108b867ea5440187210280a9a26fe41",
+      "sha256": "74c8b6cbb063b0cd6d255d6eae1471b88fe1a60fa44d0138dae6b48e1a3fde49",
+      "facts": [],
+      "previousIntro": "东南大学位于江苏·南京，是教育部直属、以工科见长的高水平大学（校训「止于至善」）。在集成电路领域设有微电子相关的学院与科研平台，是国内集成电路人才培养的重要基地之一。本条为占位文案，其集成电路学科的具体平台、实验室与研究方向待人工按学校官网核实后补全。（注：东南大学系按需求方要求、通过数据管线的 INCLUSIONS 覆盖清单跨口径并入本库，并非来自软科 080704 原榜。）",
+      "previousNotes": "intro 仍为占位文案（2026-11-01 按需求方要求补录），待按东南大学官网另行复核。"
+    },
+    {
+      "code": "1401",
+      "id": "xidian",
+      "name": "西安电子科技大学",
+      "evidenceFile": "docs/evidence/university-strengths-1401-20261226.json",
+      "sourceUrl": "https://jcdlyjy.xidian.edu.cn/yjygk/yjyjj.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "学院明确列出的两项优势方向及一项研究领域",
+      "excerptSha256": "8ffc31613dec19a8f7d26a2fbf6b8a27ad84d111ab88b3096de90b990e1c05c8",
+      "sha256": "6683af7392cc04fad401e2b87137ab4a2530108943411ec43a305b429a141293",
+      "facts": [
+        {
+          "kind": "undergraduateRanking",
+          "year": 2026,
+          "rank": 7,
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704"
+        }
+      ],
+      "previousIntro": "西安电子科技大学位于陕西·西安，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 7。"
+    },
+    {
+      "code": "1401",
+      "id": "njust",
+      "name": "南京理工大学",
+      "evidenceFile": "docs/evidence/university-strengths-1401-20261226.json",
+      "sourceUrl": "https://zsb.njust.edu.cn/NanLiGongZSB/detail?id=1143",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "本科招生网学院介绍列出的前沿研究方向",
+      "excerptSha256": "f0e1334d7ee1c8f0ae9baade8f893892ff8d6a7f895133b85e562e7c0bc6a2a8",
+      "sha256": "71fc4a7bc754a00278b6089eb9cac2a9c69facdf9d7a9b8b87ce6286203dc1c1",
+      "facts": [
+        {
+          "kind": "undergraduateRanking",
+          "year": 2026,
+          "rank": 24,
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704"
+        }
+      ],
+      "previousIntro": "南京理工大学位于江苏·南京，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 24。"
+    },
+    {
+      "code": "1401",
+      "id": "nuaa",
+      "name": "南京航空航天大学",
+      "evidenceFile": "docs/evidence/university-strengths-1401-20261226.json",
+      "sourceUrl": "https://ic.nuaa.edu.cn/18975/list.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "学位授权点介绍中的稳定研究特色",
+      "excerptSha256": "a814fdfd5564b7d3333d855423023b4a0f0044cfb28d00aa498517846e0f39ec",
+      "sha256": "0f3f49dee8026f78ea2fc22addf92d9404735112da9e7126b77e8f784ba09019",
+      "facts": [
+        {
+          "kind": "undergraduateRanking",
+          "year": 2026,
+          "rank": 26,
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704"
+        }
+      ],
+      "previousIntro": "南京航空航天大学位于江苏·南京，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 26。"
+    },
+    {
+      "code": "1401",
+      "id": "fzu",
+      "name": "福州大学",
+      "evidenceFile": "docs/evidence/university-strengths-1401-20261226.json",
+      "sourceUrl": "https://wx.fzu.edu.cn/info/1045/3104.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "福建省集成电路设计中心主任魏榕山教授列出的两项研究方向",
+      "excerptSha256": "daeb7e26407f93f8d4fc553535ff30440ad60d75c164a2a8203641ea93377444",
+      "sha256": "60f9809320d056be4f706567ec40b825c0a7a30bbb81a3b6ce2a73cde134c470",
+      "facts": [
+        {
+          "kind": "undergraduateRanking",
+          "year": 2026,
+          "rank": 27,
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704"
+        }
+      ],
+      "previousIntro": "福州大学未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 27。"
+    },
+    {
+      "code": "1401",
+      "id": "shu",
+      "name": "上海大学",
+      "evidenceFile": "docs/evidence/university-strengths-1401-20261226.json",
+      "sourceUrl": "https://gmis.shu.edu.cn/ZSJZ/SS/2027/ShowMajor.php-ID%3D1130.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "研究生院公布的一级学科硕士点三个方向",
+      "excerptSha256": "ee3ced7130feb704983623d719516e947bf655986d7c52b8990ce473a3ac0b5e",
+      "sha256": "815ae505a5ce009357a87a31a34fa651671f6149df512e1edf1176dcd145d054",
+      "facts": [
+        {
+          "kind": "undergraduateRanking",
+          "year": 2026,
+          "rank": 28,
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704"
+        }
+      ],
+      "previousIntro": "上海大学位于上海，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 28。"
+    },
+    {
+      "code": "1401",
+      "id": "swjtu",
+      "name": "西南交通大学",
+      "evidenceFile": "docs/evidence/university-strengths-1401-20261226.json",
+      "sourceUrl": "https://sic.swjtu.edu.cn/xygk/xyjj.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "集成电路科学与工程学院简介所列重点方向",
+      "excerptSha256": "cce27a252847d200bb58207a82e17f135f4c812d950fe78034db153905150536",
+      "sha256": "e2c3d7db737216dddf70f0aeb82818e9e61173b310d33ab20ae82184e770046c",
+      "facts": [
+        {
+          "kind": "undergraduateRanking",
+          "year": 2026,
+          "rank": 32,
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704"
+        }
+      ],
+      "previousIntro": "西南交通大学位于四川·成都，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 32。"
+    },
+    {
+      "code": "1401",
+      "id": "ahu",
+      "name": "安徽大学",
+      "evidenceFile": "docs/evidence/university-strengths-1401-20261226.json",
+      "sourceUrl": "https://www.ahu.edu.cn/2026/1106/c15129a405347/page.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "学校科研报道列出的两个研究领域和一项具体技术方向",
+      "excerptSha256": "70ee38122047513bd7a170b1a689129d744b0f2d21243255adc0425387035aa0",
+      "sha256": "06fc75e58e9634d0fb4031ad384bcd6bb1273d95ba46449823736b835cf70dd4",
+      "facts": [
+        {
+          "kind": "undergraduateRanking",
+          "year": 2026,
+          "rank": 34,
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704"
+        }
+      ],
+      "previousIntro": "安徽大学位于安徽·合肥，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 34。"
+    },
+    {
+      "code": "1401",
+      "id": "sustech",
+      "name": "南方科技大学",
+      "evidenceFile": "docs/evidence/university-strengths-1401-20261226.json",
+      "sourceUrl": "https://newshub.sustech.edu.cn/html/202209/42645.html",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "学校学位点获批公告列出的深港微电子学院研究方向",
+      "excerptSha256": "15a2440c9bc08c9fbbeec37bab3b732dcb99d206c20831c616e461f77abae80d",
+      "sha256": "08124a647d08b92a39509c205befc6d5ddbefd4af87c120adc4a31e4e28a9f91",
+      "facts": [
+        {
+          "kind": "undergraduateRanking",
+          "year": 2026,
+          "rank": 20,
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704"
+        }
+      ],
+      "previousIntro": "南方科技大学未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 20。"
+    },
+    {
+      "code": "1401",
+      "id": "njupt",
+      "name": "南京邮电大学",
+      "evidenceFile": "docs/evidence/university-strengths-1401-20261226.json",
+      "sourceUrl": "https://yzb.njupt.edu.cn/2026/1008/c7801a309303/page.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "研究生招生学院介绍公布的三个重点方向",
+      "excerptSha256": "9bc08292e26627f46e2cb875bc1a525177531d28b1b33cf7eb431f3b0ff18a56",
+      "sha256": "677072dd5e25df27d3f975449555a58c63e25fe36e2dfa1fc8dfc03e1f6a1a69",
+      "facts": [
+        {
+          "kind": "undergraduateRanking",
+          "year": 2026,
+          "rank": 21,
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704"
+        }
+      ],
+      "previousIntro": "南京邮电大学位于江苏·南京，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 21。"
+    },
+    {
+      "code": "1401",
+      "id": "szu",
+      "name": "深圳大学",
+      "evidenceFile": "docs/evidence/university-strengths-1401-20261226.json",
+      "sourceUrl": "https://lxs.szu.edu.cn/info/1222/3148.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "集成电路工程导师简介中同一导师的三个方向",
+      "excerptSha256": "393d60c9c8d6e1568b6261a00a0bf503f9bcb8a74544500abbd505f7ac91b1a9",
+      "sha256": "8b341a0e343172c79a544b36cf1b321fe18281fe2db5486a85c17dfe5bc7234d",
+      "facts": [
+        {
+          "kind": "undergraduateRanking",
+          "year": 2026,
+          "rank": 30,
+          "sourceUrl": "https://www.shanghairanking.cn/api/pub/v1/bcmr/rank?year=2026&majorCode=080704"
+        }
+      ],
+      "previousIntro": "深圳大学位于广东·深圳，未出现在教育部第四轮学科评估集成电路科学与工程学科的官方名单中。BCMR2026 全国第 30。"
+    },
+    {
+      "code": "0810",
+      "id": "xidian",
+      "name": "西安电子科技大学",
+      "evidenceFile": "docs/evidence/university-strengths-0810-20261227.json",
+      "sourceUrl": "https://see.xidian.edu.cn/jzsy/kxyj/xkjs.htm",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "学科建设页两项二级学科",
+      "excerptSha256": "ee59d7fc35049c38f24e73517c734457749b042258b157f9752ffd7e98c7a7a9",
+      "sha256": "abd3fcdb4fc005284172802b56dc8cb448e79f1aa606e6cfcbd57b68a2a09158",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "A",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=51"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 1,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0810"
+        }
+      ],
+      "previousIntro": "信息与通信工程第四轮评估 A 档。以信息与电子学科为主体，设有综合业务网理论及关键技术国家重点实验室，在通信网络、雷达信号处理、密码与信息安全方向特色鲜明。"
+    },
+    {
+      "code": "0810",
+      "id": "uestc",
+      "name": "电子科技大学",
+      "evidenceFile": "docs/evidence/university-strengths-0810-20261227.json",
+      "sourceUrl": "https://www.sice.uestc.edu.cn/info/1055/1059.htm",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "通信与信息系统学科研究领域",
+      "excerptSha256": "838542dd57e53ece2b7dfb85549a10494b0f95fb89c806c9c7078e6249bb9cbc",
+      "sha256": "fb807cc06327b109fd070f45d6e338bd0373dcad92970291833c95bcbf4363c9",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "A+",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=51"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 2,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0810"
+        }
+      ],
+      "previousIntro": "信息与通信工程第四轮评估 A+ 档（全国仅 2 所）。电子信息领域学科体系完整，通信抗干扰技术方面设有国家级重点实验室，在抗干扰通信、雷达与微波等方向优势突出。"
+    },
+    {
+      "code": "0810",
+      "id": "bupt",
+      "name": "北京邮电大学",
+      "evidenceFile": "docs/evidence/university-strengths-0810-20261227.json",
+      "sourceUrl": "https://math.bupt.edu.cn/__local/E/7D/40/58846FA7B36F7F96A44D6344BC0_FF992DAF_B7682.pdf#page=82",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "学术硕士培养方案所列领域",
+      "excerptSha256": "3ba1ad204b92c42e77cad5d17db1d4777972688ceae1beea620635119d1b274b",
+      "sha256": "ed7e26a726ba014ae04c0388d6de287078cdf73cc781f360396bf31da2f180bb",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "A+",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=51"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 3,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0810"
+        }
+      ],
+      "previousIntro": "信息与通信工程第四轮评估 A+ 档（全国仅 2 所）。信息通信领域特色最为集中的高校之一，拥有网络与交换技术国家重点实验室、信息光子学与光通信国家重点实验室，通信工程等专业为国家级特色专业。"
+    },
+    {
+      "code": "0810",
+      "id": "seu",
+      "name": "东南大学",
+      "evidenceFile": "docs/evidence/university-strengths-0810-20261227.json",
+      "sourceUrl": "https://radio.seu.edu.cn/2020/1022/c30553a350754/pagem.htm",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "学科直博培养方案特色方向",
+      "excerptSha256": "a50892022360786562f237b96af9665bfb0bb05752f803bc573ee8466b402685",
+      "sha256": "7f6e4186a46c3f7938751665a70d18a846db972adea535e7b83bd22c1fe5f068",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "A-",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=51"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 5,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0810"
+        }
+      ],
+      "previousIntro": "信息与通信工程第四轮评估 A- 档。设有移动通信国家重点实验室，是 4G/5G 移动通信技术研究的重要基地，信息科学与工程学科群实力突出。"
+    },
+    {
+      "code": "0810",
+      "id": "bit",
+      "name": "北京理工大学",
+      "evidenceFile": "docs/evidence/university-strengths-0810-20261227.json",
+      "sourceUrl": "https://grd.bit.edu.cn/docs/2019-09/20190919070201057972.pdf#page=103",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "学术学位培养方案研究内容",
+      "excerptSha256": "df720fb40a6915fd2d5d8b646c147d1c0bf57ba1f8d7536edba6ef81ee0485dd",
+      "sha256": "5ef1f3ed6845b464a601bfc79347baa15dd5596fa90eda80297a42e4ed53a0e4",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "A-",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=51"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 4,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0810"
+        }
+      ],
+      "previousIntro": "信息与通信工程第四轮评估 A- 档。信息与电子学院在复杂系统信息处理、雷达与对抗、通信信号处理等方向具有国防与民用双重特色。"
+    },
+    {
+      "code": "0810",
+      "id": "tsinghua",
+      "name": "清华大学",
+      "evidenceFile": "docs/evidence/university-strengths-0810-20261227.json",
+      "sourceUrl": "https://www.sigs.tsinghua.edu.cn/2023/0608/c1053a63698/page.htm",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "信息与通信工程研究方向",
+      "excerptSha256": "b4b5c5d3692f3627a69bfd1baf2aa3776b34bd782089c644da670f42253fda73",
+      "sha256": "557d25d99a5dfcd91b4118d3b206687607d707978315361101ad8ced86548788",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "A",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=51"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 6,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0810"
+        }
+      ],
+      "previousIntro": "信息与通信工程第四轮评估 A 档，设有信息与通信工程一级学科国家重点学科。电子工程系、计算机系与网络研究院构成完整的信息学科群，在无线通信、多媒体与网络技术等方向积累深厚。"
+    },
+    {
+      "code": "0810",
+      "id": "beihang",
+      "name": "北京航空航天大学",
+      "evidenceFile": "docs/evidence/university-strengths-0810-20261227.json",
+      "sourceUrl": "https://www.ee.buaa.edu.cn/info/1160/19902.htm",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "王祖林教授研究方向",
+      "excerptSha256": "1f43445df246a586d4e8c2a6d17d34f4ceefcf3910bcc3e42a5802b4e5c4271e",
+      "sha256": "e3e12f167228ba4084d3fdcd6711aef332207f1f18112adcd035af824efd4fe6",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "A-",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=51"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 8,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0810"
+        }
+      ],
+      "previousIntro": "信息与通信工程第四轮评估 A- 档（官方名单确认在列）。电子信息工程学院在航空电子、空天地一体化信息网络、遥感与导航等方向优势明显。"
+    },
+    {
+      "code": "0810",
+      "id": "bjtu",
+      "name": "北京交通大学",
+      "evidenceFile": "docs/evidence/university-strengths-0810-20261227.json",
+      "sourceUrl": "https://eie.bjtu.edu.cn/media/attachments/2026/04/20260402102008_99.pdf#page=1",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "通信工程专硕培养资料所列方向",
+      "excerptSha256": "3f22f51165f7fb6ce358ebed50d70d48d7b3907985a37a57f7812be17f6ad6fd",
+      "sha256": "d6112254ea4df005338307283cb6fac4b41eb21e5988b589f309e401d8254d5a",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "A-",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=51"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 9,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0810"
+        }
+      ],
+      "previousIntro": "信息与通信工程第四轮评估 A- 档，是本应用目标用户所在院校，也是全局配色回退色（#003690）的来源校。设有轨道交通控制与安全国家重点实验室，在轨道交通专用通信、宽带移动通信与下一代互联网方向形成特色。"
+    },
+    {
+      "code": "0810",
+      "id": "sjtu",
+      "name": "上海交通大学",
+      "evidenceFile": "docs/evidence/university-strengths-0810-20261227.json",
+      "sourceUrl": "https://icne.sjtu.edu.cn/szzc.htm",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "图像通信与网络工程研究所研究方向",
+      "excerptSha256": "7aba5e96319c09ca198f28b324b47cdf840c3f46f49d549a052d594e273bd9c2",
+      "sha256": "f5fe29aef4dd3b23464b8cc43443df720cc39b49bdb92900e4dae2f64ca88ccb",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "A",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=51"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 7,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0810"
+        }
+      ],
+      "previousIntro": "信息与通信工程第四轮评估 A 档。电子信息与电气工程学院设有信息与通信工程一级学科博士点，在光通信、无线通信与信号处理方向具有长期积累。"
+    },
+    {
+      "code": "0810",
+      "id": "hit",
+      "name": "哈尔滨工业大学",
+      "evidenceFile": "docs/evidence/university-strengths-0810-20261227.json",
+      "sourceUrl": "https://homepage.hit.edu.cn/yanghongjuan",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "杨洪娟教师主页研究方向",
+      "excerptSha256": "78c527a5970f4be19682828aea1a711add5003c9a69d77a4b71e7c0937f47b28",
+      "sha256": "81b18d17ac1fb39ef49fb85996dab2e279a2839591f81a8dc8110012ef317525",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "A-",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=51"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 11,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0810"
+        }
+      ],
+      "previousIntro": "信息与通信工程第四轮评估 A- 档。电子与信息工程学院在航天电子信息、雷达与遥感、专用通信系统等方向具有鲜明航天特色，一校三区办学。"
+    },
+    {
+      "code": "0810",
+      "id": "ustc",
+      "name": "中国科学技术大学",
+      "evidenceFile": "docs/evidence/university-strengths-0810-20261227.json",
+      "sourceUrl": "https://gradschool.ustc.edu.cn/static/upload/article/ueditor/1758537974429-544487.pdf#page=1",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "学科硕士培养方案二级学科",
+      "excerptSha256": "b4f0646dd44d2abfe74c91b4f8bd631f643f39de6f8dea926e789adf620e86d4",
+      "sha256": "e1b43afbb30a4f24d2f5b234188092d0c6192e3c04a6679af700a2ee3e9619df",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B+",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=51"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 15,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0810"
+        }
+      ],
+      "previousIntro": "信息与通信工程第四轮评估 B+ 档。信息科学技术学院在无线通信、信息网络与量子信息交叉方向具备基础研究优势，理工结合特征明显。"
+    },
+    {
+      "code": "0810",
+      "id": "njupt",
+      "name": "南京邮电大学",
+      "evidenceFile": "docs/evidence/university-strengths-0810-20261227.json",
+      "sourceUrl": "https://yzb.njupt.edu.cn/2026/1008/c7795a309303/page.htm",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "研究生招生专业方向介绍",
+      "excerptSha256": "6e9a5e620854c266c5a17fb9ded8603afa37973fb6e7b96fe5d3c7e46c57bf53",
+      "sha256": "e700f29b329c67530d328dac3fc01a0d157cab65b654fa1a0922c2a1103d17f8",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B+",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=51"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 12,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0810"
+        }
+      ],
+      "previousIntro": "信息与通信工程第四轮评估 B+ 档，是非 985/211 序列中该学科评级最高的高校之一。以邮电通信为办学底色，在无线通信、物联网与通信网络方向积累深厚。"
+    },
+    {
+      "code": "0810",
+      "id": "heu",
+      "name": "哈尔滨工程大学",
+      "evidenceFile": "docs/evidence/university-strengths-0810-20261227.json",
+      "sourceUrl": "https://studyheu.hrbeu.edu.cn/__local/D/8D/F9/BD5216067F48C936EC6D2532AE9_28470D8F_57508.pdf?e=.pdf#page=1",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "来华留学硕士培养方案主要方向",
+      "excerptSha256": "e2805882f4a704425c1d12f39e99779400c07594363f9df0c3f89c24de4246d8",
+      "sha256": "7edb7be0f7a093b3a2d4c565e86682790c7fc4a789eb5c42f41c4cfd0ef01ca6",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B+",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=51"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 26,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0810"
+        }
+      ],
+      "previousIntro": "信息与通信工程第四轮评估 B+ 档（学校代码 10217）。该学科 2003 年获信息与通信工程一级学科博士学位授权点，为省部级重点学科，被学校列为「十三五」重点建设学科，是国家「双一流」学科建设重要支撑学科之一。学科融合信息理论、通信原理、信号处理与声纳技术。"
+    },
+    {
+      "code": "0810",
+      "id": "nuaa",
+      "name": "南京航空航天大学",
+      "evidenceFile": "docs/evidence/university-strengths-0810-20261227.json",
+      "sourceUrl": "https://bsh.nuaa.edu.cn/6330/list.htm",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "学科研究方向列表",
+      "excerptSha256": "783163ff8f6af344d7c2decccbfc27d99ebec14aa081ec88bc0fefbeec70a705",
+      "sha256": "0eb46e11aaed1443841d2023e10564411901a754f34ae4259785349eda030bf1",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=51"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 13,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0810"
+        }
+      ],
+      "previousIntro": "信息与通信工程第四轮学科评估 B 档（学校代码 10287），BCSR2025 全国第 13。该校该学科没有 BCMR2026 本科专业榜名次，入选依据是软科中国最好学科排名（一级学科维度）。"
+    },
+    {
+      "code": "0810",
+      "id": "nwpu",
+      "name": "西北工业大学",
+      "evidenceFile": "docs/evidence/university-strengths-0810-20261227.json",
+      "sourceUrl": "https://dianzi.nwpu.edu.cn/info/1515/11462.htm",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "学科定位及特色",
+      "excerptSha256": "25364d6eb8464907ed37e61ec02e4737b9cb78008751bcebe5291c765126288a",
+      "sha256": "b29f068546caf0311eeeb865341820657fc63eef093a0a3af957b787d86223eb",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=51"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 19,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0810"
+        }
+      ],
+      "previousIntro": "信息与通信工程第四轮评估 B 档（学校代码 10699）。电子信息学院主建信息与通信工程一级学科，涵盖信号与信息处理、通信与信息系统两个二级学科，面向空天地海遥感、通信、导航方向的国家重大任务需求。"
+    },
+    {
+      "code": "0810",
+      "id": "szu",
+      "name": "深圳大学",
+      "evidenceFile": "docs/evidence/university-strengths-0810-20261227.json",
+      "sourceUrl": "https://lxs.szu.edu.cn/info/1222/2358.htm",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "信息与通信工程导师研究领域",
+      "excerptSha256": "ec2f3f5af414a9f37cf229d5ed2bba07a5f275afb7f3fb78d8dfb7c95b4c655e",
+      "sha256": "38c1d7b4a6c6834a29a55f51446597f7150fb6cca24be8f46f49792b7f1bf7f7",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=51"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 17,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0810"
+        }
+      ],
+      "previousIntro": "信息与通信工程第四轮学科评估 B 档（学校代码 10590），BCSR2025 全国第 17。该学科由电子与信息工程学院承载，拥有一级学科博士学位授权点与博士后科研流动站，是广东省攀峰重点学科。"
+    },
+    {
+      "code": "0810",
+      "id": "pku",
+      "name": "北京大学",
+      "evidenceFile": "docs/evidence/university-strengths-0810-20261227.json",
+      "sourceUrl": "https://ele.pku.edu.cn/yjzxhsys/xxytxyjs.htm",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "信息与通信研究所研究内容",
+      "excerptSha256": "c56bf6543c6cb73142ae3cd7f7081892e9a1e14df780459ceab5731b0f116d78",
+      "sha256": "12be521c28739b5ce4c3f8b1d09434a40ec576e2e3d3fac3a875a01e6c493bbe",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B+",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=51"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 22,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0810"
+        }
+      ],
+      "previousIntro": "信息与通信工程第四轮学科评估 B+ 档（学校代码 10001），BCSR2025 全国第 22；BCMR2026 未进榜。学科依托信息与通信类院系办学，在无线通信、信号处理与网络技术方向有长期积累，与计算机、电子等学科交叉紧密。"
+    },
+    {
+      "code": "0810",
+      "id": "hust",
+      "name": "华中科技大学",
+      "evidenceFile": "docs/evidence/university-strengths-0810-20261227.json",
+      "sourceUrl": "https://eic.hust.edu.cn/aprofessor/jinjiang/",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "金江教师研究方向",
+      "excerptSha256": "c5149edef6db0f5c4248227771c5f233ab09f6a9b249f0ebf221693520ac6bdc",
+      "sha256": "8060420220a0cb70c1c70c3f887c89b514f899346e32b98c956c9a9583a3e296",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B+",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=51"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 14,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0810"
+        }
+      ],
+      "previousIntro": "信息与通信工程第四轮评估 B+ 档。电子信息与通信学院依托武汉光电国家研究中心等平台，在光通信与光电信息、宽带无线通信方向形成优势。"
+    },
+    {
+      "code": "0810",
+      "id": "zju",
+      "name": "浙江大学",
+      "evidenceFile": "docs/evidence/university-strengths-0810-20261227.json",
+      "sourceUrl": "https://person.zju.edu.cn/ylcai/776811.html",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "蔡云龙教师研究方向",
+      "excerptSha256": "f8833936b4c39ebe984bbc81ea0f845cd4f46489d7eec642872404a8a4c33a00",
+      "sha256": "4f2e3fc680f750ba9eb4d61ae55f8edc6166529da39600e33906874e6bb864f7",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B+",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=51"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 16,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0810"
+        }
+      ],
+      "previousIntro": "信息与通信工程第四轮评估 B+ 档。信息与电子工程学院设有信息与通信工程一级学科博士点，在智能通信、网络与多媒体、嵌入式系统上与计算机、控制学科形成交叉优势。"
+    },
+    {
+      "code": "0810",
+      "id": "scut",
+      "name": "华南理工大学",
+      "evidenceFile": "docs/evidence/university-strengths-0810-20261227.json",
+      "sourceUrl": "https://www2.scut.edu.cn/ee/xxytxgc_36364/list3.htm",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "学科师资页列出的研究领域",
+      "excerptSha256": "4933080b0de9f87b14823bdfd7458af3b898952f06c5943289d8f8df177f48db",
+      "sha256": "1fe4dbb249bc7d5c5a9b5cd188909d936d999406fdccd35008c2bca3620ec772",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B+",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=51"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 18,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0810"
+        }
+      ],
+      "previousIntro": "信息与通信工程第四轮学科评估 B+ 档（学校代码 10561），BCSR2025 全国第 18，GRAS2026 通信工程中国内地序第 14。该校该学科没有 BCMR2026 本科专业榜名次，入选依据是一级学科维度的第三方交叉校验榜单。"
+    },
+    {
+      "code": "0810",
+      "id": "xjtu",
+      "name": "西安交通大学",
+      "evidenceFile": "docs/evidence/university-strengths-0810-20261227.json",
+      "sourceUrl": "https://dice.xjtu.edu.cn/info/1009/3076.htm",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "学位点三个研究方向",
+      "excerptSha256": "32f73aa4d7c5050d4ea0a0ced7afe31b3b085ca3c0bb724a6933ec0ee7cd9c45",
+      "sha256": "409e46f1303588a03c53dc376a77c5ac93071f6d77453151378e796d6d49719a",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B+",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=51"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 25,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0810"
+        }
+      ],
+      "previousIntro": "信息与通信工程第四轮学科评估 B+ 档（学校代码 10698），BCSR2025 全国第 25；BCMR2026 未进榜。学科依托信息与通信工程学院办学，在无线通信、信息处理与网络方向有长期积累。"
+    },
+    {
+      "code": "0810",
+      "id": "cqupt",
+      "name": "重庆邮电大学",
+      "evidenceFile": "docs/evidence/university-strengths-0810-20261227.json",
+      "sourceUrl": "https://faculty.cqupt.edu.cn/luozhongtao/zh_CN/index.htm",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "通信与信息工程学院罗忠涛教师研究领域",
+      "excerptSha256": "3378667f9888889c542d8c3ebcc5e085e873f29a98da406f04d03c93c8691c82",
+      "sha256": "39de42fb0b91e603d3411e8111a791f0a6b9b3e60e97565d9375e33b7d2e9c81",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B+",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=51"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 20,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0810"
+        }
+      ],
+      "previousIntro": "信息与通信工程第四轮学科评估 B+ 档（学校代码 10617），BCMR2026 通信工程专业全国第 12，BCSR2025 全国第 20。该学科由通信与信息工程学院承载，2013 年经国务院学位委员会批准成为博士学位授予单位并同时获批一级学科博士学位授权点，现为重庆市一流学科。"
+    },
+    {
+      "code": "0810",
+      "id": "swjtu",
+      "name": "西南交通大学",
+      "evidenceFile": "docs/evidence/university-strengths-0810-20261227.json",
+      "sourceUrl": "https://yz.swjtu.edu.cn/~10063",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "研招网导师研究领域",
+      "excerptSha256": "1dc7262c8f210f369282dc4628c5e198dd1675b79bab7502636fd0508f0c9499",
+      "sha256": "d3b58f60ccbe7281e4fd170cf5cf1eb7beced6516c5ed88d7c43a834fd975965",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B+",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=51"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 21,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0810"
+        }
+      ],
+      "previousIntro": "信息与通信工程第四轮学科评估 B+ 档（学校代码 10613），BCMR2026 通信工程专业全国第 19。该学科由信息科学与技术学院承载，2003 年获批一级学科博士学位授权点并建有博士后科研流动站，通信工程为国家级特色专业与国家一流本科专业建设点。"
+    },
+    {
+      "code": "0810",
+      "id": "sysu",
+      "name": "中山大学",
+      "evidenceFile": "docs/evidence/university-strengths-0810-20261227.json",
+      "sourceUrl": "https://seit.sysu.edu.cn/research/direction/xxtx",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "学科特色方向",
+      "excerptSha256": "320ec40990f537852fe9522f05a20899dc21ca15a8d6ca38f792481cd8f783dd",
+      "sha256": "63737561764335151a318ca14a519dd43238d99cfc2bdf5355d30fc5687fe70d",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B-",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=51"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 27,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0810"
+        }
+      ],
+      "previousIntro": "信息与通信工程第四轮评估为 B- 档（非 B+）。电子与信息工程学院在光电材料与器件、通信与信息系统等方向依托光电材料与技术国家重点实验室开展研究。"
+    },
+    {
+      "code": "0810",
+      "id": "shu",
+      "name": "上海大学",
+      "evidenceFile": "docs/evidence/university-strengths-0810-20261227.json",
+      "sourceUrl": "https://gmis.shu.edu.cn/ZSJZ/SS/2026/ShowMajor.php-ID%3D1057.htm",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "研究生院介绍的学科特色",
+      "excerptSha256": "926769bf649f46fce19eb31fb9c18087767ac678e6631df716e46fe77be035e6",
+      "sha256": "21adeea9810ff70b26fda1d80242a1c2bb613dc9e628b8015c03713a5c5c2db2",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=51"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 23,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0810"
+        }
+      ],
+      "previousIntro": "信息与通信工程第四轮学科评估 B 档（学校代码 10280），BCMR2026 通信工程专业全国第 14。该校是上海市属综合性研究型大学、教育部与上海市人民政府共建高校，国家「211 工程」重点建设高校、上海市高水平地方大学建设高校与国家「双一流」建设高校。"
+    },
+    {
+      "code": "0810",
+      "id": "cuc",
+      "name": "中国传媒大学",
+      "evidenceFile": "docs/evidence/university-strengths-0810-20261227.json",
+      "sourceUrl": "https://xxgk.cuc.edu.cn/_upload/article/files/00/30/947e505046aab73e011d0942ea03/938d1029-464d-43e8-8c9e-aad4c9c088d3.pdf#page=3",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "学位授权点报告的通信与信息系统方向",
+      "excerptSha256": "0ad1e8470b117b83014c937665ef6c7b296c2fcfbd3ccb49a4e338b20ca404ce",
+      "sha256": "d70a272bfc5b48be52af6687e962ba9d74f6fe59b4ed98ba1a7a83e733e2a4e7",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=51"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 31,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0810"
+        }
+      ],
+      "previousIntro": "信息与通信工程第四轮学科评估 B 档（学校代码 10033），BCMR2026 全国第 28、BCSR2025 全国第 31。学科与广播电视、视听传播技术结合紧密，在媒体信息传输、通信网络与信息处理等方向形成特色，是该档位中唯一的传媒类院校。"
+    },
+    {
+      "code": "0810",
+      "id": "whut",
+      "name": "武汉理工大学",
+      "evidenceFile": "docs/evidence/university-strengths-0810-20261227.json",
+      "sourceUrl": "https://ai.whut.edu.cn/szdw/jsml/202509/t20250919_1349721.shtml",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "教师主页中的通信网络相关研究方向",
+      "excerptSha256": "1ded4c00700eea58218fd467fbc2fa244db5f5697f4c8cb8ee77620a771a2df1",
+      "sha256": "dae18704f74b42228df7078b96799cba6c19183c92d17698bd4557270441116d",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=51"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 24,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0810"
+        }
+      ],
+      "previousIntro": "信息与通信工程第四轮学科评估 B 档（学校代码 10497），BCMR2026 通信工程专业全国第 13。该校是教育部直属全国重点大学、首批列入国家「211 工程」与「双一流」建设高校（校方信息公开网原文），其国家级科研平台中设有光纤传感技术与网络国家工程研究中心。"
+    },
+    {
+      "code": "0810",
+      "id": "whu",
+      "name": "武汉大学",
+      "evidenceFile": "docs/evidence/university-strengths-0810-20261227.json",
+      "sourceUrl": "https://jszy.whu.edu.cn/xkjslb.jsp?id=4997&lang=zh_CN&st=1&urltype=tsites.DisciplineTeacherList&wbtreeid=1007",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "信息与通信工程师资页研究方向",
+      "excerptSha256": "d86c740c84bc4bce5e4c911d83b9c38ce50dc8b4131e3d7b64c2c4d4eb97e6d5",
+      "sha256": "6b80ddde9df2cbecacab2f5b0fd674f4f7b274807b2c37c747209a1e2bfd98ee",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=51"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 28,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0810"
+        }
+      ],
+      "previousIntro": "信息与通信工程第四轮评估为 B 档（非 B+）。电子信息学院在遥感信息处理、空间信息与通信导航方向依托测绘遥感学科优势形成特色。"
+    },
+    {
+      "code": "0810",
+      "id": "dlut",
+      "name": "大连理工大学",
+      "evidenceFile": "docs/evidence/university-strengths-0810-20261227.json",
+      "sourceUrl": "https://ice.dlut.edu.cn/szdw/szdw_azc.htm",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "学院师资页研究内容",
+      "excerptSha256": "3124fee48b01e5420da72350d02e3dd9c9b65d14cea7de0202105e7cbcecbc90",
+      "sha256": "f23d813a38019f3ca619c4145666e9cafb0682bde796a9c9803d69a026058f4d",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B+",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=51"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 35,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0810"
+        }
+      ],
+      "previousIntro": "信息与通信工程第四轮学科评估 B+ 档（学校代码 10141），BCSR2025 全国第 35；BCMR2026 未进榜。学科依托信息与通信工程学院办学，在通信网络、信号与信息处理等方向有长期积累。"
+    },
+    {
+      "code": "0810",
+      "id": "njust",
+      "name": "南京理工大学",
+      "evidenceFile": "docs/evidence/university-strengths-0810-20261227.json",
+      "sourceUrl": "https://gs.njust.edu.cn/_upload/article/files/36/a4/ba0975a84d2a8625b73a973d03d8/fc06a6b8-c1b2-422d-8fa2-b6873fd026f3.pdf#page=66",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "学科培养方案无线通信与智能网联研究内容",
+      "excerptSha256": "b688431b874b5f07514539b79a2aeb6f85babe94ac6eaa82b5c9014a0fbef354",
+      "sha256": "961bbbb2e413f305f89d93faa5922e248237633f850282897b4b16aa1f432b21",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=51"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 29,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0810"
+        }
+      ],
+      "previousIntro": "信息与通信工程第四轮学科评估 B 档（学校代码 10288），BCMR2026 通信工程专业全国第 15。本条其余学科属性（承载学院、学位点与科研平台等）本轮未取得可溯源来源，故 intro 不作进一步断言。"
+    },
+    {
+      "code": "0810",
+      "id": "guet",
+      "name": "桂林电子科技大学",
+      "evidenceFile": "docs/evidence/university-strengths-0810-20261227.json",
+      "sourceUrl": "https://www.guet.edu.cn/_upload/article/files/64/08/195407d04a049f0eb00b15eee299/49fa3a6c-0fe1-4513-a0e5-18a7a6614b8f.pdf#page=16",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "081000学科研究方向",
+      "excerptSha256": "9be07616e1d6a3def9ca97a77847a1ac3a2e993c242bb242aaec2e22df62e9ba",
+      "sha256": "833a866e7121795e5014fe6e842654c7a555b8ceb32ccdc6cdfbaab64f19e422",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B-",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=51"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 36,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0810"
+        }
+      ],
+      "previousIntro": "信息与通信工程第四轮学科评估 B- 档（学校代码 10595），BCMR2026 全国第 30、BCSR2025 全国第 36。学校以电子信息为特色学科群，是该学科的传统优势方向所在，在通信与信息系统、信号处理等方向长期办学。"
+    },
+    {
+      "code": "0810",
+      "id": "cqu",
+      "name": "重庆大学",
+      "evidenceFile": "docs/evidence/university-strengths-0810-20261227.json",
+      "sourceUrl": "https://faculty.cqu.edu.cn/JinglanOu/zh_CN/index.htm",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "欧静兰教师主页研究方向",
+      "excerptSha256": "4ea02e4911cdbed660485317edb969ce8cbeb6133702c615b059d7bf48c2fa84",
+      "sha256": "489988b307251621f1f27908503058f750cab369b2cf050632b0681a2f7633df",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B-",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=51"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 32,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0810"
+        }
+      ],
+      "previousIntro": "信息与通信工程第四轮学科评估 B- 档（学校代码 10611），BCMR2026 通信工程专业全国第 20。该学科由微电子与通信工程学院承载，2017 年获批一级学科博士学位授权点并建有博士后科研流动站，是重庆大学双一流建设学科；「通信与信息系统」二级学科于 2016 年被批准为国防特色学科。"
+    },
+    {
+      "code": "0810",
+      "id": "cuhksz",
+      "name": "香港中文大学（深圳）",
+      "evidenceFile": "docs/evidence/university-strengths-0810-20261227.json",
+      "sourceUrl": "https://sse.cuhk.edu.cn/article/1972",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "理工学院无线通信学者研究方向",
+      "excerptSha256": "6d21757b118f82ebb9489ce1ae0dbcb8259b8451fa02ea3697ae8caa8d1120cc",
+      "sha256": "fdd80942e902654566479d359689b2bd65b9d7f49b8875f515e5f21fa3a43d1c",
+      "facts": [],
+      "previousIntro": "GRAS2026 通信工程（0810 对应学科）中国内地序第 10，是本库 31 所中唯一一所非军队院校而无第四轮 0810 评估结果的院校。该校是香港中文大学在中国内地设立的校区，通信工程为其理工学院开设的理学硕士项目，本科层面对应「电子与计算机工程」专业。"
+    },
+    {
+      "code": "0810",
+      "id": "tju",
+      "name": "天津大学",
+      "evidenceFile": "docs/evidence/university-strengths-0810-20261227.json",
+      "sourceUrl": "https://faculty.tju.edu.cn/GaoZhen/",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "教师主页研究方向",
+      "excerptSha256": "2f3ee17aeee3de00143c28ee8761fffa05826160da98663cc285641b480a13ca",
+      "sha256": "82681e85227f4e2d010ce4c59427c37fb3254dc16d37e5b1e4566777cfea5191",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B+",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=51"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 41,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0810"
+        }
+      ],
+      "previousIntro": "信息与通信工程第四轮评估 B+ 档。电气自动化与信息工程学院在通信与信息系统、信号与信息处理、光纤传感等方向具备工程化优势。"
+    },
+    {
+      "code": "0810",
+      "id": "nju",
+      "name": "南京大学",
+      "evidenceFile": "docs/evidence/university-strengths-0810-20261227.json",
+      "sourceUrl": "https://ese.nju.edu.cn/e6/e8/c22522a845544/page.htm",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "通信与信息系统实验室名称取词",
+      "excerptSha256": "241ad8db037fdea4f11048d0015d052c4ebc2366e7e26f4ea3f9f9f6168dd8ae",
+      "sha256": "3b6cf2504d6c8306380d99417bc3dc82bdaefc1f75af0bb0611c310b3ccc2cef",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=51"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 46,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0810"
+        }
+      ],
+      "previousIntro": "信息与通信工程第四轮学科评估 B 档（学校代码 10284），BCMR2026 全国第 21、BCSR2025 全国第 46。学科覆盖无线通信、信号与信息处理、网络技术等方向，与该校计算机、电子等学科交叉较紧密。"
+    },
+    {
+      "code": "0812",
+      "id": "tsinghua",
+      "name": "清华大学",
+      "evidenceFile": "docs/evidence/university-strengths-0812-20261227.json",
+      "sourceUrl": "https://www.cs.tsinghua.edu.cn/info/1013/1001.htm",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "学科概况所列二级学科",
+      "excerptSha256": "1ca809e8dc8a8002ad21f244595c720cba24e9059d1d0a777a0db2e492045dc3",
+      "sha256": "8c5e0b1be8df2de718c89a75b100ba179f451a47681d2c003de7b78e036850e9",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "A+",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=54"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 1,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0812"
+        }
+      ],
+      "previousIntro": "计算机科学与技术第四轮学科评估 A+ 档（学校代码 10003），是 BCMR2026 全国第 1、BCSR2025 全国第 1、GRAS2026 计算机科学与工程中国内地第 1 的「三榜第一」。计算机学科由计算机科学与技术系承载（cs.tsinghua.edu.cn，已核实）。"
+    },
+    {
+      "code": "0812",
+      "id": "zju",
+      "name": "浙江大学",
+      "evidenceFile": "docs/evidence/university-strengths-0812-20261227.json",
+      "sourceUrl": "https://zdzsc.zju.edu.cn/_s1200/2023/0623/c87513a2775225/page.psp",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "专业介绍列出的重点实验室科研方向",
+      "excerptSha256": "c10a70f0074a600eefed0d9830be27ebe7766f01dd7f47e7c45201508152b5e1",
+      "sha256": "b4df24a673d6edad9098643f2ef9f2dbb236929c4834ba610d1e77b62bf96732",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "A+",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=54"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 2,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0812"
+        }
+      ],
+      "previousIntro": "计算机科学与技术第四轮学科评估 A+ 档（学校代码 10335），BCMR2026 全国第 2、BCSR2025 全国第 2、GRAS2026 中国内地第 3。计算机学科由计算机科学与技术学院承载。"
+    },
+    {
+      "code": "0812",
+      "id": "sjtu",
+      "name": "上海交通大学",
+      "evidenceFile": "docs/evidence/university-strengths-0812-20261227.json",
+      "sourceUrl": "https://cs.sjtu.edu.cn/bks_zyjs.html",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "学院介绍所列核心专业方向",
+      "excerptSha256": "fce7798a1c24171731621de2e8841018202107446ec3f3b75776cce8333785a5",
+      "sha256": "1ea6f064ef42d21e88c0b08c040a90051ad6a88a975608dc9066aa5e4b20b9e5",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "A",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=54"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 4,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0812"
+        }
+      ],
+      "previousIntro": "计算机科学与技术第四轮学科评估 A 档（学校代码 10248），BCMR2026 全国第 5、BCSR2025 全国第 4、GRAS2026 中国内地第 2。计算机学科由计算机学院（网络空间安全学院、密码学院）承载（cs.sjtu.edu.cn，已核实）。"
+    },
+    {
+      "code": "0812",
+      "id": "pku",
+      "name": "北京大学",
+      "evidenceFile": "docs/evidence/university-strengths-0812-20261227.json",
+      "sourceUrl": "https://cs.pku.edu.cn/gywm/gk.htm?eqid=b33fd5270001936b0000000664674490",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "学院概况介绍的研究领域",
+      "excerptSha256": "2678184a0a102cc2afe95dde0d8f9db69538016b7e36b6546e37716d67b50e23",
+      "sha256": "f75982e8cc8076e5571a73c62783683753f98369d8fc57649bce034d4e2ae8b9",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "A+",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=54"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 3,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0812"
+        }
+      ],
+      "previousIntro": "计算机科学与技术第四轮学科评估 A+ 档（学校代码 10001），是全国 4 所 A+ 之一；BCMR2026 全国第 6、BCSR2025 全国第 3、GRAS2026 中国内地第 6。计算机学科由计算机学院承载（cs.pku.edu.cn，已核实）。"
+    },
+    {
+      "code": "0812",
+      "id": "beihang",
+      "name": "北京航空航天大学",
+      "evidenceFile": "docs/evidence/university-strengths-0812-20261227.json",
+      "sourceUrl": "https://is.buaa.edu.cn/info/1327/2807.htm",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "计算机学院阮利导师研究方向",
+      "excerptSha256": "daef6a965f7361ee7cd65ecd830e964a79eda05052e9e346762128897caa5a23",
+      "sha256": "a3fe181fb8b4c769bd88eb1af6a8b5ea65d765954ff3572e533134f057d81c2b",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "A",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=54"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 5,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0812"
+        }
+      ],
+      "previousIntro": "计算机科学与技术第四轮学科评估 A 档（学校代码 10006），BCMR2026 全国第 4、BCSR2025 全国第 5、GRAS2026 中国内地第 11。计算机学科与软件、网络空间安全等学科共同构成学校信息学科群。"
+    },
+    {
+      "code": "0812",
+      "id": "nwpu",
+      "name": "西北工业大学",
+      "evidenceFile": "docs/evidence/university-strengths-0812-20261227.json",
+      "sourceUrl": "https://en.nwpu.edu.cn/EnglishNew/pyfa/Master2017.pdf#page=84",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "硕士培养方案主要研究方向",
+      "excerptSha256": "745bd63ee7a815461290b5e3ea09db95d539c9ab84b0e8df2517ab034f220bcf",
+      "sha256": "a54de1f1b38d2323a7472735a2cb4ff1e043256c8184cfa858870b5695e15bb0",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "A-",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=54"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 6,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0812"
+        }
+      ],
+      "previousIntro": "计算机科学与技术第四轮学科评估 A- 档（学校代码 10699），BCMR2026 全国第 12、BCSR2025 全国第 6；GRAS2026 计算机科学与工程榜单未收录该校。计算机学院是学校三航（航空、航天、航海）信息化的主要支撑单位（jsj.nwpu.edu.cn，已核实）。"
+    },
+    {
+      "code": "0812",
+      "id": "hust",
+      "name": "华中科技大学",
+      "evidenceFile": "docs/evidence/university-strengths-0812-20261227.json",
+      "sourceUrl": "https://cs.hust.edu.cn/xygk/xyjj.htm",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "学院简介列出的二级学科",
+      "excerptSha256": "1ca809e8dc8a8002ad21f244595c720cba24e9059d1d0a777a0db2e492045dc3",
+      "sha256": "97780446962d0c44a451b2547ac81b2a84a6893b9c534bd2cbf19326c575284e",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "A",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=54"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 8,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0812"
+        }
+      ],
+      "previousIntro": "计算机科学与技术第四轮学科评估 A 档（学校代码 10487），BCMR2026 全国第 7、BCSR2025 全国第 8、GRAS2026 中国内地第 4。计算机科学与技术学院是学校规模最大的工科学院之一（cs.hust.edu.cn，已核实）。"
+    },
+    {
+      "code": "0812",
+      "id": "hit",
+      "name": "哈尔滨工业大学",
+      "evidenceFile": "docs/evidence/university-strengths-0812-20261227.json",
+      "sourceUrl": "https://computing.hit.edu.cn/11460/list.htm",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "学科海量计算研究方向",
+      "excerptSha256": "8c6cb9679a88239386efab1d92fe16d627ff73cb55ed8e7d62eedb7c6de04cfd",
+      "sha256": "5d2d547dfda6336e775ebe21352334bcf119607f2abb5284380abb27fcc73fef",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "A",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=54"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 7,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0812"
+        }
+      ],
+      "previousIntro": "计算机科学与技术第四轮学科评估 A 档（学校代码 10213），BCMR2026 全国第 3、BCSR2025 全国第 7、GRAS2026 中国内地第 9。计算机学科由计算学部承载（cs.hit.edu.cn，已核实），一校三区办学。"
+    },
+    {
+      "code": "0812",
+      "id": "bupt",
+      "name": "北京邮电大学",
+      "evidenceFile": "docs/evidence/university-strengths-0812-20261227.json",
+      "sourceUrl": "https://math.bupt.edu.cn/__local/2/88/D8/AA0A63094F0FC0917F8FAF4289D_D2CDBE7C_AFF79.pdf#page=30",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "招生资料介绍的学科研究领域",
+      "excerptSha256": "81cb60e8a513e206adeabcfcbc35d5c5da2d8fce5bb927c9f7b0203dc5cfeab0",
+      "sha256": "a2c9ccf56fd3f069af3448a7205c502424a29061c655a89dc6996e99ea93ca91",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "A",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=54"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 15,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0812"
+        }
+      ],
+      "previousIntro": "计算机科学与技术第四轮学科评估 A 档（学校代码 10013），是全国 7 所 A 档之一；BCSR2025 全国第 15、GRAS2026 中国内地第 13，BCMR2026 全国第 23（A 档，非 A+）。计算机学科与网络空间安全学科共同构成学校信息科技学科群。"
+    },
+    {
+      "code": "0812",
+      "id": "nju",
+      "name": "南京大学",
+      "evidenceFile": "docs/evidence/university-strengths-0812-20261227.json",
+      "sourceUrl": "https://cs-service.nju.edu.cn/jsj_wfwpt/wx/school_style/detail.html?uid=ab0f56831c4611ed8ea9fa3e61893f00",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "计算机科学拔尖计划培养领域",
+      "excerptSha256": "a5b4cde12a06ef4dc9794a718208f0185f30978af32760fc0cb4f6b9fbaa3b8c",
+      "sha256": "d665f9e522a0e9a5b3a11d6d5248629688dd87f22e39a232728607752a7bbd70",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "A",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=54"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 10,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0812"
+        }
+      ],
+      "previousIntro": "计算机科学与技术第四轮学科评估 A 档（学校代码 10284），BCMR2026 全国第 8（并列）、BCSR2025 全国第 10、GRAS2026 中国内地第 15。计算机学科由计算机学院承载（cs.nju.edu.cn，已核实）。"
+    },
+    {
+      "code": "0812",
+      "id": "uestc",
+      "name": "电子科技大学",
+      "evidenceFile": "docs/evidence/university-strengths-0812-20261227.json",
+      "sourceUrl": "https://gr.uestc.edu.cn/attached/papers/204/202510/2025%E5%B9%B4%E5%8D%9A%E5%A3%AB%E7%A0%94%E7%A9%B6%E7%94%9F%E5%9F%B9%E5%85%BB%E6%96%B9%E6%A1%88%20_231149515861.pdf#page=125",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "直博生培养方案二级学科",
+      "excerptSha256": "1ca809e8dc8a8002ad21f244595c720cba24e9059d1d0a777a0db2e492045dc3",
+      "sha256": "07191bf48d26c0351afbca20cd3fd29748a4c7758494049fa4a3d850c8d43386",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "A",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=54"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 12,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0812"
+        }
+      ],
+      "previousIntro": "计算机科学与技术第四轮学科评估 A 档（学校代码 10614），BCMR2026 全国第 15、BCSR2025 全国第 12；GRAS2026 计算机科学与工程榜单未收录该校。计算机科学与工程学院是学校电子信息学科群的核心组成之一。"
+    },
+    {
+      "code": "0812",
+      "id": "xidian",
+      "name": "西安电子科技大学",
+      "evidenceFile": "docs/evidence/university-strengths-0812-20261227.json",
+      "sourceUrl": "https://cs.xidian.edu.cn/info/1241/7884.htm",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "学科硕士培养要求所列领域",
+      "excerptSha256": "4e051af678c1d0dcb75f28c1a2fbac29a31bb4dea48128e948e194f9a0e3326d",
+      "sha256": "e8fb5c6713f2552bbbbb7a4fb95987b67a97a173f64890a5946f5c6eaa74fb42",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "A-",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=54"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 14,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0812"
+        }
+      ],
+      "previousIntro": "计算机科学与技术第四轮学科评估 A- 档（学校代码 10701），BCMR2026 全国第 10（并列）、BCSR2025 全国第 14、GRAS2026 中国内地第 5。计算机科学与技术学院是学校电子信息学科群的核心单位（cs.xidian.edu.cn，已核实）。"
+    },
+    {
+      "code": "0812",
+      "id": "fudan",
+      "name": "复旦大学",
+      "evidenceFile": "docs/evidence/university-strengths-0812-20261227.json",
+      "sourceUrl": "https://cs.fudan.edu.cn/_t4218/7b/d7/c24781a490455/page.psp",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "学科介绍中计算机理论研究方向",
+      "excerptSha256": "462bed9da74874b7d06499616ac15d55d2cde907b2cf2afe4b3a9ae27ca7b017",
+      "sha256": "9f9cf0245c51df7365fad3c5e2b2c637fac45221d3306be5a962578e88ec81fb",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B+",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=54"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 19,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0812"
+        }
+      ],
+      "previousIntro": "计算机科学与技术第四轮学科评估 B+ 档（学校代码 10246）。BCMR2026 全国第 20、BCSR2025 全国第 19、GRAS2026 计算机科学与工程榜单中国内地 17-23 区间，三榜均在前 20 以内，据此入选；同时为教育部计算机领域「101 计划」33 所试点高校之一。"
+    },
+    {
+      "code": "0812",
+      "id": "sysu",
+      "name": "中山大学",
+      "evidenceFile": "docs/evidence/university-strengths-0812-20261227.json",
+      "sourceUrl": "https://cse.sysu.edu.cn/sites/sdcs.live1.dpcms8.sysu.edu.cn/files/download/upload/2020ji_ji_suan_ji_ke_xue_yu_ji_zhu_xue_zhu_xue_wei_yi_ji_xue_ke_gong_xue_xue_ke_dai_ma_081200shuo_shi_sheng_pei_yang_fang_an__0.pdf#page=2",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "学术硕士培养方案研究方向",
+      "excerptSha256": "57fe287d02410aa4a0f524b95e4c405e0966f67408c17cc9e0e5989656ccef6e",
+      "sha256": "8310f1255f191e98c06b9c2952f7f1a5699370f6e0e35542f1595ddb2230829a",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B+",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=54"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 17,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0812"
+        }
+      ],
+      "previousIntro": "计算机科学与技术第四轮学科评估 B+ 档（学校代码 10558），GRAS2026 中国内地第 10；BCMR2026 全国第 24（A 档，非 A+），BCSR2025 按证据库前 15 口径未记录。计算机学院是学校该学科的承载单位（cse.sysu.edu.cn，已核实）。"
+    },
+    {
+      "code": "0812",
+      "id": "bit",
+      "name": "北京理工大学",
+      "evidenceFile": "docs/evidence/university-strengths-0812-20261227.json",
+      "sourceUrl": "https://cs.bit.edu.cn/jgsz/jsjxy1/index.htm",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "学院介绍所列培养领域",
+      "excerptSha256": "3cb587a0120e7ecb43c6e92746a12d0bb615993857e4ac53d00fc6d9384b3f20",
+      "sha256": "213e1c3e1aa04b760ca772b956fa03d7fa9b46c02223f33a4ea6de6de019f049",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "A-",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=54"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 13,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0812"
+        }
+      ],
+      "previousIntro": "计算机科学与技术第四轮学科评估 A- 档（学校代码 10007），BCMR2026 全国第 10（并列）、BCSR2025 全国第 13、GRAS2026 中国内地第 14。计算机学科与网络空间安全、软件等学科共同构成学校信息学科群。"
+    },
+    {
+      "code": "0812",
+      "id": "ustc",
+      "name": "中国科学技术大学",
+      "evidenceFile": "docs/evidence/university-strengths-0812-20261227.json",
+      "sourceUrl": "https://cs.ustc.edu.cn/xygk/main.htm",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "学院概况所列二级学科",
+      "excerptSha256": "3e5db1dddc570c1a4c133d3a5f56bef5c092bfc956f90bfe49fc309e3e65c6fa",
+      "sha256": "f7482f876d32f7347133ab5ce6c48ba55385ce42334736c9de8206fb2a34de40",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "A-",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=54"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 11,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0812"
+        }
+      ],
+      "previousIntro": "计算机科学与技术第四轮学科评估 A- 档（学校代码 10358），BCMR2026 全国第 8（并列）、BCSR2025 全国第 11、GRAS2026 中国内地第 12。计算机科学与技术学院是学校信息学科的主要承载单位（cs.ustc.edu.cn，已核实）。"
+    },
+    {
+      "code": "0812",
+      "id": "hnu",
+      "name": "湖南大学",
+      "evidenceFile": "docs/evidence/university-strengths-0812-20261227.json",
+      "sourceUrl": "https://csee.hnu.edu.cn/info/1026/1156.htm",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "学科培养方案列举的方向",
+      "excerptSha256": "3e5db1dddc570c1a4c133d3a5f56bef5c092bfc956f90bfe49fc309e3e65c6fa",
+      "sha256": "f81aed64c95e5c6154eb850e76c8e9dc04b6661e3b2644a7ae1cba31c242960e",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B+",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=54"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 18,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0812"
+        }
+      ],
+      "previousIntro": "计算机科学与技术第四轮学科评估 B+ 档（学校代码 10532），BCMR2026 全国第 18；BCSR2025 按证据库前 15 口径未记录，GRAS2026 计算机科学与工程榜单未收录该校。该学科主要依托信息科学与工程学院办学。"
+    },
+    {
+      "code": "0812",
+      "id": "szu",
+      "name": "深圳大学",
+      "evidenceFile": "docs/evidence/university-strengths-0812-20261227.json",
+      "sourceUrl": "https://aisc.szu.edu.cn/info/1040/1076.htm",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "张昊迪教师研究方向",
+      "excerptSha256": "e788f591f09df5431955229c3cf0b120a39b85962b3489aa97a22be367681ae6",
+      "sha256": "02d490626a2442c90f571f6cb8d2074853e479b034ffcf75e22c278fb988da43",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=54"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 16,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0812"
+        }
+      ],
+      "previousIntro": "BCSR2025 全国第 16、GRAS2026 计算机科学与工程榜单中国内地 17-23 区间，两榜均在前 20 以内，本轮因名次线由 15 放宽到 20 而入选（无 BCMR 名次）。第四轮学科评估 0812 档位：本库 fieldNotes.disciplineLevel 记载的 A+ 至 B+ 四档官方名单中未见该校（学校代码 10590），故 disciplineLevel 置 null。"
+    },
+    {
+      "code": "0812",
+      "id": "seu",
+      "name": "东南大学",
+      "evidenceFile": "docs/evidence/university-strengths-0812-20261227.json",
+      "sourceUrl": "https://zsb.seu.edu.cn/4909/listm.htm",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "学院介绍所列二级学科",
+      "excerptSha256": "99c20d86cac74809fde3abcf2aee2e66a8a39f3edb6f3d516016f0b47f2c3c79",
+      "sha256": "fdb842f8876b78660d95f1734e979aabd66cee90704eb212d9769c3a2213e286",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B+",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=54"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 20,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0812"
+        }
+      ],
+      "previousIntro": "计算机科学与技术第四轮学科评估 B+ 档（学校代码 10286），BCMR2026 全国第 13、GRAS2026 中国内地第 8；BCSR2025 按证据库前 15 口径未记录。计算机科学与工程学院是学校信息学科的主要载体（cse.seu.edu.cn，已核实）。"
+    },
+    {
+      "code": "0812",
+      "id": "tongji",
+      "name": "同济大学",
+      "evidenceFile": "docs/evidence/university-strengths-0812-20261227.json",
+      "sourceUrl": "https://news.tongji.edu.cn/info/1006/88505.htm",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "学校报道所列学院重点攻关领域",
+      "excerptSha256": "5d4066eab8cefadd30d0cf6fd230082eaf49b73bd7c558edc242308213c4d2da",
+      "sha256": "41fffbcdc42f010dc66cadedb1fb0431e9cd1f9aae5bddbac194d6760e6f71a4",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "A-",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=54"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 22,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0812"
+        }
+      ],
+      "previousIntro": "计算机科学与技术第四轮学科评估 A- 档（学校代码 10247），BCMR2026 全国第 14；BCSR2025 按证据库前 15 口径未记录，GRAS2026 榜单中该校为中国内地 17-23 区间、世界 51-75（区间不分先后）。计算机科学与技术学院是学校该学科的承载单位（cs.tongji.edu.cn，已核实）。"
+    },
+    {
+      "code": "0812",
+      "id": "qlu",
+      "name": "齐鲁工业大学",
+      "evidenceFile": "docs/evidence/university-strengths-0812-20261227.json",
+      "sourceUrl": "https://www.qlu.edu.cn/_t2039/xxxy_5824/list.htm",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "专业介绍特色研究方向",
+      "excerptSha256": "5d4cf81b70699e5720e002d017ecdf77304d15f6f576799616d1bcc21f23d422",
+      "sha256": "8f4eb05b0fff16cf702d8f3b163ffcb178589e2acd99d07fda29f2c312cd0e0f",
+      "facts": [
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 25,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0812"
+        }
+      ],
+      "previousIntro": "该校未进入第四轮 0812 计算机科学与技术官方公布名单（九档共 238 个单位），故无官方档位可填。BCMR2026 全国第 93（A 档）、BCSR2025 全国第 25（前 12%）。学科由计算机科学与技术学部承载，拥有该一级学科博士点。"
+    },
+    {
+      "code": "0812",
+      "id": "neu",
+      "name": "东北大学",
+      "evidenceFile": "docs/evidence/university-strengths-0812-20261227.json",
+      "sourceUrl": "https://www.cse.neu.edu.cn/2019/0130/c6332a157925/page.htm",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "专业介绍所列二级学科",
+      "excerptSha256": "9d56cc5c842925b4a62cfeb71c7244eb3f8ea97b7b444483378c9f27ef96e8d3",
+      "sha256": "13b11997de8aedfb106496d0e1e210ab12b5148d0f4c507d6a5c2c619e719eee",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "A-",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=54"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 27,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0812"
+        }
+      ],
+      "previousIntro": "计算机科学与技术第四轮学科评估 A- 档（学校代码 10145），BCMR2026 全国第 25（A 档）、BCSR2025 全国第 27（前 12%）。学科由计算机科学与工程学院承载（cse.neu.edu.cn，已核实），拥有该一级学科博士学位授权点与博士后流动站。"
+    },
+    {
+      "code": "0812",
+      "id": "csu",
+      "name": "中南大学",
+      "evidenceFile": "docs/evidence/university-strengths-0812-20261227.json",
+      "sourceUrl": "https://gra.csu.edu.cn/__local/6/0D/C4/363EF167D78F5A564C0917834D0_A32DC277_1965AA.pdf#page=24",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "招生目录所列方向",
+      "excerptSha256": "d23901d8bfc4430c61061dfeba81f3b753469fd59f6ab8e455c69555a9907876",
+      "sha256": "f95a572cc49381672e1db0249217f1cc2025fc12a5894c6046876703cef8f5e2",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "A-",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=54"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 23,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0812"
+        }
+      ],
+      "previousIntro": "计算机科学与技术第四轮学科评估 A- 档（学校代码 10533）。教育部计算机领域「101 计划」33 所试点高校之一；GRAS2026 计算机科学与工程榜单中国内地 17-23 区间，本轮因名次线由 15 放宽到 20 而入选，无 BCMR / BCSR 名次。"
+    },
+    {
+      "code": "0812",
+      "id": "whu",
+      "name": "武汉大学",
+      "evidenceFile": "docs/evidence/university-strengths-0812-20261227.json",
+      "sourceUrl": "https://jszy.whu.edu.cn/wangjian4/en/index.htm",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "教师主页服务计算和软件工程研究方向",
+      "excerptSha256": "de295a2b7de0d20b1c206b451c2a3656dd4890f023629eccf4e1b73705d8269b",
+      "sha256": "a44802da91a49a8981402cb4114b29d7d03ff7d7716a074976cdffda818f2801",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "A-",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=54"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 21,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0812"
+        }
+      ],
+      "previousIntro": "计算机科学与技术第四轮学科评估 A- 档（学校代码 10486），GRAS2026 中国内地第 7；BCMR2026 未进入 A+ 划线（全国 488 所参评），BCSR2025 按证据库前 15 口径未记录。计算机学院是学校该学科的承载单位（cs.whu.edu.cn，已核实）。"
+    },
+    {
+      "code": "0812",
+      "id": "hdu",
+      "name": "杭州电子科技大学",
+      "evidenceFile": "docs/evidence/university-strengths-0812-20261227.json",
+      "sourceUrl": "https://computer.hdu.edu.cn/12282/list.htm",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "博士点介绍所列二级学科",
+      "excerptSha256": "f4eb34de924908d4087e03dc320c90006f4e45a70b39e6b832a38481ea4949bf",
+      "sha256": "e49db2bf44d55c3f5c3f6f8ca94eb5d56cbb33307b38f561f81cd5189eeb4849",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B+",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=54"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 26,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0812"
+        }
+      ],
+      "previousIntro": "计算机科学与技术第四轮学科评估 B+ 档（学校代码 10336），BCMR2026 全国第 37（A 档）、BCSR2025 全国第 26（前 12%）。学科由计算机学院（软件学院）承载（cs.hdu.edu.cn，已核实），计算机学科创立于 1980 年。"
+    },
+    {
+      "code": "0812",
+      "id": "ahu",
+      "name": "安徽大学",
+      "evidenceFile": "docs/evidence/university-strengths-0812-20261227.json",
+      "sourceUrl": "https://graschool.ahu.edu.cn/_upload/article/files/73/42/377f4e3f4bfaa77af9c3c82852ed/e0701760-077c-454d-abd6-35f884dbee8d.pdf#page=12",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "研究生院招生目录081200方向",
+      "excerptSha256": "299be7f9d181957cd4b712ad29024710f5f6a258a2d0825a5e452c207d7ab3f0",
+      "sha256": "3553cfde025edc31a8b2ee67fac4669f135ffd575484c9409a9cf591a8e5b595",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=54"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 40,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0812"
+        }
+      ],
+      "previousIntro": "计算机科学与技术第四轮学科评估 B 档（学校代码 10357），BCMR2026 全国第 50（A 档）、BCSR2025 全国第 40（前 20%）。学科由计算机科学与技术学院承载（cs.ahu.edu.cn，已核实）；本条其余学科属性本次未取得可溯源来源，故不作进一步断言。"
+    },
+    {
+      "code": "0812",
+      "id": "xjtu",
+      "name": "西安交通大学",
+      "evidenceFile": "docs/evidence/university-strengths-0812-20261227.json",
+      "sourceUrl": "https://eiegrad.xjtu.edu.cn/xbgk/xkjs/jsjkxyjsxk1.htm",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "学部学科介绍所列研究方向",
+      "excerptSha256": "6e596de7a677d7274ee93bbd56dded5d57f0a4c7f0bfd2790a5c7290154b7df4",
+      "sha256": "f89c5cefec632e744dc7e556c926bbf7179ebcc19b35adc3cd8e59cde5e64824",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "A-",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=54"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 24,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0812"
+        }
+      ],
+      "previousIntro": "计算机科学与技术第四轮学科评估 A- 档（学校代码 10698），BCMR2026 全国第 16；BCSR2025 按证据库前 15 口径未记录，GRAS2026 计算机科学与工程榜单未收录该校。计算机科学与技术学院是学校该学科的承载单位。"
+    },
+    {
+      "code": "0812",
+      "id": "hfut",
+      "name": "合肥工业大学",
+      "evidenceFile": "docs/evidence/university-strengths-0812-20261227.json",
+      "sourceUrl": "https://ci.hfut.edu.cn/info/1009/1001.htm",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "学院简介所列二级学科硕士点",
+      "excerptSha256": "66bdd8b7ba6ca9bdfa10b634f2bf485fceb93becbf21a2b1407ff91b5d80de5e",
+      "sha256": "8729bd0415e6ab4d97ed63872c880fe20cfcd97a9ff232b7818cea775dd43b31",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B+",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=54"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 28,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0812"
+        }
+      ],
+      "previousIntro": "计算机科学与技术第四轮学科评估 B+ 档（学校代码 10359），BCMR2026 全国第 39（A 档）、BCSR2025 全国第 28（前 12%）。学科由计算机与信息学院（人工智能学院）承载（ci.hfut.edu.cn，已核实）；1986 年获计算机应用技术博士点。"
+    },
+    {
+      "code": "0812",
+      "id": "jlu",
+      "name": "吉林大学",
+      "evidenceFile": "docs/evidence/university-strengths-0812-20261227.json",
+      "sourceUrl": "https://ccst.jlu.edu.cn/xygk/yzjy.htm",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "院长寄语列举的研究领域",
+      "excerptSha256": "3cfc84566894f0db3ea0e059b1ee6ee9dc239e135a6b5aff1106a33f89a51742",
+      "sha256": "8750464508bf58c378bd30a288b5b33182b131819189206e237197b33187237c",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "A-",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=54"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 31,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0812"
+        }
+      ],
+      "previousIntro": "计算机科学与技术第四轮学科评估 A- 档（学校代码 10183）。教育部计算机领域「101 计划」33 所试点高校之一，本轮依 101 计划补充规则收录，无 BCMR / BCSR / GRAS 名次。"
+    },
+    {
+      "code": "0812",
+      "id": "njust",
+      "name": "南京理工大学",
+      "evidenceFile": "docs/evidence/university-strengths-0812-20261227.json",
+      "sourceUrl": "https://study.njust.edu.cn/_upload/article/files/57/f7/3b9e39364ef1acc16ee679e4a9a0/dee66fc4-e91b-41d1-8323-e8e8b8f56a83.pdf#page=93",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "学科培养资料所列方向",
+      "excerptSha256": "1ca809e8dc8a8002ad21f244595c720cba24e9059d1d0a777a0db2e492045dc3",
+      "sha256": "3a448a6939304f8b079d9035175b843db460f8cc54132915e52cabbd19c736f5",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B+",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=54"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 29,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0812"
+        }
+      ],
+      "previousIntro": "计算机科学与技术第四轮学科评估 B+ 档（学校代码 10288），BCMR2026 全国第 32（A 档）、BCSR2025 全国第 29（前 12%）。学科由计算机科学与工程学院（人工智能学院、软件学院）承载；本条其余学科属性本次未取得可溯源来源，故不作进一步断言。"
+    },
+    {
+      "code": "0812",
+      "id": "cqupt",
+      "name": "重庆邮电大学",
+      "evidenceFile": "docs/evidence/university-strengths-0812-20261227.json",
+      "sourceUrl": "https://international.cqupt.edu.cn/__local/0/D6/F3/A9BFD8BE06AD195D76BCDDBB83E_FEB9B86B_10E225.pdf#page=28",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "来华留学博士研究生培养方案主要方向",
+      "excerptSha256": "3ce9580f4b8c31f3005c1d4be291a5f0017518377edabbb22d8343bc668da901",
+      "sha256": "a147bc6b910f64a8b8480042da0b62fda0675f719b99d923e16eb1aa0dc495c5",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B+",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=54"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 31,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0812"
+        }
+      ],
+      "previousIntro": "计算机科学与技术第四轮学科评估 B+ 档（学校代码 10617），BCMR2026 全国第 45（A 档）、BCSR2025 全国第 31（前 12%）。学科由计算机科学与技术学院（示范性软件学院）承载（cs.cqupt.edu.cn）；计算机科学学科进入 ESI 全球前 1‰。"
+    },
+    {
+      "code": "0812",
+      "id": "scut",
+      "name": "华南理工大学",
+      "evidenceFile": "docs/evidence/university-strengths-0812-20261227.json",
+      "sourceUrl": "https://www2.scut.edu.cn/cs/main.htm",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "计算机学院教师研究方向",
+      "excerptSha256": "c2ca3e358d5abcff95efec61d41d8f3f5ffc1a232f5c8e801b48ff5486ac3519",
+      "sha256": "f93bc3ec46b191d93af905715923731df8caff58ff36406137e71990ea343a3f",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B+",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=54"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 29,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0812"
+        }
+      ],
+      "previousIntro": "计算机科学与技术第四轮学科评估 B+ 档（学校代码 10561），BCMR2026 全国第 17；BCSR2025 按证据库前 15 口径未记录，GRAS2026 榜单中该校为中国内地 17-23 区间、世界 51-75（区间不分先后）。计算机科学与工程学院是学校该学科的承载单位。"
+    },
+    {
+      "code": "0812",
+      "id": "bjtu",
+      "name": "北京交通大学",
+      "evidenceFile": "docs/evidence/university-strengths-0812-20261227.json",
+      "sourceUrl": "https://cs.bjtu.edu.cn/xygk/xkjs/index.htm",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "学科建设页介绍的成果转化领域",
+      "excerptSha256": "e3831bcf8d30880b9f1163545114c2d842dc09533c327f3498dacaa271e27383",
+      "sha256": "f490f3b179778c3ac4ed40bd1cbd7c6ae20d82bcb531f6e1cfcca87f34f467e7",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "A-",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=54"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 36,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0812"
+        }
+      ],
+      "previousIntro": "计算机科学与技术第四轮学科评估 A- 档（学校代码 10004；校方计算机学院学科建设页载明并列第 12 名，出处 https://cs.bjtu.edu.cn/xygk/xkjs/ ）。教育部计算机领域「101 计划」33 所试点高校之一（教育部基础学科拔尖学生培养计划 2.0「计算机科学」基地 2021 年度名单序号 44），本轮依 101 计划补充规则收录，无 BCMR / BCSR / GRAS 名次。"
+    },
+    {
+      "code": "0812",
+      "id": "sdu",
+      "name": "山东大学",
+      "evidenceFile": "docs/evidence/university-strengths-0812-20261227.json",
+      "sourceUrl": "https://faculty.sdu.edu.cn/panjingchang/zh_CN/index.htm",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "教师主页主要研究方向",
+      "excerptSha256": "53c8234aa0f6467e27aa495c81c60062ae494274622c9a02a7bb90b318ce4617",
+      "sha256": "f2c2a2ef8efba7b4653ae492a5ed4be047d9abac0f2f6c33ad74aed103ba5d9b",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B+",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=54"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 35,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0812"
+        }
+      ],
+      "previousIntro": "计算机科学与技术第四轮学科评估 B+ 档（学校代码 10422）。教育部计算机领域「101 计划」33 所试点高校之一；GRAS2026 计算机科学与工程榜单中国内地 17-23 区间，本轮因名次线由 15 放宽到 20 而入选，无 BCMR / BCSR 名次。"
+    },
+    {
+      "code": "0812",
+      "id": "dlut",
+      "name": "大连理工大学",
+      "evidenceFile": "docs/evidence/university-strengths-0812-20261227.json",
+      "sourceUrl": "https://cs.dlut.edu.cn/info/1316/3519.htm",
+      "originalCheckedAt": "2026-12-27",
+      "scope": "学科资料所列主要方向",
+      "excerptSha256": "174bcdddab30454d7c9d42c2f5e0e08f07655c0124c7aed07d400e0c7241f529",
+      "sha256": "3699a868b30031b3caa405f055628564c479cbac1b5dc7961563959bdba1b77c",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B+",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=54"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 38,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0812"
+        }
+      ],
+      "previousIntro": "计算机科学与技术第四轮学科评估 B+ 档（学校代码 10141）。教育部计算机领域「101 计划」33 所试点高校之一，本轮依 101 计划补充规则收录，无 BCMR / BCSR / GRAS 名次。"
+    },
+    {
+      "code": "0816",
+      "id": "whu",
+      "name": "武汉大学",
+      "evidenceFile": "docs/evidence/university-strengths-0816-20261226.json",
+      "sourceUrl": "https://www.sgg.whu.edu.cn/xygk/xyjj.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "测绘学院三个二级学术型博士学位授权点",
+      "excerptSha256": "b1d1f6787ea9a066675200c68070b7f1c646cc68941307af52c848881ef5fea9",
+      "sha256": "1ca993eaba066cf97131c4f8c4af54ace8bb4493da63a6094ea652ccd0aef0c3",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "A+",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=59"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 1,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0816"
+        }
+      ],
+      "previousIntro": "测绘科学与技术第四轮学科评估 A+ 档（学校代码 10486），BCMR2026 全国第 1、BCSR2025 全国第 1，是 0816 名单中唯一同时登顶两榜的高校。学科由测绘学院承载（sgg.whu.edu.cn，已核实），测绘科学与技术入选国家「双一流」建设学科，并依托测绘遥感信息工程全国重点实验室（前身测绘遥感信息工程国家重点实验室，1989 年成立，我国测绘学科第一个国家级重点实验室）。"
+    },
+    {
+      "code": "0816",
+      "id": "cumt",
+      "name": "中国矿业大学",
+      "evidenceFile": "docs/evidence/university-strengths-0816-20261226.json",
+      "sourceUrl": "https://ledm.cumt.edu.cn/sysgk/xkjb.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "实验室依托的测绘科学与技术二级学科",
+      "excerptSha256": "8b4355fe39b49f3bea9f83a0e511fd4b566aeacdf9f4b6e977f45ad190cf5ad0",
+      "sha256": "e1acccd35b94ab74b13cdecbc1466ff1380b25c1dc407595d64bb94b4d24cd49",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "A-",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=59"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 2,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0816"
+        }
+      ],
+      "previousIntro": "测绘科学与技术第四轮学科评估 A- 档（学校代码 10290），BCMR2026 全国第 2、BCSR2025 全国第 2。学科由环境与测绘学院承载（cesi.cumt.edu.cn，已核实）；1953 年设立国内第一个「矿山测量」本科专业（现测绘工程），大地测量学与测量工程为国家重点（培育）学科。"
+    },
+    {
+      "code": "0816",
+      "id": "csu",
+      "name": "中南大学",
+      "evidenceFile": "docs/evidence/university-strengths-0816-20261226.json",
+      "sourceUrl": "https://bsh.csu.edu.cn/ldz/chkxyjs.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "博士后流动站列举的突出优势",
+      "excerptSha256": "eb5bb94e5d0d09eafbbdfe3c2cbcd2395bbc247202049c190260aeb8ec47be0a",
+      "sha256": "72c85135e6da77753e42f093531a0baf08e885829ac7cd6a622571b3e70d5d1f",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B+",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=59"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 3,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0816"
+        }
+      ],
+      "previousIntro": "测绘科学与技术第四轮学科评估 B+ 档（学校代码 10533），BCMR2026 全国第 4、BCSR2025 全国第 3。学科由地球科学与信息物理学院承载（gip.csu.edu.cn，已核实）；2003 年获测绘科学与技术一级学科博士学位授权点并设立博士后流动站，2011 年获批湖南省一级重点学科。"
+    },
+    {
+      "code": "0816",
+      "id": "tongji",
+      "name": "同济大学",
+      "evidenceFile": "docs/evidence/university-strengths-0816-20261226.json",
+      "sourceUrl": "https://celiang.tongji.edu.cn/Organization/bshldz.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "测绘学院博士后流动站主要研究方向",
+      "excerptSha256": "18f270b35c4a3789747a38b35b15e03a5fa57f694cd688069be3d5fb27b44503",
+      "sha256": "d6e1bfbfa8edacf4c90a2e8d8f6fd6df732d24ec40837b63b143fc835f038851",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B+",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=59"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 4,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0816"
+        }
+      ],
+      "previousIntro": "测绘科学与技术第四轮学科评估 B+ 档（学校代码 10247），BCMR2026 全国第 3、BCSR2025 全国第 4。学科由测绘与地理信息学院承载（celiang.tongji.edu.cn，已核实），同济测绘学科创建于 1932 年；大地测量学与测量工程为国家重点学科，2017 年入选国家「双一流」建设学科。"
+    },
+    {
+      "code": "0816",
+      "id": "swjtu",
+      "name": "西南交通大学",
+      "evidenceFile": "docs/evidence/university-strengths-0816-20261226.json",
+      "sourceUrl": "https://gsee.swjtu.edu.cn/xsky/ysyjlyhyjfx.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "测绘科学与技术一级学科优势研究领域",
+      "excerptSha256": "08d6ed1b696b4d72915ae6f77f068bdbb1e274eca727cf0cfba10a9cd34123cd",
+      "sha256": "f2c62ab5cb8c85778ae1c28548fb5692576d47af816e58e27f4c3ecedad799f3",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=59"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 6,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0816"
+        }
+      ],
+      "previousIntro": "测绘科学与技术第四轮学科评估 B 档（学校代码 10613），BCMR2026 全国第 5、BCSR2025 全国第 6。学科由地球科学与环境工程学院承载（gsee.swjtu.edu.cn，已核实），拥有测绘科学与技术一级学科博士学位授权点，为四川省一级重点学科；2024 年该学位授权点周期性合格评估专家意见称其已成为我国轨道交通测绘地理信息人才培养的重要基地。"
+    },
+    {
+      "code": "0816",
+      "id": "sdust",
+      "name": "山东科技大学",
+      "evidenceFile": "docs/evidence/university-strengths-0816-20261226.json",
+      "sourceUrl": "https://gc.sdust.edu.cn/xkjs/xkfx.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "仅取一级博士点下所列方向",
+      "excerptSha256": "eb673071d5b4176ffededbdfa061eb27d60cde1a1203fc8e2490fc067c3410d7",
+      "sha256": "5c747bf17328319eb01885d994786974fb110e6b172733d1820935d81e3c1828",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=59"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 9,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0816"
+        }
+      ],
+      "previousIntro": "测绘科学与技术第四轮学科评估 B 档（学校代码 10424），BCMR2026 全国第 10、BCSR2025 全国第 9。学科由测绘与空间信息学院承载（gc.sdust.edu.cn，已核实）；学院自述在第四轮学科评估中本学科获评 B 级，拥有测绘科学与技术一级学科博士点与博士后科研流动站，突出海洋测绘特色。"
+    },
+    {
+      "code": "0816",
+      "id": "cug",
+      "name": "中国地质大学（武汉）",
+      "evidenceFile": "docs/evidence/university-strengths-0816-20261226.json",
+      "sourceUrl": "https://xgxy.cug.edu.cn/info/1028/3023.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "学科简介中的技术优势",
+      "excerptSha256": "dfd09ce40b293b4c1dcf0125084f650dd329b62c0f94630f415e71ab413637a8",
+      "sha256": "96babfa0eb523b069a5319da8b9f4951147674e7226d5a9296c2a6ebc6565885",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=59"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 8,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0816"
+        }
+      ],
+      "previousIntro": "测绘科学与技术第四轮学科评估 B 档（学校代码 10491），BCMR2026 全国第 6、BCSR2025 全国第 8。学科由地理与信息工程学院承载（xgxy.cug.edu.cn，已核实）；拥有测绘科学与技术一级学科博士点与博士后流动站，为湖北省一级重点学科，建有国家地理信息系统工程技术研究中心。"
+    },
+    {
+      "code": "0816",
+      "id": "hpu",
+      "name": "河南理工大学",
+      "evidenceFile": "docs/evidence/university-strengths-0816-20261226.json",
+      "sourceUrl": "https://chxy.hpu.edu.cn/info/1026/3719.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "测绘科学与技术硕士点特色领域",
+      "excerptSha256": "c596d7d5a114b33a9c1cc32c5a99746c538dd502f35cd4c8745571861a94778c",
+      "sha256": "03a0ebb30104b05e973ca1069ef0d27880a0bdeaad1a612efe0b809106c6b6ac",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B-",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=59"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 14,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0816"
+        }
+      ],
+      "previousIntro": "测绘科学与技术第四轮学科评估 B- 档（学校代码 10460），BCMR2026 全国第 15、BCSR2025 全国第 14（与兰州交通大学并列）。学科由测绘与国土信息工程学院承载（chxy.hpu.edu.cn，已核实）；源于 1909 年焦作路矿学堂开设的《测绘学》课程，1960 年开始招收矿山测量本科生，拥有测绘科学与技术一级学科博士点与博士后科研流动站，为河南省「双一流」创建学科。"
+    },
+    {
+      "code": "0816",
+      "id": "lzjtu",
+      "name": "兰州交通大学",
+      "evidenceFile": "docs/evidence/university-strengths-0816-20261226.json",
+      "sourceUrl": "https://cdxy.lzjtu.edu.cn/__local/C/C8/9A/CA640B99EE866089C252A2FE46F_F194029B_24D50D.pdf#page=2",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "学院巡礼报告中测绘学科所列方向",
+      "excerptSha256": "70a7a888f275f04ccca4eef505a77cc7893d85650799b5e7bf42f73b48884850",
+      "sha256": "215253332a9f4030a165076b7477247fd9e00e69e16e7e7f49dc62f01d738902",
+      "facts": [
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 14,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0816"
+        }
+      ],
+      "previousIntro": "BCSR2025 全国第 14（与河南理工大学并列）；BCMR2026 该校为 B+ 档（全国第 20），未进入 A 档划线。学科由测绘与地理信息学院承载（cdxy.lzjtu.edu.cn，已核实）；2018 年获批测绘科学与技术一级学科博士/硕士学位授权点，建有地理国情监测技术应用国家地方联合工程研究中心、甘肃省测绘科学与技术重点实验室。"
+    },
+    {
+      "code": "0816",
+      "id": "chd",
+      "name": "长安大学",
+      "evidenceFile": "docs/evidence/university-strengths-0816-20261226.json",
+      "sourceUrl": "https://dcxy.chd.edu.cn/info/1053/4405.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "学科概况中的博硕士学位点",
+      "excerptSha256": "dc8875ab3d7cd6da7701cfedbbc801ab4156fff4cd6e2c8f2c462635b46c6bdf",
+      "sha256": "318e25e97094198d6c7a3d4dd6acd46a1f97e549bac760d1eb837a8dccc8a6c4",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=59"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 7,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0816"
+        }
+      ],
+      "previousIntro": "测绘科学与技术第四轮学科评估 B 档（学校代码 10710），BCMR2026 全国第 7（与中国地质大学（北京）并列，同为 49.1 分）、BCSR2025 全国第 7。学科由地质工程与测绘学院承载（dcxy.chd.edu.cn，已核实），拥有测绘科学与技术一级学科博士点与博士后科研流动站；大地测量学与测量工程为省部级重点学科。"
+    },
+    {
+      "code": "0816",
+      "id": "cumtb",
+      "name": "中国矿业大学（北京）",
+      "evidenceFile": "docs/evidence/university-strengths-0816-20261226.json",
+      "sourceUrl": "https://dcxy.cumtb.edu.cn/info/1015/1377.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "地球科学与测绘工程学院研究生学科专业表",
+      "excerptSha256": "7871268ae6a35fe9fd2c49fa53e916f054a7ec795495183ba35cb32e01985633",
+      "sha256": "6aea763eb7c0fb55812a9f085590f106987aa1b760ea8ef98fdac6d5d4446c76",
+      "facts": [
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 13,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0816"
+        }
+      ],
+      "previousIntro": "BCMR2026 全国第 9、BCSR2025 全国第 13。学科由地球科学与测绘工程学院承载（dcxy.cumtb.edu.cn，已核实）；学院拥有大地测量学与测量工程国家重点（培育）学科、测绘科学与技术一级学科博士学位授权点。"
+    },
+    {
+      "code": "0816",
+      "id": "nuist",
+      "name": "南京信息工程大学",
+      "evidenceFile": "docs/evidence/university-strengths-0816-20261226.json",
+      "sourceUrl": "https://jxjy.nuist.edu.cn/_upload/article/files/c8/56/a333184a4f0bb26e06a47d4c1fc4/593f3023-e570-4591-b965-19b824599c79.pdf#page=1",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "采用测绘学硕培养方案，排除遥感交叉学科博士点",
+      "excerptSha256": "b2a10adc54851111b7e1b2abde41f99edef36950136d7a31c6350649934bda1e",
+      "sha256": "84af79db82ea48765b683ae032e1716ead5c7beb1cfc7b76cc1b182054889a92",
+      "facts": [
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 10,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0816"
+        }
+      ],
+      "previousIntro": "BCMR2026 全国第 11、BCSR2025 全国第 10。学科由遥感与测绘工程学院承载（ycxy.nuist.edu.cn，已核实）；拥有测绘科学与技术一级学科硕士点与遥感科学与技术一级交叉学科博士点，建有自然资源部遥感导航一体化应用工程技术创新中心。"
+    },
+    {
+      "code": "0816",
+      "id": "pku",
+      "name": "北京大学",
+      "evidenceFile": "docs/evidence/university-strengths-0816-20261226.json",
+      "sourceUrl": "https://irsgis.pku.edu.cn/xwdt/4ygydlxxyjs134008.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "承担测绘一级学科教学科研的遥感所研究领域",
+      "excerptSha256": "d377454511692ad78a547c6664d59b37cba48e4ae5c507802d5796c793ed3bcf",
+      "sha256": "037a3b829c17a78c48031c6d53a0e5729f76d9fed3c05405469d19ea7bae81bd",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B+",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=59"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 12,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0816"
+        }
+      ],
+      "previousIntro": "测绘科学与技术第四轮学科评估 B+ 档（学校代码 10001），BCSR2025 全国第 12；BCMR2026 未收录（本学科在证据库中为 extended 档，本科专业未上榜）。学科由地球与空间科学学院下属遥感与地理信息系统研究所承载（irsgis.pku.edu.cn，已核实），该所负责全校测绘科学与技术一级学科的教学与科研工作，拥有地图学与地理信息系统国家重点学科。"
+    },
+    {
+      "code": "0816",
+      "id": "sysu",
+      "name": "中山大学",
+      "evidenceFile": "docs/evidence/university-strengths-0816-20261226.json",
+      "sourceUrl": "https://sges.sysu.edu.cn/article/1215",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "测绘学位点公布的三个教学研究室",
+      "excerptSha256": "52cf867e714aff4c8a6d811238b8b7b863d4877e896f29a211231cee06e7b1b6",
+      "sha256": "9a377058d3a31c81c7296aa9e504c5826ba7719f1e5e6c48121858596614df94",
+      "facts": [
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 11,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0816"
+        }
+      ],
+      "previousIntro": "BCSR2025 全国第 11；BCMR2026 未收录（本学科在证据库中为 extended 档，本科专业未上榜）。学科由测绘科学与技术学院承载（sges.sysu.edu.cn，已核实），2019 年 4 月在珠海校区整建制成立；重点发展遥感科学与技术交叉一级学科，部署先进遥感技术、大地测量与导航技术、极地与海洋遥感、空天遥感与数智环境四大研究方向。"
+    },
+    {
+      "code": "0816",
+      "id": "szu",
+      "name": "深圳大学",
+      "evidenceFile": "docs/evidence/university-strengths-0816-20261226.json",
+      "sourceUrl": "https://saup.szu.edu.cn/info/1017/2177.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "地理空间信息研究团队导师公开研究领域",
+      "excerptSha256": "1ee7976e0eaf20e22245f9a037d39415c4e5d929a472f24d38d0fe4106d7baea",
+      "sha256": "8ab3bff3a5a9d7fe8f0ce4f97b703e488e16a3db9565c32abbe299850c8aa504",
+      "facts": [],
+      "previousIntro": "深圳大学位于广东·深圳，测绘科学与技术未出现在教育部第四轮学科评估（0816）官方名单中。BCSR2025 按证据库前 15 口径未记录（换榜后 BCSR2026 入池名次第 16）。"
+    },
+    {
+      "code": "0816",
+      "id": "cugb",
+      "name": "中国地质大学（北京）",
+      "evidenceFile": "docs/evidence/university-strengths-0816-20261226.json",
+      "sourceUrl": "https://bm.cugb.edu.cn/hnyjy/upload/resources/file/2025/04/29/264719.pdf#page=57",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "0816培养方案中方向名称和研究内容",
+      "excerptSha256": "f2251ca20221a3c4f5da3d66a136bca9dc62bbb9f76e0f180144556a14564ebe",
+      "sha256": "36ccf0fe92efa3235ffd8cf5aeb9c71349a38584638125c08fcf2d2e7cd3d8c6",
+      "facts": [
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 16,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0816"
+        }
+      ],
+      "previousIntro": "BCMR2026 全国第 7（与长安大学并列，同为 49.1 分）；BCSR2025 按证据库前 15 口径未记录（榜单原文为第 16 名）。学科由土地科学技术学院承载（slst.cugb.edu.cn，已核实），拥有测绘科学与技术一级学科博士点与博士后流动站。"
+    },
+    {
+      "code": "0816",
+      "id": "bucea",
+      "name": "北京建筑大学",
+      "evidenceFile": "docs/evidence/university-strengths-0816-20261226.json",
+      "sourceUrl": "https://yjsy.bucea.edu.cn/xkjs/xsfc/bjgxgjjxk/fa19b35c4ff24daca8ea0c359f19fe9b.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "研究生院城市与建筑特色方向",
+      "excerptSha256": "4763156c2be399524255228d41804f2ffb812a3917260da593ff48f8612d386c",
+      "sha256": "8efb838e71812aa9094743b28531793a82f642e475d1aa676e0b0f4ea4b64097",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "C+",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=59"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 18,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0816"
+        }
+      ],
+      "previousIntro": "测绘科学与技术第四轮学科评估 C+ 档（学校代码 10016），BCMR2026 全国第 19（B+ 档）、BCSR2025 全国第 18。学科由测绘与城市空间信息学院承载（chxy.bucea.edu.cn，已核实），为北京市重点学科与北京市高校高精尖学科，拥有测绘科学与技术一级学科博士学位授权点与博士后科研流动站；测绘工程为首批国家级一流本科专业建设点并通过中国工程教育专业认证，学科突出「城市+建筑」特色。"
+    },
+    {
+      "code": "0816",
+      "id": "hhu",
+      "name": "河海大学",
+      "evidenceFile": "docs/evidence/university-strengths-0816-20261226.json",
+      "sourceUrl": "https://dxy.hhu.edu.cn/6404/list.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "测绘学科简介明确列举的稳定方向",
+      "excerptSha256": "707f0e1b03bd27ce2401b622495aefd203f5ad2342cb49c7bc2d2e0e9faa59ed",
+      "sha256": "6bb4aec4d572fdf459b490b7614b65e9705bfa76869ae1cdeb0fe034dc90f995",
+      "facts": [
+        {
+          "kind": "assessment",
+          "value": "B-",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=59"
+        },
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 19,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0816"
+        }
+      ],
+      "previousIntro": "测绘科学与技术第四轮学科评估 B- 档（学校代码 10294），BCMR2026 全国第 12；BCSR2025 按证据库前 15 口径未记录（榜单原文为第 19 名）。学科由地球科学与工程学院测绘科学与工程系承载（dxy.hhu.edu.cn，已核实）；测绘教育始于 1915 年，2018 年获测绘科学与技术一级学科博士学位授权点，2022 年获批江苏省「十四五」重点学科。"
+    },
+    {
+      "code": "0816",
+      "id": "hnust",
+      "name": "湖南科技大学",
+      "evidenceFile": "docs/evidence/university-strengths-0816-20261226.json",
+      "sourceUrl": "https://zs.hnust.edu.cn/yxzl/xyyl/dqkxykjxxgcxy/dkxyjj/index.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "依托测绘遥感信息工程重点实验室等平台的空天中心方向",
+      "excerptSha256": "8576abba2abcc8be90eda6d8fd8045aca95967a1b0dca509a657c742b11b82f1",
+      "sha256": "3fe623b77880e92ee0e4362593b836d03fa86080e5fd1002eea415b1fc799a55",
+      "facts": [
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 20,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0816"
+        }
+      ],
+      "previousIntro": "BCSR2025 全国第 20；BCMR2026 未收录（本学科在证据库中为 extended 档）。学科由地球科学与空间信息工程学院承载（dxy.hnust.edu.cn，已核实），测绘科学与技术学科始于 1978 年原湘潭矿业学院时期，2016 年获测绘科学与技术一级学科硕士学位授权点，建有测绘遥感信息工程湖南省重点实验室与湖南省 3S 技术实验教学示范中心。"
+    },
+    {
+      "code": "0816",
+      "id": "uestc",
+      "name": "电子科技大学",
+      "evidenceFile": "docs/evidence/university-strengths-0816-20261226.json",
+      "sourceUrl": "https://www.med.uestc.edu.cn/__local/6/78/24/8146990F5A7BB27DD8935967DB6_8DCF5F31_2BC3C0.pdf?e=.pdf#page=161",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "取校方测绘硕士培养方案列明的三个二级学科",
+      "excerptSha256": "b1d1f6787ea9a066675200c68070b7f1c646cc68941307af52c848881ef5fea9",
+      "sha256": "eadf88ee172ea95b605d1c68e8875e6c7a68e60ecaca24497e961fa2c8984388",
+      "facts": [
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 16,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0816"
+        }
+      ],
+      "previousIntro": "BCSR2025 全国第 16；BCMR2026 未收录（本学科在证据库中为 extended 档，本科专业未上榜）。学科方向由资源与环境学院承载（sre.uestc.edu.cn，已核实），该院成立于 2012 年 1 月、首任院长为中国科学院院士李小文教授，拥有测绘科学与技术一级学科硕士学位授权点，并于 2024 年获批遥感科学与技术一级交叉学科博士学位授权点。"
+    },
+    {
+      "code": "0816",
+      "id": "nnu",
+      "name": "南京师范大学",
+      "evidenceFile": "docs/evidence/university-strengths-0816-20261226.json",
+      "sourceUrl": "https://nnu.geodata.cn/NNUMiniCIM/dataRetrieval.html",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "取依托南京师范大学的长三角分中心所载该校团队成果，仅反映三维地理信息研究",
+      "excerptSha256": "c626aedbe3fd79b3addc01a88cfad301609a929c2bfe65986b9d1faf079e8a74",
+      "sha256": "1e4e18b68589a4280ea9cbb73d47f336e47b95eadc5df6391537c30a84a87a9b",
+      "facts": [
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 24,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0816"
+        }
+      ],
+      "previousIntro": "BCMR2026 全国第 16（B+ 档，与西安科技大学并列）；BCSR2025 证据库未记录该校名次。测绘工程专业由地理科学学院承载（dky.njnu.edu.cn，已核实），2007 年批准设立、2008 年开始招生，依托地理学国家「双一流」建设学科、地图学与地理信息系统国家重点学科与虚拟地理环境教育部重点实验室，拥有测绘科学与技术一级学科学术硕士点。"
+    },
+    {
+      "code": "0816",
+      "id": "jlu",
+      "name": "吉林大学",
+      "evidenceFile": "docs/evidence/university-strengths-0816-20261226.json",
+      "sourceUrl": "https://gest.jlu.edu.cn/xkj1.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "测绘科学与技术学科建设页列出的三个方向",
+      "excerptSha256": "1277fba67b6deceeee3459008c3ba4dc0f6dca3db90e73132e96171f4c3b62f6",
+      "sha256": "6e1c2e39498a859f2b5c1625ba48d7d5b6144ccafa26cb12b4ffff81840c0526",
+      "facts": [
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 23,
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0816"
+        }
+      ],
+      "previousIntro": "BCMR2026 全国第 14；BCSR2025 按证据库前 15 口径未记录（榜单原文为第 23 名）。学科由地球探测科学与技术学院承载（gest.jlu.edu.cn，已核实），拥有测绘科学与技术一级学科硕士学位授权点，并入选吉林省特色高水平学科「优势特色学科 B 类」。"
+    },
+    {
+      "code": "0839",
+      "id": "gzhu",
+      "name": "广州大学",
+      "evidenceFile": "docs/evidence/university-strengths-0839-20261226.json",
+      "sourceUrl": "https://hp.gzhu.edu.cn/institutes/wlkjaqxy.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "取研究方向前三项，沿用方向原文而非研究所简称",
+      "excerptSha256": "74683b168eab3ac204c8d845171bfc3b2a9fa78d9269dc9199ae1f4756d62c08",
+      "sha256": "a474b74c30c89ba99fc84df4d82360200e5892f6ff50f08f42c16379116ed50c",
+      "facts": [
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 3,
+          "sourceUrl": "https://jxcg.bit.edu.cn/docs/2026-07/d50ce874a6d546d189569df5cec4e1a8.pdf#page=2"
+        }
+      ],
+      "previousIntro": "BCSR2025 全国第 3、层次前 7%，是软科中国最好学科排名该学科的华南地区第一；BCMR2026 该专业未进入软科榜单前 30（证据库 bcmr 为 null）。网络空间安全学院于 2022 年 7 月 11 日揭牌，前身为 2017 年 10 月成立的网络空间先进技术研究院，由中国工程院院士方滨兴担任名誉院长；2018 年 2 月获批网络空间安全一级学科博士、硕士学位授权点。"
+    },
+    {
+      "code": "0839",
+      "id": "bit",
+      "name": "北京理工大学",
+      "evidenceFile": "docs/evidence/university-strengths-0839-20261226.json",
+      "sourceUrl": "https://cst.bit.edu.cn/xygk/xyjj/index.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "取学院重点建设的后三个学科方向",
+      "excerptSha256": "8fa3858420ae7448036d2f3841e0f7acf6280a02f7c377450a02a301cfe258d5",
+      "sha256": "6f80e0160f9c6d0e368748c79869e8bdb078ec607cae1ff222ec802c3f754d03",
+      "facts": [
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 2,
+          "sourceUrl": "https://jxcg.bit.edu.cn/docs/2026-07/d50ce874a6d546d189569df5cec4e1a8.pdf#page=2"
+        }
+      ],
+      "previousIntro": "BCSR2025 全国第 2、层次前 3%，是软科中国最好学科排名该学科的全国第二（仅次于西安电子科技大学）；BCMR2026 该专业未进入软科榜单前 30（证据库 bcmr 为 null，该校可能在 31–76 名区间内）。本所为本库 extended 档，不参与自动轮播。"
+    },
+    {
+      "code": "0839",
+      "id": "bupt",
+      "name": "北京邮电大学",
+      "evidenceFile": "docs/evidence/university-strengths-0839-20261226.json",
+      "sourceUrl": "https://math.bupt.edu.cn/__local/E/7D/40/58846FA7B36F7F96A44D6344BC0_FF992DAF_B7682.pdf#page=124",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "取2024级学术学位硕士研究生培养方案网安一级学科方向",
+      "excerptSha256": "d78efba3d0b43ae2204eb136c5d5b5b1a4a7b2e6d2fe7802bc7b515b9b442bdc",
+      "sha256": "2bed7bc4824e17efca282b79cd9fbc82896be23f4a133d1a842cb0dd681c19b7",
+      "facts": [
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 12,
+          "sourceUrl": "https://jxcg.bit.edu.cn/docs/2026-07/d50ce874a6d546d189569df5cec4e1a8.pdf#page=2"
+        }
+      ],
+      "previousIntro": "BCMR2026 网络空间安全全国第 9（A 档）；BCSR2025 全国第 12、层次前 20%。2019 年入选中央网信办、教育部第二批「一流网络安全学院建设示范项目」；该校自 1984 年起开展密码学方向人才培养，公开可查的科研基地包括移动互联网安全技术国家工程实验室、灾备技术国家工程实验室、可信分布式计算与服务教育部重点实验室。"
+    },
+    {
+      "code": "0839",
+      "id": "xidian",
+      "name": "西安电子科技大学",
+      "evidenceFile": "docs/evidence/university-strengths-0839-20261226.json",
+      "sourceUrl": "https://ce.xidian.edu.cn/info/1348/6223.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "学术型博士培养方案列出的主要研究方向",
+      "excerptSha256": "69263aa437676f6baa1ae2a0ae7dad57536ce43522ffc9386b12b900914c59b5",
+      "sha256": "994fe8c1476e10a2147bfec9fcd0090aedb712e5f6768a318cb5c660e9fb2261",
+      "facts": [
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 1,
+          "sourceUrl": "https://jxcg.bit.edu.cn/docs/2026-07/d50ce874a6d546d189569df5cec4e1a8.pdf#page=2"
+        }
+      ],
+      "previousIntro": "BCSR2025 全国第 1、层次前 3%，是软科中国最好学科排名该学科的全国第一；BCMR2026 全国第 10（A 档）。1993 年获准设立密码学博士点，2007 年密码学获批国家级重点学科（军外唯一的密码学国家重点学科），2016 年首批获得网络空间安全一级学科博士学位授予权，2017 年入选中央网信办、教育部首批「一流网络安全学院建设示范项目」。"
+    },
+    {
+      "code": "0839",
+      "id": "tsinghua",
+      "name": "清华大学",
+      "evidenceFile": "docs/evidence/university-strengths-0839-20261226.json",
+      "sourceUrl": "https://www.insc.tsinghua.edu.cn/info/1131/2413.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "研究院教学科研栏目摘选三间研究室，去除研究室后缀",
+      "excerptSha256": "5430c8de839d7d0e6c2e6a215915ba14882d90bcd23c4b6ee2d1902bf6211b2e",
+      "sha256": "8b85085d37fd5e78365ed5760c489ea2b7a73b2c591fbe96208146ce4c940424",
+      "facts": [
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 4,
+          "sourceUrl": "https://jxcg.bit.edu.cn/docs/2026-07/d50ce874a6d546d189569df5cec4e1a8.pdf#page=2"
+        }
+      ],
+      "previousIntro": "BCSR2025 全国第 4、层次前 7%；BCMR2026 该专业未进入软科榜单前 30（证据库 bcmr 为 null）。网络科学与网络空间研究院于 2012 年成立，2017 年成为独立教学科研单位，牵头建设清华大学新增的「网络空间安全」一级学科，重点围绕网络空间安全基础、密码学及应用、系统安全、网络安全、应用安全五个方向开展培养与研究。"
+    },
+    {
+      "code": "0839",
+      "id": "sdu",
+      "name": "山东大学",
+      "evidenceFile": "docs/evidence/university-strengths-0839-20261226.json",
+      "sourceUrl": "https://cst.qd.sdu.edu.cn/xygk/xyjj.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "取学院依托的密码技术与信息安全教育部重点实验室所列方向",
+      "excerptSha256": "7898b966a9957774570c39573e6f87bfd3e8bb6c423a9e6295aa67b238d5a712",
+      "sha256": "47e9699b30e37e99bc2010e3c6836921129af1b50bb3626db6a5f9713c03df7f",
+      "facts": [
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 5,
+          "sourceUrl": "https://jxcg.bit.edu.cn/docs/2026-07/d50ce874a6d546d189569df5cec4e1a8.pdf#page=2"
+        }
+      ],
+      "previousIntro": "BCSR2025 全国第 5、层次前 7%；BCMR2026 该专业未进入软科榜单前 30（证据库 bcmr 为 null）。2019 年入选中央网信办、教育部第二批「一流网络安全学院建设示范项目」（与华中科技大学、北京邮电大学、上海交通大学同批）。"
+    },
+    {
+      "code": "0839",
+      "id": "jnu",
+      "name": "暨南大学",
+      "evidenceFile": "docs/evidence/university-strengths-0839-20261226.json",
+      "sourceUrl": "https://cybsec.jnu.edu.cn/2026/0313/c39683a851622/page.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "网安学院2026年招聘启事列出的方向",
+      "excerptSha256": "ff7c3144087836f3cde4bbc8aacc503d63de946161b825f6e2f70480d450dc4a",
+      "sha256": "b1a63188c237f2a4ff03befb2967c59b87ec6e8cbe2df6855034fe3c900fcf6b",
+      "facts": [
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 7,
+          "sourceUrl": "https://jxcg.bit.edu.cn/docs/2026-07/d50ce874a6d546d189569df5cec4e1a8.pdf#page=2"
+        }
+      ],
+      "previousIntro": "BCSR2025 全国第 7、层次前 12%；BCMR2026 该专业未进入软科榜单前 30（证据库 bcmr 为 null）。2018 年获批网络空间安全一级学科博士学位授权点，公开报道称其于 2024 年入选国家一流网络安全学院建设示范项目（该条为媒体转述，待官方核实）。"
+    },
+    {
+      "code": "0839",
+      "id": "beihang",
+      "name": "北京航空航天大学",
+      "evidenceFile": "docs/evidence/university-strengths-0839-20261226.json",
+      "sourceUrl": "https://cst.buaa.edu.cn/info/1040/1121.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "网安学院科研机构页列出的系统和网络安全研究方向",
+      "excerptSha256": "7a5e4ee622a165e70e67ba1325cb359055743b347ba86a9bac70f0f298271ef1",
+      "sha256": "45fe4d8bcf7bfa320a9bb85230858bd995c3ff63b81e4698cd5c1f6607a710d1",
+      "facts": [
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 11,
+          "sourceUrl": "https://jxcg.bit.edu.cn/docs/2026-07/d50ce874a6d546d189569df5cec4e1a8.pdf#page=2"
+        }
+      ],
+      "previousIntro": "BCMR2026 网络空间安全全国第 7（A 档）；BCSR2025 全国第 11、层次前 20%。2016 年成为首批网络空间安全一级学科博士学位授权点高校，2017 年 9 月获批中央网信办、教育部首批「一流网络安全学院建设示范项目」。公开可查的四个特色学科方向为：密码学及区块链应用、空天地一体化网络安全、网络空间对抗与靶场技术、网络内容安全与治理。"
+    },
+    {
+      "code": "0839",
+      "id": "xjtu",
+      "name": "西安交通大学",
+      "evidenceFile": "docs/evidence/university-strengths-0839-20261226.json",
+      "sourceUrl": "https://gsen.xjtu.edu.cn/FacultyofElectroniandInformationEngineering.pdf#page=12",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "取国际研究生培养方案网安学科第一、二、四项",
+      "excerptSha256": "3d07ed753397857f06010430e06c6afc29dcd370b6ad0b363d5e97eaf2944303",
+      "sha256": "67c1b23b919f7553af7c69b5e424baf4107835e47dacfa2f37ee0e139536ea61",
+      "facts": [
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 10,
+          "sourceUrl": "https://jxcg.bit.edu.cn/docs/2026-07/d50ce874a6d546d189569df5cec4e1a8.pdf#page=2"
+        }
+      ],
+      "previousIntro": "BCSR2025 全国第 10、层次前 12%；BCMR2026 该专业未进入软科榜单前 30（证据库 bcmr 为 null）。2016 年 6 月获国内首批「网络空间安全」一级学科博士点，2018 年成立网络空间安全学院（电子与信息学部下设二级学院），2019 年获批国家首批网络空间安全一级学科博士后流动站。"
+    },
+    {
+      "code": "0839",
+      "id": "whu",
+      "name": "武汉大学",
+      "evidenceFile": "docs/evidence/university-strengths-0839-20261226.json",
+      "sourceUrl": "https://news.whu.edu.cn/info/1002/52074.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "学校新闻网介绍的网安专业研究生培养方向",
+      "excerptSha256": "8c54b045f40b0165c4bfefefdbc0b73cd9269043ab39b641d43890df982cfb2e",
+      "sha256": "e78f882a8e06612f15fe31112150b595cac75db8d2cb2a117ded5ed23afb7e17",
+      "facts": [
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 13,
+          "sourceUrl": "https://jxcg.bit.edu.cn/docs/2026-07/d50ce874a6d546d189569df5cec4e1a8.pdf#page=2"
+        }
+      ],
+      "previousIntro": "BCMR2026 网络空间安全全国第 12（A 档）；BCSR2025 全国第 13、层次前 20%。2017 年入选中央网信办、教育部首批「一流网络安全学院建设示范项目」7 所高校之一。武汉大学国家网络安全学院已入驻国家网络安全人才与创新基地 —— 该基地 2016 年 9 月经中央网信办批复落户武汉市东西湖区，是全国唯一的「网络安全学院+创新产业谷」基地。"
+    },
+    {
+      "code": "0839",
+      "id": "zju",
+      "name": "浙江大学",
+      "evidenceFile": "docs/evidence/university-strengths-0839-20261226.json",
+      "sourceUrl": "https://icsr.zju.edu.cn/kyfx/list.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "网安学院科研方向页的前三个一级标题",
+      "excerptSha256": "0f579c07bfa639fb6bec375b0b20959661aad22959427176419e4f409ce11ac8",
+      "sha256": "690a6b8a597deedccfaee1de9907b23a1cbdc1a76e5e9ee9a75cd86a8cfdd5cd",
+      "facts": [
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 9,
+          "sourceUrl": "https://jxcg.bit.edu.cn/docs/2026-07/d50ce874a6d546d189569df5cec4e1a8.pdf#page=2"
+        }
+      ],
+      "previousIntro": "BCMR2026 网络空间安全全国第 4（A 档）；BCSR2025 全国第 9、层次前 12%。2016 年获批首批网络空间安全一级学科博士、硕士学位授权点，2019 年成立网络空间安全学院（icsr.zju.edu.cn，已核实）。学院依托区块链与数据安全全国重点实验室、中央网信办/教育部网络空间国际治理研究基地等国家级、省部级平台办学。"
+    },
+    {
+      "code": "0839",
+      "id": "uestc",
+      "name": "电子科技大学",
+      "evidenceFile": "docs/evidence/university-strengths-0839-20261226.json",
+      "sourceUrl": "https://gr.uestc.edu.cn/attached/papers/204/202409/2024%E5%B9%B4%E5%8D%9A%E5%A3%AB%E7%A0%94%E7%A9%B6%E7%94%9F%E5%9F%B9%E5%85%BB%E6%96%B9%E6%A1%88_031214331410.pdf#page=73",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "2024年网络空间安全学术学位博士培养方案所列研究内容",
+      "excerptSha256": "223f937ac8dd2147ae4525cd20f00b5018c0ee8febdec874e2a982fcc03269f6",
+      "sha256": "6ad626f77f7c59334a6ca9c86adff9d9de4ff29903f3cf2bb2e4468f8afd5d98",
+      "facts": [
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 6,
+          "sourceUrl": "https://jxcg.bit.edu.cn/docs/2026-07/d50ce874a6d546d189569df5cec4e1a8.pdf#page=2"
+        }
+      ],
+      "previousIntro": "BCSR2025 全国第 6、层次前 7%；BCMR2026 该专业未进入软科榜单前 30（证据库 bcmr 为 null）。电子信息学科体系完整，网络空间安全方向在通信安全与数据安全上具有电子信息类院校的共同底色（具体承载学院与平台名称本次未逐条核实）。"
+    },
+    {
+      "code": "0839",
+      "id": "fudan",
+      "name": "复旦大学",
+      "evidenceFile": "docs/evidence/university-strengths-0839-20261226.json",
+      "sourceUrl": "https://hr.fudan.edu.cn/b6/25/c4825a767525/page.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "网安博士后流动站列出的特色研究方向",
+      "excerptSha256": "17672ea7de11be8f514bba13188dac3ad53be21dd5d0a59aa84d821842fc225d",
+      "sha256": "200457a59be5471c4748d03360b829b5a6b5e3e759ef7487cfac216953951f17",
+      "facts": [
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 14,
+          "sourceUrl": "https://jxcg.bit.edu.cn/docs/2026-07/d50ce874a6d546d189569df5cec4e1a8.pdf#page=2"
+        }
+      ],
+      "previousIntro": "BCMR2026 网络空间安全全国第 5（与华中科技大学并列，同为 57.7 分，A 档）；BCSR2025 全国第 14、层次前 20%。网络空间安全是 2015 年 6 月由国务院学位委员会、教育部在工学门类下增设的一级学科，该校为该学科本科专业榜 A 档院校之一。"
+    },
+    {
+      "code": "0839",
+      "id": "ustc",
+      "name": "中国科学技术大学",
+      "evidenceFile": "docs/evidence/university-strengths-0839-20261226.json",
+      "sourceUrl": "https://yz1.ustc.edu.cn/sszs_2024/index_29.shtml",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "2024年网安学院招生简章列出的主要研究方向",
+      "excerptSha256": "814493ca84f115590dc0e614d0aa9bff150baf2e7ab37ff99b39715c42cf12f9",
+      "sha256": "3ae0abd32c614b21365fbcbfc7bdb7c5687b7a83abcfe794ec4aa1fa38e2f36d",
+      "facts": [
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 17,
+          "sourceUrl": "https://jxcg.bit.edu.cn/docs/2026-07/d50ce874a6d546d189569df5cec4e1a8.pdf#page=2"
+        }
+      ],
+      "previousIntro": "BCMR2026 网络空间安全全国第 2（A+ 档）；BCSR2025 全国第 17、层次前 30%（证据库按前 15 口径未记录，名次取自软科 2025 榜单原文）。2016 年获批教育部首批「网络空间安全」一级学科博士学位授权点，2017 年入选中央网信办、教育部首批「一流网络安全学院建设示范项目」7 所高校之一。公开可查的研究方向涵盖量子信息安全、人工智能安全、多媒体内容安全、密码学与网络安全。"
+    },
+    {
+      "code": "0839",
+      "id": "sjtu",
+      "name": "上海交通大学",
+      "evidenceFile": "docs/evidence/university-strengths-0839-20261226.json",
+      "sourceUrl": "https://cs.sjtu.edu.cn/yjjg/811.html",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "系统安全研究所列出的重点研究方向",
+      "excerptSha256": "67a8e12d196480c1b0978f73546fe44a70fcacc8e93b9c4b8540895d3ad02170",
+      "sha256": "3f38e766c002dfbb51c2b4d680478de9ae63a473b37894165b98dfeaf5c3e8d1",
+      "facts": [
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 8,
+          "sourceUrl": "https://jxcg.bit.edu.cn/docs/2026-07/d50ce874a6d546d189569df5cec4e1a8.pdf#page=2"
+        }
+      ],
+      "previousIntro": "BCMR2026 网络空间安全全国第 1（A+ 档），是软科本科专业榜该专业的全国第一；BCSR2025 全国第 8、层次前 12%。网络空间安全学科由计算机学院（网络空间安全学院、密码学院）承载（cs.sjtu.edu.cn，已核实）。2019 年入选中央网信办、教育部第二批「一流网络安全学院建设示范项目」，并是 2015 年首批网络安全人才培养基地试点示范高校之一。"
+    },
+    {
+      "code": "0839",
+      "id": "hust",
+      "name": "华中科技大学",
+      "evidenceFile": "docs/evidence/university-strengths-0839-20261226.json",
+      "sourceUrl": "https://cse.hust.edu.cn/szdw/axsjs/xxaqx.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "网安学院信息安全系列明的三大方向",
+      "excerptSha256": "8d9836df675414b1bc7d1c37c80c180d88dbeb9000112a981063de30c3e7421e",
+      "sha256": "cd2d5da3d250d2af276b4bfecfd7f8e9d5428c5d85a67899e2d196febbbe6a76",
+      "facts": [
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 21,
+          "sourceUrl": "https://jxcg.bit.edu.cn/docs/2026-07/d50ce874a6d546d189569df5cec4e1a8.pdf#page=3"
+        }
+      ],
+      "previousIntro": "BCMR2026 网络空间安全全国第 5（与复旦大学并列，同为 57.7 分）；BCSR2025 全国第 21、层次前 30%（证据库按前 15 口径未记录，名次取自软科 2025 榜单原文）。2019 年入选中央网信办、教育部第二批「一流网络安全学院建设示范项目」；华中科技大学网络空间安全学院已入驻国家网络安全人才与创新基地（武汉·东西湖区），并建有黄鹤网络靶场。"
+    },
+    {
+      "code": "0839",
+      "id": "hit",
+      "name": "哈尔滨工业大学",
+      "evidenceFile": "docs/evidence/university-strengths-0839-20261226.json",
+      "sourceUrl": "https://cys.hit.edu.cn/xygk.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "网安学院概况列出的重点领域",
+      "excerptSha256": "9c2df466e86c78766ab2fdecc1fdf937ada0b2f92ada9477722bbe88a6533967",
+      "sha256": "cfde7345ff74b56752c477c86940b345436e4aad84f3c77f49c14471a1667b22",
+      "facts": [
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 23,
+          "sourceUrl": "https://jxcg.bit.edu.cn/docs/2026-07/d50ce874a6d546d189569df5cec4e1a8.pdf#page=3"
+        }
+      ],
+      "previousIntro": "BCMR2026 网络空间安全全国第 3（A+ 档）；BCSR2025 全国第 23、层次前 30%（证据库按前 15 口径未记录，名次取自软科 2025 榜单原文）。设有网络空间安全学院（cys.hit.edu.cn，已核实），一校三区办学。"
+    },
+    {
+      "code": "0839",
+      "id": "seu",
+      "name": "东南大学",
+      "evidenceFile": "docs/evidence/university-strengths-0839-20261226.json",
+      "sourceUrl": "https://cyber.seu.edu.cn/18193/list.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "学院人才需求页中智能安全系和密码科学与技术系的团队名称",
+      "excerptSha256": "49c2aa1105fef9964c6c4667d4aaa297101f05c5357dda459fa57e51c4f0a2d2",
+      "sha256": "a6f8be7dbd6aa3f70932e0ac1599b0c638477ef8a97ab9745e15bac04e396811",
+      "facts": [
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 16,
+          "sourceUrl": "https://jxcg.bit.edu.cn/docs/2026-07/d50ce874a6d546d189569df5cec4e1a8.pdf#page=2"
+        }
+      ],
+      "previousIntro": "BCSR2025 全国第 16、层次百分位段待核实；BCMR2026 该专业未进入软科榜单前 20（证据库 bcmr 为 null）。2017 年 9 月入选中央网信办、教育部首批「一流网络安全学院建设示范项目」7 所高校之一（与西安电子科技大学、武汉大学、北京航空航天大学、四川大学、中国科学技术大学、战略支援部队信息工程大学同批）。"
+    },
+    {
+      "code": "0839",
+      "id": "nankai",
+      "name": "南开大学",
+      "evidenceFile": "docs/evidence/university-strengths-0839-20261226.json",
+      "sourceUrl": "https://ndst.nankai.edu.cn/xsyj/list.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "实验室研究方向第三至第五项",
+      "excerptSha256": "eb2b171d684df9858452933ac038a55c7121e52a3e1e9b15f934d8f9b4fea5b8",
+      "sha256": "90f642300ef38c655b9978a4b80e14f4da660a5750d6a73c4d3f709bb688f7ce",
+      "facts": [
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 19,
+          "sourceUrl": "https://jxcg.bit.edu.cn/docs/2026-07/d50ce874a6d546d189569df5cec4e1a8.pdf#page=2"
+        }
+      ],
+      "previousIntro": "BCMR2026 网络空间安全全国第 11（A 档）；BCSR2025 全国第 19、层次前 30%（证据库按前 15 口径未记录，名次取自软科 2025 榜单原文）。网络空间安全是 2015 年 6 月由国务院学位委员会、教育部在工学门类下增设的一级学科，该校为该学科本科专业榜 A 档院校之一。"
+    },
+    {
+      "code": "0839",
+      "id": "sysu",
+      "name": "中山大学",
+      "evidenceFile": "docs/evidence/university-strengths-0839-20261226.json",
+      "sourceUrl": "https://scst.sysu.edu.cn/about",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "学院简介第二至第四项，保留原标签",
+      "excerptSha256": "1293799df19f2cf44237d6fe96b7578fd30a32522a4add9d0504eb8ad2988086",
+      "sha256": "074881deb0833c73ceec5b9e48f48cf3b9b82fcafaddd3255e1bd3c6f67c7b20",
+      "facts": [
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 25,
+          "sourceUrl": "https://jxcg.bit.edu.cn/docs/2026-07/d50ce874a6d546d189569df5cec4e1a8.pdf#page=3"
+        }
+      ],
+      "previousIntro": "BCSR2025 全国第 25、前 30%；BCMR2026 未收录该校。该校为首批 29 个网络空间安全一级学科博士点培养单位，2021 年组建网络空间安全学院（scst.sysu.edu.cn，已核实），布局密码学及应用、网络与系统安全、信息内容安全等方向。"
+    },
+    {
+      "code": "0839",
+      "id": "scu",
+      "name": "四川大学",
+      "evidenceFile": "docs/evidence/university-strengths-0839-20261226.json",
+      "sourceUrl": "https://ccs.scu.edu.cn/yxgk/xyjj.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "学院简介中三个研究所名称去除机构后缀",
+      "excerptSha256": "c5739165344f5ed6d8af3d977e4f39437dc56a46d53279809309ba6bc030fb57",
+      "sha256": "c77a3b49b6c1dd4ce092ccea6f2554aa1ca9ee0f321d14bd73701f7e54eacfca",
+      "facts": [
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 15,
+          "sourceUrl": "https://jxcg.bit.edu.cn/docs/2026-07/d50ce874a6d546d189569df5cec4e1a8.pdf#page=2"
+        }
+      ],
+      "previousIntro": "BCSR2025 全国第 15、层次前 20%；BCMR2026 该专业未进入软科榜单前 30（证据库 bcmr 为 null）。2017 年入选中央网信办、教育部首批「一流网络安全学院建设示范项目」7 所高校之一，是本库 23 所中该项目的入选校之一。"
+    },
+    {
+      "code": "0839",
+      "id": "njust",
+      "name": "南京理工大学",
+      "evidenceFile": "docs/evidence/university-strengths-0839-20261226.json",
+      "sourceUrl": "https://sie.njust.edu.cn/_upload/article/files/ac/06/50d9e020411ab5e4dab1c69c4d3a/968e6a6f-50b2-4b1c-adaa-f92af931001a.pdf#page=122",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "0839培养方案列出的前三个核心方向",
+      "excerptSha256": "1145a96563ddcd6e7a09e7583155d7ffc09db314074794dcaa6e393f80f1c1e0",
+      "sha256": "1df11e74392d75f5980067757a9f5532319c858fcdf8addec0dbafe1c94fb898",
+      "facts": [
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 24,
+          "sourceUrl": "https://jxcg.bit.edu.cn/docs/2026-07/d50ce874a6d546d189569df5cec4e1a8.pdf#page=3"
+        }
+      ],
+      "previousIntro": "BCSR2025 全国第 24、前 30%；BCMR2026 未收录该校。2016 年 2 月获首批网络空间安全一级学科博士学位授权点，2019 年成立网络空间安全学院（scs.njust.edu.cn，已核实），已形成本硕博全链条培养体系。"
+    },
+    {
+      "code": "0839",
+      "id": "nuist",
+      "name": "南京信息工程大学",
+      "evidenceFile": "docs/evidence/university-strengths-0839-20261226.json",
+      "sourceUrl": "https://cse.nuist.edu.cn/9917/list.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "取学院明确列出的科研优势前三项",
+      "excerptSha256": "2cc92314b7a7f33d6f2231aa879309496b7466b468a416f43eb213fff32059ff",
+      "sha256": "998773c993fad7e7aed1129074a9356ad38f710e10327cb04f948b1db92369d3",
+      "facts": [],
+      "previousIntro": "南京信息工程大学位于江苏·南京，网络空间安全学科未列入教育部第四轮学科评估单独公布的档位名单（0839）。BCSR2025 按证据库前 20 口径未记录（换榜后 BCSR2026 入池名次第 25）。"
+    },
+    {
+      "code": "0839",
+      "id": "fjnu",
+      "name": "福建师范大学",
+      "evidenceFile": "docs/evidence/university-strengths-0839-20261226.json",
+      "sourceUrl": "https://ccs.fjnu.edu.cn/wlkjaq/list.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "一级博士点列出的重点实验室和示范中心名称，取两个明确领域",
+      "excerptSha256": "17107906f292031b9303de4937e6a9f9383c621bfd2c341af745235176b45da8",
+      "sha256": "54c72c218300defbd10075cf1e74feef13efae8a15a57c8150f895ea668546aa",
+      "facts": [
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 26,
+          "sourceUrl": "https://jxcg.bit.edu.cn/docs/2026-07/d50ce874a6d546d189569df5cec4e1a8.pdf#page=3"
+        }
+      ],
+      "previousIntro": "BCSR2025 全国第 26、前 30%；BCMR2026 未收录该校。2018 年获批网络空间安全一级学科博士点，为全国师范院校和福建省高校中唯一，2023 年设博士后流动站；学科由计算机与网络空间安全学院承载（ccs.fjnu.edu.cn）。"
+    },
+    {
+      "code": "0839",
+      "id": "hainu",
+      "name": "海南大学",
+      "evidenceFile": "docs/evidence/university-strengths-0839-20261226.json",
+      "sourceUrl": "https://scs.hainanu.edu.cn/info/1017/8672.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "仅取083900硕士和博士共同列出的三个方向",
+      "excerptSha256": "8cc856f521a57bcccfecbe752116a92373275b5146b55186f50c2bf00f151850",
+      "sha256": "c5c2104afc1470552a38917106bf1d4b6ce76d29f1bd27339f722dd59ea58093",
+      "facts": [
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 27,
+          "sourceUrl": "https://jxcg.bit.edu.cn/docs/2026-07/d50ce874a6d546d189569df5cec4e1a8.pdf#page=3"
+        }
+      ],
+      "previousIntro": "BCMR2026 全国第 41（B+ 档）；BCSR2025 第 27、前 30%。2018 年获网络空间安全一级学科博士点，2021 年组建网络空间安全学院（密码学院）（scs.hainanu.edu.cn，已核实），为海南省特色优势重点学科。"
+    },
+    {
+      "code": "0839",
+      "id": "hdu",
+      "name": "杭州电子科技大学",
+      "evidenceFile": "docs/evidence/university-strengths-0839-20261226.json",
+      "sourceUrl": "https://cybers.hdu.edu.cn/12497/list.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "取三个科研平台名称，去除地区和机构类型",
+      "excerptSha256": "fdf4ba49ed87161b1f872f20f2e8b3a14bef8e7ac060cf93e1711fda4215d8d6",
+      "sha256": "e415cec311151033ef1d9a8b687392e579676116b28516290a3f8c144bb330b6",
+      "facts": [
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 31,
+          "sourceUrl": "https://jxcg.bit.edu.cn/docs/2026-07/d50ce874a6d546d189569df5cec4e1a8.pdf#page=3"
+        }
+      ],
+      "previousIntro": "BCMR2026 网络空间安全全国第 19（B+ 档）；本次未核到该校在软科 2025 中国最好学科排名（0839）前 20 的名次，BCSR 名次待核实。2015 年 11 月在浙江省内率先成立独立运行的网络空间安全学院（浙江高校首家），2018 年获网络空间安全一级学科博士点、硕士点，2024 年获密码专业硕士学位点，目前是浙江省唯一拥有网络空间安全本硕博完整培养体系的省属高校；信息安全、网络工程为首批国家一流本科专业建设点。建有全省敏感数据安全保护与保密治理重点实验室、数据安全治理浙江省工程研究中心等省部级平台。"
+    },
+    {
+      "code": "0839",
+      "id": "bjtu",
+      "name": "北京交通大学",
+      "evidenceFile": "docs/evidence/university-strengths-0839-20261226.json",
+      "sourceUrl": "https://cst.bjtu.edu.cn/szdw/rczp/3beac2554a0e4982bdd9ff88407e36f1.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "学院官网列出的科研成果领域",
+      "excerptSha256": "08f74ff0e60a1e7de3904948511c0761c0bd5843dd1a4af838e7f3658ffe86c4",
+      "sha256": "b68c0b68508842e2e4214c159e4d262c7d278adcea2c23419ef7db0636efcc6b",
+      "facts": [
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 20,
+          "sourceUrl": "https://jxcg.bit.edu.cn/docs/2026-07/d50ce874a6d546d189569df5cec4e1a8.pdf#page=2"
+        }
+      ],
+      "previousIntro": "BCSR2025 全国第 20、层次百分位段待核实；BCMR2026 该专业未进入软科榜单前 20（证据库 bcmr 为 null）。设有网络空间安全学院（国家保密学院），2016 年获批全国首批网络空间安全一级学科博士学位授权点（国务院学位委员会〔2016〕1 号文），2019 年获批网络空间安全博士后流动工作站；信息安全专业为国家级一流本科专业建设点，建有智能交通数据安全与隐私保护北京市重点实验室。"
+    },
+    {
+      "code": "0839",
+      "id": "bjut",
+      "name": "北京工业大学",
+      "evidenceFile": "docs/evidence/university-strengths-0839-20261226.json",
+      "sourceUrl": "https://cst.bjut.edu.cn/info/1622/1459.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "学位点介绍列出的前三个学科方向",
+      "excerptSha256": "485a568a69938cebadcfe8b021167d35ba490c13ff0af43cd02b6e537271b54d",
+      "sha256": "df0bb0ce3ad23cb487b3cff8fa8a631816a880384ee4a8d30e20f433876b2a90",
+      "facts": [
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 36,
+          "sourceUrl": "https://jxcg.bit.edu.cn/docs/2026-07/d50ce874a6d546d189569df5cec4e1a8.pdf#page=3"
+        }
+      ],
+      "previousIntro": "BCMR2026 网络空间安全全国第 23（B+ 档）；BCSR2025 第 36、前 40%。设有网络空间安全学院（cst.bjut.edu.cn，已核实），2018 年获网络空间安全一级学科硕士学位授权点，重点布局密码学及应用、系统安全、网络安全、信息内容安全四方向。"
+    },
+    {
+      "code": "0839",
+      "id": "cqupt",
+      "name": "重庆邮电大学",
+      "evidenceFile": "docs/evidence/university-strengths-0839-20261226.json",
+      "sourceUrl": "https://cybersec-lab.cqupt.edu.cn/",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "网络空间与信息安全重庆市重点实验室列出的方向",
+      "excerptSha256": "8496462f2d541c3385ccecda223892db624c79fc76491cf1710c3efcf492f942",
+      "sha256": "fa84ea90d5616fc2572a93db6821cd3f1e620ec5f47a6dd0971d8bb292d17173",
+      "facts": [
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 30,
+          "sourceUrl": "https://jxcg.bit.edu.cn/docs/2026-07/d50ce874a6d546d189569df5cec4e1a8.pdf#page=3"
+        }
+      ],
+      "previousIntro": "BCMR2026 网络空间安全全国第 25（B+ 档）；BCSR2025 第 30、前 40%。学科由网络空间安全与信息法学院承载（sl.cqupt.edu.cn，已核实），2019 年起招收一级学科学术硕士，为重庆市「十三五」「十四五」重点学科。"
+    },
+    {
+      "code": "0839",
+      "id": "njupt",
+      "name": "南京邮电大学",
+      "evidenceFile": "docs/evidence/university-strengths-0839-20261226.json",
+      "sourceUrl": "https://cs.njupt.edu.cn/bsd/list.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "网络空间安全博士点列出的第一、二、四项",
+      "excerptSha256": "656bac7d7881b72fef321674f8c8208cca7866252698428d1a053acf079e04a2",
+      "sha256": "d7fce019743ddeeb251321636aba12fbaf59f9ca14f07ddadb928e1645293594",
+      "facts": [
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 35,
+          "sourceUrl": "https://jxcg.bit.edu.cn/docs/2026-07/d50ce874a6d546d189569df5cec4e1a8.pdf#page=3"
+        }
+      ],
+      "previousIntro": "BCMR2026 网络空间安全全国第 26（B+ 档）；BCSR2025 第 35、前 40%。学科由计算机学院、软件学院、网络空间安全学院承载（cs.njupt.edu.cn，已核实），2021 年获一级学科博士点、2023 年设博士后流动站。"
+    },
+    {
+      "code": "0839",
+      "id": "qlu",
+      "name": "齐鲁工业大学",
+      "evidenceFile": "docs/evidence/university-strengths-0839-20261226.json",
+      "sourceUrl": "https://cpnis.qlu.edu.cn/wlkjaq/list.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "取学科介绍列出的全部三个方向",
+      "excerptSha256": "38a5fdad7dd2020976aef3913e0f7f9fd21e33a4c423aa1a9ec86e4e28534849",
+      "sha256": "4bd22fb4de4d11fda4ca4decf4ef4a68d2e4c77b076b18bb92c3b7a046150a66",
+      "facts": [],
+      "previousIntro": "齐鲁工业大学位于山东·济南，网络空间安全学科未列入教育部第四轮学科评估单独公布的档位名单（0839）。BCSR2025 按证据库前 20 口径未记录（换榜后 BCSR2026 入池名次第 33）。"
+    },
+    {
+      "code": "0839",
+      "id": "cqu",
+      "name": "重庆大学",
+      "evidenceFile": "docs/evidence/university-strengths-0839-20261226.json",
+      "sourceUrl": "https://faculty.cqu.edu.cn/JunqingLe/zh_CN/index.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "学校教师主页明列的实验室与团队名称，仅取两个机构对应领域，不推断学位点设置",
+      "excerptSha256": "73396e7adb2f99177a9e9bbce16b8688029c1a9d97fa3c8cf2e6b8cc75514ac7",
+      "sha256": "6e81a1a58af750198c6f04cdadd0f615da6488beeba768a9a2dbbd45831c8ae4",
+      "facts": [],
+      "previousIntro": "BCMR2026 网络空间安全全国第 18（B+ 档）；本次未核到该校在软科 2025 中国最好学科排名（0839）前 20 的名次，BCSR 名次待核实。该校网络空间安全的具体承载学院与国家级平台名称本次未取得可溯源的官方表述，故本条不作断言。"
+    },
+    {
+      "code": "0839",
+      "id": "hnu",
+      "name": "湖南大学",
+      "evidenceFile": "docs/evidence/university-strengths-0839-20261226.json",
+      "sourceUrl": "https://postdoctor.hnu.edu.cn/ldzjs1/wlkjaq.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "网络空间安全博士后流动站列出的特色领域",
+      "excerptSha256": "a1b54688a68c70dfcb38dca4de8701d60138318bf74ef996bd34035178c6b17f",
+      "sha256": "f363df19e8fcd5e149e891cbb94785c945c038d203a54f1836f96d95dfa310d9",
+      "facts": [
+        {
+          "kind": "disciplineRanking",
+          "year": 2025,
+          "rank": 34,
+          "sourceUrl": "https://jxcg.bit.edu.cn/docs/2026-07/d50ce874a6d546d189569df5cec4e1a8.pdf#page=3"
+        }
+      ],
+      "previousIntro": "BCMR2026 网络空间安全全国第 15（A 档），是本库轮播池 15 所中该榜名次最后的一所；BCSR2025 全国第 34、层次前 40%（证据库按前 15 口径未记录，名次取自软科 2025 榜单原文）。该学科主要依托信息科学与工程学院办学（学院名称沿用 0812 库记载，本次未联网复核）。"
+    },
+    {
+      "code": "0839",
+      "id": "scut",
+      "name": "华南理工大学",
+      "evidenceFile": "docs/evidence/university-strengths-0839-20261226.json",
+      "sourceUrl": "https://www2.scut.edu.cn/cs/p39840c45307/list.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "学院师资表中仅选网络空间安全团队成员列出的研究方向",
+      "excerptSha256": "08e14022df20e5be7b40793ac9a1ca6a56079c263921bc50906b45f0a0fc8b39",
+      "sha256": "196c4c9443b767b079cb294315c789b034ca95bea00fb36a5deb3b2b4847786a",
+      "facts": [],
+      "previousIntro": "BCMR2026 网络空间安全全国第 17（B+ 档）；本次未核到该校在软科 2025 中国最好学科排名（0839）前 20 的名次，BCSR 名次待核实。学校 2016 年设立网络空间安全一级学科博士点，该学科由计算机科学与工程学院承载（www2.scut.edu.cn/cs，已核实），学院建有广东省计算智能与网络空间信息重点实验室、广东省计算机网络重点实验室等省部级平台。"
+    },
+    {
+      "code": "0839",
+      "id": "tongji",
+      "name": "同济大学",
+      "evidenceFile": "docs/evidence/university-strengths-0839-20261226.json",
+      "sourceUrl": "https://cs.tongji.edu.cn/info/1065/3495.htm",
+      "originalCheckedAt": "2026-12-26",
+      "scope": "学院师资页网安专业导师所列方向，仅摘录直接涉及网安的两项",
+      "excerptSha256": "b86471028d85887ae7c146eb1291c49de0e38d3d8d151492b5a279a3810e983b",
+      "sha256": "20ff9021286d4338be74a0e266a610a92376144858d29978675c1257d934e455",
+      "facts": [],
+      "previousIntro": "BCMR2026 网络空间安全全国第 16（B+ 档），是本轮 rev.2 放宽名次线到 20 并新增 B+ 门槛后入选的院校之一；本次未核到该校在软科 2025 中国最好学科排名（0839）前 20 的名次，BCSR 名次待核实。网络空间安全学科依托计算机科学与技术学院办学（cs.tongji.edu.cn，已核实），该院设有国家互联网信息办公室、教育部共建的「网络空间国际治理研究基地」（同济）。"
+    }
+  ]
+}

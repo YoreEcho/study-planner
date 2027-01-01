@@ -321,6 +321,8 @@ export const onlineCheckFrontier = (): Promise<OnlineState> => invokeTyped<Onlin
 export const onlineCheckAppUpdate = (): Promise<OnlineState> => invokeTyped<OnlineState>('online:checkAppUpdate')
 export const onlineDownloadAppUpdate = (): Promise<OnlineState> =>
   invokeTyped<OnlineState>('online:downloadAppUpdate')
+export const onlineCancelAppUpdate = (): Promise<OnlineState> =>
+  invokeTyped<OnlineState>('online:cancelAppUpdate')
 export const onlineInstallAppUpdate = (): Promise<OnlineState> =>
   invokeTyped<OnlineState>('online:installAppUpdate')
 export function onOnlineUpdated(callback: (state: OnlineState) => void): () => void {
@@ -343,7 +345,7 @@ export const appSetAutoLaunch = (enabled: boolean): Promise<boolean> =>
 export const appConsumeInstallDonateFlag = (): Promise<boolean> =>
   invokeTyped<boolean>('app:consumeInstallDonateFlag')
 
-// ===== V3 · 窗口控制 win:*（4 个；自绘标题栏用）=====
+// ===== V3 · 窗口控制 win:*（5 个；标题栏和窗口可见性）=====
 
 /** 最小化主窗口 */
 export const winMinimize = (): Promise<void> => invokeTyped<void>('win:minimize')
@@ -353,6 +355,12 @@ export const winToggleMaximize = (): Promise<boolean> => invokeTyped<boolean>('w
 
 /** 关闭主窗口（走 close→托盘逻辑；绝不等价于退出应用） */
 export const winClose = (): Promise<void> => invokeTyped<void>('win:close')
+
+/** 查询主窗口是否显示且未最小化 */
+export const winIsVisible = (): Promise<boolean> => invokeTyped<boolean>('win:isVisible')
+export function onWindowVisibilityChanged(callback: (visible: boolean) => void): () => void {
+  return api().on('win:visibilityChanged', value => callback(value === true))
+}
 
 /** 查询当前最大化状态（初始同步用） */
 export const winIsMaximized = (): Promise<boolean> => invokeTyped<boolean>('win:isMaximized')

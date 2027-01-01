@@ -83,6 +83,7 @@ export function readImageSize (buf: Buffer): { width: number; height: number } |
 /** 重建结果 */
 export interface GridResult {
   table: string[][] | null
+  spans?: [number,number,number][]
   debug: {
     wordsIn: number
     vLines: number[]
@@ -99,7 +100,7 @@ export interface GridResult {
  * @param words OCR 词元（含 bbox）
  * @param imgBuf 图片原始字节（边框检测需要像素；非 PNG 返回 null 走回落）
  */
-export function rebuildTimetableGrid (words: TesseractWord[], imgBuf: Buffer): GridResult {
+export function rebuildTimetableGrid (words: TesseractWord[], imgBuf: Buffer, detected?: import('./gridBorders').BorderGrid): GridResult {
   const toks: Token[] = words
     .filter((w) => w.text.trim() !== '' && Number.isFinite(w.bbox?.x0))
     .map((w) => ({
@@ -114,9 +115,8 @@ export function rebuildTimetableGrid (words: TesseractWord[], imgBuf: Buffer): G
   if (toks.length === 0) return { table: null, debug: base }
 
   // ① 边框 → 行列边界
-  const img = decodePngGray(imgBuf)
-  if (!img) return { table: null, debug: base }
-  const borders = detectBorders(img)
+  const img = detected ? null : decodePngGray(imgBuf)
+  const borders = detected ?? (img && detectBorders(img))
   if (!borders) return { table: null, debug: base }
   const { vLines } = borders
   const masterRows = pickMasterRows(borders)
@@ -272,6 +272,7 @@ export function rebuildTimetableGrid (words: TesseractWord[], imgBuf: Buffer): G
     }
   }
   const table: string[][] = [headerRow]
+  const boundaries: number[] = []
   for (let r = 0; r + 1 < masterRows.length; r++) {
     if (r === headerRowIdx) continue
     const y0 = masterRows[r]!
@@ -345,11 +346,28 @@ export function rebuildTimetableGrid (words: TesseractWord[], imgBuf: Buffer): G
     if (line.every((c) => c === '')) continue
     // ★ 宽度归一：cells 已是等长，但保留显式补齐以防后续改动破坏对齐
     while (line.length < colCount) line.push('')
+    boundaries.push(y0)
     table.push(line.slice(0, colCount))
   }
 
+  // A possible two-row merge needs both outer borders, the middle rule
+  // present in all adjacent columns and a completely empty continuation.
+  const spans: [number,number,number][] = []
+  const has = (col:number, y:number) => borders.hLinesPerCol[col]?.some(n=>Math.abs(n-y)<=3)
+  for (let i=0;i+1<boundaries.length;i++) {
+    const top = boundaries[i]!, middle = boundaries[i+1]!
+    const idx = masterRows.indexOf(top)
+    if (masterRows[idx+1] !== middle) continue
+    const bottom = masterRows[idx+2]!
+    for (let col=1;col<colCount;col++) {
+      if (!colWeekday[col] || !table[i+1]?.[col] || table[i+2]?.[col]) continue
+      if (has(col,top) && has(col,bottom) && !has(col,middle) && has(col-1,middle) &&
+          (col === colCount-1 || has(col+1,middle))) spans.push([i+1,col,2])
+    }
+  }
   return {
     table,
+    ...(spans.length ? {spans} : {}),
     debug: {
       wordsIn: toks.length,
       vLines,

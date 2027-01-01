@@ -123,6 +123,7 @@ async function main() {
   const collected = {}
   for (const sourceId of Object.keys(config.sources)) collected[sourceId] = {}
   const failedRequests = []
+  const attemptedCodes = new Set()
   let okRequests = 0
   let collectedEntries = 0
 
@@ -137,6 +138,7 @@ async function main() {
       if (!sourceForCode?.enabled) continue
       if (requestsForSource > 0) await sleep(sourceDef.request.requestGapMs)
       requestsForSource += 1
+      attemptedCodes.add(code)
       const label = `${sourceId}/${code}`
       try {
         const urlOptions = {
@@ -200,7 +202,13 @@ async function main() {
     throw new Error(`未从成功请求的数据源获得任何在 ${config.maxAgeDays} 天时效窗口内、可关联到已启用专业的条目（成功请求 ${okRequests} 个、失败 ${failedRequests.length} 个，解析后可用共 ${collectedEntries} 条）；保留当前数据并中止`)
   }
 
+  // 成功请求即使结果为空也会落到 collected。缺键才表示该来源未成功。
+  const failedCodes = new Set([...attemptedCodes].filter(code =>
+    !Object.values(collected).some(byCode => Object.hasOwn(byCode, code))
+  ))
+  if (failedCodes.size) console.warn('[frontier-daily] 保留全部来源失败专业的上批动态', [...failedCodes])
   const merge = daily.mergeRollingUpdates(previousItems, incoming, {
+    failedCodes,
     edition,
     retentionDays: config.retentionDays
   })
