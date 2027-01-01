@@ -11,7 +11,7 @@ afterEach(() => { for (const d of roots.splice(0)) fs.rmSync(d,{recursive:true,f
 const sha = (b: Buffer) => createHash('sha256').update(b).digest('hex')
 const map = (tail: string) => gzipSync(JSON.stringify({version:'2',files:[{name:'file', offset:0, sizes:[6,3],checksums:['A'.repeat(24),tail.repeat(24)]}]}))
 async function run(mode: string) {
-  const home = fs.mkdtempSync(path.join(os.tmpdir(),'delta-'))
+  const home = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(),'delta-')))
   roots.push(home)
   const dir = path.join(home,'updates')
   fs.mkdirSync(dir)

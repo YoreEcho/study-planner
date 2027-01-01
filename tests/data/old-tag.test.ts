@@ -1,5 +1,5 @@
 import { it,expect } from 'vitest'
-import { mkdtempSync,writeFileSync } from 'node:fs'
+import { mkdtempSync,writeFileSync,realpathSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createHash } from 'node:crypto'
@@ -11,7 +11,7 @@ const sha=(v:string)=>createHash('sha256').update(v).digest('hex')
 const name='study-planner-setup-5.13.1.exe',repo='https://github.com/YoreEcho/study-planner/releases'
 const url=repo+'/download/v5.13.1/'+name
 async function run(mode:string){
- const home=mkdtempSync(join(tmpdir(),'verified-'))
+ const home=realpathSync.native(mkdtempSync(join(tmpdir(),'verified-')))
  writeFileSync(join(home,name),mode==='tamper'?'bad':'old')
  const a={name,size:3,browser_download_url:url,digest:'sha256:'+sha('old')}
  const map={name:name+'.blockmap',size:3,browser_download_url:url+'.blockmap',digest:'sha256:'+sha('idx')}
