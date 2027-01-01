@@ -1,0 +1,29 @@
+    static int Main(string[] args) {
+        if(args.Length>0){ Console.ReadLine(); return int.Parse(args[0]); }
+        foreach(int status in new[]{0,19}){
+            var info=new ProcessStartInfo(Process.GetCurrentProcess().MainModule.FileName,status.ToString()){
+                UseShellExecute=false,RedirectStandardInput=true,CreateNoWindow=true
+            };
+            using(var spawned=Process.Start(info)){
+                int actual=Observe(new[]{spawned.Id.ToString()},spawned);
+                Console.WriteLine("exit {0}, decision {1}",status,actual);
+                if(actual!=(status==0?0:3))return 41;
+            }
+        }
+        if(!MatchesProduct("5.90.1","5.90.1") || !MatchesProduct("5.90.1.0","5.90.1"))return 42;
+        foreach(var bad in new[]{"5.90.1.1","5.90.10.0","5.90.1.00","5.90.1-beta","05.90.1","5.90.1.0+extra","5.90.1.0.0","5.90.1.0\n"})
+            if(MatchesProduct(bad,"5.90.1"))return 43;
+        return 0;
+    }
+    static int Observe(string[] args, Process spawned){
+        try{
+            // OPEN
+            spawned.StandardInput.WriteLine("exit");
+            spawned.Dispose();
+            Console.SetIn(new StringReader("COMMIT\n"));
+            // COMMIT
+            return 0;
+        }
+        }catch(Exception e){Console.Error.WriteLine(e);return 41;}
+    }
+}

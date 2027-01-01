@@ -92,7 +92,9 @@ describe('QA · 多专业院校库 · 目录兜底与数据对账', () => {
     for (const entry of CATALOG.disciplines) {
       expect(entry.library).toBe(`universities-${entry.code}.json`)
     }
-    const pending = CATALOG.disciplines.filter((d) => !EVIDENCE_BY_CODE.has(d.code))
+    const pilots = new Set(['0803', '0805', '0809', '0835', '1405']) // 单独核验 pilot-libraries.test.ts
+    const pending = CATALOG.disciplines.filter((d) => !EVIDENCE_BY_CODE.has(d.code) && !pilots.has(d.code))
+    expect(pending).toHaveLength(42)
     expect(pending.length).toBeGreaterThan(0)
     for (const entry of pending) {
       expect(fs.existsSync(path.resolve(PUBLIC_DIR, entry.library))).toBe(false)

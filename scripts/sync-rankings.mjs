@@ -3,8 +3,8 @@
  * 软科三榜年度数据同步 · 离线 dry-run 脚本
  *
  * 用法（node 路径固定为本机那一份，`npm run` 在本机不可用）：
- *   "C:/Users/32573/.workbuddy/binaries/node/versions/22.22.2-6/node.exe" scripts/sync-rankings.mjs
- *   "C:/Users/32573/.workbuddy/binaries/node/versions/22.22.2-6/node.exe" scripts/sync-rankings.mjs --write
+ *   node scripts/sync-rankings.mjs
+ *   node scripts/sync-rankings.mjs --write
  *   "...node.exe" scripts/sync-rankings.mjs --bcsr-year=2026        # BCSR 2026 换榜 dry-run
  *   "...node.exe" scripts/sync-rankings.mjs --bcsr-year=2026 --write --force
  *
@@ -223,6 +223,7 @@ function report(code, oldD, newSchools, meta) {
 async function main() {
   const sync = await loadSyncModule()
   const raw = JSON.parse(fs.readFileSync(DATA_FILE, 'utf-8'))
+  const schoolTiers = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'school-tiers.json'), 'utf8'))
 
   console.log('软科三榜年度数据同步 · ' + (WRITE ? '★ 写入模式（会改数据文件）' : 'dry-run 模式（不写数据文件）'))
   console.log(`数据文件：${path.relative(ROOT, DATA_FILE)}`)
@@ -334,7 +335,12 @@ async function main() {
 
     const input = {
       code: ep.code,
-      selection: { phase1Cutoff: cutoff },
+      selection: {
+        phase1Cutoff: cutoff,
+        phase1Cap: oldD?.selection?.phase1Cap,
+        poolOrder: oldD?.selection?.poolOrder ?? oldD?.selection?.phase1?.schools?.map(s => s.school)
+      },
+      fourthRoundLevels: oldD?.fourthRoundLevels,
       bcmr: { list: bcmrT },
       bcsr: { list: bcsrT },
       gras: { chinaMainlandOrder: grasT }
@@ -342,7 +348,7 @@ async function main() {
 
     let newSchools
     try {
-      newSchools = sync.computePhase1(input, raw.program101)
+      newSchools = sync.computePhase1(input, raw.program101, schoolTiers)
     } catch (e) {
       errors.push(`${ep.code} computePhase1：${e.message}`)
       console.log(`[${ep.code}] computePhase1 失败：${e.message}`)

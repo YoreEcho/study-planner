@@ -1,0 +1,13 @@
+{
+  "name": "uni-image-cropper",
+  "productName": "院校图片裁切工具",
+  "version": "4.1.0",
+  "private": true,
+  "description": "独立于主应用「学习计划助手」的院校校徽 / 背景图裁切工具。运行时零第三方依赖（复用 study-planner 自带的 Electron）；纯手动裁切，不联网、不跑 AI。",
+  "main": "main.js",
+  "scripts": {
+    "test": "node --test test/*.mjs",
+    "check": "node --check main.js && node --check preload.js && node --check renderer.js && node --check lib/cropMath.js && node --check lib/saveTarget.js && node --check lib/autoCrop.js"
+  },
+  "license": "MIT"
+}

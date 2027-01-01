@@ -666,85 +666,51 @@ for (const li of el.uniList.children) {
 
   // ------------------------------------------------------------ 预览
 
-  /** 把当前裁切渲染到一张离屏 canvas，返回 dataURL */
-  function renderCropToDataURL(w, h, fill, mime, quality) {
-    const cv = document.createElement('canvas')
-    cv.width = w
-    cv.height = h
-    const c2 = cv.getContext('2d')
-    if (fill) {
-      c2.fillStyle = fill
-      c2.fillRect(0, 0, w, h)
+  // 预览直接绘制在可见画布上。编码仅在用户保存时发生。
+  function paintPreview(container, canvas, fill, source) {
+    const setState = value => {
+      if (container.dataset.pv !== value) container.dataset.pv = value
     }
-    c2.imageSmoothingEnabled = true
-    c2.imageSmoothingQuality = 'high'
-    const c = state.crop
-    c2.drawImage(state.bitmap, c.x, c.y, c.w, c.h, 0, 0, w, h)
-    return cv.toDataURL(mime, quality)
-  }
-
-  /**
-   * 预览容器三态：empty / ready / error。
-   * - empty：没有图（启动时、或换院校后尚无图）→ 隐藏 <img>，只显示设计过的占位图形；
-   * - ready：有真实裁切结果 → 显示 <img>；
-   * - error：有 src 但解码/加载失败 → 同样回落到占位，并让占位文案说明失败原因，
-   *          绝不把浏览器的破图图标和裸露 alt 文本丢给用户。
-   * 只操作 data-pv 与 src 属性，不参与任何裁切/保存逻辑。
-   */
-  function setPreviewState(node, next, img) {
-    if (!node) return
-    const prev = node.dataset.pv
-    if (prev === next) return
-    node.dataset.pv = next
-    if (next !== 'ready' && img) {
-      // 清空 src：否则换院校 / 换图后仍会显示上一张的残留画面
-      img.removeAttribute('src')
+    if (!state.bitmap) {
+      setState('empty')
+      return
+    }
+    const { width, height } = canvas
+    try {
+      const context = canvas.getContext('2d')
+      if (fill) {
+        context.fillStyle = fill
+        context.fillRect(0, 0, width, height)
+      } else {
+        context.clearRect(0, 0, width, height)
+      }
+      context.imageSmoothingEnabled = true
+      context.imageSmoothingQuality = 'high'
+      if (source) {
+        context.drawImage(source, 0, 0, width, height)
+      } else {
+        const c = state.crop
+        context.drawImage(state.bitmap, c.x, c.y, c.w, c.h, 0, 0, width, height)
+      }
+      setState('ready')
+    } catch (error) {
+      setState('error')
+      console.warn('预览绘制失败', error)
     }
   }
-
-  /** 三处预览共用的错误回落：有 src 才可能 error，空态不算错 */
-  function wirePreviewError(img, node) {
-    if (!img || !node) return
-    img.addEventListener('error', () => {
-      if (img.getAttribute('src')) setPreviewState(node, 'error', img)
-    })
-    img.addEventListener('load', () => {
-      if (img.getAttribute('src')) setPreviewState(node, 'ready', null)
-    })
-  }
-  wirePreviewError(el.plateBigImg, el.plateBig)
-  wirePreviewError(el.plateSmallImg, el.plateSmall)
-  wirePreviewError(el.heroImg, el.heroPreview)
 
   function updatePreviews() {
-    const has = !!state.bitmap
-
-    // ① 圆形预览（校徽）—— 无图时统一回落到占位，不能留一个空 <img>
-    setPreviewState(el.plateBig, has ? 'ready' : 'empty', el.plateBigImg)
-    setPreviewState(el.plateSmall, has ? 'ready' : 'empty', el.plateSmallImg)
-    // ② 实际效果预览（背景）
-    setPreviewState(el.heroPreview, has ? 'ready' : 'empty', el.heroImg)
-
+    paintPreview(el.plateBig, el.plateBigImg)
+    const plate = el.plateBig.dataset.pv === 'ready' ? el.plateBigImg : null
+    paintPreview(el.plateSmall, el.plateSmallImg, null, plate)
+    paintPreview(el.heroPreview, el.heroImg, '#fff')
     if (el.pvNote) {
-      el.pvNote.dataset.tone = has ? 'ready' : 'empty'
-      el.pvNote.textContent = has
-        ? `已载入：${state.srcName || '当前图片'} · 导出仍为 512×512 方形 PNG（保留透明通道，不铺底）`
+      const tone = state.bitmap ? 'ready' : 'empty'
+      if (el.pvNote.dataset.tone !== tone) el.pvNote.dataset.tone = tone
+      const note = state.bitmap
+        ? '已载入：' + (state.srcName || '当前图片') + ' · 导出仍为 512×512 方形 PNG（保留透明通道，不铺底）'
         : '未载入图片 · 选中院校后点「选择图片…」，或把图片拖进中间画布'
-    }
-
-    if (!has) return
-
-    {
-      const url = renderCropToDataURL(256, 256, null, 'image/png')
-      if (el.plateBigImg.getAttribute('src') !== url) {
-        el.plateBigImg.src = url
-        el.plateSmallImg.src = url
-      }
-    }
-
-    {
-      const url = renderCropToDataURL(1180, 268, '#fff', 'image/jpeg', 0.85)
-      if (el.heroImg.getAttribute('src') !== url) el.heroImg.src = url
+      if (el.pvNote.textContent !== note) el.pvNote.textContent = note
     }
   }
 
@@ -1018,9 +984,9 @@ if (file.type && !file.type.startsWith('image/')) {
     el.btnPick.title = hasUni ? '' : '请先在左侧选择院校'
     // 无图时禁用「重置裁切框」
     el.btnReset.disabled = !hasImg
-    el.btnSave.disabled = !(hasImg && hasUni)
+    el.btnSave.disabled = saving || !(hasImg && hasUni)
     // 禁用必须给出原因：只把按钮调淡说明不了「为什么点不动」
-    const reason = !hasUni ? '先在左侧选一所院校' : !hasImg ? '载入一张图片后即可保存' : ''
+    const reason = saving ? '正在保存图片…' : !hasUni ? '先在左侧选一所院校' : !hasImg ? '载入一张图片后即可保存' : ''
     el.btnSave.title = reason
     if (el.saveReason) {
       el.saveReason.textContent = reason
@@ -1139,14 +1105,55 @@ const isCurrent = i === current
     }
   }
 
+  // A missing JPEG callback must not leave Save disabled indefinitely.
+  // Both paths encode the same captured pixels. Only the winner reaches IPC.
+  function encodeSnapshot(cv, o) {
+    if (o.mime !== 'image/jpeg') {
+      return new Promise(resolve => cv.toBlob(resolve, o.mime, o.quality))
+    }
+    return new Promise((resolve, reject) => {
+      let settled = false
+      const finish = (blob, error) => {
+        if (settled) return
+        settled = true
+        clearTimeout(retry)
+        clearTimeout(deadline)
+        if (error) reject(error)
+        else resolve(blob)
+      }
+      const deadline = setTimeout(() => finish(null, new Error('JPEG 编码超时，请重试')), 6000)
+      const retry = setTimeout(async () => {
+        if (settled || typeof OffscreenCanvas !== 'function') return
+        try {
+          const copy = new OffscreenCanvas(cv.width, cv.height)
+          copy.getContext('2d').drawImage(cv, 0, 0)
+          const blob = await copy.convertToBlob({ type: o.mime, quality: o.quality })
+          if (blob.type === o.mime && blob.size > 0) finish(blob)
+        } catch (error) {
+          // The original encoder can still complete before the deadline.
+          if (!settled) console.warn('JPEG 备用编码失败', error)
+        }
+      }, 1200)
+      try {
+        cv.toBlob(blob => finish(blob), o.mime, o.quality)
+      } catch (error) {
+        finish(null, error)
+      }
+    })
+  }
+
+  let saving = false
   async function save() {
-    if (!state.bitmap || !state.selectedId) return
-    const kind = state.kind
+    if (saving || !state.bitmap || !state.selectedId) return
+    // 编码期间允许切换院校，保存目标始终以点击时的选择为准。
+    const { selectedId: id, kind } = state
+    const seq = kind === 'photo' ? Number(el.photoSeq && el.photoSeq.value) || null : null
     const o = OUT[kind]
+    saving = true
     el.btnSave.disabled = true
-    setMsg('正在导出…')
 
     try {
+      setMsg('正在导出…')
       const cv = document.createElement('canvas')
       cv.width = o.w
       cv.height = o.h
@@ -1161,13 +1168,11 @@ const isCurrent = i === current
       const c = state.crop
       c2.drawImage(state.bitmap, c.x, c.y, c.w, c.h, 0, 0, o.w, o.h)
 
-      const blob = await new Promise((r) => cv.toBlob(r, o.mime, o.quality))
+      const blob = await encodeSnapshot(cv, o)
       if (!blob) throw new Error('编码失败')
       const data = await blob.arrayBuffer()
 
-      // 背景支持同一院校多张：带上序号（校徽为单张，不带序号）
-      const seq = kind === 'photo' ? Number(el.photoSeq && el.photoSeq.value) || null : null
-      const res = await api.saveCrop({ id: state.selectedId, kind, ext: o.ext, seq, data })
+      const res = await api.saveCrop({ id, kind, ext: o.ext, seq, data })
       setMsg(
         `已保存 ${res.fileName}（${(res.bytes / 1024).toFixed(1)} KB）→ 回到主应用点「重新读取图片」即可生效；` +
           (kind === 'photo' ? '同一院校多张背景可用「刷新背景」逐张切换' : ''),
@@ -1178,6 +1183,7 @@ const isCurrent = i === current
       setMsg('保存失败：' + e.message, 'err')
       console.error(e)
     } finally {
+      saving = false
       updateSaveEnabled()
     }
   }

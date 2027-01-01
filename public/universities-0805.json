@@ -1,0 +1,2849 @@
+{
+  "version": "2026.12-0805 r12",
+  "updatedAt": "2026-12-30",
+  "libRevision": "12",
+  "revision": "首批试点，名单及排除依据见 docs/v6-pilot-candidates.json。r2 按校方公开资料补齐优势方向，证据范围见 docs/v6-pilot-strengths.json。 r3 逐页核对本专业试点优势方向，变更见 docs/v6-pilot-page-review.json。\n【2026-12-29 英文校名】按校方英文官网核验 2 条现有校名并补录来源。\n【2026-12-29 英文校名官网页复核】核对 21 条现有校名并补录直连来源。\n【2026-12-29 英文校名原文复核】通过校方官方正文补核 1 条。\n【2026-12-29 英文校名补核】校方文档核验 1 条。\n【2026-12-29 P2 字段证据】登记校色待核实。\n【2026-12-29 第四轮原表复查】登记档位、公开范围或不适用理由。\n【2026-12-30 增强字段】按校方学科资料补充专业简介。复核主色来源，保留原配色。\n【2026-12-30 品牌色来源】核实 16 条学校视觉识别色来源说明。\n【2026-12-30 品牌色来源复核】核实 7 条学校视觉识别色来源说明。",
+  "source": {
+    "discipline": "https://gaokao.eol.cn/daxue/zixun/201712/t20171228_1577197.shtml",
+    "qs": "",
+    "ruanke": "https://www.shanghairanking.cn/rankings/bcsr/2026/0805"
+  },
+  "rotation": {
+    "poolSize": 25,
+    "libraryOnly": 0,
+    "excluded": [],
+    "fallbackBrand": "#2e5aac"
+  },
+  "displayRules": {
+    "primaryRanking": "ruanke",
+    "qsBadgeThreshold": 300,
+    "ruankeSource": "bcsr",
+    "ruankeColumnLabel": "软科 2026"
+  },
+  "discipline": {
+    "code": "0805",
+    "name": "材料科学与工程",
+    "majorName": "材料科学与工程"
+  },
+  "scope": {
+    "statement": "试点库，收录软科 2026 中国最好学科排名首页中已匹配既有身份资料的非军队院校。未核实的专业信息留空。"
+  },
+  "fieldDirections": [
+    {
+      "id": "0805-1",
+      "index": 1,
+      "name": "太阳能与储能材料",
+      "desc": "研究材料结构如何影响光电转换和能量存储。",
+      "sourceLabel": "斯坦福大学材料科学与工程系",
+      "url": "https://mse.stanford.edu/research-impact/research-overview"
+    },
+    {
+      "id": "0805-2",
+      "index": 2,
+      "name": "生物材料与界面",
+      "desc": "研究材料表面与细胞、组织之间的相互作用。",
+      "sourceLabel": "斯坦福大学材料科学与工程系",
+      "url": "https://mse.stanford.edu/research-impact/research-overview"
+    },
+    {
+      "id": "0805-3",
+      "index": 3,
+      "name": "材料合成与制造",
+      "desc": "通过改变合成路径与加工条件调控材料微观结构。",
+      "sourceLabel": "斯坦福大学材料科学与工程系",
+      "url": "https://mse.stanford.edu/research-impact/research-overview"
+    }
+  ],
+  "universities": [
+    {
+      "id": "nwpu",
+      "name": "西北工业大学",
+      "enName": "Northwestern Polytechnical University",
+      "location": "陕西·西安",
+      "motto": "公诚勇毅",
+      "mottoEn": "Loyalty, Integrity, Courage, Perseverance",
+      "brand": {
+        "primary": "#0053A3",
+        "secondary": "#022548",
+        "tint": "#E0EBF5",
+        "deep": "#00305E"
+      },
+      "colorSource": "《西北工业大学章程》列出校旗采用学校标准色，原文列 C100 M70。应用 HEX 来源为既有标识取色，属于近似值。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.nwpu.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "A",
+      "ruanke": {
+        "rank": 1,
+        "percentile": "前3%",
+        "year": 2026
+      },
+      "intro": "西北工业大学设有与凝固技术、超高温结构复合材料相关的科研平台。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "凝固技术",
+        "超高温结构复合材料"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2703号，学校标识码 4161010699，西北工业大学，所在地西安市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2703号，学校标识码 4161010699，西北工业大学，所在地西安市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.nwpu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://xxgk.nwpu.edu.cn/info/1051/1951.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.nwpu.edu.cn/EnglishNew/AboutNPU/MessagefromthePresident.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0805",
+          "note": "软科 2026 中国最好学科排名 0805"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://cailiao.nwpu.edu.cn/xyjj/xygk.htm",
+          "checkedAt": "2026-12-29",
+          "note": "从材料学院概况所列凝固技术全国重点实验室、超高温结构复合材料国家级实验室名称提取。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=45",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0805，原表第 45 页，10699 西北工业大学，A 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.nwpu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://cailiao.nwpu.edu.cn/xyjj/xygk.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。从材料学院概况所列凝固技术全国重点实验室、超高温结构复合材料国家级实验室名称提取。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://xxgk.nwpu.edu.cn/info/1051/1951.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "ustb",
+      "name": "北京科技大学",
+      "enName": "University of Science and Technology Beijing",
+      "location": "北京",
+      "motto": "求实鼎新",
+      "mottoEn": "Seeking Truth and Promoting Innovation",
+      "brand": {
+        "primary": "#004DCC",
+        "secondary": "#A10000",
+        "tint": "#E3ECFB",
+        "deep": "#00308A"
+      },
+      "colorSource": "北京科技大学视觉形象识别系统管理办法第八条列出科技蓝（CMYK 100/70/20/0）、钢铁红（10/100/100/30）和金属灰（0/0/0/30）。应用 RGB 为近似值。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.ustb.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "A",
+      "ruanke": {
+        "rank": 2,
+        "percentile": "前3%",
+        "year": 2026
+      },
+      "intro": "北京科技大学在材料科学与工程领域，部分团队研究高温合金、特种层状复合材料。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "高温合金",
+        "特种层状复合材料"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第8号，学校标识码 4111010008，北京科技大学，所在地北京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第8号，学校标识码 4111010008，北京科技大学，所在地北京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.ustb.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.ustb.edu.cn/xxgk/dxzc/5648.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.ustb.edu.cn/About.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0805",
+          "note": "软科 2026 中国最好学科排名 0805"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://adma.ustb.edu.cn/kytd/xjzbjgjsyjs/d943c5ca04354d6b94a1502522d5e97e.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《研究所简介-先进制备加工技术研究所-新材料技术研究院2024》校方列出的研究机构或团队方向，仅代表相关团队。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=45",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0805，原表第 45 页，10008 北京科技大学，A 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.ustb.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://adma.ustb.edu.cn/kytd/xjzbjgjsyjs/d943c5ca04354d6b94a1502522d5e97e.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。校方列出的研究机构或团队方向，仅代表相关团队。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://vi.ustb.edu.cn/wzgg/be0275b2d9814d7e938316558c84deae.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "sjtu",
+      "name": "上海交通大学",
+      "enName": "Shanghai Jiao Tong University",
+      "location": "上海",
+      "motto": "饮水思源，爱国荣校",
+      "mottoEn": "Gratitude to Origins, Patriotism to Prosper Alma Mater",
+      "brand": {
+        "primary": "#C8161E",
+        "secondary": "#003B71",
+        "tint": "#F8E3E4",
+        "deep": "#740D11"
+      },
+      "colorSource": "上海交通大学视觉识别系统管理办法第七条列出红色（CMYK 20/100/100/0）。应用红色是现有显示取值。",
+      "colorCalibrated": true,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.sjtu.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "A",
+      "ruanke": {
+        "rank": 3,
+        "percentile": "前3%",
+        "year": 2026
+      },
+      "intro": "上海交通大学在材料科学与工程领域，科研机构涉及电子材料与技术、智能化焊接与精密制造。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "电子材料与技术",
+        "智能化焊接与精密制造"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第686号，学校标识码 4131010248，上海交通大学，所在地上海市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第686号，学校标识码 4131010248，上海交通大学，所在地上海市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.sjtu.edu.cn/resource/upload/202507/20250722_102005_957.pdf#page=2",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://gk.sjtu.edu.cn/Assets/userfiles/sys_eb538c1c-65ff-4e82-8e6a-a1ef01127fed/files/20201110/20201110211001934.pdf#page=5",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.sjtu.edu.cn/about-us",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0805",
+          "note": "软科 2026 中国最好学科排名 0805"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://smse.sjtu.edu.cn/about/organization",
+          "checkedAt": "2026-12-29",
+          "note": "《机构设置 - 上海交通大学材料科学与工程学院》从学院公布的研究机构名称提取。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=45",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0805，原表第 45 页，10248 上海交通大学，A 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.sjtu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://smse.sjtu.edu.cn/about/organization",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。从学院公布的研究机构名称提取。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://vi.sjtu.edu.cn/index.php/articles/bulletin/16",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "whut",
+      "name": "武汉理工大学",
+      "enName": "Wuhan University of Technology",
+      "location": "湖北·武汉",
+      "motto": "厚德博学，追求卓越",
+      "mottoEn": "Sound in Morality, Broad in Learning and Pursuing Excellence",
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "武汉理工大学视觉识别规范列出的主色为绀青蓝（CMYK 100/72/0/6），辅色为谷黄（0/27/79/0）。应用目前使用默认配色。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.whut.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "A+",
+      "ruanke": {
+        "rank": 4,
+        "percentile": "前3%",
+        "year": 2026
+      },
+      "intro": "武汉理工大学的材料科学与工程博士后流动站介绍提到信息功能材料、储能材料与器件。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "信息功能材料",
+        "储能材料与器件"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1736号，学校标识码 4142010497，武汉理工大学，所在地武汉市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1736号，学校标识码 4142010497，武汉理工大学，所在地武汉市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.whut.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.whut.edu.cn/xuexiaogaikuang/xxjj/",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "http://english.whut.edu.cn/pw",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文校长寄语写明 motto（厚德博学，追求卓越）"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0805",
+          "note": "软科 2026 中国最好学科排名 0805"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://www.whut.edu.cn/rencaizhaopin/bsh/202504/t20250415_1380894.shtml",
+          "checkedAt": "2026-12-29",
+          "note": "《武汉理工大学材料学院 2025 年度博士后招聘公告（一）》仅代表公告中列明的研究方向。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=45",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0805，原表第 45 页，10497 武汉理工大学，A+ 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "http://english.whut.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.whut.edu.cn/rencaizhaopin/bsh/202504/t20250415_1380894.shtml",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。仅代表公告中列明的研究方向。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "http://dzb.whut.edu.cn/cyxz/201908/P020190827598170830963.pdf",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "tsinghua",
+      "name": "清华大学",
+      "enName": "Tsinghua University",
+      "location": "北京",
+      "motto": "自强不息，厚德载物",
+      "mottoEn": "Self-discipline and Social Commitment",
+      "brand": {
+        "primary": "#660874",
+        "secondary": "#D93379",
+        "tint": "#EDE1EE",
+        "deep": "#3B0543"
+      },
+      "colorSource": "《清华大学章程》规定校色为紫色和白色。应用当前紫色的具体数值待按视觉规范核对。",
+      "colorCalibrated": true,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.tsinghua.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "A+",
+      "ruanke": {
+        "rank": 5,
+        "percentile": "前3%",
+        "year": 2026
+      },
+      "intro": "清华大学的材料科学与工程学科资料提到材料微结构及表征、计算材料科学及工程仿真。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "材料微结构及表征",
+        "计算材料科学及工程仿真"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第3号，学校标识码 4111010003，清华大学，所在地北京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第3号，学校标识码 4111010003，清华大学，所在地北京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.tsinghua.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://xsg.tsinghua.edu.cn/info/1005/1175.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://www.tsinghua.edu.cn/en/About/General_Information.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0805",
+          "note": "软科 2026 中国最好学科排名 0805"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://www.mse.tsinghua.edu.cn/info/1006/1004.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《学院简介-清华大学材料学院》节选校方公开的相关学科或院系方向。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=45",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0805，原表第 45 页，10003 清华大学，A+ 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.tsinghua.edu.cn/en/",
+          "checkedAt": "2026-12-29",
+          "note": "校方英文官网核对正式英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.mse.tsinghua.edu.cn/info/1006/1004.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。节选校方公开的相关学科或院系方向。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.tsinghua.edu.cn/info/1181/51525.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "hit",
+      "name": "哈尔滨工业大学",
+      "enName": "Harbin Institute of Technology",
+      "location": "黑龙江·哈尔滨（另有威海、深圳校区）",
+      "motto": "规格严格，功夫到家",
+      "mottoEn": "Being strict in qualifications for graduates; making every endeavor in educating students.",
+      "brand": {
+        "primary": "#005375",
+        "secondary": "#022B3C",
+        "tint": "#E0EAEE",
+        "deep": "#003044"
+      },
+      "colorSource": "哈尔滨工业大学视觉识别手册 A-4-01 列出哈工大蓝 RGB 0/83/117、网页色值 #005375，校本部日常用色与应用主色一致。",
+      "colorCalibrated": true,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.hit.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "A",
+      "ruanke": {
+        "rank": 6,
+        "percentile": "前3%",
+        "year": 2026
+      },
+      "intro": "哈尔滨工业大学的材料科学与工程学科资料提到智能热加工技术与装备、先进功能材料与器件。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "智能热加工技术与装备",
+        "先进功能材料与器件"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第604号，学校标识码 4123010213，哈尔滨工业大学，所在地哈尔滨市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第604号，学校标识码 4123010213，哈尔滨工业大学，所在地哈尔滨市。 校区信息另见 https://computing.hit.edu.cn/11440/list.htm"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.hit.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://xxgk.hit.edu.cn/_upload/article/files/26/b0/aaf6d58f4c5d8d2dee465d117e04/860ec0df-dd3e-4694-adad-cf91a1ea5109.pdf#page=25",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.hit.edu.cn/11938/list.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0805",
+          "note": "软科 2026 中国最好学科排名 0805"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://mse.hit.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "《哈尔滨工业大学-材料科学与工程学院》节选校方公开的相关学科或院系方向。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=45",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0805，原表第 45 页，10213 哈尔滨工业大学，A 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.hit.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://mse.hit.edu.cn/",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。节选校方公开的相关学科或院系方向。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://zri.hit.edu.cn/_upload/article/files/98/51/0533957a4593ace7556731065e61/375a362f-fbc3-4fc2-ba9e-2a62ab40d890.pdf",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "zju",
+      "name": "浙江大学",
+      "enName": "Zhejiang University",
+      "location": "浙江·杭州",
+      "motto": "求是创新",
+      "mottoEn": "Seeking Truth, Pursuing Innovation",
+      "brand": {
+        "primary": "#003F88",
+        "secondary": "#B01F24",
+        "tint": "#E0E8F1",
+        "deep": "#00254F"
+      },
+      "colorSource": "浙江大学英文官网列出求是蓝 #003F88 和创新红 #B01F24。应用主色采用求是蓝。仅核对主色来源，其余界面配色未经校方确认。",
+      "colorCalibrated": true,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.zju.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "A",
+      "ruanke": {
+        "rank": 7,
+        "percentile": "前3%",
+        "year": 2026
+      },
+      "intro": "浙江大学的材料科学与工程学科资料提到生物医用材料、材料模拟与计算。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "生物医用材料",
+        "材料模拟与计算"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第928号，学校标识码 4133010335，浙江大学，所在地杭州市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第928号，学校标识码 4133010335，浙江大学，所在地杭州市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.zju.edu.cn/_upload/article/files/61/d0/004235af4bc4a6871686da300c7b/72e78896-c70d-4c9c-a622-dd5d73059244.pdf#page=2",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.zju.edu.cn/xx1/listm.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://www.zju.edu.cn/english/mission_vision/list.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0805",
+          "note": "软科 2026 中国最好学科排名 0805"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://zdzsc.zju.edu.cn/2023/0623/c87372a2775202/page.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《材料科学与工程》节选校方公开的相关学科或院系方向。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=45",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0805，原表第 45 页，10335 浙江大学，A 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.zju.edu.cn/english/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://zdzsc.zju.edu.cn/2023/0623/c87372a2775202/page.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。节选校方公开的相关学科或院系方向。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.zju.edu.cn/english/mission_vision/list.htm",
+          "checkedAt": "2026-12-30",
+          "note": "只核实来源说明和主色映射，四色整体仍待核。"
+        }
+      }
+    },
+    {
+      "id": "xjtu",
+      "name": "西安交通大学",
+      "enName": "Xi'an Jiaotong University",
+      "location": "西安",
+      "motto": "精勤求学，敦笃励志，果毅力行，忠恕任事",
+      "mottoEn": "Study assiduously, resolve to succeed, act decisively, and manage affairs with magnanimity.",
+      "brand": {
+        "primary": "#C8161E",
+        "secondary": "#004E97",
+        "tint": "#F8E3E4",
+        "deep": "#7A0D12"
+      },
+      "colorSource": "学校视觉识别系统《色彩规范》列出红、蓝、灰三种校徽标准色，依据场景选用。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.xjtu.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "A-",
+      "ruanke": {
+        "rank": 8,
+        "percentile": "前7%",
+        "year": 2026
+      },
+      "intro": "西安交通大学的材料科学与工程学科资料提到先进金属结构材料、高性能功能材料。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "先进金属结构材料",
+        "高性能功能材料"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2702号，学校标识码 4161010698，西安交通大学，所在地西安市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2702号，学校标识码 4161010698，西安交通大学，所在地西安市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.xjtu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://xxgk.xjtu.edu.cn/info/1079/7057.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.xjtu.edu.cn/2026-03/25/c_1105002.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0805",
+          "note": "软科 2026 中国最好学科排名 0805"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://mse.xjtu.edu.cn/xygk1/xyjj.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《学院简介-西安交通大学材料科学与工程学院》节选校方公开的相关学科或院系方向。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=45",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0805，原表第 45 页，10698 西安交通大学，A- 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.xjtu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://mse.xjtu.edu.cn/xygk1/xyjj.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。节选校方公开的相关学科或院系方向。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://vi.xjtu.edu.cn/jcbf/scgf.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "scu",
+      "name": "四川大学",
+      "enName": "Sichuan University",
+      "location": "四川·成都",
+      "motto": "海纳百川，有容乃大",
+      "mottoEn": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "四川大学“川大标识”页列出锦绣红和优雅灰为学校标准色，校旗用色另有规范。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.scu.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "A-",
+      "ruanke": {
+        "rank": 9,
+        "percentile": "前7%",
+        "year": 2026
+      },
+      "intro": "四川大学的材料科学与工程学科资料提到稀土钒钛功能新材料、功能晶体材料与铁电压电材料。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "稀土钒钛功能新材料",
+        "功能晶体材料与铁电压电材料"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2376号，学校标识码 4151010610，四川大学，所在地成都市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2376号，学校标识码 4151010610，四川大学，所在地成都市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.scu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0808 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.scu.edu.cn/old/xxgknew/cdbs/xx.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "officially_absent",
+          "sourceUrl": "http://en.scu.edu.cn/About_SCU.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文 About SCU 页未见英文文字校训"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0805",
+          "note": "软科 2026 中国最好学科排名 0805"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://mse.scu.edu.cn/info/1011/7422.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《四川大学材料科学与工程学院2026年接收推荐免试攻读研究生预报名通知-材料科学与工程学院》节选校方公开的相关学科或院系方向。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=45",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0805，原表第 45 页，10610 四川大学，A- 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://international.scu.edu.cn/About_Us/What_We_Do/International_Cooperation.htm",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://mse.scu.edu.cn/info/1011/7422.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。节选校方公开的相关学科或院系方向。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.scu.edu.cn/xxgk/cdbs.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "beihang",
+      "name": "北京航空航天大学",
+      "enName": "Beihang University",
+      "location": "北京",
+      "motto": "德才兼备，知行合一",
+      "mottoEn": "Integrate Virtue with Brilliance and Combine Knowledge with Practice",
+      "brand": {
+        "primary": "#0060A8",
+        "secondary": "#022B4A",
+        "tint": "#E0ECF5",
+        "deep": "#003861"
+      },
+      "colorSource": "《北京航空航天大学章程》载校徽基础色调为北航蓝（CMYK 100/60/0/0）。应用 HEX 为近似值。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.buaa.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "A+",
+      "ruanke": {
+        "rank": 10,
+        "percentile": "前7%",
+        "year": 2026
+      },
+      "intro": "北京航空航天大学的材料科学与工程招生资料提到高温结构材料与涂层技术、增材制造材料技术。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "高温结构材料与涂层技术",
+        "增材制造材料技术"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第6号，学校标识码 4111010006，北京航空航天大学，所在地北京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第6号，学校标识码 4111010006，北京航空航天大学，所在地北京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.buaa.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://buaa.edu.cn/info/1005/1003.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://ev.buaa.edu.cn/About/University_Motto___Spirit.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0805",
+          "note": "软科 2026 中国最好学科排名 0805"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://is.buaa.edu.cn/Doctoral-Program-Major-List-of-2026-Beihang.pdf#page=3",
+          "checkedAt": "2026-12-29",
+          "note": "《北京航空航天大学 2026 博士招生专业目录》材料科学与工程方向。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=45",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0805，原表第 45 页，10006 北京航空航天大学，A+ 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://ev.buaa.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://is.buaa.edu.cn/Doctoral-Program-Major-List-of-2026-Beihang.pdf#page=3",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。材料科学与工程方向。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://news.buaa.edu.cn/info/1010/56580.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "hust",
+      "name": "华中科技大学",
+      "enName": "Huazhong University of Science and Technology",
+      "location": "湖北·武汉",
+      "motto": "明德厚学，求是创新",
+      "mottoEn": "Virtue, Erudition, Truth, and Innovation",
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "学校新闻网介绍视觉标识规范升级，明确学校标准色为华科红和华科蓝。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.hust.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "ruanke": {
+        "rank": 11,
+        "percentile": "前7%",
+        "year": 2026
+      },
+      "intro": "华中科技大学的材料科学与工程学科资料提到先进能源关键材料与系统集成、低维纳米材料与器件。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "先进能源关键材料与系统集成",
+        "低维纳米材料与器件"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1729号，学校标识码 4142010487，华中科技大学，所在地武汉市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1729号，学校标识码 4142010487，华中科技大学，所在地武汉市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.hust.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://hust.edu.cn/xxgk/xxzc.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://english.hust.edu.cn/info/1105/4544.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站写明 university motto（明德厚学，求是创新）"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0805",
+          "note": "软科 2026 中国最好学科排名 0805"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://mat.hust.edu.cn/info/1175/1384.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《〖奋进中的华中大〗材料学院：携手奋进 共建一流》节选校方公开的相关学科或院系方向。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=45",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0805，原表第 45 页，10487 华中科技大学，B+ 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://english.hust.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://mat.hust.edu.cn/info/1175/1384.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。节选校方公开的相关学科或院系方向。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://news.hust.edu.cn/info/1002/54091.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "scut",
+      "name": "华南理工大学",
+      "enName": "South China University of Technology",
+      "location": "广东·广州",
+      "motto": "博学慎思，明辨笃行",
+      "mottoEn": "Study Extensively, Reflect Carefully, Discriminate Clearly, Practice Earnestly",
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.scut.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "A-",
+      "ruanke": {
+        "rank": 12,
+        "percentile": "前7%",
+        "year": 2026
+      },
+      "intro": "华南理工大学的材料科学与工程学科资料提到有机发光和光伏材料、高性能弹性体材料。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "有机发光和光伏材料",
+        "高性能弹性体材料"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2013号，学校标识码 4144010561，华南理工大学，所在地广州市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2013号，学校标识码 4144010561，华南理工大学，所在地广州市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.scut.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.scut.edu.cn/new/9018/list.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://www2.scut.edu.cn/jtxy_en/6477/list.htm",
+          "checkedAt": "2026-12-23",
+          "note": "校方英文学院页写明 Committed to SCUT motto（博学慎思，明辨笃行）"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0805",
+          "note": "软科 2026 中国最好学科排名 0805"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://www2.scut.edu.cn/materials/2024/1128/c24330a569266/page.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《材聚天下英才，料定辉煌未来 华南理工大学材料科学与工程学院诚邀全球优秀学者加盟》节选校方公开的相关学科或院系方向。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=45",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0805，原表第 45 页，10561 华南理工大学，A- 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.scut.edu.cn/en/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www2.scut.edu.cn/materials/2024/1128/c24330a569266/page.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。节选校方公开的相关学科或院系方向。"
+        }
+      }
+    },
+    {
+      "id": "tju",
+      "name": "天津大学",
+      "enName": "Tianjin University",
+      "location": "天津",
+      "motto": "实事求是",
+      "mottoEn": "Seeking Truth from Facts",
+      "brand": {
+        "primary": "#1B3A6B",
+        "secondary": "#0D1B30",
+        "tint": "#E4E7ED",
+        "deep": "#10223E"
+      },
+      "colorSource": "天津大学“天大标识”页面列出校色北洋蓝，并规定校旗使用该色。应用蓝色为现有近似值。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.tju.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "A-",
+      "ruanke": {
+        "rank": 13,
+        "percentile": "前7%",
+        "year": 2026
+      },
+      "intro": "天津大学的材料科学与工程学科资料提到先进结构材料与智能制造、能源新材料与器件。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "先进结构材料与智能制造",
+        "能源新材料与器件"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第94号，学校标识码 4112010056，天津大学，所在地天津市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第94号，学校标识码 4112010056，天津大学，所在地天津市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.tju.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.tju.edu.cn/info/1110/1567.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.tju.edu.cn/About_TJU1/Visit.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0805",
+          "note": "软科 2026 中国最好学科排名 0805"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://tju.edu.cn/info/1044/1245.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《材料科学与工程学院-天津大学》节选校方公开的相关学科或院系方向。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=45",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0805，原表第 45 页，10056 天津大学，A- 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.tju.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://tju.edu.cn/info/1044/1245.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。节选校方公开的相关学科或院系方向。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.tju.edu.cn/tdgk/tdbs.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "csu",
+      "name": "中南大学",
+      "enName": "Central South University",
+      "location": "湖南·长沙",
+      "motto": "知行合一，经世致用",
+      "mottoEn": "Seeking Truth, Pursuing Innovation, Integrating Knowledge and Action",
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "学校官网《标准色》介绍中南大学标准蓝色。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校英文官网",
+          "url": "https://en.csu.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "A-",
+      "ruanke": {
+        "rank": 14,
+        "percentile": "前7%",
+        "year": 2026
+      },
+      "intro": "中南大学在材料科学与工程领域，相关教师的研究方向包括难熔金属材料、硬质合金。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "难熔金属材料",
+        "硬质合金"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1865号，学校标识码 4143010533，中南大学，所在地长沙市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1865号，学校标识码 4143010533，中南大学，所在地长沙市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://en.csu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.csu.edu.cn/info/1236/9967.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://xysm.csu.edu.cn/info/1226/8969.htm",
+          "checkedAt": "2026-12-23",
+          "note": "校方英文学院页引述中南大学校训「知行合一，经世致用」"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0805",
+          "note": "软科 2026 中国最好学科排名 0805"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://pmri.csu.edu.cn/szdw/bshgz/hzds.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《中南大学粉末冶金研究院合作导师》按材料科学与工程导师表中多位导师方向节选。外部读取校方原文，本机连接异常。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=45",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0805，原表第 45 页，10533 中南大学，A- 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.csu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "外部读取校方官方正文，核对英文校名；本机直连状态未独立测定。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://pmri.csu.edu.cn/szdw/bshgz/hzds.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。按材料科学与工程导师表中多位导师方向节选。外部读取校方原文，本机连接异常。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.csu.edu.cn/info/1420/8073.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "bit",
+      "name": "北京理工大学",
+      "enName": "Beijing Institute of Technology",
+      "location": "北京",
+      "motto": "德以明理，学以精工",
+      "mottoEn": "Take virtue as the principle, learn to be good at industry",
+      "brand": {
+        "primary": "#00713C",
+        "secondary": "#023C20",
+        "tint": "#E0EEE8",
+        "deep": "#004223"
+      },
+      "colorSource": "《北京理工大学章程》规定校徽以绿色为主，辅助色为墨绿色和褐色。应用所用 HEX 为近似配色。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.bit.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "A-",
+      "ruanke": {
+        "rank": 15,
+        "percentile": "前7%",
+        "year": 2026
+      },
+      "intro": "北京理工大学的材料科学与工程培养方案提到含能材料、功能高分子与阻燃材料。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "含能材料",
+        "功能高分子与阻燃材料"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第7号，学校标识码 4111010007，北京理工大学，所在地北京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第7号，学校标识码 4111010007，北京理工大学，所在地北京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.bit.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.bit.edu.cn/xww/lgxb21/a107117.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://english.bit.edu.cn/2024-05/29/c_969216.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文 Overview 页写明 Its motto（德以明理，学以精工；旧版译法 virtue to approach truth, knowledge to be profound）"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0805",
+          "note": "软科 2026 中国最好学科排名 0805"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://grd.bit.edu.cn/docs/2023-08/4b8dd5897a8b405a88f633070828f125.pdf#page=90",
+          "checkedAt": "2026-12-29",
+          "note": "《北京理工大学 2023 版学术型研究生培养方案》节选校方公开的相关学科或院系方向。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=45",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0805，原表第 45 页，10007 北京理工大学，A- 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://english.bit.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://grd.bit.edu.cn/docs/2023-08/4b8dd5897a8b405a88f633070828f125.pdf#page=90",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。节选校方公开的相关学科或院系方向。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://bit.edu.cn/xww/ztbd/qswznxqztwz/dxzc",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "fudan",
+      "name": "复旦大学",
+      "enName": "Fudan University",
+      "location": "上海",
+      "motto": "博学而笃志，切问而近思",
+      "mottoEn": "Rich in knowledge and tenacious of purposes, inquiring with earnestness and reflecting with self-practice",
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "复旦章程列明标识系统主要色彩为复旦蓝（RGB 14/65/156）和复旦红（RGB 204/26/26）。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.fudan.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "ruanke": {
+        "rank": 16,
+        "percentile": "前7%",
+        "year": 2026
+      },
+      "intro": "复旦大学的材料科学与工程博士后流动站介绍提到功能聚合物材料及应用、先进光电与储能材料。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "功能聚合物材料及应用",
+        "先进光电与储能材料"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第684号，学校标识码 4131010246，复旦大学，所在地上海市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第684号，学校标识码 4131010246，复旦大学，所在地上海市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.fudan.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0812 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.fudan.edu.cn/2019/0505/c831a96311/page.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://www.fudan.edu.cn/en/2019/0403/c374a95563/page.psp",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文 Fudan Vision 写明拉丁文校训 scientia et studium, quaestio et cogitatio 及其英文释义"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0805",
+          "note": "软科 2026 中国最好学科排名 0805"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://hr.fudan.edu.cn/b6/1b/c4825a767515/page.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《材料科学与工程博士后流动站（Materials Science and Engineering）》节选校方公开的相关学科或院系方向。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=45",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0805，原表第 45 页，10246 复旦大学，B+ 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.fudan.edu.cn/en/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://hr.fudan.edu.cn/b6/1b/c4825a767515/page.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。节选校方公开的相关学科或院系方向。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://fudan.edu.cn/452/list.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "ustc",
+      "name": "中国科学技术大学",
+      "enName": "University of Science and Technology of China",
+      "location": "安徽·合肥",
+      "motto": "红专并进，理实交融",
+      "mottoEn": "Being patriotic and professional while integrating theory with practice",
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "2023 年修订章程第七十八条规定校徽以深蓝色为主色调。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.ustc.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "A-",
+      "ruanke": {
+        "rank": 17,
+        "percentile": "前7%",
+        "year": 2026
+      },
+      "intro": "中国科学技术大学的材料科学与工程培养方案提到新型人工晶体材料、材料先进表征。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "新型人工晶体材料",
+        "材料先进表征"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1040号，学校标识码 4134010358，中国科学技术大学，所在地合肥市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1040号，学校标识码 4134010358，中国科学技术大学，所在地合肥市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.ustc.edu.cn/index/lxwm.htm",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0810 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://djyszw.ustc.edu.cn/info/1070/6833.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.ustc.edu.cn/info/1007/4241.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站引述校训「红专并进，理实交融」"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0805",
+          "note": "软科 2026 中国最好学科排名 0805"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://gradschool.ustc.edu.cn/static/upload/article/ueditor/9043a259f80c4aab8781c4945a508490.pdf#page=1",
+          "checkedAt": "2026-12-29",
+          "note": "《材料科学与工程学科培养方案》节选校方公开的相关学科或院系方向。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=45",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0805，原表第 45 页，10358 中国科学技术大学，A- 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.ustc.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://gradschool.ustc.edu.cn/static/upload/article/ueditor/9043a259f80c4aab8781c4945a508490.pdf#page=1",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。节选校方公开的相关学科或院系方向。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://fc.ustc.edu.cn/2024/1014/c14597a656795/pagem.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "sdu",
+      "name": "山东大学",
+      "enName": "Shandong University",
+      "location": "山东·济南",
+      "motto": "学无止境，气有浩然",
+      "mottoEn": "Noble in spirit, endless in knowledge",
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "山东大学新闻网校标说明列出山大红的印刷标准值 CMYK 26/100/100/28，适用范围为校标。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.sdu.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "ruanke": {
+        "rank": 18,
+        "percentile": "前12%",
+        "year": 2026
+      },
+      "intro": "山东大学在材料科学与工程领域，科研机构涉及塑性成形与模具技术、液态金属及铸造技术。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "塑性成形与模具技术",
+        "液态金属及铸造技术"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1375号，学校标识码 4137010422，山东大学，所在地济南市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1375号，学校标识码 4137010422，山东大学，所在地济南市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.sdu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.sdu.edu.cn/sdgk/sdzc.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://www.en.sdu.edu.cn/About_SDU/Introduction.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0805",
+          "note": "软科 2026 中国最好学科排名 0805"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://www.cmse.sdu.edu.cn/xygk1/jgsz.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《机构设置-山东大学材料科学与工程学院》从学院公布的研究机构名称提取。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=45",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0805，原表第 45 页，10422 山东大学，B+ 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.en.sdu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.cmse.sdu.edu.cn/xygk1/jgsz.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。从学院公布的研究机构名称提取。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://view.sdu.edu.cn/info/1018/170846.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "pku",
+      "name": "北京大学",
+      "enName": "Peking University",
+      "location": "北京",
+      "motto": null,
+      "mottoEn": null,
+      "schoolCulture": "校风：爱国、进步、民主、科学；学风：勤奋、严谨、求实、创新",
+      "brand": {
+        "primary": "#94070A",
+        "secondary": "#3B0405",
+        "tint": "#F2E1E2",
+        "deep": "#560406"
+      },
+      "colorSource": "北京大学视觉识别手册同时列有网页用 #94070A 与 RGB 139/0/18。应用主色对应网页用值，两种媒介值分别记录。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.pku.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": null,
+      "ruanke": {
+        "rank": 21,
+        "percentile": "前12%",
+        "year": 2026
+      },
+      "intro": "北京大学的材料科学与工程招生资料提到新能源材料、光电子材料。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "新能源材料",
+        "光电子材料"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1号，学校标识码 4111010001，北京大学，所在地北京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1号，学校标识码 4111010001，北京大学，所在地北京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.pku.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0810 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "officially_absent",
+          "sourceUrl": "https://www.xsg.pku.edu.cn/details/1563.html",
+          "checkedAt": "2026-12-27",
+          "note": "北大校史馆区分校风、学风和校训，明确北京大学实无校训。"
+        },
+        "mottoEn": {
+          "state": "officially_absent",
+          "sourceUrl": "https://www.xsg.pku.edu.cn/details/1563.html",
+          "checkedAt": "2026-12-23",
+          "note": "北京大学校史馆《北大校训》明确北大无正式校训，英文站亦无"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0805",
+          "note": "软科 2026 中国最好学科排名 0805"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://www.isd.pku.edu.cn/cn/detail.php?id=866",
+          "checkedAt": "2026-12-29",
+          "note": "《北京大学材料科学与工程学院2027年来华留学研究生招生说明》节选校方公开的相关学科或院系方向。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=45",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0805，原表第 45–46 页未单列该校档位，不推断参评情况。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://english.pku.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "校方英文官网核对正式英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.isd.pku.edu.cn/cn/detail.php?id=866",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。节选校方公开的相关学科或院系方向。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://vim.pku.edu.cn/cjwt",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "nju",
+      "name": "南京大学",
+      "enName": "Nanjing University",
+      "location": "江苏·南京",
+      "motto": "诚朴雄伟，励学敦行",
+      "mottoEn": "Sincerity with Aspiration, Perseverance with Integrity",
+      "brand": {
+        "primary": "#4D0099",
+        "secondary": "#3380FF",
+        "tint": "#EDE4F5",
+        "deep": "#2E005C"
+      },
+      "colorSource": "南京大学党委宣传部视觉形象规范列出标准紫（CMYK 50/100/0/40）和辅助蓝（80/50/0/0）。应用 RGB 是近似取值。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.nju.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "ruanke": {
+        "rank": 23,
+        "percentile": "前12%",
+        "year": 2026
+      },
+      "intro": "南京大学的材料科学与工程培养方案提到超构功能材料与器件、储能材料与系统。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "超构功能材料与器件",
+        "储能材料与系统"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第753号，学校标识码 4132010284，南京大学，所在地南京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第753号，学校标识码 4132010284，南京大学，所在地南京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.nju.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0810 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://dawww.nju.edu.cn/info/3061/69001.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://www.nju.edu.cn/en/About/University_Motto_Spirit.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0805",
+          "note": "软科 2026 中国最好学科排名 0805"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://eng.nju.edu.cn/f5/89/c4993a849289/pagem.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《南京大学材料科学与工程硕士培养方案》按学位点重点建设领域节选。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=45",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0805，原表第 45 页，10284 南京大学，B+ 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.nju.edu.cn/en/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://eng.nju.edu.cn/f5/89/c4993a849289/pagem.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。按学位点重点建设领域节选。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://xcb.nju.edu.cn/__local/D/50/1E/041DD489FEF3C68ECC170F8AE4C_13B5824E_255A0.pdf",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "njust",
+      "name": "南京理工大学",
+      "enName": "Nanjing University of Science and Technology",
+      "location": "江苏·南京",
+      "motto": "进德修业，志道鼎新",
+      "mottoEn": "Unity, Dedication, Truth and Innovation",
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "南京理工大学视觉识别手册 A2-1 列出标准紫 #990099（RGB 153/0/153）。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "本科招生信息网",
+          "url": "https://zsb.njust.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "B",
+      "ruanke": {
+        "rank": 24,
+        "percentile": "前12%",
+        "year": 2026
+      },
+      "intro": "南京理工大学的材料科学与工程科研团队介绍提到材料复合与加工技术、材料性能与使用效能评价技术。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "材料复合与加工技术",
+        "材料性能与使用效能评价技术"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第757号，学校标识码 4132010288，南京理工大学，所在地南京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第757号，学校标识码 4132010288，南京理工大学，所在地南京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://zsb.njust.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://zsb.njust.edu.cn/NanLiGongZSB/detail?id=1278",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://english.njust.edu.cn/_t21/main.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官网原文作 Innovationn（多一个 n），已校正拼写笔误"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0805",
+          "note": "软科 2026 中国最好学科排名 0805"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://teacher.njust.edu.cn/clgc/cg/list.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《材料科学与工程学院/格莱特研究院》节选校方公开的相关学科或院系方向。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=45",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0805，原表第 45 页，10288 南京理工大学，B 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://sie.njust.edu.cn/_upload/article/files/fc/6e/d13397d246e2a289f386b6c26c05/e6acb7a9-b74f-4bd8-a468-aa9ff465da2c.pdf#page=2",
+          "checkedAt": "2026-12-29",
+          "note": "外部核读校方发布的 PDF 原文；本机直连状态未独立测定。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://teacher.njust.edu.cn/clgc/cg/list.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。节选校方公开的相关学科或院系方向。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://zs.njust.edu.cn/_upload/article/files/3b/d8/07e54d3a46048e73bc3f7ffbe7f7/86336d12-b0c5-4301-9bed-e7bff1c77d1d.pdf#page=9",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "seu",
+      "name": "东南大学",
+      "enName": "Southeast University",
+      "location": "江苏·南京",
+      "motto": "止于至善",
+      "mottoEn": "Strive for Perfection",
+      "brand": {
+        "primary": "#4D7C2C",
+        "secondary": "#8A6D1F",
+        "tint": "#EAEFE6",
+        "deep": "#2D481A"
+      },
+      "colorSource": "东南大学视觉识别系统 A5-1 列出绿 #4C7D2C、黄 #FDD000 和黑 #231815。应用现用绿色属于近似值。",
+      "colorCalibrated": true,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.seu.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "B",
+      "ruanke": {
+        "rank": 25,
+        "percentile": "前12%",
+        "year": 2026
+      },
+      "intro": "东南大学的材料科学与工程学科资料提到高性能水泥基复合材料、纤维增强复合材料。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "高性能水泥基复合材料",
+        "纤维增强复合材料"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第755号，学校标识码 4132010286，东南大学，所在地南京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第755号，学校标识码 4132010286，东南大学，所在地南京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.seu.edu.cn/2/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.seu.edu.cn/p47320c47319/list.psp",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://cis.seu.edu.cn/hwenglish/2024/0629/c54341a495890/page.htm",
+          "checkedAt": "2026-12-23",
+          "note": "校方院系双语页对校训「止于至善」给出的 English meaning: Strive for Perfection"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0805",
+          "note": "软科 2026 中国最好学科排名 0805"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://zsb.seu.edu.cn/_upload/article/files/46/67/75253a98410d907190da3335bc85/d985d277-44c0-412c-8a27-8c66bc74cbfb.pdf#page=44",
+          "checkedAt": "2026-12-29",
+          "note": "《院系介绍 >> 材料科学与工程学院》节选校方公开的相关学科或院系方向。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=45",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0805，原表第 45 页，10286 东南大学，B 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.seu.edu.cn/english/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://zsb.seu.edu.cn/_upload/article/files/46/67/75253a98410d907190da3335bc85/d985d277-44c0-412c-8a27-8c66bc74cbfb.pdf#page=44",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。节选校方公开的相关学科或院系方向。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.seu.edu.cn/_upload/article/files/54/dc/75a765d84ecca0d15308200f26eb/c0724914-d5a9-4690-a505-d592c1c29fe0.pdf#page=1",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "neu",
+      "name": "东北大学",
+      "enName": "Northeastern University",
+      "location": "辽宁·沈阳",
+      "motto": "自强不息，知行合一",
+      "mottoEn": "Striving constantly for improvement; Behaving in conformity with truth",
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "章程第八十六条规定校识色为蓝色（C100 M70）。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.neu.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "A-",
+      "ruanke": {
+        "rank": 27,
+        "percentile": "前12%",
+        "year": 2026
+      },
+      "intro": "东北大学在材料科学与工程领域，部分团队研究电磁连铸理论与制备技术、材料电磁过程仿真与控制。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "电磁连铸理论与制备技术",
+        "材料电磁过程仿真与控制"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第425号，学校标识码 4121010145，东北大学，所在地沈阳市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第425号，学校标识码 4121010145，东北大学，所在地沈阳市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.neu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://neu.edu.cn/xygk/xxzc/dbdxzc.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://english.neu.edu.cn/About_NEU/University_Logo___University_Motto___University_.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方页写明现行校训为两句合并：Striving constantly for improvement + Behaving in conformity with truth"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0805",
+          "note": "软科 2026 中国最好学科排名 0805"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://kyy.neu.edu.cn/2025/0514/c7035a285711/page.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《材料电磁过程研究教育部重点实验室》校方列出的研究机构或团队方向，仅代表相关团队。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=45",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0805，原表第 45 页，10145 东北大学，A- 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://english.neu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://kyy.neu.edu.cn/2025/0514/c7035a285711/page.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。校方列出的研究机构或团队方向，仅代表相关团队。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.neu.edu.cn/xygk/xxzc/dbdxzc.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "bjut",
+      "name": "北京工业大学",
+      "enName": "Beijing University of Technology",
+      "location": "北京",
+      "motto": "不息为体，日新为道",
+      "mottoEn": "Persistent Striving the Principle, Pursuit of Innovation the Path",
+      "brand": {
+        "primary": "#00E6CC",
+        "secondary": "#00A18F",
+        "tint": "#E6FAF7",
+        "deep": "#008A7A"
+      },
+      "colorSource": "北京工业大学视觉识别官网将标准色命名为工大蓝，正文说明其应用依据印刷色定量。应用 HEX 与该标准的对应关系有待确认。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.bjut.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "ruanke": {
+        "rank": 28,
+        "percentile": "前12%",
+        "year": 2026
+      },
+      "intro": "北京工业大学的材料科学与工程学科资料提到锂离子电池高比能正极材料、全固态锂电池电解质。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "锂离子电池高比能正极材料",
+        "全固态锂电池电解质"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第5号，学校标识码 4111010005，北京工业大学，所在地北京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第5号，学校标识码 4111010005，北京工业大学，所在地北京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.bjut.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://xxgk.bjut.edu.cn/info/1008/1591.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://english.bjut.edu.cn/info/1067/8475.htm",
+          "checkedAt": "2026-12-23",
+          "note": "校长英文致辞中对校训「不息为体，日新为道」的官方表述"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0805",
+          "note": "软科 2026 中国最好学科排名 0805"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://clxy.bjut.edu.cn/xkjs/xkfx.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《学科方向-北京工业大学材料科学与工程学院》节选校方公开的相关学科或院系方向。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=45",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0805，原表第 45 页，10005 北京工业大学，B+ 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://english.bjut.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://clxy.bjut.edu.cn/xkjs/xkfx.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。节选校方公开的相关学科或院系方向。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.bjut.edu.cn/info/1084/4198.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "ysu",
+      "name": "燕山大学",
+      "enName": "Yanshan University",
+      "location": "河北·秦皇岛",
+      "motto": "厚德、博学、求是",
+      "mottoEn": "Valuing Virtue, Pursuing Knowledge, and Seeking Truth",
+      "brand": null,
+      "colorSource": "校档案馆《燕山大学校徽是怎样形成的？》说明校徽以蓝色为主色。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.ysu.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "ruanke": {
+        "rank": 29,
+        "percentile": "前12%",
+        "year": 2026
+      },
+      "intro": "燕山大学在材料科学与工程领域，招聘信息提到的方向包括高性能钢铁及合金材料、焊接及增材制造。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "高性能钢铁及合金材料",
+        "焊接及增材制造"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第172号，学校标识码 4113010216，燕山大学，所在地秦皇岛市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第172号，学校标识码 4113010216，燕山大学，所在地秦皇岛市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.ysu.edu.cn/index.htm",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.ysu.edu.cn/xxgk/xxzc1.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://english.ysu.edu.cn/info/1009/2919.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站引述燕山大学校训「厚德、博学、求是」"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0805",
+          "note": "软科 2026 中国最好学科排名 0805"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://www.ysu.edu.cn/info/5524/43958.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《材料学院2026-燕山大学》学院招聘表中金属材料系的研究方向。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=45",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0805，原表第 45 页，10216 燕山大学，B+ 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://english.ysu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.ysu.edu.cn/info/5524/43958.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。学院招聘表中金属材料系的研究方向。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://archives.ysu.edu.cn/info/1071/2148.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    }
+  ]
+}

@@ -10,3 +10,8 @@
  * 显示版本不可能分叉。**任何地方都不应再出现硬编码的版本字符串。**
  */
 declare const __APP_VERSION__: string
+
+declare module 'virtual:frontier-latest' {
+  const dataset: import('./types').FrontierUpdateDataset
+  export default dataset
+}

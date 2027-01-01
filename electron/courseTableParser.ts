@@ -1,3 +1,4 @@
+import { rowSpan } from './parser/rowSpans'
 /**
  * 课表结构化解析器（架构 §5.3）——纯核心模块，禁止 import electron
  * 表头探测（前 6 行）→ grid / list 两种布局分派 → 单元格拆解（课程/教室/教师/weeksRaw）→ 节次映射补时间
@@ -73,7 +74,7 @@ const CELL_LOCATION_RE = /(?:[\u4e00-\u9fa5]{1,6}[A-Za-z]?-?\d{2,4}(?:楼|室|�
 /** 教师模式：1-4 个中文 + 老师/教授/讲师（如"张老师""刘教授"），需整段相等 */
 const CELL_TEACHER_RE = /^[\u4e00-\u9fa5]{1,4}(?:老师|教授|讲师)$/
 /** 无数字地点模式：东操场/西体育馆/南区 等（仅对课程名之后的短段生效） */
-const CELL_LOCATION_WORD_RE = /^(?:[东西南北]区|[\u4e00-\u9fa5]{0,5}(?:操场|球场|田径场|游泳馆|图书馆|礼堂|报告厅|体育馆))$/
+const CELL_LOCATION_WORD_RE = /^(?:[东西南北]区|[\u4e00-\u9fa5]{0,5}(?:操场|球场|田径场|游泳馆|图书馆|礼堂|报告厅|体育馆|实验楼))$/
 
 /**
  * 单元格拆解：按换行/；/，/连续空格 分段 → 周次/课程名/教室/教师
@@ -113,7 +114,7 @@ export function splitCell(text: string): CellParts {
   for (const seg of segments) {
     // 周次段
     const weeks = WEEKS_RE.exec(seg)
-    if (weeks && weeks[1].length === seg.replace(/[(（）)\s]/g, '').length) {
+    if (weeks && (weeks[1] === seg || weeks[1].length === seg.replace(/[(（）)\s]/g, '').length)) {
       weeksRaw = weeksRaw ? `${weeksRaw} ${weeks[1]}` : weeks[1]
       continue
     }
@@ -165,6 +166,9 @@ export function splitCell(text: string): CellParts {
 }
 
 /** 从"1-2节 08:00-09:50"类首列文本提取节次起止与明文时间 */
+function normalizePeriod(s: string): string {
+  return s.replace(/^(?=\d{1,2}\s*(?:[-–—~～至到]\s*\d{1,2})?\s*节)/, '第')
+}
 function parsePeriodColumn(cell: string): { periodStart: number; periodEnd: number; explicitTime: { start: string; end: string } | null } {
   const pd = PERIOD_RE.exec(cell)
   const periodStart = pd ? Number(pd[1]) : 0
@@ -231,7 +235,7 @@ export function parseCourseTable(
 
   // grid 布局（教务系统风格：行=节次、列=星期）
   if (gridHeaderRow >= 0 && weekdayColMap) {
-    parseGrid(rows, gridHeaderRow, weekdayColMap, periodTimes, warnings).forEach((e) => {
+    parseGrid(rows, gridHeaderRow, weekdayColMap, periodTimes, warnings, /\.(png|jpe?g)$/i.test(_sourceFile)).forEach((e) => {
       e.createdAt = now
       e.updatedAt = now
       entries.push(e)
@@ -255,12 +259,32 @@ export function parseCourseTable(
 }
 
 /** grid 布局解析（不含 createdAt/updatedAt，由调用方补） */
+// Registration cards have a course code and class number on a separate line.
+// Never infer a missing course name or turn the tail of a broken week list into a range.
+function readRegistrationCell(cell: string, warnings: string[]): CellParts {
+  const lines = cell.split(/\n/).map(x => x.trim()).filter(Boolean)
+  const code = lines.findIndex(x => /^[\w.-]*\d[\w.-]*[\s_-]+\d+班$/.test(x))
+  if (code < 0) return splitCell(cell.replace(/([\u4e00-\u9fff]) +(?=[\u4e00-\u9fff])/g,'$1'))
+  const courseName = lines.slice(0,code).join(' ').replace(/([\u4e00-\u9fff])\s+(?=[\u4e00-\u9fff])/g,'$1')
+  const rest = lines.slice(code + 1)
+  const end = rest.findIndex(x => x.includes('周'))
+  const week = rest.slice(0,end+1).join('').replace(/\s/g,'')
+  const weeksRaw = WEEKS_RE.exec(week)?.[0] === week ? week : undefined
+  if (!weeksRaw) warnings.push('周次无法完整识别，请按原图核对 ' + (week || courseName))
+  const details = rest.slice(end+1).filter(x => !/[\[\]【】]/.test(x))
+  const place = details.findIndex(x => /校区|教学楼|待通知|教室|体育馆|操场/.test(x))
+  const location = place < 0 ? undefined : details.slice(place).join(' ')
+  const teacher = details.slice(0,place < 0 ? details.length : place).filter(x => /老师|教授|讲师/.test(x)).join('')
+  return { courseName, location, teacher: teacher || undefined, weeksRaw, raw: cell }
+}
+
 function parseGrid(
   rows: string[][],
   headerRowIdx: number,
   weekdayColMap: Map<number, Weekday>,
   periodTimes: PeriodMapping[],
-  warnings: string[]
+  warnings: string[],
+  image: boolean
 ): CourseEntry[] {
   const entries: CourseEntry[] = []
 
@@ -276,7 +300,7 @@ function parseGrid(
 
   for (let r = headerRowIdx + 1; r < rows.length; r++) {
     const row = rows[r].map((c) => String(c ?? ''))
-    const periodCell = (row[periodCol] ?? '').trim()
+    const periodCell = normalizePeriod((row[periodCol] ?? '').trim())
 
     let periodStart = 0
     let periodEnd = 0
@@ -288,7 +312,7 @@ function parseGrid(
       periodStart = parsed.periodStart
       periodEnd = parsed.periodEnd
       periodRaw = (PERIOD_RE.exec(periodCell) ?? [])[0] ?? periodCell
-      times = parsed.explicitTime ?? mapPeriodsToTimes(periodStart, periodEnd, periodTimes)
+      times = parsed.explicitTime ?? (image && /[:：;；.]|\d{3}/.test(periodCell) ? null : mapPeriodsToTimes(periodStart, periodEnd, periodTimes))
       if (!parsed.explicitTime && !times) {
         warnings.push(`第 ${r + 1} 行节次"${periodRaw}"无法映射时间（节次映射表未覆盖），请手动校对`)
       }
@@ -315,7 +339,7 @@ function parseGrid(
     for (const [colIdx, weekday] of weekdayColMap) {
       const cell = (row[colIdx] ?? '').trim()
       if (!cell) continue
-      const parts = splitCell(cell)
+      const parts = image ? readRegistrationCell(cell, warnings) : splitCell(cell)
       if (!parts.courseName && !parts.location && !parts.teacher) {
         // 空壳单元格（仅数字/符号）→ warning
         warnings.push(`第 ${r + 1} 行 ${weekdayName(weekday)} 单元格"${cell.slice(0, 20)}"未识别出课程，已跳过`)
@@ -325,7 +349,21 @@ function parseGrid(
         warnings.push(`第 ${r + 1} 行 ${weekdayName(weekday)} 单元格仅有教室无课程名，请手动校对`)
       }
       const start = times?.start ?? ''
-      const end = times?.end ?? ''
+      let end = times?.end ?? ''
+      const span = rowSpan(rows[r]!,colIdx)
+      if (span > 1) {
+        for (let n=1;n<span;n++) {
+          const next = rows[r+n]
+          const label = normalizePeriod((next?.[periodCol] ?? '').trim())
+          const slot = parsePeriodColumn(label)
+          const mapped = slot.explicitTime ?? mapPeriodsToTimes(slot.periodStart,slot.periodEnd,periodTimes)
+          if (!next || next[colIdx]?.trim() || !end || !mapped || mapped.start < end || mapped.end <= end) {
+            end = ''
+            break
+          }
+          end = mapped.end
+        }
+      }
       if (!start || !end) {
         warnings.push(`第 ${r + 1} 行 ${weekdayName(weekday)}"${parts.courseName}"缺起止时间，请手动校对`)
       }
@@ -389,7 +427,7 @@ function parseList(
       }
     }
     if ((!start || !end) && header.period >= 0) {
-      const periodCell = (row[header.period] ?? '').trim()
+      const periodCell = normalizePeriod((row[header.period] ?? '').trim())
       const pd = PERIOD_RE.exec(periodCell)
       if (pd) {
         const pStart = Number(pd[1])

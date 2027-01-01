@@ -301,6 +301,7 @@ export interface CropperPathInfo {
 
 /** electron/cropper.ts 启动裁切工具的结果 */
 export interface CropperLaunchResult {
+  notice?: string
   ok: boolean
   path: string | null
   source: CropperPathInfo['source']
@@ -1032,6 +1033,8 @@ export type DisciplineTier = 'core' | 'standard' | 'basic' | 'program101' | 'ext
 
 /** 单个专业（与 public/disciplines.json 的 disciplines[] 条目一一对应） */
 export interface Discipline {
+  /** 仅有部分排名和学科资料，需标明核验范围。 */
+  pilot?: boolean
   /** 一级学科代码，如 '0810' */
   code: string
   /** 一级学科名，如 '信息与通信工程' */

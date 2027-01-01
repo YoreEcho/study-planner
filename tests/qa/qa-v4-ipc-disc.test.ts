@@ -81,8 +81,10 @@ describe('QA-V4-ipc 冻结契约（V2 已冻结，禁止增删）', () => {
 })
 
 describe('QA-V4-ipc V3 可追加清单', () => {
-  it('V3_INVOKE_CHANNELS 现为 61 项（原 59 项 + V5.8 自定义拖动 beginDrag/endDrag 2）', () => {
-    expect(extractPreloadList('V3_INVOKE_CHANNELS')).toHaveLength(61)
+  it('V3_INVOKE_CHANNELS 现为 63 项（增加主窗口可见性查询）', () => {
+    expect(extractPreloadList('V3_INVOKE_CHANNELS')).toHaveLength(63)
+    expect(extractPreloadList('V3_INVOKE_CHANNELS')).toContain('win:isVisible')
+    expect(extractPreloadList('V3_INVOKE_CHANNELS')).toContain('online:cancelAppUpdate')
   })
 
   it('★ app:consumeInstallDonateFlag 在可追加清单里，且**不在**冻结的 INVOKE_CHANNELS 中（V4.27 打赏）', () => {
@@ -119,12 +121,13 @@ describe('QA-V4-ipc V3 可追加清单', () => {
     expect(mainSrc).toContain("handle('uni:listAllNames'")
   })
 
-  it('V3_EVENT_CHANNELS 现为 8 项（原 7 项 + 系统明暗 theme:changed）', () => {
+  it('V3_EVENT_CHANNELS 现为 9 项（含主窗口可见性通知）', () => {
     const list = extractPreloadList('V3_EVENT_CHANNELS')
-    expect(list).toHaveLength(8)
+    expect(list).toHaveLength(9)
     for (const ch of [
       'uni:updated',
       'win:maximizedChanged',
+      'win:visibilityChanged',
       'widget:refresh',
       'app:openSettings',
       'app:openHome',

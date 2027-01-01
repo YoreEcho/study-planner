@@ -1,0 +1,47 @@
+const test=require('node:test'), assert=require('node:assert/strict')
+const fs=require('node:fs'), path=require('node:path')
+const {config}=require('./shared-build.cjs')
+const {profile,route,checked}=require('../shared-policy.cjs')
+const root=path.resolve(__dirname,'..')
+const home=fs.mkdtempSync(path.join(root,'profile-'))
+const env={APPDATA:home,LOCALAPPDATA:home,TEMP:home,TMP:home}
+const args=['--user-data-dir='+path.join(home,'study-planner')]
+test('default remains dual, explicit candidate is dir only',()=>{
+ const normal=config()
+ assert.equal(normal.directories.output,'release')
+ assert(!normal.extraMetadata?.main)
+ assert.throws(()=>config('shared'))
+ const c=config('shared-test')
+ assert.deepEqual(c.win.target,['dir'])
+ assert.equal(c.extraMetadata.main,'shared-entry.cjs')
+ assert(!c.nsis&&!c.publish)
+ assert(c.extraResources.some(x=>x.to==='uni-image-cropper'))
+ assert(c.extraResources.some(x=>x.to==='tessdata'))
+})
+test('separate identities and reject sandbox bypass, duplicate or outside paths',()=>{
+ assert.equal(profile(root,env,args).tool,false)
+ const child=['--sp-standalone-cropper','--user-data-dir='+path.join(home,'cropper')]
+ assert.equal(profile(root,env,child).tool,true)
+ for(const a of [child.concat(args),args.concat('--no-sandbox'),args.concat('--sp-standalone-cropper'),args.concat('--sp-standalone-cropper=other.exe'),args.concat('--disable-web-security')])
+   assert.throws(()=>profile(root,env,a))
+ assert.throws(()=>profile(root,{...env,TMP:root},args))
+ assert.throws(()=>profile(path.dirname(root),env,args))
+})
+test('junctions and lookalike paths rejected',()=>{
+ const link=path.join(home,'junction')
+ fs.symlinkSync(path.join(home,'standalone'),link,'junction')
+ assert.throws(()=>checked(link))
+ assert.throws(()=>route(home+'-other',null,home))
+})
+test('approved standalone preference first, unknown exe blocked',()=>{
+ assert.equal(route(null,null,home),'shared')
+ assert.equal(route(null,home,home),'standalone')
+ assert.equal(route(home,'bad',home),'standalone')
+ assert.throws(()=>route('cmd.exe',home,home))
+})
+test('image output junction cannot escape',()=>{
+ const {checkStorage}=require('../shared-policy.cjs')
+ checkStorage(home)
+ fs.symlinkSync(path.join(home,'standalone'),path.join(home,'study-planner','uni-images'),'junction')
+ assert.throws(()=>checkStorage(home))
+})

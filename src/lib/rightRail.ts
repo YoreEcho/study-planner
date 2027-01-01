@@ -1,18 +1,3 @@
-/**
- * 右栏「单卡视图」滚轮切换的纯函数层（V4.17 E1）
- * ============================================================
- * 为什么从 App.tsx 抽出来：滚轮 handler 是**高频事件 + 多分支算术**（边界
- * 放行 / 累积 / 冷却 / 循环下标），原先只有源码正则护栏、没有运行时覆盖 —
- * 正则能证明「代码这么写」，证明不了「算术是对的」。抽成纯函数后：
- *   · 每个判据都能在 vitest（node 环境，无 DOM）里真跑真断言；
- *   · App.tsx 的 effect 只做「取 DOM → 调纯函数 → 写 ref/setState」的接线，
- *     行为与抽函数前逐字等价（见下方每个函数的「等价对照」注释）。
- *
- * ★ 本文件禁止 import 任何 DOM/React 类型 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
- *   保持纯 node 可测；调用方（App.tsx）负责把 HTMLElement 的 scrollTop 等
- *   数值传进来。
- */
-
 /** 右栏三卡的键（与 App.tsx activeCard / 三张卡的 DOM 顺序一致） */
 export type RightCardKey = 'focus' | 'countdown' | 'field'
 
@@ -25,9 +10,10 @@ export type RightCardKey = 'focus' | 'countdown' | 'field'
  */
 export const RIGHT_CARDS: readonly RightCardKey[] = ['focus', 'countdown', 'field']
 
-/** 滚轮切换阈值：同向 |deltaY| 累积 ≥ 40px 触发；切换后 350ms 内不再触发（防一 flick 连跳） */
-export const WHEEL_SWITCH_ACCUM = 40
-export const WHEEL_SWITCH_COOLDOWN_MS = 350
+export const WHEEL_SWITCH_ACCUM = 80
+export const WHEEL_SWITCH_COOLDOWN_MS = 500
+const PAUSE_MS = 100
+const EXPIRE_MS = 1200
 
 /** 滚轮方向（deltaY 符号归一化）：1 = 下/右，-1 = 上/左，0 = 无竖直分量 */
 export type WheelDir = 1 | -1
@@ -92,14 +78,34 @@ export function wheelAccumStep(prev: WheelAccum, dir: WheelDir, delta: number): 
   return prev.dir === dir ? { dir, acc: prev.acc + d } : { dir, acc: d }
 }
 
-/**
- * 是否满足切换条件：累积够且过了冷却期。
- *
- * 等价对照（App.tsx 原内联判据）：
- *   st.acc >= WHEEL_SWITCH_ACCUM && now - lastSwitchRef.current > WHEEL_SWITCH_COOLDOWN_MS
- * 注意两侧都是**严格/非严格混用**：累积 ≥40（含 40），冷却 >350ms（不含 350，
- * 恰好 350ms 不触发）—— 单测把 39/40、350/351 四个边界全钉死。
- */
 export function shouldSwitch(acc: number, now: number, lastSwitch: number): boolean {
   return acc >= WHEEL_SWITCH_ACCUM && now - lastSwitch > WHEEL_SWITCH_COOLDOWN_MS
+}
+
+interface EdgeState extends WheelAccum {
+  at: number
+  phase: 'blocked' | 'first' | 'second'
+}
+
+// 按相邻事件间隔区分手势。冷却期间开始的惯性必须先结束，不能跨过冷却直接切卡。
+export function edgeStep(
+  prev: EdgeState | null, dir: WheelDir, pixels: number, now: number, lastSwitch: number
+): { state: EdgeState; action: 'bounce' | 'wait' | 'switch' } {
+  const gap = prev ? now - prev.at : Infinity
+  if (now - lastSwitch <= WHEEL_SWITCH_COOLDOWN_MS ||
+      (prev?.phase === 'blocked' && gap < PAUSE_MS)) {
+    return { state: { at: now, dir, acc: 0, phase: 'blocked' }, action: 'wait' }
+  }
+  const fresh = !prev || prev.phase === 'blocked' || prev.dir !== dir || gap > EXPIRE_MS
+  const second = !fresh && (prev.phase === 'second' || gap >= PAUSE_MS)
+  const step = wheelAccumStep(fresh ? { dir, acc: 0 } : prev, dir, pixels)
+  // 首次最多贡献半个阈值，避免停顿后微小的触控板尾波触发。
+  const acc = second ? step.acc : Math.min(step.acc, WHEEL_SWITCH_ACCUM / 2)
+  if (second && shouldSwitch(acc, now, lastSwitch)) {
+    return { state: { at: now, dir, acc: 0, phase: 'blocked' }, action: 'switch' }
+  }
+  return {
+    state: { at: now, dir, acc, phase: second ? 'second' : 'first' },
+    action: fresh ? 'bounce' : 'wait'
+  }
 }

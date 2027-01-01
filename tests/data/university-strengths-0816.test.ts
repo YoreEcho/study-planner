@@ -50,9 +50,10 @@ describe('0816 测绘科学与技术优势方向', () => {
 
   it('14 处空值均已补齐，种子版本和说明同步', () => {
     expect(lib.universities.every(u => u.strengths?.length)).toBe(true)
-    expect(lib.version).toBe('2026.10-0816 r13')
+    expect(lib.version).toBe('2026.10-0816 r27')
     expect(lib.revision).toContain('libRevision 7 → 8')
-    expect(lib.updatedAt).toBe('2026-12-27')
+    expect(lib.updatedAt).toBe('2026-12-30')
+    expect(lib.revision).toContain('【2026-12-29 学科榜排序】')
     expect(lib.fieldNotes?.strengths).toContain(base + '.md')
     expect(lib.fieldNotes?.contentGap).toContain('35 校 strengths 均已核验')
   })

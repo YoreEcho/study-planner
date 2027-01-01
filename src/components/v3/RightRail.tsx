@@ -37,17 +37,20 @@ interface RightRailProps {
 
 const RightRail: React.FC<RightRailProps> = ({ items, onPick }) => (
   <>
-    {items.map((item) => (
+    {/* 按位置保留按钮和键盘焦点，内容随卡片切换。 */}
+    {items.map((item, slot) => (
       <button
-        key={item.key}
+        key={slot}
         type="button"
         className="rail-strip"
         aria-label={'切换到' + item.title + '卡'}
         onClick={() => onPick(item.key)}
       >
-        <span className={'rs-dot ' + item.tone} />
-        <span className="rs-title">{item.title}</span>
-        <span className={'rs-value ' + item.tone}>{item.value}</span>
+        <React.Fragment key={item.key}>
+          <span className={'rs-dot ' + item.tone} />
+          <span className="rs-title">{item.title}</span>
+          <span className={'rs-value ' + item.tone}>{item.value}</span>
+        </React.Fragment>
         <span className="rs-chev">›</span>
       </button>
     ))}

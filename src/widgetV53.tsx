@@ -398,28 +398,24 @@ function App(): JSX.Element | null {
     const el = rootRef.current
     if (!el) return
     let raf = 0
-    const report = (): void => {
-      const h = Math.ceil(el.getBoundingClientRect().height)
-      if (h <= 0) return
-      const side = normalizeWidgetDock(dock)
-      if (side && !peek) return
-      void widgetAutoFit(h, holdRef.current ? true : undefined).catch(() => undefined)
-    }
-    const schedule = (): void => {
-      if (raf) return
+    let height = 0
+    let reportedHeight = 0
+    const ro = new ResizeObserver(([entry]) => {
+      height = Math.ceil(entry.borderBoxSize[0].blockSize)
+      if (raf || height === reportedHeight) return
       raf = window.requestAnimationFrame(() => {
         raf = 0
-        report()
+        if (height <= 0 || height === reportedHeight) return
+        reportedHeight = height
+        void widgetAutoFit(height, holdRef.current ? true : undefined).catch(() => undefined)
       })
-    }
-    const ro = new ResizeObserver(schedule)
-    ro.observe(el)
-    schedule()
+    })
+    ro.observe(el, { box: 'border-box' })
     return () => {
       ro.disconnect()
       if (raf) window.cancelAnimationFrame(raf)
     }
-  }, [dock, peek, quick, durationOpen, collapsed, focusActive, focusMinutes, brandPrimary, isDark])
+  }, [dock, peek, collapsed, prefs !== null]) // ResizeObserver handles content and theme changes.
 
   // 快捷添加打开时临时放开键盘输入并保持停靠悬停态
   useEffect(() => {
@@ -733,8 +729,8 @@ function App(): JSX.Element | null {
     )
   }
 
-  // ===== 折叠态：94px 安静条 =====
-  if (collapsed) {
+  // 预先保留两态布局，只有当前状态参与交互和窗口贴合。
+  const collapsedCard = (() => {
     const hero = derived.hero
     const colStart = derived.nextClass ? derived.nextClass.timeRange.split(' - ')[0] : null
     const colFocusAria = focusActive
@@ -777,7 +773,13 @@ function App(): JSX.Element | null {
       </span>
     )
     return (
-      <div ref={rootRef} className={`w53 w53-collapsed${isDark ? ' is-dark' : ''}`} style={rootStyle}>
+      <div
+        ref={collapsed ? rootRef : null}
+        className={`w53 w53-collapsed${isDark ? ' is-dark' : ''}`}
+        style={rootStyle}
+        inert={!collapsed}
+        data-widget-inactive={collapsed ? undefined : ''}
+      >
         <span className="w53-bookmark" aria-hidden="true" />
         <div className="w53-col-top">
           <div className="w53-col-label">{hero?.eyebrow ?? '今日'}</div>
@@ -825,13 +827,19 @@ function App(): JSX.Element | null {
         </div>
       </div>
     )
-  }
+  })()
 
   // ===== 展开态 =====
   const hero = derived.hero
   const heroIsTick = hero?.ticking === true
-  return (
-    <div ref={rootRef} className={`w53${isDark ? ' is-dark' : ''}`} style={rootStyle}>
+  const expandedCard = (
+    <div
+      ref={collapsed ? null : rootRef}
+      className={`w53${isDark ? ' is-dark' : ''}`}
+      style={rootStyle}
+      inert={collapsed}
+      data-widget-inactive={collapsed ? '' : undefined}
+    >
       <div
         className="w53-card"
         onPointerDown={(e) => startPointerDrag(e, false)}
@@ -1107,6 +1115,7 @@ function App(): JSX.Element | null {
       </div>
     </div>
   )
+  return <>{collapsedCard}{expandedCard}</>
 }
 
 applyUiPrefs(null)

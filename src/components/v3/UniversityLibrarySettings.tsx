@@ -60,6 +60,7 @@ import type {
 import { appOpenUniImagesFolder, appOpenUserDataFolder, rankingStatus, uniReloadImages } from '../../ipc'
 import { resolveBrand } from '../../lib/brand'
 import { buildIdCandidate } from '../../lib/universityId'
+import UniversityFieldStatusPanel from './UniversityFieldStatusPanel'
 
 interface UniversityLibrarySettingsProps {
   /** 全 20 所院校（含 inRotation=false） */
@@ -278,6 +279,7 @@ function renderRuanke(uni: University): React.ReactNode {
 
 /** QS 2027 列渲染（§6.6，不做 300 过滤）：#{rank} / {band} / 不参与 / — ；绝不渲染 undefined */
 function renderQs(uni: University): React.ReactNode {
+  if (uni.fieldStatus?.qsRank?.state === 'unchecked') return '待核实'
   const rank = uni.qsRank
   const band = uni.qsRankBand
   if (rank != null) return `#${rank}`
@@ -786,6 +788,8 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
           </Typography>
         )}
 
+        <UniversityFieldStatusPanel universities={universities} />
+
         {/* ---------- V4.19：两步确认写入 · diff 核对清单 ---------- */}
         {pendingDiff && (
           <Alert
@@ -958,7 +962,7 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
                 <TableCell sx={{ fontWeight: 700, width: 200 }}>院校</TableCell>
                 <TableCell sx={{ fontWeight: 700, width: 76 }}>学科评估</TableCell>
                 <TableCell sx={{ fontWeight: 700, width: 140 }}>
-                  {ruankeSource === 'bcmr' ? '软科专业榜 2026' : '软科 2025'}
+                  {ruankeSource === 'bcmr' ? '软科专业榜 2026' : '软科 ' + (universities.find(u => u.ruanke)?.ruanke?.year ?? '学科榜')}
                 </TableCell>
                 <TableCell sx={{ fontWeight: 700, width: 78 }}>QS 2027</TableCell>
                 <TableCell sx={{ fontWeight: 700, width: 132 }}>配色</TableCell>
@@ -1083,12 +1087,16 @@ const UniversityLibrarySettings: React.FC<UniversityLibrarySettingsProps> = ({
                       </Box>
                     </TableCell>
 
-                    {/* 学科评估：null → 灰字「未参评」 */}
+                    {/* 缺少原件不能据此推断学校未参评。 */}
                     <TableCell>
-                      {uni.disciplineLevel ? (
+                      {uni.fieldStatus?.disciplineLevel?.state === 'unchecked' ? (
+                        <span style={{ color: 'var(--muted)' }}>待核实</span>
+                      ) : uni.disciplineLevel ? (
                         uni.disciplineLevel
                       ) : (
-                        <span style={{ color: 'var(--muted)' }}>未参评</span>
+                        <span style={{ color: 'var(--muted)' }} title={uni.fieldStatus?.disciplineLevel?.note}>
+                          {uni.fieldStatus?.disciplineLevel?.state === 'officially_absent' ? '未公布或不适用' : '待核实'}
+                        </span>
                       )}
                     </TableCell>
 

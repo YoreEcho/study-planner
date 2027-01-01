@@ -44,6 +44,7 @@ const AppUpdateDialog: React.FC<AppUpdateDialogProps> = ({ open, onClose, onSnac
   const online = useOnlineUpdates()
   const update = online?.state?.appUpdate ?? null
   const [busy, setBusy] = useState<BusyKind>(null)
+  const [cancelling, setCancelling] = useState(false)
   const [confirming, setConfirming] = useState(false)
   const [localError, setLocalError] = useState<string | null>(null)
 
@@ -116,6 +117,18 @@ const AppUpdateDialog: React.FC<AppUpdateDialogProps> = ({ open, onClose, onSnac
     if (!online) return
     void runAction('download', () => online.downloadAppUpdate())
   }
+  const handleCancel = async (): Promise<void> => {
+    if (!online || cancelling) return
+    setCancelling(true)
+    try {
+      const next = await online.cancelAppUpdate()
+      if (next.appUpdate.status === 'available' && !next.appUpdate.error) onSnackbar?.('已取消下载', 'info')
+    } catch (err) {
+      setLocalError(ipcErrorMessage(err))
+    } finally {
+      setCancelling(false)
+    }
+  }
   const handleInstall = (): void => {
     setConfirming(true)
   }
@@ -149,8 +162,12 @@ const AppUpdateDialog: React.FC<AppUpdateDialogProps> = ({ open, onClose, onSnac
           <div className="au-confirm-text">
             即将退出应用并启动 <strong>{latestLabel}</strong> 的安装程序。
             <br />
-            请先保存当前课程、计划和设置修改；确认后应用将关闭，安装过程由系统安装程序完成。
+            请先保存课程、计划和设置。确认后应用将关闭，系统安装程序将接手安装。
           </div>
+          <Alert severity="warning" className="au-alert">
+            安装包已通过 SHA-256 校验。应用尚未验证发布者的数字签名。如无法确认来源，请取消安装。
+            {update.canRecover ? '确认后将覆盖安装并启动新版。若新版在启动检查完成前异常退出，将尝试恢复已校验的当前版本。' : '本次更新不提供自动回退。'}
+          </Alert>
           {errorText ? <Alert severity="error" className="au-alert">{errorText}</Alert> : null}
         </DialogContent>
         <DialogActions className="au-actions">
@@ -176,6 +193,7 @@ const AppUpdateDialog: React.FC<AppUpdateDialogProps> = ({ open, onClose, onSnac
           ) : null}
         </div>
 
+        {update.retryAt ? <div className="au-status">GitHub 接口限流，可于 {new Date(update.retryAt).toLocaleString()} 后重试。</div> : null}
         {status === 'idle' ? <div className="au-status">尚未检查更新。可手动检查 GitHub Release，也可继续离线使用。</div> : null}
         {status === 'checking' || busy === 'check' ? (
           <div className="au-status"><LinearProgress className="au-indeterminate" /> 正在检查 GitHub Release…</div>
@@ -200,7 +218,7 @@ const AppUpdateDialog: React.FC<AppUpdateDialogProps> = ({ open, onClose, onSnac
 
         {status === 'available' && !hasAsset ? (
           <Alert severity="info" className="au-alert">
-            该版本没有提供 Windows 安装包，无法在此自动下载。可打开发布页手动下载。
+            未找到带有效 SHA-256 摘要的 Windows 安装包。可打开发布页查看详情。
           </Alert>
         ) : null}
         {status === 'available' && hasAsset ? (
@@ -214,7 +232,7 @@ const AppUpdateDialog: React.FC<AppUpdateDialogProps> = ({ open, onClose, onSnac
           </div>
         ) : null}
         {status === 'downloaded' ? (
-          <div className="au-status au-ok">安装包已下载并校验完成；需要点击“安装并重启”并再次确认后才会安装。</div>
+          <div className="au-status au-ok">安装包已通过 SHA-256 校验。再次确认后才会启动安装程序。</div>
         ) : null}
 
         {errorText && status !== 'error' ? <Alert severity="warning" className="au-alert">{errorText}</Alert> : null}
@@ -223,7 +241,7 @@ const AppUpdateDialog: React.FC<AppUpdateDialogProps> = ({ open, onClose, onSnac
         ) : null}
       </DialogContent>
       <DialogActions className="au-actions">
-        {status === 'available' && update.releaseUrl ? (
+        {(status === 'available' || status === 'error') && update.releaseUrl ? (
           <Button onClick={() => void uniOpenLink(update.releaseUrl as string)}>打开发布页</Button>
         ) : null}
         <span className="au-spacer" />
@@ -232,9 +250,13 @@ const AppUpdateDialog: React.FC<AppUpdateDialogProps> = ({ open, onClose, onSnac
         </Button>
         {status === 'downloaded' ? (
           <Button variant="contained" onClick={handleInstall} disabled={!online || !update.canInstall || Boolean(busy)}>
-            安装并重启
+            安装更新
           </Button>
-        ) : status === 'downloading' ? null : status === 'available' ? (
+        ) : status === 'downloading' ? (
+          <Button onClick={() => void handleCancel()} disabled={!online || cancelling}>
+            {cancelling ? '正在取消…' : '取消下载'}
+          </Button>
+        ) : status === 'available' ? (
           <Button variant="contained" onClick={handleDownload} disabled={!online || !hasAsset || Boolean(busy)}>
             {busy === 'download' ? '下载中…' : update.error ? '重试下载' : '下载更新'}
           </Button>

@@ -463,6 +463,15 @@ export function countNewSinceViewed(
  */
 export const FRONTIER_STALE_DAYS = 14
 
+/** 当前专业的最新有效发布日期。用相同格式的本地日期计算自然日差，避免时区漂移。 */
+export function disciplineFreshness(items: readonly FrontierUpdate[], today: string) {
+  let latest: string | null = null
+  for (const { publishedAt } of items) {
+    if (publishedAt <= today && (!latest || publishedAt > latest)) latest = publishedAt
+  }
+  return { latest, ...computeFreshness(latest ?? undefined, FRONTIER_STALE_DAYS, new Date(today)) }
+}
+
 /** 折叠头条（44px）的值：常量（方向数）+ 增量（近 N 天新增）。
  * 0 新时只留常量 ——「6 个 · 0 新」是噪声，且会让头条每次多读一段、
  * 在 336px 宽下挤掉标题。

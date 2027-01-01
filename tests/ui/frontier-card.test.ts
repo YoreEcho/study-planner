@@ -131,8 +131,10 @@ describe('App：接线', () => {
     expect(APP).toContain("currentDiscipline?.code ?? '0810'")
     // V5：在线数据包优先，缺省/离线/失败时回退内置数据集；再按当前专业过滤
     expect(APP).toContain('pickUpdatesForDiscipline(fieldBundle.updates, fieldCode)')
-    expect(APP).toContain('directionsFromFeed(onlineFeed, fieldCode) ?? fieldDirections')
-    expect(APP).toContain('feedFrontierBundle(onlineFeed, localFrontierBundle(FRONTIER_DATASET))')
+    expect(APP).toContain('directionsFromFeed(onlineFeed, fieldCode)')
+    expect(APP).toContain('providedDirections ?? fieldDirections')
+    expect(APP).toContain('feedFrontierBundle(onlineFeed, localBundle, fieldCode)')
+    expect(APP).toContain('disciplineFreshness(fieldUpdates, today)')
   })
 
   it('视图切换时把共用滚动容器归零（R10 回归：行为测试，不是源码扫描）', () => {

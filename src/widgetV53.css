@@ -59,8 +59,22 @@ body,
 .w53 {
   width: 320px;
   height: auto;
-  position: relative;
+  position: absolute;
+  inset: 0 auto auto 0;
+  contain: layout;
   opacity: var(--widget-alpha, 1);
+}
+
+/* Keep both layouts warm without measuring or painting the inactive card. */
+.w53[data-widget-inactive],
+.w53.w53-collapsed[data-widget-inactive] {
+  visibility: hidden;
+  pointer-events: none;
+  animation: none;
+}
+
+.w53[data-widget-inactive] .w53-card {
+  animation: none;
 }
 
 .w53-card {
@@ -80,7 +94,7 @@ body,
   isolation: isolate;
   cursor: grab;
   touch-action: none;
-  animation: w53-card-enter var(--dur-base, 200ms) var(--ease, ease-out) both;
+  animation: w53-card-enter var(--dur-base, 200ms) var(--ease, ease-out) backwards;
 }
 
 @keyframes w53-card-enter {

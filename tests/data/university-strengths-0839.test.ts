@@ -45,8 +45,9 @@ describe('0839 网络空间安全优势方向', () => {
 
   it('两处空值均已补齐，种子版本和说明同步', () => {
     expect(lib.universities.every(u => u.strengths?.length)).toBe(true)
-    expect(lib.version).toBe('2026.10-0839 r11')
-    expect(lib.updatedAt).toBe('2026-12-27')
+    expect(lib.version).toBe('2026.10-0839 r26')
+    expect(lib.updatedAt).toBe('2026-12-30')
+    expect(lib.revision).toContain('【2026-12-29 学科榜排序】')
     expect(lib.fieldNotes?.strengths).toContain(base + '.md')
     expect(lib.fieldNotes?.contentGap).toContain('35 校 strengths 均已核验')
   })

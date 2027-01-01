@@ -21,7 +21,7 @@
  * 为避免真的出现两套口径，本文件与 `discipline.ts` 的分工被严格限定为：
  *   - `discipline.ts`：只读消费已落盘的 `selection.phase1.schools[].tier`，不重算 → **本期不改**
  *   - 本文件：从原始三榜 + cutoff + EXCLUSIONS 重算，供同步脚本与黄金测试使用
- * 黄金测试（`tests/ranking-sync.test.ts`）把本文件的输出与文件里已存的 202 所逐条对比，
+ * 黄金测试（`tests/data/ranking-sync.test.ts`）把本文件的输出与文件里已存的名单逐条对比，
  * 这条测试就是「两套口径不会漂移」的护栏 —— 规则写错会立刻红。
  *
  * ─────────────────────────────────────────────────────────────────────────────
@@ -492,7 +492,7 @@ export interface NormalizedBcsr {
  *  1. **`ranking` 是数字**（BCMR 是字符串 "1"、GRAS 是区间串 "51-75"）——
  *     三榜的 ranking 类型各不相同，归一化层统一收成 `number`。
  *  2. **`ranking` 存在并列**（实测 0810 有16 个重复名次，如 58/58、67/67、91/91）。
- *     所以排序不能用 ranking 值定序，必须用列表下标（见 computePhase1 注释）。
+ *     BCMR 并列不参与最终排序。
  *
  * BCSR 不发评级（无 `grade`），故只收两个字段。
  */
@@ -765,7 +765,7 @@ export const EXCLUSIONS: Readonly<Record<string, readonly string[]>> = {
    *   · 电子科技大学：GRAS 内地#33 单腿（BCSR / BCMR 均无记录），第四轮无土木工程学位点。
    * 剔除后名次线 N=39，实到 50 所。
    * ⚠️ 陆军工程大学**不写进本表** —— 它命中军队院校口径（`MILITARY_PATTERN` 命中「陆军」）
-   *   ⇒ 自动 `inRotation: false`，**保留在库**；且第四轮土木工程 = A-，是真实的土木强校。
+   *   ⇒ 由 V6 入池检查统一排除；且第四轮土木工程 = A-，是真实的土木强校。
    */
   '0814': [
     // · 电子科技大学 —— 第四轮无土木工程学位点（不在官方名单中）；两个国内榜都没有它 ⇒ 人工剔除
@@ -774,11 +774,11 @@ export const EXCLUSIONS: Readonly<Record<string, readonly string[]>> = {
 }
 
 /**
- * ★ V6 40 人上限的名单回缩剔除（与 `EXCLUSIONS` 严格分离）。
+ * ★ V6 35 所上限的名单回缩剔除（与 `EXCLUSIONS` 严格分离）。
  *
  * `EXCLUSIONS` 是历史上逐专业人工判定的「学科实力不匹配」名单，其精确内容受
  * `ranking-sync.test.ts` / `qa-v4-phase2-disciplines.test.ts` 黄金断言保护，**不得改写**。
- * V6 收口把 9 库入选名单按三级顺位回缩到 ≤40，由此跌出的院校记在本表，
+ * V6 收口把 9 库入选名单按三级顺位回缩到 ≤35，由此跌出的院校记在本表，
  * 使 `computePhase1(RAW) == selection.phase1.schools` 的黄金不变量继续成立。
  *
  * 0812 的 4 所是 `program101.schools`（33 所国家名单，不删）在 `computePhase1` 里
@@ -792,7 +792,7 @@ export const V6_CAP_EXCLUSIONS: Readonly<Record<string, readonly string[]>> = {
 /** 用户 2026-12-23 拍板：每个专业的入选/院校库上限统一压到 35 所，排名主要看软科学科排名 */
 export const V6_CAP35_PER_DISCIPLINE = 35
 
-/** 第四轮学科评估档位次序（仅用于无 BCSR/GRAS 时的第三级顺位兜底） */
+/** 第四轮学科评估档位次序（同榜同名次及双无榜的第二顺位） */
 const FOURTH_ROUND_LEVEL_ORDER: Readonly<Record<string, number>> = {
   'A+': 1,
   A: 2,
@@ -918,10 +918,12 @@ export interface SyncDisciplineInput {
     phase1Cutoff?: number
     /** 用户 2026-12-23 拍板的入选上限（35）；缺省表示不设上限（合成测试夹具） */
     phase1Cap?: number
+    /** 迁移前已核实的池顺序，供同分兜底及名额边界保留原成员 */
+    poolOrder?: readonly string[]
   }
   /**
    * ★ 35 人上限 + 软科优先口径的第四轮学科评估档位辅助表（校名 → A+/A/A-/B+/B/B-/C+/C/C-）。
-   *   仅用于「无 BCSR 且无 GRAS」院校的第三级顺位兜底，不改变候选集合与五态档位派生。
+   *   同榜同名次或双无榜时优先比较评估档位，C/C- 不入池。
    */
   fourthRoundLevels?: Record<string, string> | null
 }
@@ -939,12 +941,6 @@ interface Acc {
   bcsr: number | null
   gras: number | null
   bcmrGrade: string | null
-  /** 各榜原始下标，用于排序（并列名次时唯一且稳定） */
-  bcmrIdx: number
-  bcsrIdx: number
-  grasIdx: number
-  /** 第四轮学科评估档位次序（越小越强），用于无 BCSR/GRAS 时的第三级兜底 */
-  levelIdx: number
 }
 
 /**
@@ -969,18 +965,9 @@ interface Acc {
  * else                → 'extended'
  * ```
  * ⚠️ **101 计划的优先级低于 BCMR 评级映射，不是「恒为 program101」**。
- * 实测反证：0812 的 33 所 101 成员全部入选，其中 32 所**有 BCMR 评级**，
- * 档位分别是 core / standard（清华 A+ → core、北交 A → standard…），
- * 只有**完全没有 BCMR 记录**的 2 所（国防科技大学、中国科学院大学）才是 program101。
- * 按此实现，四个专业 157 条tier 记录零差集。
  *
- * ── 排序规则（幂等的保证）───────────────────────────────────────────────
- * 主键 = bcmr.list 下标；次键 = bcsr.list 下标；第三 = gras 下标；末位 = 校名 localeCompare。
- * 用**下标**而非 rank 值：BCMR 存在**并列名次**（实测 0816 有两个 rank=16、0839 有两个 rank=5），
- * 单靠 rank 无法定序，会导致「同一输入算两次顺序不同」。bcmr.list / bcsr.list /
- * chinaMainlandOrder 本身已按名次升序，下标即名次的稳定化展开。
- * 末位 localeCompare 是最终兜底，保证完全确定性（同输入 → 同输出，逐字节可复现）。
- * 该规则已对四个专业 202 所实测：**顺序零差异**。
+ * 全国学科榜优先，只有全球榜者随后，双无榜者最后。组内按名次、评估、院校层次、旧池顺序。
+ * BCMR 仅作候选及档位依据。
  *
  * ── 校名匹配 ────────────────────────────────────────────────────────────
  * 用`normalizeSchoolName` 建索引做匹配。**匹配不到一律抛错并列出全部未匹配项**，
@@ -988,7 +975,8 @@ interface Acc {
  */
 export function computePhase1(
   discipline: SyncDisciplineInput,
-  program101: Program101Input | null | undefined
+  program101: Program101Input | null | undefined,
+  schoolTiers?: { meta: { tierOrder: readonly string[] }; schools: Record<string, { tier: string }> }
 ): Phase1School[] {
   const code = discipline?.code
   if (typeof code !== 'string' || code === '') {
@@ -1019,7 +1007,7 @@ export function computePhase1(
     )
   }
 
-  // ── 建索引：归一化校名 → 该校在各榜的名次 / 评级 / 原始下标 ──
+  // ── 建索引：归一化校名 → 该校在各榜的名次 / 评级 ──
   const acc = new Map<string, Acc>()
   const unmatched: string[] = []
   const levelOrder = new Map<string, number>()
@@ -1041,12 +1029,7 @@ export function computePhase1(
         bcmr: null,
         bcsr: null,
         gras: null,
-        bcmrGrade: null,
-        bcmrIdx: Number.POSITIVE_INFINITY,
-        bcsrIdx: Number.POSITIVE_INFINITY,
-        grasIdx: Number.POSITIVE_INFINITY
-        ,
-        levelIdx: levelOrder.get(key) ?? Number.POSITIVE_INFINITY
+        bcmrGrade: null
       }
       acc.set(key, e)
     }
@@ -1054,29 +1037,26 @@ export function computePhase1(
   }
 
   const bcmrList = discipline.bcmr?.list ?? []
-  bcmrList.forEach((row, i) => {
+  bcmrList.forEach((row) => {
     const e = touch(row?.school ?? '')
     if (!e) return
     e.bcmr = row.rank
     e.bcmrGrade = row.tier ?? null
-    e.bcmrIdx = i
   })
 
   const bcsrList = discipline.bcsr?.list ?? []
-  bcsrList.forEach((row, i) => {
+  bcsrList.forEach((row) => {
     const e = touch(row?.school ?? '')
     if (!e) return
     e.bcsr = row.rank
-    e.bcsrIdx = i
   })
 
   //0839 / 0816 的 gras 对象**没有 chinaMainlandOrder 字段**（实测），必须容错
   const grasList = discipline.gras?.chinaMainlandOrder ?? []
-  grasList.forEach((row, i) => {
+  grasList.forEach((row) => {
     const e = touch(row?.school ?? '')
     if (!e) return
     e.gras = row.order
-    e.grasIdx = i
   })
 
   if (unmatched.length > 0) {
@@ -1146,28 +1126,14 @@ export function computePhase1(
 
   // ── 规则 3：剔除 ──
   const excluded = exclusionSetFor(code)
-  const kept = candidates.filter((e) => !excluded.has(normalizeSchoolName(e.school).toLowerCase()))
-
-  // ── 排序（软科优先 + 三级顺位兜底）+ 规则 4：档位派生 ──
-  // 用户 2026-12-23 拍板：排名主要看软科学科排名（BCSR），每专业压缩到 35 所。
-  //   主键 = BCSR 原始下标（有名次者永远排在无名次者之前）；
-  //   无 BCSR 者依次看 GRAS 中国内地序 → 第四轮学科评估档位 → 校名 localeCompare；
-  //   1401 无 BCSR / GRAS，沿用 BCMR 软科本科专业榜名次为主键。
-  kept.sort((a, b) => {
-    if (code === '1401') {
-      return (
-        a.bcmrIdx - b.bcmrIdx ||
-        a.levelIdx - b.levelIdx ||
-        a.school.localeCompare(b.school, 'zh-Hans-CN')
-      )
-    }
-    return (
-      a.bcsrIdx - b.bcsrIdx ||
-      a.grasIdx - b.grasIdx ||
-      a.levelIdx - b.levelIdx ||
-      a.school.localeCompare(b.school, 'zh-Hans-CN')
-    )
-  })
+  const keyOf = (name: string) => normalizeSchoolName(name).toLowerCase()
+  const eligible = (name: string) => {
+    const key = keyOf(name)
+    const level = levelOrder.get(key)
+    return !excluded.has(key) && level !== FOURTH_ROUND_LEVEL_ORDER.C && level !== FOURTH_ROUND_LEVEL_ORDER['C-'] &&
+      !/^(中国人民解放军|解放军|武警|中国人民武装警察|海军|空军|陆军|战略支援|国防科技大学|信息工程大学$)/.test(key)
+  }
+  const kept = candidates.filter(e => eligible(e.school))
 
   const keptMapped = kept.map((e) => {
     const key = normalizeSchoolName(e.school).toLowerCase()
@@ -1196,13 +1162,14 @@ export function computePhase1(
 
   // ── 规则 3.5：人工纳入清单（INCLUSIONS，与 EXCLUSIONS 对称）────────────────
   //   override 院校无真实名次数据 ⇒ 档位/by/ranks 全部由 INCLUSIONS 显式给定，
-  //   不进入上面的排序/派生逻辑；去重按归一化校名，避免与候选或彼此重复计入。
+  //   跳过档位派生，参与最终排序；去重按归一化校名，避免与候选或彼此重复计入。
   const includedMapped: Phase1School[] = []
   for (const inc of inclusionListFor(code)) {
     const key = normalizeSchoolName(inc.school).toLowerCase()
     if (key === '') {
       throw new Error(`[rankingSync] ${code} INCLUSIONS 含无法归一化的校名：${inc.school}`)
     }
+    if (!eligible(inc.school)) continue
     if (!SYNC_TIERS.has(inc.tier)) {
       throw new Error(`[rankingSync] ${code} INCLUSIONS 的 ${inc.school} 档位非法：${inc.tier}`)
     }
@@ -1222,13 +1189,33 @@ export function computePhase1(
     })
   }
 
-  // ── 35 人上限（由证据库 selection.phase1Cap 声明；为 INCLUSIONS 人工纳入院校预留名额）──
+  const pool = new Map(discipline.selection?.poolOrder?.map((name, i) => [keyOf(name), i]))
+  const tierOrder = schoolTiers?.meta.tierOrder ?? []
+  const tiers = new Map(Object.entries(schoolTiers?.schools ?? {}).map(([name, row]) => {
+    const index = tierOrder.indexOf(row.tier)
+    return [keyOf(name), index < 0 ? Infinity : index]
+  }))
+  const group = (s: Phase1School) => s.bcsr !== null ? 0 : s.gras !== null ? 1 : 2
+  const rank = (s: Phase1School) => s.bcsr ?? s.gras ?? 0
+  const compareRank = (a: Phase1School, b: Phase1School) => group(a) - group(b) || rank(a) - rank(b)
+  const compare = (a: Phase1School, b: Phase1School) => {
+    const x = keyOf(a.school)
+    const y = keyOf(b.school)
+    return compareRank(a, b) ||
+      (levelOrder.get(x) ?? Infinity) - (levelOrder.get(y) ?? Infinity) ||
+      (tiers.get(x) ?? Infinity) - (tiers.get(y) ?? Infinity) ||
+      (pool.get(x) ?? Infinity) - (pool.get(y) ?? Infinity) || 0
+  }
+
+  // 仅名额边界同榜同名次时保留已核实成员。未归档的新专业直接按完整顺位截取。
+  // 人工纳入者预留名额，仍与其他成员一起排序。
   const cap = discipline.selection?.phase1Cap
-  const capped =
-    typeof cap === 'number' && Number.isFinite(cap)
-      ? keptMapped.slice(0, Math.max(0, cap - includedMapped.length))
-      : keptMapped
-  return [...capped, ...includedMapped]
+  if (typeof cap === 'number' && Number.isFinite(cap)) {
+    keptMapped.sort((a, b) => compareRank(a, b) ||
+      Number(pool.has(keyOf(b.school))) - Number(pool.has(keyOf(a.school))) || compare(a, b))
+    keptMapped.splice(Math.max(0, cap - includedMapped.length))
+  }
+  return [...keptMapped, ...includedMapped].sort(compare)
 }
 
 /**

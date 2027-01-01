@@ -124,7 +124,7 @@ export const TRACKED_FIELDS = [
   },
   {
     key: 'qsRank',
-    label: 'QS 学科排名（名次或区间）',
+    label: 'QS 世界大学综合排名（名次或区间）',
     tier: 'enhanced',
     valueRule: 'qsRank 为有限数字，或 qsRankBand 为非空字符串',
     valueStatus: (u) =>
@@ -178,6 +178,8 @@ export function isFieldState(value: unknown): value is FieldState {
 
 /** 单字段三态声明。verified / officially_absent 必须带 sourceUrl + checkedAt。 */
 export interface FieldStatusDeclaration {
+  /** 仅用于有证据的整项不适用，未公布仍计入分母。 */
+  notApplicable?: true
   state: FieldState
   /** 官方来源 URL，仅接受 http/https。 */
   sourceUrl?: string
@@ -190,6 +192,7 @@ export interface FieldStatusDeclaration {
 export type FieldStatusMap = Partial<Record<TrackedFieldKey, FieldStatusDeclaration>>
 
 export type FieldStatusIssueCode =
+  | 'invalid_not_applicable'
   | 'field_status_not_object'
   | 'unknown_field'
   | 'declaration_not_object'
@@ -302,6 +305,11 @@ export function evaluateFieldDeclaration(
     if (isFieldState(declaration.state)) declaredState = declaration.state
     else push('unknown_state', `字段「${label}」的 state=${JSON.stringify(declaration.state)} 不是三态之一`)
 
+    if (declaration.notApplicable !== undefined &&
+        (declaration.notApplicable !== true || declaredState !== 'officially_absent' ||
+         typeof declaration.note !== 'string' || !declaration.note.trim())) {
+      push('invalid_not_applicable', '不适用标记要求 officially_absent 和非空原因')
+    }
     if (declaration.note !== undefined) {
       if (typeof declaration.note === 'string') note = declaration.note
       else push('note_not_string', `字段「${label}」的 note 必须是字符串`)

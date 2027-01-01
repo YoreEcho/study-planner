@@ -52,6 +52,7 @@
  *
  * 零凭据：软科接口是公开的，本模块不存、不传任何 token。
  */
+import schoolTiers from '../public/school-tiers.json'
 import { net } from 'electron'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -110,9 +111,10 @@ interface RawDiscipline {
     phase1Cutoff?: unknown
     /** 用户 2026-12-23 拍板的入选上限（35），缺省表示不设上限 */
     phase1Cap?: number
+    poolOrder?: string[]
     phase1?: { schools?: unknown; counts?: unknown }
   }
-  /** 第四轮学科评估档位（校名→档位），用于软科/GRAS 均缺席时的第三级兜底排序 */
+  /** 第四轮学科评估档位（校名→档位），同榜同名次或双无榜时比较 */
   fourthRoundLevels?: Record<string, string> | null
   /**
    * 三榜名单（V4.32 · 多专业扩展补声明）。
@@ -613,18 +615,24 @@ async function runRankingSyncInner(options: RankingSyncOptions): Promise<Ranking
     const bcsrT = bcsrBound === null ? bcsrAll : bcsrAll.filter((r) => r.rank <= bcsrBound)
     const grasT = grasBound === null ? grasList : grasList.filter((r) => r.order <= grasBound)
 
+    const oldSchools = (oldD.selection?.phase1?.schools ?? []) as OldSchool[]
     let schools: Phase1School[]
     try {
       schools = computePhase1(
         {
           code: ep.code,
-          selection: { phase1Cutoff: cutoff, phase1Cap: oldD?.selection?.phase1Cap },
+          selection: {
+            phase1Cutoff: cutoff,
+            phase1Cap: oldD.selection?.phase1Cap,
+            poolOrder: oldD.selection?.poolOrder ?? oldSchools.map(s => s.school)
+          },
           bcmr: { list: bcmrT },
           bcsr: { list: bcsrT },
           gras: { chinaMainlandOrder: grasT },
           fourthRoundLevels: oldD?.fourthRoundLevels ?? null
         },
-        raw.program101 ?? null
+        raw.program101 ?? null,
+        schoolTiers
       )
     } catch (err) {
       errors.push(`${ep.code} 名单重算失败：${errText(err)}`)
@@ -632,7 +640,6 @@ async function runRankingSyncInner(options: RankingSyncOptions): Promise<Ranking
     }
 
     outcomes.push({ code: ep.code, schools, counts: summarizePhase1(schools) })
-    const oldSchools = (oldD.selection?.phase1?.schools ?? []) as OldSchool[]
     details.push(diffSchools(ep.code, ep.majorName ?? ep.code, oldSchools, schools))
   }
 

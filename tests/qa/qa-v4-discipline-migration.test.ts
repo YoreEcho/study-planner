@@ -243,7 +243,8 @@ describe('QA-V4 目录兜底与文件对账', () => {
     expect(catalog.disciplines.map((d) => d.code).sort()).toEqual([...enabledDisciplineCodes()].sort())
     // 不变量：至少要有一个专业（目录空了 = 应用没有可切换的专业）
     expect(catalog.disciplines.length).toBeGreaterThan(0)
-    const ready = new Set(readyDisciplineCodes())
+    const evidence = JSON.parse(fs.readFileSync(path.join(PUBLIC_DIR, 'discipline-rankings.json'), 'utf8'))
+    const ready = new Set([...readyDisciplineCodes(), ...Object.keys(evidence.policy.pilot.byDiscipline)])
     for (const d of catalog.disciplines) {
       expect(d.library).toBe(`universities-${d.code}.json`)
       if (ready.has(d.code)) {

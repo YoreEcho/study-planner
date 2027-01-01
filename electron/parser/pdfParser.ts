@@ -1,3 +1,4 @@
+import { pdfGrid } from './textTable'
 /**
  * pdf 解析器：pdfjs-dist v3 legacy CJS build → 按 y 坐标聚合的 textLines
  * 纯核心模块，禁止 import electron
@@ -27,7 +28,7 @@ interface PdfjsLib {
  * 按页读取文本层，行内按 y 坐标聚合（同一行 y 差 < 3pt），行间按 y 降序输出
  * 无文本层（扫描件）→ textLines 为空数组，由上层给出提示
  */
-export async function parsePdf(filePath: string): Promise<PdfParseResult> {
+export async function parsePdf(filePath: string): Promise<PdfParseResult & { grid?: string[][] }> {
   const fs = await import('node:fs/promises')
   const data = new Uint8Array(await fs.readFile(filePath))
 
@@ -42,6 +43,7 @@ export async function parsePdf(filePath: string): Promise<PdfParseResult> {
   // ★ 页数闸在逐页循环之前：pdfjs 的 getTextContent 是逐页真解析，
   //   300 页扫描件会在这一步把主进程按在地上摩擦好几分钟。
   assertPdfPages(doc.numPages)
+  let grid: string[][] | undefined
   const textLines: string[] = []
 
   for (let pageNum = 1; pageNum <= doc.numPages; pageNum++) {
@@ -74,7 +76,8 @@ export async function parsePdf(filePath: string): Promise<PdfParseResult> {
       const line = segs.map((seg) => seg.s).join(' ').replace(/\s+/g, ' ').trim()
       if (line) textLines.push(line)
     }
+    if (doc.numPages === 1) grid = pdfGrid(ys.map(y => buckets.get(y)!))
   }
 
-  return { textLines }
+  return grid ? { textLines, grid } : { textLines }
 }

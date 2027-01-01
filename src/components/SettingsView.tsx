@@ -182,7 +182,7 @@ const SECTION_ANCHOR: Record<'widget', string> = { widget: 'sec-widget' }
 /**
  * ★ V4.13（修 U1）：应用版本改为**编译期从 package.json 注入**，不再硬编码。
  *
- * 为什么必须改：此前写死 `'学习计划助手 v3.0-preview'`，而打包版本一路走到 4.3.4，
+ * 为什么必须改：此前写死 `'循光序 v3.0-preview'`，而打包版本一路走到 4.3.4，
  * 用户装的是 4.3.4、界面却显示 v3.0-preview —— 这类「自己骗自己」的文案会持续误导
  * （包括我自己在写文档时都不敢直接引用界面上的版本号）。
  *
@@ -191,7 +191,7 @@ const SECTION_ANCHOR: Record<'widget', string> = { widget: 'sec-widget' }
  * 不该为一处展示文本新增通道。
  */
 const APP_VERSION = __APP_VERSION__
-const APP_VERSION_LABEL = `学习计划助手 v${APP_VERSION}`
+const APP_VERSION_LABEL = `循光序 v${APP_VERSION}`
 
 /**
  * 院校数据版本。
@@ -291,8 +291,9 @@ function formatSliderValue(value: number, unit: '%' | 'px'): string {
 }
 
 /** 学科评估展示文本 */
-function levelText(level: string | null): string {
-  return level ?? '未参评'
+function levelText(level: string | null, state?: string): string {
+  if (state === 'officially_absent') return '未公布或不适用'
+  return state === 'unchecked' ? '待核实' : level ?? '待核实'
 }
 
 /** 当前院校锁定条 / 表格「轮换」列的档位 chips */
@@ -1232,7 +1233,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
         return
       }
       setCropperPath({ path: r.path, source: r.source, exists: true })
-      onSnackbar('已启动院校图片裁切工具；若没有弹出来，请查看任务栏是否已有窗口被激活', 'success')
+      onSnackbar(r.notice ?? '已启动院校图片裁切工具；若没有弹出来，请查看任务栏是否已有窗口被激活', 'success')
     } catch (err) {
       onSnackbar(ipcErrorMessage(err), 'error')
     } finally {
@@ -1264,6 +1265,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
   const levelCounts = useMemo(() => {
     const acc: Record<string, number> = { 'A+': 0, 'A': 0, 'A-': 0, 'B+': 0 }
     for (const u of universities) {
+      if (u.fieldStatus?.disciplineLevel?.state === 'unchecked') continue
       const key = u.disciplineLevel ?? ''
       if (key in acc) acc[key] += 1
     }
@@ -1289,7 +1291,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
       let okFilter = true
       if (libFilter !== 'all') {
         const [field, value] = libFilter.split(':')
-        if (field === 'level') okFilter = (u.disciplineLevel ?? '未参评') === value
+        if (field === 'level') okFilter = levelText(u.disciplineLevel, u.fieldStatus?.disciplineLevel?.state) === value
       }
       const okKw =
         kw === '' ||
@@ -1521,7 +1523,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                     <div className="r">
                       {groups.appearance >= 3 && <>
                       <div className="row">
-                        <span className="chip">学科评估 {levelText(todayUniversity?.disciplineLevel ?? null)}</span>
+                        <span className="chip">学科评估 {levelText(todayUniversity?.disciplineLevel ?? null, todayUniversity?.fieldStatus?.disciplineLevel?.state)}</span>
                         {todayUniversity?.ruanke && !todayUniversity.ruanke.notRanked && todayUniversity.ruanke.rank != null && (
                           <span className="chip">
                             软科第 {todayUniversity.ruanke.rank} · {todayUniversity.ruanke.percentile ?? '—'}
@@ -1857,6 +1859,11 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                     「数据版本 / 榜单定稿 / 本机上次同步」取证行，两者是**两份不同的文件**
                     （libraryVersion 是当前专业的院校名单快照），故尾标必须带「专业库」前缀，
                     且只出现在行尾、不与描述句混读——否则又回到「哪个版本是哪个」的混淆。 */}
+                {currentDiscipline?.pilot && (
+                  <div className="discipline-pending">
+                    <span className="d">{currentDiscipline.note}</span>
+                  </div>
+                )}
                 {disciplineReady ? (
                   <details className="set-fold" data-fold="data-policy">
                     <summary>
@@ -1870,7 +1877,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({
                       <div className="set-row">
                         <span className="lb">
                           <span className="t">收录口径</span>
-                          <span className="d">{selectionText(catalog)}</span>
+                          <span className="d">{currentDiscipline?.pilot ? currentDiscipline.note : selectionText(catalog)}</span>
                           <span className="d">{policyStatement(catalog)}</span>
                         </span>
                       </div>

@@ -1,3 +1,4 @@
+import { addSpan } from './rowSpans'
 /**
  * xlsx 解析器：SheetJS → 每 sheet 字符串二维数组
  * - sheet_to_json({header:1, raw:false, defval:''}) 取格式化文本
@@ -36,6 +37,13 @@ export async function parseXlsx(filePath: string): Promise<XlsxParseResult> {
     const rows = raw.map((row) => (row as unknown[]).map((cell) => (cell == null ? '' : String(cell).trim())))
     // 兜底：`!ref` 缺失或失真时（第三方工具产出的 xlsx 可能没有 ref），按实际行数再判一次
     assertSheetRows(name, rows.length)
+    const origin = ref ? XLSX.utils.decode_range(ref).s : { r: 0, c: 0 }
+    for (const {s, e} of ws['!merges'] ?? []) {
+      const row = rows[s.r - origin.r]
+      if (row && s.c === e.c && e.r - origin.r < rows.length) {
+        addSpan(row, s.c - origin.c, e.r - s.r + 1)
+      }
+    }
     return { name, rows }
   })
 

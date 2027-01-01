@@ -10,6 +10,7 @@
 import { addDays, diffDays, isValidDateStr, todayStr } from '../src/lib/dateUtils'
 import { fnv1a } from '../src/lib/hash'
 import { resolveBrand } from '../src/lib/brand'
+import { applyBrandOverrides } from '../src/lib/brandOverride'
 import { findDiscipline, resolveDiscipline } from '../src/lib/discipline'
 import type {
   DayPickState,
@@ -22,7 +23,6 @@ import type {
   TodayUniversity,
   University,
   UniversityBadge,
-  UniversityBrandOverrides,
   UniversityImage,
   UniversityLibrary,
   UniversityState
@@ -48,32 +48,8 @@ export function isPinDuration(v: unknown): v is PinDuration {
   return v === '1d' || v === '3d' || v === '1w' || v === '1m' || v === 'forever'
 }
 
-/**
- * 套用手填配色覆盖层（V3 增量，纯函数）：
- * - 无覆盖 → 原样返回该条（同一引用，调用方零成本）
- * - 有覆盖 → 返回**新对象**（绝不原地改库数据），只覆盖 primary / secondary
- *   覆盖字段为 null → 不覆盖，保留库内官方值（用户「清除手填」即回到官方色）
- *   库内 brand 为 null 且被手填 → 补出完整 BrandTheme 结构（tint / deep 仍为 null，由 resolveBrand 派生）
- * - tint / deep 一律不覆盖：它们仍由 resolveBrand 自动派生
- */
-export function applyBrandOverrides(list: University[], overrides: UniversityBrandOverrides): University[] {
-  if (!Array.isArray(list)) return []
-  if (!overrides || typeof overrides !== 'object') return list
-  // 无任何有效覆盖 → 原样返回（保持引用一致，仓库数据零拷贝）
-  if (Object.keys(overrides).length === 0) return list
-  return list.map((uni) => {
-    const ov = uni && typeof uni.id === 'string' ? overrides[uni.id] : undefined
-    if (!ov) return uni
-    const primary = ov.primary ?? uni.brand?.primary ?? null
-    const secondary = ov.secondary ?? uni.brand?.secondary ?? null
-    const nextBrand = {
-      ...(uni.brand ?? { primary: null, secondary: null, tint: null, deep: null }),
-      primary,
-      secondary
-    }
-    return { ...uni, brand: nextBrand }
-  })
-}
+// 保留既有导出入口；覆盖层的纯逻辑放在 src/lib，供 Electron 存储与渲染端共用。
+export { applyBrandOverrides }
 
 /**
  * 读取院校库（含种子回退），并套用手填配色覆盖层。

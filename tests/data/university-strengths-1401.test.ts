@@ -43,13 +43,13 @@ describe('1401 集成电路科学与工程优势方向', () => {
     }
   })
 
-  it('仅保留两校身份缺口及东南大学简介说明', () => {
+  it('保留两校身份缺口和东南大学收录说明', () => {
     const withNotes = lib.universities.filter(u => u.notes)
     expect(withNotes.map(u => u.id).sort()).toEqual(['fzu', 'seu', 'sustech'])
     for (const u of withNotes) {
       expect(u.notes).not.toContain('strengths')
       if (u.id === 'seu') {
-        expect(u.notes).toContain('intro 仍为占位')
+        expect(u.notes).toContain('跨口径补录')
         expect(u.strengths).toEqual(['集成电路EDA', '高能效芯片设计', '功率集成芯片与系统'])
       } else {
         expect(u.notes).toContain('brand 官方色值待人工核实补录')
@@ -60,9 +60,10 @@ describe('1401 集成电路科学与工程优势方向', () => {
 
   it('34 校空值和东南大学旧标签已更新，种子版本和说明同步', () => {
     expect(lib.universities.every(u => u.strengths?.length)).toBe(true)
-    expect(lib.version).toBe('2026.10-1401 r10')
+    expect(lib.version).toBe('2026.10-1401 r22')
     expect(lib.revision).toContain('libRevision 4 → 5')
-    expect(lib.updatedAt).toBe('2026-12-27')
+    expect(lib.updatedAt).toBe('2026-12-30')
+    expect(lib.revision).toContain('【2026-12-29 学科榜排序】')
     expect(lib.fieldNotes?.strengths).toContain(base + '.md')
     expect(lib.fieldNotes?.contentGap).toContain('35 校 strengths 均已核验')
   })

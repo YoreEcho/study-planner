@@ -5,7 +5,7 @@
  *  - 所有请求只在主进程发起（注入 fetchImpl 便于测试）；HTTPS + 超时 + 响应大小上限；
  *  - 前沿数据包必须先通过 validateFrontierFeed 才替换内存/缓存；失败保留上次成功数据，
  *    从未成功时渲染层回退内置静态快照（离线完全可用）；
- *  - 应用更新只选取 setup exe；下载到单独目录并校验大小/可选 SHA-256；
+ *  - 应用更新只选取 setup exe；下载到单独目录并校验大小和 SHA-256；
  *    是否下载、是否安装都由渲染层用户点击确认，安装调用前不会自动执行。
  */
 import { app, net } from 'electron'
@@ -27,7 +27,31 @@ import {
   type OnlinePrefs,
   type OnlineState
 } from '../src/lib/frontierFeed'
-import { isNewerVersion, parseLatestRelease, type ParsedRelease, type ReleaseAsset } from '../src/lib/appUpdate'
+import { handoff, supportsRecovery } from './updateGuard'
+import { trustedBase, type TrustedBase } from './trustedBase'
+import { tryDelta, type DeltaBase } from './verifiedDelta'
+import { ReleaseChannel, releasePage, fetchAsset } from './releaseChannel'
+import { isNewerVersion, type ParsedRelease, type ReleaseAsset } from '../src/lib/appUpdate'
+
+const MAX_INSTALLER_BYTES = 800 * 1024 * 1024
+
+// 只使用刚从 Release 读取的摘要。缓存文件和本地元数据均不构成校验依据。
+async function verifyInstaller(file: string, asset: ReleaseAsset, signal?: AbortSignal): Promise<void> {
+  const stat = await fsp.lstat(file)
+  if (!stat.isFile() || !stat.size || stat.size > MAX_INSTALLER_BYTES || (asset.size && stat.size !== asset.size)) {
+    throw new Error('安装包大小校验失败')
+  }
+  const hash = crypto.createHash('sha256')
+  const secondary = asset.sha512 ? crypto.createHash('sha512') : null
+  for await (const chunk of fs.createReadStream(file, { end: stat.size - 1, signal })) {
+    hash.update(chunk)
+    secondary?.update(chunk)
+  }
+  if (secondary && secondary.digest('base64') !== asset.sha512) throw new Error('安装包 SHA-512 校验失败')
+  if ('sha256:' + hash.digest('hex') !== asset.digest?.toLowerCase()) {
+    throw new Error('安装包 SHA-256 校验失败')
+  }
+}
 
 const APP_RELEASE_API = 'https://api.github.com/repos/YoreEcho/study-planner/releases/latest'
 const FRONTIER_TIMEOUT_MS = 20_000
@@ -51,9 +75,10 @@ export interface OnlineUpdatesOptions {
   userDataDir: string
   allowedCodes?: readonly string[]
   appVersion?: string
+  deltaBase?: DeltaBase
   fetchImpl?: LiveFetch
   now?: () => Date
-  spawnImpl?: (file: string, args: string[], opts: Record<string, unknown>) => { unref?: () => void }
+  spawnImpl?: (file: string, args: string[], opts: Record<string, unknown>) => { unref?: () => void; once?: NodeJS.EventEmitter['once'] }
   quitImpl?: () => void
   notify?: (state: OnlineState) => void
 }
@@ -107,6 +132,8 @@ export class OnlineUpdates {
   private readonly cacheFile: string
   private readonly metaFile: string
   private readonly allowedCodes: readonly string[]
+  private verifiedPrevious?: TrustedBase
+  private readonly deltaBase?: DeltaBase
   private readonly appVersion: string
   private readonly fetchImpl: LiveFetch
   private readonly now: () => Date
@@ -125,10 +152,13 @@ export class OnlineUpdates {
   private dataSource: 'online' | 'cache' | 'builtin' = 'builtin'
   private appUpdate: AppUpdateState
   private downloadedPath: string | null = null
+  private readonly channel = new ReleaseChannel()
   private activeAsset: ReleaseAsset | null = null
 
   private frontierInFlight: Promise<void> | null = null
   private appInFlight: Promise<void> | null = null
+  private downloadController: AbortController | null = null
+  private installing = false
   private downloadInFlight: Promise<void> | null = null
   private frontierTimer: ReturnType<typeof setTimeout> | null = null
   private appTimer: ReturnType<typeof setInterval> | null = null
@@ -142,8 +172,11 @@ export class OnlineUpdates {
     this.cacheFile = path.join(this.dataDir, 'frontier-feed-cache.json')
     this.metaFile = path.join(this.dataDir, 'frontier-sync-meta.json')
     this.allowedCodes = [...(options.allowedCodes ?? ['0810'])]
+    this.deltaBase = options.deltaBase && { ...options.deltaBase }
     this.appVersion = options.appVersion ?? app.getVersion()
-    this.fetchImpl = options.fetchImpl ?? ((url, init) => net.fetch(url, init as never) as unknown as Promise<LiveFetchResponse>)
+    this.fetchImpl = options.fetchImpl ?? ((url, init) =>
+      // Electron net.fetch 在 manual 模式直接拒绝重定向，无法检查 Location。
+      init?.redirect === 'manual' ? globalThis.fetch(url, init) : net.fetch(url, init as never))
     this.now = options.now ?? (() => new Date())
     this.notify = options.notify
     this.spawnImpl = options.spawnImpl
@@ -209,7 +242,7 @@ export class OnlineUpdates {
     const ctrl = new AbortController()
     const timer = setTimeout(() => ctrl.abort(), timeoutMs)
     try {
-      const res = await this.fetchImpl(url, { ...init, signal: ctrl.signal, redirect: 'follow' })
+      const res = await this.fetchImpl(url, { ...init, signal: ctrl.signal, redirect: url === APP_RELEASE_API ? 'error' : 'follow' })
       if (consume) return await consume(res)
       return res
     } finally {
@@ -291,6 +324,7 @@ export class OnlineUpdates {
 
   stop(): void {
     this.stopped = true
+    this.downloadController?.abort()
     this.started = false
     if (this.frontierTimer) clearTimeout(this.frontierTimer)
     this.frontierTimer = null
@@ -379,13 +413,22 @@ export class OnlineUpdates {
       await this.appInFlight
       return this.getState()
     }
+    // 退避期间复用当前已验证结果，避免重复弹窗和网络请求。
+    const now = this.now().getTime()
+    if (now < this.channel.retryAt) return this.getState()
+    const age = now - Date.parse(this.appUpdate.checkedAt ?? '')
+    if (!this.appUpdate.error && !this.appUpdate.retryAt && age >= 0 && age < 60000 &&
+        (this.appUpdate.status === 'up-to-date' || (this.appUpdate.status === 'available' && this.activeAsset))) {
+      return this.getState()
+    }
+    this.channel.retryAt = 0
     this.appInFlight = (async () => {
       const checkedAt = this.now().toISOString()
       if (this.appUpdate.status === 'downloading' || this.appUpdate.status === 'downloaded') return
-      this.appUpdate = { ...this.appUpdate, status: 'checking', error: null, checkedAt }
+      this.appUpdate = { ...this.appUpdate, status: 'checking', retryAt: undefined, error: null, checkedAt }
       this.emit()
       try {
-        const raw = await this.request(
+        const release = await this.request(
           APP_RELEASE_API,
           {
             method: 'GET',
@@ -396,43 +439,61 @@ export class OnlineUpdates {
             }
           },
           APP_CHECK_TIMEOUT_MS,
-          async (res) => {
-            if (!res.ok) throw new Error(`GitHub 返回 HTTP ${res.status}`)
-            return this.readJsonResponse(res, 1024 * 1024)
-          }
+          res => this.channel.check(res, this.fetchImpl, this.appVersion, this.now().getTime())
         )
-        const release = parseLatestRelease(raw)
-        if (!release) throw new Error('Release 响应格式无效')
+        if (!('tag' in release)) throw new Error('Release 响应格式无效')
+        const retryAt = this.channel.retryAt || undefined
         if (!isNewerVersion(release.tag, this.appVersion)) {
           this.activeAsset = null
           this.appUpdate = {
             ...initialAppState(this.appVersion),
             status: 'up-to-date',
+            retryAt,
+            releaseUrl: release.htmlUrl,
             latestVersion: release.tag.replace(/^v/, ''),
             checkedAt
           }
           this.emit()
           return
         }
-        this.activeAsset = release.asset
+        const asset = release.asset && /^sha256:[0-9a-f]{64}$/i.test(release.asset.digest ?? '') ? release.asset : null
+        this.verifiedPrevious = undefined
+        this.activeAsset = asset
+        this.downloadedPath = null
+        if (asset) {
+          const target = path.join(this.updatesDir, asset.name)
+          try {
+            await verifyInstaller(target, asset)
+            this.downloadedPath = target
+          } catch {
+            // 缓存缺失、损坏或同名旧文件均回到可下载状态。
+          }
+        }
         this.appUpdate = {
           ...initialAppState(this.appVersion),
-          status: 'available',
+          status: this.downloadedPath ? 'downloaded' : 'available',
+          canInstall: Boolean(this.downloadedPath),
+          downloadProgress: this.downloadedPath ? 100 : null,
           latestVersion: release.tag.replace(/^v/, ''),
+          retryAt,
           releaseTitle: release.title,
           releaseNotes: release.notes,
           releaseUrl: release.htmlUrl,
           publishedAt: release.publishedAt,
-          assetName: release.asset?.name ?? null,
-          assetSize: release.asset?.size || null,
+          assetName: asset?.name ?? null,
+          assetSize: asset?.size || null,
           checkedAt
         }
         this.emit()
       } catch (err) {
+        this.activeAsset = null
+        this.downloadedPath = null
         this.appUpdate = {
           ...initialAppState(this.appVersion),
           status: 'error',
           checkedAt,
+          releaseUrl: releasePage,
+          retryAt: this.channel.retryAt || undefined,
           error: errText(err)
         }
         this.emit()
@@ -456,85 +517,117 @@ export class OnlineUpdates {
       if (this.appUpdate.status !== 'downloaded') throw new Error('当前没有可下载的新版本安装包')
       return this.getState()
     }
+    const controller = new AbortController()
+    this.downloadController = controller
+    const { signal } = controller
     this.downloadInFlight = (async () => {
       this.appUpdate = { ...this.appUpdate, status: 'downloading', downloadProgress: 0, error: null }
       this.emit()
       const filename = path.basename(asset.name)
       const target = path.join(this.updatesDir, filename)
-      const part = `${target}.part`
+      const part = target + '.part'
+      let pendingBody: ReadableStream<Uint8Array> | ReadableStreamDefaultReader<Uint8Array> | undefined
+      const timeout = setTimeout(() => controller.abort(new Error('下载安装包超时')), 15 * 60_000)
       try {
         await fsp.mkdir(this.updatesDir, { recursive: true })
         await fsp.rm(part, { force: true })
-        const res = await this.request(asset.url, { method: 'GET' }, 15 * 60_000)
-        if (!res.ok) throw new Error(`下载安装包失败：HTTP ${res.status}`)
-        const contentLength = Number(res.headers?.get('content-length') ?? NaN)
-        if (Number.isFinite(contentLength) && contentLength > 800 * 1024 * 1024) {
-          throw new Error('安装包超过 800MB 安全上限')
+        signal.throwIfAborted()
+        if (asset.size > MAX_INSTALLER_BYTES) throw new Error('安装包超过 800MB 安全上限')
+        if (supportsRecovery()) {
+          this.verifiedPrevious = await trustedBase(this.updatesDir, this.appVersion, this.fetchImpl, signal, this.channel)
+          signal.throwIfAborted()
         }
-        const hash = asset.digest?.startsWith('sha256:') ? crypto.createHash('sha256') : null
-        let received = 0
-        let lastPercent = -1
-        const fh = await fsp.open(part, 'w')
-        try {
-          const body = res.body as { getReader?: () => { read(): Promise<{ done: boolean; value?: Uint8Array }> } }
-          if (body && typeof body.getReader === 'function') {
-            const reader = body.getReader()
-            for (;;) {
-              const chunk = await reader.read()
-              if (chunk.done) break
-              if (!chunk.value) continue
-              received += chunk.value.byteLength
-              if (received > 800 * 1024 * 1024) throw new Error('安装包超过 800MB 安全上限')
-              await fh.write(Buffer.from(chunk.value))
-              hash?.update(chunk.value)
-              const total = asset.size || (Number.isFinite(contentLength) ? contentLength : 0)
-              if (total > 0) {
-                const percent = Math.min(99, Math.floor((received / total) * 100))
-                if (percent !== lastPercent) {
-                  lastPercent = percent
-                  this.appUpdate = { ...this.appUpdate, downloadProgress: percent }
-                  this.emit()
+        const reused = await tryDelta(this.verifiedPrevious?.delta ?? this.deltaBase, this.appVersion, asset, part, this.fetchImpl, signal, percent => {
+          if (percent === this.appUpdate.downloadProgress) return
+          this.appUpdate = { ...this.appUpdate, downloadProgress: percent }
+          this.emit()
+        })
+        if (!reused) {
+          signal.throwIfAborted()
+          const res = await fetchAsset(this.fetchImpl, asset.url, signal)
+          const body = res.body as ReadableStream<Uint8Array> | undefined
+          pendingBody = body
+          if (!res.ok) throw new Error(`下载安装包失败：HTTP ${res.status}`)
+          const contentLength = Number(res.headers?.get('content-length') ?? NaN)
+          if (Number.isFinite(contentLength) && contentLength > MAX_INSTALLER_BYTES) {
+            throw new Error('安装包超过 800MB 安全上限')
+          }
+          if (Number.isFinite(contentLength) && contentLength !== asset.size) throw new Error('安装包大小校验失败')
+          let received = 0
+          let lastPercent = -1
+          const fh = await fsp.open(part, 'wx')
+          try {
+            if (body && typeof body.getReader === 'function') {
+              const reader = body.getReader()
+              pendingBody = reader
+              for (;;) {
+                signal.throwIfAborted()
+                const chunk = await reader.read()
+                if (chunk.done) break
+                if (!chunk.value) continue
+                received += chunk.value.byteLength
+                if (received > asset.size) throw new Error('安装包大小校验失败')
+                await fh.writeFile(chunk.value)
+                const total = asset.size || (Number.isFinite(contentLength) ? contentLength : 0)
+                if (total > 0) {
+                  const percent = Math.min(99, Math.floor((received / total) * 100))
+                  if (percent !== lastPercent) {
+                    lastPercent = percent
+                    this.appUpdate = { ...this.appUpdate, downloadProgress: percent }
+                    this.emit()
+                  }
                 }
               }
+            } else if (typeof res.arrayBuffer === 'function') {
+              const buf = Buffer.from(await res.arrayBuffer())
+              received = buf.byteLength
+              if (received > MAX_INSTALLER_BYTES) throw new Error('安装包超过 800MB 安全上限')
+              if (received !== asset.size) throw new Error('安装包大小校验失败')
+              await fh.writeFile(buf)
+            } else {
+              throw new Error('下载响应没有可读内容')
             }
-          } else if (typeof res.arrayBuffer === 'function') {
-            const buf = Buffer.from(await res.arrayBuffer())
-            received = buf.byteLength
-            await fh.write(buf)
-            hash?.update(buf)
-          } else {
-            throw new Error('下载响应没有可读内容')
+            pendingBody = undefined
+          } finally {
+            await fh.close()
           }
-        } finally {
-          await fh.close()
         }
-        if (received === 0) throw new Error('下载的安装包为空')
-        if (asset.size > 0 && received !== asset.size) {
-          throw new Error(`安装包大小校验失败（应为 ${asset.size} 字节，实际 ${received} 字节）`)
-        }
-        if (hash && asset.digest) {
-          const actual = `sha256:${hash.digest('hex')}`
-          if (actual.toLowerCase() !== asset.digest.toLowerCase()) throw new Error('安装包 SHA-256 校验失败')
-        }
+        signal.throwIfAborted()
+        await verifyInstaller(part, asset, signal)
+        signal.throwIfAborted()
         await fsp.rename(part, target)
         this.downloadedPath = target
-        this.appUpdate = { ...this.appUpdate, status: 'downloaded', canInstall: true, downloadProgress: 100 }
+        this.appUpdate = { ...this.appUpdate, status: 'downloaded', canInstall: true, downloadProgress: 100, canRecover: !!this.verifiedPrevious && /^study-planner-setup-[0-9.]+\.exe$/.test(asset.name) }
         this.emit()
       } catch (err) {
+        const error = signal.aborted
+          ? (signal.reason?.name === 'AbortError' ? null : errText(signal.reason))
+          : errText(err)
+        controller.abort()
+        // 头部拒绝时取消响应体，开始读取后则通过持锁的 reader 取消。
+        // 不等待底层网络关闭，以免清理半包和重试被拖住。
+        void pendingBody?.cancel?.().catch(() => {})
         try {
           await fsp.rm(part, { force: true })
         } catch {
           /* 忽略清理失败 */
         }
-        // 保留下载入口与已选安装包：临时断网/校验失败后，用户可以直接重试下载。
+        // 网络中断和取消允许重试。元数据或文件完整性异常则撤销下载资格。
+        const rejected = Boolean(error && /校验失败|跳转|安全上限/.test(error))
+        if (rejected) this.activeAsset = null
         this.appUpdate = {
           ...this.appUpdate,
           status: 'available',
+          assetName: rejected ? null : asset.name,
+          assetSize: rejected ? null : asset.size,
           canInstall: false,
-          error: errText(err),
+          error,
           downloadProgress: null
         }
         this.emit()
+      } finally {
+        clearTimeout(timeout)
+        this.downloadController = null
       }
     })()
     try {
@@ -545,28 +638,53 @@ export class OnlineUpdates {
     return this.getState()
   }
 
+  async cancelAppUpdate(): Promise<OnlineState> {
+    this.downloadController?.abort()
+    await this.downloadInFlight
+    return this.getState()
+  }
+
   /** 调用方必须已经获得用户明确确认；本方法只启动安装器，不静默更新。 */
   async installAppUpdate(): Promise<OnlineState> {
-    if (this.appUpdate.status !== 'downloaded' || !this.downloadedPath) {
+    if (this.installing) throw new Error('正在启动安装器')
+    if (this.appUpdate.status !== 'downloaded' || !this.downloadedPath || !this.activeAsset) {
       throw new Error('请先下载更新安装包')
     }
-    if (!fs.existsSync(this.downloadedPath)) {
+    this.installing = true
+    try {
+      await verifyInstaller(this.downloadedPath, this.activeAsset)
+    } catch {
+      this.installing = false
       this.downloadedPath = null
-      this.appUpdate = {
-        ...this.appUpdate,
-        status: 'error',
-        canInstall: false,
-        error: '已下载的安装包不存在，请重新下载'
-      }
+      this.activeAsset = null
+      const error = '安装包不存在或校验失败，请从官方发布页核对'
+      this.appUpdate = { ...this.appUpdate, status: 'available', assetName: null, assetSize: null, canInstall: false, downloadProgress: null, error }
       this.emit()
-      throw new Error('已下载的安装包不存在，请重新下载')
+      throw new Error(error)
     }
-    const spawnImpl = this.spawnImpl ?? ((file: string, args: string[], opts: Record<string, unknown>) => spawn(file, args, opts))
-    const child = spawnImpl(this.downloadedPath, [], { detached: true, stdio: 'ignore' })
-    child.unref?.()
-    const quit = this.quitImpl ?? (() => app.quit())
-    setTimeout(quit, 250).unref?.()
-    return this.getState()
+    try {
+      if (this.appUpdate.canRecover && this.verifiedPrevious) {
+        await handoff(this.updatesDir, this.verifiedPrevious, this.activeAsset)
+        setTimeout(this.quitImpl ?? (() => app.quit()), 250).unref?.()
+        return this.getState()
+      }
+      const spawnImpl = this.spawnImpl ?? spawn
+      const child = spawnImpl(this.downloadedPath, [], { detached: true, stdio: 'ignore' })
+      // Windows 可能异步报告启动失败。只有收到 spawn 事件才能退出。
+      if (child.once) {
+        await new Promise<void>((resolve, reject) => {
+          child.once!('error', reject)
+          child.once!('spawn', resolve)
+        })
+      }
+      child.unref?.()
+      const quit = this.quitImpl ?? (() => app.quit())
+      setTimeout(quit, 250).unref?.()
+      return this.getState()
+    } catch (err) {
+      this.installing = false
+      throw err
+    }
   }
 }
 

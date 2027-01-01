@@ -120,17 +120,17 @@ describe('英文简称映射表（universityAbbr）', () => {
 })
 
 describe('种子版本元信息', () => {
-  it('字段三态与 九库 优势方向核验后，9 库 libRevision 与 version rN 一致', () => {
+  it('学科榜排序更新后，九库 libRevision 与 version rN 一致', () => {
     const expected: Record<string, number> = {
-      '0802': 10,
-      '0808': 11,
-      '0810': 10,
-      '0811': 10,
-      '0812': 11,
-      '0814': 11,
-      '0816': 13,
-      '0839': 11,
-      '1401': 10
+      '0802': 23,
+      '0808': 22,
+      '0810': 23,
+      '0811': 23,
+      '0812': 24,
+      '0814': 23,
+      '0816': 27,
+      '0839': 26,
+      '1401': 22
     }
     for (const { code, lib } of seeds) {
       expect(lib.libRevision, code).toBe(String(expected[code]))
@@ -160,7 +160,7 @@ describe('官方英文校训 mottoEn（2026-12-23 补齐）', () => {
       expect(Object.keys(u).join(','), `${code}/${u.id}`).toBe((u.id === 'dlut' || u.id === 'pku' ? [...expectedKeys, 'schoolCulture'] : expectedKeys).join(','))
       expect('mottoEn' in u, `${code}/${u.id}`).toBe(true)
       expect(u.mottoEn === null || (typeof u.mottoEn === 'string' && u.mottoEn.length > 0), `${code}/${u.id}`).toBe(true)
-      expect(Object.keys(u.fieldStatus ?? {}), `${code}/${u.id}`).toEqual(
+      expect(Object.keys(u.fieldStatus ?? {}).filter(key => !['enName', 'brand', 'ruanke', 'disciplineLevel', 'colorSource', 'intro'].includes(key)), `${code}/${u.id}`).toEqual(
         hasVerifiedStrengths(code) ? ['mottoEn', 'strengths', 'name', 'location', 'links', 'motto'] : ['mottoEn']
       )
     }

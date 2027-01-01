@@ -79,6 +79,7 @@ test('capture the desktop UI screens', async () => {
     await settingsButton.hover()
     await expect(gear).not.toHaveCSS('transform', 'none', { timeout: 1500 })
     await page.emulateMedia({ reducedMotion: 'reduce' })
+    await settingsButton.hover()
     await expect(gear).not.toHaveCSS('transform', 'none')
     await settingsButton.click()
     await expect(page.locator('.set-nav .active .ic')).toHaveCSS('animation-name', 'settings-select')
@@ -258,6 +259,23 @@ test('capture the desktop UI screens', async () => {
     await widget.emulateMedia({ reducedMotion: 'reduce' })
     await expect(widget.locator('.w53-card')).toHaveCSS('animation-duration', '0.2s')
     await capture(widget, 'desktop-widget')
+
+    const expandedCard = widget.locator('.w53-card')
+    const collapsedCard = widget.locator('.w53-collapsed')
+    await expandedCard.evaluate(el => el.setAttribute('data-test-prelaid', 'expanded'))
+    await collapsedCard.evaluate(el => el.setAttribute('data-test-prelaid', 'collapsed'))
+    await expect(collapsedCard).toBeHidden()
+    await widget.getByRole('button', { name: '收起挂件', exact: true }).click()
+    await expect(expandedCard).toBeHidden()
+    await expect(collapsedCard).toBeVisible()
+    await expect(collapsedCard).toHaveAttribute('data-test-prelaid', 'collapsed')
+    await expect(expandedCard.locator('..')).toHaveAttribute('inert', '')
+    await widget.getByRole('button', { name: '展开挂件', exact: true }).click()
+    await expect(expandedCard).toBeVisible()
+    await expect(collapsedCard).toBeHidden()
+    await expect(expandedCard).toHaveAttribute('data-test-prelaid', 'expanded')
+    await expect(expandedCard.getByRole('button', { name: '主界面' })).toBeInViewport()
+
 
     // 挂件发起的新请求应能重定向已打开的设置，不影响下次从主窗口进入。
     const widgetSettings = widget.getByRole('button', { name: '打开设置' })

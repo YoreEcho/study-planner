@@ -135,6 +135,32 @@ describe('前沿数据包纯函数', () => {
     ).toEqual(DEFAULT_ONLINE_PREFS)
   })
 
+  it('内置最新离线批次与发行数据一致，不能一直停在首批三条', async () => {
+    const { loadOfflineUpdates } = await import('../../src/data/frontierUpdates')
+    expect(await loadOfflineUpdates()).toEqual(FEED.updates)
+  })
+
+  it('空方向列表不覆盖当前专业的本地方向', () => {
+    expect(directionsFromFeed({ ...FEED, directions: { '0810': [] } }, '0810')).toBeNull()
+  })
+
+  it('其他专业发布新批次不能抹掉当前专业的离线条目或刷新其日期', () => {
+    const local = localFrontierBundle(FRONTIER_DATASET)
+    const other = { ...FEED.updates.items[0], disciplineCodes: ['0811'], publishedAt: '2026-12-28' }
+    const partial = { ...FEED, updates: { ...FEED.updates, items: [other] } }
+    expect(feedFrontierBundle(partial, local, '0810')).toBe(local)
+    expect(feedFrontierBundle(partial, local, '0811').updates).toEqual([other])
+  })
+
+  it('本专业最新发布日期独立于其他专业和整个批次，未来条目不计入', async () => {
+    const { disciplineFreshness } = await import('../../src/lib/frontierUpdates')
+    const dates = ['2026-12-31', '2026-12-01', '2026-11-29']
+    const items = dates.map(publishedAt => ({ ...FEED.updates.items[0], publishedAt }))
+    expect(disciplineFreshness(items, '2026-12-15')).toEqual({ latest: '2026-12-01', days: 14, stale: false })
+    expect(disciplineFreshness(items, '2026-12-16')).toEqual({ latest: '2026-12-01', days: 15, stale: true })
+    expect(disciplineFreshness([], '2026-12-16')).toEqual({ latest: null, days: null, stale: true })
+  })
+
   it('数据包优先，本专业缺省时调用方回退内置快照', () => {
     expect(directionsFromFeed(FEED, '0810')).toEqual(FEED.directions['0810'])
     expect(directionsFromFeed(FEED, '不存在')).toBeNull()

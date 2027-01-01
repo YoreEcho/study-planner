@@ -25,6 +25,8 @@ export interface ReleaseAsset {
   size: number
   url: string
   digest: string | null
+  sha512?: string
+  blockmap?: { size: number; sha256: string }
 }
 
 /** 仅选 Windows 安装器（setup exe）；便携版 zip 不用于自动安装。 */
@@ -32,9 +34,9 @@ export function selectInstallerAsset(assets: unknown): ReleaseAsset | null {
   if (!Array.isArray(assets)) return null
   const exes = assets
     .map((a) => a as Record<string, unknown>)
-    .filter((a): a is Record<string, unknown> & { name: string } => typeof a.name === 'string' && /\.exe$/i.test(a.name))
+    .filter((a): a is Record<string, unknown> & { name: string } => a != null && typeof a.name === 'string' && /\.exe$/i.test(a.name))
   const preferred = exes.find((a) => /setup/i.test(a.name)) ?? null
-  if (!preferred) return null
+  if (!preferred || /[<>:"/\\|?*\x00-\x1f]/.test(preferred.name)) return null
   const url = preferred.browser_download_url
   if (typeof url !== 'string' || url.length > 2048) return null
   try {

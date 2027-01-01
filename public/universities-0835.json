@@ -1,0 +1,2954 @@
+{
+  "version": "2026.12-0835 r13",
+  "updatedAt": "2026-12-30",
+  "libRevision": "13",
+  "revision": "首批试点，名单及排除依据见 docs/v6-pilot-candidates.json。r2 按校方公开资料补齐优势方向，证据范围见 docs/v6-pilot-strengths.json。 r3 逐页核对本专业试点优势方向，变更见 docs/v6-pilot-page-review.json。\n【2026-12-29 英文校名】按校方英文官网核验 5 条现有校名并补录来源。\n【2026-12-29 英文校名官网页复核】核对 18 条现有校名并补录直连来源。\n【2026-12-29 英文校名原文复核】通过校方官方正文补核 3 条。\n【2026-12-29 P2 字段证据】登记校色待核实。\n【2026-12-29 第四轮原表复查】登记档位、公开范围或不适用理由。\n【2026-12-30 增强字段】按校方学科资料补充专业简介。复核主色来源，保留原配色。\n【2026-12-30 品牌色来源】核实 15 条学校视觉识别色来源说明。\n【2026-12-30 品牌色来源复核】核实 4 条学校视觉识别色来源说明。\n【2026-12-30 校方标识附件】核实 1 条学校视觉识别色来源说明。\n【2026-12-30 校级标识来源】核实 1 条学校视觉识别色来源说明。",
+  "source": {
+    "discipline": "https://gaokao.eol.cn/daxue/zixun/201712/t20171228_1577157.shtml",
+    "qs": "",
+    "ruanke": "https://www.shanghairanking.cn/rankings/bcsr/2026/0835"
+  },
+  "rotation": {
+    "poolSize": 26,
+    "libraryOnly": 0,
+    "excluded": [],
+    "fallbackBrand": "#2e5aac"
+  },
+  "displayRules": {
+    "primaryRanking": "ruanke",
+    "qsBadgeThreshold": 300,
+    "ruankeSource": "bcsr",
+    "ruankeColumnLabel": "软科 2026"
+  },
+  "discipline": {
+    "code": "0835",
+    "name": "软件工程",
+    "majorName": "软件工程"
+  },
+  "scope": {
+    "statement": "试点库，收录软科 2026 中国最好学科排名首页中已匹配既有身份资料的非军队院校。未核实的专业信息留空。"
+  },
+  "fieldDirections": [
+    {
+      "id": "0835-1",
+      "index": 1,
+      "name": "软件架构评估",
+      "desc": "分析架构选择对性能、安全性和可维护性的影响。",
+      "sourceLabel": "卡内基梅隆大学软件工程研究所",
+      "url": "https://www.sei.cmu.edu/library/the-architecture-tradeoff-analysis-method/"
+    },
+    {
+      "id": "0835-2",
+      "index": 2,
+      "name": "安全持续交付",
+      "desc": "将安全检查纳入开发、构建和交付流程。",
+      "sourceLabel": "卡内基梅隆大学软件工程研究所",
+      "url": "https://www.sei.cmu.edu/news/new-model-provides-blueprint-for-devsecops/"
+    },
+    {
+      "id": "0835-3",
+      "index": 3,
+      "name": "大规模软件测试",
+      "desc": "研究如何为大型系统组织测试并分析测试结果。",
+      "sourceLabel": "卡内基梅隆大学软件工程研究所",
+      "url": "https://www.sei.cmu.edu/library/file_redirect/2018_017_001_529045.pdf/#page=10"
+    }
+  ],
+  "universities": [
+    {
+      "id": "ecnu",
+      "name": "华东师范大学",
+      "enName": "East China Normal University",
+      "location": "上海",
+      "motto": "求实创造，为人师表",
+      "mottoEn": "Seek truth, foster originality, and live up to the name of a teacher",
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.ecnu.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "A",
+      "ruanke": {
+        "rank": 1,
+        "percentile": "前3%",
+        "year": 2026
+      },
+      "intro": "华东师范大学软件工程学院的研究方向包括可信智能嵌入式软件、软硬件协同设计。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "可信智能嵌入式软件",
+        "软硬件协同设计"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第696号，学校标识码 4131010269，华东师范大学，所在地上海市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第696号，学校标识码 4131010269，华东师范大学，所在地上海市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.ecnu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 1401 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.ecnu.edu.cn/info/1094/72888.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://aebs.ecnu.edu.cn/english/wastwwhinawwormalwwniversity/list.htm",
+          "checkedAt": "2026-12-23",
+          "note": "校方英文学院页写明 Adhering to the university motto of \"Seek truth, foster originality, and live up to the name of a teacher\"（求实创造，为人师表）"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0835",
+          "note": "软科 2026 中国最好学科排名 0835"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://www.ecnu.edu.cn/info/1094/59090.htm",
+          "checkedAt": "2026-12-29",
+          "note": "学校官网列明软件工程学院科研方向。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=80",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0835，原表第 80 页，10269 华东师范大学，A 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://english.ecnu.edu.cn/content.jsp?urltype=news.NewsContentUrl&wbnewsid=4072&wbtreeid=1599",
+          "checkedAt": "2026-12-29",
+          "note": "外部读取校方官方正文，核对英文校名；本机直连状态未独立测定。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.ecnu.edu.cn/info/1094/59090.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。学校官网列明软件工程学院科研方向。"
+        }
+      }
+    },
+    {
+      "id": "beihang",
+      "name": "北京航空航天大学",
+      "enName": "Beihang University",
+      "location": "北京",
+      "motto": "德才兼备，知行合一",
+      "mottoEn": "Integrate Virtue with Brilliance and Combine Knowledge with Practice",
+      "brand": {
+        "primary": "#0060A8",
+        "secondary": "#022B4A",
+        "tint": "#E0ECF5",
+        "deep": "#003861"
+      },
+      "colorSource": "《北京航空航天大学章程》载校徽基础色调为北航蓝（CMYK 100/60/0/0）。应用 HEX 为近似值。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.buaa.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "A+",
+      "ruanke": {
+        "rank": 2,
+        "percentile": "前3%",
+        "year": 2026
+      },
+      "intro": "北京航空航天大学的软件工程学科资料提到群体智能与群体软件工程、智能软件工程。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "群体智能与群体软件工程",
+        "智能软件工程"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第6号，学校标识码 4111010006，北京航空航天大学，所在地北京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第6号，学校标识码 4111010006，北京航空航天大学，所在地北京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.buaa.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://buaa.edu.cn/info/1005/1003.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://ev.buaa.edu.cn/About/University_Motto___Spirit.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0835",
+          "note": "软科 2026 中国最好学科排名 0835"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://is.buaa.edu.cn/gybh/jxkyjg/bj/rjxy.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《软件学院-北京航空航天大学国际学院》节选校方公开的相关学科或院系方向。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=80",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0835，原表第 80 页，10006 北京航空航天大学，A+ 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://ev.buaa.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://is.buaa.edu.cn/gybh/jxkyjg/bj/rjxy.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。节选校方公开的相关学科或院系方向。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://news.buaa.edu.cn/info/1010/56580.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "tsinghua",
+      "name": "清华大学",
+      "enName": "Tsinghua University",
+      "location": "北京",
+      "motto": "自强不息，厚德载物",
+      "mottoEn": "Self-discipline and Social Commitment",
+      "brand": {
+        "primary": "#660874",
+        "secondary": "#D93379",
+        "tint": "#EDE1EE",
+        "deep": "#3B0543"
+      },
+      "colorSource": "《清华大学章程》规定校色为紫色和白色。应用当前紫色的具体数值待按视觉规范核对。",
+      "colorCalibrated": true,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.tsinghua.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "A",
+      "ruanke": {
+        "rank": 3,
+        "percentile": "前3%",
+        "year": 2026
+      },
+      "intro": "清华大学在软件工程领域，部分团队研究软件系统建模语言设计、软件验证、仿真和测试技术。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "软件系统建模语言设计",
+        "软件验证、仿真和测试技术"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第3号，学校标识码 4111010003，清华大学，所在地北京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第3号，学校标识码 4111010003，清华大学，所在地北京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.tsinghua.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://xsg.tsinghua.edu.cn/info/1005/1175.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://www.tsinghua.edu.cn/en/About/General_Information.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0835",
+          "note": "软科 2026 中国最好学科排名 0835"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://www.thss.tsinghua.edu.cn/info/1032/1105.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《软件系统与工程研究所-清华大学软件学院》校方列出的研究机构或团队方向，仅代表相关团队。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=80",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0835，原表第 80 页，10003 清华大学，A 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.tsinghua.edu.cn/en/",
+          "checkedAt": "2026-12-29",
+          "note": "校方英文官网核对正式英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.thss.tsinghua.edu.cn/info/1032/1105.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。校方列出的研究机构或团队方向，仅代表相关团队。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.tsinghua.edu.cn/info/1181/51525.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "sdu",
+      "name": "山东大学",
+      "enName": "Shandong University",
+      "location": "山东·济南",
+      "motto": "学无止境，气有浩然",
+      "mottoEn": "Noble in spirit, endless in knowledge",
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "山东大学新闻网校标说明列出山大红的印刷标准值 CMYK 26/100/100/28，适用范围为校标。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.sdu.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "ruanke": {
+        "rank": 4,
+        "percentile": "前3%",
+        "year": 2026
+      },
+      "intro": "山东大学的软件工程学科资料提到人机交互与虚拟现实、软件与数据工程。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "人机交互与虚拟现实",
+        "软件与数据工程"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1375号，学校标识码 4137010422，山东大学，所在地济南市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1375号，学校标识码 4137010422，山东大学，所在地济南市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.sdu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.sdu.edu.cn/sdgk/sdzc.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://www.en.sdu.edu.cn/About_SDU/Introduction.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0835",
+          "note": "软科 2026 中国最好学科排名 0835"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://suz.sdu.edu.cn/info/1087/5469.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《山东大学同等学力人员申请硕士学位专业简介》软件工程学科群。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=80",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0835，原表第 80 页，10422 山东大学，B+ 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.en.sdu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://suz.sdu.edu.cn/info/1087/5469.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。软件工程学科群。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://view.sdu.edu.cn/info/1018/170846.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "uestc",
+      "name": "电子科技大学",
+      "enName": "University of Electronic Science and Technology of China",
+      "location": "四川·成都",
+      "motto": "求实求真，大气大为",
+      "mottoEn": "Seek Truth, Pursue Excellence; Think Big, Achieve Greatness",
+      "brand": {
+        "primary": "#0060ED",
+        "secondary": "#043C8E",
+        "tint": "#E0ECFD",
+        "deep": "#003889"
+      },
+      "colorSource": "学校章程第 21 页说明校徽中两个椭圆采用深蓝和橘红色。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.uestc.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "ruanke": {
+        "rank": 5,
+        "percentile": "前7%",
+        "year": 2026
+      },
+      "intro": "电子科技大学在软件工程领域，相关教师的研究方向包括软件理论、云计算与大数据。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "软件理论",
+        "云计算与大数据"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2378号，学校标识码 4151010614，电子科技大学，所在地成都市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2378号，学校标识码 4151010614，电子科技大学，所在地成都市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.uestc.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0810 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://newsdata.uestc.edu.cn/upload/attach/085e37947f2d5c017c5f758f8a960178.pdf#page=2",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://www.life.uestc.edu.cn/en/info/1003/1315.htm",
+          "checkedAt": "2026-12-23",
+          "note": "校方英文学院页写明 motto（求实求真，大气大为）"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0835",
+          "note": "软科 2026 中国最好学科排名 0835"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://yjsjy.uestc.edu.cn/gmis/jcsjgl/dsfc/dsgrjj/11493?yxsh=09",
+          "checkedAt": "2026-12-29",
+          "note": "《导师个人信息 - 电子科大研招网》校方公开的教师研究或招生方向，仅代表相关教师。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=80",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0835，原表第 80 页，10614 电子科技大学，B+ 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.uestc.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "校方英文官网核对正式英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://yjsjy.uestc.edu.cn/gmis/jcsjgl/dsfc/dsgrjj/11493?yxsh=09",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。校方公开的教师研究或招生方向，仅代表相关教师。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://xxgkw.uestc.edu.cn/__local/A/23/FC/778741892D9413DA3A53590C170_C43C4EF6_A63B5.pdf#page=21",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "dlut",
+      "name": "大连理工大学",
+      "enName": "Dalian University of Technology",
+      "location": "大连",
+      "motto": null,
+      "mottoEn": "Be Diligent, Rigorous, Practical-Minded, and Creative",
+      "schoolCulture": "校风：团结、进取、求实、创新",
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "大连理工大学视觉形象识别系统管理办法以大工蓝为标准主色，并规定按四色印刷色值应用。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.dlut.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "ruanke": {
+        "rank": 6,
+        "percentile": "前7%",
+        "year": 2026
+      },
+      "intro": "大连理工大学在软件工程领域，科研机构涉及先进工业软件与软件工程。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "先进工业软件与软件工程"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第421号，学校标识码 4121010141，大连理工大学，所在地大连市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第421号，学校标识码 4121010141，大连理工大学，所在地大连市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.dlut.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "unchecked",
+          "sourceUrl": "https://www.dlut.edu.cn/xxgk/dxwh/xf.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校级文化页将此语定为校风。原校训字段为大工精神。院系报道口径不同，正式校训待校级材料确认。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "http://scse.dlut.edu.cn/en/Introduction/About_us.htm",
+          "checkedAt": "2026-12-23",
+          "note": "校方英文学院页写明 university academic motto（勤奋、严谨、求实、创新）"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0835",
+          "note": "软科 2026 中国最好学科排名 0835"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://ss.dlut.edu.cn/yqzl/xygk.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《学院概况-大连理工大学软件学院》从学院公布的研究机构名称提取。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=80",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0835，原表第 80 页，10141 大连理工大学，B+ 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.dlut.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "校方英文官网核对正式英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://ss.dlut.edu.cn/yqzl/xygk.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。从学院公布的研究机构名称提取。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://office.dlut.edu.cn/info/1050/2650.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "hit",
+      "name": "哈尔滨工业大学",
+      "enName": "Harbin Institute of Technology",
+      "location": "黑龙江·哈尔滨（另有威海、深圳校区）",
+      "motto": "规格严格，功夫到家",
+      "mottoEn": "Being strict in qualifications for graduates; making every endeavor in educating students.",
+      "brand": {
+        "primary": "#005375",
+        "secondary": "#022B3C",
+        "tint": "#E0EAEE",
+        "deep": "#003044"
+      },
+      "colorSource": "哈尔滨工业大学视觉识别手册 A-4-01 列出哈工大蓝 RGB 0/83/117、网页色值 #005375，校本部日常用色与应用主色一致。",
+      "colorCalibrated": true,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.hit.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "A-",
+      "ruanke": {
+        "rank": 8,
+        "percentile": "前7%",
+        "year": 2026
+      },
+      "intro": "哈尔滨工业大学的软件工程学科资料提到软件服务工程、智能软件工程。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "软件服务工程",
+        "智能软件工程"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第604号，学校标识码 4123010213，哈尔滨工业大学，所在地哈尔滨市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第604号，学校标识码 4123010213，哈尔滨工业大学，所在地哈尔滨市。 校区信息另见 https://computing.hit.edu.cn/11440/list.htm"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.hit.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://xxgk.hit.edu.cn/_upload/article/files/26/b0/aaf6d58f4c5d8d2dee465d117e04/860ec0df-dd3e-4694-adad-cf91a1ea5109.pdf#page=25",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.hit.edu.cn/11938/list.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0835",
+          "note": "软科 2026 中国最好学科排名 0835"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://software.hit.edu.cn/2020/0628/c12743a246532/page.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《软件工程学科概况》节选校方公开的相关学科或院系方向。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=80",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0835，原表第 80 页，10213 哈尔滨工业大学，A- 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.hit.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://software.hit.edu.cn/2020/0628/c12743a246532/page.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。节选校方公开的相关学科或院系方向。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://zri.hit.edu.cn/_upload/article/files/98/51/0533957a4593ace7556731065e61/375a362f-fbc3-4fc2-ba9e-2a62ab40d890.pdf",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "pku",
+      "name": "北京大学",
+      "enName": "Peking University",
+      "location": "北京",
+      "motto": null,
+      "mottoEn": null,
+      "schoolCulture": "校风：爱国、进步、民主、科学；学风：勤奋、严谨、求实、创新",
+      "brand": {
+        "primary": "#94070A",
+        "secondary": "#3B0405",
+        "tint": "#F2E1E2",
+        "deep": "#560406"
+      },
+      "colorSource": "北京大学视觉识别手册同时列有网页用 #94070A 与 RGB 139/0/18。应用主色对应网页用值，两种媒介值分别记录。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.pku.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "A",
+      "ruanke": {
+        "rank": 9,
+        "percentile": "前7%",
+        "year": 2026
+      },
+      "intro": "北京大学的软件工程科研团队介绍提到软件科学与技术、服务科学与工程。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "软件科学与技术",
+        "服务科学与工程"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1号，学校标识码 4111010001，北京大学，所在地北京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1号，学校标识码 4111010001，北京大学，所在地北京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.pku.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0810 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "officially_absent",
+          "sourceUrl": "https://www.xsg.pku.edu.cn/details/1563.html",
+          "checkedAt": "2026-12-27",
+          "note": "北大校史馆区分校风、学风和校训，明确北京大学实无校训。"
+        },
+        "mottoEn": {
+          "state": "officially_absent",
+          "sourceUrl": "https://www.xsg.pku.edu.cn/details/1563.html",
+          "checkedAt": "2026-12-23",
+          "note": "北京大学校史馆《北大校训》明确北大无正式校训，英文站亦无"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0835",
+          "note": "软科 2026 中国最好学科排名 0835"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://se.pku.edu.cn/rcpy/xljy/index.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《软件工程国家工程研究中心 - 学历教育》节选校方公开的相关学科或院系方向。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=80",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0835，原表第 80 页，10001 北京大学，A 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://english.pku.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "校方英文官网核对正式英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://se.pku.edu.cn/rcpy/xljy/index.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。节选校方公开的相关学科或院系方向。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://vim.pku.edu.cn/cjwt",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "zju",
+      "name": "浙江大学",
+      "enName": "Zhejiang University",
+      "location": "浙江·杭州",
+      "motto": "求是创新",
+      "mottoEn": "Seeking Truth, Pursuing Innovation",
+      "brand": {
+        "primary": "#003F88",
+        "secondary": "#B01F24",
+        "tint": "#E0E8F1",
+        "deep": "#00254F"
+      },
+      "colorSource": "浙江大学英文官网列出求是蓝 #003F88 和创新红 #B01F24。应用主色采用求是蓝。仅核对主色来源，其余界面配色未经校方确认。",
+      "colorCalibrated": true,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.zju.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "A+",
+      "ruanke": {
+        "rank": 10,
+        "percentile": "前12%",
+        "year": 2026
+      },
+      "intro": "浙江大学在 2016 年的软件工程资料中列出三元融合系统软件技术与系统、面向云计算的软件开发方法与系统。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "三元融合系统软件技术与系统",
+        "面向云计算的软件开发方法与系统"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第928号，学校标识码 4133010335，浙江大学，所在地杭州市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第928号，学校标识码 4133010335，浙江大学，所在地杭州市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.zju.edu.cn/_upload/article/files/61/d0/004235af4bc4a6871686da300c7b/72e78896-c70d-4c9c-a622-dd5d73059244.pdf#page=2",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.zju.edu.cn/xx1/listm.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://www.zju.edu.cn/english/mission_vision/list.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0835",
+          "note": "软科 2026 中国最好学科排名 0835"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://www.zju.edu.cn/2016/0527/c33433a1519528/pagem.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《建成国内领先的软件工程学科》校方 2016 年介绍的学科方向，保留历史口径。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=80",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0835，原表第 80 页，10335 浙江大学，A+ 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.zju.edu.cn/english/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.zju.edu.cn/2016/0527/c33433a1519528/pagem.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。校方 2016 年介绍的学科方向，保留历史口径。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.zju.edu.cn/english/mission_vision/list.htm",
+          "checkedAt": "2026-12-30",
+          "note": "只核实来源说明和主色映射，四色整体仍待核。"
+        }
+      }
+    },
+    {
+      "id": "gzu",
+      "name": "贵州大学",
+      "enName": "Guizhou University",
+      "location": "贵州·贵阳",
+      "motto": "明德至善，博学笃行",
+      "mottoEn": "Illustrious Virtue, Utmost Goodness, Extensive Learning and Earnest Practice",
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "贵州大学章程列出学校形象识别标准色贵大红（CMYK 30/100/100/10）。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.gzu.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "B-",
+      "ruanke": {
+        "rank": 11,
+        "percentile": "前12%",
+        "year": 2026
+      },
+      "intro": "贵州大学的软件工程学科资料提到计算机软件与理论、数据库技术及应用。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "计算机软件与理论",
+        "数据库技术及应用"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2522号，学校标识码 4152010657，贵州大学，所在地贵阳市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2522号，学校标识码 4152010657，贵州大学，所在地贵阳市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.gzu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0816 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://jswm.gzu.edu.cn/xsxx/list.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://www.gzu.edu.cn/en/11038/list.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0835",
+          "note": "软科 2026 中国最好学科排名 0835"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://www.gzu.edu.cn/435/list.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《软件工程》节选校方公开的相关学科或院系方向。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=80",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0835，原表第 80 页，10657 贵州大学，B- 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.gzu.edu.cn/en/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.gzu.edu.cn/435/list.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。节选校方公开的相关学科或院系方向。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.gzu.edu.cn/_upload/article/files/73/d6/ab8cf6a04fa1a25c56affb28321c/4e548f18-c8e2-4e40-b47f-560472d6fa7d.pdf#page=27",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "cqu",
+      "name": "重庆大学",
+      "enName": "Chongqing University",
+      "location": "重庆",
+      "motto": "耐劳苦，尚俭朴，勤学业，爱国家",
+      "mottoEn": "Endure Toil, Cherish Thrift, Work Hard and Love the Country",
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "重庆大学视觉形象识别管理办法第七条规定主色重大蓝（CMYK 100/70/0/5），辅色为黄和绿。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.cqu.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "ruanke": {
+        "rank": 12,
+        "percentile": "前12%",
+        "year": 2026
+      },
+      "intro": "重庆大学在软件工程领域，招生资料列出的方向包括服务计算与软件服务工程、智能化软件工程。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "服务计算与软件服务工程",
+        "智能化软件工程"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2299号，学校标识码 4150010611，重庆大学，所在地重庆市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2299号，学校标识码 4150010611，重庆大学，所在地重庆市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.cqu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://news.cqu.edu.cn/info/1007/871771.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://accu.cqu.edu.cn/info/1122/2165.htm",
+          "checkedAt": "2026-12-23",
+          "note": "校方英文学院页 School motto（耐劳苦、尚俭朴、勤学业、爱国家）"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0835",
+          "note": "软科 2026 中国最好学科排名 0835"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://yz.cqu.edu.cn/sszyml/2026/24.html",
+          "checkedAt": "2026-12-29",
+          "note": "《重庆大学大数据与软件学院 2026 年硕士招生专业目录》按 083500 软件工程招生方向节选。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=80",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0835，原表第 80 页，10611 重庆大学，B+ 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://zhaosheng.cqu.edu.cn/pub/desktopend/contentpage/1190",
+          "checkedAt": "2026-12-29",
+          "note": "外部读取校方官方正文，核对英文校名；本机直连状态未独立测定。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://yz.cqu.edu.cn/sszyml/2026/24.html",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。按 083500 软件工程招生方向节选。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.cqu.edu.cn/zhongqingdaxueshijuexingxiangshibiexitongguanlibanfa.pdf#page=2",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "nju",
+      "name": "南京大学",
+      "enName": "Nanjing University",
+      "location": "江苏·南京",
+      "motto": "诚朴雄伟，励学敦行",
+      "mottoEn": "Sincerity with Aspiration, Perseverance with Integrity",
+      "brand": {
+        "primary": "#4D0099",
+        "secondary": "#3380FF",
+        "tint": "#EDE4F5",
+        "deep": "#2E005C"
+      },
+      "colorSource": "南京大学党委宣传部视觉形象规范列出标准紫（CMYK 50/100/0/40）和辅助蓝（80/50/0/0）。应用 RGB 是近似取值。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.nju.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "A",
+      "ruanke": {
+        "rank": 13,
+        "percentile": "前12%",
+        "year": 2026
+      },
+      "intro": "南京大学的软件工程学科资料提到软件体系结构、软件测试与质量保证。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "软件体系结构",
+        "软件测试与质量保证"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第753号，学校标识码 4132010284，南京大学，所在地南京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第753号，学校标识码 4132010284，南京大学，所在地南京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.nju.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0810 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://dawww.nju.edu.cn/info/3061/69001.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://www.nju.edu.cn/en/About/University_Motto_Spirit.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0835",
+          "note": "软科 2026 中国最好学科排名 0835"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://www.nju.edu.cn/__local/E/1D/8A/299FD5EB4EC837D6EDB8F9E6F8C_166C8359_2130B.pdf#page=1",
+          "checkedAt": "2026-12-29",
+          "note": "《南京大学智能软件与工程学院》节选校方公开的相关学科或院系方向。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=80",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0835，原表第 80 页，10284 南京大学，A 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.nju.edu.cn/en/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.nju.edu.cn/__local/E/1D/8A/299FD5EB4EC837D6EDB8F9E6F8C_166C8359_2130B.pdf#page=1",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。节选校方公开的相关学科或院系方向。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://xcb.nju.edu.cn/__local/D/50/1E/041DD489FEF3C68ECC170F8AE4C_13B5824E_255A0.pdf",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "nwpu",
+      "name": "西北工业大学",
+      "enName": "Northwestern Polytechnical University",
+      "location": "陕西·西安",
+      "motto": "公诚勇毅",
+      "mottoEn": "Loyalty, Integrity, Courage, Perseverance",
+      "brand": {
+        "primary": "#0053A3",
+        "secondary": "#022548",
+        "tint": "#E0EBF5",
+        "deep": "#00305E"
+      },
+      "colorSource": "《西北工业大学章程》列出校旗采用学校标准色，原文列 C100 M70。应用 HEX 来源为既有标识取色，属于近似值。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.nwpu.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "ruanke": {
+        "rank": 14,
+        "percentile": "前12%",
+        "year": 2026
+      },
+      "intro": "西北工业大学的软件工程招生资料提到领域软件工程与技术、智能制造与工业软件。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "领域软件工程与技术",
+        "智能制造与工业软件"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2703号，学校标识码 4161010699，西北工业大学，所在地西安市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2703号，学校标识码 4161010699，西北工业大学，所在地西安市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.nwpu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://xxgk.nwpu.edu.cn/info/1051/1951.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.nwpu.edu.cn/EnglishNew/AboutNPU/MessagefromthePresident.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0835",
+          "note": "软科 2026 中国最好学科排名 0835"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://ruanjian.nwpu.edu.cn/info/1004/13316.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《软件学院2025年暑期校园开放日暨研究生招生宣传日活动方案-软件学院》节选校方公开的相关学科或院系方向。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=80",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0835，原表第 80 页，10699 西北工业大学，B+ 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.nwpu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://ruanjian.nwpu.edu.cn/info/1004/13316.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。节选校方公开的相关学科或院系方向。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://xxgk.nwpu.edu.cn/info/1051/1951.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "tju",
+      "name": "天津大学",
+      "enName": "Tianjin University",
+      "location": "天津",
+      "motto": "实事求是",
+      "mottoEn": "Seeking Truth from Facts",
+      "brand": {
+        "primary": "#1B3A6B",
+        "secondary": "#0D1B30",
+        "tint": "#E4E7ED",
+        "deep": "#10223E"
+      },
+      "colorSource": "天津大学“天大标识”页面列出校色北洋蓝，并规定校旗使用该色。应用蓝色为现有近似值。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.tju.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "A-",
+      "ruanke": {
+        "rank": 15,
+        "percentile": "前12%",
+        "year": 2026
+      },
+      "intro": "天津大学的软件工程学科资料提到编程语言与编译技术、开源生态治理。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "编程语言与编译技术",
+        "开源生态治理"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第94号，学校标识码 4112010056，天津大学，所在地天津市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第94号，学校标识码 4112010056，天津大学，所在地天津市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.tju.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.tju.edu.cn/info/1110/1567.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.tju.edu.cn/About_TJU1/Visit.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0835",
+          "note": "软科 2026 中国最好学科排名 0835"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://tju.edu.cn/info/1044/10147.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《智能与计算学部-软件学院-天津大学》节选校方公开的相关学科或院系方向。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=80",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0835，原表第 80 页，10056 天津大学，A- 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.tju.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://tju.edu.cn/info/1044/10147.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。节选校方公开的相关学科或院系方向。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.tju.edu.cn/tdgk/tdbs.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "nuaa",
+      "name": "南京航空航天大学",
+      "enName": "Nanjing University of Aeronautics and Astronautics",
+      "location": "江苏·南京",
+      "motto": "智周万物，道济天下",
+      "mottoEn": "Push the frontiers of knowledge on all fronts, make the world we live in a better place",
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "学校官网介绍学校视觉形象识别系统统一采用“南航蓝”。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.nuaa.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "ruanke": {
+        "rank": 16,
+        "percentile": "前12%",
+        "year": 2026
+      },
+      "intro": "南京航空航天大学在软件工程领域，相关教师的研究方向包括智能软件可靠性、实证软件工程与程序分析。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "智能软件可靠性",
+        "实证软件工程与程序分析"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第756号，学校标识码 4132010287，南京航空航天大学，所在地南京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第756号，学校标识码 4132010287，南京航空航天大学，所在地南京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.nuaa.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://nuaa.edu.cn/2021/0308/c14599a237515/page.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://arf2023.nuaa.edu.cn/18084/list.htm",
+          "checkedAt": "2026-12-23",
+          "note": "校方英文页写明 school motto（智周万物，道济天下）"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0835",
+          "note": "软科 2026 中国最好学科排名 0835"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://faculty.nuaa.edu.cn/xiaoguanping/zh_CN/index.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《南京航空航天大学主页平台管理系统 肖冠平--中文主页--首页》校方公开的教师研究或招生方向，仅代表相关教师。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=80",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0835，原表第 80 页，10287 南京航空航天大学，B+ 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.nuaa.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://faculty.nuaa.edu.cn/xiaoguanping/zh_CN/index.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。校方公开的教师研究或招生方向，仅代表相关教师。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://nuaa.edu.cn/2020/0623/c852a205879/page.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "scu",
+      "name": "四川大学",
+      "enName": "Sichuan University",
+      "location": "四川·成都",
+      "motto": "海纳百川，有容乃大",
+      "mottoEn": null,
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "四川大学“川大标识”页列出锦绣红和优雅灰为学校标准色，校旗用色另有规范。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.scu.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "A-",
+      "ruanke": {
+        "rank": 17,
+        "percentile": "前12%",
+        "year": 2026
+      },
+      "intro": "四川大学在软件工程领域，个人简介中的研发项目涉及软件自动化测试框架和平台、自动化单元测试工具。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "软件自动化测试框架和平台",
+        "自动化单元测试工具"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2376号，学校标识码 4151010610，四川大学，所在地成都市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2376号，学校标识码 4151010610，四川大学，所在地成都市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.scu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0808 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.scu.edu.cn/old/xxgknew/cdbs/xx.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "officially_absent",
+          "sourceUrl": "http://en.scu.edu.cn/About_SCU.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文 About SCU 页未见英文文字校训"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0835",
+          "note": "软科 2026 中国最好学科排名 0835"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://faculty.scu.edu.cn/yangqiuhui/zh_CN/index.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《四川大学杨秋辉教师主页》按个人简介中的应用研发项目节选。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=80",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0835，原表第 80 页，10610 四川大学，A- 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://international.scu.edu.cn/About_Us/What_We_Do/International_Cooperation.htm",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://faculty.scu.edu.cn/yangqiuhui/zh_CN/index.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。按个人简介中的应用研发项目节选。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.scu.edu.cn/xxgk/cdbs.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "neu",
+      "name": "东北大学",
+      "enName": "Northeastern University",
+      "location": "辽宁·沈阳",
+      "motto": "自强不息，知行合一",
+      "mottoEn": "Striving constantly for improvement; Behaving in conformity with truth",
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "章程第八十六条规定校识色为蓝色（C100 M70）。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.neu.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "A-",
+      "ruanke": {
+        "rank": 18,
+        "percentile": "前20%",
+        "year": 2026
+      },
+      "intro": "东北大学的软件工程学科资料提到可靠性分析、质量管理与预测。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "可靠性分析",
+        "质量管理与预测"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第425号，学校标识码 4121010145，东北大学，所在地沈阳市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第425号，学校标识码 4121010145，东北大学，所在地沈阳市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.neu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://neu.edu.cn/xygk/xxzc/dbdxzc.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://english.neu.edu.cn/About_NEU/University_Logo___University_Motto___University_.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方页写明现行校训为两句合并：Striving constantly for improvement + Behaving in conformity with truth"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0835",
+          "note": "软科 2026 中国最好学科排名 0835"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://sc.neu.edu.cn/7779/listm.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《学位授权点》节选校方公开的相关学科或院系方向。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=80",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0835，原表第 80 页，10145 东北大学，A- 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://english.neu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://sc.neu.edu.cn/7779/listm.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。节选校方公开的相关学科或院系方向。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.neu.edu.cn/xygk/xxzc/dbdxzc.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "jiangnan",
+      "name": "江南大学",
+      "enName": "Jiangnan University",
+      "location": "江苏·无锡",
+      "motto": "笃学尚行，止于至善",
+      "mottoEn": "Learning and Practice to Perfection",
+      "brand": null,
+      "colorSource": "江南大学学校标识页规定校标标准色为江南绿（CMYK 100/10/10/60）。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.jiangnan.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "B",
+      "ruanke": {
+        "rank": 20,
+        "percentile": "前20%",
+        "year": 2026
+      },
+      "intro": "江南大学在软件工程领域，相关教师的研究方向包括智能软件工程、程序分析。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "智能软件工程",
+        "程序分析"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第764号，学校标识码 4132010295，江南大学，所在地无锡市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第764号，学校标识码 4132010295，江南大学，所在地无锡市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.jiangnan.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0811 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.jiangnan.edu.cn/info/1906/11172.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://english.jiangnan.edu.cn/ABOUT_JU/Overview.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0835",
+          "note": "软科 2026 中国最好学科排名 0835"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://ai.jiangnan.edu.cn/info/1009/2110.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《何欣程-江南大学人工智能与计算机学院（软件学院）》校方公开的教师研究或招生方向，仅代表相关教师。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=80",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0835，原表第 80 页，10295 江南大学，B 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://english.jiangnan.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://ai.jiangnan.edu.cn/info/1009/2110.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。校方公开的教师研究或招生方向，仅代表相关教师。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.jiangnan.edu.cn/info/1472/11267.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "xidian",
+      "name": "西安电子科技大学",
+      "enName": "Xidian University",
+      "location": "陕西·西安",
+      "motto": "厚德、求真、砺学、笃行",
+      "mottoEn": "Value virtue, seek truth, embrace diligence and take action",
+      "brand": {
+        "primary": "#AF2125",
+        "secondary": "#004182",
+        "tint": "#F5E4E5",
+        "deep": "#661315"
+      },
+      "colorSource": "《西安电子科技大学章程》第 109 条列出西电红 RGB(175,33,37) 和西电蓝 RGB(0,65,130)。应用主色采用西电红 #AF2125。仅核对主色来源，其余界面配色未经校方确认。",
+      "colorCalibrated": true,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.xidian.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "ruanke": {
+        "rank": 21,
+        "percentile": "前20%",
+        "year": 2026
+      },
+      "intro": "西安电子科技大学的软件工程培养方案提到代码分析与治理、软件智能化运维。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "代码分析与治理",
+        "软件智能化运维"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2705号，学校标识码 4161010701，西安电子科技大学，所在地西安市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2705号，学校标识码 4161010701，西安电子科技大学，所在地西安市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.xidian.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0810 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.xidian.edu.cn/xxgk/xxjj1.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.xidian.edu.cn/About.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0835",
+          "note": "软科 2026 中国最好学科排名 0835"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://cs.xidian.edu.cn/info/1241/23194.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《软件工程直博研究生培养方案-西安电子科技大学计算机科学与技术学院》节选校方公开的相关学科或院系方向。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=80",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0835，原表第 80 页，10701 西安电子科技大学，B+ 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.xidian.edu.cn/About/XDU_Overview.htm",
+          "checkedAt": "2026-12-29",
+          "note": "校方英文官网核对正式英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://cs.xidian.edu.cn/info/1241/23194.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。节选校方公开的相关学科或院系方向。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/srcsite/A02/zfs_gdxxzc/201504/t20150408_189397.html",
+          "checkedAt": "2026-12-30",
+          "note": "只核实来源说明和主色映射，四色整体仍待核。"
+        }
+      }
+    },
+    {
+      "id": "sysu",
+      "name": "中山大学",
+      "enName": "Sun Yat-sen University",
+      "location": "广东·广州（另有珠海、深圳校区）",
+      "motto": "博学 审问 慎思 明辨 笃行",
+      "mottoEn": "Study Extensively, Enquire Accurately; Reflect Carefully, Discriminate Clearly, Practise Earnestly",
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": null,
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.sysu.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "B",
+      "ruanke": {
+        "rank": 22,
+        "percentile": "前20%",
+        "year": 2026
+      },
+      "intro": "中山大学的软件工程招生资料提到工业软件、软件可靠性。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "工业软件",
+        "软件可靠性"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2010号，学校标识码 4144010558，中山大学，所在地广州市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第2010号，学校标识码 4144010558，中山大学，所在地广州市。 校区信息另见 https://www.sysu.edu.cn/xxg/zdjj1/xxgk.htm"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.sysu.edu.cn/index.htm",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0810 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.sysu.edu.cn/news/info/2171/558851.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://www.sysu.edu.cn/sysuen/index/Special_topics.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站引述孙中山先生手书校训的官方英译"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0835",
+          "note": "软科 2026 中国最好学科排名 0835"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://sse.sysu.edu.cn/node/977",
+          "checkedAt": "2026-12-29",
+          "note": "《中山大学软件工程学院2026年博士研究生招生简章 | 中山大学软件工程学院》节选校方公开的相关学科或院系方向。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=80",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0835，原表第 80 页，10558 中山大学，B 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.sysu.edu.cn/sysuen/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://sse.sysu.edu.cn/node/977",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。节选校方公开的相关学科或院系方向。"
+        }
+      }
+    },
+    {
+      "id": "whu",
+      "name": "武汉大学",
+      "enName": "Wuhan University",
+      "location": "湖北·武汉",
+      "motto": "自强 弘毅 求是 拓新",
+      "mottoEn": "Self-improvement, Perseverance, Truth-seeking, and Innovation",
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "武汉大学标识页列出珞珈蓝 RGB 0/37/84 和珞珈绿 RGB 17/87/64，另列辅助色。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.whu.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "A",
+      "ruanke": {
+        "rank": 23,
+        "percentile": "前20%",
+        "year": 2026
+      },
+      "intro": "武汉大学在软件工程领域，相关教师的研究方向包括智能化软件工程、智能软件系统测试。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "智能化软件工程",
+        "智能软件系统测试"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1728号，学校标识码 4142010486，武汉大学，所在地武汉市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1728号，学校标识码 4142010486，武汉大学，所在地武汉市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.whu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0808 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.whu.edu.cn/xxgk/wdzc.htm?urltype=tree.TreeTempUrl&wbtreeid=1129",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.whu.edu.cn/About/WHU_History.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0835",
+          "note": "软科 2026 中国最好学科排名 0835"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://jszy.whu.edu.cn/xiexiaoyuan/zh_CN/index.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《武汉大学 谢晓园--中文主页--首页》校方公开的教师研究或招生方向，仅代表相关教师。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=80",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0835，原表第 80 页，10486 武汉大学，A 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.whu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://jszy.whu.edu.cn/xiexiaoyuan/zh_CN/index.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。校方公开的教师研究或招生方向，仅代表相关教师。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.whu.edu.cn/xxgk/wdbs.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "bupt",
+      "name": "北京邮电大学",
+      "enName": "Beijing University of Posts and Telecommunications",
+      "location": "北京",
+      "motto": "厚德 博学 敬业 乐群",
+      "mottoEn": "Virtue, Erudition, Dedication, Cooperation",
+      "brand": {
+        "primary": "#003399",
+        "secondary": "#C82910",
+        "tint": "#E0E7F3",
+        "deep": "#001E59"
+      },
+      "colorSource": "北京邮电大学校徽规范列明标准色北邮蓝 #003399、辅助色中国红 #C82910。",
+      "colorCalibrated": true,
+      "links": [
+        {
+          "label": "学校章程（校长办公室）",
+          "url": "https://xwb.bupt.edu.cn/info/1069/2714.htm"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "ruanke": {
+        "rank": 24,
+        "percentile": "前20%",
+        "year": 2026
+      },
+      "intro": "北京邮电大学的软件工程培养方案提到网络虚拟化、分布式资源管理。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "网络虚拟化",
+        "分布式资源管理"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第13号，学校标识码 4111010013，北京邮电大学，所在地北京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第13号，学校标识码 4111010013，北京邮电大学，所在地北京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://xwb.bupt.edu.cn/info/1069/2714.htm",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0810 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://xwb.bupt.edu.cn/info/1069/2714.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://english.bupt.edu.cn/About_BUPT/About_BUPT.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文 About BUPT：inspired by the university motto “Virtue, Erudition, Dedication, Cooperation”"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0835",
+          "note": "软科 2026 中国最好学科排名 0835"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://math.bupt.edu.cn/__local/B/49/78/B16C9D587C239E8B3B762F2222F_69C0206C_3E0EE7.pdf#page=42",
+          "checkedAt": "2026-12-29",
+          "note": "《北京邮电大学学术学位硕士研究生培养方案》软件工程学科简介所列技术方向。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=80",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0835，原表第 80 页，10013 北京邮电大学，B+ 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://xxgk.bupt.edu.cn/__local/4/9D/6D/1EB441EB8B730D5E91D1635D888_A9DEF37C_2D5B4.pdf#page=1",
+          "checkedAt": "2026-12-29",
+          "note": "外部读取校方官方正文，核对英文校名；本机直连状态未独立测定。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://math.bupt.edu.cn/__local/B/49/78/B16C9D587C239E8B3B762F2222F_69C0206C_3E0EE7.pdf#page=42",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。软件工程学科简介所列技术方向。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://vi.bupt.edu.cn/",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "bjut",
+      "name": "北京工业大学",
+      "enName": "Beijing University of Technology",
+      "location": "北京",
+      "motto": "不息为体，日新为道",
+      "mottoEn": "Persistent Striving the Principle, Pursuit of Innovation the Path",
+      "brand": {
+        "primary": "#00E6CC",
+        "secondary": "#00A18F",
+        "tint": "#E6FAF7",
+        "deep": "#008A7A"
+      },
+      "colorSource": "北京工业大学视觉识别官网将标准色命名为工大蓝，正文说明其应用依据印刷色定量。应用 HEX 与该标准的对应关系有待确认。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.bjut.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "ruanke": {
+        "rank": 26,
+        "percentile": "前20%",
+        "year": 2026
+      },
+      "intro": "北京工业大学在软件工程领域，相关教师的研究方向包括软件工程标准化、软件质量与测评。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "软件工程标准化",
+        "软件质量与测评"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第5号，学校标识码 4111010005，北京工业大学，所在地北京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第5号，学校标识码 4111010005，北京工业大学，所在地北京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.bjut.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://xxgk.bjut.edu.cn/info/1008/1591.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://english.bjut.edu.cn/info/1067/8475.htm",
+          "checkedAt": "2026-12-23",
+          "note": "校长英文致辞中对校训「不息为体，日新为道」的官方表述"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0835",
+          "note": "软科 2026 中国最好学科排名 0835"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://cs.bjut.edu.cn/info/1510/4470.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《刘潇健-北京工业大学计算机学院（国家示范性软件学院）》校方公开的教师研究或招生方向，仅代表相关教师。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=80",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0835，原表第 80 页，10005 北京工业大学，B+ 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://english.bjut.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://cs.bjut.edu.cn/info/1510/4470.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。校方公开的教师研究或招生方向，仅代表相关教师。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.bjut.edu.cn/info/1084/4198.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "tongji",
+      "name": "同济大学",
+      "enName": "Tongji University",
+      "location": "上海",
+      "motto": "同舟共济",
+      "mottoEn": "Row together for the same goal",
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "同济大学新闻网校徽、校名标识参考注明同济蓝标准色为 CMYK 100/60/0/0。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.tongji.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "A-",
+      "ruanke": {
+        "rank": 27,
+        "percentile": "前20%",
+        "year": 2026
+      },
+      "intro": "同济大学在软件工程领域，相关教师的研究方向包括软件估算模型、软件测试与质量控制。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "软件估算模型",
+        "软件测试与质量控制"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第685号，学校标识码 4131010247，同济大学，所在地上海市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第685号，学校标识码 4131010247，同济大学，所在地上海市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.tongji.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.tongji.edu.cn/xxgk/xxzc.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://law.tongji.edu.cn/EN/About_TJL/History_of_TJL.htm",
+          "checkedAt": "2026-12-23",
+          "note": "校方英文学院页引述同济大学校训「同舟共济」"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0835",
+          "note": "软科 2026 中国最好学科排名 0835"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://cs.tongji.edu.cn/info/1065/3469.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《杜庆峰-同济大学计算机科学与技术学院》校方公开的教师研究或招生方向，仅代表相关教师。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=80",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0835，原表第 80 页，10247 同济大学，A- 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://study.tongji.edu.cn/en/ABOUT_US/University_Overview.htm",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://cs.tongji.edu.cn/info/1065/3469.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。校方公开的教师研究或招生方向，仅代表相关教师。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://news.tongji.edu.cn/info/1121/1549861.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    },
+    {
+      "id": "bjtu",
+      "name": "北京交通大学",
+      "enName": "Beijing Jiaotong University",
+      "location": "北京",
+      "motto": "知行",
+      "mottoEn": "To Know and To Do",
+      "brand": {
+        "primary": "#003690",
+        "secondary": "#E03B22",
+        "tint": "#E0E7F2",
+        "deep": "#001F54"
+      },
+      "colorSource": "北京交通大学学校标志页列出交大蓝 RGB(0,54,144)，对应应用主色 #003690。仅核对主色来源，其余界面配色未经校方确认。",
+      "colorCalibrated": true,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.bjtu.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": "B+",
+      "ruanke": {
+        "rank": 29,
+        "percentile": "前30%",
+        "year": 2026
+      },
+      "intro": "北京交通大学在软件工程领域，招生资料列出的方向包括软件服务工程、软件工程理论与技术。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "软件服务工程",
+        "软件工程理论与技术"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第4号，学校标识码 4111010004，北京交通大学，所在地北京市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第4号，学校标识码 4111010004，北京交通大学，所在地北京市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.bjtu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0802 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://news.bjtu.edu.cn/info/1003/19346.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "sourceUrl": "https://en.bjtu.edu.cn/AboutBJTU_20161201183113092917/xxjj_20161201183113092917/index.htm",
+          "checkedAt": "2026-12-23",
+          "note": "官方英文站/章程刊载"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0835",
+          "note": "软科 2026 中国最好学科排名 0835"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://aa.bjtu.edu.cn/discipline/tutor_show/?college=10",
+          "checkedAt": "2026-12-29",
+          "note": "《北京交通大学研究生院软件学院导师名录》按 083500 软件工程招生方向节选。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=80",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0835，原表第 80 页，10004 北京交通大学，B+ 档。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.bjtu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://aa.bjtu.edu.cn/discipline/tutor_show/?college=10",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。按 083500 软件工程招生方向节选。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.bjtu.edu.cn/xxgk/xxbz/index.htm",
+          "checkedAt": "2026-12-30",
+          "note": "只核实来源说明和主色映射，四色整体仍待核。"
+        }
+      }
+    },
+    {
+      "id": "sdau",
+      "name": "山东建筑大学",
+      "enName": "Shandong Jianzhu University",
+      "location": "山东·济南",
+      "motto": "厚德博学 筑基建业",
+      "mottoEn": "striving for virtue and knowledge to build foundation for career success",
+      "brand": {
+        "primary": null,
+        "secondary": null,
+        "tint": null,
+        "deep": null
+      },
+      "colorSource": "官网《建大标识》说明圆形“建”字徽志为红色。",
+      "colorCalibrated": false,
+      "links": [
+        {
+          "label": "学校官网",
+          "url": "https://www.sdjzu.edu.cn/"
+        }
+      ],
+      "qsRank": null,
+      "qsRankBand": null,
+      "inRotation": true,
+      "disciplineLevel": null,
+      "ruanke": {
+        "rank": 30,
+        "percentile": "前30%",
+        "year": 2026
+      },
+      "intro": "山东建筑大学在软件工程领域，相关教师的研究方向包括行业大数据平台建设与数据分析。",
+      "notes": "试点库，学科评估以原始公告为准。",
+      "strengths": [
+        "行业大数据平台建设与数据分析"
+      ],
+      "fieldStatus": {
+        "name": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1382号，学校标识码 4137010430，山东建筑大学，所在地济南市。"
+        },
+        "location": {
+          "state": "verified",
+          "sourceUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+          "checkedAt": "2026-12-27",
+          "note": "教育部《全国普通高等学校名单》（截至2026-06-17）第1382号，学校标识码 4137010430，山东建筑大学，所在地济南市。"
+        },
+        "links": {
+          "state": "verified",
+          "sourceUrl": "https://www.sdjzu.edu.cn/",
+          "checkedAt": "2026-12-27",
+          "note": "沿用 0816 库核验的院校相关入口。"
+        },
+        "motto": {
+          "state": "verified",
+          "sourceUrl": "https://www.sdjzu.edu.cn/aboutus/xxjj.htm",
+          "checkedAt": "2026-12-27",
+          "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "mottoEn": {
+          "state": "verified",
+          "checkedAt": "2026-12-27",
+          "sourceUrl": "https://www.sdjzu.edu.cn/english/About_SJU/Introduction.htm",
+          "note": "学校英文简介 Campus Culture 段列明校训。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "checkedAt": "2026-12-29",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2026/0835",
+          "note": "软科 2026 中国最好学科排名 0835"
+        },
+        "strengths": {
+          "state": "verified",
+          "sourceUrl": "https://www.sdjzu.edu.cn/jsjkx/info/1024/3045.htm",
+          "checkedAt": "2026-12-29",
+          "note": "《研究生导师简介----刘新锋-计算机科学与技术学院》校方公开的教师研究或招生方向，仅代表相关教师。"
+        },
+        "disciplineLevel": {
+          "state": "officially_absent",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=80",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0835，原表第 80–81 页未单列该校档位，不推断参评情况。"
+        },
+        "qsRank": {
+          "state": "unchecked"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.sdjzu.edu.cn/english/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.sdjzu.edu.cn/jsjkx/info/1024/3045.htm",
+          "checkedAt": "2026-12-30",
+          "note": "本专业资料摘要。校方公开的教师研究或招生方向，仅代表相关教师。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.sdjzu.edu.cn/aboutus/jdbs.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
+        }
+      }
+    }
+  ]
+}

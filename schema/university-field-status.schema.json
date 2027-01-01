@@ -25,8 +25,15 @@
     "declaration": {
       "type": "object",
       "additionalProperties": false,
+      "dependentSchemas": {
+        "notApplicable": {
+          "required": ["note"],
+          "properties": { "state": { "const": "officially_absent" }, "note": { "pattern": "\\S" } }
+        }
+      },
       "required": ["state"],
       "properties": {
+        "notApplicable": { "const": true },
         "state": {
           "type": "string",
           "enum": ["verified", "officially_absent", "unchecked"],

@@ -9,7 +9,13 @@ import { assertSheetRows } from './limits'
 
 export async function parseCsv(filePath: string): Promise<XlsxParseResult> {
   const fs = await import('node:fs/promises')
-  const content = await fs.readFile(filePath, 'utf-8')
+  const bytes = await fs.readFile(filePath)
+  let content: string
+  try { content = new TextDecoder('utf-8', { fatal: true }).decode(bytes) }
+  catch {
+    try { content = new TextDecoder('gbk', { fatal: true }).decode(bytes) }
+    catch { throw new Error('CSV 编码无法识别，请另存为 UTF-8 后重试') }
+  }
   const rows = parseCsvRows(content)
   // 与 xlsx 同一条行数闸：csv 是纯文本，展开后同样是二维数组，量级控制一致
   assertSheetRows('Sheet1', rows.length)

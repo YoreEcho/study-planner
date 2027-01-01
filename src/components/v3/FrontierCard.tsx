@@ -36,7 +36,8 @@ interface FrontierCardProps {
   view: FrontierView
   onViewChange: (view: FrontierView) => void
   /** 陈旧判定（computeFreshness 结果）；未传或 stale=false 时不显示提示 */
-  freshness?: { days: number | null; stale: boolean }
+  freshness?: { days: number | null; stale: boolean; latest?: string | null }
+  updateSource?: string
 }
 
 /** 'YYYY-MM-DD' → 'MM-DD'（列表里年份是噪声：动态只谈最近几周） */
@@ -60,9 +61,11 @@ const FrontierCard: React.FC<FrontierCardProps> = ({
   updates,
   view,
   onViewChange,
+  updateSource,
   freshness
 }) => {
   const stale = Boolean(freshness?.stale)
+  const dateLabel = freshness?.latest ? [updateSource, '最新发表 ' + freshness.latest].filter(Boolean).join(' · ') : undefined
   const viewIndex = view === 'updates' ? 0 : 1
   const { rootRef, pillRef, itemRefs } = useElasticHighlight<HTMLDivElement>(viewIndex, 2)
 
@@ -101,11 +104,15 @@ const FrontierCard: React.FC<FrontierCardProps> = ({
 
         {/* 陈旧提示只降级不隐藏（文档 §六）：内容照常可读，但必须知道自己看的是旧数据。
             颜色全局独占 warn（橙），「橙色出现 = 内容过期」一对一，不需要额外解释。 */}
-        {stale ? (
-          <Box className="fr-stale">
+        {view === 'updates' && (stale ? (
+          <Box className="fr-stale" title={dateLabel}>
             {freshness?.days === null ? '暂无更新记录' : `${freshness?.days} 天未更新`}
           </Box>
-        ) : null}
+        ) : freshness?.latest ? (
+          <time className="fr-latest" dateTime={freshness.latest} title={dateLabel} aria-label={dateLabel}>
+            最新 {shortDate(freshness.latest)}
+          </time>
+        ) : null)}
       </Box>
 
       {view === 'updates' ? (

@@ -1,8 +1,8 @@
 {
-  "version": "2026.10-0811 r10",
-  "updatedAt": "2026-12-27",
-  "libRevision": "10",
-  "revision": "2026.10 rev.1 — 2026-10-31：新增 0811 控制科学与工程（本科专业「自动化」）院校库，共 51 所。名单与档位由 fetch-new-disciplines.mjs 抓取三榜原始证据、derive-new-disciplines.mjs 按 N=39 名次线定档、build-new-library-skeletons.mjs 生成骨架后，由 assemble-new-libraries.mjs 合成。原始证据见 docs/evidence/raw-0811-*.json 与 docs/evidence/phase1-0811-n39.json。disciplineLevel 一律取自教育部第四轮学科评估官方名单，未做任何推断。档位（tier）由 public/discipline-rankings.json 运行时推导，本文件不写 tier。 【2026-12-23 身份字段补齐】补齐英文名 2 条（ecust、jiangnan）；补齐校训 2 条（gdut、cqu）；同批全库核校与口径见 docs/evidence/university-identity-audit-20261223.md。 【2026-12-23 官方英文校训补齐】全库 35 条新增 mottoEn 字段（位于 motto 之后）：按学校官方英文站/官方章程逐校核校，101 所唯一院校中 81 所填官方英文校训原文、20 所无官方英文校训或英译者留 null，逐校来源与理由见 docs/evidence/university-english-motto-20261223.md；libRevision +1、version rN 同步 +1，供老用户库走种子升级通道。\n【2026-12-25 字段三态】按 docs/evidence/university-english-motto-20261223.md 为全部记录的 mottoEn 写入 fieldStatus 三态声明（verified=非空官方式值 / officially_absent=核查未见刊载，均附 sourceUrl 与 checkedAt）；未改动 mottoEn 值；libRevision 3 → 4。\n【2026-12-27 优势方向核验】依据校方公开资料核验 35 校共 102 个方向标签，补充字段来源并清理过期说明。libRevision 4 → 5。\n【2026-12-27 校名与所在地核验】35 校逐条匹配教育部名单，校区补充资料见证据表。libRevision 5 → 6。\n【2026-12-27 官网链接核验】35 校逐项核对。libRevision 6 → 7。\n【2026-12-27 官网入口复核】更新可访问的校方或研招网入口，libRevision 7 → 8。\n【2026-12-27 官网入口复核】更新可访问的校方或研招网入口，libRevision 8 → 9。\n【2026-12-27 中文校训核验】逐校核验中文校训，补充有来源的校风或学风展示。libRevision 9 → 10。",
+  "version": "2026.10-0811 r23",
+  "updatedAt": "2026-12-30",
+  "libRevision": "23",
+  "revision": "2026.10 rev.1 — 2026-10-31：新增 0811 控制科学与工程（本科专业「自动化」）院校库，共 51 所。名单与档位由 fetch-new-disciplines.mjs 抓取三榜原始证据、derive-new-disciplines.mjs 按 N=39 名次线定档、build-new-library-skeletons.mjs 生成骨架后，由 assemble-new-libraries.mjs 合成。原始证据见 docs/evidence/raw-0811-*.json 与 docs/evidence/phase1-0811-n39.json。disciplineLevel 一律取自教育部第四轮学科评估官方名单，未做任何推断。档位（tier）由 public/discipline-rankings.json 运行时推导，本文件不写 tier。 【2026-12-23 身份字段补齐】补齐英文名 2 条（ecust、jiangnan）；补齐校训 2 条（gdut、cqu）；同批全库核校与口径见 docs/evidence/university-identity-audit-20261223.md。 【2026-12-23 官方英文校训补齐】全库 35 条新增 mottoEn 字段（位于 motto 之后）：按学校官方英文站/官方章程逐校核校，101 所唯一院校中 81 所填官方英文校训原文、20 所无官方英文校训或英译者留 null，逐校来源与理由见 docs/evidence/university-english-motto-20261223.md；libRevision +1、version rN 同步 +1，供老用户库走种子升级通道。\n【2026-12-25 字段三态】按 docs/evidence/university-english-motto-20261223.md 为全部记录的 mottoEn 写入 fieldStatus 三态声明（verified=非空官方式值 / officially_absent=核查未见刊载，均附 sourceUrl 与 checkedAt）；未改动 mottoEn 值；libRevision 3 → 4。\n【2026-12-27 优势方向核验】依据校方公开资料核验 35 校共 102 个方向标签，补充字段来源并清理过期说明。libRevision 4 → 5。\n【2026-12-27 校名与所在地核验】35 校逐条匹配教育部名单，校区补充资料见证据表。libRevision 5 → 6。\n【2026-12-27 官网链接核验】35 校逐项核对。libRevision 6 → 7。\n【2026-12-27 官网入口复核】更新可访问的校方或研招网入口，libRevision 7 → 8。\n【2026-12-27 官网入口复核】更新可访问的校方或研招网入口，libRevision 8 → 9。\n【2026-12-27 中文校训核验】逐校核验中文校训，补充有来源的校风或学风展示。libRevision 9 → 10。\n【2026-12-29 英文校名】按校方英文官网核验 3 条现有校名并补录来源。\n【2026-12-29 英文校名官网页复核】核对 29 条现有校名并补录直连来源。\n【2026-12-29 英文校名原文复核】通过校方官方正文补核 2 条。\n【2026-12-29 英文校名补核】校方文档核验 1 条。\n【2026-12-29 P2 字段证据】登记校色待核实。\n【2026-12-29 榜单首屏核对】29 条 2025 软科排名与官方页面一致。【2026-12-29】按软科 2025 年完整公开榜核对名次和档位，入池依据及顺序不变。\n【2026-12-29 第四轮原表复查】登记档位、公开范围或不适用理由。\n【2026-12-30 增强字段】复核主色来源，保留原配色。\n【2026-12-30 简介核对】核实学校所在地、第四轮评估和软科名次，保留原文。\n【2026-12-30 品牌色来源】核实 19 条学校视觉识别色来源说明。\n【2026-12-30 品牌色来源复核】核实 9 条学校视觉识别色来源说明。\n【2026-12-30 校级标识来源】核实 2 条学校视觉识别色来源说明。",
   "source": {
     "discipline": {
       "name": "教育部第四轮学科评估 · 0811 控制科学与工程",
@@ -27,13 +27,13 @@
     }
   },
   "fieldNotes": {
-    "disciplineLevel": "第四轮 0811 控制科学与工程 官方档位，逐条取自教育部学位中心公布名单原文；未出现在官方名单中的院校一律置 null，不做推断。",
+    "disciplineLevel": "第四轮原表按学科和学校代码核对。未单列的学校保留空值。",
     "inRotation": "true = 参与主界面「每日轮播池」；false = 仅存在于院校库（军队院校与第四轮学科评估 C/C- 档院校一律 false，沿用既有四库口径）。",
     "qsRank": "QS 世界大学排名，降级为补充标签：仅当 qsRank 为数字且 <= 300 时才显示「QS #N」标签，否则不显示。",
     "motto": "正式中文校训及其核验状态见 docs/evidence/university-chinese-motto-20261227.md。schoolCulture 为另行标明的校风或学风。",
     "brand": "colorCalibrated 为 false 时 brand 四色依赖 identity；无 identity 者为 null，UI 应回退到中性兜底蓝 #2e5aac。",
     "brandFallback": "#2e5aac",
-    "ruanke": "软科排名（控制科学与工程）。rank = 全国名次；percentile = 层次百分位段；notRanked = true 表示该校未进入该榜。",
+    "ruanke": "软科 2025 中国最好学科排名（0811）。percentile 保留原榜档位，notRanked 表示未列该年度本学科公开榜。",
     "ruankeDisplay": "展示规则：名次 + 百分位段同时显示，例如「软科第 3 · 前 3%」。",
     "tier": "档位由 public/discipline-rankings.json 在运行时按 rankingPolicy.tier 推导，本文件不写 tier 字段，避免与证据库产生第二处真值来源。core = BCMR2026 评级 A+（9 所）；standard = 其余有评级入选者（36 所）；basic = 有评级但靠名次线入选（4 所）；extended = 无 BCMR 评级但被 GRAS/BCSR 收录（2 所）。",
     "contentGap": "35 校 strengths 均已核验。身份字段及简介的核验状态见各校 notes 与 fieldStatus。",
@@ -148,7 +148,7 @@
         "tint": null,
         "deep": null
       },
-      "colorSource": null,
+      "colorSource": "章程第八十六条规定校识色为蓝色（C100 M70）。",
       "colorCalibrated": false,
       "intro": "东北大学位于辽宁·沈阳，在教育部第四轮学科评估中，控制科学与工程学科获评 A 档。BCMR2026 全国第 9、BCSR2025 全国第 3、GRAS2026 控制科学与工程中国内地第 2。",
       "strengths": [
@@ -208,6 +208,40 @@
           "sourceUrl": "https://neu.edu.cn/xygk/xxzc/dbdxzc.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://english.neu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0811 公开榜共 100 所，名次和档位按原榜。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0811，原表第 52 页，10145 东北大学，A 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080801。全球学科榜 AS0205，中国内地同档并列。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.neu.edu.cn/xygk/xxzc/dbdxzc.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -228,7 +262,7 @@
         "tint": "#EDE1EE",
         "deep": "#3B0543"
       },
-      "colorSource": "学校视觉识别系统（清华紫），由需求方预先确认",
+      "colorSource": "《清华大学章程》规定校色为紫色和白色。应用当前紫色的具体数值待按视觉规范核对。",
       "colorCalibrated": true,
       "intro": "清华大学位于北京，在教育部第四轮学科评估中，控制科学与工程学科获评 A+ 档。BCMR2026 全国第 1、BCSR2025 全国第 1、GRAS2026 控制科学与工程中国内地第 8。",
       "strengths": [
@@ -288,6 +322,40 @@
           "sourceUrl": "https://xsg.tsinghua.edu.cn/info/1005/1175.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.tsinghua.edu.cn/en/",
+          "checkedAt": "2026-12-29",
+          "note": "校方英文官网核对正式英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0811 公开榜共 100 所，名次和档位按原榜。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0811，原表第 52 页，10003 清华大学，A+ 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080801。全球学科榜 AS0205，中国内地同档并列。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.tsinghua.edu.cn/info/1181/51525.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -308,7 +376,7 @@
         "tint": "#E0ECF5",
         "deep": "#003861"
       },
-      "colorSource": "《北京航空航天大学章程》第七十八条：校徽基础色调为「北航蓝」CMYK C100 M60 Y0 K0。官方未公布 RGB，HEX #0060A8 为 ICC 换算推算值。",
+      "colorSource": "《北京航空航天大学章程》载校徽基础色调为北航蓝（CMYK 100/60/0/0）。应用 HEX 为近似值。",
       "colorCalibrated": false,
       "intro": "北京航空航天大学位于北京，在教育部第四轮学科评估中，控制科学与工程学科获评 A 档。BCMR2026 全国第 5、BCSR2025 全国第 2、GRAS2026 控制科学与工程中国内地第 4。",
       "strengths": [
@@ -368,6 +436,40 @@
           "sourceUrl": "https://buaa.edu.cn/info/1005/1003.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://ev.buaa.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0811 公开榜共 100 所，名次和档位按原榜。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0811，原表第 52 页，10006 北京航空航天大学，A 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080801。全球学科榜 AS0205，中国内地同档并列。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://news.buaa.edu.cn/info/1010/56580.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -388,7 +490,7 @@
         "tint": "#E0EAEE",
         "deep": "#003044"
       },
-      "colorSource": "哈尔滨工业大学 VIS 视觉识别系统 A-4-01 色彩规范：哈工大蓝 CMYK C90 M73 Y14 K0 / HEX 005375 / PANTONE 2392C / RAL 5009。红色（庆典红）仅在特殊情况下使用，正常使用以哈工大蓝为主，故不作辅助色。",
+      "colorSource": "哈尔滨工业大学视觉识别手册 A-4-01 列出哈工大蓝 RGB 0/83/117、网页色值 #005375，校本部日常用色与应用主色一致。",
       "colorCalibrated": true,
       "intro": "哈尔滨工业大学位于黑龙江·哈尔滨（另有威海、深圳校区），在教育部第四轮学科评估中，控制科学与工程学科获评 A+ 档。BCMR2026 全国第 7、BCSR2025 全国第 4、GRAS2026 控制科学与工程中国内地第 5。",
       "strengths": [
@@ -447,6 +549,40 @@
           "sourceUrl": "https://xxgk.hit.edu.cn/_upload/article/files/26/b0/aaf6d58f4c5d8d2dee465d117e04/860ec0df-dd3e-4694-adad-cf91a1ea5109.pdf#page=25",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.hit.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0811 公开榜共 100 所，名次和档位按原榜。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0811，原表第 52 页，10213 哈尔滨工业大学，A+ 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080801。全球学科榜 AS0205，中国内地同档并列。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://zri.hit.edu.cn/_upload/article/files/98/51/0533957a4593ace7556731065e61/375a362f-fbc3-4fc2-ba9e-2a62ab40d890.pdf",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -467,7 +603,7 @@
         "tint": "#F8E3E4",
         "deep": "#740D11"
       },
-      "colorSource": "学校视觉识别系统（交大红），由需求方预先确认",
+      "colorSource": "上海交通大学视觉识别系统管理办法第七条列出红色（CMYK 20/100/100/0）。应用红色是现有显示取值。",
       "colorCalibrated": true,
       "intro": "上海交通大学位于上海，在教育部第四轮学科评估中，控制科学与工程学科获评 A 档。BCMR2026 全国第 4、BCSR2025 全国第 7、GRAS2026 控制科学与工程中国内地第 3。",
       "strengths": [
@@ -527,6 +663,40 @@
           "sourceUrl": "https://gk.sjtu.edu.cn/Assets/userfiles/sys_eb538c1c-65ff-4e82-8e6a-a1ef01127fed/files/20201110/20201110211001934.pdf#page=5",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.sjtu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0811 公开榜共 100 所，名次和档位按原榜。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0811，原表第 52 页，10248 上海交通大学，A 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080801。全球学科榜 AS0205，中国内地同档并列。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://vi.sjtu.edu.cn/index.php/articles/bulletin/16",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -547,7 +717,7 @@
         "tint": null,
         "deep": null
       },
-      "colorSource": null,
+      "colorSource": "山东大学新闻网校标说明列出山大红的印刷标准值 CMYK 26/100/100/28，适用范围为校标。",
       "colorCalibrated": false,
       "intro": "山东大学位于山东·济南，在教育部第四轮学科评估中，控制科学与工程学科获评 A- 档。BCMR2026 全国第 12、BCSR2025 全国第 7、GRAS2026 控制科学与工程中国内地第 16。",
       "strengths": [
@@ -607,6 +777,40 @@
           "sourceUrl": "https://www.sdu.edu.cn/sdgk/sdzc.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.en.sdu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0811 公开榜共 100 所，名次和档位按原榜。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0811，原表第 52 页，10422 山东大学，A- 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080801。全球学科榜 AS0205，中国内地同档并列。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://view.sdu.edu.cn/info/1018/170846.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -627,7 +831,7 @@
         "tint": "#E0E8F1",
         "deep": "#00254F"
       },
-      "colorSource": "浙江大学视觉形象识别系统：标准色「求是蓝」RGB(0,63,136)=#003F88；主辅助色「创新红」RGB(176,31,36)=#B01F24（2015 年 9 月校务会审议通过）",
+      "colorSource": "浙江大学英文官网列出求是蓝 #003F88 和创新红 #B01F24。应用主色采用求是蓝。仅核对主色来源，其余界面配色未经校方确认。",
       "colorCalibrated": true,
       "intro": "浙江大学位于浙江·杭州，在教育部第四轮学科评估中，控制科学与工程学科获评 A+ 档。BCMR2026 全国第 3、BCSR2025 全国第 6、GRAS2026 控制科学与工程中国内地第 6。",
       "strengths": [
@@ -687,6 +891,40 @@
           "sourceUrl": "https://www.zju.edu.cn/xx1/listm.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.zju.edu.cn/english/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0811 公开榜共 100 所，名次和档位按原榜。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0811，原表第 52 页，10335 浙江大学，A+ 档。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.zju.edu.cn/english/mission_vision/list.htm",
+          "checkedAt": "2026-12-30",
+          "note": "只核实来源说明和主色映射，四色整体仍待核。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080801。全球学科榜 AS0205，中国内地同档并列。详见 v6-p2-intro-matches-20261230.json。"
         }
       }
     },
@@ -707,7 +945,7 @@
         "tint": "#E0EEE8",
         "deep": "#004223"
       },
-      "colorSource": "《北京理工大学章程》第四十六条：校徽主色调为绿色，辅助色为墨绿色和褐色。官方仅公布色名、未公布色值，此处取值为按章程描述近似方案，非官方色值。",
+      "colorSource": "《北京理工大学章程》规定校徽以绿色为主，辅助色为墨绿色和褐色。应用所用 HEX 为近似配色。",
       "colorCalibrated": false,
       "intro": "北京理工大学位于北京，在教育部第四轮学科评估中，控制科学与工程学科获评 A 档。BCMR2026 全国第 2、BCSR2025 全国第 5、GRAS2026 控制科学与工程中国内地第 7。",
       "strengths": [
@@ -767,6 +1005,40 @@
           "sourceUrl": "https://www.bit.edu.cn/xww/lgxb21/a107117.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://english.bit.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0811 公开榜共 100 所，名次和档位按原榜。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0811，原表第 52 页，10007 北京理工大学，A 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080801。全球学科榜 AS0205，中国内地同档并列。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://bit.edu.cn/xww/ztbd/qswznxqztwz/dxzc",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -787,7 +1059,7 @@
         "tint": "#F8E3E4",
         "deep": "#7A0D12"
       },
-      "colorSource": "西安交通大学视觉形象识别系统 vi.xjtu.edu.cn「色彩规范」：校徽红色标准值 RGB(200,22,30)、蓝色标准值 RGB(0,78,151)、灰色标准值 RGB(220,220,221)。色值经百度百科「西安交通大学校徽」词条转录，未直接读取 VI 站色卡文件，且 tint/deep 为按主色推衍，故 colorCalibrated 记 false，建议人工按 VI 原件复核。",
+      "colorSource": "学校视觉识别系统《色彩规范》列出红、蓝、灰三种校徽标准色，依据场景选用。",
       "colorCalibrated": false,
       "intro": "西安交通大学位于西安，在教育部第四轮学科评估中，控制科学与工程学科获评 A- 档。BCMR2026 全国第 8、BCSR2025 全国第 10、GRAS2026 控制科学与工程中国内地第 24。",
       "strengths": [
@@ -847,6 +1119,40 @@
           "sourceUrl": "https://xxgk.xjtu.edu.cn/info/1079/7057.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.xjtu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0811 公开榜共 100 所，名次和档位按原榜。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0811，原表第 52 页，10698 西安交通大学，A- 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080801。全球学科榜 AS0205，中国内地同档并列。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://vi.xjtu.edu.cn/jcbf/scgf.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -867,7 +1173,7 @@
         "tint": "#E1E9F4",
         "deep": "#002F5E"
       },
-      "colorSource": "哈尔滨工程大学官网 www.hrbeu.edu.cn 主视觉与样式表（css/style.css）实际用色：主色 #0051A3、深色 #0A3F79、浅色 #E1E9F4；官网标识图片实测同源色 #00429B。官方未公布标准色 HEX，《哈尔滨工程大学章程》第七十四条仅公布校旗蓝色色谱 C100 M98 Y17 K0，故本文件所填为近似值。",
+      "colorSource": "哈尔滨工程大学官网校徽说明注明三种深浅的蓝色。应用 HEX 为界面近似色。",
       "colorCalibrated": false,
       "intro": "哈尔滨工程大学位于黑龙江·哈尔滨，在教育部第四轮学科评估中，控制科学与工程学科获评 A- 档。BCMR2026 全国第 6、BCSR2025 全国第 11、GRAS2026 控制科学与工程中国内地第 65。",
       "strengths": [
@@ -927,6 +1233,40 @@
           "sourceUrl": "https://lg.hrbeu.edu.cn/qlhq/2024/1111/c13945a332012/page.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://english.hrbeu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0811 公开榜共 100 所，名次和档位按原榜。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0811，原表第 52 页，10217 哈尔滨工程大学，A- 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080801。全球学科榜 AS0205，中国内地同档并列。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://news.hrbeu.edu.cn/info/1015/63412.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -947,7 +1287,7 @@
         "tint": "#E0EBF5",
         "deep": "#00305E"
       },
-      "colorSource": "取自西北工业大学官网首页校名标识图 www.nwpu.edu.cn/images/logo2.png 逐像素实测主色 #0053A3（占比 85.3%），近似值；官方仅公布校徽标准色 CMYK（C100 M70，称「工大蓝」），未公布 HEX。",
+      "colorSource": "《西北工业大学章程》列出校旗采用学校标准色，原文列 C100 M70。应用 HEX 来源为既有标识取色，属于近似值。",
       "colorCalibrated": false,
       "intro": "西北工业大学位于陕西·西安，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 13、BCSR2025 全国第 15、GRAS2026 控制科学与工程中国内地第 23。",
       "strengths": [
@@ -1011,6 +1351,40 @@
           "sourceUrl": "https://xxgk.nwpu.edu.cn/info/1051/1951.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.nwpu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0811 公开榜共 100 所，名次和档位按原榜。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0811，原表第 52 页，10699 西北工业大学，B+ 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080801。全球学科榜 AS0205，中国内地同档并列。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://xxgk.nwpu.edu.cn/info/1051/1951.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -1031,7 +1405,7 @@
         "tint": null,
         "deep": null
       },
-      "colorSource": null,
+      "colorSource": "大连理工大学视觉形象识别系统管理办法以大工蓝为标准主色，并规定按四色印刷色值应用。",
       "colorCalibrated": false,
       "intro": "大连理工大学位于大连，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 16、BCSR2025 全国第 13、GRAS2026 控制科学与工程中国内地第 21。",
       "strengths": [
@@ -1087,6 +1461,40 @@
           "sourceUrl": "https://www.dlut.edu.cn/xxgk/dxwh/xf.htm",
           "checkedAt": "2026-12-27",
           "note": "校级文化页将此语定为校风。原校训字段为大工精神。院系报道口径不同，正式校训待校级材料确认。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.dlut.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "校方英文官网核对正式英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0811 公开榜共 100 所，名次和档位按原榜。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0811，原表第 52 页，10141 大连理工大学，B+ 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080801。全球学科榜 AS0205，中国内地同档并列。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://office.dlut.edu.cn/info/1050/2650.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       },
       "schoolCulture": "校风：团结、进取、求实、创新"
@@ -1108,7 +1516,7 @@
         "tint": null,
         "deep": null
       },
-      "colorSource": null,
+      "colorSource": "学校官网《标准色》介绍中南大学标准蓝色。",
       "colorCalibrated": false,
       "intro": "中南大学位于湖南·长沙，在教育部第四轮学科评估中，控制科学与工程学科获评 A- 档。BCMR2026 全国第 15、BCSR2025 全国第 9、GRAS2026 控制科学与工程中国内地第 9。",
       "strengths": [
@@ -1168,6 +1576,40 @@
           "sourceUrl": "https://www.csu.edu.cn/info/1236/9967.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.csu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "外部读取校方官方正文，核对英文校名；本机直连状态未独立测定。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0811 公开榜共 100 所，名次和档位按原榜。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0811，原表第 52 页，10533 中南大学，A- 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080801。全球学科榜 AS0205，中国内地同档并列。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.csu.edu.cn/info/1420/8073.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -1188,7 +1630,7 @@
         "tint": null,
         "deep": null
       },
-      "colorSource": null,
+      "colorSource": "学校新闻网介绍视觉标识规范升级，明确学校标准色为华科红和华科蓝。",
       "colorCalibrated": false,
       "intro": "华中科技大学位于湖北·武汉，在教育部第四轮学科评估中，控制科学与工程学科获评 A- 档。BCMR2026 全国第 10、BCSR2025 全国第 12、GRAS2026 控制科学与工程中国内地第 12。",
       "strengths": [
@@ -1248,6 +1690,40 @@
           "sourceUrl": "https://hust.edu.cn/xxgk/xxzc.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://english.hust.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0811 公开榜共 100 所，名次和档位按原榜。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0811，原表第 52 页，10487 华中科技大学，A- 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080801。全球学科榜 AS0205，中国内地同档并列。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://news.hust.edu.cn/info/1002/54091.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -1328,6 +1804,34 @@
           "sourceUrl": "https://www.hnu.edu.cn/info/1096/1261.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www-en.hnu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0811 公开榜共 100 所，名次和档位按原榜。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0811，原表第 52 页，10532 湖南大学，B 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080801。全球学科榜 AS0205，中国内地同档并列。详见 v6-p2-intro-matches-20261230.json。"
         }
       }
     },
@@ -1348,7 +1852,7 @@
         "tint": "#EAEFE6",
         "deep": "#2D481A"
       },
-      "colorSource": "学校视觉识别系统（东南绿），由需求方预先确认",
+      "colorSource": "东南大学视觉识别系统 A5-1 列出绿 #4C7D2C、黄 #FDD000 和黑 #231815。应用现用绿色属于近似值。",
       "colorCalibrated": true,
       "intro": "东南大学位于江苏·南京，在教育部第四轮学科评估中，控制科学与工程学科获评 A- 档。BCMR2026 全国第 11、BCSR2025 全国第 18、GRAS2026 控制科学与工程中国内地第 1。",
       "strengths": [
@@ -1408,6 +1912,40 @@
           "sourceUrl": "https://www.seu.edu.cn/p47320c47319/list.psp",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.seu.edu.cn/english/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0811 公开榜共 100 所，名次和档位按原榜。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0811，原表第 52 页，10286 东南大学，A- 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080801。全球学科榜 AS0205，中国内地同档并列。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.seu.edu.cn/_upload/article/files/54/dc/75a765d84ecca0d15308200f26eb/c0724914-d5a9-4690-a505-d592c1c29fe0.pdf#page=1",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -1428,7 +1966,7 @@
         "tint": null,
         "deep": null
       },
-      "colorSource": null,
+      "colorSource": "同济大学新闻网校徽、校名标识参考注明同济蓝标准色为 CMYK 100/60/0/0。",
       "colorCalibrated": false,
       "intro": "同济大学位于上海，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 18、BCSR2025 全国第 17、GRAS2026 控制科学与工程中国内地第 10。",
       "strengths": [
@@ -1488,6 +2026,40 @@
           "sourceUrl": "https://www.tongji.edu.cn/xxgk/xxzc.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://study.tongji.edu.cn/en/ABOUT_US/University_Overview.htm",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0811 公开榜共 100 所，名次和档位按原榜。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0811，原表第 52 页，10247 同济大学，B+ 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080801。全球学科榜 AS0205，中国内地同档并列。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://news.tongji.edu.cn/info/1121/1549861.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -1508,7 +2080,7 @@
         "tint": null,
         "deep": null
       },
-      "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
+      "colorSource": "学校官网介绍学校视觉形象识别系统统一采用“南航蓝”。",
       "colorCalibrated": false,
       "intro": "南京航空航天大学位于江苏·南京，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 17、BCSR2025 全国第 18、GRAS2026 控制科学与工程中国内地第 18。",
       "strengths": [
@@ -1564,6 +2136,40 @@
           "sourceUrl": "https://nuaa.edu.cn/2021/0308/c14599a237515/page.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.nuaa.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0811 公开榜共 100 所，名次和档位按原榜。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0811，原表第 52 页，10287 南京航空航天大学，B+ 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080801。全球学科榜 AS0205，中国内地同档并列。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://nuaa.edu.cn/2020/0623/c852a205879/page.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -1640,6 +2246,34 @@
           "sourceUrl": "https://xxgk.gdut.edu.cn/__local/6/EE/2B/6D64DDF8C89AB6FC9FF71C9E3D7_0DDC9DCB_61892.pdf#page=1",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://english.gdut.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0811 公开榜共 100 所，名次和档位按原榜。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0811，原表第 52 页，11845 广东工业大学，A- 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080801。全球学科榜 AS0205，中国内地同档并列。详见 v6-p2-intro-matches-20261230.json。"
         }
       }
     },
@@ -1660,7 +2294,7 @@
         "tint": null,
         "deep": null
       },
-      "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
+      "colorSource": "南京理工大学视觉识别手册 A2-1 列出标准紫 #990099（RGB 153/0/153）。",
       "colorCalibrated": false,
       "intro": "南京理工大学位于江苏·南京，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 21、BCSR2025 全国第 16、GRAS2026 控制科学与工程中国内地第 13。",
       "strengths": [
@@ -1716,6 +2350,40 @@
           "sourceUrl": "https://zsb.njust.edu.cn/NanLiGongZSB/detail?id=1278",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://sie.njust.edu.cn/_upload/article/files/fc/6e/d13397d246e2a289f386b6c26c05/e6acb7a9-b74f-4bd8-a468-aa9ff465da2c.pdf#page=2",
+          "checkedAt": "2026-12-29",
+          "note": "外部核读校方发布的 PDF 原文；本机直连状态未独立测定。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0811 公开榜共 100 所，名次和档位按原榜。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0811，原表第 52 页，10288 南京理工大学，B+ 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080801。全球学科榜 AS0205，中国内地同档并列。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://zs.njust.edu.cn/_upload/article/files/3b/d8/07e54d3a46048e73bc3f7ffbe7f7/86336d12-b0c5-4301-9bed-e7bff1c77d1d.pdf#page=9",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -1736,7 +2404,7 @@
         "tint": null,
         "deep": null
       },
-      "colorSource": null,
+      "colorSource": "《南开大学章程》第八十一条规定南开紫为校色，又名青莲紫。",
       "colorCalibrated": false,
       "intro": "南开大学位于天津，在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。BCMR2026 全国第 14、BCSR2025 全国第 21、GRAS2026 控制科学与工程中国内地第 40。",
       "strengths": [
@@ -1795,6 +2463,40 @@
           "sourceUrl": "https://aiguo.nankai.edu.cn/2019/0310/c11582a120510/page.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.nankai.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0811 公开榜共 100 所，名次和档位按原榜。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0811，原表第 52 页，10055 南开大学，B 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080801。全球学科榜 AS0205，中国内地同档并列。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://nkuaa.nankai.edu.cn/info/1020/6254.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -1866,6 +2568,34 @@
           "sourceUrl": "https://www.ecust.edu.cn/2022/1012/c617a168667/page.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.ecust.edu.cn/en/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0811 公开榜共 100 所，名次和档位按原榜。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0811，原表第 52 页，10251 华东理工大学，B+ 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080801。全球学科榜 AS0205，中国内地同档并列。详见 v6-p2-intro-matches-20261230.json。"
         }
       }
     },
@@ -1886,7 +2616,7 @@
         "tint": null,
         "deep": null
       },
-      "colorSource": null,
+      "colorSource": "研究生院学位证书说明列出科大蓝、科大绿和科大红，未逐一划分标准色与辅助色。",
       "colorCalibrated": false,
       "intro": "山东科技大学位于山东·青岛，在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。BCMR2026 全国第 45、BCSR2025 全国第 22、GRAS2026 控制科学与工程中国内地第 24。",
       "strengths": [
@@ -1946,6 +2676,40 @@
           "sourceUrl": "https://www.sdust.edu.cn/xxgk/dxzc.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.sdust.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0811 公开榜共 100 所，名次和档位按原榜。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0811，原表第 52 页，10424 山东科技大学，B 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080801。全球学科榜 AS0205，中国内地同档并列。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://yjsy.sdust.edu.cn/info/1012/1141.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -1966,7 +2730,7 @@
         "tint": "#E6FAF7",
         "deep": "#008A7A"
       },
-      "colorSource": "北京工业大学视觉形象识别系统「工大蓝」：官方公布色值为 CMYK（C100 M10 Y20 K0），出处见学校官网「工大标识」页 www.bjut.edu.cn/dxwh/gdbs1.htm（该页亦载明校徽基本色命名为「工大蓝」、定义来自印刷色定量）。primary 由该 CMYK 换算，secondary / tint / deep 按主色推衍；官方未公布 HEX，本轮亦未做视觉比对，属近似值。",
+      "colorSource": "北京工业大学视觉识别官网将标准色命名为工大蓝，正文说明其应用依据印刷色定量。应用 HEX 与该标准的对应关系有待确认。",
       "colorCalibrated": false,
       "intro": "北京工业大学位于北京，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 31、BCSR2025 全国第 25、GRAS2026 控制科学与工程中国内地第 40。",
       "strengths": [
@@ -2030,6 +2794,40 @@
           "sourceUrl": "https://xxgk.bjut.edu.cn/info/1008/1591.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://english.bjut.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0811 公开榜共 100 所，名次和档位按原榜。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0811，原表第 52 页，10005 北京工业大学，B+ 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080801。全球学科榜 AS0205，中国内地同档并列。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.bjut.edu.cn/info/1084/4198.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -2050,7 +2848,7 @@
         "tint": "#E3ECFB",
         "deep": "#00308A"
       },
-      "colorSource": "《北京科技大学视觉形象识别系统管理办法（试行）》（校发〔2024〕38 号，vi.ustb.edu.cn/wzgg/index.htm）第八条：学校标准色为「科技蓝」C100 M70 Y20 K0、「钢铁红」C10 M100 Y100 K30、「金属灰」C0 M0 Y0 K30。官方仅公布 CMYK，primary/secondary 为标准 CMYK→RGB 换算值（#004DCC / #A10000），非官方 HEX；tint/deep 为按主色推衍，待人工按 VI 原件复核。",
+      "colorSource": "北京科技大学视觉形象识别系统管理办法第八条列出科技蓝（CMYK 100/70/20/0）、钢铁红（10/100/100/30）和金属灰（0/0/0/30）。应用 RGB 为近似值。",
       "colorCalibrated": false,
       "intro": "北京科技大学位于北京，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 18、BCSR2025 全国第 24、GRAS2026 控制科学与工程中国内地第 24。",
       "strengths": [
@@ -2110,6 +2908,40 @@
           "sourceUrl": "https://www.ustb.edu.cn/xxgk/dxzc/5648.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.ustb.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0811 公开榜共 100 所，名次和档位按原榜。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0811，原表第 52 页，10008 北京科技大学，B+ 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080801。全球学科榜 AS0205，中国内地同档并列。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://vi.ustb.edu.cn/wzgg/be0275b2d9814d7e938316558c84deae.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -2190,6 +3022,34 @@
           "sourceUrl": "https://www.scut.edu.cn/new/9018/list.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.scut.edu.cn/en/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0811 公开榜共 100 所，名次和档位按原榜。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0811，原表第 52 页，10561 华南理工大学，B+ 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080801。全球学科榜 AS0205，中国内地同档并列。详见 v6-p2-intro-matches-20261230.json。"
         }
       }
     },
@@ -2210,7 +3070,7 @@
         "tint": null,
         "deep": null
       },
-      "colorSource": null,
+      "colorSource": "《杭州电子科技大学章程》第五十九条列出学校标准色杭电蓝（RGB 22/52/121）。",
       "colorCalibrated": false,
       "intro": "杭州电子科技大学位于浙江·杭州，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 29、BCSR2025 全国第 30、GRAS2026 控制科学与工程中国内地第 40。",
       "strengths": [
@@ -2269,6 +3129,40 @@
           "sourceUrl": "https://www.hdu.edu.cn/news/2015/0415/c7574a216790/page.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.hdu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "校方正文确认校名，标点、空格或连词体例按现有库值保留。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0811 公开榜共 100 所，名次和档位按原榜。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0811，原表第 52 页，10336 杭州电子科技大学，B+ 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080801。全球学科榜 AS0205，中国内地同档并列。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.hdu.edu.cn/_upload/article/files/b7/db/2cf6e5fe45638547b298779cf9ae/1c0332a8-d71e-49dc-a3c5-0a835c299a4b.pdf#page=17",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -2289,7 +3183,7 @@
         "tint": null,
         "deep": null
       },
-      "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
+      "colorSource": "重庆大学视觉形象识别管理办法第七条规定主色重大蓝（CMYK 100/70/0/5），辅色为黄和绿。",
       "colorCalibrated": false,
       "intro": "重庆大学位于重庆，在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。BCMR2026 全国第 22、BCSR2025 全国第 31、GRAS2026 控制科学与工程中国内地第 19。",
       "strengths": [
@@ -2349,6 +3243,40 @@
           "sourceUrl": "https://news.cqu.edu.cn/info/1007/871771.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://zhaosheng.cqu.edu.cn/pub/desktopend/contentpage/1190",
+          "checkedAt": "2026-12-29",
+          "note": "外部读取校方官方正文，核对英文校名；本机直连状态未独立测定。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0811 公开榜共 100 所，名次和档位按原榜。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0811，原表第 52 页，10611 重庆大学，B 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080801。全球学科榜 AS0205，中国内地同档并列。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.cqu.edu.cn/zhongqingdaxueshijuexingxiangshibiexitongguanlibanfa.pdf#page=2",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -2369,7 +3297,7 @@
         "tint": "#E0EEE8",
         "deep": "#004223"
       },
-      "colorSource": "南京邮电大学视觉识别系统（南邮绿），官方未公布标准色值，此处为近似取值。",
+      "colorSource": "章程第七十九条规定学校标识色为蓝色（C100 M90）。",
       "colorCalibrated": false,
       "intro": "南京邮电大学位于江苏·南京，在教育部第四轮学科评估中，控制科学与工程学科获评 C+ 档。BCMR2026 全国第 37、BCSR2025 全国第 28、GRAS2026 控制科学与工程中国内地第 14。",
       "strengths": [
@@ -2429,6 +3357,40 @@
           "sourceUrl": "https://www.njupt.edu.cn/_t44/2025/1017/c17221a290179/pagem.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.njupt.edu.cn/en/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0811 公开榜共 100 所，名次和档位按原榜。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0811，原表第 52 页，10293 南京邮电大学，C+ 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080801。全球学科榜 AS0205，中国内地同档并列。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.njupt.edu.cn/_t44/2025/1017/c17221a290179/pagem.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -2449,7 +3411,7 @@
         "tint": "#E4E7ED",
         "deep": "#10223E"
       },
-      "colorSource": "天津大学视觉识别系统（北洋蓝），官方未公布标准色值，此处为近似取值。",
+      "colorSource": "天津大学“天大标识”页面列出校色北洋蓝，并规定校旗使用该色。应用蓝色为现有近似值。",
       "colorCalibrated": false,
       "intro": "天津大学位于天津，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 28、BCSR2025 全国第 27、GRAS2026 控制科学与工程中国内地第 33。",
       "strengths": [
@@ -2509,6 +3471,40 @@
           "sourceUrl": "https://www.tju.edu.cn/info/1110/1567.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.tju.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0811 公开榜共 100 所，名次和档位按原榜。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0811，原表第 52 页，10056 天津大学，B+ 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080801。全球学科榜 AS0205，中国内地同档并列。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.tju.edu.cn/tdgk/tdbs.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -2524,7 +3520,7 @@
       "qsRank": null,
       "qsRankBand": null,
       "brand": null,
-      "colorSource": null,
+      "colorSource": "江南大学学校标识页规定校标标准色为江南绿（CMYK 100/10/10/60）。",
       "colorCalibrated": false,
       "intro": "江南大学在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 26、BCSR2025 全国第 39、GRAS2026 控制科学与工程中国内地第 40。",
       "strengths": [
@@ -2580,6 +3576,40 @@
           "sourceUrl": "https://www.jiangnan.edu.cn/info/1906/11172.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://english.jiangnan.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0811 公开榜共 100 所，名次和档位按原榜。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0811，原表第 52 页，10295 江南大学，B+ 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080801。全球学科榜 AS0205，中国内地同档并列。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://www.jiangnan.edu.cn/info/1472/11267.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -2600,7 +3630,7 @@
         "tint": null,
         "deep": null
       },
-      "colorSource": null,
+      "colorSource": "2023 年修订章程第七十八条规定校徽以深蓝色为主色调。",
       "colorCalibrated": false,
       "intro": "中国科学技术大学位于安徽·合肥，在教育部第四轮学科评估中，控制科学与工程学科获评 B+ 档。BCMR2026 全国第 20、BCSR2025 全国第 33、GRAS2026 控制科学与工程中国内地第 24。",
       "strengths": [
@@ -2660,6 +3690,40 @@
           "sourceUrl": "https://djyszw.ustc.edu.cn/info/1070/6833.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.ustc.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0811 公开榜共 100 所，名次和档位按原榜。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0811，原表第 52 页，10358 中国科学技术大学，B+ 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080801。全球学科榜 AS0205，中国内地同档并列。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://fc.ustc.edu.cn/2024/1014/c14597a656795/pagem.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -2680,7 +3744,7 @@
         "tint": null,
         "deep": null
       },
-      "colorSource": "未核实：本轮未找到该校官方视觉识别系统色值，四色留空，UI 回退 #003690",
+      "colorSource": "上海大学 2015 年视觉形象识别系统管理暂行办法列出上大蓝（CMYK 100/70/20/20）。",
       "colorCalibrated": false,
       "intro": "上海大学位于上海，在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。BCMR2026 全国第 33、BCSR2025 全国第 34、GRAS2026 控制科学与工程中国内地第 33。",
       "strengths": [
@@ -2736,6 +3800,40 @@
           "sourceUrl": "https://ece.shu.edu.cn/__local/C/D3/19/F458E13C57214210D2714CE0366_60F0DCAA_335A0.pdf#page=1",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://www.shu.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "以校方页面原文核对英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0811 公开榜共 100 所，名次和档位按原榜。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0811，原表第 52 页，10280 上海大学，B 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080801。全球学科榜 AS0205，中国内地同档并列。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://xxgk.shu.edu.cn/info/1538/6324.htm",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -2756,7 +3854,7 @@
         "tint": null,
         "deep": null
       },
-      "colorSource": null,
+      "colorSource": "中国地质大学（武汉）视觉识别规范第 1.8.1 节将学校标准色命名为地大蓝。应用目前使用默认配色。",
       "colorCalibrated": false,
       "intro": "中国地质大学（武汉）位于湖北·武汉，在教育部第四轮学科评估中，控制科学与工程学科获评 C+ 档。BCMR2026 全国第 43、BCSR2025 全国第 32、GRAS2026 控制科学与工程中国内地第 24。",
       "strengths": [
@@ -2816,6 +3914,40 @@
           "sourceUrl": "https://xcb.cug.edu.cn/info/1019/1615.htm",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://eniec.cug.edu.cn/gjjyen/info/1008/1047.htm",
+          "checkedAt": "2026-12-29",
+          "note": "校方正文确认校名，标点、空格或连词体例按现有库值保留。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0811 公开榜共 100 所，名次和档位按原榜。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0811，原表第 52 页，10491 中国地质大学，C+ 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080801。全球学科榜 AS0205，中国内地同档并列。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://vis.cug.edu.cn/sjxxsbsc.pdf",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     },
@@ -2836,7 +3968,7 @@
         "tint": "#E0ECFD",
         "deep": "#003889"
       },
-      "colorSource": "电子科技大学视觉形象识别系统（vi.uestc.edu.cn，需校园网访问）。成电蓝 PANTONE 2945C / CMYK C100 M70 Y0 K0，对应 rgb(0,96,237) = #0060ED。官方 VI 站校外 403，CMYK/PANTONE 取自公开转载，RGB 为 ICC 换算推算值。",
+      "colorSource": "学校章程第 21 页说明校徽中两个椭圆采用深蓝和橘红色。",
       "colorCalibrated": false,
       "intro": "电子科技大学位于四川·成都，在教育部第四轮学科评估中，控制科学与工程学科获评 B 档。BCMR2026 全国第 22、BCSR2025 全国第 35、GRAS2026 控制科学与工程中国内地第 24。",
       "strengths": [
@@ -2896,6 +4028,40 @@
           "sourceUrl": "https://newsdata.uestc.edu.cn/upload/attach/085e37947f2d5c017c5f758f8a960178.pdf#page=2",
           "checkedAt": "2026-12-27",
           "note": "校方公布的中文校训，逐校摘录见 docs/evidence/university-chinese-motto-20261227.md。"
+        },
+        "enName": {
+          "state": "verified",
+          "sourceUrl": "https://en.uestc.edu.cn/",
+          "checkedAt": "2026-12-29",
+          "note": "校方英文官网核对正式英文校名。"
+        },
+        "brand": {
+          "state": "unchecked",
+          "note": "校色证据待复核，现用界面颜色保留。"
+        },
+        "ruanke": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-29",
+          "note": "软科 2025 中国最好学科排名 0811 公开榜共 100 所，名次和档位按原榜。"
+        },
+        "disciplineLevel": {
+          "state": "verified",
+          "sourceUrl": "https://fgyxkc.jsu.edu.cn/upload/%E9%99%84%E4%BB%B62%EF%BC%9A%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E7%AC%AC%E5%9B%9B%E8%BD%AE%E5%AD%A6%E7%A7%91%E8%AF%84%E4%BC%B0%E7%BB%93%E6%9E%9C.pdf#page=52",
+          "checkedAt": "2026-12-29",
+          "note": "全国第四轮学科评估 0811，原表第 52 页，10614 电子科技大学，B 档。"
+        },
+        "intro": {
+          "state": "verified",
+          "sourceUrl": "https://www.shanghairanking.cn/rankings/bcsr/2025/0811",
+          "checkedAt": "2026-12-30",
+          "note": "简介按所在地、第四轮原表及软科榜单逐项比对。本科专业榜 080801。全球学科榜 AS0205，中国内地同档并列。详见 v6-p2-intro-matches-20261230.json。"
+        },
+        "colorSource": {
+          "state": "verified",
+          "sourceUrl": "https://xxgkw.uestc.edu.cn/__local/A/23/FC/778741892D9413DA3A53590C170_C43C4EF6_A63B5.pdf#page=21",
+          "checkedAt": "2026-12-30",
+          "note": "仅核实视觉规范、章程或官网公布的色彩来源说明。品牌四色另有核验状态。"
         }
       }
     }

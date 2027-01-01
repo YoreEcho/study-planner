@@ -311,7 +311,7 @@ describe('真实数据：9 库字段三态声明（校名、所在地、英文�
       expect(actual, `${code}/${u.id} mottoEn 值应与证据一致`).toBe(e.value)
       const declaration = u.fieldStatus?.mottoEn
       expect(declaration, `${code}/${u.id} 应有 mottoEn 声明`).toBeDefined()
-      expect(Object.keys(u.fieldStatus ?? {})).toEqual(hasVerifiedStrengths(code) ? ['mottoEn', 'strengths', 'name', 'location', 'links', 'motto'] : ['mottoEn'])
+      expect(Object.keys(u.fieldStatus ?? {}).filter(key => !['enName', 'brand', 'ruanke', 'disciplineLevel', 'colorSource', 'intro'].includes(key))).toEqual(hasVerifiedStrengths(code) ? ['mottoEn', 'strengths', 'name', 'location', 'links', 'motto'] : ['mottoEn'])
       expect(declaration?.state, `${code}/${u.id}`).toBe(e.value === null ? 'officially_absent' : 'verified')
       expect(declaration?.sourceUrl, `${code}/${u.id}`).toBe(e.sourceUrl)
       expect(declaration?.checkedAt, `${code}/${u.id}`).toBe(['ecut','sdau'].includes(u.id) ? '2026-12-27' : '2026-12-23')
@@ -321,13 +321,112 @@ describe('真实数据：9 库字段三态声明（校名、所在地、英文�
     expect(seen.size).toBe(102)
   })
 
+  const officialNames: Record<string, readonly string[]> = {
+    "dlut": [
+      "Dalian University of Technology",
+      "https://en.dlut.edu.cn/"
+    ],
+    "xidian": [
+      "Xidian University",
+      "https://en.xidian.edu.cn/About/XDU_Overview.htm"
+    ],
+    "uestc": [
+      "University of Electronic Science and Technology of China",
+      "https://en.uestc.edu.cn/"
+    ],
+    "tsinghua": [
+      "Tsinghua University",
+      "https://www.tsinghua.edu.cn/en/"
+    ],
+    "pku": [
+      "Peking University",
+      "https://english.pku.edu.cn/"
+    ]
+  }
+
+  const directNameEvidence = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/evidence/v6-english-name-direct-20261229.json'), 'utf8')) as {
+    schools: { id: string; enName: string; sourceUrl: string }[]
+    officialContentRechecks: { id: string; enName: string; sourceUrl: string }[]
+  }
+  for (const { id, enName, sourceUrl } of [...directNameEvidence.schools, ...directNameEvidence.officialContentRechecks]) officialNames[id] = [enName, sourceUrl]
+
+  type RankingEvidence = { libraryCode: string; sourceUrl: string; records: { id: string; rank: number; year: number; percentile: string }[] }
+  const rankingEvidence = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/evidence/v6-p2-ranking-review-20261229.json'), 'utf8')) as {
+    electricalRanking: RankingEvidence
+    publicRankingExcerpts: RankingEvidence[]
+    publisherPdf: {
+      batches: RankingEvidence[]
+      reconciliation: {
+        correctedOrCompleted: { id: string; sourceUrl: string; rank: number; year: number; percentile: string }[]
+        officiallyAbsent: { id: string; sourceUrl: string }[]
+      }
+    }
+  }
+  const verifiedRankings = new Map([rankingEvidence.electricalRanking, ...rankingEvidence.publicRankingExcerpts, ...rankingEvidence.publisherPdf.batches].flatMap(
+    ({ libraryCode, sourceUrl, records }) => records.map(({ id, rank, year, percentile }) =>
+      [libraryCode + '/' + id, { sourceUrl, value: { rank, year, percentile } }] as const)
+  ))
+  const rankingReconciliation = rankingEvidence.publisherPdf.reconciliation
+  for (const { id, sourceUrl, rank, year, percentile } of rankingReconciliation.correctedOrCompleted) {
+    verifiedRankings.set('0839/' + id, { sourceUrl, value: { rank, year, percentile } })
+  }
+  const unpublishedRanks = new Map(rankingReconciliation.officiallyAbsent.map(({ id, sourceUrl }) => ['0839/' + id, sourceUrl]))
+
+  const fullBoards = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/evidence/v6-p2-bcsr-six-20261229.json'), 'utf8')) as {
+    code: string; sourceUrl: string; published: [string, number, string][]; records: {id: string; name: string}[]
+  }[]
+  for (const {code, sourceUrl, published, records} of fullBoards) {
+    for (const {id, name} of records) {
+      const entry = published.find(([school]) => school === name)
+      if (entry) verifiedRankings.set(code + '/' + id, {sourceUrl, value: {rank: entry[1], year: 2025, percentile: entry[2]}})
+      else unpublishedRanks.set(code + '/' + id, sourceUrl)
+    }
+  }
+
+  it('六库逐校对应完整公开榜，保留并列及原始档位', () => {
+    expect(fullBoards.map(b => b.published.length)).toEqual([115, 100, 83, 99, 147, 28])
+    for (const {code, records} of fullBoards) {
+      expect(readSeed(code).universities.map(({id, name}) => ({id, name}))).toEqual(records.map(({id, name}) => ({id, name})))
+    }
+  })
+
+  const sources = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/evidence/v6-p2-color-sources-20261230.json'), 'utf8')) as {rows:{code:string; id:string; state:string}[]}
+  const review = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/evidence/v6-p2-important-20261229.json'), 'utf8')) as {
+    api: string; url: string
+    records: {code: string; id: string; name: string; level: string | null; page: number | string}[]
+    ranks: {id: string; name: string; rank: number | null}[]
+  }
+  it('第四轮逐校核对，专业榜单独验证，C 与 C- 保留在库并退出轮换', () => {
+    expect(new Set(review.records.map(r => r.code + '/' + r.id)).size).toBe(382)
+    expect(review.records.filter(r => r.level)).toHaveLength(320)
+    for (const code of new Set(review.records.map(r => r.code))) {
+      const entries = readSeed(code).universities
+      for (const row of review.records.filter(r => r.code === code)) {
+        const u = entries.find(x => x.id === row.id)!
+        expect([u.name, u.disciplineLevel]).toEqual([row.name, row.level])
+        expect(u.fieldStatus?.disciplineLevel?.sourceUrl).toBe(review.url + '#page=' + String(row.page).split('–')[0])
+        if (row.level === 'C' || row.level === 'C-') expect(u.inRotation).toBe(false)
+      }
+    }
+    expect(review.ranks).toHaveLength(35)
+    for (const row of review.ranks) {
+      const u = readSeed('1401').universities.find(x => x.id === row.id)!
+      expect([u.name, u.ruanke?.rank, u.ruanke?.year]).toEqual([row.name, row.rank, 2026])
+      expect(u.fieldStatus?.ruanke?.sourceUrl).toBe(review.api)
+    }
+  })
+
   it('真实数据评估：0 条完整性问题，校名、所在地、官网、优势方向及中英文校训逐字段匹配', () => {
     const totals: Record<FieldState, number> = { verified: 0, officially_absent: 0, unchecked: 0 }
     for (const { code, u } of occurrences) {
-      const rec = evaluateRecordFieldStatus(u, { asOf: '2026-12-27' })
+      const rec = evaluateRecordFieldStatus(u, { asOf: '2026-12-30' })
       expect(rec.issues, `${code}/${u.id} 不应有完整性问题`).toEqual([])
-      const absent = Number(u.mottoEn === null) + Number(u.id === 'pku')
-      const unchecked = u.id === 'dlut' ? 8 : 7
+      const unpublishedRank = unpublishedRanks.get(code + '/' + u.id)
+      const absent = Number(u.mottoEn === null) + Number(u.id === 'pku') + Number(!u.disciplineLevel) + Number(Boolean(unpublishedRank) || (code === '1401' && !u.ruanke?.rank))
+      const officialName = officialNames[u.id]
+      const ranking = verifiedRankings.get(code + '/' + u.id)
+      const colorVerified = ['xidian','zju','bjtu','cuc'].includes(u.id) || sources.rows.some(r => r.code===code && r.id===u.id && r.state==='verified')
+      const unchecked = 3 + Number(u.id === 'dlut') - Number(colorVerified)
       const expectedCounts = { verified: 13 - absent - unchecked, officially_absent: absent, unchecked }
       expect(rec.counts, `${code}/${u.id}`).toEqual(expectedCounts)
       for (const f of rec.fields) {
@@ -335,7 +434,25 @@ describe('真实数据：9 库字段三态声明（校名、所在地、英文�
           expect(f.state).toBe(u.id === 'dlut' ? 'unchecked' : u.id === 'pku' ? 'officially_absent' : 'verified')
         } else if (f.field === 'mottoEn') {
           expect(f.state, `${code}/${u.id}/${f.field}`).toBe(u.mottoEn === null ? 'officially_absent' : 'verified')
-        } else if (['strengths', 'name', 'location', 'links'].includes(f.field)) {
+        } else if (f.field === 'enName' && officialName) {
+          expect(f.state).toBe('verified')
+          expect([u.enName, u.fieldStatus?.enName?.sourceUrl]).toEqual(officialName)
+        } else if (f.field === 'ruanke' && ranking) {
+          expect(f.state).toBe('verified')
+          expect(f.sourceUrl).toBe(ranking.sourceUrl)
+          expect(u.ruanke).toMatchObject(ranking.value)
+        } else if (f.field === 'ruanke' && unpublishedRank) {
+          expect(f.state).toBe('officially_absent')
+          expect(f.sourceUrl).toBe(unpublishedRank)
+          expect(u.ruanke).toMatchObject({ rank: null, percentile: null, year: 2025, notRanked: true })
+        } else if (f.field === 'ruanke' && code === '1401') {
+          expect(f.state).toBe(u.ruanke?.rank ? 'verified' : 'officially_absent')
+        } else if (f.field === 'disciplineLevel' && code !== '1401') {
+          expect(f.state).toBe(u.disciplineLevel ? 'verified' : 'officially_absent')
+        } else if (f.field === 'disciplineLevel' && code === '1401') {
+          expect(f.state).toBe('officially_absent')
+          expect(f.sourceUrl).toBe('https://www.moe.gov.cn/srcsite/A22/yjss_xwgl/xwgl_xwsy/202101/t20210113_509633.html')
+        } else if (['strengths', 'name', 'location', 'links'].includes(f.field) || (f.field === 'colorSource' && colorVerified) || (f.field === 'intro')) {
           expect(f.state, `${code}/${u.id}/${f.field}`).toBe('verified')
         } else {
           expect(f.state, `${code}/${u.id}/${f.field}`).toBe('unchecked')
@@ -345,19 +462,19 @@ describe('真实数据：9 库字段三态声明（校名、所在地、英文�
       totals.officially_absent += rec.counts.officially_absent
       totals.unchecked += rec.counts.unchecked
     }
-    expect(totals).toEqual({ verified: 1838, officially_absent: 46, unchecked: 2211 })
+    expect(totals).toEqual({ verified: 3250, officially_absent: 157, unchecked: 688 })
   })
 
   it('聚合口径：槽位 4095，各层 total 与生效状态之和自洽', () => {
-    const evaluations = occurrences.map(({ u }) => evaluateRecordFieldStatus(u, { asOf: '2026-12-27' }))
+    const evaluations = occurrences.map(({ u }) => evaluateRecordFieldStatus(u, { asOf: '2026-12-30' }))
     const agg = aggregateFieldStatus(evaluations)
     expect(agg.universityCount).toBe(315)
     expect(agg.totalSlots).toBe(4095)
-    expect(agg.byState).toEqual({ verified: 1838, officially_absent: 46, unchecked: 2211 })
+    expect(agg.byState).toEqual({ verified: 3250, officially_absent: 157, unchecked: 688 })
     expect(agg.byTier).toEqual({
       required: { total: 945, verified: 945, officially_absent: 0, unchecked: 0 },
-      important: { total: 1575, verified: 620, officially_absent: 4, unchecked: 951 },
-      enhanced: { total: 1575, verified: 273, officially_absent: 42, unchecked: 1260 },
+      important: { total: 1575, verified: 1454, officially_absent: 115, unchecked: 6 },
+      enhanced: { total: 1575, verified: 851, officially_absent: 42, unchecked: 682 },
     })
     expect(agg.integrityIssueCount).toBe(0)
     expect(agg.recordsWithNoProvenance).toBe(0)
@@ -404,16 +521,27 @@ describe('真实数据：9 库字段三态声明（校名、所在地、英文�
       }
       rows: Array<{ hasLibrary: boolean; audit: { fieldStatus?: { byState: Record<FieldState, number>; integrityIssueCount: number } } | null }>
     }
-    expect(snapshot.snapshotDate).toBe('2026-12-25')
-    expect(snapshot.totals.universitiesInExistingLibraries).toBe(315)
-    expect(snapshot.totals.unverifiedRecords).toBe(152)
+    expect(snapshot.snapshotDate).toBe('2026-12-30')
+    expect(snapshot.totals.universitiesInExistingLibraries).toBe(442)
+    expect(snapshot.totals.unverifiedRecords).toBe(125)
     expect(snapshot.totals.emptyStrengths).toBe(0)
     expect(snapshot.fieldStatus.schemaVersion).toBe(1)
     expect(snapshot.fieldStatus.issueCount).toBe(0)
     expect(snapshot.fieldStatus.issues).toEqual([])
     expect(snapshot.fieldStatus.trackedFields.map((f) => f.key)).toEqual(TRACKED_FIELDS.map((f) => f.key))
 
-    const live = aggregateFieldStatus(occurrences.map(({ u }) => evaluateRecordFieldStatus(u, { asOf: '2026-12-27' })))
+    const pilotsByCode = ['0803', '0805', '0809', '0835', '1405'].flatMap(code =>
+      readSeed(code).universities.map(u => ({code, u})))
+    const rows = [...occurrences, ...pilotsByCode]
+    const all = rows.map(({ u }) => u)
+    const evaluations = all.map(u => evaluateRecordFieldStatus(u, { asOf: snapshot.snapshotDate }))
+    const live = aggregateFieldStatus(evaluations)
+    const queue = fs.readFileSync(path.join(ROOT, 'docs', 'v6-unchecked.tsv'), 'utf8').trimEnd().split(/\r?\n/)
+    expect(queue.shift()).toBe('tier\tcode\tid\tschool\tfield\tvalueStatus')
+    const expected = evaluations.flatMap((record, i) => record.fields.filter(f => f.state === 'unchecked').map(f =>
+      [f.tier, rows[i].code,
+        all[i].id, all[i].name, f.field, f.valueStatus].join('\t')))
+    expect(queue.sort()).toEqual(expected.sort())
     const snap = snapshot.fieldStatus.totals
     expect(snap.universityCount).toBe(live.universityCount)
     expect(snap.totalSlots).toBe(live.totalSlots)

@@ -25,11 +25,13 @@ const root = path.resolve(here, '..');
 const publicDir = path.join(root, 'public');
 const docsDir = path.join(root, 'docs');
 const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
-const SNAPSHOT_DATE = '2026-12-25';
+const SNAPSHOT_DATE = '2026-12-30';
 
 const FIELD = await loadLibModule('universityFieldStatus');
+const COVERAGE = await loadLibModule('universityCoverage');
 /** 审计基准日：用于拒绝晚于当天的 checkedAt。 */
-const AS_OF = new Date().toISOString().slice(0, 10);
+const AS_OF = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai' }).format(new Date());
+const GENERATED_AT = new Date().toISOString();
 
 const catalog = readJson(path.join(publicDir, 'disciplines.json'));
 const feed = readJson(path.join(publicDir, 'frontier-feed.json'));
@@ -53,9 +55,17 @@ function nonEmptyString(value) {
   return typeof value === 'string' && value.trim().length > 0;
 }
 
-function auditLibrary(lib) {
+// 按学科保留每次出现。同一学校在不同专业中的声明可能不同。
+const pendingFields = [];
+function auditLibrary(lib, code) {
   const universities = Array.isArray(lib?.universities) ? lib.universities : [];
   const fieldEvaluations = universities.map((u) => FIELD.evaluateRecordFieldStatus(u, { asOf: AS_OF }));
+  for (const [i, record] of fieldEvaluations.entries()) {
+    const { id, name } = universities[i];
+    for (const { tier, field, valueStatus, state } of record.fields) {
+      if (state === 'unchecked') pendingFields.push([tier, code, id, name, field, valueStatus]);
+    }
+  }
   const fieldStatus = FIELD.aggregateFieldStatus(fieldEvaluations);
   const fieldStatusIssues = fieldEvaluations.flatMap((record) =>
     record.issues.map((issue) => ({ id: record.id, ...issue })));
@@ -120,6 +130,7 @@ function gapList(row, audit) {
 }
 
 const rows = [];
+const coverageInputs = [];
 for (const d of catalog.disciplines) {
   const libPath = path.join(publicDir, d.library);
   const hasLibrary = fs.existsSync(libPath);
@@ -127,8 +138,21 @@ for (const d of catalog.disciplines) {
   let audit = null;
   if (hasLibrary) {
     lib = readJson(libPath);
-    audit = auditLibrary(lib);
+    audit = auditLibrary(lib, d.code);
   }
+  const staticDirectionCount = feedDirections[d.code]?.length ?? 0;
+  const updateCount = updatesByCode.get(d.code)?.length ?? 0;
+  coverageInputs.push({
+    code: d.code,
+    name: d.name,
+    majorName: d.majorName || '',
+    majorCode: d.majorCode || '',
+    library: d.library || '',
+    hasLibrary,
+    ...(hasLibrary ? { libraryData: lib } : {}),
+    staticDirectionCount,
+    dynamicUpdateCount: updateCount,
+  });
   const cfg = sourceConfig.disciplines?.[d.code];
   const enabledSources = cfg?.sources
     ? Object.entries(cfg.sources).filter(([, v]) => v?.enabled === true).map(([k]) => k)
@@ -140,8 +164,8 @@ for (const d of catalog.disciplines) {
     majorCode: d.majorCode || '',
     hasLibrary,
     universityCount: audit?.universityCount ?? 0,
-    staticDirectionCount: feedDirections[d.code]?.length ?? 0,
-    updateCount: updatesByCode.get(d.code)?.length ?? 0,
+    staticDirectionCount,
+    updateCount,
     enabledSources,
     hasRankingEvidence: rankingCodes.has(d.code),
     hasMajorMapping: nonEmptyString(d.majorCode) && nonEmptyString(d.majorName),
@@ -216,7 +240,7 @@ const fieldStatusIssues = existing.flatMap((r) =>
   (r.audit.fieldStatusIssues ?? []).map((issue) => ({ library: r.code, ...issue })));
 
 const report = {
-  generatedAt: new Date().toISOString(),
+  generatedAt: GENERATED_AT,
   catalogVersion: catalog.version,
   snapshotDate: SNAPSHOT_DATE,
   scope: '2022 研究生教育学科专业目录中的 07 理学、08 工学，以及交叉学科中已启用的 1401/1404/1405/1406；共 56 个一级学科。不包含专业学位类别、目录外 annually-approved programs, or 1402/1403/1407.',
@@ -240,9 +264,27 @@ const report = {
   rows,
 };
 
+pendingFields.sort(([a], [b]) => FIELD.FIELD_TIERS.indexOf(a) - FIELD.FIELD_TIERS.indexOf(b));
+const queue = [['tier', 'code', 'id', 'school', 'field', 'valueStatus'], ...pendingFields]
+  .map(row => row.map(value => String(value).replace(/[\r\n\t]/g, ' ')).join('\t'));
+fs.writeFileSync(path.join(docsDir, 'v6-unchecked.tsv'), queue.join('\n') + '\n', 'utf8');
+
 const outJson = path.join(docsDir, 'data-gap-checklist-20261225.json');
 const outMd = path.join(docsDir, 'data-gap-checklist-20261225.md');
 fs.writeFileSync(outJson, `${JSON.stringify(report, null, 2)}\n`, 'utf8');
+
+// V6 P1：在既有缺口审计之外，同批输出 56 专业覆盖看板与分库 G0–G4 结果。
+// 报告数据全部来自当前 public/ 与 feed；不写任何院校数据，不硬编码统计值。
+const coverageReport = COVERAGE.buildCoverageReport(coverageInputs, {
+  asOf: AS_OF,
+  generatedAt: GENERATED_AT,
+  catalogVersion: catalog.version,
+});
+const coverageJsonPath = path.join(docsDir, 'v6-p1-coverage.json');
+const coverageMdPath = path.join(docsDir, 'v6-p1-coverage.md');
+fs.writeFileSync(coverageJsonPath, `${JSON.stringify(coverageReport, null, 2)}\n`, 'utf8');
+const coverageMarkdown = COVERAGE.formatCoverageMarkdown(coverageReport).replace(/\n+$/, '');
+fs.writeFileSync(coverageMdPath, `${coverageMarkdown}\n`, 'utf8');
 
 const short = (r) => {
   if (!r.hasLibrary) return '整库缺失';
@@ -259,8 +301,8 @@ md.push('## 口径与限制');
 md.push('');
 md.push('- 范围：2022 版《研究生教育学科专业目录》中 07 理学 14 个、08 工学 38 个，以及当前启用的交叉学科 1401/1404/1405/1406 共 4 个，合计 56 个一级学科。2025 年“超常布局”等年度目录外学位点（如多校的“低空技术与工程”）与专业学位类别不在本表内；是否纳入需确认。');
 md.push('- “空 / 缺失”是**候选缺口**，不等于必须编造一个值，也不等于已经确认官方未公布：只有写入 `officially_absent` 声明并附来源与核查日期后，才算有证据的官方未公布/不适用。');
-md.push('- **值缺口与三态覆盖率是两套口径**：原始值缺口统计空值/缺色候选，不代表字段质量结论；三态覆盖率只统计 `fieldStatus` 声明（见下节）。本快照中只有 `mottoEn` 依据 2026-12-23 的逐校官方英文校训核查记录写入了声明，其余 12 个受控字段全部是 `unchecked`，**不能据此宣称院校库已达到 V6 达标线**。');
-md.push('- 只有 9 个旧库有文件；其余 47 个没有院校库文件，不存在任何可逐校审计的数据。');
+md.push('- **值缺口与三态覆盖率是两套口径**：原始值缺口统计空值/缺色候选，不代表字段质量结论；三态覆盖率只统计 `fieldStatus` 声明（见下节）。完整性检查通过也**不能据此宣称院校库已达到 V6 达标线**。');
+md.push(`- 已建库 ${existing.length} 个，另有 ${missingLibraries.length} 个专业未建库。`);
 md.push('');
 md.push('## 总览');
 md.push('');
@@ -344,7 +386,7 @@ for (const r of rows) {
   md.push(`| ${r.code} | ${r.name} | ${major} | ${short(r)} | ${r.hasRankingEvidence ? '是' : '否'} | ${gapCell(r)} |`);
 }
 md.push('');
-md.push('## 已有 9 个院校库 · 字段级缺口');
+md.push(`## 已有 ${existing.length} 个院校库 · 字段级缺口`);
 md.push('');
 md.push('| 代码 | 校数 | 待核实记录 | 优势方向空 | 官方链接空 | 校训空 | 英文名空 | 缺品牌色 | 四色不全 | 色值来源空 | 颜色未标定 | 学科评估空 | 无软科名次 | 无 QS |');
 md.push('| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |');
@@ -363,7 +405,7 @@ for (const r of existing) {
 md.push('');
 md.push('## 专业方向与前沿动态覆盖');
 md.push('');
-md.push(`- 静态专业方向：${existing.length} 个旧专业各 6 条，共 ${existing.reduce((n, r) => n + r.staticDirectionCount, 0)} 条；其余 ${missingLibraries.length} 个专业为 0。`);
+md.push(`- 静态专业方向：${existing.length} 个专业已配置，共 ${existing.reduce((n, r) => n + r.staticDirectionCount, 0)} 条；其余 ${missingLibraries.length} 个专业为 0。`);
 md.push(`- 前沿动态：本批 feed 共 ${updates.length} 条，覆盖 ${updatesByCode.size} 个专业；其余 ${rows.length - updatesByCode.size} 个专业为 0。`);
 md.push(`- 配置层：56 个专业在 \`config/frontier-daily-sources.json\` 均有至少 1 个 enabled 来源（配置存在 ≠ 已真实抓到并写入条目）。`);
 md.push('');
@@ -373,14 +415,23 @@ md.push('1. **统一状态枚举（已落地）**：每个字段三态：`verifi
 md.push('2. **先定范围**：目录口径（仅 56 个 2022 一级学科，还是并入年度目录外学位点/专业学位类别）；院校覆盖口径（该学科全部学位授予单位，还是双一流/软科上榜等既有入选池）。');
 md.push('3. **按专业分批**：每批先补齐目录映射与院校名单（来自官方学位授权名单并记录年度批次），再逐校核对字段；原始证据存 URL、发布日期、访问日期、原文摘录，写入字段级 `fieldStatus` 声明（`sourceUrl` + `checkedAt` + `note`）。');
 md.push('4. **每个专业独立审核**：校数、三态覆盖率（必备字段的 verified 比例）、来源可追溯率、完整性问题数、占位清零率；通过后才由空态切换为可用库。');
-md.push('5. **禁止用邻近专业数据填充**：如 0808 的院校数据不能直接当成 0804 光学工程的院校数据，除非官方文件或学校官网明确支持。');
+md.push('5. **禁止用邻近专业数据填充**：如 0808 的院校数据不能直接当成 0803 光学工程的院校数据，除非官方文件或学校官网明确支持。');
 
 fs.writeFileSync(outMd, `${md.join('\n')}\n`, 'utf8');
 console.log(JSON.stringify({
   md: outMd, json: outJson, totals: report.totals,
+  coverage: { md: coverageMdPath, json: coverageJsonPath, totals: coverageReport.totals },
   fieldStatus: { asOf: AS_OF, ...fieldStatusTotals.byState, totalSlots: fieldStatusTotals.totalSlots, integrityIssueCount: fieldStatusTotals.integrityIssueCount },
 }, null, 2));
-if (fieldStatusIssues.length) {
-  console.error(`字段三态完整性问题 ${fieldStatusIssues.length} 条，详见 ${outJson}`);
+if (coverageReport.totals.integrityIssueCount > 0) {
+  console.error(`V6 P1 完整性/结构问题 ${coverageReport.totals.integrityIssueCount} 条，详见 ${coverageJsonPath}`);
   process.exitCode = 1;
+}
+if (process.argv.includes('--require-core')) {
+  const gatePassed = coverageReport.totals.coreGatePassedLibraries === coverageReport.totals.builtLibraries
+    && coverageReport.totals.missingLibraries === 0;
+  if (!gatePassed) {
+    console.error(`V6 P1 核心门禁尚未全部通过：${coverageReport.totals.coreGatePassedLibraries}/${coverageReport.totals.disciplines} 专业通过 G0–G3（${coverageReport.totals.builtLibraries} 个已建库，${coverageReport.totals.missingLibraries} 个未建库）。`);
+    process.exitCode = 1;
+  }
 }

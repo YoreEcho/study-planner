@@ -9,6 +9,7 @@
  * - 设置 / 条目编辑改为 Dialog 挂载（SettingsView / EntryDialog）
  * - 保留 app:activateEntry：触发时切到今日并高亮条目
  */
+import { visibilityInterval } from './lib/visibilityInterval'
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { ThemeProvider } from '@mui/material/styles'
 import Box from '@mui/material/Box'
@@ -69,6 +70,8 @@ import {
   uniListAllNames,
   uniNext,
   uniNextBackground,
+  winIsVisible,
+  onWindowVisibilityChanged,
   themeImageUrl,
   winClose,
   winMinimize,
@@ -92,26 +95,20 @@ import { buildSchoolOptions } from './lib/schoolOptions'
 import { quoteOfDay, pickRandomExcept } from './data/quotes'
 import { buildCountdownItems } from './lib/countdownUrgency'
 import {
-  FRONTIER_STALE_DAYS,
-  computeFreshness,
+  disciplineFreshness,
   countNewSinceViewed,
   formatFrontierRailValue,
   pickUpdatesForDiscipline
 } from './lib/frontierUpdates'
 // 离线内置批次：在线数据包缺失/校验失败时的回退基线
-import { FRONTIER_DATASET } from './data/frontierUpdates'
+import { FRONTIER_DATASET, loadOfflineUpdates } from './data/frontierUpdates'
 import { directionsFromFeed, feedFrontierBundle, localFrontierBundle } from './lib/frontierFeed'
 import { formatFocusMinutes, totalFocusSeconds } from './lib/focusStats'
-// V4.17 E1：滚轮切换的纯函数层（RIGHT_CARDS 顺序 + 四个判据函数；阈值常量
-// WHEEL_SWITCH_ACCUM/COOLDOWN_MS 封装在 shouldSwitch 内，随函数层单测覆盖）。
-// 从本文件抽出到 src/lib/rightRail.ts：高频多分支算术需单测真跑覆盖，
-// 行为与抽出前逐字等价（对照见 rightRail.ts 各函数 docstring）。
 import {
   RIGHT_CARDS,
   bodyScrollAllows,
   nextRailIndex,
-  shouldSwitch,
-  wheelAccumStep
+  edgeStep
 } from './lib/rightRail'
 import type { RightCardKey } from './lib/rightRail'
 import CountdownSection from './components/CountdownSection'
@@ -134,6 +131,7 @@ import AppUpdateDialog from './components/v3/AppUpdateDialog'
 import { resetCardScrollToTop } from './lib/scrollReset'
 import type { FrontierView } from './components/v3/FrontierCard'
 import FocusSection from './components/v3/FocusSection'
+import { useRailMotion } from './components/v3/useRailMotion'
 import RightRail from './components/v3/RightRail'
 import type { RailItem, RailTone } from './components/v3/RightRail'
 import WindowControls from './components/v3/WindowControls'
@@ -198,6 +196,96 @@ function SettingsContent(props: React.ComponentProps<SettingsComponent>) {
     <div className="settings-loading" role={failed ? 'alert' : 'status'}>
       {failed ? '设置加载失败，请关闭后重新打开。' : '正在加载设置…'}
     </div>
+  )
+}
+
+// 仅在右栏内部切换。父级传入的三个子树按 RIGHT_CARDS 排列，切换不会重绘日程和课表。
+type RailPanel = React.ReactElement<{ inert?: boolean }>
+function RailViewport({ railMode, items, children }: {
+  railMode: boolean
+  items: RailItem[]
+  children: [RailPanel, RailPanel, RailPanel]
+}) {
+  const [activeCard, setActiveCard] = useState<RightCardKey>('countdown')
+  /** 右栏容器：滚轮事件的挂载点（必须含三张卡本体，滚到卡内滚动边缘也仍有事件） */
+  const rightColRef = useRef<HTMLDivElement | null>(null)
+  const railDirection = useRailMotion(rightColRef, railMode, activeCard)
+  /**
+   * ★★ 高频事件的取值必须走 ref（widget.tsx:161-196 同款教训）━━━━━━━━━━━━━
+   *   wheel 事件可在同一帧内同步到达多个（快速连续滚），而 setState 是异步
+   *   批处理的：直接读闭包里的 activeCard / railMode，第 2、3 个事件命中的
+   *   仍是旧值的监听器（effect 依赖数组刻意不含它们，只挂一次），连续滚动
+   *   会丢切换。故三份 ref 镜像，处理器里同步读写。
+   */
+  const activeCardRef = useRef(activeCard)
+  activeCardRef.current = activeCard
+  const railModeRef = useRef(railMode)
+  railModeRef.current = railMode
+  const wheelAccumRef = useRef<ReturnType<typeof edgeStep>['state'] | null>(null)
+  const lastSwitchRef = useRef(-Infinity)
+  const bounceRef = useRef<Animation | null>(null)
+
+  useLayoutEffect(() => {
+    wheelAccumRef.current = null
+    bounceRef.current?.cancel()
+  }, [activeCard, railMode])
+
+  // 原生非 passive 监听器仅在到达边界时拦截滚动。
+  useEffect(() => {
+    const el = rightColRef.current
+    if (!el) return
+    const onWheel = (e: WheelEvent): void => {
+      if (!railModeRef.current || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return
+      const dir = e.deltaY > 0 ? 1 : e.deltaY < 0 ? -1 : 0
+      if (dir === 0) return
+      const active = activeCardRef.current
+      const idx = RIGHT_CARDS.indexOf(active)
+      const card = el.querySelectorAll<HTMLElement>(':scope > .card')[idx]
+      const body = card?.querySelector<HTMLElement>('.card-bd') ?? null
+      if (!body) return
+      const now = performance.now()
+      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? body.clientHeight : 1
+      const pixels = Math.abs(e.deltaY) * unit
+      if (bodyScrollAllows(body.scrollTop, body.clientHeight, body.scrollHeight, dir)) {
+        // 最后一格可能刚好到边，无后续惯性事件。仅记录触边，保留原生列表滚动。
+        const remaining = dir > 0 ? body.scrollHeight - body.clientHeight - body.scrollTop : body.scrollTop
+        wheelAccumRef.current = null
+        if (pixels < remaining || !(e.target instanceof Node) || !body.contains(e.target)) return
+      } else {
+        e.preventDefault()
+      }
+      const result = edgeStep(wheelAccumRef.current, dir, pixels, now, lastSwitchRef.current)
+      wheelAccumRef.current = result.state
+      if (result.action === 'bounce') {
+        bounceRef.current?.cancel()
+        bounceRef.current = body.animate?.([
+          { translate: '0 0' },
+          { translate: '0 ' + (-10 * dir) + 'px', offset: 0.35 },
+          { translate: '0 0' }
+        ], { id: 'rail-bounce', duration: 250, easing: 'ease-out' })
+      } else if (result.action === 'switch') {
+        lastSwitchRef.current = now
+        const next = RIGHT_CARDS[nextRailIndex(idx, dir, RIGHT_CARDS.length)]
+        railDirection.current = dir
+        activeCardRef.current = next
+        setActiveCard(next)
+      }
+    }
+    el.addEventListener('wheel', onWheel, { passive: false })
+    return () => {
+      el.removeEventListener('wheel', onWheel)
+    }
+  }, [])
+
+  const railItems = items.filter((it) => it.key !== activeCard)
+  return (
+    <Box className={railMode ? 'col-right rail' : 'col-right'} ref={rightColRef}>
+      {children.map((panel, index) => React.cloneElement(panel, {
+        key: RIGHT_CARDS[index],
+        inert: railMode && RIGHT_CARDS[index] !== activeCard
+      }))}
+      {railMode && <RightRail items={railItems} onPick={setActiveCard} />}
+    </Box>
   )
 }
 
@@ -299,29 +387,11 @@ const App: React.FC = () => {
    *   CSS 写 max-，JS 写 min- 且各 +1（861/601），边界值两边口径一致。
    * activeCard 默认倒计日（2026-10-18 用户拍板），不持久化（每窗重新开始）。
    */
-  const [activeCard, setActiveCard] = useState<RightCardKey>('countdown')
   /** 标题栏「添加」按钮的递增信号：由 CountdownSection 接收并打开新增表单。 */
   const [countdownAddRequest, setCountdownAddRequest] = useState(0)
   const [railMode, setRailMode] = useState(
     window.matchMedia('(min-width: 861px) and (min-height: 601px)').matches
   )
-
-  /** 右栏容器：滚轮事件的挂载点（必须含三张卡本体，滚到卡内滚动边缘也仍有事件） */
-  const rightColRef = useRef<HTMLDivElement | null>(null)
-  /**
-   * ★★ 高频事件的取值必须走 ref（widget.tsx:161-196 同款教训）━━━━━━━━━━━━━
-   *   wheel 事件可在同一帧内同步到达多个（快速连续滚），而 setState 是异步
-   *   批处理的：直接读闭包里的 activeCard / railMode，第 2、3 个事件命中的
-   *   仍是旧值的监听器（effect 依赖数组刻意不含它们，只挂一次），连续滚动
-   *   会丢切换。故三份 ref 镜像，处理器里同步读写。
-   */
-  const activeCardRef = useRef(activeCard)
-  activeCardRef.current = activeCard
-  const railModeRef = useRef(railMode)
-  railModeRef.current = railMode
-  /** 同方向 |deltaY| 累积（换方向重置）+ 上次切换时刻（350ms 冷却） */
-  const wheelAccumRef = useRef({ dir: 0, acc: 0 })
-  const lastSwitchRef = useRef(0)
 
   // 窗口跨越 860/600 断点时切换模式（缩小降级 / 放大还原）；matchMedia 的 change
   // 比 window resize 更省：只在真正跨断点时回调，拖窗口过程中不反复 setState。
@@ -351,51 +421,6 @@ const App: React.FC = () => {
       .catch(() => {})
   }, [])
 
-  /**
-   * 滚轮切换（V4.17 E1）：挂在右栏容器上，passive:false（React 的 onWheel 是
-   * passive，既不能 preventDefault、页面还会跟着滚，同 widget.tsx 的做法）。
-   * 行为：
-   *   ① 非 rail 模式直接放行（三卡同屏，滚动归 .col-right 自己）；
-   *   ② 活跃卡的 .card-bd 若还能同向滚动 → 放行（列表没看到头/尾，先滚列表）；
-   *   ③ 否则 preventDefault，同向累积 |deltaY| ≥ 40 且距上次切换 > 350ms →
-   *      切下一张/上一张（循环）。三张卡在 col-right 里的顺序即 RIGHT_CARDS，
-   *      display:none 的卡也有 .card-bd，必须按活跃 key 取对应的那张。
-   */
-  useEffect(() => {
-    const el = rightColRef.current
-    if (!el) return
-    const onWheel = (e: WheelEvent): void => {
-      if (!railModeRef.current) return
-      const dir = e.deltaY > 0 ? 1 : e.deltaY < 0 ? -1 : 0
-      if (dir === 0) return
-      const active = activeCardRef.current
-      const idx = RIGHT_CARDS.indexOf(active)
-      const card = el.querySelectorAll<HTMLElement>(':scope > .card')[idx]
-      const body = card?.querySelector<HTMLElement>('.card-bd') ?? null
-      // 边界放行判据抽成了纯函数 bodyScrollAllows（0.5px 容差原样，等价对照见其 docstring）
-      if (body && bodyScrollAllows(body.scrollTop, body.clientHeight, body.scrollHeight, dir)) return
-      e.preventDefault()
-      // 累积/切换判据同样是纯函数：wheelAccumStep 只读旧累积、返回新状态（不 mutate）；
-      // shouldSwitch 管「累积 ≥40 且冷却 >350ms」。未切换时才把新累积写回 ref，
-      // 切换时 ref 重置为 { dir, acc: 0 }（与抽函数前的 st.acc = 0 等价）。
-      const st = wheelAccumStep(wheelAccumRef.current, dir, e.deltaY)
-      const now = Date.now()
-      if (shouldSwitch(st.acc, now, lastSwitchRef.current)) {
-        lastSwitchRef.current = now
-        wheelAccumRef.current = { dir: st.dir, acc: 0 }
-        const next = RIGHT_CARDS[nextRailIndex(idx, dir, RIGHT_CARDS.length)]
-        activeCardRef.current = next
-        setActiveCard(next)
-      } else {
-        wheelAccumRef.current = st
-      }
-    }
-    el.addEventListener('wheel', onWheel, { passive: false })
-    return () => {
-      el.removeEventListener('wheel', onWheel)
-    }
-  }, [])
-
   // ===== V3.1 T02：窗口最大化状态（自绘标题栏 □ / 还原图标切换） =====
   const isMaximized = useWindowState()
 
@@ -409,6 +434,7 @@ const App: React.FC = () => {
     setSettingsRequest(previous => ({ section, id: previous.id + 1 }))
     setSettingsOpen(true)
   }, [])
+  const [imageForImport, setImageForImport] = useState('')
   const [importDocOpen, setImportDocOpen] = useState(false)
   const [importScheduleOpen, setImportScheduleOpen] = useState(false)
 
@@ -799,8 +825,7 @@ const App: React.FC = () => {
     if (!uiPrefs?.bgAutoCarousel) return
     const seconds = uiPrefs.bgCarouselSeconds
     if (typeof seconds !== 'number' || !Number.isFinite(seconds) || seconds <= 0) return
-    const timer = setInterval((): void => {
-      if (document.hidden) return
+    return visibilityInterval(document, winIsVisible, onWindowVisibilityChanged, seconds * 1000, () => {
       const id = currentUniIdRef.current
       if (!id) return
       // 自动轮播为「无感」切换：不弹 snackbar，避免每隔几十秒打断用户
@@ -809,8 +834,7 @@ const App: React.FC = () => {
         .catch(() => {
           /* 自动轮播失败静默，绝不打断当前使用 */
         })
-    }, seconds * 1000)
-    return () => clearInterval(timer)
+    })
   }, [uiPrefs?.bgAutoCarousel, uiPrefs?.bgCarouselSeconds, refreshUni])
 
   // ===== V3.2 C：切换到轮换池下一所院校（当日保持、不写锁定；次日恢复确定性轮换） =====
@@ -904,20 +928,25 @@ const App: React.FC = () => {
   const onlineFrontierStatus = onlineUpdates?.state?.frontier.status ?? null
   const fieldDisciplineName = currentDiscipline ? disciplineLabel(currentDiscipline) : '(0810)通信工程'
   const fieldTitle = `${fieldDisciplineName}领域前沿方向`
-  /** 在线数据包按当前专业取方向；该专业缺省时回退该专业的内置/离线快照。 */
-  const displayFieldDirections = useMemo(
-    () => directionsFromFeed(onlineFeed, fieldCode) ?? fieldDirections,
-    [onlineFeed, fieldCode, fieldDirections]
-  )
+  const providedDirections = directionsFromFeed(onlineFeed, fieldCode)
+  const displayFieldDirections = providedDirections ?? fieldDirections
+  const [offlineData, setOfflineData] = useState(FRONTIER_DATASET)
+  const localBundle = useMemo(() => localFrontierBundle(offlineData), [offlineData])
   const fieldBundle = useMemo(
-    () => feedFrontierBundle(onlineFeed, localFrontierBundle(FRONTIER_DATASET)),
-    [onlineFeed]
+    () => feedFrontierBundle(onlineFeed, localBundle, fieldCode),
+    [onlineFeed, localBundle, fieldCode]
   )
-  const fieldSourceLabel = onlineFeed
-    ? onlineFrontierStatus?.dataSource === 'online'
-      ? '在线数据'
-      : '本地缓存'
-    : '内置数据'
+  const needsOffline = fieldBundle === localBundle && offlineData === FRONTIER_DATASET
+  useEffect(() => {
+    if (!needsOffline || !currentDiscipline) return
+    let active = true
+    void loadOfflineUpdates().then(data => {
+      if (active) setOfflineData(data)
+    }).catch(() => { /* 分块不可用时保留最小快照与真实发布日期 */ })
+    return () => { active = false }
+  }, [needsOffline, currentDiscipline])
+  const feedLabel = onlineFrontierStatus?.dataSource === 'online' ? '在线数据' : '本地缓存'
+  const fieldSourceLabel = providedDirections ? feedLabel : '内置数据'
   const fieldNote = useMemo(
     () => `${fieldDisciplineName}跨校通用方向 · ${fieldSourceLabel}`,
     [fieldDisciplineName, fieldSourceLabel]
@@ -939,12 +968,11 @@ const App: React.FC = () => {
    */
   const fieldRecentCount = useMemo(
     () => countNewSinceViewed(fieldUpdates, uiPrefs?.frontierLastViewedByCode?.[fieldCode]),
-    [fieldUpdates, fieldCode, uiPrefs?.frontierLastViewedByCode]
+    [fieldUpdates, fieldCode, uiPrefs?.frontierLastViewedByCode, today]
   )
-  /** 批次发布日算陈旧：超过 14 天必须显式提示，不得把旧内容渲染成最新 */
   const fieldFreshness = useMemo(
-    () => computeFreshness(fieldBundle.edition, FRONTIER_STALE_DAYS),
-    [fieldBundle]
+    () => disciplineFreshness(fieldUpdates, today),
+    [fieldUpdates, today]
   )
 
   // ===== V4.17 E1：右栏迷你头条（rail 模式；顺序固定「专注→倒计日→前沿」去掉活跃者）=====
@@ -1001,8 +1029,8 @@ const App: React.FC = () => {
       value: formatFrontierRailValue(displayFieldDirections.length, fieldRecentCount),
       tone: 'brand'
     })
-    return items.filter((it) => it.key !== activeCard)
-  }, [days, today, focusLog, displayFieldDirections.length, fieldRecentCount, activeCard])
+    return items
+  }, [days, today, focusLog, displayFieldDirections.length, fieldRecentCount])
 
   // ===== MUI 主题 =====
   // 与 CSS 变量共用 themeBrand：follow 跟随今日院校，fixed 跟随固定色卡（含色卡为 null 的兜底）。
@@ -1187,7 +1215,7 @@ const App: React.FC = () => {
           {/* ---------- 右栏 ---------- */}
           {/* V4.17 E1：rail 模式（宽>860 且高>600）改为「一张全高活跃卡 + 两条迷你头条」，
               .rail 类仅作模式标记（探针/测试据它区分骨架）；窄/矮窗降级回三卡同屏。 */}
-          <Box className={railMode ? 'col-right rail' : 'col-right'} ref={rightColRef}>
+          <RailViewport railMode={railMode} items={railItems}>
             {/* V4.16：专注时长卡（挂件计时 session 落盘 → 周/月统计图）。
                 ★ 三卡分配策略：专注 2.3 / 倒计日 1 / 前沿 1，flex-basis 均为 0
                   （「先按 0 起点按比例瓜分剩余空间」）。专注卡占比最高是因为
@@ -1207,10 +1235,7 @@ const App: React.FC = () => {
               sx={{
                 flex: '2.3 1 0',
                 minHeight: 'clamp(96px, 12vh, 168px)',
-                // V4.17 E1：rail 模式下非活跃卡折叠为头条，display:none。
-                // flex/minHeight 字面量一律不动 —— 活跃卡是唯一 grow 项，
-                // '2.3 1 0' 原值即填满右栏（头条 flex:0 0 44px 不参与瓜分）。
-                display: railMode && activeCard !== 'focus' ? 'none' : 'flex',
+                display: 'flex',
                 flexDirection: 'column'
               }}
             >
@@ -1235,8 +1260,7 @@ const App: React.FC = () => {
                 flex: railMode ? '1 1 0' : '0 1 auto',
                 // 下限随视口收缩；保持标题栏可见，正文超出时在 card-bd 滚动。
                 minHeight: 'clamp(44px, 6vh, 80px)',
-                // V4.17 E1：rail 模式下非活跃卡折叠为头条（见上方专注卡同款注释）
-                display: railMode && activeCard !== 'countdown' ? 'none' : 'flex',
+                display: 'flex',
                 flexDirection: 'column'
               }}
             >
@@ -1291,8 +1315,7 @@ const App: React.FC = () => {
               sx={{
                 flex: '1 1 0',
                 minHeight: 'clamp(64px, 9vh, 132px)',
-                // V4.17 E1：rail 模式下非活跃卡折叠为头条（见上方专注卡同款注释）
-                display: railMode && activeCard !== 'field' ? 'none' : 'flex',
+                display: 'flex',
                 flexDirection: 'column'
               }}
             >
@@ -1319,14 +1342,12 @@ const App: React.FC = () => {
                   view={fieldView}
                   onViewChange={handleFrontierViewChange}
                   freshness={fieldFreshness}
+                  updateSource={fieldBundle === localBundle ? '内置数据' : feedLabel}
                 />
               </Box>
             </Box>
 
-            {/* V4.17 E1：rail 模式的迷你头条（两条，顺序 = 专注→倒计日→前沿 去掉活跃者）。
-                点击切回该卡；滚轮切换见上方 wheel effect。降级模式（窄/矮窗）不渲染。 */}
-            {railMode && <RightRail items={railItems} onPick={setActiveCard} />}
-          </Box>
+          </RailViewport>
         </Box>
 
         {/* ===== Dialog 挂载：课表放大浮层（V3 T05） ===== */}
@@ -1407,9 +1428,11 @@ const App: React.FC = () => {
         {settings && (
           <ImportWizard
             open={importDocOpen}
+            initialImage={imageForImport}
             existingPlans={plans}
-            onClose={() => setImportDocOpen(false)}
+            onClose={() => { setImageForImport(''); setImportDocOpen(false) }}
             onImported={() => {
+              setImageForImport('')
               setImportDocOpen(false)
               void refreshAll()
             }}
@@ -1421,6 +1444,11 @@ const App: React.FC = () => {
         {settings && (
           <ScheduleImportWizard
             open={importScheduleOpen}
+            onImage={(path) => {
+              setImageForImport(path)
+              setImportScheduleOpen(false)
+              setImportDocOpen(true)
+            }}
             existingPlans={plans}
             settings={settings}
             onClose={() => setImportScheduleOpen(false)}
@@ -1453,7 +1481,7 @@ const App: React.FC = () => {
           <DialogTitle>选择你的就读院校</DialogTitle>
           <DialogContent dividers>
             <Box sx={{ fontSize: 13, color: 'var(--muted)', mb: 2, lineHeight: 1.6 }}>
-              欢迎使用学习计划助手。请选择你的院校，应用会据此套用该校专属的校级假日与配色；
+              欢迎使用循光序。请选择你的院校，应用会据此套用该校专属的校级假日与配色；
               暂不选择则仅展示国家统一节假日，你可以在设置页随时更改。
             </Box>
             <WheelSelectField

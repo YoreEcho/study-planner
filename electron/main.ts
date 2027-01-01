@@ -17,6 +17,7 @@ import { evaluateThemeImage, type ThemeImageReasonCode } from '../src/lib/themeI
 import { StoreService } from './store'
 import { SchedulerService } from './scheduler'
 import { registerIpcHandlers, sendReminderShow } from './ipc'
+import { acknowledgeStartup } from './updateGuard'
 import { OnlineUpdates } from './onlineUpdates'
 import { ReminderExpiryController } from './reminderExpiry'
 import { readUiPrefs, writeUiPrefs } from './uiPrefs'
@@ -267,7 +268,7 @@ function createMainWindow(): BrowserWindow {
     backgroundColor: bootTheme === 'dark' ? '#080B11' : '#f6f8fc',
     // V3：隐藏原生标题栏，改用渲染层自绘标题栏（WindowControls ─ □ ✕）
     frame: false,
-    title: '学习计划助手',
+    title: '循光序',
     icon: getResourcePath('icon.png'),
     webPreferences: {
       preload: path.join(app.getAppPath(), 'dist-electron', 'preload.js'),
@@ -326,7 +327,18 @@ function createMainWindow(): BrowserWindow {
     if (typeof dialog.showErrorBox === 'function') dialog.showErrorBox('页面加载失败', msg)
   })
 
-  // V3：最大化状态变化 → 推送给渲染层，用于自绘标题栏按钮「□ / ❐」图标切换
+  // Electron can keep document.hidden false when a native window goes to tray.
+  const publishVisibility = (visible: boolean): void => {
+    if (!win.isDestroyed() && !win.webContents.isDestroyed()) {
+      win.webContents.send('win:visibilityChanged', visible)
+    }
+  }
+  win.on('hide', () => publishVisibility(false))
+  win.on('minimize', () => publishVisibility(false))
+  win.on('restore', () => publishVisibility(win.isVisible()))
+  win.on('show', () => publishVisibility(!win.isMinimized()))
+
+  // 最大化状态变化同步到自绘标题栏。
   win.on('maximize', () => {
     if (!win.isDestroyed()) win.webContents.send('win:maximizedChanged', true)
   })
@@ -963,7 +975,7 @@ function setWidgetDockPeek(win: BrowserWindow, peek: boolean): void {
   if (win.isDestroyed()) return
   const prefs = readUiPrefs()
   const side = normalizeWidgetDock(prefs.widgetDock)
-  if (!side) return
+  if (!side) return stopWidgetDockWatcher()
   if (widgetDockPeek === peek) {
     sendWidgetLayout(win)
     return
@@ -978,12 +990,7 @@ function checkWidgetDockHover(): void {
   if (!win || win.isDestroyed() || !win.isVisible()) return
   // 过渡动画进行中先不参与悬停判定，避免读到中间矩形误触发下一次展开/收起
   if (widgetDockAnimTimer) return
-  const prefs = readUiPrefs()
-  const side = normalizeWidgetDock(prefs.widgetDock)
-  if (!side) {
-    stopWidgetDockWatcher()
-    return
-  }
+  // Keep idle hover checks free of disk reads. Revalidate docking at each transition.
   // 用户正按住窗口拖动时，既不要自动展开 rail，也不要把 peek 收起成 rail：
   // 拖动跨越屏幕常超过 560ms，若收起会在原生移动循环中途 setBounds，导致松手又弹回原边。
   if (widgetUserDragging) {
@@ -1007,7 +1014,7 @@ function checkWidgetDockHover(): void {
         const w = widgetWindow
         if (!w || w.isDestroyed()) return
         const p = readUiPrefs()
-        if (!normalizeWidgetDock(p.widgetDock)) return
+        if (!normalizeWidgetDock(p.widgetDock)) return stopWidgetDockWatcher()
         const r = readWidgetWindowRect(w)
         const c = screen.getCursorScreenPoint()
         if (widgetDockHold || isPointInDockRect(c.x, c.y, r)) return
@@ -1030,8 +1037,6 @@ function checkWidgetDockHover(): void {
       widgetDockEnterTimer = null
       const w = widgetWindow
       if (!w || w.isDestroyed()) return
-      const p = readUiPrefs()
-      if (!normalizeWidgetDock(p.widgetDock)) return
       const r = readWidgetWindowRect(w)
       const c = screen.getCursorScreenPoint()
       if (!isPointInDockRect(c.x, c.y, r)) return
@@ -1558,7 +1563,7 @@ function createTray(): Tray | null {
     return null
   }
   const t = new Tray(iconPath)
-  t.setToolTip('学习计划助手 · 提醒引擎运行中')
+  t.setToolTip('循光序 · 提醒引擎运行中')
   t.setContextMenu(buildTrayMenu())
   // 右键前重建菜单，使「今日 N 项」实时
   t.on('right-click', () => {
@@ -1703,6 +1708,9 @@ if (!app.requestSingleInstanceLock()) {
       sendSystemNotification
     })
     scheduler.start()
+    void acknowledgeStartup(app.getPath('userData'), app.getVersion(), firstWindow).catch(() => {
+      console.warn('[update] 启动状态未能确认')
+    })
     onlineUpdates.start()
 
     // V3 第二批：开机自启状态与系统同步（以系统实际状态为准，避免设置漂移）
