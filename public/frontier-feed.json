@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T01:58:42.285Z",
+  "generatedAt": "2027-01-02T02:05:22.373Z",
   "directions": {
     "1401": [
       {
@@ -585,9 +585,300 @@
   },
   "updates": {
     "schemaVersion": 1,
-    "edition": "2027-01-01",
-    "generatedAt": "2027-01-01T01:58:42.285Z",
+    "edition": "2027-01-02",
+    "generatedAt": "2027-01-02T02:05:22.373Z",
     "items": [
+      {
+        "id": "doi-10-12968-bjcn-2026-0122-c48e0f97",
+        "disciplineCodes": [
+          "0711"
+        ],
+        "crossDiscipline": false,
+        "title": "Leaveism in community nursing: a systems thinking discussion",
+        "summary": "For decades, community nurses have routinely worked unpaid overtime, either by staying beyond their contracted hours or by completing work-related tasks at home and in their personal time, a phenomen…",
+        "summaryKind": "source",
+        "publishedAt": "2027-01-02",
+        "sourceName": "Crossref",
+        "sourceUrl": "https://doi.org/10.12968/bjcn.2026.0122",
+        "contentType": "paper",
+        "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
+        "id": "doi-10-21274-ar-rehla-v6i2-12838-4834ce28",
+        "disciplineCodes": [
+          "0707",
+          "0809"
+        ],
+        "crossDiscipline": true,
+        "title": "THE RELATIONSHIP BETWEEN SERVICE QUALITY, ELECTRONIC WORD OF MOUTH (E-WOM), AND…",
+        "summary": "Abstract: This study aims to examine the relationships among service quality, electronic word of mouth (E-WOM), destination image, and revisit intention in marine tourism destinations in Batam, Indon…",
+        "summaryKind": "source",
+        "publishedAt": "2027-01-02",
+        "sourceName": "Crossref",
+        "sourceUrl": "https://doi.org/10.21274/ar-rehla.v6i2.12838",
+        "contentType": "paper",
+        "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
+        "id": "doi-10-22409-d750r247-ae3ceed7",
+        "disciplineCodes": [
+          "0714"
+        ],
+        "crossDiscipline": false,
+        "title": "SOLUÇÕES PROTÉTICAS PARA DENTES ANTERIORES DECÍDUOS APÓS EXTENSA LESÃO CARIOSA:…",
+        "summary": "Introduction: Dental caries is a public health problem that still affects a large part of the population today. Statistics reveal that approximately 48% of Brazilian children at five years old have u…",
+        "summaryKind": "source",
+        "publishedAt": "2027-01-02",
+        "sourceName": "OpenAlex",
+        "sourceUrl": "https://doi.org/10.22409/d750r247",
+        "contentType": "paper",
+        "licenseNote": "OpenAlex 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
+        "id": "doi-10-26118-2782-4586-2027-410-418-325545d0",
+        "disciplineCodes": [
+          "0838"
+        ],
+        "crossDiscipline": false,
+        "title": "The financial strategy of an enterprise as a model of economic security",
+        "summary": "The article develops and substantiates theoretical provisions and practical tools for forming a company’s financial strategy aimed at ensuring economic security in conditions of market instability. T…",
+        "summaryKind": "source",
+        "publishedAt": "2027-01-02",
+        "sourceName": "Crossref",
+        "sourceUrl": "https://doi.org/10.26118/2782-4586-2027-410-418",
+        "contentType": "paper",
+        "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
+        "id": "doi-10-52088-ijesty-v7i1-2067-29ab65da",
+        "disciplineCodes": [
+          "0802"
+        ],
+        "crossDiscipline": false,
+        "title": "Influence of Recycled Ceramic Fine Aggregate Particle Size on the Mechanical an…",
+        "summary": "Recycled ceramic fine aggregate offers an alternative for reusing construction waste, although the influence of particle size on concrete without coarse aggregate requires further investigation. This…",
+        "summaryKind": "source",
+        "publishedAt": "2027-01-02",
+        "sourceName": "Crossref",
+        "sourceUrl": "https://doi.org/10.52088/ijesty.v7i1.2067",
+        "contentType": "paper",
+        "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
+        "id": "doi-10-52088-ijesty-v7i1-2104-acdb4d16",
+        "disciplineCodes": [
+          "0708"
+        ],
+        "crossDiscipline": false,
+        "title": "Development and Cross-Basin Verification of Snyder Synthetic Unit Hydrograph Pa…",
+        "summary": "This study addresses the difficulty of estimating Snyder synthetic unit hydrograph (SUH) parameters when hydrological observations are limited, and relationships developed in one basin may not transf…",
+        "summaryKind": "source",
+        "publishedAt": "2027-01-02",
+        "sourceName": "OpenAlex",
+        "sourceUrl": "https://doi.org/10.52088/ijesty.v7i1.2104",
+        "contentType": "paper",
+        "licenseNote": "OpenAlex 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
+        "id": "doi-10-52088-ijesty-v7i1-2151-ade81a9c",
+        "disciplineCodes": [
+          "0810",
+          "0813",
+          "0839"
+        ],
+        "crossDiscipline": true,
+        "title": "Taxonomy and Comparative Analysis of Dual-Use Offensive AI Frameworks: A Case S…",
+        "summary": "The emergence of autonomous, AI-powered offensive security frameworks has significantly reshaped the cyber threat landscape since mid-2026. Among the most prominent is ARTEX, an open-source command-a…",
+        "summaryKind": "source",
+        "publishedAt": "2027-01-02",
+        "sourceName": "OpenAlex",
+        "sourceUrl": "https://doi.org/10.52088/ijesty.v7i1.2151",
+        "contentType": "paper",
+        "licenseNote": "OpenAlex 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
+        "id": "doi-10-52088-ijesty-v7i1-2152-b0e81f55",
+        "disciplineCodes": [
+          "0815"
+        ],
+        "crossDiscipline": false,
+        "title": "Hydraulic analysis and pump performance evaluation of water-based fire protecti…",
+        "summary": "Data centres depend on reliable fire protection and water delivery to remote outlets. This study evaluates two operating scenarios for an integrated sprinkler and hydrant network against those of sel…",
+        "summaryKind": "source",
+        "publishedAt": "2027-01-02",
+        "sourceName": "Crossref",
+        "sourceUrl": "https://doi.org/10.52088/ijesty.v7i1.2152",
+        "contentType": "paper",
+        "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
+        "id": "doi-10-52088-ijesty-v7i1-2172-40e2f1d7",
+        "disciplineCodes": [
+          "0813"
+        ],
+        "crossDiscipline": false,
+        "title": "Occupancy and Control Patterns in Karo Traditional Houses: Evidence from Dokan…",
+        "summary": "The continued existence of a vernacular building does not necessarily indicate continued occupancy or clearly assigned responsibility for its maintenance. This study examines the occupancy, ownership…",
+        "summaryKind": "source",
+        "publishedAt": "2027-01-02",
+        "sourceName": "OpenAlex",
+        "sourceUrl": "https://doi.org/10.52088/ijesty.v7i1.2172",
+        "contentType": "paper",
+        "licenseNote": "OpenAlex 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
+        "id": "doi-10-5281-zenodo-25540714-bb6ab99a",
+        "disciplineCodes": [
+          "0705"
+        ],
+        "crossDiscipline": false,
+        "title": "Participatory WebGIS for Crop Planning to Prevent Oversupply in Sugihmukti Vill…",
+        "summary": "Farmers in Sugihmukti Village, Bandung Regency, often choose crops based on last season's prices. Simultaneous planting can cause oversupply and falling prices, yet the village has no shared harvest…",
+        "summaryKind": "source",
+        "publishedAt": "2027-01-02",
+        "sourceName": "OpenAlex",
+        "sourceUrl": "https://doi.org/10.5281/zenodo.25540714",
+        "contentType": "paper",
+        "licenseNote": "OpenAlex 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
+        "id": "doi-10-5281-zenodo-25725446-ce19c4dd",
+        "disciplineCodes": [
+          "0812"
+        ],
+        "crossDiscipline": false,
+        "title": "Pengembangan Purwarupa Asistif Pengenalan Rupiah Berbasis Video Menggunakan YOL…",
+        "summary": "Penyandang low vision kesulitan membedakan tujuh pecahan Rupiah TE 2022 dalam kondisi genggam. Penelitian ini mengembangkan dan mengevaluasi purwarupa asistif berbasis video pada Flask yang memadukan…",
+        "summaryKind": "source",
+        "publishedAt": "2027-01-02",
+        "sourceName": "OpenAlex",
+        "sourceUrl": "https://doi.org/10.5281/zenodo.25725446",
+        "contentType": "paper",
+        "licenseNote": "OpenAlex 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
+        "id": "doi-10-55708-js0601002-6adb69ca",
+        "disciplineCodes": [
+          "0824"
+        ],
+        "crossDiscipline": false,
+        "title": "Acoustic Data Classification via Listen, Think, Understand Model in Ocean Noisy…",
+        "summary": "This study investigates the use of the Listen, Think, and Understand (LTU) foundation model for underwater acoustic classification in complex ocean environments. The model is fine-tuned in four stage…",
+        "summaryKind": "source",
+        "publishedAt": "2027-01-02",
+        "sourceName": "Crossref",
+        "sourceUrl": "https://doi.org/10.55708/js0601002",
+        "contentType": "paper",
+        "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
+        "id": "doi-10-62486-ss2027110-b67fb09c",
+        "disciplineCodes": [
+          "0714"
+        ],
+        "crossDiscipline": false,
+        "title": "Nostalgia and migration: Translocal habitability of Sinaloan families with rela…",
+        "summary": "The migration of a relative to the United States transforms the experience of home for those who remain in the place of origin, yet this translocal habitability is rarely measured. Using the prelimin…",
+        "summaryKind": "source",
+        "publishedAt": "2027-01-02",
+        "sourceName": "OpenAlex",
+        "sourceUrl": "https://doi.org/10.62486/ss2027110",
+        "contentType": "paper",
+        "licenseNote": "OpenAlex 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
+        "id": "doi-10-62671-perfect-v4i1-335-c29fe4cb",
+        "disciplineCodes": [
+          "0810",
+          "0839"
+        ],
+        "crossDiscipline": true,
+        "title": "New Model for Analyzing Network Attacks to Protect Educational System Networks",
+        "summary": "Digital transformation has increased the dependence of educational institutions on reliable computer networks and secure information services. In Iraq, this development strengthens the need to protec…",
+        "summaryKind": "source",
+        "publishedAt": "2027-01-02",
+        "sourceName": "OpenAlex",
+        "sourceUrl": "https://doi.org/10.62671/perfect.v4i1.335",
+        "contentType": "paper",
+        "licenseNote": "OpenAlex 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
+        "id": "doi-10-62671-perfect-v4i1-356-339a8680",
+        "disciplineCodes": [
+          "0708"
+        ],
+        "crossDiscipline": false,
+        "title": "Coastal Erosion Prediction at Oesapa Beach, Kupang City, Using Backpropagation…",
+        "summary": "Coastal erosion is a significant environmental problem that threatens shoreline stability, coastal infrastructure, and community livelihoods. This study aims to predict coastal erosion at Oesapa Beac…",
+        "summaryKind": "source",
+        "publishedAt": "2027-01-02",
+        "sourceName": "OpenAlex",
+        "sourceUrl": "https://doi.org/10.62671/perfect.v4i1.356",
+        "contentType": "paper",
+        "licenseNote": "OpenAlex 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
+        "id": "doi-10-67790-rbciamb-027-2936-b33daae5",
+        "disciplineCodes": [
+          "0833"
+        ],
+        "crossDiscipline": false,
+        "title": "Monitoring of PM2.5 and PM10 particulate matter concentrations in an urban area…",
+        "summary": "Humaitá, no Sul do Amazonas, enfrenta crescentes pressões ambientais associadas à expansão da fronteira agrícola, ao desmatamento e à intensificação das queimadas. Este estudo analisou a variabilidad…",
+        "summaryKind": "source",
+        "publishedAt": "2027-01-02",
+        "sourceName": "Crossref",
+        "sourceUrl": "https://doi.org/10.67790/rbciamb.027.2936",
+        "contentType": "paper",
+        "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
+        "id": "doi-10-68252-sebe-21-adba513e",
+        "disciplineCodes": [
+          "0808"
+        ],
+        "crossDiscipline": false,
+        "title": "Seasonal Water-Flow Risk and Business Sustainability in a Mini-Scale Hydropower…",
+        "summary": "Fixed-tariff power purchase agreements (PPAs) give small-scale mini-hydropower plant (MHP) entrepreneurs in Indonesia price certainty, but not certainty over the volume of electricity they can sell.…",
+        "summaryKind": "source",
+        "publishedAt": "2027-01-02",
+        "sourceName": "OpenAlex",
+        "sourceUrl": "https://doi.org/10.68252/sebe.21",
+        "contentType": "paper",
+        "licenseNote": "OpenAlex 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
+        "id": "doi-10-68252-seete-39-31d282bc",
+        "disciplineCodes": [
+          "0807",
+          "0830"
+        ],
+        "crossDiscipline": true,
+        "title": "Biomass Cofiring in Indonesia’s Coal Power Transition: A Systematic Literature…",
+        "summary": "Biomass cofiring in existing coal-fired power plants (CFPPs) is Indonesia’s fastest-deployed renewable option, but the evidence on what it can deliver is spread across combustion, forestry, life cycl…",
+        "summaryKind": "source",
+        "publishedAt": "2027-01-02",
+        "sourceName": "Crossref",
+        "sourceUrl": "https://doi.org/10.68252/seete.39",
+        "contentType": "paper",
+        "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
+        "id": "doi-10-1021-acs-est-6c12321-751478d8",
+        "disciplineCodes": [
+          "0830",
+          "0837"
+        ],
+        "crossDiscipline": true,
+        "title": "Unifying Reactivity and Selectivity in nZVI via a Hydrophobic Bimetallic Core-S…",
+        "summary": "Short-chain chlorinated paraffins (SCCPs) are persistent organic pollutants of major environmental concern. Their remediation using nanoscale zerovalent iron (nZVI) is severely constrained by poor ta…",
+        "summaryKind": "source",
+        "publishedAt": "2027-01-01",
+        "sourceName": "PubMed",
+        "sourceUrl": "https://doi.org/10.1021/acs.est.6c12321",
+        "contentType": "paper",
+        "licenseNote": "PubMed 元数据与原文摘要节选，原文版权归原作者"
+      },
       {
         "id": "doi-10-1037-ebs0000393-6ba0b5ff",
         "disciplineCodes": [
@@ -936,10 +1227,9 @@
       {
         "id": "doi-10-1061-jtepbs-teeng-9953-50409e89",
         "disciplineCodes": [
-          "0813",
           "0816"
         ],
-        "crossDiscipline": true,
+        "crossDiscipline": false,
         "title": "Hybrid Deep Learning Architecture for Nationwide Travel Behavior Prediction fro…",
         "summary": "Abstract Nationwide travel behavior data are important for transportation planning, but household travel surveys are costly, infrequent, and difficult to implement consistently across diverse regions…",
         "summaryKind": "source",
@@ -1010,6 +1300,84 @@
         "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者"
       },
       {
+        "id": "doi-10-1126-sciadv-aeh4091-1954fafd",
+        "disciplineCodes": [
+          "0815"
+        ],
+        "crossDiscipline": false,
+        "title": "Uncovering hydraulic discontinuities in global rivers with SWOT.",
+        "summary": "River connectivity is fundamental to ecosystem resilience, yet global assessments of river discontinuities remain constrained by static inventories and incomplete planform observations. Leveraging hy…",
+        "summaryKind": "source",
+        "publishedAt": "2027-01-01",
+        "sourceName": "PubMed",
+        "sourceUrl": "https://doi.org/10.1126/sciadv.aeh4091",
+        "contentType": "paper",
+        "licenseNote": "PubMed 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
+        "id": "doi-10-1126-sciadv-aeh4793-1f3cd606",
+        "disciplineCodes": [
+          "0707"
+        ],
+        "crossDiscipline": false,
+        "title": "Thirteen years later, fault deformation and persistent low stress in the maximu…",
+        "summary": "Subduction zone faults produce Earth's largest earthquakes and tsunamis, with fault slip governed by the evolving relationship between shear stress and fault strength. How quickly and where stress bu…",
+        "summaryKind": "source",
+        "publishedAt": "2027-01-01",
+        "sourceName": "PubMed",
+        "sourceUrl": "https://doi.org/10.1126/sciadv.aeh4793",
+        "contentType": "paper",
+        "licenseNote": "PubMed 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
+        "id": "doi-10-1126-sciadv-aeh6073-e12b4183",
+        "disciplineCodes": [
+          "0817"
+        ],
+        "crossDiscipline": false,
+        "title": "Crystallinity-controlled nanocapsules enable sustained delivery of bioactive vo…",
+        "summary": "Volatile organic compounds (VOCs) mediate long-distance communication between organisms and their environment, yet their practical deployment in agriculture remains challenging because their high vol…",
+        "summaryKind": "source",
+        "publishedAt": "2027-01-01",
+        "sourceName": "PubMed",
+        "sourceUrl": "https://doi.org/10.1126/sciadv.aeh6073",
+        "contentType": "paper",
+        "licenseNote": "PubMed 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
+        "id": "doi-10-1126-sciadv-aek4041-73e3e765",
+        "disciplineCodes": [
+          "0805",
+          "1405"
+        ],
+        "crossDiscipline": true,
+        "title": "Bioinspired programmable soft actuators with orthogonal morphology and stiffnes…",
+        "summary": "Human skeletal muscles can independently regulate contraction and stiffness to accommodate diverse motion activities, a capability difficult to replicate in liquid crystal elastomers (LCEs). Inspired…",
+        "summaryKind": "source",
+        "publishedAt": "2027-01-01",
+        "sourceName": "PubMed",
+        "sourceUrl": "https://doi.org/10.1126/sciadv.aek4041",
+        "contentType": "paper",
+        "licenseNote": "PubMed 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
+        "id": "doi-10-1126-sciadv-aek7884-894c6369",
+        "disciplineCodes": [
+          "0702",
+          "0813",
+          "1404"
+        ],
+        "crossDiscipline": true,
+        "title": "Physics-prior fusion learning empowers super-resolution tactile sensing with a…",
+        "summary": "High-resolution tactile perception is essential for human-robot interaction, yet conventional dense taxel arrays often suffer from signal cross-talk, and complex wiring. Alternative nonarrayed or spa…",
+        "summaryKind": "source",
+        "publishedAt": "2027-01-01",
+        "sourceName": "Crossref",
+        "sourceUrl": "https://doi.org/10.1126/sciadv.aek7884",
+        "contentType": "paper",
+        "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
         "id": "doi-10-1257-app-20240026-b8554111",
         "disciplineCodes": [
           "0705"
@@ -1021,6 +1389,36 @@
         "publishedAt": "2027-01-01",
         "sourceName": "Crossref",
         "sourceUrl": "https://doi.org/10.1257/app.20240026",
+        "contentType": "paper",
+        "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
+        "id": "doi-10-15243-jdmlm-2027-141-11471-ae95003f",
+        "disciplineCodes": [
+          "0819"
+        ],
+        "crossDiscipline": false,
+        "title": "Location-resolved mercury diagnostics for retort-based environmental source con…",
+        "summary": "Mercury released during gold-amalgam heating can disperse through air and deposit on soils, water, vegetation, and settlements near mining activity. This descriptive study examined mercury results fr…",
+        "summaryKind": "source",
+        "publishedAt": "2027-01-01",
+        "sourceName": "Crossref",
+        "sourceUrl": "https://doi.org/10.15243/jdmlm.2027.141.11471",
+        "contentType": "paper",
+        "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
+        "id": "doi-10-15243-jdmlm-2027-141-12193-f0fc0203",
+        "disciplineCodes": [
+          "0817"
+        ],
+        "crossDiscipline": false,
+        "title": "Locally sourced mycorrhizal and rhizobial inoculants improve chemical propertie…",
+        "summary": "Acidic coal mine soils often have poor nutrient retention and impaired biological functioning. This greenhouse study evaluated locally sourced arbuscular mycorrhizal fungi (AMF) and a putative Bradyr…",
+        "summaryKind": "source",
+        "publishedAt": "2027-01-01",
+        "sourceName": "Crossref",
+        "sourceUrl": "https://doi.org/10.15243/jdmlm.2027.141.12193",
         "contentType": "paper",
         "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者"
       },
@@ -1100,6 +1498,21 @@
         "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者"
       },
       {
+        "id": "doi-10-2514-1-g010066-c0ff1ca6",
+        "disciplineCodes": [
+          "0709"
+        ],
+        "crossDiscipline": false,
+        "title": "Local Integrability Reduction of Real Earth–Moon Libration Points via Hamiltoni…",
+        "summary": "Locally integrable reduction is an essential technical pathway for unveiling the dynamic mechanisms of orbits within the Earth–moon system. However, traditional methods fail to achieve effective tran…",
+        "summaryKind": "source",
+        "publishedAt": "2027-01-01",
+        "sourceName": "Crossref",
+        "sourceUrl": "https://doi.org/10.2514/1.g010066",
+        "contentType": "paper",
+        "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
         "id": "doi-10-29333-mathsciteacher-20119-ebd6aa6c",
         "disciplineCodes": [
           "0701"
@@ -1126,6 +1539,36 @@
         "publishedAt": "2027-01-01",
         "sourceName": "Crossref",
         "sourceUrl": "https://doi.org/10.30493/das.2026.011112",
+        "contentType": "paper",
+        "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
+        "id": "doi-10-31272-ajece-65-6c826ce7",
+        "disciplineCodes": [
+          "0827"
+        ],
+        "crossDiscipline": false,
+        "title": "AI-Enabled Wireless Sensor Networks for Nuclear Radiation Monitoring: Algorithm…",
+        "summary": "The employment of Artificial Intelligence (AI) within Wireless Sensor Networks (WSNs) can provide innovative solutions to radiation monitoring within nuclear facilities; however, there is an abundanc…",
+        "summaryKind": "source",
+        "publishedAt": "2027-01-01",
+        "sourceName": "Crossref",
+        "sourceUrl": "https://doi.org/10.31272/ajece.65",
+        "contentType": "paper",
+        "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
+        "id": "doi-10-31272-jeasd-4228-d4fb2931",
+        "disciplineCodes": [
+          "0808"
+        ],
+        "crossDiscipline": false,
+        "title": "Comparative Evaluation of Three Control Strategies for Photovoltaic-Powered Sma…",
+        "summary": "For small fishing vessels, refrigeration must meet changing cooling demands while operating with a limited and variable electricity supply. A photovoltaic-powered cold-storage prototype intended for…",
+        "summaryKind": "source",
+        "publishedAt": "2027-01-01",
+        "sourceName": "Crossref",
+        "sourceUrl": "https://doi.org/10.31272/jeasd.4228",
         "contentType": "paper",
         "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者"
       },
@@ -1366,6 +1809,37 @@
         "publishedAt": "2027-01-01",
         "sourceName": "Crossref",
         "sourceUrl": "https://doi.org/10.35870/jtik.v11i1.7428",
+        "contentType": "paper",
+        "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
+        "id": "doi-10-37285-ajmt-7-1-10-16e705fd",
+        "disciplineCodes": [
+          "0823",
+          "0837"
+        ],
+        "crossDiscipline": true,
+        "title": "HVSI - A Comprehensive Hydrogen Vehicle Safety and Integrity Framework for Emer…",
+        "summary": "The global transition toward low-carbon transportation has accelerated interest in hydrogen-powered mobility as a sustainable alternative to conventional fossil-fuel-based systems. Hydrogen fuel cell…",
+        "summaryKind": "source",
+        "publishedAt": "2027-01-01",
+        "sourceName": "Crossref",
+        "sourceUrl": "https://doi.org/10.37285/ajmt.7.1.10",
+        "contentType": "paper",
+        "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
+        "id": "doi-10-37285-ajmt-7-1-7-40a3d0f9",
+        "disciplineCodes": [
+          "0806"
+        ],
+        "crossDiscipline": false,
+        "title": "Metallurgical Characterization of TIG welded ADC12/A6061 Dissimilar Joints of O…",
+        "summary": "Aluminium alloys are the second most widely utilized engineering materials after steel in the aerospace and automotive industries. They exhibit properties like a high strength-to-weight ratio, excell…",
+        "summaryKind": "source",
+        "publishedAt": "2027-01-01",
+        "sourceName": "Crossref",
+        "sourceUrl": "https://doi.org/10.37285/ajmt.7.1.7",
         "contentType": "paper",
         "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者"
       },
@@ -1715,6 +2189,36 @@
         "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者"
       },
       {
+        "id": "doi-10-63056-jllsa-3-1-2027-550-cee7202a",
+        "disciplineCodes": [
+          "0839"
+        ],
+        "crossDiscipline": false,
+        "title": "University Students' Perceptions of Data Privacy and Ethical Use of Educational…",
+        "summary": "The growing penetration of digital technologies in higher education has resulted in an increase in the collection, storage and analysis of student information. For universities, educational analytics…",
+        "summaryKind": "source",
+        "publishedAt": "2027-01-01",
+        "sourceName": "Crossref",
+        "sourceUrl": "https://doi.org/10.63056/jllsa.3.1.2027.550",
+        "contentType": "paper",
+        "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
+        "id": "doi-10-64541-kjamr-vol3-iss1-000098-7519226d",
+        "disciplineCodes": [
+          "0828"
+        ],
+        "crossDiscipline": false,
+        "title": "Integrating Vrikshayurveda with Good Agricultural and Collection Practices (GAC…",
+        "summary": "Integrating Vrikshayurveda with Good Agricultural and Collection Practices (GACP): A Sustainable Approach to Medicinal Plant Cultivation- A Review ABSTRACT: Medicinal plant quality is influenced subs…",
+        "summaryKind": "source",
+        "publishedAt": "2027-01-01",
+        "sourceName": "Crossref",
+        "sourceUrl": "https://doi.org/10.64541/kjamr.vol3.iss1.000098",
+        "contentType": "paper",
+        "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
         "id": "doi-10-65382-2221-8688-2027-1-141-148-4edc7976",
         "disciplineCodes": [
           "0713"
@@ -1759,6 +2263,488 @@
         "sourceUrl": "https://doi.org/10.7860/jcdr/2027/91716.24835",
         "contentType": "paper",
         "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.50094",
+        "disciplineCodes": [
+          "0808"
+        ],
+        "crossDiscipline": false,
+        "title": "Grakone: A GPU-Native Differentiable Conic Solver for Decision-Focused Learning…",
+        "summary": "Decision-focused learning has emerged as a new paradigm for power system decision-making, where prediction models are trained to improve downstream decision quality. Its training generally involves t…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-31",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.50094",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.50148",
+        "disciplineCodes": [
+          "0704"
+        ],
+        "crossDiscipline": false,
+        "title": "Large Solar Flare Prediction Using Multimodal Fusion Models with High-energy-de…",
+        "summary": "Previous studies show that the high photospheric free energy density (HED) region is closely related to solar flares and that HED parameter-based models perform well in flare prediction. However, HED…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-31",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.50148",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.50200",
+        "disciplineCodes": [
+          "0704"
+        ],
+        "crossDiscipline": false,
+        "title": "Asteroids in full color: a unified SDSS-SkyMapper catalog and taxonomy",
+        "summary": "Broadband colors from wide-field surveys are the main source of taxonomic information for most asteroids. Merging surveys in a common photometric system increases the size and homogeneity of color ca…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-31",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.50200",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.50326",
+        "disciplineCodes": [
+          "0708"
+        ],
+        "crossDiscipline": false,
+        "title": "OROS-3D: Adapting a Forest Foundation Model to Sparse Airborne LiDAR on Steep T…",
+        "summary": "Laser scans from aircraft can show the ground beneath a forest, but only if the points that hit the ground are separated from those that hit the vegetation. This is hardest on steep slopes in sparse…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-31",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.50326",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.50653",
+        "disciplineCodes": [
+          "1401"
+        ],
+        "crossDiscipline": false,
+        "title": "LoopSPICE: Modified Loop Analysis for Transistor-Level Circuit Simulation, Stab…",
+        "summary": "Verifying stability in analog, mixed-signal, and RF circuits still relies heavily on manual judgement. Standard methods such as loop-breaking probes (stb) and external two-port criteria ($K$, $μ$) ac…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-31",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.50653",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.50691",
+        "disciplineCodes": [
+          "0703"
+        ],
+        "crossDiscipline": false,
+        "title": "Verifiable autonomous experimentation across virtual and physical laboratories",
+        "summary": "Scientific agents can design experiments in simulation, but their decisions must also be tested against measurements from physical instruments. We present Agent-Driven Lab (ADL), a platform that give…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-31",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.50691",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.50713",
+        "disciplineCodes": [
+          "0708"
+        ],
+        "crossDiscipline": false,
+        "title": "TimesFM-Picker: Seismic Phase Picking With a General-Purpose Time-Series Founda…",
+        "summary": "Deep-learning phase pickers are typically trained from scratch on large labeled seismogram archives and often lose accuracy in new regions. We test whether a general-purpose time-series foundation mo…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-31",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.50713",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.50837",
+        "disciplineCodes": [
+          "0810"
+        ],
+        "crossDiscipline": false,
+        "title": "Achieving High Shaping Gain for MIMO-OFDM via Per-Layer Random Multiplexing wit…",
+        "summary": "This paper investigates per-layer random multiplexing (RM) for multiple-input multiple-output orthogonal frequency division multiplexing (MIMO-OFDM) systems to achieve shaping gain and enhanced spect…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-31",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.50837",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.50892",
+        "disciplineCodes": [
+          "0816"
+        ],
+        "crossDiscipline": false,
+        "title": "Mamba4RIO: Learned 4D Radar-Inertial Odometry with Selective State Space Models",
+        "summary": "4D imaging radar is robust to fog, rain, snow and darkness, but its point clouds are sparse and noisy, so that odometry must draw on a long temporal context; an inertial measurement unit (IMU) comple…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-31",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.50892",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.50998",
+        "disciplineCodes": [
+          "0710"
+        ],
+        "crossDiscipline": false,
+        "title": "Multiscale models for polar auxin transport in plants. Part 1. Up-the-gradient…",
+        "summary": "Auxin, a hormone that guides plant development, is pumped out of cells by PIN proteins, whose position on the membrane sets the direction of transport and is itself regulated by auxin. This first par…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-31",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.50998",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.51015",
+        "disciplineCodes": [
+          "0835"
+        ],
+        "crossDiscipline": false,
+        "title": "Behavioral Model Disagreement for Black-Box Test Input Prioritization of Deep N…",
+        "summary": "Testing deep neural networks (DNNs) with label-only access presents a fundamental challenge: the available supervision comes from the potentially faulty model itself. Existing test input prioritizati…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-31",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.51015",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.51023",
+        "disciplineCodes": [
+          "1401"
+        ],
+        "crossDiscipline": false,
+        "title": "Zhima Lake: A Configurable Out-of-Order LoongArch Processor Family with SMT for…",
+        "summary": "An FPGA prototype lets researchers measure the hardware cost of a microarchitectural change alongside its effect on program execution. A wide out-of-order core can consume much of the device before t…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-31",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.51023",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.51029",
+        "disciplineCodes": [
+          "0816"
+        ],
+        "crossDiscipline": false,
+        "title": "ARISA: Adaptive Residual Image Sampling Architecture for UAV LiDAR Point Cloud…",
+        "summary": "UAV LiDAR and its co-registered RGB imagery provide geometric structure and complementary appearance cues, respectively. Point-level fusion usually samples the image at one calibrated projection in m…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-31",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.51029",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.51060",
+        "disciplineCodes": [
+          "0839"
+        ],
+        "crossDiscipline": false,
+        "title": "ARM-FAT: Adaptive veRtex Mixup Federated Adversarial Training Against Adversari…",
+        "summary": "The growing concerns regarding data privacy have propelled Federated Learning (FL) as a leading distributed machine learning paradigm, eliminating the need for centralized data pools. However, the di…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-31",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.51060",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.51085",
+        "disciplineCodes": [
+          "0810"
+        ],
+        "crossDiscipline": false,
+        "title": "Interaction Models: Foundations, Advances, and Opportunities",
+        "summary": "Real-time interaction requires models to continuously process incoming information and adapt their behavior even while speaking or executing tasks. Full-duplex interaction provides the foundation for…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-31",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.51085",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.51120",
+        "disciplineCodes": [
+          "0711"
+        ],
+        "crossDiscipline": false,
+        "title": "Optimal Task Assignment and Robust Tube-Based Formation Control for Multi-Agent…",
+        "summary": "Formations of cooperating chaser spacecraft can support debris removal and on-orbit servicing, but using them requires deciding which chasers dock while the others hold formation. This paper compares…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-31",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.51120",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.51129",
+        "disciplineCodes": [
+          "0703"
+        ],
+        "crossDiscipline": false,
+        "title": "Optimal fermionic overlap estimation without classical shadows",
+        "summary": "Many quantum algorithms for chemistry and materials need only the overlaps of a trial state, prepared on a quantum computer, with many classically known Slater determinants, often chosen only after t…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-31",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.51129",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.51143",
+        "disciplineCodes": [
+          "0839"
+        ],
+        "crossDiscipline": false,
+        "title": "A Zero-Sum Characterization of Conference Key Distillation from Stabilizer Codes",
+        "summary": "We connect conference key distillation from stabilizer codes to zero-sum combinatorics, resolving two conjectures of Makuta, Kuzaka, and Augusiak on genuinely entangled stabilizer subspaces. For norm…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-31",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.51143",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.51150",
+        "disciplineCodes": [
+          "0711",
+          "0835"
+        ],
+        "crossDiscipline": true,
+        "title": "Can We Catch Silent Handoff Failures in Agent Teams Before Code Exists? A Metam…",
+        "summary": "With the rapid development of multi-agent systems (MAS) powered by large language models (LLMs), autonomous agent teams are increasingly deployed for automated software development and data integrati…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-31",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.51150",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.51171",
+        "disciplineCodes": [
+          "0714"
+        ],
+        "crossDiscipline": false,
+        "title": "Higher-Order Expansions and Bias Correction for Entropic Self-Transport",
+        "summary": "Entropic optimal transport from a distribution to itself (self-EOT) has recently been used to estimate densities, scores and diffusion operators. We compare these estimators with their classical Gaus…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-31",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.51171",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.51172",
+        "disciplineCodes": [
+          "0811"
+        ],
+        "crossDiscipline": false,
+        "title": "Cross-solver multibody modelling and verification with language-model agents",
+        "summary": "Multibody dynamics models are routinely exchanged across maximal-coordinate differential-algebraic engines, minimal-coordinate recursive formulations, and symbolic network tools whose reference frame…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-31",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.51172",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.51173",
+        "disciplineCodes": [
+          "0714"
+        ],
+        "crossDiscipline": false,
+        "title": "Low-count Whole-body PET Denoising with a Residual-scaled Diffusion Bridge (ReS…",
+        "summary": "Objective: Low-count positron emission tomography (PET) reduces radiation dose or scan time but degrades image quality and quantification. Many diffusion-based denoisers start sampling from pure Gaus…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-31",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.51173",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.51179",
+        "disciplineCodes": [
+          "0801"
+        ],
+        "crossDiscipline": false,
+        "title": "Clio: Long Video Generation with Memory Caching",
+        "summary": "Long video generation requires models to maintain visual fidelity, temporal coherence, and semantic consistency across many scenes. Diffusion Transformers provide strong generative backbones, but sca…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-31",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.51179",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.51189",
+        "disciplineCodes": [
+          "0801"
+        ],
+        "crossDiscipline": false,
+        "title": "Microscopic Proof of Spin Transport and Crossover Exponents in the XXZ Chain at…",
+        "summary": "We determine the spin transport exponents and the scaling of the crossover time directly from the microscopic dynamics of the spin-1/2 XXZ chain at infinite temperature. Exploiting magnetization cons…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-31",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.51189",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.51191",
+        "disciplineCodes": [
+          "0710"
+        ],
+        "crossDiscipline": false,
+        "title": "Multiscale models for polar auxin transport in plants. Part 2. With-the-flux tr…",
+        "summary": "Auxin, a hormone that guides plant development, is pumped out of cells by PIN proteins, whose position on the membrane sets the direction of transport and is itself regulated by auxin. This second pa…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-31",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.51191",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.51192",
+        "disciplineCodes": [
+          "0811"
+        ],
+        "crossDiscipline": false,
+        "title": "DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models",
+        "summary": "We aim to unlock the full potential of world-action models (WAMs) in transferring their rich video knowledge of physical interactions and language grounding to robotic actions, particularly for gener…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-31",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.51192",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.51195",
+        "disciplineCodes": [
+          "0701"
+        ],
+        "crossDiscipline": false,
+        "title": "Topological aspects of Anosov representations",
+        "summary": "Let $Γ$ be the fundamental group of a closed orientable surface of genus $g\\geq 2$. We prove a general formula that relates the characteristic invariant of an Anosov representation of $Γ$ into a real…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-31",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.51195",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.51196",
+        "disciplineCodes": [
+          "0701"
+        ],
+        "crossDiscipline": false,
+        "title": "Infinitely many primes of basic reduction for some abelian six-folds",
+        "summary": "Let $E$ be an elliptic curve defined over a number field with at least one real embedding. Elkies proved, by a Euclid-style argument, that $E$ has infinitely many primes of supersingular reduction. L…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-31",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.51196",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.51197",
+        "disciplineCodes": [
+          "0812"
+        ],
+        "crossDiscipline": false,
+        "title": "WorldRW: Consistent Long-Range World Generation by Learning to Read and Write a…",
+        "summary": "Video world models can turn a single image into a long, camera-controlled exploration, but keeping the generated world consistent as it is extended remains difficult. This requires a memory of what h…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-31",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.51197",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.51198",
+        "disciplineCodes": [
+          "0702"
+        ],
+        "crossDiscipline": false,
+        "title": "Spherical reduction of five-dimensional Chern-Simons gravity with torsion: blac…",
+        "summary": "We perform a spherical reduction of five-dimensional $SO(4,2)$ Chern-Simons gravity on the three-sphere, treating the vielbein and spin connection as independent fields. In the resulting two-dimensio…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-31",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.51198",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.51199",
+        "disciplineCodes": [
+          "0702",
+          "0812"
+        ],
+        "crossDiscipline": true,
+        "title": "FIRST: Faithful, Interactive, Realistic, Simulation-ready Twins",
+        "summary": "Interactive digital twins must remain faithful to the captured world, even under physics and object rearrangement. Yet existing methods alter the observed geometry and appearance, leave objects incom…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-31",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.51199",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "doi-10-1080-01443615-2026-2784634-c135ba56",
+        "disciplineCodes": [
+          "0714"
+        ],
+        "crossDiscipline": false,
+        "title": "Progestin initiation timing and embryo euploidy in PGT-A cycles: a retrospectiv…",
+        "summary": "Progestin-primed ovarian stimulation (PPOS) is used to prevent premature luteinizing hormone surges in freeze-all IVF cycles. Whether progestin initiation timing influences embryo euploidy remains un…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-31",
+        "sourceName": "PubMed",
+        "sourceUrl": "https://doi.org/10.1080/01443615.2026.2784634",
+        "contentType": "paper",
+        "licenseNote": "PubMed 元数据与原文摘要节选，原文版权归原作者"
       },
       {
         "id": "doi-10-1080-15384047-2026-2781735-f42e26b7",
@@ -2454,6 +3440,21 @@
         "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者"
       },
       {
+        "id": "doi-10-3389-fclim-2026-2006140-57efe58c",
+        "disciplineCodes": [
+          "0711"
+        ],
+        "crossDiscipline": false,
+        "title": "Identifying solutions to heat-related illness in heat-vulnerable neighborhoods…",
+        "summary": "Introduction Extreme heat disproportionately impacts urban residents, increasing strains on local emergency services, complications from chronic illness, and risks for vulnerable populations such as…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-31",
+        "sourceName": "OpenAlex",
+        "sourceUrl": "https://doi.org/10.3389/fclim.2026.2006140",
+        "contentType": "paper",
+        "licenseNote": "OpenAlex 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
         "id": "doi-10-35633-inmateh-80-08-07ee64d1",
         "disciplineCodes": [
           "0801"
@@ -2482,6 +3483,21 @@
         "sourceUrl": "https://doi.org/10.35633/inmateh-80-37",
         "contentType": "paper",
         "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
+        "id": "doi-10-35784-acs-10141-24d6e7ed",
+        "disciplineCodes": [
+          "0819"
+        ],
+        "crossDiscipline": false,
+        "title": "Non-destructive anchor condition classification in underground mining using FFT…",
+        "summary": "In underground mining, ensuring the integrity of roof support systems is critical for operational safety. Traditional methods of assessing the condition of mining anchors, such as pull-out tests, are…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-31",
+        "sourceName": "OpenAlex",
+        "sourceUrl": "https://doi.org/10.35784/acs_10141",
+        "contentType": "paper",
+        "licenseNote": "OpenAlex 元数据与原文摘要节选，原文版权归原作者"
       },
       {
         "id": "doi-10-37376-ljst-v16i2-8134-b081051e",
@@ -2574,6 +3590,21 @@
         "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者"
       },
       {
+        "id": "doi-10-4236-wjet-2027-151005-f6aa143d",
+        "disciplineCodes": [
+          "0824"
+        ],
+        "crossDiscipline": false,
+        "title": "Study on Characteristics of Liquid Tank Sloshing Loads Induced by Ship-Ice Coll…",
+        "summary": "Liquid tank sloshing is widely encountered in naval architecture and ocean engineering. With the opening of Arctic shipping routes, an increasing number of vessels navigate in polar region and are ea…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-31",
+        "sourceName": "OpenAlex",
+        "sourceUrl": "https://doi.org/10.4236/wjet.2027.151005",
+        "contentType": "paper",
+        "licenseNote": "OpenAlex 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
         "id": "doi-10-46222-ajhtl-19770720-838-eb99be18",
         "disciplineCodes": [
           "0830"
@@ -2630,6 +3661,21 @@
         "publishedAt": "2026-12-31",
         "sourceName": "OpenAlex",
         "sourceUrl": "https://doi.org/10.46328/ijoftes.9275",
+        "contentType": "paper",
+        "licenseNote": "OpenAlex 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
+        "id": "doi-10-46544-a6vjx658-6f989870",
+        "disciplineCodes": [
+          "0819"
+        ],
+        "crossDiscipline": false,
+        "title": "Unmanned aerial systems as a tool for mapping and enhancing safety in surface m…",
+        "summary": "Surface mining of mineral resources is associated with continuous changes in terrain morphology, the movement of mining and haulage equipment, and requirements for safe access to quarry faces and ben…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-31",
+        "sourceName": "OpenAlex",
+        "sourceUrl": "https://doi.org/10.46544/a6vjx658",
         "contentType": "paper",
         "licenseNote": "OpenAlex 元数据与原文摘要节选，原文版权归原作者"
       },
@@ -3057,6 +4103,21 @@
         "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者"
       },
       {
+        "id": "doi-10-9721-kjfst-2026-58-6-637-b03eb897",
+        "disciplineCodes": [
+          "0832"
+        ],
+        "crossDiscipline": false,
+        "title": "Discovery and engineering of bacteriophage endolysins for food safety and prosp…",
+        "summary": "Bacteriophage-derived endolysins are modular peptidoglycan-degrading enzymes with potential as targeted antimicrobial for food applications. However, their performance depends on bacterial envelope s…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-31",
+        "sourceName": "Semantic Scholar",
+        "sourceUrl": "https://doi.org/10.9721/kjfst.2026.58.6.637",
+        "contentType": "paper",
+        "licenseNote": "Semantic Scholar 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
         "id": "doi-10-9798-kosham-2026-26-6-593-a73657dc",
         "disciplineCodes": [
           "0817"
@@ -3168,7 +4229,7 @@
         ],
         "crossDiscipline": false,
         "title": "Cue-dependent dispersal turns ecological sinks into traps or into barriers to s…",
-        "summary": "When a sink lies between a community and a better site, does informed dispersal protect species from the sink or confine them behind it? We model a three-site trophic metacommunity with allometric fo…",
+        "summary": "Dispersal routes in heterogeneous landscapes often cross sites where species cannot persist. We study how informed, cue-dependent dispersal determines whether such a harsh site, lying between a commu…",
         "summaryKind": "source",
         "publishedAt": "2026-12-30",
         "sourceName": "arXiv",
@@ -3568,6 +4629,21 @@
         "publishedAt": "2026-12-30",
         "sourceName": "arXiv",
         "sourceUrl": "https://arxiv.org/abs/2612.49160",
+        "contentType": "paper",
+        "licenseNote": "arXiv 元数据节选，原文版权归原作者"
+      },
+      {
+        "id": "arxiv-2612.49457",
+        "disciplineCodes": [
+          "0808"
+        ],
+        "crossDiscipline": false,
+        "title": "From One Request to a Planning Report: A Multi-Agent LLM Workflow for Large-Loa…",
+        "summary": "Transmission interconnection studies for large loads, such as data center campuses, typically require multiple engineering specialists and simulation tools. This work demonstrates an end-to-end auton…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-30",
+        "sourceName": "arXiv",
+        "sourceUrl": "https://arxiv.org/abs/2612.49457",
         "contentType": "paper",
         "licenseNote": "arXiv 元数据节选，原文版权归原作者"
       },
@@ -5777,10 +6853,9 @@
       {
         "id": "doi-10-1073-pnas-2609899124-d9e04c76",
         "disciplineCodes": [
-          "0706",
-          "0707"
+          "0706"
         ],
-        "crossDiscipline": true,
+        "crossDiscipline": false,
         "title": "Can Trichodesmium enhance iron bioavailability in the oceans?",
         "summary": "The marine cyanobacterium Trichodesmium was hypothesized to act as a dual-nutrient provider, supplying ocean ecosystems with both fixed nitrogen and iron (Fe) solubilized from atmospheric dust. We ev…",
         "summaryKind": "source",
@@ -6183,6 +7258,21 @@
         "sourceUrl": "https://doi.org/10.31548/energiya6(88).2026.142",
         "contentType": "paper",
         "licenseNote": "Crossref 元数据与原文摘要节选，原文版权归原作者"
+      },
+      {
+        "id": "doi-10-33788-sr-24-2-2-bb87fb51",
+        "disciplineCodes": [
+          "0829"
+        ],
+        "crossDiscipline": false,
+        "title": "Forestry work and the Green Transition in Romania: An Environmental Justice Per…",
+        "summary": "In this article, we analyze the social inclusivity of forestry work in the post-socialist context of the green transition in Romania and, more broadly, Central and Eastern Europe (CEE). We do so thro…",
+        "summaryKind": "source",
+        "publishedAt": "2026-12-29",
+        "sourceName": "OpenAlex",
+        "sourceUrl": "https://doi.org/10.33788/sr.24.2.2",
+        "contentType": "paper",
+        "licenseNote": "OpenAlex 元数据与原文摘要节选，原文版权归原作者"
       },
       {
         "id": "doi-10-35229-jaes-2107301-290594f3",
